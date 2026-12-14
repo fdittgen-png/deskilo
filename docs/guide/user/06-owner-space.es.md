@@ -718,6 +718,11 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
 
+<!-- anchor: user.sessions.practitioners.engagements -->
+#### Vínculos
+
+Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie.
+
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
 <!-- anchor: user.sessions.timetable -->
@@ -884,6 +889,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
+- Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
@@ -952,7 +958,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Solo el propietario de la empresa obtiene un código, aprueba un terminal o lo quita. Quien puede abrir la configuración ve la lista.
 - **Quitar** pone fin a la conexión de un terminal con la empresa. Para volver a usarlo, conéctelo con un código nuevo.
 - Escribir el código junto al QR (donde no hay cámara) muestra qué terminal es; para conectarlo, escanee su código QR. Un terminal cuyo código QR no se acepta para conectar necesita primero el nuevo firmware.
-- Un terminal sin Wi-Fi (por ahora el Elecrow CrowPanel Advance 10.1) llega a la empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque **Conectar a través de este ordenador** en **Terminales en este ordenador**; después conéctelo con su código QR como cualquier terminal, mientras ese ordenador siga encendido.
+- Un terminal sin Wi-Fi (por ahora el Elecrow CrowPanel Advance 10.1) llega a la empresa a través del dispositivo al que está enchufado. Conéctelo a un ordenador, teléfono o tableta con DesKilo abierto y, en ese dispositivo, toque **Conectar a través de este dispositivo** en **Terminales en este dispositivo**; después conéctelo con su código QR como cualquier terminal, mientras ese ordenador siga encendido.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
@@ -975,7 +981,7 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 
 **Pasos**
 
-1. Conecte el terminal a este ordenador con un cable USB que transmita datos. Aparece en **Terminales en este ordenador** en [Dispositivos](app:/settings/devices).
+1. Conecte el terminal a este dispositivo con un cable USB que transmita datos. Aparece en **Terminales en este dispositivo** en [Dispositivos](app:/settings/devices).
 2. Toque **Instalar en un terminal** junto a su puerto.
 3. Toque **Elegir los archivos del paquete** y elija install.json y las imágenes que nombra, tal como las empaqueta la compilación del firmware para su terminal.
 4. Compruebe el **Modelo de terminal**, tal como está impreso en el terminal. Elija su **Uso** y el **Idioma de su pantalla**.

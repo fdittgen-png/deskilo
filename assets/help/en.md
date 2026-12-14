@@ -429,7 +429,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 1. Tap the ☰ button at the top left. The menu opens with your space's name, **Back to Me** and the daily destinations: **Reserve**, **Calendar**, **Members**, **My finances**.
 2. Tap a destination to open it. A blue number beside it counts what waits there.
-3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured.
+3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured. The number beside **Reports** or **Setup** counts its pages. One group is open at a time: opening another folds the one you had open, unless the page on screen is in it.
 4. At the bottom, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](app:/me).
 
@@ -1290,7 +1290,7 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 **Good to know**
 
-- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, role changes, new members, invoices, refunds and subscription changes.
+- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
 - The banner on top applies to every rule: **Nobody validates their own**.
 - You need the permission to configure validation policies; owners always have it.
@@ -4608,6 +4608,10 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
 
+#### Engagements
+
+How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone.
+
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
 
 ### Timetable
@@ -4767,6 +4771,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
 ### Privacy records
@@ -4832,7 +4837,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
-- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through a computer. Plug it into a computer where DesKilo is open and, there, press **Connect through this computer** under **Boards on this computer**; then connect it with its QR code as any board, while that computer stays on.
+- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, there, press **Connect through this device** under **Boards on this device**; then connect it with its QR code as any board, while that computer stays on.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -4854,7 +4859,7 @@ A new board, or one to start again, is installed from the computer it is plugged
 
 **Steps**
 
-1. Plug the board into this computer with a USB cable that carries data. It appears under **Boards on this computer** in [Devices](app:/settings/devices).
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](app:/settings/devices).
 2. Tap **Install on a board** beside its port.
 3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
 4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.
@@ -9558,7 +9563,7 @@ You want to choose, act by act, whether a second person must agree. A validation
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
 | **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed | The amount does not count on anybody's statement. |
-| **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion** | The seat stays as it was. |
+| **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion**, a **Late check-in to a class** after its attendance closed | The seat stays as it was. |
 | **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix | The person keeps the access they have now. |
 
 Every domain starts with **Inherits default**: one validation by any administrator or owner. **Default policy** is the rule all the others inherit. A domain you open and save becomes **Customized**.

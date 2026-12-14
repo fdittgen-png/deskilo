@@ -22,6 +22,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/business_day.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/private_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -115,11 +116,10 @@ class _RowsHeader extends StatelessWidget {
     );
     return Padding(
       key: const ValueKey('finances-rows-header'),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        0,
-        AppSpacing.md,
-        AppSpacing.sm,
+      padding: const EdgeInsets.only(
+        left: AppSpacing.md,
+        right: AppSpacing.md,
+        bottom: AppSpacing.sm,
       ),
       child: Row(
         children: [
@@ -294,11 +294,10 @@ class _FinanceDocument extends ConsumerWidget {
             key: ValueKey('finances-open-${invoice.id}'),
             onTap: invoice.target == null ? null : () => onOpen(invoice),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
+              padding: const EdgeInsets.only(
+                left: AppSpacing.md,
+                top: AppSpacing.md,
+                bottom: AppSpacing.md,
               ),
               child: Row(
                 children: [
@@ -310,7 +309,10 @@ class _FinanceDocument extends ConsumerWidget {
                         number,
                         period,
                         Padding(
-                          padding: const EdgeInsets.only(top: 2, bottom: AppSpacing.xs),
+                          padding: const EdgeInsets.only(
+                            top: 2,
+                            bottom: AppSpacing.xs,
+                          ),
                           child: workspace,
                         ),
                         states,
@@ -401,7 +403,7 @@ class _StateChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Chip(label: Text(label), visualDensity: VisualDensity.compact);
+      ReadOnlyChip(label: label, compact: true);
 }
 
 /// #2557 C5 / #2552 XPRIV-01 — a phone is read where others can see it: a

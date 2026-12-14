@@ -171,7 +171,7 @@ Sie entscheiden für jede Art von Handlung, ob zuerst eine Person sie bestätige
 
 **Gut zu wissen**
 
-- Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.
+- Eine Regel deckt Handlungen ab wie Zahlungen, Ausgaben, Leistungen, zusätzliche halbe Tage, Buchungslöschungen, Reservierungen, verspätetes Einchecken in einen Kurs, Rollenwechsel, neue Mitglieder, Rechnungen, Erstattungen und Abonnementänderungen.
 - Jede Entscheidung ist ein Ereignis: wer entschieden hat, wann und worüber. Nichts wird stillschweigend validiert.
 - Das Banner oben gilt für jede Regel: **Niemand gibt das Eigene frei**.
 - Sie brauchen die Berechtigung, Validierungsregeln zu konfigurieren; Inhaber haben sie immer.

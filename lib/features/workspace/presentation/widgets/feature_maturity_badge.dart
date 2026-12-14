@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/feature_lifecycle.dart';
 
@@ -152,13 +153,11 @@ class FeatureMaturityFilterButton extends StatelessWidget {
             child: Text(featureMaturityFilterLabel(l10n, f)),
           ),
       ],
-      child: Chip(
+      child: ReadOnlyChip(
         avatar: const Icon(Icons.verified_outlined, size: 18),
-        label: Text(
-          value == FeatureMaturityFilter.all
-              ? title
-              : featureMaturityFilterLabel(l10n, value),
-        ),
+        label: value == FeatureMaturityFilter.all
+            ? title
+            : featureMaturityFilterLabel(l10n, value),
       ),
     );
   }

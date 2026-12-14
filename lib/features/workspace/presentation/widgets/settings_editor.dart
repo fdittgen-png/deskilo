@@ -26,6 +26,7 @@ import '../../domain/workspace_permission.dart';
 import '../../providers/setting_places_provider.dart';
 import '../../providers/settings_providers.dart';
 import '../screens/roles_screen_labels.dart';
+import '../setting_value_text.dart';
 import '../settings_labels.dart';
 import 'setting_place_sheet.dart';
 import 'setting_value_field.dart';
@@ -164,11 +165,13 @@ class _SettingTile extends ConsumerWidget {
     final d = definition;
     final unit = settingUnitLabel(l10n, d.unit);
     final value = set.effective[d.key] ?? d.defaultValue;
+    // #5061 -- an amount kept in minor units is shown as money in the business's currency
+    final money = appFormatOf(context).money;
     // #4495 -- a setting that names a place says which place, in words
     final places = d.key == settingKeyInvoiceSalePlace && workspaceId != null ? ref.watch(settingPlacesProvider(workspaceId!)).value : null;
     final lines = [
       ?settingHint(l10n, d.key),
-      ?settingRangeLabel(l10n, d),
+      ?settingRangeText(l10n, d, money),
       if (d.floor != null) l10n.settingFloorNote('${d.floor}', unit),
       settingOriginLabel(l10n, set.originOf(d.key)),
       if (withheldBy != null) l10n.settingEditWithheld(permissionLabel(l10n, withheldBy!)),
@@ -204,7 +207,7 @@ class _SettingTile extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(places == null ? l10n.settingCurrentValue(_valueText(context, value), unit) : placeSettingText(l10n, '$value', places)),
+                child: Text(places == null ? settingNowText(l10n, d, value, _valueText(context, value), money) : placeSettingText(l10n, '$value', places)),
               ),
               IconButton(
                 key: ValueKey('setting-history-${d.key}'),
@@ -300,7 +303,7 @@ class _SettingTile extends ConsumerWidget {
           }
         },
         builder: (context, refresh) => [
-          settingValueField(l10n, d, fields, refresh),
+          settingValueField(l10n, d, fields, refresh, money: appFormatOf(context).money),
           const FormGap(),
           AppTextField(
             key: const ValueKey('setting-note'),

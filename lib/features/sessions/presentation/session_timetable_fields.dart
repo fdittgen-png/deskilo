@@ -62,18 +62,23 @@ class _WhoAndWhere extends ConsumerWidget {
         s,
   ]..sort((a, b) => compareNames(a.name, b.name));
 
-  /// A class chosen: the room it needs, and its duration and places where none was written yet.
-  void _pick(ServiceItem s) {
+  /// A class chosen: the room it needs, and its duration and places. #4804 -- a field still empty or still showing what
+  /// the class chosen before proposed takes the new class's value; one the person typed is kept. A practitioner who
+  /// does not give the new class is unchosen.
+  void _pick(ServiceItem s, List<ServiceItem> services, List<SessionPractitioner> practitioners) {
+    final before = services.where((x) => x.id == f.draft.serviceId).firstOrNull;
+    void propose(String key, int? previous, int? next) {
+      final text = f.fields.text(key);
+      if (next != null && (text.isEmpty || text == '$previous')) f.fields[key].text = '$next';
+    }
+
+    propose('entryDuration', before?.durationMinutes, s.durationMinutes);
+    propose('entryCapacity', before?.session.usualCapacity, s.session.usualCapacity);
     f.draft
       ..serviceId = s.id
       ..roomNeeded = s.session.delivery != ServiceDelivery.online;
-    if (f.fields.text('entryDuration').isEmpty && s.durationMinutes != null) {
-      f.fields['entryDuration'].text = '${s.durationMinutes}';
-    }
-    if (f.fields.text('entryCapacity').isEmpty &&
-        s.session.usualCapacity != null) {
-      f.fields['entryCapacity'].text = '${s.session.usualCapacity}';
-    }
+    final held = practitioners.where((p) => p.id == f.draft.practitionerId).firstOrNull;
+    if (held != null && !held.serviceIds.contains(s.id)) f.draft.practitionerId = '';
   }
 
   @override
@@ -103,6 +108,17 @@ class _WhoAndWhere extends ConsumerWidget {
     final l10n = context.l10n;
     final draft = f.draft;
     final services = _classes(all, draft.serviceId);
+    // #4804 -- the room's capacity, which the places may not pass
+    draft.roomCapacity = rooms.where((r) => r.id == draft.roomId).firstOrNull?.capacity;
+    // #4804 -- only the practitioners who give the class chosen (and the one the entry holds)
+    final giving = [
+      for (final p in practitioners)
+        if ((!p.retired && (draft.serviceId.isEmpty || p.serviceIds.contains(draft.serviceId))) || p.id == draft.practitionerId) p,
+    ];
+    final chosen = giving.where((p) => p.id == draft.practitionerId).firstOrNull;
+    final outside = chosen != null &&
+        !weeklyHoursHold(chosen.hours, weekday: draft.weekday, startMinute: draft.startMinute,
+            durationMinutes: int.tryParse(f.fields.text('entryDuration')) ?? 0);
     if (services.isEmpty) {
       return Text(
         l10n.sessionTimetableNoClasses,
@@ -118,7 +134,7 @@ class _WhoAndWhere extends ConsumerWidget {
           fieldKey: 'service',
           choices: {for (final s in services) s.id: s.name},
           selected: draft.serviceId,
-          onSelected: (id) => _pick(services.firstWhere((s) => s.id == id)),
+          onSelected: (id) => _pick(services.firstWhere((s) => s.id == id), services, practitioners),
           refresh: f.refresh,
         ),
         const FormGap(),
@@ -126,15 +142,15 @@ class _WhoAndWhere extends ConsumerWidget {
           key: const ValueKey('session-timetable-practitioner-group'),
           title: lexiconText(context, key: 'sessionTimetablePractitioner', fallback: l10n.sessionTimetablePractitioner),
           fieldKey: 'practitioner',
-          choices: {
-            for (final p in practitioners)
-              if (!p.retired || p.id == draft.practitionerId)
-                p.id: p.displayName,
-          },
+          choices: {for (final p in giving) p.id: p.displayName},
           selected: draft.practitionerId,
           onSelected: (id) => draft.practitionerId = id,
           refresh: f.refresh,
         ),
+        if (giving.isEmpty)
+          Text(l10n.sessionTimetableNoPractitionerGives, key: const ValueKey('session-timetable-no-practitioner'))
+        else if (outside)
+          Text(l10n.sessionTimetableOutsideHours(chosen.displayName), key: const ValueKey('session-timetable-outside-hours')),
         if (draft.roomNeeded) ...[
           const FormGap(),
           _ChipGroup(
@@ -378,6 +394,9 @@ class TimetableSheetDraft {
   String practitionerId;
   String? roomId;
   bool roomNeeded;
+
+  /// #4804 -- the chosen room's capacity, read with the rooms; null while unknown.
+  int? roomCapacity;
   int weekday;
   int startMinute;
   DateTime validFrom;
@@ -403,7 +422,7 @@ class TimetableSheetDraft {
   /// What the form names before saving, by field.
   FieldErrors problems(FormControllers fields, AppLocalizations l10n) {
     final made = build(fields);
-    final problems = timetableProblems(made, roomNeeded: roomNeeded);
+    final problems = timetableProblems(made, roomNeeded: roomNeeded, roomCapacity: roomCapacity);
     return {
       if (fromProblem case final p?)
         'from': dateInputProblemText(l10n, p)
@@ -422,6 +441,8 @@ class TimetableSheetDraft {
         'entryCapacity': l10n.sessionTimetableCapacityRange(
           '${TimetableLimits.maxCapacity}',
         ),
+      if (problems.contains(TimetableProblem.capacityAboveRoom))
+        'entryCapacity': l10n.sessionTimetableCapacityAboveRoom(roomCapacity ?? 0),
       if (problems.contains(TimetableProblem.durationOutOfRange))
         'entryDuration': l10n.sessionTimetableDurationRange(
           '${TimetableLimits.minDurationMinutes}',

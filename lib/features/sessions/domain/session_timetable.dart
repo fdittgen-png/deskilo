@@ -233,6 +233,9 @@ enum TimetableProblem {
   untilBeforeFrom,
   capacityOutOfRange,
   durationOutOfRange,
+
+  /// #4804 -- more places than the room holds (the server refuses it too, 1179).
+  capacityAboveRoom,
 }
 
 /// The bounds the server checks (1074).
@@ -250,6 +253,7 @@ abstract final class TimetableLimits {
 Set<TimetableProblem> timetableProblems(
   TimetableEntryDraft draft, {
   required bool roomNeeded,
+  int? roomCapacity,
 }) => {
   if (draft.serviceId.isEmpty) TimetableProblem.serviceMissing,
   if (draft.practitionerId.isEmpty) TimetableProblem.practitionerMissing,
@@ -261,7 +265,20 @@ Set<TimetableProblem> timetableProblems(
   if (draft.durationMinutes < TimetableLimits.minDurationMinutes ||
       draft.durationMinutes > TimetableLimits.maxDurationMinutes)
     TimetableProblem.durationOutOfRange,
+  if (roomNeeded && roomCapacity != null && draft.capacity > roomCapacity)
+    TimetableProblem.capacityAboveRoom,
 };
+
+/// #4804 -- whether a practitioner's weekly [hours] hold a class on [weekday] from [startMinute] for [durationMinutes]:
+/// one span covers it whole. A practitioner with no weekly hours holds none.
+bool weeklyHoursHold(
+  Iterable<({int weekday, int startMinute, int endMinute})> hours, {
+  required int weekday,
+  required int startMinute,
+  required int durationMinutes,
+}) => hours.any(
+  (h) => h.weekday == weekday && h.startMinute <= startMinute && startMinute + durationMinutes <= h.endMinute,
+);
 
 /// One session an entry makes: the date it recurs on and the instants it runs between.
 @immutable

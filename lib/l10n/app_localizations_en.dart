@@ -10654,7 +10654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.';
+      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -10674,11 +10674,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Board $id, firmware $firmware: connected through this computer';
+    return 'Board $id, firmware $firmware: connected through this device';
   }
 
   @override
-  String get devicesUsbConnect => 'Connect through this computer';
+  String get devicesUsbConnect => 'Connect through this device';
 
   @override
   String get devicesUsbFailed =>
@@ -10686,20 +10686,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.';
+      'A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.';
 
   @override
-  String get devicesUsbNone => 'No board is plugged into this computer.';
+  String get devicesUsbNone => 'No board is plugged into this device.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.';
+
+  @override
+  String get devicesUsbRefused =>
+      'This device was not allowed to use this USB port. Connect again and allow it when Android asks.';
 
   @override
   String get devicesUsbStop => 'Stop';
 
   @override
-  String get devicesUsbTitle => 'Boards on this computer';
+  String get devicesUsbTitle => 'Boards on this device';
 
   @override
   String get devicesUsbWaiting =>
-      'Connected through this computer. Waiting for the board to say which it is.';
+      'Connected through this device. Waiting for the board to say which it is.';
 
   @override
   String get diagnosticsErrorsTab => 'Errors';
@@ -13021,6 +13029,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor reports a late check-in to $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'A session you booked has moved: your place stays yours';
 
@@ -13196,6 +13209,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Late check-in to a class';
 
   @override
   String get eventTypeSessionMoved => 'Session moved';
@@ -34801,6 +34817,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
 
   @override
+  String get refusalSessionEngagementDates =>
+      'An engagement ends after it starts';
+
+  @override
+  String get refusalSessionEngagementLink =>
+      'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
+
+  @override
+  String get refusalSessionEngagementOverlap =>
+      'This practitioner already has an engagement of this kind on those dates';
+
+  @override
   String get refusalSessionEntryChanged =>
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
@@ -34822,6 +34850,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionNotARecurrence =>
       'This entry has no session on that day.';
+
+  @override
+  String get refusalSessionNotAnEmployee =>
+      'This person is not an employee of this business';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -34855,6 +34887,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The room is already taken at that time.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'The room holds fewer people than the class\'s places.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown => 'This badge is not known.';
 
   @override
@@ -34874,6 +34910,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person has no booked place in this session.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'The attendance of this class is still open: check the person in instead.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Checking in from the app is not open for this session.';
 
@@ -34882,8 +34922,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This place is not held, so nobody can check in to it.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Only a person marked as not come can be reported as checked in late.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'The roster refused this. Nothing was changed.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'This late check-in was already reviewed.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -34932,6 +34980,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionSubscriptionMoved =>
       'This subscription changed since you opened it: reload it and try again.';
+
+  @override
+  String get refusalSessionSupplierElsewhere =>
+      'This supplier belongs to another business';
 
   @override
   String get refusalStockConfig =>
@@ -38393,6 +38445,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingYouAreIn => 'You have a place';
 
   @override
+  String get sessionEngagementAdd => 'Add an engagement';
+
+  @override
+  String get sessionEngagementAlsoEmployee => 'Also an employee';
+
+  @override
+  String get sessionEngagementAlsoSupplier => 'Also a supplier';
+
+  @override
+  String get sessionEngagementEnd => 'End';
+
+  @override
+  String sessionEngagementEnds(String until) {
+    return 'ends $until';
+  }
+
+  @override
+  String get sessionEngagementFrom => 'From';
+
+  @override
+  String sessionEngagementFromTo(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
+  String get sessionEngagementKind => 'How they work here';
+
+  @override
+  String get sessionEngagementKindContractor => 'Independent contractor';
+
+  @override
+  String get sessionEngagementKindEmployee => 'Employee';
+
+  @override
+  String get sessionEngagementKindOwner => 'Owner';
+
+  @override
+  String get sessionEngagementKindSupplied => 'Supplied by another business';
+
+  @override
+  String get sessionEngagementLinkMissing => 'Choose who it is linked to';
+
+  @override
+  String get sessionEngagementMember => 'Member';
+
+  @override
+  String get sessionEngagementNeedsPurchases =>
+      'Needs Purchases, which is off in this business';
+
+  @override
+  String get sessionEngagementNew => 'New engagement';
+
+  @override
+  String get sessionEngagementNotStated => 'Not stated';
+
+  @override
+  String get sessionEngagementOverlap =>
+      'It meets another engagement of the same kind';
+
+  @override
+  String sessionEngagementSince(String from) {
+    return 'since $from';
+  }
+
+  @override
+  String get sessionEngagementsHint =>
+      'How this person works for the business. Several can run at once, each with its dates.';
+
+  @override
+  String get sessionEngagementsTitle => 'Engagements';
+
+  @override
   String sessionHeldEnded(String date) {
     return 'Ended on $date';
   }
@@ -38472,6 +38596,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'The end comes after the start.';
 
   @override
+  String get sessionHoursEndOfDay => 'midnight';
+
+  @override
   String get sessionHoursExceptionAdd => 'Add an exception';
 
   @override
@@ -38502,6 +38629,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'To $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Until the end of the day';
 
   @override
   String get sessionHoursWeekday => 'Day';
@@ -39065,6 +39195,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterFailed => 'That did not work. Nothing was changed.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Sent for review: $person\'s late check-in. Nothing changes until it is accepted.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'The answer did not arrive. Sending it again is safe: nobody is checked in twice.';
 
@@ -39091,6 +39226,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String get sessionRosterReportLate => 'Report a late check-in';
 
   @override
   String get sessionRosterSendAgain => 'Send again';
@@ -39183,6 +39321,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionTimetableCapacity => 'Places';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'The room holds $capacity people',
+      one: 'The room holds 1 person',
+    );
+    return '$_temp0: no more places than that.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Places from 1 to $max.';
   }
@@ -39241,6 +39390,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'No service is offered as a class yet: choose how one is offered in its sheet.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'No practitioner gives this class yet: add it to a practitioner\'s services first.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'This time is outside $name\'s weekly hours.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -39331,6 +39489,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity => 'Ask the quantity';
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';
@@ -49407,6 +49571,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Takings by tender';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return 'Closed anyway by a manager: $_temp0, $amount in cash, were still waiting on a device and are not in the expected cash.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.';
 
   @override
   String tillDayCorrections(String amount) {

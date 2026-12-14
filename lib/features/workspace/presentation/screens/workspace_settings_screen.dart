@@ -21,6 +21,7 @@ import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../directory/presentation/admin_visibility_tile.dart';
 import '../../application/apply_brand_seed.dart';
+import '../../application/setup_journey_save.dart' show importSettingsWhole;
 import '../../domain/payment_instructions.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
@@ -421,45 +422,45 @@ class _WorkspaceSettingsScreenState
   }
 
   @override
-  Future<String> applyImportedSettings(
+  Future<({String brandRefused, bool whole})> applyImportedSettings(
     Workspace workspace,
     WorkspaceXmlData data,
     XmlImportProgress progress, {
     required bool switchTransferOn,
+    String? profileXml,
   }) async {
     // Settings ride the EXISTING owner writers (#153/#155/#146). The
     // workspace NAME has no update path yet and is deliberately skipped.
     final repository = ref.read(workspaceRepositoryProvider);
-    await repository.updateWorkspaceLocale(
-      workspace.id,
-      countryCode: data.settings.countryCode,
-      currencyCode: data.settings.currencyCode,
-      timezone: data.settings.timezone,
-    );
-    await repository.setPaymentInstructions(
-      workspace.id,
-      PaymentInstructions.fromDb(data.settings.paymentInstructions),
-    );
-    progress.anythingApplied = true;
     // #2331 — the file's own flags must not switch back off what the
     // owner just switched on for this import.
-    await repository.setFeatureFlags(workspace.id, {
+    final flags = {
       ...data.settings.featureFlags,
       if (switchTransferOn)
-        for (final e in featureFlagsToggleDelta(
-                feature: WorkspaceFeature.configurationTransfer, value: true)
-            .entries)
+        for (final e in featureFlagsToggleDelta(feature: WorkspaceFeature.configurationTransfer, value: true).entries)
           e.key.dbKey: e.value,
-    });
+    };
+    // #3713 -- the locale, the payment instructions, the features and the profile's journey as one change; a server
+    // from before writes them one after the other
+    final whole = await importSettingsWhole(ref, workspace.id, data, flags, profileXml);
+    if (!whole) {
+      await repository.updateWorkspaceLocale(workspace.id, countryCode: data.settings.countryCode,
+          currencyCode: data.settings.currencyCode, timezone: data.settings.timezone);
+      await repository.setPaymentInstructions(workspace.id, PaymentInstructions.fromDb(data.settings.paymentInstructions));
+      progress.anythingApplied = true;
+      await repository.setFeatureFlags(workspace.id, flags);
+    }
+    progress.anythingApplied = true;
     // #1289 — a brand seed the document carries is measured before it
     // is written; refused, the rest of the import still applies.
-    return applyImportedBrandSeed(
+    final brandRefused = await applyImportedBrandSeed(
       repository,
       workspace.id,
       data.settings.brandColor,
       check: (argb) =>
           [for (final f in DeskiloTheme.refusals(Color(argb))) f.pair],
     );
+    return (brandRefused: brandRefused, whole: whole);
   }
 }
 

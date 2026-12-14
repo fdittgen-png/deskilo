@@ -285,9 +285,9 @@ class _WholeWords extends StatelessWidget {
   }
 }
 
-/// A group: its icon and title open its entries beside the rail. A second
-/// level the table shows open is a heading with its entries under it; one
-/// that opens when asked is a submenu.
+/// A group: its icon and title open its entries beside the rail. Every second
+/// level is a heading with its entries under it: a flyout is transient and
+/// has the height, so nothing in it waits behind a submenu (#4836).
 class _RailGroup extends StatelessWidget {
   const _RailGroup({required this.group, required this.active});
 
@@ -321,19 +321,13 @@ class _RailGroup extends StatelessWidget {
           onPressed: e.onTap,
           child: Text(e.label),
         ),
-      for (final s in g.sub.where((s) => !s.isEmpty))
-        if (s.opensAt(active)) ...[
-          _RailLevelHeading(
-            key: ValueKey('rail-group-${s.id}'),
-            title: s.title,
-          ),
-          ..._children(context, s, under: true),
-        ] else
-          SubmenuButton(
-            key: ValueKey('rail-group-${s.id}'),
-            menuChildren: _children(context, s),
-            child: Text(s.title),
-          ),
+      for (final s in g.sub.where((s) => !s.isEmpty)) ...[
+        _RailLevelHeading(
+          key: ValueKey('rail-group-${s.id}'),
+          title: s.title,
+        ),
+        ..._children(context, s, under: true),
+      ],
     ];
   }
 
@@ -355,8 +349,8 @@ class _RailGroup extends StatelessWidget {
   );
 }
 
-/// The heading of a second level shown open in a group's flyout: quieter
-/// than an entry, and not a control.
+/// The heading of a second level in a group's flyout: quieter than an
+/// entry, and not a control.
 class _RailLevelHeading extends StatelessWidget {
   const _RailLevelHeading({required this.title, super.key});
 

@@ -57,7 +57,7 @@ Future<void> chooseTillLot(BuildContext context, TillLotsPort? port, TillSession
               title: Text(lot.code),
               subtitle: Text([
                 if (lot.expiresOn case final d? when lot.expired) l10n.tillLotExpired(format.date(d)) else if (lot.expiresOn case final d?) l10n.tillLotExpires(format.date(d)),
-                l10n.tillLotOnHand(switch (ExactQuantity.tryParse(lot.quantity).value) { final q? => format.quantity(q), null => lot.quantity }, line.unit),
+                l10n.tillLotOnHand(switch (ExactQuantity.tryParse(lot.quantity).value) { final q? => format.shownQuantity(q), null => lot.quantity }, line.unit),
               ].join(' · ')),
               onTap: lot.expired ? null : () => Navigator.of(sheet).pop((lot,)),
             ),

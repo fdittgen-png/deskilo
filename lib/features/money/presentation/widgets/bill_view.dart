@@ -9,6 +9,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
@@ -254,17 +255,17 @@ class _OpenPositionsCard extends StatelessWidget {
                         ?.copyWith(color: pendingColor),
                   ),
                 ),
-                Chip(
-                  label: Text(
-                    l10n.billPendingBadge,
-                    style: Theme.of(context)
+                ReadOnlyChip(
+                  label: l10n.billPendingBadge,
+                  compact: true,
+                  look: ChipThemeData(
+                    labelStyle: Theme.of(context)
                         .textTheme
                         .labelSmall
                         ?.copyWith(color: pendingColor),
+                    side: BorderSide(color: pendingColor),
+                    backgroundColor: scheme.surface,
                   ),
-                  visualDensity: VisualDensity.compact,
-                  side: BorderSide(color: pendingColor),
-                  backgroundColor: scheme.surface,
                 ),
               ],
             ),
@@ -367,14 +368,14 @@ class _BalanceFooter extends StatelessWidget {
     final content = <Widget>[
             Text(l10n.bookReportBalance, style: prominent
                 ? Theme.of(context).textTheme.titleMedium : style),
-            Chip(
-              label: Text(
-                incomplete ? l10n.invoiceStatusUnverified : isSettled ? (l10n.billSettled)
-                    : (l10n.billOutstanding),
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+            ReadOnlyChip(
+              label: incomplete ? l10n.invoiceStatusUnverified : isSettled ? (l10n.billSettled)
+                  : (l10n.billOutstanding),
+              compact: true,
+              look: ChipThemeData(
+                labelStyle: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+                side: BorderSide(color: color),
               ),
-              visualDensity: VisualDensity.compact,
-              side: BorderSide(color: color),
             ),
             Text(money(balanceCents), style: prominent
                 ? Theme.of(context).textTheme.headlineSmall?.strong.copyWith(color: color)

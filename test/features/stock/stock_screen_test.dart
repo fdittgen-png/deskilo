@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4161 (B) -- the Stock screen as a person uses it, on a phone (390) and on
-// a desk (1440): exact quantities by item, lot and place; the next page only
+// a desk (1440): quantities by item, lot and place (shown to three decimals, #4812); the next page only
 // from the cursor the last one gave; filters that narrow the read; the
 // loading, empty and failed states, a failed read never shown as empty; and
 // one movement at its address, whose cost a reader without the right is told
@@ -172,7 +172,7 @@ void main() {
         ]);
         await _open(tester, stock, size);
         expect(find.text('12.5 kg'), findsOneWidget);
-        expect(find.text('0.999999 l'), findsOneWidget, reason: 'three thirds, exactly');
+        expect(find.text('1 l'), findsOneWidget, reason: '#4812: three thirds shown to three decimals, never 0.999999 l');
         expect(find.text('MAIN · ${_en.stockNoLot}'), findsNWidgets(2));
         expect(find.byKey(const ValueKey('stock-more')), findsOneWidget, reason: 'the page is not complete: it says so');
         expect(find.text('4 piece'), findsNothing);
@@ -233,11 +233,11 @@ void main() {
         expect(find.text(_en.stockEmpty), findsOneWidget);
       });
 
-      testWidgets('the movement log lists the movements with their exact quantity', (tester) async {
+      testWidgets('the movement log lists the movements with their quantity shown to three decimals', (tester) async {
         final stock = _Stock(movements: [_move('m-1'), _move('m-2')]);
         await _open(tester, stock, size, home: const StockScreen(tab: StockTab.movements));
         await tester.pumpAndSettle();
-        expect(find.text('0.333333 l'), findsNWidgets(2));
+        expect(find.text('0.333 l'), findsNWidgets(2), reason: '#4812: a third shown to three decimals');
         expect(find.byKey(const ValueKey('stock-movement-m-1')), findsOneWidget);
       });
 
@@ -260,7 +260,7 @@ void main() {
       await _open(tester, stock, _phone,
           home: const StockMovementScreen(movementId: 'm-1'),
           held: {WorkspacePermission.viewStock, WorkspacePermission.viewFinances});
-      expect(find.text('0.333333 l'), findsOneWidget);
+      expect(find.text('0.333 l'), findsOneWidget, reason: '#4812: shown to three decimals, stored exact');
       expect(find.text('1 third'), findsOneWidget, reason: 'what was entered, beside what is stored');
       expect(find.textContaining('2.505'), findsOneWidget, reason: '250.5 minor units, as a major amount');
     });

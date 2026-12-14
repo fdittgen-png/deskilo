@@ -120,6 +120,7 @@ import 'package:deskilo/features/money/providers/vat_filing_profile_providers.da
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/profile/data/in_memory_privacy_record_repository.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/sessions/domain/practitioner_engagements.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/providers/session_notice_providers.dart';
@@ -1672,12 +1673,21 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     },
   ),
   // #3630 — classes and appointments: a service marked as a class, a room and a practitioner who gives it on her hours.
+  // #4352 — and how she works here: an independent contractor linked to the business's own supplier, never an employee
+  // of another business's member.
   WorkspaceFeature.sessions: _action(
     _owner,
-    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session',
+    'Ada marks Yoga as a class for twelve, records Studio 1 and Ana, who gives Yoga on Mondays from 9:00 to 13:00; a second Studio 1 is refused, and Ana cannot give the coffee, which is no session; Ana is an independent contractor linked to the mats supplier, and making her an employee of a member of Studio Brighton is refused',
     (w) async {
       const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
-      final repo = InMemorySessionResources(offered: (ws, id) async => id == 'demo-yoga' && yoga.offered);
+      final engagements = InMemoryPractitionerEngagements(
+        members: (_) => {'member-2'},
+        suppliers: (_) => {'demo-supplier-mats': 'Bruno Kessler'},
+      );
+      final repo = InMemorySessionResources(
+        offered: (ws, id) async => id == 'demo-yoga' && yoga.offered,
+        engagements: engagements,
+      );
       final room = await repo.saveRoom(demoFirstSpaceId, (name: 'Studio 1', kind: 'yoga', capacity: 12, place: null));
       final ana = await repo.savePractitioner(
         demoFirstSpaceId,
@@ -1696,8 +1706,38 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         coffeeRefused = e.details == 'service_not_offered';
       }
       final kept = (await repo.practitioners(demoFirstSpaceId)).single;
+      await repo.savePractitioner(
+        demoFirstSpaceId,
+        PractitionerDraft(
+          displayName: 'Ana',
+          serviceIds: const {'demo-yoga'},
+          hours: kept.hours,
+          engagements: EngagementChanges(added: [
+            EngagementDraft(kind: EngagementKind.contractor, validFrom: DateTime(2026), supplierId: 'demo-supplier-mats'),
+          ]),
+        ),
+        id: ana.id,
+      );
+      var elsewhereRefused = false;
+      try {
+        await repo.savePractitioner(
+          demoFirstSpaceId,
+          PractitionerDraft(
+            displayName: 'Ana',
+            serviceIds: const {'demo-yoga'},
+            engagements: EngagementChanges(added: [
+              EngagementDraft(kind: EngagementKind.employee, validFrom: DateTime(2026), memberId: 'brighton-teacher-dalia'),
+            ]),
+          ),
+          id: ana.id,
+        );
+      } on PostgrestException catch (e) {
+        elsewhereRefused = e.details == 'member_not_employee';
+      }
+      final engaged = await engagements.engagements(demoFirstSpaceId, ana.id);
       return yoga.toRow()['offered_as'] == 'class' && room.capacity == 12 && roomTaken && coffeeRefused &&
-          kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1;
+          kept.serviceIds.contains('demo-yoga') && kept.hours.single.weekday == 1 && elsewhereRefused &&
+          engaged.single.kind == EngagementKind.contractor && engaged.single.supplierName == 'Bruno Kessler';
     },
   ),
   // #3633 — passes and memberships: the studio's products; a change raises the revision, a change over another's is refused,

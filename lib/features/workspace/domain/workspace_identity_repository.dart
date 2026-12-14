@@ -2,6 +2,7 @@
 import 'dart:typed_data';
 
 import 'payment_instructions.dart';
+import 'setup_journey.dart';
 import 'workspace.dart';
 import 'workspace_document.dart';
 
@@ -10,6 +11,12 @@ import 'workspace_document.dart';
 /// A part of [WorkspaceRepository] (#2597): that interface is the sum of
 /// these, so no caller changes.
 abstract class WorkspaceIdentityRepository {
+  /// #3713 -- the settings of a workspace file as one change (`import_workspace_settings_v1`, 1181): the locale, the
+  /// payment instructions, the features and the journey of its profile are written together, or a refused part
+  /// (thrown as the server refused it) leaves all of them as they were. False on a server from before it, where the
+  /// app writes them one after the other.
+  Future<bool> importSettingsWhole(String workspaceId, ImportedSettings settings);
+
   /// Owner-only (workspaces_update RLS): change the workspace locale —
   /// country, currency and time zone (#153). Currency defaults from the
   /// country in the UI but any ISO 4217 override is persisted verbatim.
@@ -147,4 +154,17 @@ typedef AccountingJournalsRefusal = ({
   String problem,
   String role,
   bool notAllowed,
+});
+
+/// #3713 -- what a workspace file brings to its settings: the locale, the payment instructions, the features and, when
+/// it carries one, the profile of its setup journey, saved against the version read ([expectedVersion]).
+typedef ImportedSettings = ({
+  String countryCode,
+  String currencyCode,
+  String timezone,
+  PaymentInstructions paymentInstructions,
+  Map<String, bool> flags,
+  SetupProfile? profile,
+  int? expectedVersion,
+  String requestId,
 });

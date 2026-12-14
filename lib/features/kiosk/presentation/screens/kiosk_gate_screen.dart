@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/kiosk_mode.dart';
 
@@ -20,7 +20,7 @@ class KioskGateScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
       // #4618 -- before the kiosk starts, the way back to the business
-      appBar: AppBar(leading: PageBackButton.fallback(context)),
+      appBar: untitledPageBar(context),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

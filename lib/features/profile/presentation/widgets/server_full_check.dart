@@ -42,8 +42,11 @@ class _ServerFullCheckState extends ConsumerState<ServerFullCheck> {
       key: const ValueKey('backend-full-check'),
       leading: const Icon(Icons.health_and_safety_outlined),
       title: Text(l10n.backendFullCheckTitle),
-      childrenPadding: const EdgeInsets.fromLTRB(
-          AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+      childrenPadding: const EdgeInsets.only(
+        left: AppSpacing.md,
+        right: AppSpacing.md,
+        bottom: AppSpacing.md,
+      ),
       children: [
         Text(l10n.backendFullCheckHint),
         const SizedBox(height: AppSpacing.sm),

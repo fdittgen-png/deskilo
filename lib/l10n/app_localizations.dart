@@ -16842,7 +16842,7 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
   ///
   /// In en, this message translates to:
-  /// **'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.'**
+  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.'**
   String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
@@ -16878,13 +16878,13 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Board {id}, firmware {firmware}: connected through this computer'**
+  /// **'Board {id}, firmware {firmware}: connected through this device'**
   String devicesUsbBoard(String id, String firmware);
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Connect through this computer'**
+  /// **'Connect through this device'**
   String get devicesUsbConnect;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
@@ -16896,14 +16896,26 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.'**
+  /// **'A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.'**
   String get devicesUsbHint;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'No board is plugged into this computer.'**
+  /// **'No board is plugged into this device.'**
   String get devicesUsbNone;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.'**
+  String get devicesUsbOutdated;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This device was not allowed to use this USB port. Connect again and allow it when Android asks.'**
+  String get devicesUsbRefused;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
@@ -16914,13 +16926,13 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Boards on this computer'**
+  /// **'Boards on this device'**
   String get devicesUsbTitle;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Connected through this computer. Waiting for the board to say which it is.'**
+  /// **'Connected through this device. Waiting for the board to say which it is.'**
   String get devicesUsbWaiting;
 
   /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
@@ -20589,6 +20601,12 @@ abstract class AppLocalizations {
   /// **'A session you booked was called off'**
   String get eventSessionCalledOff;
 
+  /// #3635 events feed: who reported a late check-in to which class (the person it is for follows)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} reports a late check-in to {service}'**
+  String eventSessionLateCheckInLine(String actor, String service);
+
   /// #3636 the account entry: a session the person booked moved with its people (its new time follows)
   ///
   /// In en, this message translates to:
@@ -20900,6 +20918,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session called off'**
   String get eventTypeSessionCalledOff;
+
+  /// #3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts
+  ///
+  /// In en, this message translates to:
+  /// **'Late check-in to a class'**
+  String get eventTypeSessionLateCheckIn;
 
   /// #3636 the type of an account entry: a booked session moved
   ///
@@ -55374,6 +55398,24 @@ abstract class AppLocalizations {
   /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
   String get refusalSessionDepositUnsupported;
 
+  /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
+  ///
+  /// In en, this message translates to:
+  /// **'An engagement ends after it starts'**
+  String get refusalSessionEngagementDates;
+
+  /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'An employee is linked to a member, a contractor or a supplied practitioner to a supplier'**
+  String get refusalSessionEngagementLink;
+
+  /// #4352 practitioner engagements: the server refused two engagements of one kind at once
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner already has an engagement of this kind on those dates'**
+  String get refusalSessionEngagementOverlap;
+
   /// #3631 a refusal of the timetable: refusalSessionEntryChanged
   ///
   /// In en, this message translates to:
@@ -55409,6 +55451,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This entry has no session on that day.'**
   String get refusalSessionNotARecurrence;
+
+  /// #4352 practitioner engagements: the server refused a member of another business
+  ///
+  /// In en, this message translates to:
+  /// **'This person is not an employee of this business'**
+  String get refusalSessionNotAnEmployee;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -55458,6 +55506,12 @@ abstract class AppLocalizations {
   /// **'The room is already taken at that time.'**
   String get refusalSessionRoomTaken;
 
+  /// #4804 (1179) the server refused an entry with more places than its room holds
+  ///
+  /// In en, this message translates to:
+  /// **'The room holds fewer people than the class\'s places.'**
+  String get refusalSessionRoomTooSmall;
+
   /// #3635 refusal DKO14 badge_unknown
   ///
   /// In en, this message translates to:
@@ -55488,6 +55542,12 @@ abstract class AppLocalizations {
   /// **'This person has no booked place in this session.'**
   String get refusalSessionRosterNotBooked;
 
+  /// #3635 refusal DKO14 not_closed
+  ///
+  /// In en, this message translates to:
+  /// **'The attendance of this class is still open: check the person in instead.'**
+  String get refusalSessionRosterNotClosed;
+
   /// #3635 refusal DKO14 not_from_me
   ///
   /// In en, this message translates to:
@@ -55500,11 +55560,23 @@ abstract class AppLocalizations {
   /// **'This place is not held, so nobody can check in to it.'**
   String get refusalSessionRosterNotHeld;
 
+  /// #3635 refusal DKO14 not_no_show
+  ///
+  /// In en, this message translates to:
+  /// **'Only a person marked as not come can be reported as checked in late.'**
+  String get refusalSessionRosterNotNoShow;
+
   /// #3635 refusal DKO14 any other reason
   ///
   /// In en, this message translates to:
   /// **'The roster refused this. Nothing was changed.'**
   String get refusalSessionRosterRefused;
+
+  /// #3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused
+  ///
+  /// In en, this message translates to:
+  /// **'This late check-in was already reviewed.'**
+  String get refusalSessionRosterReviewed;
 
   /// #3635 refusal DKO14 span
   ///
@@ -55577,6 +55649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This subscription changed since you opened it: reload it and try again.'**
   String get refusalSessionSubscriptionMoved;
+
+  /// #4352 practitioner engagements: the server refused a supplier of another business
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier belongs to another business'**
+  String get refusalSessionSupplierElsewhere;
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
@@ -61102,6 +61180,132 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #4352 practitioner engagements: the button that adds an engagement
+  ///
+  /// In en, this message translates to:
+  /// **'Add an engagement'**
+  String get sessionEngagementAdd;
+
+  /// #4352 practitioner engagements: the chip that opens the member an employee is
+  ///
+  /// In en, this message translates to:
+  /// **'Also an employee'**
+  String get sessionEngagementAlsoEmployee;
+
+  /// #4352 practitioner engagements: the chip that opens the supplier a contractor is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a supplier'**
+  String get sessionEngagementAlsoSupplier;
+
+  /// #4352 practitioner engagements: the button that ends an engagement today
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get sessionEngagementEnd;
+
+  /// #4352 practitioner engagements: an engagement the sheet ends on save
+  ///
+  /// In en, this message translates to:
+  /// **'ends {until}'**
+  String sessionEngagementEnds(String until);
+
+  /// #4352 practitioner engagements: the label of the first day
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get sessionEngagementFrom;
+
+  /// #4352 practitioner engagements: an engagement with an end
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {until}'**
+  String sessionEngagementFromTo(String from, String until);
+
+  /// #4352 practitioner engagements: the label of the kind
+  ///
+  /// In en, this message translates to:
+  /// **'How they work here'**
+  String get sessionEngagementKind;
+
+  /// #4352 practitioner engagements: the kind: an independent contractor
+  ///
+  /// In en, this message translates to:
+  /// **'Independent contractor'**
+  String get sessionEngagementKindContractor;
+
+  /// #4352 practitioner engagements: the kind: an employee
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get sessionEngagementKindEmployee;
+
+  /// #4352 practitioner engagements: the kind: the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get sessionEngagementKindOwner;
+
+  /// #4352 practitioner engagements: the kind: supplied by another business
+  ///
+  /// In en, this message translates to:
+  /// **'Supplied by another business'**
+  String get sessionEngagementKindSupplied;
+
+  /// #4352 practitioner engagements: an engagement added without its member or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who it is linked to'**
+  String get sessionEngagementLinkMissing;
+
+  /// #4352 practitioner engagements: the label of the member an employee is
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get sessionEngagementMember;
+
+  /// #4352 practitioner engagements: why a contractor or a supplied practitioner cannot be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Purchases, which is off in this business'**
+  String get sessionEngagementNeedsPurchases;
+
+  /// #4352 practitioner engagements: the title of the dialog that adds an engagement
+  ///
+  /// In en, this message translates to:
+  /// **'New engagement'**
+  String get sessionEngagementNew;
+
+  /// #4352 practitioner engagements: a practitioner with no stated engagement
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get sessionEngagementNotStated;
+
+  /// #4352 practitioner engagements: an engagement added over another of the same kind
+  ///
+  /// In en, this message translates to:
+  /// **'It meets another engagement of the same kind'**
+  String get sessionEngagementOverlap;
+
+  /// #4352 practitioner engagements: an engagement that goes on
+  ///
+  /// In en, this message translates to:
+  /// **'since {from}'**
+  String sessionEngagementSince(String from);
+
+  /// #4352 practitioner engagements: what the engagements say
+  ///
+  /// In en, this message translates to:
+  /// **'How this person works for the business. Several can run at once, each with its dates.'**
+  String get sessionEngagementsHint;
+
+  /// #4352 practitioner engagements: the heading of the engagements on a practitioner's sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Engagements'**
+  String get sessionEngagementsTitle;
+
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
@@ -61198,6 +61402,12 @@ abstract class AppLocalizations {
   /// **'The end comes after the start.'**
   String get sessionHoursEndNotAfterStart;
 
+  /// #4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'
+  ///
+  /// In en, this message translates to:
+  /// **'midnight'**
+  String get sessionHoursEndOfDay;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd
   ///
   /// In en, this message translates to:
@@ -61251,6 +61461,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To {time}'**
   String sessionHoursTo(String time);
+
+  /// #4804 a practitioner's hours: the box that makes a span end at midnight
+  ///
+  /// In en, this message translates to:
+  /// **'Until the end of the day'**
+  String get sessionHoursUntilEndOfDay;
 
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday
   ///
@@ -62025,6 +62241,12 @@ abstract class AppLocalizations {
   /// **'That did not work. Nothing was changed.'**
   String get sessionRosterFailed;
 
+  /// #3635 the roster: a late check-in was sent to the validators
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review: {person}\'s late check-in. Nothing changes until it is accepted.'**
+  String sessionRosterLateSent(String person);
+
   /// #3635 the roster: the answer of a command did not arrive
   ///
   /// In en, this message translates to:
@@ -62072,6 +62294,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous day'**
   String get sessionRosterPreviousDay;
+
+  /// #3635 the roster of a closed class: ask that a person marked as not come counts as checked in
+  ///
+  /// In en, this message translates to:
+  /// **'Report a late check-in'**
+  String get sessionRosterReportLate;
 
   /// #3635 the roster: send a command again
   ///
@@ -62211,6 +62439,12 @@ abstract class AppLocalizations {
   /// **'Places'**
   String get sessionTimetableCapacity;
 
+  /// #4804 the timetable: more places than the chosen room holds
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.'**
+  String sessionTimetableCapacityAboveRoom(int capacity);
+
   /// #3631 the timetable: sessionTimetableCapacityRange
   ///
   /// In en, this message translates to:
@@ -62300,6 +62534,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No service is offered as a class yet: choose how one is offered in its sheet.'**
   String get sessionTimetableNoClasses;
+
+  /// #4804 the timetable: no practitioner gives the chosen class
+  ///
+  /// In en, this message translates to:
+  /// **'No practitioner gives this class yet: add it to a practitioner\'s services first.'**
+  String get sessionTimetableNoPractitionerGives;
+
+  /// #4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)
+  ///
+  /// In en, this message translates to:
+  /// **'This time is outside {name}\'s weekly hours.'**
+  String sessionTimetableOutsideHours(String name);
 
   /// #3631 the timetable: sessionTimetablePlaces
   ///
@@ -62396,6 +62642,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one more'**
+  String get settingChoiceStockRepeatedScanAddOne;
+
+  /// #5061 stock settings: the choice of a code scanned again that asks the quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the quantity'**
+  String get settingChoiceStockRepeatedScanAskQuantity;
 
   /// #2484 settings: Snackbar.
   ///
@@ -78852,6 +79110,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takings by tender'**
   String get tillDayByTender;
+
+  /// #4961 the day report: a session a manager closed while a device held offline sales of it not sent; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Closed anyway by a manager: {count, plural, one{1 sale} other{{count} sales}}, {amount} in cash, were still waiting on a device and are not in the expected cash.'**
+  String tillDayClosedWithUnsent(int count, String amount);
+
+  /// #4961 the day report: a session a manager closed while the device could not read its offline sales
+  ///
+  /// In en, this message translates to:
+  /// **'Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.'**
+  String get tillDayClosedWithUnsentUnknown;
 
   /// #4367 till sessions: the cash drawer
   ///

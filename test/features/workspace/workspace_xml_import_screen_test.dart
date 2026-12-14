@@ -19,6 +19,7 @@ import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_import.dart';
 import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
 import 'package:deskilo/features/workspace/providers/workspace_import_providers.dart';
@@ -200,6 +201,18 @@ XFile xmlFile(String content) => XFile.fromData(
       name: 'deskilo-imported-space.xml',
     );
 
+/// #3713 -- a server that writes an import's settings whole: it records the one change it was sent.
+class _WholeImport extends FakeWorkspaceRepository {
+  _WholeImport() : super.withWorkspace();
+  final List<ImportedSettings> imports = [];
+
+  @override
+  Future<bool> importSettingsWhole(String workspaceId, ImportedSettings settings) async {
+    imports.add(settings);
+    return true;
+  }
+}
+
 Future<void> pumpWorkspaceSettings(
   WidgetTester tester, {
   required FilePicker picker,
@@ -377,6 +390,34 @@ void main() {
     expect(journey.version, 2, reason: 'one save, against version 1');
     expect(journey.answers, const SetupAnswers(issueInvoices: true));
     expect(journey.levels, {SetupProcess.money: 'invoices'});
+  });
+
+  testWidgets('#3713 -- on a server that writes them whole, the settings, the features and the profile go as one '
+      'change, and nothing is written apart', (tester) async {
+    final local = FakeLocalSetupRepository();
+    final workspace = _WholeImport();
+    final xml = importableXml().replaceFirst(
+      '</deskilo-workspace>',
+      '  <setup>\n    <profile>\n      <answer question="issue_invoices" value="true"/>\n    </profile>\n  </setup>\n'
+          '</deskilo-workspace>',
+    );
+    await pumpWorkspaceSettings(
+      tester,
+      picker: (_) async => xmlFile(xml),
+      importRepository: RecordingImportRepository(),
+      workspaceRepository: workspace,
+      floorPlan: CountingFloorPlanRepository()..seedSmallPlan(),
+      localSetup: local,
+    );
+    await tapImportTile(tester);
+    await confirmImport(tester);
+
+    expect(find.text('Workspace imported.'), findsOneWidget);
+    final sent = workspace.imports.single;
+    expect((sent.countryCode, sent.currencyCode, sent.timezone), ('FR', 'EUR', 'Europe/Paris'));
+    expect(sent.profile?.answers, const SetupAnswers(issueInvoices: true));
+    expect(await local.setupJourney('ws-1'), isNull, reason: 'the journey went with the settings, not saved apart');
+    expect(workspace.flagWrites, isEmpty, reason: 'no feature written apart');
   });
 
   testWidgets('cancelling the preview applies nothing', (tester) async {

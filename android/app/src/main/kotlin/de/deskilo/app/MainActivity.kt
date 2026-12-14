@@ -1,6 +1,8 @@
 package de.deskilo.app
 
 import android.content.ContentValues
+import android.content.Intent
+import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -15,6 +17,9 @@ class MainActivity : FlutterActivity() {
     // the pause before Flutter does, so the cover is in the last frame.
     private val switcherCover = SwitcherCover(this)
 
+    // #4906 — a board on this device's USB port, relayed to the business.
+    private val usbSerial = UsbSerialHost(this)
+
     override fun onPause() {
         switcherCover.onPause()
         super.onPause()
@@ -25,9 +30,21 @@ class MainActivity : FlutterActivity() {
         super.onResume()
     }
 
+    // A board plugged in opens the app (device_filter.xml): the port list is sent again.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == UsbManager.ACTION_USB_DEVICE_ATTACHED) usbSerial.refresh()
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        usbSerial.detach()
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         switcherCover.attach(flutterEngine.dartExecutor.binaryMessenger)
+        usbSerial.attach(flutterEngine.dartExecutor.binaryMessenger)
         // Kiosk pinning: while kiosk mode is confirmed the app pins
         // itself (screen pinning / lock task) so the pad cannot leave
         // it — home, recents and notifications are blocked by the

@@ -185,11 +185,10 @@ class _ProcessOverviewState extends State<ProcessOverview> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            0,
-            AppSpacing.md,
-            AppSpacing.xs,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            right: AppSpacing.md,
+            bottom: AppSpacing.xs,
           ),
           child: TextField(
             key: const ValueKey('process-search'),

@@ -7,7 +7,9 @@
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
 // #4690 -- DKO15: the room's place is booked then. #3636 (1167) -- DKO06 booked_move_removed; DKO01
-// booked_unknown.
+// booked_unknown. #4804 (1179) -- DKO01 room_too_small: more places than the room holds. #4352 -- DKO01 a practitioner's
+// engagement: a member or a supplier of another business, two of one kind at once, one without its link, one ending
+// before it starts.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
@@ -86,11 +88,15 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.badgeUnknown => l10n.refusalSessionRosterBadgeUnknown,
   SessionRosterRefusal.noBooking => l10n.refusalSessionRosterNoBooking,
   SessionRosterRefusal.span => l10n.refusalSessionRosterSpan,
+  SessionRosterRefusal.reviewed => l10n.refusalSessionRosterReviewed,
+  SessionRosterRefusal.notNoShow => l10n.refusalSessionRosterNotNoShow,
+  SessionRosterRefusal.notClosed => l10n.refusalSessionRosterNotClosed,
   SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _roomRequired => l10n.refusalSessionRoomRequired,
+  _roomTooSmall => l10n.refusalSessionRoomTooSmall,
   _appointmentCapacity => l10n.refusalSessionAppointmentCapacity,
   _practitionerService => l10n.refusalSessionPractitionerService,
   _serviceNotOffered => l10n.refusalSessionServiceNotOffered,
@@ -103,6 +109,11 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _closedDay => l10n.refusalSessionClosedDay,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
+  _memberNotEmployee => l10n.refusalSessionNotAnEmployee,
+  _supplierElsewhere => l10n.refusalSessionSupplierElsewhere,
+  _engagementOverlap => l10n.refusalSessionEngagementOverlap,
+  _engagementLink => l10n.refusalSessionEngagementLink,
+  _engagementDates => l10n.refusalSessionEngagementDates,
   _ => l10n.refusalSessionRule,
 };
 
@@ -112,6 +123,7 @@ String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(
 // the details 1065 raises, as the server writes them
 const _roomTaken = 'room_taken';
 const _roomRequired = 'room_required';
+const _roomTooSmall = 'room_too_small'; // #4804 (1179): more places than the room holds
 const _appointmentCapacity = 'appointment_capacity';
 const _practitionerService = 'practitioner_service';
 const _serviceNotOffered = 'service_not_offered';
@@ -138,3 +150,9 @@ const _alreadyCopied = 'already_copied';
 // #3636 -- and 1167: what becomes of a booked class
 const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';
+// #4352 -- and 1184: a practitioner's engagement refused, the detail naming why
+const _memberNotEmployee = 'member_not_employee';
+const _supplierElsewhere = 'supplier_elsewhere';
+const _engagementOverlap = 'engagement_overlap';
+const _engagementLink = 'engagement_link';
+const _engagementDates = 'engagement_dates';

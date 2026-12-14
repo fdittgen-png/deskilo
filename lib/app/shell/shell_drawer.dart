@@ -246,11 +246,13 @@ class ShellDrawer extends ConsumerWidget {
         onHouse: (house) => unawaited(enterSpace(context, ref, house)),
       );
     }
-    // A group, then its second levels: each open as the table says.
-    Widget group(NavGroup g) => DrawerGroup(
+    // A group, then its second levels: each open as the table says. A
+    // module folds beside the others ([folds]): one open at a time.
+    Widget group(NavGroup g, [ModuleFold Function(NavGroup, {required bool keep})? folds]) => DrawerGroup(
       group: g,
       tile: tile,
       expanded: g.opensAt(active),
+      fold: folds?.call(g, keep: g.opensAt(active)),
       after: [for (final s in g.sub) if (!s.isEmpty) group(s)],
     );
 
@@ -282,20 +284,22 @@ class ShellDrawer extends ConsumerWidget {
                 child: SingleChildScrollView(
                   key: const ValueKey('drawer-list'),
                   padding: AppSpacing.smH,
-                  child: Column(
+                  child: ModuleFolds(
+                    builder: (context, fold) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final e in navigation) tile(e),
                       if (!groups.first.isEmpty) ...[
                         const Divider(),
-                        group(groups.first),
+                        group(groups.first, fold),
                       ],
                       if (administration.isNotEmpty) const Divider(),
                       // Each group hides itself when empty (shell_nav_groups.dart).
-                      for (final g in groups.skip(1)) group(g),
+                      for (final g in groups.skip(1)) group(g, fold),
                       const Divider(),
                       for (final e in account) tile(e),
                     ],
+                  ),
                   ),
                 ),
               ),

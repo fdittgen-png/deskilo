@@ -86,8 +86,11 @@ Future<void> showValidationTrailSheet(
       showDragHandle: true,
       builder: (_) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md, 0, AppSpacing.md, AppSpacing.lg),
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            right: AppSpacing.md,
+            bottom: AppSpacing.lg,
+          ),
           child: EventValidationTrail(
             key: ValueKey('note-ref-trail-$eventId'),
             eventId: eventId,

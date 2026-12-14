@@ -37,7 +37,7 @@ String stockItemHome(
 /// What is on hand of [row], with its unit.
 String stockItemOnHand(BuildContext context, StockRegistryRow row) => context
     .l10n
-    .stockQuantityWithUnit(appFormatOf(context).quantity(row.onHand), row.unit);
+    .stockQuantityWithUnit(appFormatOf(context).shownQuantity(row.onHand), row.unit);
 
 /// The facts line of [row]: its price (when it has one), what is on hand and its home place.
 String _facts(BuildContext context, StockRegistryRow row, String separator) => [

@@ -5,6 +5,8 @@
 // sale once and the next customer starts clean; a refused one takes nothing, says so and leaves the basket to be paid
 // another way; a lost answer is never asked again: the sale waits in the counter's book and the till only offers the
 // next customer.
+// #4958 -- the keys read the stock again once the sale is made: not on the card's request, not on a refusal, not while
+// an answer is lost.
 import 'package:deskilo/app/routes/till_route.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
@@ -23,15 +25,23 @@ import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
 
+/// #4958 -- how many times the till read the stock of its keys.
+var _stockReads = 0;
+
 Future<DemoTill> _open(WidgetTester tester, Size size) async {
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
   final config = DemoStockConfigCommands('ws-1');
+  _stockReads = 0;
   await pumpApp(
     tester,
     const TillRoute(),
     size: size,
     overrides: [
       ...standardTestOverrides(),
+      tillStockProvider.overrideWith((ref, workspaceId) async {
+        _stockReads++;
+        return const {};
+      }),
       stockQueriesProvider.overrideWithValue(DemoStockQueries(DemoStockLedger('ws-1', config))),
       tillPortProvider.overrideWithValue(till),
       tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()),
@@ -75,6 +85,24 @@ void main() {
         expect(find.byKey(const ValueKey('till-card-refused')), findsOneWidget);
         expect(find.byKey(const ValueKey('till-card-unknown')), findsOneWidget);
         expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the keys read the stock again when the card is accepted, not on its request nor on a refusal', (tester) async {
+        await _askCard(tester, size);
+        final asked = _stockReads;
+        await _tap(tester, 'till-card-refused');
+        expect(_stockReads, asked, reason: 'a refused card sold nothing');
+        await _tap(tester, 'till-pay-card');
+        expect(_stockReads, asked, reason: 'asking the terminal moves no stock');
+        await _tap(tester, 'till-card-accepted');
+        expect(_stockReads, asked + 1, reason: 'the accepted sale took its goods: the keys read the stock once more');
+      });
+
+      testWidgets('a lost answer reads no stock until the sale is confirmed', (tester) async {
+        await _askCard(tester, size);
+        final asked = _stockReads;
+        await _tap(tester, 'till-card-unknown');
+        expect(_stockReads, asked);
       });
 
       testWidgets('an accepted card makes the sale once, and the next customer starts clean', (tester) async {

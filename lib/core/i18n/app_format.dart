@@ -148,6 +148,18 @@ class AppFormat {
     return unit == null || unit.isEmpty ? signed : '$signed $unit';
   }
 
+  /// #4812 -- a quantity as a page SHOWS it: rounded half away from zero to at most [shownDecimals] decimals (a third of
+  /// a litre reads 0.333 l, never 0.333333 l), in the member's format. Display only: what is stored, posted, printed on a
+  /// document or prefilled in a field stays exact ([quantity]).
+  String shownQuantity(ExactQuantity value, {String? unit}) {
+    final step = BigInt.from(10).pow(6 - shownDecimals);
+    final magnitude = (value.micro.abs() + step ~/ BigInt.two) ~/ step * step;
+    return quantity(ExactQuantity.fromMicro(value.micro.isNegative ? -magnitude : magnitude), unit: unit);
+  }
+
+  /// #4812 -- how many decimals a shown quantity keeps: a gram of a kilogram, a millilitre of a litre.
+  static const int shownDecimals = 3;
+
   /// #4818 -- a quantity stored as canonical text (`0.35`) in the member's format (`0,35` in de_DE), with [unit] after
   /// it; a text that is not a quantity is shown as it is, never dropped.
   String quantityText(String text, {String? unit}) {

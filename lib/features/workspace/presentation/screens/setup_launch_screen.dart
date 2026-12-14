@@ -129,7 +129,11 @@ class _LaunchBody extends ConsumerWidget {
             children: [
               for (final g in review.groups) ...[
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+                  padding: const EdgeInsetsDirectional.only(
+                    start: AppSpacing.md,
+                    top: AppSpacing.md,
+                    end: AppSpacing.md,
+                  ),
                   child: Semantics(
                     header: true,
                     child: Text(

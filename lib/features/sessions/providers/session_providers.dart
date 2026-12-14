@@ -9,10 +9,12 @@ import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
+import '../data/supabase_practitioner_engagements.dart';
 import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
+import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
@@ -20,6 +22,7 @@ import '../domain/session_timetable.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
+export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
@@ -29,6 +32,7 @@ export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 export '../domain/appointments.dart'; // #3637: the Demo's appointments answer the same port
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
+export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
@@ -73,6 +77,18 @@ final sessionRoomClashesProvider =
 final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
 );
+
+/// #4352 -- where a practitioner's engagements are read. The Demo overrides it.
+final practitionerEngagementReaderProvider = Provider<PractitionerEngagementReader>(
+  (ref) => SupabasePractitionerEngagements(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The engagements of a practitioner, read again whenever the practitioners are (a save reads both).
+final practitionerEngagementsProvider = FutureProvider.autoDispose
+    .family<List<PractitionerEngagement>, ({String workspaceId, String practitionerId})>((ref, key) async {
+  await ref.watch(sessionPractitionersProvider(key.workspaceId).future);
+  return ref.watch(practitionerEngagementReaderProvider).engagements(key.workspaceId, key.practitionerId);
+});
 
 /// What the editors of rooms and practitioners do.
 final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(

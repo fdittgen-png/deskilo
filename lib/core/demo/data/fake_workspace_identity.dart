@@ -16,6 +16,10 @@ import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceIdentity on FakeWorkspaceState
     implements WorkspaceIdentityRepository {
+  /// #3713 -- the Demo keeps the import's steps one after the other: it answers as a server from before 1181.
+  @override
+  Future<bool> importSettingsWhole(String workspaceId, ImportedSettings settings) async => false;
+
   @override
   Future<void> updateWorkspaceLocale(
     String workspaceId, {

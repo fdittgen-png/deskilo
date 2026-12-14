@@ -10750,7 +10750,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Computer auf Über diesen Computer verbinden. Verbinden Sie es dann hier wie jedes Terminal.';
+      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Gerät auf Über dieses Gerät verbinden. Verbinden Sie es dann hier wie jedes Terminal.';
 
   @override
   String get devicePairingWithdraw => 'Code zurückziehen';
@@ -10770,11 +10770,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminal $id, Firmware $firmware: über diesen Computer verbunden';
+    return 'Terminal $id, Firmware $firmware: über dieses Gerät verbunden';
   }
 
   @override
-  String get devicesUsbConnect => 'Über diesen Computer verbinden';
+  String get devicesUsbConnect => 'Über dieses Gerät verbinden';
 
   @override
   String get devicesUsbFailed =>
@@ -10782,21 +10782,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.';
+      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, das Telefon oder das Tablet, an das es angeschlossen ist, solange diese App dort geöffnet bleibt.';
 
   @override
   String get devicesUsbNone =>
-      'An diesem Computer ist kein Terminal angeschlossen.';
+      'An diesem Gerät ist kein Terminal angeschlossen.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.';
 
   @override
   String get devicesUsbStop => 'Beenden';
 
   @override
-  String get devicesUsbTitle => 'Terminals an diesem Computer';
+  String get devicesUsbTitle => 'Terminals an diesem Gerät';
 
   @override
   String get devicesUsbWaiting =>
-      'Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
+      'Über dieses Gerät verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
 
   @override
   String get diagnosticsErrorsTab => 'Fehler';
@@ -13152,6 +13160,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor meldet ein verspätetes Einchecken in $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
 
@@ -13336,6 +13349,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionLateCheckIn =>
+      'Verspätetes Einchecken in einen Kurs';
 
   @override
   String get eventTypeSessionMoved => 'Einheit verlegt';
@@ -35161,6 +35178,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.';
 
   @override
+  String get refusalSessionEngagementDates =>
+      'Ein Tätigkeitsverhältnis endet nach seinem Beginn';
+
+  @override
+  String get refusalSessionEngagementLink =>
+      'Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten';
+
+  @override
+  String get refusalSessionEngagementOverlap =>
+      'Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art';
+
+  @override
   String get refusalSessionEntryChanged =>
       'Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.';
 
@@ -35183,6 +35212,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionNotARecurrence =>
       'Dieser Eintrag hat an diesem Tag keine Sitzung.';
+
+  @override
+  String get refusalSessionNotAnEmployee =>
+      'Diese Person ist nicht bei diesem Betrieb angestellt';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -35217,6 +35250,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Raum ist zu dieser Zeit schon belegt.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'Der Raum fasst weniger Personen, als der Kurs Plätze hat.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown =>
       'Dieser Ausweis ist nicht bekannt.';
 
@@ -35237,6 +35274,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person hat in dieser Sitzung keinen gebuchten Platz.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Die Anwesenheit dieses Kurses ist noch offen: Checken Sie die Person stattdessen ein.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Das Einchecken über die App ist für diese Sitzung nicht geöffnet.';
 
@@ -35245,8 +35286,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Platz ist nicht reserviert, deshalb kann niemand darauf einchecken.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Nur eine als nicht erschienen markierte Person kann als verspätet eingecheckt gemeldet werden.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Dieses verspätete Einchecken wurde bereits geprüft.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -35295,6 +35344,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionSubscriptionMoved =>
       'Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.';
+
+  @override
+  String get refusalSessionSupplierElsewhere =>
+      'Dieser Lieferant gehört zu einem anderen Betrieb';
 
   @override
   String get refusalStockConfig =>
@@ -38797,6 +38850,80 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Sie haben einen Platz';
 
   @override
+  String get sessionEngagementAdd => 'Tätigkeitsverhältnis hinzufügen';
+
+  @override
+  String get sessionEngagementAlsoEmployee => 'Auch angestellt';
+
+  @override
+  String get sessionEngagementAlsoSupplier => 'Auch Lieferant';
+
+  @override
+  String get sessionEngagementEnd => 'Beenden';
+
+  @override
+  String sessionEngagementEnds(String until) {
+    return 'endet am $until';
+  }
+
+  @override
+  String get sessionEngagementFrom => 'Ab';
+
+  @override
+  String sessionEngagementFromTo(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
+  String get sessionEngagementKind => 'Wie die Person hier arbeitet';
+
+  @override
+  String get sessionEngagementKindContractor => 'Freiberuflich';
+
+  @override
+  String get sessionEngagementKindEmployee => 'Angestellt';
+
+  @override
+  String get sessionEngagementKindOwner => 'Inhaber';
+
+  @override
+  String get sessionEngagementKindSupplied =>
+      'Von einem anderen Betrieb gestellt';
+
+  @override
+  String get sessionEngagementLinkMissing =>
+      'Wählen Sie, mit wem es verknüpft ist';
+
+  @override
+  String get sessionEngagementMember => 'Mitglied';
+
+  @override
+  String get sessionEngagementNeedsPurchases =>
+      'Braucht den Einkauf, der in diesem Betrieb aus ist';
+
+  @override
+  String get sessionEngagementNew => 'Neues Tätigkeitsverhältnis';
+
+  @override
+  String get sessionEngagementNotStated => 'Nicht angegeben';
+
+  @override
+  String get sessionEngagementOverlap =>
+      'Es überschneidet sich mit einem anderen derselben Art';
+
+  @override
+  String sessionEngagementSince(String from) {
+    return 'seit $from';
+  }
+
+  @override
+  String get sessionEngagementsHint =>
+      'Wie diese Person für den Betrieb arbeitet. Mehrere können gleichzeitig laufen, jedes mit seinen Daten.';
+
+  @override
+  String get sessionEngagementsTitle => 'Tätigkeitsverhältnisse';
+
+  @override
   String sessionHeldEnded(String date) {
     return 'Abgelaufen am $date';
   }
@@ -38877,6 +39004,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'Das Ende liegt nach dem Beginn.';
 
   @override
+  String get sessionHoursEndOfDay => 'Mitternacht';
+
+  @override
   String get sessionHoursExceptionAdd => 'Ausnahme hinzufügen';
 
   @override
@@ -38907,6 +39037,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'Bis $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Bis zum Ende des Tages';
 
   @override
   String get sessionHoursWeekday => 'Tag';
@@ -39473,6 +39606,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat nicht funktioniert. Es wurde nichts geändert.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Zur Prüfung gesendet: das verspätete Einchecken von $person. Bis zur Annahme ändert sich nichts.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.';
 
@@ -39499,6 +39637,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Vorheriger Tag';
+
+  @override
+  String get sessionRosterReportLate => 'Verspätetes Einchecken melden';
 
   @override
   String get sessionRosterSendAgain => 'Erneut senden';
@@ -39592,6 +39733,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionTimetableCapacity => 'Plätze';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'Der Raum fasst $capacity Personen',
+      one: 'Der Raum fasst 1 Person',
+    );
+    return '$_temp0: nicht mehr Plätze als das.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Plätze von 1 bis $max.';
   }
@@ -39650,6 +39802,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Noch keine Leistung wird als Kurs angeboten: Wählen Sie es in ihrem Blatt.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Noch keine Fachkraft gibt diesen Kurs: Fügen Sie ihn zuerst den Leistungen einer Fachkraft hinzu.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Diese Zeit liegt außerhalb der Wochenzeiten von $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -39741,6 +39902,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Von $min bis $max Wochen.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity => 'Die Menge erfragen';
 
   @override
   String get settingCouldNotSave =>
@@ -49975,6 +50142,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Einnahmen nach Zahlungsart';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verkäufe',
+      one: '1 Verkauf',
+    );
+    return 'Von einer Leitung trotzdem geschlossen: $_temp0, $amount in bar, warteten noch auf einem Gerät und fehlen im erwarteten Bargeldbestand.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Von einer Leitung trotzdem geschlossen: Das Gerät konnte seine Offline-Verkäufe nicht lesen, daher kann offline verkauftes Bargeld im erwarteten Bestand fehlen.';
 
   @override
   String tillDayCorrections(String amount) {

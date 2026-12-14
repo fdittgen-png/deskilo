@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the Demo's sessions (demo_session_seed.dart) say about the rest of the Demo, in no type of the sessions' own:
+// #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
+// Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
+// independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
+// times a refusal names. And, in the sessions' own type, the one date of Studio Brighton's timetable that moves.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+
+import '../../../features/sessions/domain/session_change_set.dart' show DateChange, DateMoved;
+import '../data/demo_money.dart' show demoStudioYogaFlowId;
+import 'demo_session_seed.dart'
+    show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
+
+/// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
+/// class keeps that date as it was, and the planner names it after Publish (1131).
+Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
+  'demo-timetable-yoga-thursday': {
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.thursday + DateTime.daysPerWeek),
+  },
+};
+
+/// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:
+/// who gives them with their hours, a room, the weekly timetable and the passes it sells.
+Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) => {
+  'session_practitioners': (demoSessionPractitioners[workspaceId] ?? const []).any(
+    (p) => !p.retired && p.hours.isNotEmpty,
+  ),
+  'session_rooms': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired),
+  // #4690 a class room that is a place of the floor plan: Studio Lumière is the Studio office
+  'shared_room': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired && r.place != null),
+  'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
+  'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
+};
+
+/// #4352 -- the member Dalia is in Studio Brighton, whom her engagement as an employee names.
+const demoStudioDaliaMemberId = 'brighton-teacher-dalia';
+
+/// #4352 -- the supplier Emil's own studio is, whom his engagement as an independent contractor names.
+const demoStudioEmilSupplier = Supplier(
+  id: 'demo-studio-supplier-emil',
+  number: '1',
+  name: 'Emil Brandt Pilates',
+  contact: 'Emil Brandt',
+  city: 'Hove',
+);
+
+/// The Demo roster's class started this long ago; its first person arrived this much before it.
+const demoRosterUnderWay = Duration(minutes: 30);
+const demoRosterArrivedEarly = Duration(minutes: 5);
+/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
+const demoRosterClosedAgo = Duration(hours: 3);
+
+/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
+DateTime _studioMovedFriday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
+
+/// What becomes of single dates of the Demo's timetable, by entry: Studio Brighton's Friday class of next week runs on the
+/// Saturday at 10:00.
+Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
+  final friday = _studioMovedFriday(today);
+  return {
+    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
+      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
+    },
+  };
+}
+
+/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
+const demoNextFreeCount = 5;

@@ -9,6 +9,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/text/collation.dart';
 import '../domain/session_resources.dart';
+import 'in_memory_practitioner_engagements.dart';
 
 class InMemorySessionResources implements SessionResourceRepository {
   /// [offered] says whether a service of a business is offered as a session (what the server reads on `services`); [rooms]
@@ -18,6 +19,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     Map<String, List<SessionRoom>> rooms = const {},
     Map<String, List<SessionPractitioner>> practitioners = const {},
     this.clashes,
+    this.engagements,
   }) : _rooms = {for (final e in rooms.entries) e.key: [...e.value]},
        _practitioners = {for (final e in practitioners.entries) e.key: [...e.value]};
 
@@ -25,6 +27,9 @@ class InMemorySessionResources implements SessionResourceRepository {
 
   /// #4719 -- the bookings that meet a room's classes (the server reads them over its bookings and classes); none when null.
   final List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes;
+
+  /// #4352 -- where the practitioners' engagements are kept; the save applies the sheet's changes there, whole or not at all.
+  final InMemoryPractitionerEngagements? engagements;
   final Map<String, List<SessionRoom>> _rooms;
   final Map<String, List<SessionPractitioner>> _practitioners;
   int _next = 0;
@@ -108,8 +113,11 @@ class InMemorySessionResources implements SessionResourceRepository {
     final at = id == null ? -1 : all.indexWhere((p) => p.id == id);
     final before = at >= 0 ? all[at] : null;
     if (before != null && expectedRevision != null && before.revision != expectedRevision) throw _changed('practitioner_changed');
+    final savedId = id ?? '$workspaceId-practitioner-${_next++}';
+    // #4352 -- refused before anything is kept, as the server's one transaction
+    engagements?.apply(workspaceId, savedId, draft.engagements);
     final saved = SessionPractitioner(
-      id: id ?? '$workspaceId-practitioner-${_next++}',
+      id: savedId,
       displayName: name,
       publicLines: draft.publicLines.trim(),
       // what the page shows changed: the consent is withdrawn (1065)

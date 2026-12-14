@@ -1,0 +1,9 @@
+{
+  "eventTypeSessionLateCheckIn": "Registro tardío en una clase",
+  "eventSessionLateCheckInLine": "{actor} comunica un registro tardío en {service}",
+  "sessionRosterReportLate": "Comunicar un registro tardío",
+  "sessionRosterLateSent": "Enviado para revisión: el registro tardío de {person}. Nada cambia hasta que se acepte.",
+  "refusalSessionRosterReviewed": "Este registro tardío ya se revisó.",
+  "refusalSessionRosterNotNoShow": "Solo una persona marcada como no presentada puede comunicarse como registrada tarde.",
+  "refusalSessionRosterNotClosed": "La asistencia de esta clase sigue abierta: registra a la persona directamente."
+}

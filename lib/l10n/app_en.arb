@@ -14108,7 +14108,7 @@
   "@devicePairingTypeHelper": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.",
+  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.",
   "@devicePairingUsbHost": {
     "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
   },
@@ -14132,7 +14132,7 @@
   "@devicesColStatus": {
     "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
   },
-  "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this computer",
+  "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this device",
   "@devicesUsbBoard": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB",
     "placeholders": {
@@ -14144,7 +14144,7 @@
       }
     }
   },
-  "devicesUsbConnect": "Connect through this computer",
+  "devicesUsbConnect": "Connect through this device",
   "@devicesUsbConnect": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
@@ -14152,23 +14152,31 @@
   "@devicesUsbFailed": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
-  "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.",
+  "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.",
   "@devicesUsbHint": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
-  "devicesUsbNone": "No board is plugged into this computer.",
+  "devicesUsbNone": "No board is plugged into this device.",
   "@devicesUsbNone": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbOutdated": "This board answers without the USB link: its firmware is older than the link. Update the board's firmware, then connect it again.",
+  "@devicesUsbOutdated": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbRefused": "This device was not allowed to use this USB port. Connect again and allow it when Android asks.",
+  "@devicesUsbRefused": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
   "devicesUsbStop": "Stop",
   "@devicesUsbStop": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
-  "devicesUsbTitle": "Boards on this computer",
+  "devicesUsbTitle": "Boards on this device",
   "@devicesUsbTitle": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
-  "devicesUsbWaiting": "Connected through this computer. Waiting for the board to say which it is.",
+  "devicesUsbWaiting": "Connected through this device. Waiting for the board to say which it is.",
   "@devicesUsbWaiting": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
@@ -17312,6 +17320,18 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
+  "@eventSessionLateCheckInLine": {
+    "description": "#3635 events feed: who reported a late check-in to which class (the person it is for follows)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
   "eventSessionMoved": "A session you booked has moved: your place stays yours",
   "@eventSessionMoved": {
     "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
@@ -17560,6 +17580,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionLateCheckIn": "Late check-in to a class",
+  "@eventTypeSessionLateCheckIn": {
+    "description": "#3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts"
   },
   "eventTypeSessionMoved": "Session moved",
   "@eventTypeSessionMoved": {
@@ -45734,6 +45758,18 @@
   "@refusalSessionDepositUnsupported": {
     "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
   },
+  "refusalSessionEngagementDates": "An engagement ends after it starts",
+  "@refusalSessionEngagementDates": {
+    "description": "#4352 practitioner engagements: the server refused an engagement that ends before it starts"
+  },
+  "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
+  "@refusalSessionEngagementLink": {
+    "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
+  },
+  "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
+  "@refusalSessionEngagementOverlap": {
+    "description": "#4352 practitioner engagements: the server refused two engagements of one kind at once"
+  },
   "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
   "@refusalSessionEntryChanged": {
     "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
@@ -45757,6 +45793,10 @@
   "refusalSessionNotARecurrence": "This entry has no session on that day.",
   "@refusalSessionNotARecurrence": {
     "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
+  },
+  "refusalSessionNotAnEmployee": "This person is not an employee of this business",
+  "@refusalSessionNotAnEmployee": {
+    "description": "#4352 practitioner engagements: the server refused a member of another business"
   },
   "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
   "@refusalSessionNothingToTake": {
@@ -45790,6 +45830,10 @@
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
   },
+  "refusalSessionRoomTooSmall": "The room holds fewer people than the class's places.",
+  "@refusalSessionRoomTooSmall": {
+    "description": "#4804 (1179) the server refused an entry with more places than its room holds"
+  },
   "refusalSessionRosterBadgeUnknown": "This badge is not known.",
   "@refusalSessionRosterBadgeUnknown": {
     "description": "#3635 refusal DKO14 badge_unknown"
@@ -45810,6 +45854,10 @@
   "@refusalSessionRosterNotBooked": {
     "description": "#3635 refusal DKO14 not_booked"
   },
+  "refusalSessionRosterNotClosed": "The attendance of this class is still open: check the person in instead.",
+  "@refusalSessionRosterNotClosed": {
+    "description": "#3635 refusal DKO14 not_closed"
+  },
   "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
   "@refusalSessionRosterNotFromMe": {
     "description": "#3635 refusal DKO14 not_from_me"
@@ -45818,9 +45866,17 @@
   "@refusalSessionRosterNotHeld": {
     "description": "#3635 refusal DKO14 not_held"
   },
+  "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
+  "@refusalSessionRosterNotNoShow": {
+    "description": "#3635 refusal DKO14 not_no_show"
+  },
   "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
   "@refusalSessionRosterRefused": {
     "description": "#3635 refusal DKO14 any other reason"
+  },
+  "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
+  "@refusalSessionRosterReviewed": {
+    "description": "#3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused"
   },
   "refusalSessionRosterSpan": "That period is too long to list: choose a shorter one.",
   "@refusalSessionRosterSpan": {
@@ -45869,6 +45925,10 @@
   "refusalSessionSubscriptionMoved": "This subscription changed since you opened it: reload it and try again.",
   "@refusalSessionSubscriptionMoved": {
     "description": "#3633 a subscription change at a revision that moved (1079)"
+  },
+  "refusalSessionSupplierElsewhere": "This supplier belongs to another business",
+  "@refusalSessionSupplierElsewhere": {
+    "description": "#4352 practitioner engagements: the server refused a supplier of another business"
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {
@@ -50151,6 +50211,108 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionEngagementAdd": "Add an engagement",
+  "@sessionEngagementAdd": {
+    "description": "#4352 practitioner engagements: the button that adds an engagement"
+  },
+  "sessionEngagementAlsoEmployee": "Also an employee",
+  "@sessionEngagementAlsoEmployee": {
+    "description": "#4352 practitioner engagements: the chip that opens the member an employee is"
+  },
+  "sessionEngagementAlsoSupplier": "Also a supplier",
+  "@sessionEngagementAlsoSupplier": {
+    "description": "#4352 practitioner engagements: the chip that opens the supplier a contractor is"
+  },
+  "sessionEngagementEnd": "End",
+  "@sessionEngagementEnd": {
+    "description": "#4352 practitioner engagements: the button that ends an engagement today"
+  },
+  "sessionEngagementEnds": "ends {until}",
+  "@sessionEngagementEnds": {
+    "description": "#4352 practitioner engagements: an engagement the sheet ends on save",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementFrom": "From",
+  "@sessionEngagementFrom": {
+    "description": "#4352 practitioner engagements: the label of the first day"
+  },
+  "sessionEngagementFromTo": "{from} – {until}",
+  "@sessionEngagementFromTo": {
+    "description": "#4352 practitioner engagements: an engagement with an end",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementKind": "How they work here",
+  "@sessionEngagementKind": {
+    "description": "#4352 practitioner engagements: the label of the kind"
+  },
+  "sessionEngagementKindContractor": "Independent contractor",
+  "@sessionEngagementKindContractor": {
+    "description": "#4352 practitioner engagements: the kind: an independent contractor"
+  },
+  "sessionEngagementKindEmployee": "Employee",
+  "@sessionEngagementKindEmployee": {
+    "description": "#4352 practitioner engagements: the kind: an employee"
+  },
+  "sessionEngagementKindOwner": "Owner",
+  "@sessionEngagementKindOwner": {
+    "description": "#4352 practitioner engagements: the kind: the owner"
+  },
+  "sessionEngagementKindSupplied": "Supplied by another business",
+  "@sessionEngagementKindSupplied": {
+    "description": "#4352 practitioner engagements: the kind: supplied by another business"
+  },
+  "sessionEngagementLinkMissing": "Choose who it is linked to",
+  "@sessionEngagementLinkMissing": {
+    "description": "#4352 practitioner engagements: an engagement added without its member or supplier"
+  },
+  "sessionEngagementMember": "Member",
+  "@sessionEngagementMember": {
+    "description": "#4352 practitioner engagements: the label of the member an employee is"
+  },
+  "sessionEngagementNeedsPurchases": "Needs Purchases, which is off in this business",
+  "@sessionEngagementNeedsPurchases": {
+    "description": "#4352 practitioner engagements: why a contractor or a supplied practitioner cannot be chosen"
+  },
+  "sessionEngagementNew": "New engagement",
+  "@sessionEngagementNew": {
+    "description": "#4352 practitioner engagements: the title of the dialog that adds an engagement"
+  },
+  "sessionEngagementNotStated": "Not stated",
+  "@sessionEngagementNotStated": {
+    "description": "#4352 practitioner engagements: a practitioner with no stated engagement"
+  },
+  "sessionEngagementOverlap": "It meets another engagement of the same kind",
+  "@sessionEngagementOverlap": {
+    "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
+  },
+  "sessionEngagementSince": "since {from}",
+  "@sessionEngagementSince": {
+    "description": "#4352 practitioner engagements: an engagement that goes on",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
+  "@sessionEngagementsHint": {
+    "description": "#4352 practitioner engagements: what the engagements say"
+  },
+  "sessionEngagementsTitle": "Engagements",
+  "@sessionEngagementsTitle": {
+    "description": "#4352 practitioner engagements: the heading of the engagements on a practitioner's sheet"
+  },
   "sessionHeldEnded": "Ended on {date}",
   "@sessionHeldEnded": {
     "description": "#3633 what I hold",
@@ -50257,6 +50419,10 @@
   "@sessionHoursEndNotAfterStart": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart"
   },
+  "sessionHoursEndOfDay": "midnight",
+  "@sessionHoursEndOfDay": {
+    "description": "#4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'"
+  },
   "sessionHoursExceptionAdd": "Add an exception",
   "@sessionHoursExceptionAdd": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd"
@@ -50302,6 +50468,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionHoursUntilEndOfDay": "Until the end of the day",
+  "@sessionHoursUntilEndOfDay": {
+    "description": "#4804 a practitioner's hours: the box that makes a span end at midnight"
   },
   "sessionHoursWeekday": "Day",
   "@sessionHoursWeekday": {
@@ -51025,6 +51195,15 @@
   "@sessionRosterFailed": {
     "description": "#3635 the roster: a command failed"
   },
+  "sessionRosterLateSent": "Sent for review: {person}'s late check-in. Nothing changes until it is accepted.",
+  "@sessionRosterLateSent": {
+    "description": "#3635 the roster: a late check-in was sent to the validators",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRosterLost": "The answer did not arrive. Sending it again is safe: nobody is checked in twice.",
   "@sessionRosterLost": {
     "description": "#3635 the roster: the answer of a command did not arrive"
@@ -51061,6 +51240,10 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterReportLate": "Report a late check-in",
+  "@sessionRosterReportLate": {
+    "description": "#3635 the roster of a closed class: ask that a person marked as not come counts as checked in"
   },
   "sessionRosterSendAgain": "Send again",
   "@sessionRosterSendAgain": {
@@ -51189,6 +51372,15 @@
   "@sessionTimetableCapacity": {
     "description": "#3631 the timetable: sessionTimetableCapacity"
   },
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.",
+  "@sessionTimetableCapacityAboveRoom": {
+    "description": "#4804 the timetable: more places than the chosen room holds",
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableCapacityRange": "Places from 1 to {max}.",
   "@sessionTimetableCapacityRange": {
     "description": "#3631 the timetable: sessionTimetableCapacityRange",
@@ -51266,6 +51458,19 @@
   "sessionTimetableNoClasses": "No service is offered as a class yet: choose how one is offered in its sheet.",
   "@sessionTimetableNoClasses": {
     "description": "#3631 the timetable: sessionTimetableNoClasses"
+  },
+  "sessionTimetableNoPractitionerGives": "No practitioner gives this class yet: add it to a practitioner's services first.",
+  "@sessionTimetableNoPractitionerGives": {
+    "description": "#4804 the timetable: no practitioner gives the chosen class"
+  },
+  "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
+  "@sessionTimetableOutsideHours": {
+    "description": "#4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "sessionTimetablePlaces": "{count, plural, one{1 place} other{{count} places}}",
   "@sessionTimetablePlaces": {
@@ -51374,6 +51579,14 @@
         "type": "String"
       }
     }
+  },
+  "settingChoiceStockRepeatedScanAddOne": "Add one more",
+  "@settingChoiceStockRepeatedScanAddOne": {
+    "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
+  },
+  "settingChoiceStockRepeatedScanAskQuantity": "Ask the quantity",
+  "@settingChoiceStockRepeatedScanAskQuantity": {
+    "description": "#5061 stock settings: the choice of a code scanned again that asks the quantity."
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
@@ -64227,6 +64440,22 @@
   "tillDayByTender": "Takings by tender",
   "@tillDayByTender": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDayClosedWithUnsent": "Closed anyway by a manager: {count, plural, one{1 sale} other{{count} sales}}, {amount} in cash, were still waiting on a device and are not in the expected cash.",
+  "@tillDayClosedWithUnsent": {
+    "description": "#4961 the day report: a session a manager closed while a device held offline sales of it not sent; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDayClosedWithUnsentUnknown": "Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.",
+  "@tillDayClosedWithUnsentUnknown": {
+    "description": "#4961 the day report: a session a manager closed while the device could not read its offline sales"
   },
   "tillDayCorrections": "Corrections: {amount}",
   "@tillDayCorrections": {

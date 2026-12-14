@@ -15,6 +15,7 @@
 import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/ui/kit/read_only_chip.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/workspace/domain/access_summary.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
@@ -396,6 +397,6 @@ void main() {
     expect(find.byKey(MemberRolesCard.baseRoleKey), findsOneWidget);
     expect(find.byKey(MemberRolesCard.chipKeyFor('tresorier')), findsOneWidget);
     // The base role is a plain chip: nothing to delete, it is mandatory.
-    expect(tester.widget<Chip>(find.byKey(MemberRolesCard.baseRoleKey)), isA<Chip>());
+    expect(tester.widget(find.byKey(MemberRolesCard.baseRoleKey)), isA<ReadOnlyChip>());
   });
 }

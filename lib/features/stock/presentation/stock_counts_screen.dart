@@ -188,14 +188,14 @@ class _CountView {
     final difference = count.difference;
     final fmt = appFormatOf(context);
     // the quantities in the member's format (1,5 in French), the difference with its sign
-    final sign = difference > ExactQuantity.zero ? '+${fmt.quantity(difference)}' : fmt.quantity(difference);
+    final sign = difference > ExactQuantity.zero ? '+${fmt.shownQuantity(difference)}' : fmt.shownQuantity(difference);
     return Text(
       key: ValueKey('stock-count-${count.countId}'),
       context.l10n.stockCountsLine(
         item?.name ?? count.itemId,
         place == null ? count.locationId : place!.code,
-        fmt.quantity(count.observed, unit: unit),
-        fmt.quantity(count.baseline, unit: unit),
+        fmt.shownQuantity(count.observed, unit: unit),
+        fmt.shownQuantity(count.baseline, unit: unit),
         '$sign $unit',
       ),
     );
@@ -399,7 +399,11 @@ class _CountDraft {
         key: const ValueKey('stock-count-observed'),
         controller: fields['observed'],
         fieldKey: 'observed',
-        label: l10n.stockCountsObserved(chosen?.unit ?? ''),
+        // #5061 -- the unit is named once an item is chosen
+        label: switch (chosen) {
+          final c? => l10n.stockCountsObserved(c.unit),
+          null => l10n.stockCycleLineCounted,
+        },
       ),
       if (reasons.isNotEmpty) ...[
         const FormGap(),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../domain/space_code.dart';
 import '../widgets/reference_open.dart';
 
@@ -57,7 +58,10 @@ class _ReferenceLinkScreenState extends ConsumerState<ReferenceLinkScreen> {
   // spinner here would animate under the sheet for its whole life.
   // #4618 -- under the sheet, a way back, for whoever closes the sheet before it leaves
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(leading: const PageBackButton(key: ValueKey('page-back'))),
+    appBar: untitledPageBar(
+      context,
+      leading: const PageBackButton(key: ValueKey('page-back')),
+    ),
     body: const SizedBox.shrink(),
   );
 }

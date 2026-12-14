@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "Il codice inserito indica solo di quale terminale si tratta. Per collegarlo, scansioni il codice QR sullo schermo del terminale con la fotocamera qui sopra: tenga premuto il tasto BOOT del terminale per 3 secondi per mostrarlo.",
   "devicePairingNeedsFirmware": "Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.",
   "devicePairingNetworkByUsb": "Questo terminale riceve la sua rete Wi-Fi solo tramite il cavo USB: se non è ancora sulla Sua rete, lo colleghi a un computer via USB ed esegua prima lo strumento di configurazione della cassa. Il codice di connessione funziona una volta che il terminale è online.",
-  "devicePairingUsbHost": "Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi Collega tramite questo computer in Terminali su questo computer, in Dispositivi. Poi lo colleghi qui come ogni terminale.",
+  "devicePairingUsbHost": "Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi Collega tramite questo dispositivo in Terminali su questo dispositivo, in Dispositivi. Poi lo colleghi qui come ogni terminale.",
   "devicePairingNotOwner": "Solo il titolare dell'attività collega, approva o rimuove un dispositivo.",
   "devicePairingTillInactive": "Questa cassa non è attiva: ne scelga un'altra.",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
@@ -86,12 +86,14 @@
       }
     }
   },
-  "devicesUsbTitle": "Terminali su questo computer",
-  "devicesUsbHint": "Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer a cui è collegato, finché questa app vi resta aperta.",
-  "devicesUsbNone": "Nessun terminale è collegato a questo computer.",
-  "devicesUsbConnect": "Collega tramite questo computer",
+  "devicesUsbTitle": "Terminali su questo dispositivo",
+  "devicesUsbHint": "Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer, telefono o tablet a cui è collegato, finché questa app vi resta aperta.",
+  "devicesUsbNone": "Nessun terminale è collegato a questo dispositivo.",
+  "devicesUsbConnect": "Collega tramite questo dispositivo",
   "devicesUsbStop": "Interrompi",
-  "devicesUsbWaiting": "Collegato tramite questo computer. In attesa che il terminale dica quale è.",
-  "devicesUsbBoard": "Terminale {id}, firmware {firmware}: collegato tramite questo computer",
-  "devicesUsbFailed": "Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un'altra app che la usa."
+  "devicesUsbWaiting": "Collegato tramite questo dispositivo. In attesa che il terminale dica quale è.",
+  "devicesUsbBoard": "Terminale {id}, firmware {firmware}: collegato tramite questo dispositivo",
+  "devicesUsbFailed": "Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un'altra app che la usa.",
+  "devicesUsbRefused": "Questo dispositivo non è stato autorizzato a usare questa porta USB. Colleghi di nuovo e lo consenta quando Android lo chiede.",
+  "devicesUsbOutdated": "Questo terminale risponde senza il collegamento USB: il suo firmware è precedente al collegamento. Aggiorni il firmware del terminale, poi lo colleghi di nuovo."
 }
