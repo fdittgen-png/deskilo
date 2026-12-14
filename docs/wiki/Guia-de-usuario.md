@@ -1345,7 +1345,7 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 **Conviene saber**
 
-- Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
+- Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
 - El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
@@ -5007,6 +5007,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
+- Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->

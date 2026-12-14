@@ -1,0 +1,9 @@
+{
+  "eventTypeSessionLateCheckIn": "Verspätetes Einchecken in einen Kurs",
+  "eventSessionLateCheckInLine": "{actor} meldet ein verspätetes Einchecken in {service}",
+  "sessionRosterReportLate": "Verspätetes Einchecken melden",
+  "sessionRosterLateSent": "Zur Prüfung gesendet: das verspätete Einchecken von {person}. Bis zur Annahme ändert sich nichts.",
+  "refusalSessionRosterReviewed": "Dieses verspätete Einchecken wurde bereits geprüft.",
+  "refusalSessionRosterNotNoShow": "Nur eine als nicht erschienen markierte Person kann als verspätet eingecheckt gemeldet werden.",
+  "refusalSessionRosterNotClosed": "Die Anwesenheit dieses Kurses ist noch offen: Checken Sie die Person stattdessen ein."
+}
