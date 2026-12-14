@@ -4185,7 +4185,7 @@ routine public.billing_party_links_v1(p_workspace_id uuid) -> jsonb | function |
 routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party jsonb, p_expected_revision integer, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ad0cc335926
 routine public.block_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2c1298a0c4c0
 routine public.book_actor(p_workspace_id uuid, p_owner boolean) -> uuid | function | definer | stable | exec:service_role | body:dfbffead3f5e
-routine public.book_appointment_once(p_workspace_id uuid, p_request_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:95cf0d94cc42
+routine public.book_appointment_once(p_workspace_id uuid, p_request_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6c2cc1607fc6
 routine public.book_chart(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b41fc3441b69
 routine public.book_course_once(p_workspace_id uuid, p_request_id uuid, p_series_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:274bf04ac928
 routine public.book_local_day(p_workspace_id uuid, p_at timestamp with time zone) -> date | function | definer | stable | exec:service_role | body:331853c631d1
@@ -4477,8 +4477,8 @@ routine public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_sourc
 routine public.deploy_entities(p_from uuid, p_to uuid, p_entities text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7ad66808509d
 routine public.deployable_entities() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f7ebbed8fedf
 routine public.deployment_direction(p_from uuid, p_to uuid) -> text | function | definer | stable | exec:service_role | body:cb650fe1e2aa
-routine public.deposit_invoice_supported(p_country text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:ff4989bfb06f
-routine public.deposit_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:faaecd6ce826
+routine public.deposit_invoice_supported(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:72bee3ae27c2
+routine public.deposit_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:7c845ba3ffee
 routine public.desk_room_visible(p_desk uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:b85f418fd5db
 routine public.deskilo_app_floor() -> integer | function | invoker | immutable | exec:anon,authenticated,service_role | body:8b86dbfb3d17
 routine public.deskilo_schema_version() -> integer | function | invoker | stable | exec:anon,authenticated,service_role | body:f2f88751992a
@@ -6123,7 +6123,7 @@ routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
 routine public.tax_reference_revision(p_country text) -> text | function | definer | stable | exec:service_role | body:5294c0e41125
-routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:2ff7bbb42e7a
+routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:1ac4c8b05edb
 routine public.tax_threshold_cents(p_country text, p_key text) -> bigint | function | definer | stable | exec:service_role | body:09b4feea3488
 routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_device kiosk_devices) -> void | function | definer | volatile | exec:service_role | body:e78deb327e4f
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a

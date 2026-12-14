@@ -69,14 +69,14 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
        '', now(), now(), now() from generate_series(1, 4) n;
 -- a studio in France, and one in Germany, where no deposit is invoiced
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
-                               vat_regime, vat_id, legal_id, street, city, postal_code, address) values
+                               vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values
   (pg_temp.u(101), 'Studio Acompte', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "onlinePayments": true, "services": true, "sessions": true, "sessionAppointments": true}',
    '{"member": ["makeReservations"]}', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas',
-   '34120', '4 avenue de Castelnau, 34120 Pézenas'),
+   '34120', '4 avenue de Castelnau, 34120 Pézenas', 'fr'),
   (pg_temp.u(102), 'Studio Anzahlung', 'DE', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionAppointments": true}',
-   '{"member": ["makeReservations"]}', 'not_subject', '', '', 'Hauptstraße 1', 'Leipzig', '04109', 'Hauptstraße 1, 04109 Leipzig');
+   '{"member": ["makeReservations"]}', 'not_subject', '', '', 'Hauptstraße 1', 'Leipzig', '04109', 'Hauptstraße 1, 04109 Leipzig', 'de');
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
@@ -129,10 +129,10 @@ select is(pg_temp.f(pg_temp.run_as(2, pg_temp.book(101, 902, 301, '09:00', 202))
           'Bruno books the 9:00 massage: his place is held');
 select is((select format('%s %s %s %s', s.state, s.offered_price_minor, s.currency, s.hold_until <= now() + interval '30 minutes')
              from public.sessions s where s.id = (pg_temp.dep('09:00', 2)).session_id),
-          'held_for_payment 6000 EUR true', 'the session is held for 30 minutes at most, its price frozen');
+          'held_for_payment 6000 EUR t', 'the session is held for 30 minutes at most, its price frozen');
 select is((select format('%s %s %s %s', i.total_cents, i.lines -> 0 ->> 'label', i.source, m.id = pg_temp.u(202))
              from public.invoices i join public.members m on m.id = i.member_id where i.id = (pg_temp.dep('09:00', 2)).invoice_id),
-          '1500 Acompte : Massage standalone true', 'a quarter of the price is invoiced to Bruno as one line, in French');
+          '1500 Acompte : Massage standalone t', 'a quarter of the price is invoiced to Bruno as one line, in French');
 select is(pg_temp.times(3), '10:30,11:00,11:30,12:00', 'the held time is offered to nobody else');
 select is(pg_temp.f(pg_temp.run_as(2, pg_temp.book(101, 902, 301, '09:00', 202)), 'replayed'), 'true',
           'the same request answers once');
@@ -166,7 +166,7 @@ do $$ begin perform pg_temp.end_hold('10:30', 3); end $$;
 select is(public.session_deposit_holds_tick()::text, '{"holds_lapsed": 1}', 'her hold ends unpaid');
 select is((select format('%s %s', c.total_cents, c.credit_of_invoice_id = (pg_temp.dep('10:30', 3)).invoice_id)
              from public.invoices c where c.id = (pg_temp.dep('10:30', 3)).credit_note_id),
-          '-1500 true', 'her deposit invoice is credited in full: nothing is owed');
+          '-1500 t', 'her deposit invoice is credited in full: nothing is owed');
 select is((select format('%s %s %s', d.state, s.state, b.state) from public.session_deposits d
              join public.sessions s on s.id = d.session_id join public.session_bookings b on b.id = d.booking_id
             where d.id = (pg_temp.dep('10:30', 3)).id),
@@ -188,7 +188,7 @@ do $$ begin
   perform pg_temp.end_hold('10:30', 4);
   perform public.session_deposit_holds_tick();
   perform public.settle_online_payment('stripe', (select order_id from public.payment_intents where request_id = pg_temp.u(906)),
-                                       'cap-3637', 1500);
+                                       'cap-3637', 2500);
 end $$;
 select is((select format('%s %s', l.allocation_mode, l.amount_cents - public.payment_used_cents(l.id))
              from public.ledger_entries l join public.payment_intents p on p.ledger_entry_id = l.id where p.request_id = pg_temp.u(906)),
