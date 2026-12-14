@@ -27,6 +27,7 @@ class MenuChoice<T> {
     this.leading,
     this.checked = false,
     this.dividerBefore = false,
+    this.enabled = true,
     this.onChosen,
   });
 
@@ -46,6 +47,10 @@ class MenuChoice<T> {
   /// A rule above the line: it starts another group (the way back after
   /// the choices).
   final bool dividerBefore;
+
+  /// False draws the line greyed and leaves it unchosen: a heading over the
+  /// lines after it, or an action with nothing to do now.
+  final bool enabled;
 
   /// Run once the menu or the sheet has closed on this line.
   final VoidCallback? onChosen;
@@ -165,10 +170,12 @@ class _OpenMenuState<T> extends State<_OpenMenu<T>> {
           closeOnActivate: false,
           leadingIcon: c.leading,
           trailingIcon: c.checked ? const Icon(Icons.check) : null,
-          onPressed: () {
-            _chosen = c;
-            _controller.close();
-          },
+          onPressed: c.enabled
+              ? () {
+                  _chosen = c;
+                  _controller.close();
+                }
+              : null,
           child: Semantics(
             selected: c.checked,
             child: _menuWords(context, c),
@@ -210,6 +217,7 @@ class _ChoiceLine<T> extends StatelessWidget {
       title: Text(choice.label),
       subtitle: subtitle == null || subtitle.isEmpty ? null : Text(subtitle),
       selected: choice.checked,
+      enabled: choice.enabled,
       trailing: choice.checked ? const Icon(Icons.check) : null,
       onTap: onTap,
     );
@@ -237,4 +245,59 @@ class _ChoiceSheet<T> extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// #4795 -- the control that opens a [showChoiceMenu]: [child] as its face
+/// (a chip, a worded button, a mark), or the [icon] as an icon button, and
+/// under it the [choices] as they are when it is pressed. Choosing a line
+/// answers its value to [onSelected]; a line that only acts runs its
+/// [MenuChoice.onChosen].
+class ChoiceMenuButton<T> extends StatelessWidget {
+  const ChoiceMenuButton({
+    super.key,
+    required this.choices,
+    this.onSelected,
+    this.child,
+    this.icon,
+    this.tooltip,
+    this.enabled = true,
+  });
+
+  /// The lines, read when the menu opens.
+  final List<MenuChoice<T>> Function() choices;
+  final ValueChanged<T>? onSelected;
+
+  /// The face; null draws [icon] (the platform's ⋮ when that is null too).
+  /// [tooltip] names it; "Show menu" when null.
+  final Widget? child;
+  final Widget? icon;
+  final String? tooltip;
+
+  /// False while there is nothing to choose: the face stays, greyed.
+  final bool enabled;
+
+  Future<void> _open(BuildContext context) async {
+    final chosen = await showChoiceMenu<T>(context, choices());
+    if (chosen != null) onSelected?.call(chosen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final press = enabled ? () => _open(context) : null;
+    // Named as a platform menu button is: its tooltip, else "Show menu".
+    final message =
+        tooltip ?? MaterialLocalizations.of(context).showMenuTooltip;
+    final face = child;
+    if (face == null) {
+      return IconButton(
+        tooltip: message,
+        onPressed: press,
+        icon: icon ?? Icon(Icons.adaptive.more),
+      );
+    }
+    return Tooltip(
+      message: message,
+      child: InkWell(onTap: press, child: face),
+    );
+  }
 }

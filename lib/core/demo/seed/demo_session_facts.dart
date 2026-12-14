@@ -4,7 +4,7 @@
 // #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
 // Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
 // independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
-// times a refusal names.
+// times a refusal names; where the reference business's classes are held and its booking deadlines.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
 import 'demo_session_seed.dart'
@@ -53,5 +53,22 @@ const demoRosterClosedAgo = Duration(hours: 3);
 DateTime demoStudioMovedFriday(DateTime today) =>
     DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
 
+/// The Saturday after it, whose morning takes that class.
+DateTime demoStudioMovedSaturday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.saturday + DateTime.daysPerWeek);
+
 /// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
 const demoNextFreeCount = 5;
+
+/// The room a Demo class is held in and the teacher who gives it.
+typedef DemoClassWhere = ({String room, String practitionerId});
+
+const DemoClassWhere demoLumiereClass = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
+const DemoClassWhere demoCabineClass = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
+
+/// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
+const demoSessionCancelHours = 12;
+
+/// #3634 -- minutes before a class a person may check in from the app (the default of
+/// `sessions.self_check_in_minutes`, 1097).
+const demoSelfCheckInMinutes = 15;

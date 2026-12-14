@@ -6,6 +6,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/feature_lifecycle.dart';
 import '../../domain/feature_operation.dart';
 import '../../domain/workspace_feature.dart';
@@ -147,7 +148,7 @@ class FeatureTile extends ConsumerWidget {
     final split = splitFeatureDescription(description);
     final held = (value && inactive) || unavailableNote != null;
     return Padding(
-      padding: EdgeInsets.only(left: child ? AppSpacing.xl : 0),
+      padding: child ? const EdgeInsets.only(left: AppSpacing.xl) : EdgeInsets.zero,
       child: SwitchListTile(
         key: ValueKey('feature-${entry.feature.name}'),
         // #1190 — 102 of these at roughly 230 px each was thirteen
@@ -179,7 +180,7 @@ class FeatureTile extends ConsumerWidget {
             // #1850 — its own line: beside the title it squeezed the
             // name at phone width and at large text.
             Padding(
-              padding: const EdgeInsets.only(bottom: 2),
+              padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
               child: FeatureMaturityBadge(
                 assessment: assessment ?? featureAssessmentOf(entry.feature),
               ),
@@ -196,7 +197,7 @@ class FeatureTile extends ConsumerWidget {
               ),
             for (final note in notes)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
                 child: Text(
                   note,
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -240,7 +241,7 @@ class _MoreAboutState extends State<_MoreAbout> {
       children: [
         if (_open)
           Padding(
-            padding: const EdgeInsets.only(top: 2),
+            padding: const EdgeInsets.only(top: AppSpacing.xxs),
             child: Text(
               widget.text,
               style: theme.textTheme.bodySmall
@@ -256,7 +257,7 @@ class _MoreAboutState extends State<_MoreAbout> {
           child: Padding(
             padding: widget.roomy
                 ? const EdgeInsets.symmetric(vertical: AppSpacing.lg, horizontal: AppSpacing.md)
-                : const EdgeInsets.symmetric(vertical: 2),
+                : const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
             child: Text(
               _open
                   ? (l10n.featureLess)
@@ -283,7 +284,7 @@ class _TierChip extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: KitMetrics.hairline),
       decoration: BoxDecoration(
         color: theme.colorScheme.secondaryContainer,
         borderRadius: AppRadius.smAll,

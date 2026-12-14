@@ -13,6 +13,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
@@ -24,6 +25,7 @@ import '../../money/providers/business_day_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
 import '../domain/appointments.dart';
+import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
 
 class AppointmentBookingScreen extends ConsumerWidget {
@@ -209,6 +211,33 @@ class _PickerState extends ConsumerState<_Picker> {
     );
   }
 
+  /// Booked; or, where the service asks a deposit, held until [SessionBookingAnswer.heldUntil] while its invoice is paid
+  /// from the person's finances (#3637).
+  void _toldBooked(BuildContext context, SessionBookingAnswer answer) {
+    final l10n = context.l10n;
+    final deposit = answer.deposit;
+    final until = answer.heldUntil;
+    if (deposit == null || until == null) {
+      AppSnack.success(context, l10n.appointmentBooked);
+      return;
+    }
+    final format = businessClockFormatOf(context);
+    final router = GoRouter.of(context);
+    AppSnack.success(
+      context,
+      l10n.appointmentHeldForDeposit(
+        format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor),
+        format.time(until),
+        deposit.number,
+      ),
+      action: SnackBarAction(
+        key: const ValueKey('appointment-pay-deposit'),
+        label: l10n.appointmentPayDeposit,
+        onPressed: () => router.push('${Routes.accountActivity}?workspace=${widget.workspaceId}'),
+      ),
+    );
+  }
+
   Future<void> _book(BuildContext context) async {
     final time = _time;
     if (time == null) return;
@@ -224,12 +253,12 @@ class _PickerState extends ConsumerState<_Picker> {
     if (!context.mounted) return;
     ref.invalidate(freeTimesProvider);
     switch (outcome) {
-      case SessionCommandDone():
+      case SessionCommandDone(:final answer):
         _pick(() {});
         ref
           ..invalidate(upcomingSessionsProvider(widget.workspaceId))
           ..invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: widget.memberId)));
-        AppSnack.success(context, l10n.appointmentBooked);
+        _toldBooked(context, answer);
         if (context.canPop()) context.pop();
       case SessionCommandRefused(:final error):
         _pick(() {}, next: nextFreeTimesOf(refusalCodeOf(error).details));

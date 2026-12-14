@@ -5,6 +5,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../invoice_journey.dart';
 import 'invoice_journey_view.dart';
 
@@ -153,10 +154,10 @@ class _Side extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          margin: const EdgeInsets.only(top: 2),
+          margin: const EdgeInsets.only(top: AppSpacing.xxs),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.sm,
-            vertical: 1,
+            vertical: KitMetrics.hairline,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerHighest,

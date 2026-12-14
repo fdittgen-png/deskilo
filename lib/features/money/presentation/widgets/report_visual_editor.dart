@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/invoice_pdf_template.dart';
 import 'report_page_style.dart';
@@ -113,7 +114,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
         borderRadius: const BorderRadius.all(Radius.circular(6)),
         border: Border.all(color: theme.colorScheme.primary),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: AppSpacing.xxs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -167,7 +168,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               tooltip: l10n.reportDesignerInsert,
               onSelected: (kind) => visualInsertBelow(index, kind),
               child: const Padding(
-                padding: EdgeInsets.all(6),
+                padding: EdgeInsets.all(KitMetrics.chipInset),
                 child: Icon(Icons.add, size: 16),
               ),
             ),
@@ -180,17 +181,17 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                 onPressed: visualPickField,
               ),
             if (widget.bandChoices.isNotEmpty)
-              PopupMenuButton<String>(
+              ChoiceMenuButton<String>(
                 key: ValueKey('${widget.bandKey}-moveto-$index'),
                 tooltip: l10n.reportDesignerMoveTo,
                 onSelected: (band) => visualSendTo(index, band),
-                itemBuilder: (context) => [
+                choices: () => [
                   for (final entry in widget.bandChoices.entries)
-                    PopupMenuItem(
+                    MenuChoice(
                       key: ValueKey(
                           '${widget.bandKey}-moveto-$index-${entry.key}'),
                       value: entry.key,
-                      child: Text(entry.value),
+                      label: entry.value,
                     ),
                 ],
                 child: ConstrainedBox(
@@ -199,7 +200,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                     widthFactor: 1,
                     heightFactor: 1,
                     child: Padding(
-                      padding: EdgeInsets.all(6),
+                      padding: EdgeInsets.all(KitMetrics.chipInset),
                       child: Icon(Icons.drive_file_move_outline, size: 16),
                     ),
                   ),
@@ -252,7 +253,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               child: Container(
                 width: ReportPage.widthOf(widget.paper) - ReportPage.margins.horizontal,
                 color: ReportPage.paper,
-                padding: const EdgeInsets.all(2),
+                padding: const EdgeInsets.all(AppSpacing.xxs),
                 child: visualStyledContent(visualLines[index]),
               ),
             ),
@@ -280,7 +281,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
         key: ValueKey('${widget.bandKey}-line-$index'),
         onTap: () => visualSelect(index),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 1),
+          padding: const EdgeInsets.symmetric(vertical: KitMetrics.hairline),
           child: visualStyledContent(line),
         ),
       ),
@@ -327,7 +328,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
       children: [
         Container(
           margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: AppSpacing.xxs),
           color: ReportPage.backdrop,
           child: Text(
             widget.label.toUpperCase(),

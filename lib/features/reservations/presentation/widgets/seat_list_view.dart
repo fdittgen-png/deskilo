@@ -9,6 +9,7 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/seat_state_colors.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -450,7 +451,7 @@ class SeatListView extends ConsumerWidget {
         ),
         if (placeFeedbackShown(ref, PlaceKind.seat))
           Padding(
-            padding: EdgeInsetsDirectional.only(start: 72 + indent, end: AppSpacing.lg),
+            padding: EdgeInsetsDirectional.only(start: KitMetrics.listTextIndent + indent, end: AppSpacing.lg),
             child: Align(alignment: AlignmentDirectional.centerStart,
               child: PlaceFeedbackChip(kind: PlaceKind.seat, id: seat.id,
                 title: seat.name.isEmpty ? place : seat.name)),

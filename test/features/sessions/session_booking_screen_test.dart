@@ -65,7 +65,8 @@ void main() {
   for (final size in const [Size(800, 1400), Size(390, 844)]) {
     testWidgets('at ${size.width.toInt()}: a place is booked, and a full class takes the person on its list', (tester) async {
       final book = await _pump(tester, size: size);
-      expect(find.text('Classes'), findsWidgets);
+      // #4836 -- this person also keeps the studio: the page is named as its row in the studio's group.
+      expect(find.text('Book a class'), findsWidgets);
       await _tap(tester, _key('session-book-demo-session-yoga-3'));
       expect(find.text('Your place is booked.'), findsOneWidget);
       expect(_key('session-cancel-demo-session-yoga-3'), findsOneWidget);

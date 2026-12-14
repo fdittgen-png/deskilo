@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/feature_lifecycle.dart';
@@ -113,7 +115,7 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+    padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: KitMetrics.hairline),
     decoration: BoxDecoration(color: background, borderRadius: AppRadius.smAll),
     child: Text(
       text,
@@ -139,18 +141,17 @@ class FeatureMaturityFilterButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final title = l10n.featureMaturityFilterLabel;
-    return PopupMenuButton<FeatureMaturityFilter>(
+    return ChoiceMenuButton<FeatureMaturityFilter>(
       key: const ValueKey('features-filter-maturity'),
       tooltip: title,
-      initialValue: value,
       onSelected: onChanged,
-      itemBuilder: (_) => [
+      choices: () => [
         for (final f in FeatureMaturityFilter.values)
-          CheckedPopupMenuItem(
+          MenuChoice(
             key: ValueKey('features-maturity-${f.name}'),
             value: f,
             checked: f == value,
-            child: Text(featureMaturityFilterLabel(l10n, f)),
+            label: featureMaturityFilterLabel(l10n, f),
           ),
       ],
       child: ReadOnlyChip(

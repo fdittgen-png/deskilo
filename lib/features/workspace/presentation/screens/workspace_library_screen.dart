@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
@@ -76,26 +77,27 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
               title: l10n.libraryYours,
               templates: mine,
               trailingFor: (t) => canPublish
-                  ? PopupMenuButton<_LibraryAction>(
-                      key: ValueKey('library-menu-${t.key}'),
-                      onSelected: (v) => _menu(context, ref, t, v),
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                            value: _LibraryAction.share,
-                            child: Text(l10n.libraryShare)),
-                        PopupMenuItem(
-                            value: _LibraryAction.private,
-                            child: Text(l10n.libraryVisibilityPrivate)),
-                        PopupMenuItem(
-                            value: _LibraryAction.shared,
-                            child: Text(l10n.libraryVisibilityShared)),
-                        PopupMenuItem(
-                            value: _LibraryAction.public,
-                            child: Text(l10n.libraryVisibilityPublic)),
-                        PopupMenuItem(
-                            value: _LibraryAction.delete,
-                            child: Text(l10n.libraryDelete)),
+                  ? RowMenu(
+                      keyPrefix: 'library-menu-${t.key}',
+                      buttonKey: ValueKey('library-menu-${t.key}'),
+                      expand: false,
+                      actions: [
+                        for (final (action, label) in [
+                          (_LibraryAction.share, l10n.libraryShare),
+                          (_LibraryAction.private, l10n.libraryVisibilityPrivate),
+                          (_LibraryAction.shared, l10n.libraryVisibilityShared),
+                          (_LibraryAction.public, l10n.libraryVisibilityPublic),
+                          (_LibraryAction.delete, l10n.libraryDelete),
+                        ])
+                          RowAction(
+                            id: action.name,
+                            label: label,
+                            destructive: action == _LibraryAction.delete,
+                            // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
+                            onSelected: () => _menu(context, ref, t, action),
+                          ),
                       ],
+                      child: const SizedBox.shrink(),
                     )
                   : null,
             ),

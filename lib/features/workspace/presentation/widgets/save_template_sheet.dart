@@ -9,6 +9,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/publish_template.dart';
@@ -151,7 +152,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
         builder: (context, snap) {
           final publication = snap.data;
           if (publication == null && !snap.hasError) { // #4414 kept: waiting
-            return const SizedBox(height: 200, child: LoadingView());
+            return const SizedBox(height: KitMetrics.loadingSlotSheet, child: LoadingView());
           }
           final groups = publication?.groups ?? const <TemplateGroup>[];
           final chosen = _groups ??= groups.toSet();

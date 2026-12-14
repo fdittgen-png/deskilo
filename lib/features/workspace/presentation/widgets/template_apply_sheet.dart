@@ -10,6 +10,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -188,7 +189,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
           }
           final preview = snap.data;
           if (preview == null) {
-            return const SizedBox(height: 200, child: LoadingView());
+            return const SizedBox(height: KitMetrics.loadingSlotSheet, child: LoadingView());
           }
           final selected = _selected ??= {
             for (final g in preview.groups)
