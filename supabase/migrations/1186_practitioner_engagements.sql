@@ -337,7 +337,7 @@ revoke execute on function public.session_practitioner_engagements_v1(uuid, uuid
 grant execute on function public.session_practitioner_engagements_v1(uuid, uuid) to authenticated;
 
 -- ── every practitioner kept from before: "not stated" ───────────────────
--- BEGIN UPGRADE 1183_practitioner_engagements.sql
+-- BEGIN UPGRADE 1186_practitioner_engagements.sql
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind)
 select p.workspace_id, p.id, 'unstated'
   from public.session_practitioners p
@@ -357,4 +357,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 ('session_practitioner_engagement_members', 'session_practitioner_engagement_members', 'member_id', 'account_members');
 -- END PERSONAL EXPORT ROWS
 
-select public.set_deskilo_schema_version(1183);
+select public.set_deskilo_schema_version(1186);
