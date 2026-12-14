@@ -84,7 +84,19 @@ begin
                                 and (v_service.room_kind is null or lower(btrim(r.kind)) = lower(btrim(v_service.room_kind)))
                                 and not exists (select 1 from public.sessions o
                                                  where o.workspace_id = p_workspace_id and o.room_id = r.id
-                                                   and public.session_state_occupies(o.state) and o.occupied && v_occ))) then
+                                                   and public.session_state_occupies(o.state) and o.occupied && v_occ)
+                                -- a shared room: no booking of its place, or of a place above or below it, meets the range
+                                and (r.place_id is null
+                                     or not exists (select 1 from public.reservations b
+                                                     where b.workspace_id = p_workspace_id
+                                                       and b.status in ('reserved', 'checked_in')
+                                                       and tstzrange(b.starts_at, b.ends_at) && v_occ
+                                                       and public.places_meet(
+                                                             case when b.seat_id is not null then 'seat'
+                                                                  when b.desk_id is not null then 'desk'
+                                                                  when b.office_id is not null then 'office' else 'level' end,
+                                                             coalesce(b.seat_id, b.desk_id, b.office_id, b.level_id),
+                                                             r.place_kind, r.place_id))))) then
             practitioner_id := p.id;
             starts_at := w.instant;
             ends_at := v_end;
