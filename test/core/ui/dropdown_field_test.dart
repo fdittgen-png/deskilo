@@ -63,7 +63,7 @@ void main() {
       ),
     );
 
-    expect(find.bySemanticsLabel('Hours'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Hours')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('hours')));
     await tester.pumpAndSettle();

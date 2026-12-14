@@ -132,9 +132,11 @@ class AvailabilityGranularity extends StatelessWidget {
             AppSpacing.lg,
             AppSpacing.md,
           ),
-          child: AppDropdownField<BookingGranularity>(
+          // The section title above names it; no second label.
+          child: AppCompactDropdown<BookingGranularity>(
             key: const ValueKey('availability-granularity'),
-            label: l10n.availabilityGranularityTitle,
+            expanded: true,
+            semanticLabel: l10n.availabilityGranularityTitle,
             value: granularity,
             items: [
               for (final (value, label) in [

@@ -271,10 +271,10 @@ class _HolidayImportSheetState extends ConsumerState<_HolidayImportSheet> {
                 value: _region,
                 items: [
                   (null, l10n.holidayImportNationwide),
-                  for (final r in regions) (r, holidayRegionName(r)),
+                  // The code beside a region whose name is not the code itself.
+                  for (final r in regions)
+                    (r, holidayRegionName(r) == r ? r : '${holidayRegionName(r)}  $r'),
                 ],
-                // The code under a region whose name is not the code itself.
-                details: (r) => r == null || holidayRegionName(r) == r ? null : r,
                 onChanged: _busy ? null : _setRegion,
               ),
             const SizedBox(height: AppSpacing.sm),

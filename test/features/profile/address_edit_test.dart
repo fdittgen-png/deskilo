@@ -7,6 +7,7 @@
 // the tile reflects the value afterwards.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
+import 'package:deskilo/core/ui/app_text_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -149,8 +150,8 @@ void main() {
     await openForm(tester);
 
     String text(String field) => tester
-        .widget<TextField>(find.byKey(ValueKey('personal-info-$field')))
-        .controller!
+        .widget<AppTextField>(find.byKey(ValueKey('personal-info-$field')))
+        .controller
         .text;
     expect(text('first-name'), 'Anne');
     expect(text('last-name'), 'Dupont');
