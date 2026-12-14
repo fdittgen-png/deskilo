@@ -5,7 +5,8 @@
 //   DKL17                 the journal, its keys and its totals are kept as written;
 //   DKL01 `adapter_off`   under the French register obligation the till does nothing
 //                         with the journal off: it says where to turn it on;
-//   DKL14 `journal_off`, `unsigned`, `period`  a month or year that cannot be closed.
+//   DKL14 `journal_off`, `unsigned`, `period`, `day_open`, `months_open`, `year_overlap`  a month or year that cannot
+//                         be closed (#4929: its days, its months, a fiscal year overlapping one closed).
 // Any other reason of DKL01 or DKL14 keeps the counter's own words.
 import 'dart:convert';
 
@@ -31,6 +32,9 @@ String? _tillJournalWords(AppLocalizations l10n, String code, String? details) {
       detail?.intOrNull('entries') ?? 0,
     ),
     (DkCode.dkl14, 'period') => l10n.tillJournalPeriodInvalid,
+    (DkCode.dkl14, 'day_open') => l10n.tillJournalDayOpen(detail?.intOrNull('sessions') ?? 0),
+    (DkCode.dkl14, 'months_open') => l10n.tillJournalMonthsOpen(detail?.intOrNull('months') ?? 0),
+    (DkCode.dkl14, 'year_overlap') => l10n.tillJournalYearOverlap,
     _ => null,
   };
 }

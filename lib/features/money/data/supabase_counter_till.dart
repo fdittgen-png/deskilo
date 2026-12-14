@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async' show unawaited;
+
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,6 +11,8 @@ import '../domain/counter_book.dart' show CounterBookTender;
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_basket.dart' show tillLineIdsFor;
+import '../domain/till_sale_cancel.dart';
+import 'tse_lifecycle.dart';
 
 /// #4366 -- `counter_readiness_v1`, `counter_receipt_draft_v1` and `counter_receipt_finalize_v1` behind the port; #4185 the
 /// card authorization asked of the terminal and its answer (`counter_tender_request_v1`, `counter_tender_resolve_v1`).
@@ -19,7 +23,7 @@ const String counterReceiptsTable = 'counter_receipts';
 /// #4369 -- the edge function that signs a German sale, or a correction (#4611), at the business's TSE.
 const String tseFunction = 'counter-tse-de';
 
-class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
+class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort, TillSaleCancelPort {
   SupabaseCounterTill(this._client, {this.release});
 
   final SupabaseClient _client;
@@ -116,16 +120,36 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
         sellerId: row['finalized_by_member_id'] as String?);
   }
 
+  /// #4931 -- a German sale's transaction follows the basket: the draft that starts or changes it names it, and it is
+  /// synced at the TSE without holding up the till. A basket waiting for its payment's outcome has the payment cancelled
+  /// at the TSE once, and the draft is sent once more: still refused, that refusal is the answer.
   @override
-  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async =>
-      TillDraft.fromJson(await _call('counter_receipt_draft_v1', {
-        'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_receipt_id': receiptId,
-        'p_expected_revision': expectedRevision,
-        // #4955 -- each line under an id of this call, which the answer names back
-        'p_body': {'lines': _withIds(lines, tillLineIdsFor(requestId, lines.length)), ...header.toJson()},
-      }));
+  Future<TillDraft> draft(String workspaceId, {required String requestId, required List<TillLine> lines, String? receiptId, int? expectedRevision, TillDraftHeader header = const TillDraftHeader()}) async {
+    final params = {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_receipt_id': receiptId,
+      'p_expected_revision': expectedRevision,
+      // #4955 -- each line under an id of this call, which the answer names back
+      'p_body': {'lines': _withIds(lines, tillLineIdsFor(requestId, lines.length)), ...header.toJson()},
+    };
+    Object? out;
+    try {
+      out = await _call('counter_receipt_draft_v1', params);
+    } on Object catch (e, st) {
+      if (receiptId == null || !isTsePaying(e)) Error.throwWithStackTrace(e, st);
+      await askTseLifecycle(_client, workspaceId, receiptId, TseLifecycleAction.cancel);
+      out = await _call('counter_receipt_draft_v1', params);
+    }
+    final started = tseSyncOf(out);
+    if (started != null) unawaited(askTseLifecycle(_client, workspaceId, started, TseLifecycleAction.sync));
+    return TillDraft.fromJson(out);
+  }
+
+  /// #4931 -- the basket emptied: the sale's TSE transaction is cancelled with that reason.
+  @override
+  Future<void> emptied(String workspaceId, String receiptId) =>
+      askTseLifecycle(_client, workspaceId, receiptId, TseLifecycleAction.emptied);
 
   static List<Map<String, Object?>> _withIds(List<TillLine> lines, List<String>? ids) => [
     for (var i = 0; i < lines.length; i++) {...lines[i].toJson(), 'line_id': ?ids?[i]},

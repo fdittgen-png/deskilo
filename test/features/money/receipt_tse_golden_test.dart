@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4369 -- a German till receipt, from its frozen document to its printed bytes, byte-identical to its golden: the
+// business, the issue date and time, each line with its quantity, the amount, the tax by rate and the payment, and the
+// TSE block as the TSE returned it (AEAO zu § 146a Nr. 2.4.4: transaction number, start and end, signature counter and
+// value, the serial numbers of the TSE and of the till) with the DSFinV-K QR code (Nr. 2.4.5); and the same sale during
+// an outage (Nr. 1.14.2): the failure and the start of the outage, no transaction number, no QR code. The receipt is
+// the one printed from the frozen document (the receipt view, its share and every copy: counterReceiptPrint, German
+// words), encoded at 80 mm. Regenerate a golden only when the receipt is MEANT to change:
+// `--dart-define=WRITE_GOLDEN=true`, and say so.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref;
+import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/features/money/domain/counter_book.dart' show CounterBookTender;
+import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
+import 'package:deskilo/features/money/domain/escpos_receipt.dart';
+import 'package:deskilo/features/money/presentation/till_web_print.dart';
+import 'package:deskilo/l10n/app_localizations_de.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+const _write = bool.fromEnvironment('WRITE_GOLDEN');
+final _de = AppLocalizationsDe();
+const _format = AppFormat(locale: 'de', currencyCode: 'EUR', clock: ClockPref.h24);
+
+/// The block the finalize freezes for a signed sale (counter_tse_block), the values as the TSE returned them.
+const _signed = <String, Object?>{
+  'state': 'signed',
+  'tx_id': '00000000-0000-4000-8000-000000000501',
+  'number': 4711,
+  'time_start': '2026-12-03T14:13:20+00:00',
+  'time_end': '2026-12-03T14:13:22+00:00',
+  'signature': 'MEUCIQDx3B0qk8r7oGfhyAjmGvwm1o/2Nq9QzMCXQGp6zN7pPgIgTnVyIGVpbiBUZXN0',
+  'signature_counter': 1021,
+  'algorithm': 'ecdsa-plain-SHA256',
+  'public_key': 'cHVibGlj',
+  'tss_serial_number': 'a1b2c3d4e5f60718293a4b5c6d7e8f90',
+  'client_serial_number': 'deskilo-till-1',
+  'qr_code_data': 'V0;deskilo-till-1;Kassenbeleg-V1;Beleg^3.57_0.00_0.00_0.00_0.00^3.57:Bar;4711;1021;'
+      '2026-12-03T14:13:20.000Z;2026-12-03T14:13:22.000Z;ecdsa-plain-SHA256;unixTime;'
+      'MEUCIQDx3B0qk8r7oGfhyAjmGvwm1o/2Nq9QzMCXQGp6zN7pPgIgTnVyIGVpbiBUZXN0;cHVibGlj',
+  'start_recorded_at': '2026-12-03T14:12:58+00:00',
+};
+
+/// The same sale during an outage: the failure, and when its outage started (#4932).
+const _outage = <String, Object?>{
+  'state': 'failed',
+  'tx_id': '00000000-0000-4000-8000-000000000502',
+  'failure': 'unreachable',
+  'outage_started_at': '2026-12-03T13:05:00+00:00',
+  'start_recorded_at': '2026-12-03T14:12:58+00:00',
+};
+
+Map<String, Object?> _line(String label, String gross, String net, String tax) => {
+  'kind': 'goods',
+  'label': label,
+  'quantity': 1,
+  'vat_percent': 19,
+  'commercial': {
+    'version': 1,
+    'quantity': '1',
+    'unit': {'label': 'Stück'},
+    'amounts': {'currency': 'EUR', 'net_minor': net, 'tax_minor': tax, 'gross_minor': gross},
+  },
+};
+
+Map<String, Object?> _frozen(Map<String, Object?> tse) => {
+  'version': 1,
+  'number': 'K-00042',
+  'currency': 'EUR',
+  'price_basis': 'gross',
+  'issued_at': '2026-12-03T14:13:22Z',
+  'lines': [_line('Brot', '238', '200', '38'), _line('Brötchen', '119', '100', '19')],
+  'totals': {'net_minor': '300', 'tax_minor': '57', 'gross_minor': '357', 'currency': 'EUR'},
+  'tax_breakdown': const <Object?>[],
+  'operation': {'country': 'DE', 'operation': 'issue_receipt', 'regime': 'register_required', 'adapter': 'fiskaly_sign_de_v2'},
+  'tse': tse,
+};
+
+Uint8List _roll(Map<String, Object?> tse) {
+  final doc = CounterReceiptDocument.decode(_frozen(tse), paid: const [
+    CounterBookTender(id: 't1', part: 1, kind: 'cash', amountMinor: 357, state: 'accepted', cashGivenMinor: 500, changeMinor: 143),
+  ]);
+  final print = counterReceiptPrint(_de, _format, doc, business: 'Bäckerei Sonnenschein, Hauptstraße 1, 04109 Leipzig', copy: 1);
+  return encodeReceipt(print, const EscposProfile());
+}
+
+String _hex(Uint8List bytes) {
+  final b = StringBuffer();
+  for (var i = 0; i < bytes.length; i += 16) {
+    b.writeln(bytes.sublist(i, i + 16 > bytes.length ? bytes.length : i + 16).map((x) => x.toRadixString(16).padLeft(2, '0')).join(' '));
+  }
+  return b.toString();
+}
+
+void _golden(String name, Uint8List bytes) {
+  final file = File('test/features/money/goldens/$name.hex');
+  if (_write) file.writeAsStringSync(_hex(bytes));
+  expect(_hex(bytes), file.readAsStringSync(), reason: '$name changed: the receipt is not byte-identical to its golden');
+}
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('de');
+    WorkspaceTime.install('Europe/Berlin');
+  });
+  tearDownAll(WorkspaceTime.reset);
+
+  test('a signed German receipt carries every TSE value as returned, and its QR code: byte-identical', () {
+    final bytes = _roll(_signed);
+    final text = latin1.decode(bytes, allowInvalid: true);
+    for (final value in [
+      'TSE-Transaktion: 4711',
+      'Start: 2026-12-03T14:13:20+00:00',
+      'Ende: 2026-12-03T14:13:22+00:00',
+      'Signaturz',
+      'a1b2c3d4e5f60718293a4b5c6d7e8f90',
+      'deskilo-till-1',
+      'Brot',
+      _signed['qr_code_data']! as String,
+    ]) {
+      expect(text, contains(value), reason: value);
+    }
+    _golden('receipt_escpos_80_tse_de', bytes);
+  });
+
+  test('the same sale during an outage: the failure and its start, no number and no QR code: byte-identical', () {
+    final bytes = _roll(_outage);
+    final text = latin1.decode(bytes, allowInvalid: true);
+    expect(text, isNot(contains('TSE-Transaktion')));
+    expect(text, isNot(contains('V0;')));
+    expect(text, contains(_de.tillTseFailed.substring(0, 6)));
+    _golden('receipt_escpos_80_tse_de_outage', bytes);
+  });
+}

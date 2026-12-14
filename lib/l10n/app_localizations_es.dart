@@ -34974,6 +34974,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta factura no es de esta empresa. No se ha cobrado nada.';
 
   @override
+  String get refusalCounterKept =>
+      'Esto queda tal como se registró y ahora no se puede cambiar.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.';
 
@@ -40141,6 +40145,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que declara sobre las normas fiscales de una venta en mostrador: ninguna significa que no se aplica ninguna obligación fiscal de caja a su negocio (su propia declaración, anotada en cada ticket); caja obligatoria significa que sí se aplica. Solo se emite un ticket donde la operación de su país está soportada en el caso que declara.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'El diario de caja cierra un ejercicio de doce meses desde el primer día de este mes (1 = enero), nombrado por el año en que empieza. Un cambio se aplica desde el próximo ejercicio aún no cerrado: un ejercicio que se solape con uno ya cerrado se rechaza.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Un cajero puede reordenar las teclas de una caja en su propio dispositivo sin cambiar el diseño publicado.';
 
@@ -40758,6 +40766,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Normas fiscales de las ventas en mostrador';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Mes en que empieza el ejercicio';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -50970,8 +50982,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillJournalClosesTitle => 'Periodos cerrados';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions sesiones de caja de este mes siguen abiertas o aún no están en un cierre diario. Ciérrelas a ellas y sus días primero.',
+      one: 'Una sesión de caja de este mes sigue abierta o aún no está en un cierre diario. Ciérrela a ella y su día primero.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'No es una prueba fiscal: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Prueba fiscal: completa. El cierre está firmado y declara exactamente este periodo, sus asientos y sus totales, y cada asiento está firmado con una clave que la empresa publica.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'una firma no se sostiene con las claves que publica la empresa.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'los asientos o los totales no son el periodo que declara el cierre firmado.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'el cierre no declara los límites de su periodo (un cierre anterior a que se declararan).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'el propio archivo no se sostiene.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'un asiento o el cierre aún espera su firma.';
+
+  @override
   String get tillJournalKept =>
       'El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months meses de este ejercicio aún no están cerrados. Cierre primero cada mes.',
+      one: 'Un mes de este ejercicio aún no está cerrado. Cierre primero cada mes.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'Aún no hay ningún mes ni año cerrado.';
@@ -51007,6 +51072,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Espera su firma';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Este ejercicio se solaparía con uno ya cerrado. Un nuevo inicio del ejercicio se aplica desde el próximo ejercicio aún no cerrado.';
 
   @override
   String tillKeyInStock(String quantity) {

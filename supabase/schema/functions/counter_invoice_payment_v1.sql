@@ -41,11 +41,7 @@ begin
   -- the country first: nothing is numbered and nothing is taken where it is not supported
   v_op := public.counter_require_operation(p_workspace_id, 'settle_invoice');
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
-  -- a journalled business writes no payment receipt the journal would count as a sale (#5017)
-  if public.feature_effective(p_workspace_id, 'counterIscaFr') then
-    perform public.refuse('DKL01', jsonb_build_object('reason', 'journal', 'operation', 'settle_invoice'),
-      'a journalled till takes no payment of an invoice yet');
-  end if;
+  -- a journalled business writes the payment as an entry of its own kind, outside the sales totals
   v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
   select * into v_inv from public.invoices i where i.id = p_invoice_id for update;
   if v_inv.id is null or v_inv.workspace_id <> p_workspace_id then

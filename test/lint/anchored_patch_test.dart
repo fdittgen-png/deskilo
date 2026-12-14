@@ -29,7 +29,7 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // #4932: 1183 restates counter_readiness_v1 and counter_require_operation from their snapshots
+  // #4932: 1185 restates counter_readiness_v1 and counter_require_operation from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry 1072's patch (the adapter switch,
   // counter_adapter_on); against those bodies the change is the mandatory operations and the commissioning (readiness) and
   // the commissioning check for issuing a receipt and settling an invoice (the gate). pgTAP 777 runs both.

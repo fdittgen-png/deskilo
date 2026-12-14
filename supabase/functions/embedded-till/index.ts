@@ -7,6 +7,7 @@ import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guard } from "../_shared/serve.ts";
 import { budget, handle, type RestCall, type Verified } from "./handler.ts";
+import type { TseCall } from "./tse.ts";
 
 const url = readEnv(KEYS.supabaseUrl)!;
 const anonKey = readEnv(KEYS.supabaseAnonKey) ?? "";
@@ -53,6 +54,17 @@ const rest: RestCall = async (fn, body, bearer) => {
   return { status: res.status, bytes: new Uint8Array(await res.arrayBuffer()) };
 };
 
+/** #4931 -- the German TSE function called as the cashier: its answer is read by the database's next call, not here. */
+const tse: TseCall = async (body, bearer) => {
+  const res = await fetch(`${url}/functions/v1/counter-tse-de`, {
+    method: "POST",
+    headers: { apikey: anonKey, authorization: `Bearer ${bearer}`, "content-type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30000),
+  });
+  await res.body?.cancel();
+};
+
 Deno.serve(guard("embedded-till", (req) =>
   handle(req, {
     rpc: (fn, args) => supabase.rpc(fn, args),
@@ -60,5 +72,6 @@ Deno.serve(guard("embedded-till", (req) =>
     verify,
     tokenKey: key,
     rest,
+    tse,
   })
 ));

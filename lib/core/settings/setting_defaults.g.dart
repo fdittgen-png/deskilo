@@ -80,6 +80,8 @@ abstract final class SettingDefaults {
   static const String counterDocumentChannel = 'share';
   /// `counter.fiscal_obligation`
   static const String counterFiscalObligation = 'register_required';
+  /// `counter.fiscal_year_start_month`
+  static const int counterFiscalYearStartMonth = 1;
   /// `counter.layout_cashier_reorder`
   static const bool counterLayoutCashierReorder = false;
   /// `counter.layout_max_cells`

@@ -24,6 +24,9 @@ const String tillJournalGenesis =
 enum TillJournalKind {
   receipt('receipt'),
   correction('correction'),
+
+  /// A till payment of an invoice: chained like every entry, never a sale.
+  payment('payment'),
   duplicata('duplicata'),
   tillOpened('till_opened'),
   tillClosed('till_closed'),
@@ -62,6 +65,8 @@ class TillJournalEntry {
     required this.hash,
     this.signature = '',
     this.signatureAlgo = 0,
+    this.keyId = '',
+    this.proof = false,
   });
 
   /// One line of an archive's `journal.jsonl`. A field of another type than the format's is a shape error.
@@ -76,6 +81,8 @@ class TillJournalEntry {
       hash: r.stringOr('hash'),
       signature: r.stringOr('signature'),
       signatureAlgo: r.intOrNull('signature_algo') ?? 0,
+      keyId: r.stringOr('key_id'),
+      proof: r.boolOr('proof', fallback: false),
     );
   }
 
@@ -92,6 +99,13 @@ class TillJournalEntry {
   final String signature;
   final int signatureAlgo;
 
+  /// The key that made [signature]; empty when unsigned or in an archive of the first format.
+  final String keyId;
+
+  /// An entry of the close's stream written after the period ended and before its close: it keeps the chain whole to
+  /// the close and never counts in the period's amounts.
+  final bool proof;
+
   Map<String, Object?> toJson() => {
     'stream': stream,
     'position': position,
@@ -101,6 +115,8 @@ class TillJournalEntry {
     'hash': hash,
     'signature': signature,
     'signature_algo': signatureAlgo,
+    'key_id': keyId,
+    'proof': proof,
   };
 }
 
