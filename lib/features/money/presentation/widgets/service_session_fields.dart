@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/rate_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -32,7 +33,8 @@ class ServiceSessionDraft extends ChangeNotifier {
       roomKind = TextEditingController(text: held.roomKind),
       bufferBefore = TextEditingController(text: held.appointment.bufferBefore?.toString() ?? ''),
       bufferAfter = TextEditingController(text: held.appointment.bufferAfter?.toString() ?? ''),
-      step = TextEditingController(text: held.appointment.step?.toString() ?? '');
+      step = TextEditingController(text: held.appointment.step?.toString() ?? ''),
+      deposit = TextEditingController(text: held.appointment.depositPercent?.toString() ?? '');
 
   final ServiceSessionFacts _held;
   final TextEditingController capacity;
@@ -43,6 +45,9 @@ class ServiceSessionDraft extends ChangeNotifier {
   final TextEditingController bufferBefore;
   final TextEditingController bufferAfter;
   final TextEditingController step;
+
+  /// The share of the price asked as a deposit; empty follows the business.
+  final TextEditingController deposit;
   ServiceOffer? _offer;
   bool _online;
 
@@ -76,6 +81,7 @@ class ServiceSessionDraft extends ChangeNotifier {
       bufferBefore: int.tryParse(bufferBefore.text.trim()),
       bufferAfter: int.tryParse(bufferAfter.text.trim()),
       step: int.tryParse(step.text.trim()),
+      depositPercent: int.tryParse(deposit.text.trim()),
     ),
   );
 
@@ -87,6 +93,7 @@ class ServiceSessionDraft extends ChangeNotifier {
     bufferBefore.dispose();
     bufferAfter.dispose();
     step.dispose();
+    deposit.dispose();
     super.dispose();
   }
 }
@@ -100,6 +107,7 @@ class ServiceSessionFields extends StatelessWidget {
     this.first,
     this.appointmentTimes = false,
     this.timesProblem = false,
+    this.depositUnavailableIn,
   });
 
   final ServiceSessionDraft draft;
@@ -111,6 +119,9 @@ class ServiceSessionFields extends StatelessWidget {
   /// #3637 -- the appointments are on: an appointment's buffers and step are its own to set.
   final bool appointmentTimes;
   final bool timesProblem;
+
+  /// The name of the business's country when no deposit is invoiced there: the deposit field says so and takes none.
+  final String? depositUnavailableIn;
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +192,7 @@ class ServiceSessionFields extends StatelessWidget {
                 value: draft.online,
                 onChanged: (v) => draft.online = v,
               ),
-              if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem),
+              if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem, depositUnavailableIn: depositUnavailableIn),
             ],
           ],
         );
@@ -193,10 +204,11 @@ class ServiceSessionFields extends StatelessWidget {
 /// #3637 -- an appointment's buffers before and after and the step of its free times; an empty field follows the
 /// business's setting.
 class _AppointmentTimesFields extends StatelessWidget {
-  const _AppointmentTimesFields(this.draft, {required this.problem});
+  const _AppointmentTimesFields(this.draft, {required this.problem, this.depositUnavailableIn});
 
   final ServiceSessionDraft draft;
   final bool problem;
+  final String? depositUnavailableIn;
 
   @override
   Widget build(BuildContext context) {
@@ -237,6 +249,27 @@ class _AppointmentTimesFields extends StatelessWidget {
               ? l10n.servicesAppointmentTimesRange(
                   '${AppointmentTimes.maxBuffer}', '${AppointmentTimes.minStep}', '${AppointmentTimes.maxStep}')
               : null,
+        ),
+        const FormGap(),
+        // #3637 -- the deposit's share of the price; where the country invoices none, the field says why and takes none
+        ValueListenableBuilder(
+          valueListenable: draft.deposit,
+          builder: (context, value, _) => AppTextField(
+            key: const ValueKey('services-deposit-percent'),
+            controller: draft.deposit,
+            label: l10n.servicesDepositPercent,
+            keyboardType: TextInputType.number,
+            inputFormatters: digits,
+            enabled: depositUnavailableIn == null,
+            error: (int.tryParse(value.text.trim()) ?? 0) > AppointmentTimes.maxDepositPercent
+                ? l10n.servicesDepositRange(ratePercentText(AppointmentTimes.maxDepositPercent,
+                    locale: Localizations.localeOf(context).toLanguageTag()))
+                : null,
+            helper: switch (depositUnavailableIn) {
+              final country? => l10n.servicesDepositUnavailable(country),
+              null => l10n.servicesDepositHelp,
+            },
+          ),
         ),
       ],
     );

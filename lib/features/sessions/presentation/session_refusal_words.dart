@@ -11,6 +11,7 @@
 // engagement: a member or a supplier of another business, two of one kind at once, one without its link, one ending
 // before it starts.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_booking_refusal.dart';
@@ -67,6 +68,11 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.notAllowed => l10n.refusalSessionBookingNotAllowed,
   SessionBookingRefusal.offerExpired => l10n.refusalSessionOfferExpired,
   SessionBookingRefusal.taken => l10n.refusalSessionAppointmentTaken,
+  SessionBookingRefusal.depositUnsupported => l10n.refusalSessionDepositUnsupported,
+  SessionBookingRefusal.depositTooLate => l10n.refusalSessionDepositTooLate,
+  SessionBookingRefusal.depositPending =>
+    l10n.refusalSessionDepositPending(int.tryParse(RegExp(r'"max":\s*(\d+)').firstMatch(details ?? '')?.group(1) ?? '') ??
+        SettingDefaults.sessionsAppointmentMaxUnpaidDeposits),
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 
