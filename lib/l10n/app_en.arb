@@ -3725,6 +3725,10 @@
   "@bankLineKindInstantTransfer": {
     "description": "#5067 Bank import preview: a movement's kind from its bank label."
   },
+  "bankLineKindReturnedDirectDebit": "Returned direct debit",
+  "@bankLineKindReturnedDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
   "bankLineKindTransfer": "Transfer",
   "@bankLineKindTransfer": {
     "description": "#5067 Bank import preview: a movement's kind from its bank label."

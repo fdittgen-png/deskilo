@@ -12,6 +12,9 @@ enum BankLineKind {
   transfer,
   instantTransfer,
   directDebit,
+
+  /// A direct debit the bank returned unpaid: it reverses an earlier movement.
+  returnedDirectDebit,
   card,
   cheque,
   cashWithdrawal,
@@ -32,6 +35,8 @@ const Map<String, List<(String, BankLineKind)>> bankLabelPrefixes = {
     ('VIR EMIS', BankLineKind.transfer),
     ('VIREMENT', BankLineKind.transfer),
     ('VIR', BankLineKind.transfer),
+    ('IMPAYE PRLV', BankLineKind.returnedDirectDebit),
+    ('IMPAYE', BankLineKind.returnedDirectDebit),
     ('PRLV SEPA', BankLineKind.directDebit),
     ('PRELEVEMENT', BankLineKind.directDebit),
     ('PRLV', BankLineKind.directDebit),

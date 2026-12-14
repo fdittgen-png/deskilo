@@ -22,5 +22,6 @@
   "bankLineKindCard": "Paiement par carte",
   "bankLineKindCheque": "Chèque",
   "bankLineKindCashWithdrawal": "Retrait d'espèces",
-  "bankLineKindFee": "Frais bancaires"
+  "bankLineKindFee": "Frais bancaires",
+  "bankLineKindReturnedDirectDebit": "Prélèvement impayé"
 }

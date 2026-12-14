@@ -2892,6 +2892,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineKindInstantTransfer => 'Instant transfer';
 
   @override
+  String get bankLineKindReturnedDirectDebit => 'Returned direct debit';
+
+  @override
   String get bankLineKindTransfer => 'Transfer';
 
   @override

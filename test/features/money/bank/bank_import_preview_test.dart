@@ -110,20 +110,20 @@ void main() {
       contains('worked out from the closing balance'),
     );
     expect(find.textContaining('MARIE DUPRÉ LOYER AVR'), findsOneWidget, reason: 'the accented label is read');
-    expect(find.textContaining('Instant transfer'), findsOneWidget);
-    expect(find.textContaining('Card payment'), findsOneWidget);
+    expect(find.textContaining('Instant transfer'), findsNWidgets(2));
+    expect(find.textContaining('Returned direct debit'), findsOneWidget);
     expect(find.textContaining('Proposed: invoice F-2026-0042, Atelier Lumi'), findsOneWidget);
-    expect(find.text('Import 8 movements'), findsOneWidget);
+    expect(find.text('Import 9 movements'), findsOneWidget);
 
     await importIt(tester);
-    expect(find.textContaining('Imported: 8 new entries'), findsOneWidget);
+    expect(find.textContaining('Imported: 9 new entries'), findsOneWidget);
     final statements = await bank.fetchStatements('ws-1');
     expect(statements, hasLength(1));
     expect(statements.single.account, _iban);
-    expect(await bank.fetchLines(statements.single.id), hasLength(8), reason: 'the lines are where reconciliation is');
+    expect(await bank.fetchLines(statements.single.id), hasLength(9), reason: 'the lines are where reconciliation is');
 
     await chooseFile(tester);
-    expect(find.textContaining('Already imported'), findsNWidgets(8));
+    expect(find.textContaining('Already imported'), findsNWidgets(9));
     expect(find.text('Import (nothing new)'), findsOneWidget);
     await importIt(tester);
     expect(await bank.fetchStatements('ws-1'), hasLength(1), reason: 'the same file adds nothing');

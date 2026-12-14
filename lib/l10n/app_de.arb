@@ -1189,6 +1189,7 @@
   "bankLineKindDirectDebit": "Lastschrift",
   "bankLineKindFee": "Bankgebühr",
   "bankLineKindInstantTransfer": "Echtzeitüberweisung",
+  "bankLineKindReturnedDirectDebit": "Rücklastschrift",
   "bankLineKindTransfer": "Überweisung",
   "bankLineMatched": "Begleicht {number}",
   "bankLineMoneyOut": "Ausgang, abzugleichen",

@@ -32,13 +32,13 @@ void main() {
     // computed apart: key 97 - (89 x 99999 + 15 x 1 + 3 x 12345678901) mod 97 = 52; IBAN check digits 76
     expect(s.account, 'FR7699999000011234567890152');
     expect(s.currency, 'EUR');
-    expect(s.lines, hasLength(8));
-    expect(s.closingCents, 664760);
+    expect(s.lines, hasLength(9));
+    expect(s.closingCents, 685560);
     expect(s.openingCents, isNull, reason: 'the file states none');
     expect(
       s.derivedOpeningCents,
       500000,
-      reason: 'the closing balance minus the eight movements',
+      reason: 'the closing balance minus the nine movements',
     );
   });
 
@@ -53,33 +53,37 @@ void main() {
     expect(
       [for (final l in lines) l.kind],
       [
-        BankLineKind.card,
-        BankLineKind.instantTransfer,
         BankLineKind.directDebit,
+        BankLineKind.instantTransfer,
+        BankLineKind.instantTransfer,
         BankLineKind.transfer,
-        BankLineKind.fee,
-        BankLineKind.cheque,
-        BankLineKind.cashWithdrawal,
+        null,
+        BankLineKind.returnedDirectDebit,
+        null,
+        null,
         null,
       ],
     );
-    expect(lines[3].counterpartyName, 'LUMI FACTURE F-2026-0042');
     expect(
-      lines[3].remittance,
-      'VIR LUMI FACTURE F-2026-0042',
-      reason: 'an invoice number in the label stays findable',
+      lines[2].counterpartyName,
+      'ATELIER LUMI F-2026-004',
+      reason: 'a label cut at 32 characters',
     );
+    expect(lines[2].remittance, 'VIR INST ATELIER LUMI F-2026-004');
+    // a label of no known prefix (FACT, AVOIR, MULTI, a single letter) is never refused: it stays the counterparty
+    // and, whole, the remittance
+    for (final l in [lines[4], lines[6], lines[7], lines[8]]) {
+      expect(l.remittance, l.counterpartyName);
+      expect(l.remittance, isNotEmpty);
+    }
+    expect(lines[8].counterpartyName, 'F COTISATION ANNUELLE 2026');
+    expect([for (final l in lines) l.transactionId.length], everyElement(10));
+    expect(lines.first.amountCents, -4590, reason: 'a point radix');
     expect(
-      lines[7].counterpartyName,
-      'DEPOT ESPECES AGENCE',
-      reason: 'a label of no known prefix stays as given',
+      lines[5].amountCents,
+      8900,
+      reason: 'a returned direct debit gives the money back',
     );
-    expect(lines[7].remittance, '');
-    expect(
-      [for (final l in lines) l.transactionId],
-      ['F0001', 'F0002', 'F0003', 'F0004', 'F0005', 'F0006', 'F0007', 'F0008'],
-    );
-    expect(lines.first.amountCents, -4590, reason: 'a comma radix');
   });
 
   test('a second read gives the same statement', () {
@@ -108,7 +112,7 @@ void main() {
     );
     final badAmount = latin1
         .decode(_bytes())
-        .replaceFirst('<TRNAMT>-45,90', '<TRNAMT>-45,9x');
+        .replaceFirst('<TRNAMT>-45.90', '<TRNAMT>-45.9x');
     expect(
       () => _read(windows1252Bytes(badAmount)),
       throwsA(

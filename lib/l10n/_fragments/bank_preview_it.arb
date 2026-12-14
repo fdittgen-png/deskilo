@@ -22,5 +22,6 @@
   "bankLineKindCard": "Pagamento con carta",
   "bankLineKindCheque": "Assegno",
   "bankLineKindCashWithdrawal": "Prelievo di contanti",
-  "bankLineKindFee": "Commissione bancaria"
+  "bankLineKindFee": "Commissione bancaria",
+  "bankLineKindReturnedDirectDebit": "Addebito insoluto"
 }

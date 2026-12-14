@@ -93,11 +93,12 @@ BankLine _lineOf(_Node t, int position, String currency, String country) {
   final user = t.value('DTUSER');
   final refnum = normalizeReference(t.value('REFNUM') ?? '');
   final name = t.value('NAME') ?? t.child('PAYEE')?.value('NAME') ?? '';
-  // #5067 -- a bank that writes its whole label in NAME: the kind from its prefix, the counterparty after it, and the
-  // label kept whole as the remittance when the file has no memo
+  // #5067 -- a bank that writes its whole label in NAME: the kind from its prefix, the counterparty after it; an
+  // account of a known country with no memo keeps the label whole as the remittance (a label of no known prefix too),
+  // so a number or a name in it is still found
   final label = splitBankLabel(name, country);
   final given = t.value('MEMO') ?? '';
-  final memo = given.isEmpty && label != null ? name : given;
+  final memo = given.isEmpty && country.isNotEmpty ? name : given;
   return BankLine(
     position: position,
     bookingDate: posted,

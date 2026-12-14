@@ -44,6 +44,7 @@ String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) =>
       BankLineKind.transfer => l10n.bankLineKindTransfer,
       BankLineKind.instantTransfer => l10n.bankLineKindInstantTransfer,
       BankLineKind.directDebit => l10n.bankLineKindDirectDebit,
+  BankLineKind.returnedDirectDebit => l10n.bankLineKindReturnedDirectDebit,
       BankLineKind.card => l10n.bankLineKindCard,
       BankLineKind.cheque => l10n.bankLineKindCheque,
       BankLineKind.cashWithdrawal => l10n.bankLineKindCashWithdrawal,

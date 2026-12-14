@@ -1189,6 +1189,7 @@
   "bankLineKindDirectDebit": "Addebito diretto",
   "bankLineKindFee": "Commissione bancaria",
   "bankLineKindInstantTransfer": "Bonifico istantaneo",
+  "bankLineKindReturnedDirectDebit": "Addebito insoluto",
   "bankLineKindTransfer": "Bonifico",
   "bankLineMatched": "Salda {number}",
   "bankLineMoneyOut": "Uscita, da riconciliare",

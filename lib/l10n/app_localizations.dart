@@ -4708,6 +4708,12 @@ abstract class AppLocalizations {
   /// #5067 Bank import preview: a movement's kind from its bank label.
   ///
   /// In en, this message translates to:
+  /// **'Returned direct debit'**
+  String get bankLineKindReturnedDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
   /// **'Transfer'**
   String get bankLineKindTransfer;
 

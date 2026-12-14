@@ -22,5 +22,6 @@
   "bankLineKindCard": "Kartenzahlung",
   "bankLineKindCheque": "Scheck",
   "bankLineKindCashWithdrawal": "Barabhebung",
-  "bankLineKindFee": "Bankgebühr"
+  "bankLineKindFee": "Bankgebühr",
+  "bankLineKindReturnedDirectDebit": "Rücklastschrift"
 }

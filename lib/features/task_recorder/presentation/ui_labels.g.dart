@@ -572,6 +572,7 @@ Map<String, _Getter> _part1() => {
   'bankCsvDebit': (l) => l.bankCsvDebit,
   'bankFileTypeLabel': (l) => l.bankFileTypeLabel,
   'bankLineKindFee': (l) => l.bankLineKindFee,
+  'bankLineKindReturnedDirectDebit': (l) => l.bankLineKindReturnedDirectDebit,
   'bankLineMoneyOut': (l) => l.bankLineMoneyOut,
   'bankLineReview': (l) => l.bankLineReview,
   'bankMatchPick': (l) => l.bankMatchPick,

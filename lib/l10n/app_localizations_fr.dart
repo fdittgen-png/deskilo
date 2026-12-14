@@ -2929,6 +2929,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineKindInstantTransfer => 'Virement instantané';
 
   @override
+  String get bankLineKindReturnedDirectDebit => 'Prélèvement impayé';
+
+  @override
   String get bankLineKindTransfer => 'Virement';
 
   @override

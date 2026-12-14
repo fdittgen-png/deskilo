@@ -127,5 +127,9 @@
   "bankLineKindFee": "Bank fee",
   "@bankLineKindFee": {
     "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindReturnedDirectDebit": "Returned direct debit",
+  "@bankLineKindReturnedDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
   }
 }

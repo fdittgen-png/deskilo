@@ -1189,6 +1189,7 @@
   "bankLineKindDirectDebit": "Prélèvement",
   "bankLineKindFee": "Frais bancaires",
   "bankLineKindInstantTransfer": "Virement instantané",
+  "bankLineKindReturnedDirectDebit": "Prélèvement impayé",
   "bankLineKindTransfer": "Virement",
   "bankLineMatched": "Règle {number}",
   "bankLineMoneyOut": "Sortie, à rapprocher",

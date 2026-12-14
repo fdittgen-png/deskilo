@@ -1189,6 +1189,7 @@
   "bankLineKindDirectDebit": "Adeudo directo",
   "bankLineKindFee": "Comisión bancaria",
   "bankLineKindInstantTransfer": "Transferencia inmediata",
+  "bankLineKindReturnedDirectDebit": "Adeudo devuelto",
   "bankLineKindTransfer": "Transferencia",
   "bankLineMatched": "Liquida {number}",
   "bankLineMoneyOut": "Salida, por conciliar",

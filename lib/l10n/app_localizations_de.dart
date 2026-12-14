@@ -2922,6 +2922,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineKindInstantTransfer => 'Echtzeitüberweisung';
 
   @override
+  String get bankLineKindReturnedDirectDebit => 'Rücklastschrift';
+
+  @override
   String get bankLineKindTransfer => 'Überweisung';
 
   @override

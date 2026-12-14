@@ -2915,6 +2915,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineKindInstantTransfer => 'Bonifico istantaneo';
 
   @override
+  String get bankLineKindReturnedDirectDebit => 'Addebito insoluto';
+
+  @override
   String get bankLineKindTransfer => 'Bonifico';
 
   @override

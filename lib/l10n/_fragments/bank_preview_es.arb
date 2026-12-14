@@ -22,5 +22,6 @@
   "bankLineKindCard": "Pago con tarjeta",
   "bankLineKindCheque": "Cheque",
   "bankLineKindCashWithdrawal": "Retirada de efectivo",
-  "bankLineKindFee": "Comisión bancaria"
+  "bankLineKindFee": "Comisión bancaria",
+  "bankLineKindReturnedDirectDebit": "Adeudo devuelto"
 }
