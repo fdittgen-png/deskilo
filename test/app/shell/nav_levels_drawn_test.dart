@@ -232,11 +232,22 @@ void main() {
       'the classes to book read Book a class beside the studio', (tester) async {
     final router = await _pump(tester, _sidebar);
     final sidebar = _key('shell-sidebar');
-    expect(tester.widget<Text>(_labelOf('drawer-nav-classes')).data,
-        _en.navBookClass);
-    for (final (location, entry, module) in [
-      ('/till', 'drawer-till', 'sales'),
-      (Routes.sessionTimetable, 'drawer-session-timetable', 'studio'),
+    expect(
+      find.descendant(
+        of: _key('drawer-nav-classes'),
+        matching: find.text(_en.navBookClass),
+      ),
+      findsOneWidget,
+    );
+    for (final (location, entry, module, title, label) in [
+      ('/till', 'drawer-till', 'sales', _en.uxNavSales, _en.tillTitle),
+      (
+        Routes.sessionTimetable,
+        'drawer-session-timetable',
+        'studio',
+        _en.featureSessionsTitle,
+        _en.sessionTimetableTitle,
+      ),
     ]) {
       await _go(tester, router, location);
       expect(_highlighted(tester, sidebar), [entry], reason: location);
@@ -252,8 +263,7 @@ void main() {
       );
       expect(highlighted, findsOneWidget, reason: '$location: the module\'s row');
       final crumbs = tester.widget<DeskBreadcrumb>(find.byType(DeskBreadcrumb)).crumbs;
-      expect(crumbs.first.label, tester.widget<DrawerGroup>(menuGroup(module)).title);
-      expect(crumbs.last.label, tester.widget<Text>(_labelOf(entry)).data);
+      expect([crumbs.first.label, crumbs.last.label], [title, label]);
     }
     expect(tester.takeException(), isNull);
   });

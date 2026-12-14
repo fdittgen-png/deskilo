@@ -245,26 +245,6 @@ class ShellDrawer extends ConsumerWidget {
         onHouse: (house) => unawaited(enterSpace(context, ref, house)),
       );
     }
-    // #4836 — a first-level row whose page its module also lists: highlighted
-    // only while that module is folded, else the module's row is.
-    Widget mainTile(
-      DrawerEntry e,
-      ModuleFold Function(NavGroup, {required bool keep}) folds,
-    ) {
-      final holder = e.key == active.entry
-          ? groups.where((g) => g.holds(active)).firstOrNull
-          : null;
-      if (holder == null) return tile(e);
-      return FoldWatch(
-        fold: folds(holder, keep: holder.opensAt(active)).controller,
-        builder: (context, {required open}) => DrawerTile(
-          entry: e,
-          selected: !open,
-          badge: badgeOf(e),
-        ),
-      );
-    }
-
     // A group, then its second levels: each open as the table says. A
     // module folds beside the others ([folds]): one open at a time.
     Widget group(NavGroup g, [ModuleFold Function(NavGroup, {required bool keep})? folds]) => DrawerGroup(
@@ -310,7 +290,8 @@ class ShellDrawer extends ConsumerWidget {
                       // #4836 — three parts: the person's activities, the
                       // modules (Manage), what belongs to the space (This
                       // space); a part with no row is not drawn.
-                      for (final e in navigation) mainTile(e, fold),
+                      for (final e in navigation)
+                        _mainTile(e, groups, active, fold) ?? tile(e),
                       if (groups.any((g) => !g.isEmpty))
                         MenuPartLabel(label: context.l10n.billingCustomerManage),
                       // Each group hides itself when empty (shell_nav_groups.dart).
@@ -336,6 +317,26 @@ class ShellDrawer extends ConsumerWidget {
           )
         : Drawer(key: const ValueKey('shell-drawer'), child: content);
   }
+}
+
+/// #4836 — a first-level row whose page its module also lists: highlighted
+/// only while that module is folded, else the module's row is. Null for any
+/// other row.
+Widget? _mainTile(
+  DrawerEntry e,
+  List<NavGroup> groups,
+  NavActive active,
+  ModuleFold Function(NavGroup, {required bool keep}) folds,
+) {
+  final holder = e.key == active.entry
+      ? groups.where((g) => g.holds(active)).firstOrNull
+      : null;
+  if (holder == null) return null;
+  return FoldWatch(
+    fold: folds(holder, keep: holder.opensAt(active)).controller,
+    builder: (context, {required open}) =>
+        DrawerTile(entry: e, selected: !open, badge: 0),
+  );
 }
 
 /// #4836 — the part of the menu that never scrolls: the business, its other
