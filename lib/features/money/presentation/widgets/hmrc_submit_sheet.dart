@@ -152,11 +152,10 @@ class _HmrcSubmitSheetState extends ConsumerState<_HmrcSubmitSheet> {
     final cents = mtdBoxCents(widget.declaration, reference: reference);
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.lg,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          right: AppSpacing.md,
+          bottom: AppSpacing.lg,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

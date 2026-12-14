@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import 'bar_title.dart';
 import 'page_back_button.dart';
 import 'page_title.dart';
 
@@ -22,20 +23,37 @@ PreferredSizeWidget pageBar(
   List<Widget> actions = const [],
   PreferredSizeWidget? bottom,
   bool impliesBack = true,
+}) => titledPageBar(
+  context,
+  title: BarTitle(title),
+  leading: leading,
+  actions: actions,
+  bottom: bottom,
+  impliesBack: impliesBack,
+);
+
+/// [pageBar] for a [title] that says more than its words: what it shows when they do not fit (a record's number).
+PreferredSizeWidget titledPageBar(
+  BuildContext context, {
+  required BarTitle title,
+  Widget? leading,
+  List<Widget> actions = const [],
+  PreferredSizeWidget? bottom,
+  bool impliesBack = true,
 }) {
   final impliedBack =
       impliesBack &&
       leading == null &&
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
   final nothingToShow =
-      PageTitle.repeatsPlace(context, title) &&
+      PageTitle.repeatsPlace(context, title.text) &&
       leading == null &&
       actions.isEmpty &&
       bottom == null &&
       !impliedBack;
-  if (nothingToShow) return QuietPageBar(title: title);
+  if (nothingToShow) return QuietPageBar(title: title.text);
   return AppBar(
-    title: PageTitle(title),
+    title: PageTitle(title.text, whenCut: title.whenCut),
     // #4618 -- a page reached by a link has a way back where nothing implies one
     leading: leading ?? (impliesBack ? PageBackButton.fallback(context) : null),
     // #4795 -- a page standing beside its list has its own close, never a back arrow
@@ -43,6 +61,26 @@ PreferredSizeWidget pageBar(
     actions: actions,
     bottom: bottom,
   );
+}
+
+/// The bar of a page with no name of its own to show: one still waiting for its record, one that failed to read it,
+/// one that only passes on to another page. Its way back and [actions] only; on the desk, where nothing implies a
+/// way back and there is no action, no bar at all, never an empty strip.
+PreferredSizeWidget untitledPageBar(
+  BuildContext context, {
+  Widget? leading,
+  List<Widget> actions = const [],
+}) {
+  final back = leading ?? PageBackButton.fallback(context);
+  final impliedBack =
+      ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+  if (back == null && actions.isEmpty && !impliedBack) {
+    return const PreferredSize(
+      preferredSize: Size.zero,
+      child: SizedBox.shrink(),
+    );
+  }
+  return AppBar(leading: back, actions: actions);
 }
 
 /// #4795 slice 1 -- the recipe of a list with an editor task, every records page the same: `pageBar` with one

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3637 -- the deposit of the Demo's appointments, as 1183 keeps it: a service's share of its price (its own, else the
+// #3637 -- the deposit of the Demo's appointments, as 1186 keeps it: a service's share of its price (its own, else the
 // business's), invoiced only where the business's country invoices a deposit (its tax reference says so), refused
 // before anything is written otherwise; refused too when the hold would outlast the free cancellation or the person
 // already holds as many unpaid deposits as the business allows. Booked, the time is held for the hold's length and the
@@ -21,6 +21,7 @@ import '../data/demo_sessions.dart' show demoSessionRefusal;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
+import 'demo_session_facts.dart' show demoNextFreeCount;
 
 /// What a service asks as a deposit: its price, its own share (null: the business's), its name and VAT rate.
 typedef DepositAsked = ({String id, String name, int price, int? percent, String? vatRateId});
@@ -48,18 +49,16 @@ List<Map<String, String>> demoNextFreeTimes(
     DateTime after, List<({String practitionerId, DateTime startsAt, DateTime endsAt})> Function(DateTime day) freeOn) {
   final out = <({String practitionerId, DateTime startsAt, DateTime endsAt})>[];
   final first = demoDateOf(after);
-  for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < _nextCount; d++) {
+  for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < demoNextFreeCount; d++) {
     out.addAll(freeOn(DateTime(first.year, first.month, first.day + d)).where((f) => f.startsAt.isAfter(after)));
   }
   return [
-    for (final f in out.take(_nextCount))
+    for (final f in out.take(demoNextFreeCount))
       {'practitioner_id': f.practitionerId, 'starts_at': f.startsAt.toUtc().toIso8601String(),
        'ends_at': f.endsAt.toUtc().toIso8601String()},
   ];
 }
 
-/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
-const _nextCount = 5;
 
 /// A deposit asked and invoiced: until when the time is held, and the invoice to pay.
 typedef DepositHeld = ({DateTime until, String invoiceId, String number, int amount, String currency});

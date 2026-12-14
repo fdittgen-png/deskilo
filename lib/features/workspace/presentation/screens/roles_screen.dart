@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
@@ -312,10 +313,9 @@ class RolesScreen extends ConsumerWidget {
                     ),
                   ),
                   if (mine)
-                    Chip(
-                      label: Text(
-                          l10n.rolesYourRole),
-                      visualDensity: VisualDensity.compact,
+                    ReadOnlyChip(
+                      label: l10n.rolesYourRole,
+                      compact: true,
                     ),
                   // #2085 — the owner renames the Administrator.
                   if (role == PermissionRole.admin &&

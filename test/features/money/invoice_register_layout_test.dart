@@ -128,4 +128,32 @@ void main() {
     expect(tester.getTopLeft(first).dy, lessThan(844 / 3),
         reason: 'the status filters do not fill the first third');
   });
+
+  testWidgets('#4835 a row states its integrity as text, never as an unticked '
+      'checkbox', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final money = await _money();
+    await _pump(tester, money, const Size(390, 844));
+    final id = money.invoices[0].id;
+    final chip = _in('records-card-$id', _k('invoice-integrity-$id'));
+    expect(chip, findsOneWidget);
+    // The card merges its words into one node; the chip's own node is
+    // among those merged, holding its words and nothing else.
+    final stated = <SemanticsNode>[];
+    void walk(SemanticsNode node) {
+      if (node.label == 'Integrity verified') stated.add(node);
+      node.visitChildren((child) {
+        walk(child);
+        return true;
+      });
+    }
+
+    walk(tester.getSemantics(chip));
+    expect(stated, hasLength(1));
+    final node = stated.single;
+    expect(node, isNot(isSemantics(hasCheckedState: true)));
+    expect(node, isNot(isSemantics(hasSelectedState: true)));
+    expect(node, isNot(isSemantics(isButton: true)));
+    semantics.dispose();
+  });
 }

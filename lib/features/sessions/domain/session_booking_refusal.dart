@@ -21,7 +21,7 @@ enum SessionBookingRefusal {
   depositUnsupported('deposit_unsupported'),
   depositTooLate('deposit_too_late'),
   depositPending('deposit_pending'),
-  // #3637 (1185) -- a move refused: not an appointment still to come; its free cancellation has ended
+  // #3637 (1187) -- a move refused: not an appointment still to come; its free cancellation has ended
   notMovable('not_movable'),
   tooLate('too_late'),
   notBookable('not_bookable');

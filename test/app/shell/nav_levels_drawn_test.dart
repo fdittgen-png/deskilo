@@ -18,6 +18,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -260,4 +261,62 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('no chevron takes the primary colour; the open module is told '
+      'by its bold title; Reports and Setup carry their count', (
+    tester,
+  ) async {
+    final router = await _pump(tester, _sidebar);
+    await _go(tester, router, '/payment-methods');
+    final sidebar = _key('shell-sidebar');
+    final scheme = Theme.of(tester.element(sidebar)).colorScheme;
+    final folds = tester.widgetList<ExpansionTile>(
+      find.descendant(of: sidebar, matching: find.byType(ExpansionTile)),
+    );
+    expect(folds, isNotEmpty);
+    for (final fold in folds) {
+      expect(fold.iconColor, scheme.onSurfaceVariant);
+      expect(fold.collapsedIconColor, scheme.onSurfaceVariant);
+      expect(fold.textColor, isNot(scheme.primary));
+    }
+    FontWeight? weight(String id, String title) => tester
+        .renderObject<RenderParagraph>(_titleOf(id, title))
+        .text
+        .style
+        ?.fontWeight;
+    expect(weight('sales', _en.uxNavSales), FontWeight.w700);
+    expect(weight('purchases', _en.navPurchasesGroup), isNot(FontWeight.w700));
+    for (final level in ['sales-reports', 'sales-setup']) {
+      await openMenuGroup(tester, level);
+      await _settle(tester);
+      final count = tester
+          .widget<Text>(_key('drawer-level-count-$level'))
+          .data;
+      expect(count, '${menuEntriesOf(tester, level).length}', reason: level);
+    }
+    expect(_key('drawer-level-count-sales-operations'), findsNothing,
+        reason: 'Operations is a label, not a fold');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('one module open at a time; the module of the page on screen '
+      'stays open', (tester) async {
+    final router = await _pump(tester, _sidebar);
+    await _go(tester, router, '/reserve');
+    await openMenuGroup(tester, 'sales');
+    await _settle(tester);
+    expect(_key('drawer-quotes'), findsOneWidget);
+    await openMenuGroup(tester, 'people');
+    await _settle(tester);
+    expect(_key('drawer-members'), findsOneWidget);
+    expect(_key('drawer-quotes'), findsNothing, reason: 'Sales folded');
+
+    await _go(tester, router, '/money/quotes');
+    await openMenuGroup(tester, 'people');
+    await _settle(tester);
+    expect(_key('drawer-members'), findsOneWidget);
+    expect(_key('drawer-quotes'), findsOneWidget,
+        reason: 'the module of the page on screen stays open');
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -75,7 +75,7 @@ MySessionsComposition _sessions(List<MySessionItem> items, {Object? bFailure}) =
 ]);
 
 void main() {
-  test('#3637 an appointment, as its host names its origin, is an appointment commitment; a host before 1185 names none',
+  test('#3637 an appointment, as its host names its origin, is an appointment commitment; a host before 1187 names none',
       () {
     final row = {
       'id': 'b9', 'workspace_id': 'ws-studio', 'workspace_name': 'Studio', 'session_id': 's9', 'service_id': 'svc-massage',

@@ -76,7 +76,11 @@ class _TillScanFieldState extends State<TillScanField> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+      padding: const EdgeInsets.only(
+        left: AppSpacing.md,
+        top: AppSpacing.md,
+        right: AppSpacing.md,
+      ),
       child: KeyedSubtree(
         key: ValueKey('till-scan-$_scans'),
         child: Row(

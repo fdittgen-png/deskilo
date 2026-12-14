@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -258,24 +259,24 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
                   l10n.helpHintMoneyPaymentsTip3Topic,
                   anchor: HelpAnchor.paymentsProvider,
                 ),
-                Chip(
-                  label: Text(
-                    widget.status.configured
-                        ? (l10n.payConfigConfigured)
-                        : (l10n.payConfigNotConfigured),
-                    // The tinted chip must carry the container's
-                    // on-color (contrast, field report — the container
-                    // stays light in the dark theme).
-                    style: theme.textTheme.labelSmall?.copyWith(
+                ReadOnlyChip(
+                  label: widget.status.configured
+                      ? (l10n.payConfigConfigured)
+                      : (l10n.payConfigNotConfigured),
+                  compact: true,
+                  // The tinted chip must carry the container's on-color
+                  // (contrast, field report — the container stays light in
+                  // the dark theme).
+                  look: ChipThemeData(
+                    labelStyle: theme.textTheme.labelSmall?.copyWith(
                       color: widget.status.configured
                           ? theme.colorScheme.onSecondaryContainer
                           : null,
                     ),
+                    backgroundColor: widget.status.configured
+                        ? theme.colorScheme.secondaryContainer
+                        : null,
                   ),
-                  visualDensity: VisualDensity.compact,
-                  backgroundColor: widget.status.configured
-                      ? theme.colorScheme.secondaryContainer
-                      : null,
                 ),
               ],
             ),

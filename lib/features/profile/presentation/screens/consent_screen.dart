@@ -16,7 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../providers/profile_providers.dart';
 import '../widgets/privacy_notice_view.dart';
 
@@ -52,9 +52,11 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
     // can tell them apart, and it answers the failure with a retry.
     final failure = profileAsync.isLoading ? null : profileAsync.error;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.consentTitle),
-        automaticallyImplyLeading: widget.review,
+      appBar: pageBar(
+        context,
+        title: l10n.consentTitle,
+        leading: PageBackButton.fallback(context),
+        impliesBack: widget.review,
       ),
       body: SafeArea(
         child: Column(children: [

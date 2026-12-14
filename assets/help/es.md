@@ -429,7 +429,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 1. Toque el botón ☰ de la parte superior izquierda. El menú se abre con el nombre de su espacio, **Volver a Yo** y los destinos diarios: **Reservar**, **Calendario**, **Miembros**, **Mis finanzas**.
 2. Toque un destino para abrirlo. Un número azul a su lado cuenta lo que le espera allí.
-3. Abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite. Un grupo con muchas páginas se abre en **Operaciones**, el trabajo diario; toque **Informes** o **Configuración**, debajo, para lo que se consulta o se configura.
+3. Abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite. Un grupo con muchas páginas se abre en **Operaciones**, el trabajo diario; toque **Informes** o **Configuración**, debajo, para lo que se consulta o se configura. El número junto a **Informes** o **Configuración** cuenta sus páginas. Solo hay un grupo abierto a la vez: al abrir otro se cierra el que estaba abierto, salvo si contiene la página en pantalla.
 4. Abajo, **Biblioteca de documentos**, **Privacidad y datos** y **Ajustes** siempre están a mano.
 5. Toque el avatar de la parte superior derecha, o **Volver a Yo**, para salir del espacio y volver a [Yo](app:/me).
 
@@ -4607,6 +4607,10 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 #### Horario y excepciones
 
 **Horario semanal**: cada línea es un día con un inicio y un final; **Añadir horario** añade el día siguiente con la jornada de la empresa. **Excepciones**: una fecha con un inicio y un final, y **Trabaja en este horario** activado para horas de más o desactivado para horas no trabajadas. Dos líneas del mismo día pueden tocarse (9:00–12:00 y 12:00–14:00) pero nunca solaparse; una excepción necesita su fecha. Una línea que incumple una regla lo dice debajo, y no se guarda nada hasta corregirla.
+
+#### Vínculos
+
+Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 

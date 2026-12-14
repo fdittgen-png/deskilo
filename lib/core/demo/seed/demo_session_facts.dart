@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636, #3641 -- facts read from the Demo's session seed (demo_session_seed.dart): the timetable dates
-// somebody booked, and what the reference business has set up of its sessions.
+// What the Demo's sessions (demo_session_seed.dart) say about the rest of the Demo, in no type of the sessions' own:
+// #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
+// Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
+// independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
+// times a refusal names; where the reference business's classes are held and its booking deadlines.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
 
@@ -12,7 +17,6 @@ Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
     DateTime(today.year, today.month, today.day - today.weekday + DateTime.thursday + DateTime.daysPerWeek),
   },
 };
-
 
 /// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:
 /// who gives them with their hours, a room, the weekly timetable and the passes it sells.
@@ -26,3 +30,45 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
   'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
   'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
 };
+
+/// #4352 -- the member Dalia is in Studio Brighton, whom her engagement as an employee names.
+const demoStudioDaliaMemberId = 'brighton-teacher-dalia';
+
+/// #4352 -- the supplier Emil's own studio is, whom his engagement as an independent contractor names.
+const demoStudioEmilSupplier = Supplier(
+  id: 'demo-studio-supplier-emil',
+  number: '1',
+  name: 'Emil Brandt Pilates',
+  contact: 'Emil Brandt',
+  city: 'Hove',
+);
+
+/// The Demo roster's class started this long ago; its first person arrived this much before it.
+const demoRosterUnderWay = Duration(minutes: 30);
+const demoRosterArrivedEarly = Duration(minutes: 5);
+/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
+const demoRosterClosedAgo = Duration(hours: 3);
+
+/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
+DateTime demoStudioMovedFriday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
+
+/// The Saturday after it, whose morning takes that class.
+DateTime demoStudioMovedSaturday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.saturday + DateTime.daysPerWeek);
+
+/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
+const demoNextFreeCount = 5;
+
+/// The room a Demo class is held in and the teacher who gives it.
+typedef DemoClassWhere = ({String room, String practitionerId});
+
+const DemoClassWhere demoLumiereClass = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
+const DemoClassWhere demoCabineClass = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
+
+/// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
+const demoSessionCancelHours = 12;
+
+/// #3634 -- minutes before a class a person may check in from the app (the default of
+/// `sessions.self_check_in_minutes`, 1097).
+const demoSelfCheckInMinutes = 15;

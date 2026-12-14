@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../application/work_hours_reset.dart';
 import '../../domain/work_hours_provenance.dart';
 import '../../providers/workspace_providers.dart';
@@ -39,14 +40,14 @@ class WorkHoursProvenanceRow extends ConsumerWidget {
         runSpacing: AppSpacing.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Chip(
+          ReadOnlyChip(
             key: ValueKey('work-hours-provenance-${provenance.origin.name}'),
             avatar: Icon(switch (provenance.origin) {
               WorkHoursOrigin.productDefault => Icons.inventory_2_outlined,
               WorkHoursOrigin.template => Icons.grid_view_outlined,
               WorkHoursOrigin.workspace => Icons.edit_outlined,
             }, size: 18),
-            label: Text(label),
+            label: label,
           ),
           if (provenance.canResetToTemplate)
             TextButton(

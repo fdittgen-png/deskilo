@@ -15,6 +15,7 @@ import '../../core/trace/trace_logger.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/dropdown_field.dart';
+import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/reservations/application/book_seat.dart';
 import '../../features/reservations/application/booking_recovery.dart';
@@ -108,16 +109,10 @@ class _DeskNewBookingPanelState extends State<_DeskNewBookingPanel> {
     final l10n = context.l10n;
     return Scaffold(
       key: deskNewBookingKey,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(l10n.calendarDeskNew),
-        actions: [
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).closeButtonLabel,
-            icon: const Icon(Icons.close),
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-        ],
+      appBar: recordPaneBar(
+        context,
+        title: l10n.calendarDeskNew,
+        onClose: () => Navigator.of(context).maybePop(),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),

@@ -171,6 +171,25 @@ void main() {
     expect(find.byKey(const ValueKey('period-reservation-on-a')), findsNothing);
   });
 
+  testWidgets('#4821 opened by its address with no months: the page is '
+      'named, never "Bookings of" with nothing after it', (tester) async {
+    await pumpApp(
+      tester,
+      const PeriodReservationsScreen(fromMonth: '', toMonth: ''),
+      overrides: [
+        periodReservationsProvider('', '').overrideWith(
+          (ref) async => const [],
+        ),
+        memberNamesProvider.overrideWith((ref) async => const {}),
+        periodPlaceSeatsProvider.overrideWith((ref) async => const {}),
+        bookingTargetNamesProvider.overrideWith((ref) async => const {}),
+      ],
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Bookings'), findsWidgets);
+    expect(find.textContaining('Bookings of'), findsNothing);
+  });
+
   testWidgets('no booking in the months says so', (tester) async {
     await pumpApp(
       tester,

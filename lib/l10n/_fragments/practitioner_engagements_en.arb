@@ -1,0 +1,124 @@
+{
+  "sessionEngagementsTitle": "Engagements",
+  "@sessionEngagementsTitle": {
+    "description": "#4352 practitioner engagements: the heading of the engagements on a practitioner's sheet"
+  },
+  "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
+  "@sessionEngagementsHint": {
+    "description": "#4352 practitioner engagements: what the engagements say"
+  },
+  "sessionEngagementNotStated": "Not stated",
+  "@sessionEngagementNotStated": {
+    "description": "#4352 practitioner engagements: a practitioner with no stated engagement"
+  },
+  "sessionEngagementKindOwner": "Owner",
+  "@sessionEngagementKindOwner": {
+    "description": "#4352 practitioner engagements: the kind: the owner"
+  },
+  "sessionEngagementKindEmployee": "Employee",
+  "@sessionEngagementKindEmployee": {
+    "description": "#4352 practitioner engagements: the kind: an employee"
+  },
+  "sessionEngagementKindContractor": "Independent contractor",
+  "@sessionEngagementKindContractor": {
+    "description": "#4352 practitioner engagements: the kind: an independent contractor"
+  },
+  "sessionEngagementKindSupplied": "Supplied by another business",
+  "@sessionEngagementKindSupplied": {
+    "description": "#4352 practitioner engagements: the kind: supplied by another business"
+  },
+  "sessionEngagementSince": "since {from}",
+  "@sessionEngagementSince": {
+    "description": "#4352 practitioner engagements: an engagement that goes on",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementFromTo": "{from} – {until}",
+  "@sessionEngagementFromTo": {
+    "description": "#4352 practitioner engagements: an engagement with an end",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementEnds": "ends {until}",
+  "@sessionEngagementEnds": {
+    "description": "#4352 practitioner engagements: an engagement the sheet ends on save",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementEnd": "End",
+  "@sessionEngagementEnd": {
+    "description": "#4352 practitioner engagements: the button that ends an engagement today"
+  },
+  "sessionEngagementAdd": "Add an engagement",
+  "@sessionEngagementAdd": {
+    "description": "#4352 practitioner engagements: the button that adds an engagement"
+  },
+  "sessionEngagementNew": "New engagement",
+  "@sessionEngagementNew": {
+    "description": "#4352 practitioner engagements: the title of the dialog that adds an engagement"
+  },
+  "sessionEngagementKind": "How they work here",
+  "@sessionEngagementKind": {
+    "description": "#4352 practitioner engagements: the label of the kind"
+  },
+  "sessionEngagementFrom": "From",
+  "@sessionEngagementFrom": {
+    "description": "#4352 practitioner engagements: the label of the first day"
+  },
+  "sessionEngagementMember": "Member",
+  "@sessionEngagementMember": {
+    "description": "#4352 practitioner engagements: the label of the member an employee is"
+  },
+  "sessionEngagementNeedsPurchases": "Needs Purchases, which is off in this business",
+  "@sessionEngagementNeedsPurchases": {
+    "description": "#4352 practitioner engagements: why a contractor or a supplied practitioner cannot be chosen"
+  },
+  "sessionEngagementAlsoEmployee": "Also an employee",
+  "@sessionEngagementAlsoEmployee": {
+    "description": "#4352 practitioner engagements: the chip that opens the member an employee is"
+  },
+  "sessionEngagementAlsoSupplier": "Also a supplier",
+  "@sessionEngagementAlsoSupplier": {
+    "description": "#4352 practitioner engagements: the chip that opens the supplier a contractor is"
+  },
+  "sessionEngagementLinkMissing": "Choose who it is linked to",
+  "@sessionEngagementLinkMissing": {
+    "description": "#4352 practitioner engagements: an engagement added without its member or supplier"
+  },
+  "sessionEngagementOverlap": "It meets another engagement of the same kind",
+  "@sessionEngagementOverlap": {
+    "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
+  },
+  "refusalSessionNotAnEmployee": "This person is not an employee of this business",
+  "@refusalSessionNotAnEmployee": {
+    "description": "#4352 practitioner engagements: the server refused a member of another business"
+  },
+  "refusalSessionSupplierElsewhere": "This supplier belongs to another business",
+  "@refusalSessionSupplierElsewhere": {
+    "description": "#4352 practitioner engagements: the server refused a supplier of another business"
+  },
+  "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
+  "@refusalSessionEngagementOverlap": {
+    "description": "#4352 practitioner engagements: the server refused two engagements of one kind at once"
+  },
+  "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
+  "@refusalSessionEngagementLink": {
+    "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
+  },
+  "refusalSessionEngagementDates": "An engagement ends after it starts",
+  "@refusalSessionEngagementDates": {
+    "description": "#4352 practitioner engagements: the server refused an engagement that ends before it starts"
+  }
+}

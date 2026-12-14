@@ -510,7 +510,7 @@ $fn$;
 revoke execute on function public.appointment_book_core(uuid, uuid, uuid, uuid, timestamptz, uuid) from public, anon, authenticated;
 
 -- [member]'s appointment, booked by whoever may book for that person in the app (S3's rule): the shared core.
--- restates 1184
+-- restates 1186
 create or replace function public.book_appointment_once(p_workspace_id uuid, p_request_id uuid, p_service_id uuid,
                                                         p_practitioner_id uuid, p_starts_at timestamptz, p_member_id uuid)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -765,4 +765,4 @@ grant execute on function public.mcp_operation_catalogue() to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1185);
+select public.set_deskilo_schema_version(1187);

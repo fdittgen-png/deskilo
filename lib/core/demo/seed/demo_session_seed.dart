@@ -17,15 +17,10 @@ import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'demo_appointment_deposits.dart';
+import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
-export 'demo_session_facts.dart';
-
-/// The Demo roster's class started this long ago; its first person arrived this much before it.
-const _rosterUnderWay = Duration(minutes: 30);
-const _rosterArrivedEarly = Duration(minutes: 5);
-/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
-const _rosterClosedAgo = Duration(hours: 3);
+export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
@@ -93,6 +88,35 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
         (weekday: DateTime.saturday, startMinute: 10 * 60, endMinute: 13 * 60),
       ],
     ),
+    // #4352 -- Emil teaches the mat class on Thursday evenings as an independent contractor
+    SessionPractitioner(
+      id: 'demo-studio-emil',
+      displayName: 'Emil Brandt',
+      serviceIds: {demoStudioPilatesMatId},
+      hours: [(weekday: DateTime.thursday, startMinute: 18 * 60, endMinute: 21 * 60)],
+    ),
+  ],
+};
+
+/// #4352 -- Studio Brighton's engagements: Dalia an employee since January, Emil a contractor since March; nothing billed.
+final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
+  demoStudioSpaceId: [
+    PractitionerEngagement(
+      id: 'demo-studio-engagement-dalia',
+      practitionerId: 'demo-studio-dalia',
+      kind: EngagementKind.employee,
+      validFrom: DateTime(2026),
+      memberId: demoStudioDaliaMemberId,
+      employed: true,
+    ),
+    PractitionerEngagement(
+      id: 'demo-studio-engagement-emil',
+      practitionerId: 'demo-studio-emil',
+      kind: EngagementKind.contractor,
+      validFrom: DateTime(2026, 3),
+      supplierId: demoStudioEmilSupplier.id,
+      supplierName: demoStudioEmilSupplier.name,
+    ),
   ],
 };
 
@@ -143,20 +167,12 @@ TimetableEntry _studioClass(String service, int weekday, int startMinute, int mi
       validFrom: from,
     );
 
-/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
-DateTime _studioMovedFriday(DateTime today) =>
-    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
-
-/// What becomes of single dates of the Demo's timetable, by entry: Studio Brighton's Friday class of next week runs on the
-/// Saturday at 10:00.
-Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
-  final friday = _studioMovedFriday(today);
-  return {
-    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
-      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
-    },
-  };
-}
+/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
+Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) => {
+  'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
+    demoStudioMovedFriday(today): DateMoved(date: demoStudioMovedSaturday(today), startMinute: 10 * 60),
+  },
+};
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.
@@ -241,11 +257,12 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
     capacity: capacity,
     places: places,
   );
-  final under = minute.subtract(_rosterUnderWay);
+  final under = minute.subtract(demoRosterUnderWay);
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
-        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(_rosterArrivedEarly), via: 'me'),
+        place('camille', 'Camille Roux', RosterPlaceState.attended,
+            at: under.subtract(demoRosterArrivedEarly), via: 'me'),
         place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
         place('jade', 'Jade Perrin', RosterPlaceState.booked),
       ]),
@@ -256,9 +273,9 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       session('barre', 'Barre', 'Tom Vidal', minute.add(const Duration(hours: 5)), 8, [
         place('emma', 'Emma Colin', RosterPlaceState.booked),
       ]),
-      session('stretch', 'Stretching', 'Tom Vidal', minute.subtract(_rosterClosedAgo), 8, [
+      session('stretch', 'Stretching', 'Tom Vidal', minute.subtract(demoRosterClosedAgo), 8, [
         place('lea', 'Léa Marchand', RosterPlaceState.noShow),
-        place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(_rosterClosedAgo)),
+        place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(demoRosterClosedAgo)),
       ], state: RosterSessionState.completed),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
@@ -330,7 +347,7 @@ typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to, String bookingId,
     String serviceId, String memberId});
 
-/// #3637 -- the Demo's appointments, as 1176 and 1183 keep them: a service's free times are the hours of each practitioner
+/// #3637 -- the Demo's appointments, as 1176 and 1186 keep them: a service's free times are the hours of each practitioner
 /// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
 /// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
 /// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times.
@@ -436,7 +453,7 @@ class DemoAppointments implements AppointmentPort {
         practitionerId: t.practitionerId, startsAt: t.startsAt, endsAt: t.endsAt);
   }
 
-  /// #3637 (1185) -- [bookingId] moved to [startsAt]: its old time given up first (given back when the new one is not
+  /// #3637 (1187) -- [bookingId] moved to [startsAt]: its old time given up first (given back when the new one is not
   /// free), a new session and booking, the deposit following it, held until the same moment while unpaid.
   @override
   Future<AppointmentAnswer> reschedule(String workspaceId, {required String requestId, required String bookingId,
@@ -484,8 +501,7 @@ class DemoAppointments implements AppointmentPort {
         (practitionerId: f.practitionerId, startsAt: f.startsAt, endsAt: f.endsAt)]);
 
   static AppointmentAnswer _replay(AppointmentAnswer a) => AppointmentAnswer(
-      booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true,
-          heldUntil: a.booking.heldUntil, deposit: a.booking.deposit),
+      booking: DemoSessionBooking.replayed(a.booking),
       sessionId: a.sessionId, practitionerId: a.practitionerId, startsAt: a.startsAt, endsAt: a.endsAt);
 
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));

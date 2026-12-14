@@ -48,7 +48,10 @@ const Map<String, List<String>> _masterTables = {
   'dayPackages': ['packages'], // #4653
   'carnets': ['credit_products'],
   'feeBands': ['fee_bands'],
-  'sessionPractitioners': ['session_practitioners', 'session_practitioner_services', 'session_practitioner_hours'], // #3630
+  'sessionPractitioners': [
+    'session_practitioners', 'session_practitioner_services', 'session_practitioner_hours', // #3630
+    'session_practitioner_engagements', // #4352
+  ],
   'sessionTimetable': ['session_timetable_entries', 'session_timetable_exceptions', 'session_settings'], // #3631
   'accountingExportProfiles': ['accounting_export_profiles'],
   'retentionPolicies': ['retention_policies'],
@@ -191,6 +194,9 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   '1105_session_room_is_a_place.sql': _Fixture(
     'supabase/tests/database/707_shared_room_guard.sql',
+  ),
+  '1184_practitioner_engagements.sql': _Fixture(
+    'supabase/tests/database/765_practitioner_engagements.sql',
   ),
   '1157_session_resource_revisions.sql': _NoOwnerRows(
     '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',

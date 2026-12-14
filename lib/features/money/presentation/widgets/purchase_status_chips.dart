@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_status.dart';
@@ -36,11 +37,11 @@ class PurchaseStatusChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = purchaseStatusOf(detail);
-    Widget chip(String key, IconData icon, String label) => Chip(
+    Widget chip(String key, IconData icon, String label) => ReadOnlyChip(
       key: ValueKey(key),
       avatar: Icon(icon, size: 18),
-      label: Text(label),
-      visualDensity: VisualDensity.compact,
+      label: label,
+      compact: true,
     );
     return Wrap(
       key: const ValueKey('purchase-state'),

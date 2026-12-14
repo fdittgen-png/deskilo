@@ -7,7 +7,9 @@
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
 // #4690 -- DKO15: the room's place is booked then. #3636 (1167) -- DKO06 booked_move_removed; DKO01
-// booked_unknown. #4804 (1179) -- DKO01 room_too_small: more places than the room holds.
+// booked_unknown. #4804 (1179) -- DKO01 room_too_small: more places than the room holds. #4352 -- DKO01 a practitioner's
+// engagement: a member or a supplier of another business, two of one kind at once, one without its link, one ending
+// before it starts.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
@@ -109,6 +111,11 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _closedDay => l10n.refusalSessionClosedDay,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
+  _memberNotEmployee => l10n.refusalSessionNotAnEmployee,
+  _supplierElsewhere => l10n.refusalSessionSupplierElsewhere,
+  _engagementOverlap => l10n.refusalSessionEngagementOverlap,
+  _engagementLink => l10n.refusalSessionEngagementLink,
+  _engagementDates => l10n.refusalSessionEngagementDates,
   _ => l10n.refusalSessionRule,
 };
 
@@ -145,3 +152,9 @@ const _alreadyCopied = 'already_copied';
 // #3636 -- and 1167: what becomes of a booked class
 const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';
+// #4352 -- and 1184: a practitioner's engagement refused, the detail naming why
+const _memberNotEmployee = 'member_not_employee';
+const _supplierElsewhere = 'supplier_elsewhere';
+const _engagementOverlap = 'engagement_overlap';
+const _engagementLink = 'engagement_link';
+const _engagementDates = 'engagement_dates';
