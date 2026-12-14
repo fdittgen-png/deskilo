@@ -253,7 +253,7 @@ class _UnitContent extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(l.itemName),
             subtitle: Text([if (l.lotCode.isNotEmpty) l.lotCode, for (final p in l.pieces) if (p.tag.isNotEmpty) p.tag].join(' · ')),
-            trailing: Text('${appFormatOf(context).quantity(l.quantity)} ${l.unit}'),
+            trailing: Text('${appFormatOf(context).shownQuantity(l.quantity)} ${l.unit}'),
           ),
         for (final c in d.children) ListTile(contentPadding: EdgeInsets.zero, title: Text(c.code), subtitle: Text(l10n.stockUnitNestedIn(d.unit.code))),
       ],
