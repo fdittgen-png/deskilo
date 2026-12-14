@@ -97,12 +97,10 @@ void main() {
     expect(find.byKey(const ValueKey('bank-statements-empty')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bank-import')));
     await tester.pumpAndSettle();
-    // The format is recognised and already chosen.
-    final format = tester.widget<RadioGroup<BankFileFormat>>(
-      find.byKey(const ValueKey('bank-format-group')),
-    );
-    expect(format.groupValue, BankFileFormat.camt054);
-    await tester.tap(find.byKey(const ValueKey('bank-format-read')));
+    // #5067 -- the format is recognised: the file goes straight to its preview, which names it
+    expect(find.byKey(const ValueKey('bank-format-group')), findsNothing);
+    expect(find.text('ISO 20022 notification (camt.054)'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('bank-preview-import')));
     await tester.pumpAndSettle();
     expect(find.text('Imported: 3 new entries, 0 already known, 0 to review.'), findsOneWidget);
     expect(find.textContaining('CH9300762011623852957'), findsOneWidget);
@@ -112,7 +110,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('bank-import')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('bank-format-read')));
+    await tester.tap(find.byKey(const ValueKey('bank-preview-import')));
     await tester.pumpAndSettle();
     expect(find.text('This file was already imported. Nothing was added.'), findsOneWidget);
     expect(await bank.fetchStatements('ws-1'), hasLength(1));

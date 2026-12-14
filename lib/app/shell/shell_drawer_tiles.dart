@@ -5,14 +5,14 @@
 // were closures inside ShellDrawer.build.
 //
 // #4836 — the indent says the level: a first-level row has an icon and its
-// text after it; a group's pages and its second levels start in the column of
-// the group's title, with no icon; a page of a second level one step further.
-// A second level that opens with its group (Operations) is a label, never a
-// fold: its daily pages cannot be hidden. A module's title wraps rather than
-// being cut and is bold while open; no chevron takes the primary colour; a
-// fold of a module (Reports, Setup) carries the count of its pages.
-// One module is open at a time ([ModuleFolds]).
+// text after it; a group's pages and its folds (Reports, Setup) start in the
+// column of the group's title, with no icon; a page of a fold one step
+// further. A module's title wraps rather than being cut and is bold while
+// open; no chevron takes the primary colour; a fold carries the count of its
+// pages. One module is open at a time ([ModuleFolds]). The first level is in
+// named parts ([MenuPartLabel]).
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
@@ -170,7 +170,7 @@ class DrawerGroup extends StatelessWidget {
   String get id => group.id;
   String get title => group.title;
 
-  /// Null for a second level: a quieter heading in the column of its
+  /// Null for a fold of a module: a quieter heading in the column of its
   /// group's title, with no icon of its own.
   IconData? get icon => group.icon;
   List<DrawerEntry> get entries => group.entries;
@@ -185,30 +185,6 @@ class DrawerGroup extends StatelessWidget {
       for (final e in entries) tile(e, icon == null ? 2 : 1),
       ...after,
     ];
-    final quiet = theme.textTheme.labelMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    if (icon == null && group.open) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Padding(
-              key: ValueKey('drawer-level-$id'),
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                _titleStart,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.xs,
-              ),
-              child: Text(title, style: quiet),
-            ),
-          ),
-          ...children,
-        ],
-      );
-    }
     final fold = this.fold;
     final quietIcon = theme.colorScheme.onSurfaceVariant;
     return ListTileTheme.merge(
@@ -298,4 +274,88 @@ class _FoldTitle extends StatelessWidget {
       ],
     );
   }
+}
+
+/// #4836 — the label over a part of the menu's first level (Manage, This
+/// space): small capitals, not a control.
+class MenuPartLabel extends StatelessWidget {
+  const MenuPartLabel({required this.label, super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      header: true,
+      label: label,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.md,
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.xs,
+        ),
+        child: Text(
+          label.toUpperCase(),
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            letterSpacing: 0.8,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// #4836 — rebuilds with whether [fold] is open: a main activity's row is
+/// highlighted only while the module that also holds it is folded. A module
+/// sets its fold while it is built (restored or first drawn): the row then
+/// follows on the next frame, never in the middle of a build.
+class FoldWatch extends StatefulWidget {
+  const FoldWatch({required this.fold, required this.builder, super.key});
+
+  final ExpansibleController fold;
+  final Widget Function(BuildContext context, {required bool open}) builder;
+
+  @override
+  State<FoldWatch> createState() => _FoldWatchState();
+}
+
+class _FoldWatchState extends State<FoldWatch> {
+  @override
+  void initState() {
+    super.initState();
+    widget.fold.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(FoldWatch old) {
+    super.didUpdateWidget(old);
+    if (old.fold == widget.fold) return;
+    old.fold.removeListener(_changed);
+    widget.fold.addListener(_changed);
+  }
+
+  void _changed() {
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    } else {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.fold.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.builder(context, open: widget.fold.isExpanded);
 }

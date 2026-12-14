@@ -2,15 +2,18 @@
 //
 // #4836 — the menu shows its levels, one active page and the business it
 // belongs to, in the desk's sidebar (272 px at 1440) and the phone's drawer
-// (390): a page of a group starts in its title's column with no icon, a page
-// of a second level one step further; Operations is a label, not a fold; the
-// route-ownership map (#4821) highlights exactly one row; the business's name
-// and the way back to Me stay on screen while the list scrolls.
+// (390): a group's daily pages start in its title's column with no icon, a
+// page of a fold (Reports, Setup) one step further; no Operations is drawn;
+// the first level is in named parts (Manage, This space); a group lists a
+// main activity's page too, and the route-ownership map (#4821) highlights
+// exactly one row; the business's name and the way back to Me stay on screen
+// while the list scrolls.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_ownership.dart' show currentRouteOf;
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
+import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -98,24 +101,20 @@ Finder _labelOf(String key) =>
 /// reads them.
 void _expectLevels(WidgetTester tester, String rendering) {
   final group = _start(tester, _titleOf('sales', _en.uxNavSales));
-  final operations = _start(
-    tester,
-    _titleOf('sales-operations', _en.navLevelOperations),
-  );
   final setup = _start(tester, _titleOf('sales-setup', _en.navLevelSetup));
   final quotes = _start(tester, _labelOf('drawer-quotes'));
   final methods = _start(tester, _labelOf('drawer-payment-methods'));
   final firstLevel = _start(tester, _labelOf('drawer-reserve'));
-  final reason = '$rendering: group $group, Operations $operations, '
-      'Setup $setup, Quotes $quotes, Payment methods $methods';
-  // A second level starts in its group's title column, like a first-level
-  // row's text; a page of a level starts right of both.
-  expect(operations, group, reason: reason);
+  final reason = '$rendering: group $group, Setup $setup, Quotes $quotes, '
+      'Payment methods $methods';
+  // A daily page and a fold start in their group's title column, like a
+  // first-level row's text; a page of a fold starts one step further.
+  expect(quotes, group, reason: reason);
   expect(setup, group, reason: reason);
   expect(firstLevel, group, reason: reason);
-  expect(quotes, greaterThan(operations), reason: reason);
-  expect(quotes, greaterThan(group), reason: reason);
-  expect(methods, quotes, reason: reason);
+  expect(methods, quotes + 16, reason: reason);
+  expect(find.text(_en.uxReportsTitle), findsWidgets);
+  expect(find.text('Operations'), findsNothing, reason: rendering);
   // Only the first level carries an icon.
   expect(
     find.descendant(of: _key('drawer-reserve'), matching: find.byType(Icon)),
@@ -167,35 +166,106 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Operations is a label, not a fold control: a tap on it '
-      'leaves its daily pages on screen', (tester) async {
+  testWidgets('in every module the daily pages start in the title\'s column '
+      'with no icon, the pages of a fold 16 px further', (tester) async {
     final router = await _pump(tester, _sidebar);
     await _go(tester, router, '/reserve');
-    await openMenuGroup(tester, 'sales');
-    await tester.pumpAndSettle();
-    final heading = _titleOf('sales-operations', _en.navLevelOperations);
+    final tree = menuTargetTree(desk: true);
+    expect(tree.keys, hasLength(8));
+    for (final MapEntry(key: id, value: shape) in tree.entries) {
+      await openMenuGroupWhole(tester, id);
+      await _settle(tester);
+      final title = tester.widget<DrawerGroup>(menuGroup(id)).title;
+      final column = _start(tester, _titleOf(id, title));
+      final levels = <String, Object?>{
+        if (shape is Map) ...shape.cast<String, Object?>() else id: shape,
+      };
+      for (final MapEntry(key: level, value: keys) in levels.entries) {
+        for (final key in keys as List) {
+          final page = find
+              .descendant(of: menuGroup(level), matching: _key('drawer-$key'))
+              .first;
+          final label = find
+              .descendant(of: page, matching: find.byType(Text))
+              .first;
+          await tester.ensureVisible(label);
+          expect(
+            _start(tester, label),
+            level == id ? column : column + 16,
+            reason: '$id › $level › $key',
+          );
+          expect(
+            tester.widget<ListTile>(page).leading,
+            isNull,
+            reason: '$key has no icon',
+          );
+        }
+      }
+    }
+    expect(find.text('Operations'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the first level is in three parts: the activities with no '
+      'label, Manage over the modules, This space over what belongs to the '
+      'space', (tester) async {
+    final router = await _pump(tester, _sidebar);
+    await _go(tester, router, '/reserve');
+    final manage = find.text(_en.billingCustomerManage.toUpperCase());
+    final space = find.text(_en.navPartThisSpace.toUpperCase());
+    expect(manage, findsOneWidget);
+    expect(space, findsOneWidget);
+    double top(Finder f) => tester.getTopLeft(f).dy;
+    expect(top(manage), greaterThan(top(_key('drawer-reserve'))));
+    expect(top(manage), lessThan(top(_titleOf('reporting', _en.uxNavReporting))));
+    await tester.ensureVisible(space);
+    await _settle(tester);
+    expect(top(space), greaterThan(top(_titleOf('workspace', _en.uxNavWorkspace))));
+    for (final key in ['drawer-task-wizard', 'drawer-documents', 'drawer-privacy', 'drawer-settings']) {
+      expect(top(_key(key)), greaterThan(top(space)), reason: key);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a main activity\'s page is in its module too: one row is '
+      'highlighted, the module\'s while it is open, else the first level\'s; '
+      'the classes to book read Book a class beside the studio', (tester) async {
+    final router = await _pump(tester, _sidebar);
+    final sidebar = _key('shell-sidebar');
     expect(
-      find.ancestor(of: heading, matching: find.byType(ExpansionTile)),
-      findsOneWidget,
-      reason: 'inside its group only, never a fold of its own',
-    );
-    expect(
-      find.ancestor(of: heading, matching: find.byType(InkWell)),
-      findsNothing,
-      reason: 'not a control',
-    );
-    await tester.tap(heading, warnIfMissed: false);
-    await tester.pumpAndSettle();
-    expect(_key('drawer-quotes'), findsOneWidget);
-    expect(_key('drawer-billing-customers'), findsOneWidget);
-    // Reports and Setup still fold.
-    expect(
-      find.ancestor(
-        of: _titleOf('sales-setup', _en.navLevelSetup),
-        matching: find.byType(ExpansionTile),
+      find.descendant(
+        of: _key('drawer-nav-classes'),
+        matching: find.text(_en.navBookClass),
       ),
-      findsNWidgets(2),
+      findsOneWidget,
     );
+    for (final (location, entry, module, title, label) in [
+      ('/till', 'drawer-till', 'sales', _en.uxNavSales, _en.tillTitle),
+      (
+        Routes.sessionTimetable,
+        'drawer-session-timetable',
+        'studio',
+        _en.featureSessionsTitle,
+        _en.sessionTimetableTitle,
+      ),
+    ]) {
+      await _go(tester, router, location);
+      expect(_highlighted(tester, sidebar), [entry], reason: location);
+      expect(menuPlaceOf(tester, entry), isNull,
+          reason: '$location: its module is left folded');
+      await openMenuGroup(tester, module);
+      await _settle(tester);
+      expect(menuPlaceOf(tester, entry), module, reason: location);
+      expect(_highlighted(tester, sidebar), [entry], reason: location);
+      final highlighted = find.descendant(
+        of: menuGroup(module),
+        matching: find.byWidgetPredicate((w) => w is ListTile && w.selected),
+      );
+      expect(highlighted, findsOneWidget, reason: '$location: the module\'s row');
+      final crumbs = tester.widget<DeskBreadcrumb>(find.byType(DeskBreadcrumb)).crumbs;
+      expect([crumbs.first.label, crumbs.last.label], [title, label]);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('one highlighted row per route, the entry that owns it, in its '
@@ -213,6 +283,7 @@ void main() {
       ('/stock/value', 'drawer-stock-value'),
       ('/members', 'drawer-members'),
       ('/sessions/held', 'drawer-nav-classes'),
+      ('/till', 'drawer-till'),
     ]) {
       await _go(tester, router, location);
       expect(_highlighted(tester, sidebar), [owner], reason: location);
@@ -295,7 +366,7 @@ void main() {
       expect(count, '${menuEntriesOf(tester, level).length}', reason: level);
     }
     expect(_key('drawer-level-count-sales-operations'), findsNothing,
-        reason: 'Operations is a label, not a fold');
+        reason: 'no Operations is drawn');
     expect(tester.takeException(), isNull);
   });
 

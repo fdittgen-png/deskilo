@@ -10,6 +10,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_label_kinds.dart';
+
+export 'bank_label_kinds.dart' show BankLineKind;
+
 /// The file formats a statement is read from.
 enum BankFileFormat {
   /// ISO 20022 BankToCustomerStatement (end-of-day statement).
@@ -130,6 +134,7 @@ class BankLine {
     this.reference = '',
     this.endToEndId = '',
     this.remittance = '',
+    this.kind,
   });
 
   /// 1-based order of the movement in its file.
@@ -169,6 +174,10 @@ class BankLine {
   /// The unstructured remittance text, lines joined by a space.
   final String remittance;
 
+  /// #5067 -- what the bank's label names it (a transfer, a card payment, ...), read from the label's prefix; null when
+  /// the file says nothing of it. Shown, not stored.
+  final BankLineKind? kind;
+
   /// The line as the import RPC stores it (`import_bank_statement`).
   Map<String, Object?> toJson() => {
     'position': position,
@@ -196,6 +205,7 @@ class BankStatement {
     this.statementId = '',
     this.openingCents,
     this.closingCents,
+    this.derivedOpeningCents,
   });
 
   final BankFileFormat format;
@@ -215,6 +225,10 @@ class BankStatement {
   /// states them.
   final int? openingCents;
   final int? closingCents;
+
+  /// #5067 -- the balance before, when the file states none but a closing balance as of its last movement: the closing
+  /// balance minus the movements. Shown as derived, never stored as the bank's.
+  final int? derivedOpeningCents;
 
   final List<BankLine> lines;
 

@@ -442,27 +442,27 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 Usted está en un espacio y quiere llegar a una pantalla. Todo está en un único menú, y unos pocos botones se encuentran arriba.
 
-<p><img src="images/user-start-navigation--menu.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--menu.es.bb6f8a2ed.jpg" width="280"></p>
 
 **Pasos**
 
 1. Toque el botón ☰ de la parte superior izquierda. El menú se abre con el nombre de su espacio, **Volver a Yo** y los destinos diarios: **Reservar**, **Calendario**, **Miembros**, **Mis finanzas**.
 2. Toque un destino para abrirlo. Un número azul a su lado cuenta lo que le espera allí.
-3. Abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite. Un grupo con muchas páginas se abre en **Operaciones**, el trabajo diario; toque **Informes** o **Configuración**, debajo, para lo que se consulta o se configura. El número junto a **Informes** o **Configuración** cuenta sus páginas. Solo hay un grupo abierto a la vez: al abrir otro se cierra el que estaba abierto, salvo si contiene la página en pantalla.
-4. Abajo, **Biblioteca de documentos**, **Privacidad y datos** y **Ajustes** siempre están a mano.
+3. En **Gestionar**, abra **Informes**, **Miembros y acceso**, **Ventas y cobros**, **Tesorería y contabilidad** o **Configurar el espacio** para ver las herramientas de administración que su rol permite. Un grupo lista sus páginas del día a día directamente bajo su nombre; lo que se consulta espera en **Informes** y lo que se configura en **Configuración**, un nivel más abajo. El número junto a **Informes** o **Configuración** cuenta sus páginas. Un grupo muestra todas sus páginas, también la de una de sus actividades principales: **Caja** está también en **Ventas y cobros**, **Horario** en **Clases y citas**. Solo una de las dos filas se resalta: la del grupo mientras el grupo está abierto, si no la de la actividad principal. Solo hay un grupo abierto a la vez: al abrir otro se cierra el que estaba abierto, salvo si contiene la página en pantalla.
+4. Abajo, en **Este espacio**, **Asistente de tareas**, **Biblioteca de documentos**, **Privacidad y datos** y **Ajustes** siempre están a mano.
 5. Toque el avatar de la parte superior derecha, o **Volver a Yo**, para salir del espacio y volver a [Yo](https://fdittgen-png.github.io/deskilo/#/me).
 
-<p><img src="images/user-start-navigation--groups.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--groups.es.bb6f8a2ed.jpg" width="280"></p>
 
 **Conviene saber**
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
-- El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
+- El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](#estilo-de-navegación) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
 
-<p><img src="images/user-start-navigation--header.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--header.es.bb6f8a2ed.jpg" width="280"></p>
 
 <p><img src="images/user-start-navigation--sidebar.es.b8fa17aa9.jpg" width="560"></p>
 
@@ -3447,7 +3447,7 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 **Público:** Administrador/a · Propietario
 
-Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. El grupo se abre en **Operaciones**, las páginas de cada día; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
+Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
 - **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta.
 - **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
