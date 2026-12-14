@@ -17,7 +17,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/arrived_accounting_sign_in.dart';
@@ -90,12 +90,12 @@ class _AccountingSignInReturnScreenState
     return Scaffold(
       // The page is reached by a link, with no page behind it: its bar
       // carries the way back to Accounting.
-      appBar: AppBar(
+      appBar: pageBar(context,
+        title: l10n.hubAccountingTitle,
         leading: BackButton(
           key: const ValueKey('accounting-sign-in-bar-back'),
           onPressed: () => context.go(Routes.moneyAccounting),
         ),
-        title: PageTitle(l10n.hubAccountingTitle),
       ),
       body: ListView(
         padding: AppSpacing.gutterAll,

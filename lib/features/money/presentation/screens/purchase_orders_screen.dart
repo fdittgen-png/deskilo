@@ -17,9 +17,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/purchase.dart';
 import '../widgets/purchase_order_sheet.dart';
 import 'money_view_data.dart';
@@ -59,8 +57,8 @@ class PurchaseOrdersScreen extends ConsumerWidget {
     return ShortcutScope(
       handlers: {if (mayAdd) AppShortcutId.newRecord: add},
       child: Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.purchaseOrdersTitle),
+        appBar: pageBar(context,
+          title: l10n.purchaseOrdersTitle,
           actions: actions,
         ),
         body: workspace == null

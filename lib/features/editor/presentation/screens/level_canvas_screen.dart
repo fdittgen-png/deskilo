@@ -8,8 +8,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/canvas_controls.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/floor_plan_editing.dart';
@@ -128,8 +127,8 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
         : selectedElementOf(shownPlan, _selectedKind, _selectedId);
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(level?.name ?? ''),
+      appBar: pageBar(context,
+        title: level?.name ?? '',
         actions: [
           LevelBackgroundMenu(
             hasBackground: level?.hasBackground ?? false,
