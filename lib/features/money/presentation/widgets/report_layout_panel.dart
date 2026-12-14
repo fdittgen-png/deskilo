@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 
 class ReportLayoutPanel extends StatelessWidget {
   const ReportLayoutPanel({
@@ -52,11 +53,11 @@ class ReportLayoutPanel extends StatelessWidget {
                 ),
               ),
               // Which engine draws this document, said plainly.
-              Chip(
+              ReadOnlyChip(
                 key: const ValueKey('report-layout-engine-chip'),
-                label: Text(hasLayout
+                label: hasLayout
                     ? (l10n.reportLayoutActive)
-                    : (l10n.reportLayoutBands)),
+                    : (l10n.reportLayoutBands),
                 avatar: Icon(
                   hasLayout ? Icons.grid_on : Icons.view_agenda_outlined,
                   size: 18,

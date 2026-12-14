@@ -17,6 +17,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -236,7 +237,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Chip(label: Text(label), visualDensity: VisualDensity.compact);
+      ReadOnlyChip(label: label, compact: true);
 }
 
 /// #4418 -- the word for how the payment of an open claim ended; none for

@@ -25,6 +25,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/assign_role.dart';
 import '../../domain/member.dart';
@@ -129,7 +130,7 @@ class MemberRolesCard extends ConsumerWidget {
               : null,
         )
       else
-        Chip(
+        ReadOnlyChip(
           key: baseRoleKey,
           avatar: Icon(
             base == PermissionRole.member
@@ -137,12 +138,12 @@ class MemberRolesCard extends ConsumerWidget {
                 : Icons.workspace_premium_outlined,
             size: 18,
           ),
-          label: Text(baseName),
+          label: baseName,
         ),
       if (successor != null)
-        Chip(
+        ReadOnlyChip(
           avatar: const Icon(Icons.hourglass_empty, size: 18),
-          label: Text(successor),
+          label: successor,
         ),
       for (final role in held)
         InputChip(

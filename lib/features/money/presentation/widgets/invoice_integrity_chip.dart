@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../providers/money_providers.dart';
 
 class InvoiceIntegrityChip extends ConsumerWidget {
@@ -29,11 +30,11 @@ class InvoiceIntegrityChip extends ConsumerWidget {
           _Integrity.altered => (l10n.invoiceIntegrityAltered, Theme.of(context).colorScheme.error),
           _Integrity.unverifiable => (l10n.invoiceIntegrityUnverifiable, Theme.of(context).colorScheme.outline),
         };
-        return Chip(
+        return ReadOnlyChip(
           key: ValueKey('invoice-integrity-$invoiceId'),
           avatar: Icon(status == _Integrity.altered ? Icons.warning_amber_outlined : Icons.verified_outlined, size: 16, color: color),
-          label: Text(label),
-          visualDensity: VisualDensity.compact,
+          label: label,
+          compact: true,
         );
       },
     );

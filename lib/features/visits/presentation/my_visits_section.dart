@@ -16,6 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/kit/read_only_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/guest_participation.dart';
 import '../providers/visits_providers.dart';
@@ -129,10 +130,10 @@ class _GuestVisitCardState extends ConsumerState<GuestVisitCard> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
-                Chip(
+                ReadOnlyChip(
                   key: ValueKey('me-visit-status-${visit.status.name}'),
-                  label: Text(_guestVisitStatusLabel(l10n, visit.status)),
-                  visualDensity: VisualDensity.compact,
+                  label: _guestVisitStatusLabel(l10n, visit.status),
+                  compact: true,
                 ),
               ],
             ),

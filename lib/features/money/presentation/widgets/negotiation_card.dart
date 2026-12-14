@@ -15,6 +15,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -105,11 +106,10 @@ class NegotiationCard extends ConsumerWidget {
             ]),
               if (pending != null)
                 Align(alignment: Alignment.centerLeft, child:
-                Chip(
+                ReadOnlyChip(
                   key: const ValueKey('negotiation-pending'),
-                  label: Text(
-                      l10n.negotiationPendingBadge),
-                  visualDensity: VisualDensity.compact,
+                  label: l10n.negotiationPendingBadge,
+                  compact: true,
                 )),
             const SizedBox(height: AppSpacing.xs),
             Text(

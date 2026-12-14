@@ -22,6 +22,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/business_day.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/private_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -401,7 +402,7 @@ class _StateChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Chip(label: Text(label), visualDensity: VisualDensity.compact);
+      ReadOnlyChip(label: label, compact: true);
 }
 
 /// #2557 C5 / #2552 XPRIV-01 — a phone is read where others can see it: a
