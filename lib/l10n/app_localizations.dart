@@ -55380,6 +55380,12 @@ abstract class AppLocalizations {
   /// **'The room is already taken at that time.'**
   String get refusalSessionRoomTaken;
 
+  /// #4804 (1179) the server refused an entry with more places than its room holds
+  ///
+  /// In en, this message translates to:
+  /// **'The room holds fewer people than the class\'s places.'**
+  String get refusalSessionRoomTooSmall;
+
   /// #3635 refusal DKO14 badge_unknown
   ///
   /// In en, this message translates to:
@@ -61096,6 +61102,12 @@ abstract class AppLocalizations {
   /// **'The end comes after the start.'**
   String get sessionHoursEndNotAfterStart;
 
+  /// #4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'
+  ///
+  /// In en, this message translates to:
+  /// **'midnight'**
+  String get sessionHoursEndOfDay;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd
   ///
   /// In en, this message translates to:
@@ -61149,6 +61161,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To {time}'**
   String sessionHoursTo(String time);
+
+  /// #4804 a practitioner's hours: the box that makes a span end at midnight
+  ///
+  /// In en, this message translates to:
+  /// **'Until the end of the day'**
+  String get sessionHoursUntilEndOfDay;
 
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday
   ///
@@ -62109,6 +62127,12 @@ abstract class AppLocalizations {
   /// **'Places'**
   String get sessionTimetableCapacity;
 
+  /// #4804 the timetable: more places than the chosen room holds
+  ///
+  /// In en, this message translates to:
+  /// **'{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.'**
+  String sessionTimetableCapacityAboveRoom(int capacity);
+
   /// #3631 the timetable: sessionTimetableCapacityRange
   ///
   /// In en, this message translates to:
@@ -62198,6 +62222,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No service is offered as a class yet: choose how one is offered in its sheet.'**
   String get sessionTimetableNoClasses;
+
+  /// #4804 the timetable: no practitioner gives the chosen class
+  ///
+  /// In en, this message translates to:
+  /// **'No practitioner gives this class yet: add it to a practitioner\'s services first.'**
+  String get sessionTimetableNoPractitionerGives;
+
+  /// #4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)
+  ///
+  /// In en, this message translates to:
+  /// **'This time is outside {name}\'s weekly hours.'**
+  String sessionTimetableOutsideHours(String name);
 
   /// #3631 the timetable: sessionTimetablePlaces
   ///

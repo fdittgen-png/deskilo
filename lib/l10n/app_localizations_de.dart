@@ -35159,6 +35159,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Raum ist zu dieser Zeit schon belegt.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'Der Raum fasst weniger Personen, als der Kurs Plätze hat.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown =>
       'Dieser Ausweis ist nicht bekannt.';
 
@@ -38802,6 +38806,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'Das Ende liegt nach dem Beginn.';
 
   @override
+  String get sessionHoursEndOfDay => 'Mitternacht';
+
+  @override
   String get sessionHoursExceptionAdd => 'Ausnahme hinzufügen';
 
   @override
@@ -38832,6 +38839,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'Bis $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Bis zum Ende des Tages';
 
   @override
   String get sessionHoursWeekday => 'Tag';
@@ -39517,6 +39527,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionTimetableCapacity => 'Plätze';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'Der Raum fasst $capacity Personen',
+      one: 'Der Raum fasst 1 Person',
+    );
+    return '$_temp0: nicht mehr Plätze als das.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Plätze von 1 bis $max.';
   }
@@ -39575,6 +39596,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Noch keine Leistung wird als Kurs angeboten: Wählen Sie es in ihrem Blatt.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Noch keine Fachkraft gibt diesen Kurs: Fügen Sie ihn zuerst den Leistungen einer Fachkraft hinzu.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Diese Zeit liegt außerhalb der Wochenzeiten von $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {

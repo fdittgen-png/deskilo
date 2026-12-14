@@ -1153,5 +1153,39 @@
   "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
   "@sessionResourceChanged": {
     "description": "#4801 a room or practitioner changed by someone else since it was opened"
+  },
+  "sessionHoursEndOfDay": "midnight",
+  "@sessionHoursEndOfDay": {
+    "description": "#4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'"
+  },
+  "sessionHoursUntilEndOfDay": "Until the end of the day",
+  "@sessionHoursUntilEndOfDay": {
+    "description": "#4804 a practitioner's hours: the box that makes a span end at midnight"
+  },
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.",
+  "@sessionTimetableCapacityAboveRoom": {
+    "description": "#4804 the timetable: more places than the chosen room holds",
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableNoPractitionerGives": "No practitioner gives this class yet: add it to a practitioner's services first.",
+  "@sessionTimetableNoPractitionerGives": {
+    "description": "#4804 the timetable: no practitioner gives the chosen class"
+  },
+  "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
+  "@sessionTimetableOutsideHours": {
+    "description": "#4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRoomTooSmall": "The room holds fewer people than the class's places.",
+  "@refusalSessionRoomTooSmall": {
+    "description": "#4804 (1179) the server refused an entry with more places than its room holds"
   }
 }

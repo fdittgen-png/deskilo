@@ -34799,6 +34799,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The room is already taken at that time.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'The room holds fewer people than the class\'s places.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown => 'This badge is not known.';
 
   @override
@@ -38399,6 +38403,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'The end comes after the start.';
 
   @override
+  String get sessionHoursEndOfDay => 'midnight';
+
+  @override
   String get sessionHoursExceptionAdd => 'Add an exception';
 
   @override
@@ -38429,6 +38436,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'To $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Until the end of the day';
 
   @override
   String get sessionHoursWeekday => 'Day';
@@ -39110,6 +39120,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionTimetableCapacity => 'Places';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'The room holds $capacity people',
+      one: 'The room holds 1 person',
+    );
+    return '$_temp0: no more places than that.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Places from 1 to $max.';
   }
@@ -39168,6 +39189,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'No service is offered as a class yet: choose how one is offered in its sheet.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'No practitioner gives this class yet: add it to a practitioner\'s services first.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'This time is outside $name\'s weekly hours.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
