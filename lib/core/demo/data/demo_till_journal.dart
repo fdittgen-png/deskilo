@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4371 -- the Demo's French till journal, as 1072 keeps it: last month's front counter (opened, three sales, closed)
+// #4371 -- the Demo's French till journal, as 1072 and 1186 keep it: last month's front counter (opened, three sales, closed)
 // and its day close, each entry chained on the one before in its stream (the server's hash, till_journal.dart) and
 // signed with the Demo business's key (ECDSA P-256, as the signer does). A month or a year is closed once, after it
-// ended; its archive holds the period's entries and verifies with the public key alone.
+// ended, freezing each stream's bounds and the period's totals; its archive holds the period's entries, the business
+// stream on to the close as proof, and verifies with the public key alone, as fiscal evidence too.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -37,6 +38,12 @@ class DemoTillJournal implements TillJournalPort {
   final DateTime _today;
   final List<({TillJournalEntry entry, DateTime at, String id})> _rows = [];
 
+  /// The Demo business's one key, as the server lists it.
+  static const String _keyId = 'demo-journal-key';
+
+  static TillJournalKey get _key =>
+      TillJournalKey(id: _keyId, version: 1, publicKey: publicKey, fingerprint: tillJournalKeyFingerprint(publicKey));
+
   static String _two(int n) => n.toString().padLeft(2, '0');
 
   /// The public key the Demo's signatures hold with: the uncompressed point, base64.
@@ -61,6 +68,7 @@ class DemoTillJournal implements TillJournalPort {
         hash: hash,
         signature: _sign(hash),
         signatureAlgo: 1,
+        keyId: _keyId,
       ),
       at: at,
       id: 'demo-journal-${_rows.length + 1}',
@@ -109,33 +117,86 @@ class DemoTillJournal implements TillJournalPort {
     // closed twice is closed once
     final first = (await closes(workspaceId)).where((c) => c.kind == kind && c.period == period).firstOrNull;
     if (first != null) return first;
-    _append('business', kind.entryKind, {'period': period, 'from': '$from', 'to': '$to'}, _today);
+    // the close freezes each stream's bounds and the period's totals, as counter_period_close_v1 does
+    final streams = _bounds(from, to);
+    _append('business', kind.entryKind, {
+      'period': period,
+      'from': '$from',
+      'to': '$to',
+      'streams': {for (final MapEntry(:key, :value) in streams.entries) key: value.toJson()},
+      'period_totals': _totals(streams),
+    }, _today);
     return (await closes(workspaceId)).first;
+  }
+
+  /// Per stream with an entry before [to]: the last entry before [from] and the last before [to].
+  Map<String, TillJournalBounds> _bounds(DateTime from, DateTime to) {
+    TillJournalPoint lastBefore(String stream, DateTime at) {
+      final e = _rows.where((r) => r.entry.stream == stream && r.at.isBefore(at)).lastOrNull?.entry;
+      return (position: e?.position ?? 0, hash: e?.hash ?? tillJournalGenesis);
+    }
+
+    return {
+      for (final stream in {for (final r in _rows) if (r.at.isBefore(to)) r.entry.stream})
+        stream: TillJournalBounds(start: lastBefore(stream, from), end: lastBefore(stream, to)),
+    };
+  }
+
+  List<Map<String, Object?>> _totals(Map<String, TillJournalBounds> streams) {
+    final by = <String, ({int sales, int receipts})>{};
+    for (final r in _rows) {
+      final b = streams[r.entry.stream];
+      if (b == null || r.entry.position <= b.start.position || r.entry.position > b.end.position) continue;
+      if (r.entry.kind != TillJournalKind.receipt.wire) continue;
+      final body = JsonReader.of(jsonDecode(r.entry.body), context: 'demo_journal_receipt');
+      final was = by[body.string('currency')] ?? (sales: 0, receipts: 0);
+      by[body.string('currency')] = (sales: was.sales + body.integer('total_minor'), receipts: was.receipts + 1);
+    }
+    return [
+      for (final c in by.keys.toList()..sort())
+        {'currency': c, 'sales_minor': by[c]!.sales, 'corrections_minor': 0, 'receipts': by[c]!.receipts},
+    ];
   }
 
   @override
   Future<TillJournalArchiveData> archive(String workspaceId, String closeEntryId) async {
     final close = _rows.firstWhere((r) => r.id == closeEntryId);
     final body = JsonReader.of(jsonDecode(close.entry.body), context: 'demo_journal_close');
-    final from = DateTime.parse(body.string('from'));
-    final to = DateTime.parse(body.string('to'));
-    final kept = [
-      for (final r in _rows)
-        if (r.id == close.id || (!r.at.isBefore(from) && r.at.isBefore(to) && r.entry.stream != 'business') ||
-            (r.entry.stream == 'business' && !r.at.isBefore(from) && r.entry.position <= close.entry.position))
-          r.entry,
-    ];
+    final streams = tillJournalBoundsOf(body.objectOrEmpty('streams'));
+    final closeEnd = streams[close.entry.stream]?.end.position ?? 0;
+    final kept = <TillJournalEntry>[];
+    for (final stream in {for (final r in _rows) r.entry.stream}.toList()..sort()) {
+      for (final r in _rows.where((r) => r.entry.stream == stream)) {
+        final e = r.entry;
+        final b = streams[stream];
+        final inPeriod = b != null && e.position > b.start.position && e.position <= b.end.position;
+        final onToClose = stream == close.entry.stream && e.position > closeEnd && e.position <= close.entry.position;
+        if (!inPeriod && !onToClose) continue;
+        kept.add(onToClose && r.id != close.id
+            ? TillJournalEntry(stream: e.stream, position: e.position, kind: e.kind, body: e.body,
+                previousHash: e.previousHash, hash: e.hash, signature: e.signature, signatureAlgo: e.signatureAlgo,
+                keyId: e.keyId, proof: true)
+            : e);
+      }
+    }
     return TillJournalArchiveData(
       period: body.string('period'),
       entries: kept,
       publicKey: publicKey,
+      keys: [_key],
+      kind: close.entry.kind,
+      close: TillJournalCloseRef(stream: close.entry.stream, position: close.entry.position, hash: close.entry.hash),
+      streams: streams,
+      statesBounds: true,
       startsAt: {
-        for (final stream in {for (final e in kept) e.stream})
-          if (kept.firstWhere((e) => e.stream == stream) case final first when first.position > 1)
-            stream: (position: first.position - 1, hash: first.previousHash),
+        for (final MapEntry(:key, :value) in streams.entries)
+          if (value.start.position > 0 && (value.count > 0 || key == close.entry.stream)) key: value.start,
       },
     );
   }
+
+  @override
+  Future<Set<String>> keyFingerprints(String workspaceId) async => {_key.fingerprint};
 }
 
 /// The Demo's till journal: one book for the session, as of the Demo's [today].

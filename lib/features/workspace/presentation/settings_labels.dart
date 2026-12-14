@@ -103,7 +103,7 @@ String _counterSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_sales' => l10n.settingLabelCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingLabelCounterOfflinePriceTolerance,
       'counter.selling_place' => l10n.settingLabelCounterSellingPlace,
-      'counter.tse_outage_cutoff_hours' => l10n.settingLabelCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingLabelCounterCommissioningMode, // #4932
+      'counter.tse_outage_cutoff_hours' => l10n.settingLabelCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingLabelCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingLabelCounterFiscalYearStartMonth, // #4932, #4929
       _ => _itemGroupSettingLabel(l10n, key),
     };
 
@@ -289,7 +289,7 @@ String? _counterSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_minutes' => l10n.settingHintCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingHintCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingHintCounterOfflinePriceTolerance,
-      'counter.selling_place' => l10n.settingHintCounterSellingPlace, 'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingHintCounterCommissioningMode, // #4932
+      'counter.selling_place' => l10n.settingHintCounterSellingPlace, 'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, 'counter.commissioning_mode' => l10n.settingHintCounterCommissioningMode, 'counter.fiscal_year_start_month' => l10n.settingHintCounterFiscalYearStartMonth, // #4932, #4929
       _ => _itemGroupSettingHint(l10n, key),
     };
 
