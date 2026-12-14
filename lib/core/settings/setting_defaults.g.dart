@@ -100,6 +100,8 @@ abstract final class SettingDefaults {
   static const int counterTerminalPairAttempts = 5;
   /// `counter.terminal_pair_minutes`
   static const int counterTerminalPairMinutes = 5;
+  /// `counter.tse_outage_cutoff_hours`
+  static const int counterTseOutageCutoffHours = 48;
   /// `directory.geocoder_url`
   static const String directoryGeocoderUrl = 'https://photon.komoot.io/api/';
   /// `directory.tile_url_template`

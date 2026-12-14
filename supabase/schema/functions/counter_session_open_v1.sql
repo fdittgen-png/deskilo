@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.counter_session_open_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_float_minor bigint, p_denominations jsonb)
+CREATE OR REPLACE FUNCTION public.counter_session_open_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_float_minor bigint, p_denominations jsonb, p_release text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -14,10 +14,14 @@ declare
   v_by_denomination boolean;
   v_session public.counter_till_sessions;
   v_result jsonb;
+  v_release text := nullif(btrim(coalesce(p_release, '')), '');
 begin
   v_me := public.counter_till_actor(p_workspace_id);
   if p_request_id is null or p_till_id is null or p_float_minor is null or p_float_minor < 0 then
-    raise exception 'a session is opened with a request id, a till and its float' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "session_open_shape"}'::jsonb, 'a session is opened with a request id, a till and its float');
+  end if;
+  if char_length(v_release) > 100 then
+    perform public.refuse('DKL02', '{"reason": "release"}'::jsonb, 'an app release is named in at most 100 characters');
   end if;
   v_by_denomination := coalesce((public.setting_value(p_workspace_id, 'counter.count_by_denomination') #>> '{}')::boolean, false);
   if v_by_denomination and public.counter_denominations_total(p_denominations) is distinct from p_float_minor then
@@ -41,14 +45,17 @@ begin
     raise exception 'the day of this till is already closed' using errcode = 'DKL15', detail = jsonb_build_object('reason', 'day_closed', 'till_id', v_till.id)::text;
   end if;
   begin
-    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations)
-    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end)
+    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations, app_release)
+    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end, v_release)
     returning * into v_session;
   exception when unique_violation then
     raise exception 'this till is already open' using errcode = 'DKL12',
       detail = jsonb_build_object('reason', 'already_open', 'till_id', v_till.id,
                                   'session_id', (select s.id from public.counter_till_sessions s where s.till_id = v_till.id and s.state = 'open'))::text;
   end;
+  -- checked again at each open, after what the till's own rules refuse: the declaration, the country, the TSE, the till's
+  -- site or the release may have moved; a refusal takes the session back with it
+  perform public.counter_commissioning_require(p_workspace_id, v_till.id, v_release, 'open_session');
   v_result := jsonb_build_object('session_id', v_session.id, 'till_id', v_till.id, 'float_minor', p_float_minor::text, 'replayed', false);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_session_open', v_digest, v_result);
 end;

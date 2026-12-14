@@ -76,6 +76,10 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active');
+-- #4932 (1183): this business's tills are commissioned outside this test: an owner's exemption stands for the evidence
+insert into public.counter_exemptions (workspace_id, country_code, basis, expires_at, granted_by_member_id)
+select w.id, w.country_code, 'fixture: the commissioning is proved in 777', now() + make_interval(days => 1), pg_temp.u(201)
+  from public.workspaces w where w.id = pg_temp.u(101);
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key)
 values (pg_temp.u(801), pg_temp.u(101), 'Regelsatz', 19, 'S', true, 'standard');
 insert into public.services (id, workspace_id, name, price_cents, active) values

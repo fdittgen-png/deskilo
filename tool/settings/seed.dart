@@ -2949,6 +2949,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How many minutes an appointment keeps its practitioner and its room free after it ends (to clean up). A service may set its own.',
     ),
   ),
+  (
+    since: 'counter_commissioning',
+    row: (
+      key: 'counter.tse_outage_cutoff_hours',
+      type: 'int',
+      defaultValue: 48,
+      min: 1,
+      max: 720,
+      unit: 'hours',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'till commissioning (#4932)',
+      note: 'How long a till in Germany keeps selling while its TSE does not answer, in hours from the start of the outage. Each sale meanwhile is marked as a TSE failure. After it, new sales are refused until the TSE answers or the owner reopens selling for one more period with a reason. A product default, not a legal threshold: have its legal basis confirmed by a tax adviser.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

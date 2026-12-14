@@ -76,6 +76,8 @@ begin
   end if;
   -- the country operation first: nothing is numbered and nothing is taken where it is not supported
   v_op := public.counter_require_operation(p_workspace_id, 'issue_receipt');
+  perform public.counter_commissioning_require(p_workspace_id, v_sess.till_id, v_sess.app_release, 'issue_receipt');
+  perform public.counter_tse_outage_require(p_workspace_id, v_sess.till_id);
   if jsonb_array_length(p_tenders) > 0 then
     perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
   end if;

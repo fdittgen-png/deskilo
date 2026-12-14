@@ -28,6 +28,9 @@ begin
     raise exception 'this operation is not supported here: %', p_operation using errcode = 'DKL01',
       detail = jsonb_build_object('operation', p_operation, 'country', v_country, 'fiscal_obligation', v_regime, 'reason', v_why)::text;
   end if;
+  if p_operation in ('issue_receipt', 'settle_invoice') then
+    perform public.counter_commissioning_require(p_workspace_id, null, null, p_operation);
+  end if;
   return v_row;
 end;
 $function$
