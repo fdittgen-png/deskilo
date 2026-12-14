@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The second levels of the business menu through the app, in its three
-// renderings: the drawer of a phone, the sidebar of a wide window and the
-// flyout of the rail show one tree; a group opens on its operations, and
-// the other levels open when asked or when the page on screen is inside;
-// Tab walks a group in reading order; the breadcrumb names the group, the
-// level and the page.
+// The levels of the business menu through the app, in its three renderings:
+// the drawer of a phone, the sidebar of a wide window and the flyout of the
+// rail show one tree; a group lists its daily pages directly (#4836), and its
+// folds (Reports, Setup) open when asked or when the page on screen is
+// inside; Tab walks a group in reading order; the breadcrumb names the group,
+// the fold and the page.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
@@ -81,9 +81,10 @@ String? _name(Element e) => switch (e.widget.key) {
   _ => null,
 };
 
-/// What a group's open flyout holds, in reading order: its entries, and its
-/// second levels by id. A level drawn open is a heading followed by its
-/// entries; one that opens when asked is a submenu, opened here to be read.
+/// What a group's open flyout holds, in reading order, in the shape of
+/// [menuTargetTree]: its daily pages, and its folds by id. A fold drawn open
+/// is a heading followed by its entries; one that opens when asked is a
+/// submenu, opened here to be read.
 Future<Object> _flyoutOf(WidgetTester tester, String group) async {
   await _railShows(tester, 'rail-group-$group');
   await tester.tap(_key('rail-group-$group'));
@@ -131,8 +132,9 @@ Future<Object> _flyoutOf(WidgetTester tester, String group) async {
   await tester.tap(_key('rail-group-$group'));
   await tester.pumpAndSettle();
   expect(find.byType(MenuItemButton), findsNothing, reason: 'flyout closed');
-  expect(direct.isEmpty || levels.isEmpty, isTrue, reason: group);
-  return levels.isEmpty ? direct : levels;
+  return levels.isEmpty
+      ? direct
+      : {if (direct.isNotEmpty) group: direct, ...levels};
 }
 
 /// The control the keyboard is on: its nearest key.
@@ -174,7 +176,7 @@ List<String> _crumbs(WidgetTester tester) => [
 
 void main() {
   testWidgets('the drawer of a phone shows the tree, a group open on its '
-      'operations', (tester) async {
+      'daily pages', (tester) async {
     await _pump(tester, _phone);
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
@@ -182,11 +184,7 @@ void main() {
 
     await openMenuGroup(tester, 'sales');
     // Daily work is there at once; what is read or configured waits.
-    expect(menuLevelsOf(tester, 'sales'), [
-      'sales-operations',
-      'sales-reports',
-      'sales-setup',
-    ]);
+    expect(menuLevelsOf(tester, 'sales'), ['sales-reports', 'sales-setup']);
     expect(_key('drawer-quotes'), findsOneWidget);
     expect(_key('drawer-invoices'), findsOneWidget);
     expect(_key('drawer-billing-customers'), findsOneWidget);
@@ -219,8 +217,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('in a flyout every level is there at once: reports and setup '
-      'are labels over their pages, as operations is (#4836)', (tester) async {
+  testWidgets('in a flyout every level is there at once: the daily pages '
+      'first, reports and setup as labels over their pages (#4836)', (tester) async {
     final router = await _pump(tester, _rail);
     await _go(tester, router, '/reserve');
     await _railShows(tester, 'rail-group-sales');
@@ -229,8 +227,10 @@ void main() {
     expect(_key('rail-drawer-quotes'), findsOneWidget);
     expect(_key('rail-drawer-billing-customers'), findsOneWidget);
     expect(_key('rail-drawer-payment-methods'), findsOneWidget);
-    expect(find.text(_en.navLevelOperations), findsOneWidget);
-    for (final level in ['sales-operations', 'sales-reports', 'sales-setup']) {
+    expect(find.text(_en.uxReportsTitle), findsOneWidget);
+    expect(find.text(_en.navLevelSetup), findsOneWidget);
+    expect(_key('rail-group-sales-operations'), findsNothing);
+    for (final level in ['sales-reports', 'sales-setup']) {
       expect(
         tester.widget(_key('rail-group-$level')),
         isNot(isA<SubmenuButton>()),
@@ -249,16 +249,12 @@ void main() {
       'its level open, the flyout too', (tester) async {
     final wide = await _pump(tester, _sidebar);
     await _go(tester, wide, '/payment-methods');
-    expect(menuLevelsOf(tester, 'sales'), [
-      'sales-operations',
-      'sales-reports',
-      'sales-setup',
-    ]);
+    expect(menuLevelsOf(tester, 'sales'), ['sales-reports', 'sales-setup']);
     expect(
       tester.widget<ListTile>(_key('drawer-payment-methods')).selected,
       isTrue,
     );
-    expect(_key('drawer-quotes'), findsOneWidget, reason: 'operations open');
+    expect(_key('drawer-quotes'), findsOneWidget, reason: 'daily pages open');
     expect(_key('drawer-invoice-register'), findsNothing, reason: 'reports');
     // Another group stays folded.
     expect(_key('drawer-stock'), findsNothing);
@@ -290,7 +286,7 @@ void main() {
   });
 
   testWidgets('Tab walks a group of the sidebar in reading order: the '
-      'group, its operations, each other level, the entries of an open level', (tester) async {
+      'group, its daily pages, each fold, the entries of an open fold', (tester) async {
     final router = await _pump(tester, _sidebar);
     await _go(tester, router, '/payment-methods');
     final stops = await _tabStops(tester);
@@ -301,8 +297,8 @@ void main() {
     final sales = menuTargetTree(desk: true)['sales']! as Map;
     expect(stops.sublist(from, to), [
       'drawer-group-sales-true',
-      // #4836 — Operations is a label, not a stop: its pages follow the group.
-      for (final key in sales['sales-operations'] as List) 'drawer-$key',
+      // #4836 — the daily pages follow the group directly.
+      for (final key in sales['sales'] as List) 'drawer-$key',
       'drawer-group-sales-reports-false',
       'drawer-group-sales-setup-true',
       for (final key in sales['sales-setup'] as List) 'drawer-$key',
@@ -327,8 +323,9 @@ void main() {
     ]);
   });
 
-  testWidgets('the breadcrumb names the group, the second level and the '
-      'page; a group that lists its entries directly has no level to name', (
+  testWidgets('the breadcrumb names the group, the fold and the page; a '
+      'daily page, and the page of a group that lists its entries directly, '
+      'have no fold to name', (
     tester,
   ) async {
     final router = await _pump(tester, _sidebar);
@@ -339,11 +336,7 @@ void main() {
       _en.paymentInstructionsTitle,
     ]);
     await _go(tester, router, '/money/quotes');
-    expect(_crumbs(tester), [
-      _en.uxNavSales,
-      _en.navLevelOperations,
-      _en.quotesTitle,
-    ]);
+    expect(_crumbs(tester), [_en.uxNavSales, _en.quotesTitle]);
     await _go(tester, router, '/stock/value');
     expect(_crumbs(tester), [
       _en.permModuleStock,

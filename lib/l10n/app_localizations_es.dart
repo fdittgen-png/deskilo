@@ -28293,10 +28293,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myVisitsTitle => 'Mis visitas';
 
   @override
-  String get navLevelOperations => 'Operaciones';
+  String get navBookClass => 'Reservar una clase';
 
   @override
   String get navLevelSetup => 'Configuración';
+
+  @override
+  String get navPartThisSpace => 'Este espacio';
 
   @override
   String get navPurchasesGroup => 'Compras y proveedores';

@@ -64,12 +64,17 @@ extension RouteOwnership on ShellMenu {
   }
 
   /// #4836 — what every rendering of the menu marks at [uri]: the one entry
-  /// that owns it (exactly one highlighted row), and the place its route
-  /// declares (a group placed on with no entry of its own).
-  NavActive activeAt(Uri uri) => (
-    entry: ownerOf(uri.path, query: uri.queryParameters).entry?.key,
-    place: placeOf(uri.path),
-  );
+  /// that owns it (exactly one highlighted row), the place its route
+  /// declares (a group placed on with no entry of its own), and whether that
+  /// entry is also a row of the first level (a main activity in its group).
+  NavActive activeAt(Uri uri) {
+    final entry = ownerOf(uri.path, query: uri.queryParameters).entry?.key;
+    return (
+      entry: entry,
+      place: placeOf(uri.path),
+      shortcut: entry != null && navigation.any((e) => e.key == entry),
+    );
+  }
 
   /// Whether a menu entry opens [path] itself: the page is where the
   /// navigation leads, not one opened over another.
