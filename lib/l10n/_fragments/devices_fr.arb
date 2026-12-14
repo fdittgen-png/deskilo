@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "Le code saisi indique seulement de quel terminal il s'agit. Pour le relier, scannez le code QR affiché sur l'écran du terminal avec la caméra ci-dessus : maintenez le bouton BOOT du terminal 3 secondes pour l'afficher.",
   "devicePairingNeedsFirmware": "Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.",
   "devicePairingNetworkByUsb": "Ce terminal ne reçoit son réseau Wi-Fi que par son câble USB : s'il n'est pas encore sur votre réseau, reliez-le à un ordinateur en USB et lancez d'abord l'outil de configuration de la caisse. Le code de connexion fonctionne une fois le terminal en ligne.",
-  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.",
+  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il joint votre entreprise par l'appareil auquel il est branché. Branchez-le sur un ordinateur, un téléphone ou une tablette où DesKilo est ouvert et, sur cet appareil, touchez Connecter par cet appareil sous Terminaux sur cet appareil dans Appareils. Reliez-le ensuite ici comme tout terminal.",
   "devicePairingNotOwner": "Seul le propriétaire de l'entreprise relie, approuve ou retire un appareil.",
   "devicePairingTillInactive": "Cette caisse n'est pas active : choisissez-en une autre.",
   "devicePairingWrongFingerprint": "L'empreinte ne correspond pas à cet appareil.",
@@ -86,13 +86,13 @@
       }
     }
   },
-  "devicesUsbTitle": "Terminaux sur cet ordinateur",
-  "devicesUsbHint": "Un terminal sans Wi-Fi joint votre entreprise par l'ordinateur auquel il est branché, tant que cette application y reste ouverte.",
-  "devicesUsbNone": "Aucun terminal n'est branché sur cet ordinateur.",
-  "devicesUsbConnect": "Connecter par cet ordinateur",
+  "devicesUsbTitle": "Terminaux sur cet appareil",
+  "devicesUsbHint": "Un terminal sans Wi-Fi joint votre entreprise par l'ordinateur, le téléphone ou la tablette auquel il est branché, tant que cette application y reste ouverte.",
+  "devicesUsbNone": "Aucun terminal n'est branché sur cet appareil.",
+  "devicesUsbConnect": "Connecter par cet appareil",
   "devicesUsbStop": "Arrêter",
-  "devicesUsbWaiting": "Connecté par cet ordinateur. En attente que le terminal dise lequel il est.",
-  "devicesUsbBoard": "Terminal {id}, micrologiciel {firmware} : connecté par cet ordinateur",
+  "devicesUsbWaiting": "Connecté par cet appareil. En attente que le terminal dise lequel il est.",
+  "devicesUsbBoard": "Terminal {id}, micrologiciel {firmware} : connecté par cet appareil",
   "devicesUsbFailed": "Ce port n'a pas pu être ouvert. Vérifiez le câble ou fermez une autre application qui l'utilise.",
   "devicesUsbRefused": "Cet appareil n'a pas été autorisé à utiliser ce port USB. Connectez-vous à nouveau et autorisez-le quand Android le demande.",
   "devicesUsbOutdated": "Ce terminal répond sans la liaison USB : son micrologiciel est plus ancien que la liaison. Mettez à jour le micrologiciel du terminal, puis connectez-le à nouveau."

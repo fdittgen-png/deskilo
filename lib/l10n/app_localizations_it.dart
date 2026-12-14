@@ -10714,7 +10714,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi Collega tramite questo computer in Terminali su questo computer, in Dispositivi. Poi lo colleghi qui come ogni terminale.';
+      'Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi Collega tramite questo dispositivo in Terminali su questo dispositivo, in Dispositivi. Poi lo colleghi qui come ogni terminale.';
 
   @override
   String get devicePairingWithdraw => 'Ritirare il codice';
@@ -10734,11 +10734,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminale $id, firmware $firmware: collegato tramite questo computer';
+    return 'Terminale $id, firmware $firmware: collegato tramite questo dispositivo';
   }
 
   @override
-  String get devicesUsbConnect => 'Collega tramite questo computer';
+  String get devicesUsbConnect => 'Collega tramite questo dispositivo';
 
   @override
   String get devicesUsbFailed =>
@@ -10746,11 +10746,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer a cui è collegato, finché questa app vi resta aperta.';
+      'Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer, telefono o tablet a cui è collegato, finché questa app vi resta aperta.';
 
   @override
   String get devicesUsbNone =>
-      'Nessun terminale è collegato a questo computer.';
+      'Nessun terminale è collegato a questo dispositivo.';
 
   @override
   String get devicesUsbOutdated =>
@@ -10764,11 +10764,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicesUsbStop => 'Interrompi';
 
   @override
-  String get devicesUsbTitle => 'Terminali su questo computer';
+  String get devicesUsbTitle => 'Terminali su questo dispositivo';
 
   @override
   String get devicesUsbWaiting =>
-      'Collegato tramite questo computer. In attesa che il terminale dica quale è.';
+      'Collegato tramite questo dispositivo. In attesa che il terminale dica quale è.';
 
   @override
   String get diagnosticsErrorsTab => 'Errori';

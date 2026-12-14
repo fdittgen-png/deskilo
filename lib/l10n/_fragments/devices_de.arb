@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "Der eingegebene Code zeigt nur, um welches Terminal es sich handelt. Um es zu verbinden, scannen Sie den QR-Code auf dem Bildschirm des Terminals mit der Kamera oben: Halten Sie dazu die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
   "devicePairingNetworkByUsb": "Dieses Terminal erhält sein WLAN nur über sein USB-Kabel: Ist es noch nicht in Ihrem Netzwerk, schließen Sie es per USB an einen Computer an und führen Sie zuerst das Einrichtungswerkzeug der Kasse aus. Der Verbindungscode funktioniert, sobald das Terminal online ist.",
-  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Computer auf Über diesen Computer verbinden. Verbinden Sie es dann hier wie jedes Terminal.",
+  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Gerät auf Über dieses Gerät verbinden. Verbinden Sie es dann hier wie jedes Terminal.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",
   "devicePairingTillInactive": "Diese Kasse ist nicht aktiv: Wählen Sie eine andere.",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
@@ -86,13 +86,13 @@
       }
     }
   },
-  "devicesUsbTitle": "Terminals an diesem Computer",
-  "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.",
-  "devicesUsbNone": "An diesem Computer ist kein Terminal angeschlossen.",
-  "devicesUsbConnect": "Über diesen Computer verbinden",
+  "devicesUsbTitle": "Terminals an diesem Gerät",
+  "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, das Telefon oder das Tablet, an das es angeschlossen ist, solange diese App dort geöffnet bleibt.",
+  "devicesUsbNone": "An diesem Gerät ist kein Terminal angeschlossen.",
+  "devicesUsbConnect": "Über dieses Gerät verbinden",
   "devicesUsbStop": "Beenden",
-  "devicesUsbWaiting": "Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
-  "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über diesen Computer verbunden",
+  "devicesUsbWaiting": "Über dieses Gerät verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
+  "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über dieses Gerät verbunden",
   "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.",
   "devicesUsbRefused": "Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.",
   "devicesUsbOutdated": "Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut."
