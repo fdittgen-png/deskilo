@@ -25,10 +25,10 @@ begin
   return jsonb_build_object(
     'period', jsonb_build_object('from', p_from, 'to', p_to, 'time_zone', v_tz),
     'business', (select jsonb_build_object('name', w.name, 'country', w.country_code, 'currency', w.currency_code,
-        'street', coalesce(public.setting_value(p_workspace_id, 'workspace.street') #>> '{}', ''),
-        'postal_code', coalesce(public.setting_value(p_workspace_id, 'workspace.postal_code') #>> '{}', ''),
-        'city', coalesce(public.setting_value(p_workspace_id, 'workspace.city') #>> '{}', ''),
-        'vat_id', coalesce(public.setting_value(p_workspace_id, 'workspace.vat_id') #>> '{}', ''))
+        'street', coalesce(nullif(w.street, ''), coalesce(w.address, '')),
+        'postal_code', coalesce(w.postal_code, ''),
+        'city', coalesce(w.city, ''),
+        'vat_id', coalesce(w.vat_id, ''))
       from public.workspaces w where w.id = p_workspace_id),
     'tills', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'active', t.active,
         'created_at', t.created_datetime) order by t.created_datetime, t.id)
