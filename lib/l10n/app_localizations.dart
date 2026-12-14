@@ -18824,6 +18824,12 @@ abstract class AppLocalizations {
   /// **'Edit workspace'**
   String get editorOpenTooltip;
 
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing down on the plan'**
+  String get editorOrientationDown;
+
   /// #1216 what the four sitting-direction arrows are relative to
   ///
   /// In en, this message translates to:
@@ -18835,6 +18841,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sitting direction'**
   String get editorOrientationLabel;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing left on the plan'**
+  String get editorOrientationLeft;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing right on the plan'**
+  String get editorOrientationRight;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing up on the plan'**
+  String get editorOrientationUp;
 
   /// #2631 resource_editor: editorParkingAccessible
   ///
@@ -57294,6 +57318,12 @@ abstract class AppLocalizations {
   /// **'The customer\'s note the sale was made with'**
   String get reportFieldMeaningReceiptNote;
 
+  /// #4873 report guide: meaning of receipt_seller
+  ///
+  /// In en, this message translates to:
+  /// **'Who made the sale, with its word'**
+  String get reportFieldMeaningReceiptSeller;
+
   /// #4481 report guide: meaning of receipt_tax
   ///
   /// In en, this message translates to:
@@ -75871,6 +75901,12 @@ abstract class AppLocalizations {
   /// **'Save the guide'**
   String get taskGuideSave;
 
+  /// #4795 guide draft: the label of the words a step shows
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get taskGuideTextLabel;
+
   /// #1867 guide draft: taskGuideTitle
   ///
   /// In en, this message translates to:
@@ -76416,6 +76452,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own words, kept as you write them'**
   String get taskRecorderNoteHint;
+
+  /// #4795 task recorder: the label of the note typed during a recording
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get taskRecorderNoteLabel;
 
   /// #1865 task recorder: taskRecorderOpenRecorder
   ///
@@ -81067,6 +81109,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No receipt printer is connected to the app: print from the share sheet.'**
   String get tillReceiptPrintNote;
+
+  /// #4873 the receipt names who made the sale
+  ///
+  /// In en, this message translates to:
+  /// **'Served by: {name}'**
+  String tillReceiptSeller(String name);
 
   /// #4184 the counter receipt document
   ///

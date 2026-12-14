@@ -14,6 +14,19 @@ void main() {
     expect(KnownBusinessKind.fromCode(null), isNull);
   });
 
+  // #3641
+  test('a studio proposes classes first, a practice and a salon appointments, another kind none', () {
+    expect({for (final k in KnownBusinessKind.values) k: k.firstSessionOffer}, {
+      KnownBusinessKind.coworking: null,
+      KnownBusinessKind.studio: 'class',
+      KnownBusinessKind.practice: 'appointment',
+      KnownBusinessKind.salon: 'appointment',
+      KnownBusinessKind.freelancer: null,
+      KnownBusinessKind.shop: null,
+      KnownBusinessKind.service: null,
+    });
+  });
+
   test('only a shop asks its type', () {
     expect(
       [

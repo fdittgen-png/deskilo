@@ -5982,7 +5982,7 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 
 #### Proposée en séance
 
-Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
 
 #### Promotion
 
@@ -8395,6 +8395,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
 - Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)

@@ -12,15 +12,16 @@ import 'lint_sources.dart';
 /// `// ignore:` comments in hand-written lib/ (26 when the budget began,
 /// none of them naming an issue; 72 once the staged rules of #2389 were
 /// turned on and their kept sites recorded; 7 once #2606 named the 47
-/// positional bools and dropped the 18 stack-trace exemptions).
-const _ignoreBudget = 7;
+/// positional bools and dropped the 18 stack-trace exemptions; 5 once the question editor's visibility is the kit's
+/// chips, #4795).
+const _ignoreBudget = 5;
 
 /// #2389 — `avoid_positional_boolean_parameters` is on; since #2606 no
 /// hand-written API takes a positional bool, so the budget is zero.
 const _positionalBoolBudget = 0;
 
 /// Of those, the ones that name no issue (`#NNNN`).
-const _unexplainedBudget = 7;
+const _unexplainedBudget = 5;
 
 void main() {
   final ignore = RegExp(r'//\s*ignore(_for_file)?:');

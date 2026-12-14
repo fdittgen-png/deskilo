@@ -6839,8 +6839,12 @@
   "editorOfficeNameNumbered": "Ufficio {number}",
   "editorOfficeProperties": "Ufficio",
   "editorOpenTooltip": "Modifica spazio",
+  "editorOrientationDown": "Verso il basso sulla pianta",
   "editorOrientationHint": "Da che parte guarda la sedia sulla pianta.",
   "editorOrientationLabel": "Direzione di seduta",
+  "editorOrientationLeft": "Verso sinistra sulla pianta",
+  "editorOrientationRight": "Verso destra sulla pianta",
+  "editorOrientationUp": "Verso l'alto sulla pianta",
   "editorParkingAccessible": "Accessibile",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
@@ -20423,6 +20427,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La nota del cliente della vendita",
+  "reportFieldMeaningReceiptSeller": "Chi ha fatto la vendita, con la sua etichetta",
   "reportFieldMeaningReceiptTax": "L'imposta inclusa nel totale di un documento di cassa",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -27413,6 +27418,7 @@
   "taskGuideOptional": "Il lettore può saltarlo",
   "taskGuideRecovery": "Se viene rifiutato: scelga un altro posto, giorno o periodo, poi confermi di nuovo.",
   "taskGuideSave": "Salva la guida",
+  "taskGuideTextLabel": "Testo",
   "taskGuideTitle": "Bozza di guida",
   "taskGuideWaitsFor": "Attende: {outcomes}",
   "taskOutputBusy": "Questo risultato è già in creazione.",
@@ -27504,6 +27510,7 @@
   "taskRecorderNoOutcome": "Nessuna risposta registrata",
   "taskRecorderNoRecordings": "Nessuna registrazione su questo dispositivo.",
   "taskRecorderNoteHint": "Le sue parole, conservate come le scrive",
+  "taskRecorderNoteLabel": "Nota",
   "taskRecorderOpenRecorder": "Apri il registratore di attività",
   "taskRecorderOutcomeCancelled": "Annullata",
   "taskRecorderOutcomeCheckedIn": "Check-in registrato",
@@ -29118,6 +29125,7 @@
   "tillReceiptNumber": "Scontrino {number}",
   "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "Nessuna stampante di scontrini è collegata all'app: stampi dal menu di condivisione.",
+  "tillReceiptSeller": "Servito da: {name}",
   "tillReceiptShare": "Condividere lo scontrino",
   "tillReceiptShow": "Mostrare lo scontrino",
   "tillReceiptTax": "di cui imposta",

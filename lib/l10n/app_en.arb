@@ -15669,6 +15669,10 @@
   "@editorOpenTooltip": {
     "description": "Tooltip of the app-bar icon opening the editor (owners only)"
   },
+  "editorOrientationDown": "Facing down on the plan",
+  "@editorOrientationDown": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
   "editorOrientationHint": "Which way the chair faces on the plan.",
   "@editorOrientationHint": {
     "description": "#1216 what the four sitting-direction arrows are relative to"
@@ -15676,6 +15680,18 @@
   "editorOrientationLabel": "Sitting direction",
   "@editorOrientationLabel": {
     "description": "Label above the seat orientation arrows (n/e/s/w)"
+  },
+  "editorOrientationLeft": "Facing left on the plan",
+  "@editorOrientationLeft": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationRight": "Facing right on the plan",
+  "@editorOrientationRight": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationUp": "Facing up on the plan",
+  "@editorOrientationUp": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
   },
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {
@@ -47089,6 +47105,10 @@
   "@reportFieldMeaningReceiptNote": {
     "description": "#4583 report guide: meaning of receipt_note"
   },
+  "reportFieldMeaningReceiptSeller": "Who made the sale, with its word",
+  "@reportFieldMeaningReceiptSeller": {
+    "description": "#4873 report guide: meaning of receipt_seller"
+  },
   "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -61951,6 +61971,10 @@
   "@taskGuideSave": {
     "description": "#1867 guide draft: taskGuideSave"
   },
+  "taskGuideTextLabel": "Text",
+  "@taskGuideTextLabel": {
+    "description": "#4795 guide draft: the label of the words a step shows"
+  },
   "taskGuideTitle": "Guide draft",
   "@taskGuideTitle": {
     "description": "#1867 guide draft: taskGuideTitle"
@@ -62345,6 +62369,10 @@
   "taskRecorderNoteHint": "Your own words, kept as you write them",
   "@taskRecorderNoteHint": {
     "description": "#1865 task recorder: taskRecorderNoteHint"
+  },
+  "taskRecorderNoteLabel": "Note",
+  "@taskRecorderNoteLabel": {
+    "description": "#4795 task recorder: the label of the note typed during a recording"
   },
   "taskRecorderOpenRecorder": "Open the task recorder",
   "@taskRecorderOpenRecorder": {
@@ -66129,6 +66157,15 @@
   "tillReceiptPrintNote": "No receipt printer is connected to the app: print from the share sheet.",
   "@tillReceiptPrintNote": {
     "description": "#4184 the counter receipt document"
+  },
+  "tillReceiptSeller": "Served by: {name}",
+  "@tillReceiptSeller": {
+    "description": "#4873 the receipt names who made the sale",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "tillReceiptShare": "Share the receipt",
   "@tillReceiptShare": {

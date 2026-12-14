@@ -88,6 +88,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
 - Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
+- Ein **Studio**, eine **Praxis** und ein **Salon** schlagen außerdem **Kurse und Termine** und **Sitzungskarten** vor. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](Benutzerhandbuch#was-für-ein-unternehmen-ist-es) · [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten)

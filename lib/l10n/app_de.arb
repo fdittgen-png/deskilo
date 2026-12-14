@@ -6839,8 +6839,12 @@
   "editorOfficeNameNumbered": "Büro {number}",
   "editorOfficeProperties": "Büro",
   "editorOpenTooltip": "Workspace bearbeiten",
+  "editorOrientationDown": "Auf dem Plan nach unten",
   "editorOrientationHint": "Wohin der Stuhl auf dem Plan schaut.",
   "editorOrientationLabel": "Sitzrichtung",
+  "editorOrientationLeft": "Auf dem Plan nach links",
+  "editorOrientationRight": "Auf dem Plan nach rechts",
+  "editorOrientationUp": "Auf dem Plan nach oben",
   "editorParkingAccessible": "Barrierefrei",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
@@ -20423,6 +20427,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
+  "reportFieldMeaningReceiptSeller": "Wer verkauft hat, mit der Bezeichnung",
   "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -27413,6 +27418,7 @@
   "taskGuideOptional": "Darf übersprungen werden",
   "taskGuideRecovery": "Bei Ablehnung: einen anderen Platz, Tag oder Zeitraum wählen und erneut bestätigen.",
   "taskGuideSave": "Leitfaden speichern",
+  "taskGuideTextLabel": "Wortlaut",
   "taskGuideTitle": "Leitfaden-Entwurf",
   "taskGuideWaitsFor": "Wartet auf: {outcomes}",
   "taskOutputBusy": "Diese Ausgabe wird bereits erstellt.",
@@ -27504,6 +27510,7 @@
   "taskRecorderNoOutcome": "Keine Antwort aufgezeichnet",
   "taskRecorderNoRecordings": "Keine Aufzeichnungen auf diesem Gerät.",
   "taskRecorderNoteHint": "Ihre eigenen Worte, so gespeichert, wie Sie sie schreiben",
+  "taskRecorderNoteLabel": "Notiz",
   "taskRecorderOpenRecorder": "Aufgabenrekorder öffnen",
   "taskRecorderOutcomeCancelled": "Storniert",
   "taskRecorderOutcomeCheckedIn": "Eingecheckt",
@@ -29118,6 +29125,7 @@
   "tillReceiptNumber": "Beleg {number}",
   "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "Mit der App ist kein Belegdrucker verbunden: Drucken Sie über das Teilen-Menü.",
+  "tillReceiptSeller": "Bedient von: {name}",
   "tillReceiptShare": "Beleg teilen",
   "tillReceiptShow": "Beleg anzeigen",
   "tillReceiptTax": "davon Steuer",

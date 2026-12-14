@@ -16,8 +16,9 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/currency_field.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -41,9 +42,9 @@ Future<void> showStockMappings(
   required String itemId,
   required String itemName,
   ItemGroups? groups,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups),
 );
 
@@ -292,14 +293,11 @@ class _MappingDraft {
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     return [
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: const ValueKey('stock-mapping-supplier'),
-        initialValue: supplier,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockMappingSupplier),
-        items: [
-          for (final s in data.suppliers) DropdownMenuItem<String?>(value: s.id, child: Text(s.name)),
-        ],
+        value: supplier,
+        label: l10n.stockMappingSupplier,
+        items: [for (final s in data.suppliers) (s.id, s.name)],
         onChanged: (v) {
           supplier = v;
           refresh();
@@ -313,14 +311,13 @@ class _MappingDraft {
         label: l10n.stockMappingArticle,
       ),
       const FormGap(),
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: const ValueKey('stock-mapping-variant'),
-        initialValue: data.variants.any((v) => v.id == variant) ? variant : null,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockMappingVariant),
+        value: data.variants.any((v) => v.id == variant) ? variant : null,
+        label: l10n.stockMappingVariant,
         items: [
-          DropdownMenuItem<String?>(child: Text(l10n.stockMappingNoVariant)),
-          for (final v in data.variants.where((v) => v.active)) DropdownMenuItem<String?>(value: v.id, child: Text(v.label)),
+          (null, l10n.stockMappingNoVariant),
+          for (final v in data.variants.where((v) => v.active)) (v.id, v.label),
         ],
         onChanged: (v) {
           variant = v;
@@ -328,18 +325,14 @@ class _MappingDraft {
         },
       ),
       const FormGap(),
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: const ValueKey('stock-mapping-unit'),
-        initialValue: data.item.units.any((u) => u.unit == unit) ? unit : null,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: l10n.stockMappingUnit,
-          helperText: _unitHelp(l10n),
-          helperMaxLines: 3,
-        ),
+        value: data.item.units.any((u) => u.unit == unit) ? unit : null,
+        label: l10n.stockMappingUnit,
+        helper: _unitHelp(l10n),
         items: [
-          DropdownMenuItem<String?>(child: Text(_followsText(l10n))),
-          for (final u in data.item.units) DropdownMenuItem<String?>(value: u.unit, child: Text(u.unit)),
+          (null, _followsText(l10n)),
+          for (final u in data.item.units) (u.unit, u.unit),
         ],
         onChanged: (v) {
           unit = v;

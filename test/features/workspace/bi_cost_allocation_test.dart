@@ -20,6 +20,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/cost_allocation_editor.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/cost_allocation_rule_form.dart';
 import 'package:deskilo/features/workspace/providers/allocation_categories_provider.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/cost_allocation_providers.dart';

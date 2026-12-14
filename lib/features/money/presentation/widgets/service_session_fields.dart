@@ -2,7 +2,8 @@
 //
 // #3630 (studio S1) -- how a service is offered as a session, in the service sheet while the sessions are on: as a class, an
 // appointment or a course, its usual capacity, its level, the kind of room it needs and whether it is given online. A way of
-// offering or a delivery this app does not know is shown as such and kept: it is never changed by saving.
+// offering or a delivery this app does not know is shown as such and kept: it is never changed by saving. #3641 -- the
+// business kind's way comes first: a studio lists a class first, a practice and a salon an appointment.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
@@ -12,6 +13,13 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/service_session_facts.dart';
+
+/// The known ways of offering a session, [first] ahead of the others, which keep the product's order.
+List<ServiceOffer> _offerChoices(ServiceOffer? first) => [
+  if (first != null && first != ServiceOffer.unknown) first,
+  for (final o in const [ServiceOffer.klass, ServiceOffer.appointment, ServiceOffer.course])
+    if (o != first) o,
+];
 
 /// What the session fields hold while the sheet is open; the sheet reads [facts] when it saves.
 class ServiceSessionDraft extends ChangeNotifier {
@@ -89,12 +97,16 @@ class ServiceSessionFields extends StatelessWidget {
     super.key,
     required this.draft,
     this.capacityProblem = false,
+    this.first,
     this.appointmentTimes = false,
     this.timesProblem = false,
   });
 
   final ServiceSessionDraft draft;
   final bool capacityProblem;
+
+  /// The way of offering the business kind proposes first (`kindFirstSessionOfferProvider`).
+  final ServiceOffer? first;
 
   /// #3637 -- the appointments are on: an appointment's buffers and step are its own to set.
   final bool appointmentTimes;
@@ -120,9 +132,16 @@ class ServiceSessionFields extends StatelessWidget {
                     decoration: InputDecoration(labelText: l10n.servicesOfferedAs),
                     items: [
                       DropdownMenuItem(child: Text(l10n.servicesOfferedNone)),
-                      DropdownMenuItem(value: ServiceOffer.klass, child: Text(l10n.servicesOfferedClass)),
-                      DropdownMenuItem(value: ServiceOffer.appointment, child: Text(l10n.servicesOfferedAppointment)),
-                      DropdownMenuItem(value: ServiceOffer.course, child: Text(l10n.servicesOfferedCourse)),
+                      for (final o in _offerChoices(first))
+                        DropdownMenuItem(
+                          value: o,
+                          child: Text(switch (o) {
+                            ServiceOffer.klass => l10n.servicesOfferedClass,
+                            ServiceOffer.appointment => l10n.servicesOfferedAppointment,
+                            ServiceOffer.course => l10n.servicesOfferedCourse,
+                            ServiceOffer.unknown => l10n.servicesOfferedUnknown,
+                          }),
+                        ),
                       if (offer == ServiceOffer.unknown)
                         DropdownMenuItem(value: ServiceOffer.unknown, child: Text(l10n.servicesOfferedUnknown)),
                     ],
