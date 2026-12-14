@@ -2760,13 +2760,13 @@
   {
    "id": "user-start-navigation--sidebar",
    "lang": "en",
-   "file": "user-start-navigation--sidebar.en.b8fa17aa9.jpg",
+   "file": "user-start-navigation--sidebar.en.b5d6c3db6.jpg",
    "parts": [],
    "persona": "owner",
    "view": "desktop",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "5d6c3db6",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the permanent sidebar on a wide window"
   },
   {

@@ -9,9 +9,11 @@
 // group too.
 import 'package:flutter/material.dart';
 
+import '../../features/sessions/domain/studio_pages.dart';
 import '../../l10n/app_localizations.dart';
 import 'shell_cash_entries.dart';
 import 'shell_drawer_entries.dart';
+import 'shell_nav_entries.dart';
 import 'shell_sales_entries.dart';
 import 'shell_session_entries.dart';
 import 'shell_stock_entries.dart';
@@ -72,6 +74,9 @@ class NavGroup {
 /// first level's.
 typedef NavActive = ({String? entry, String? place, bool shortcut});
 
+/// The member's row of the classes to book (shell_nav_entries.dart).
+const _bookClass = 'drawer-nav-classes';
+
 /// One group of the menu: its entries by level, as drawer keys.
 typedef _GroupSpec = ({
   String id,
@@ -114,7 +119,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       'studio',
       labels.featureSessionsTitle,
       Icons.self_improvement_outlined,
-      operations: ['drawer-session-roster', 'drawer-session-planner', 'drawer-session-timetable'],
+      operations: [_bookClass, 'drawer-session-roster', 'drawer-session-planner', 'drawer-session-timetable'],
       setup: ['drawer-session-rooms', 'drawer-session-practitioners', 'drawer-session-products'],
     ),
     group(
@@ -246,6 +251,10 @@ List<NavGroup> navGroupsOf(
       ...entries.salesPages(),
       ...entries.stockPages(),
       ...entries.sessionPages(),
+      // #4836 — the classes to book are a page of the studio too, where the
+      // studio shows: its breadcrumb is the studio's path.
+      if (studioPagesShown(entries.features, entries.permissions))
+        ...entries.navTableEntries().where((e) => e.key == _bookClass),
       ...entries.cashPages(),
       ...entries.accounting(),
       ...administration,
