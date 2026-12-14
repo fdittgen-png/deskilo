@@ -54,7 +54,7 @@ $f$;
 create function pg_temp.dep(p_hh text, m int) returns public.session_deposits language sql as $f$
   select d.* from public.session_deposits d join public.sessions s on s.id = d.session_id
     join public.session_bookings b on b.id = d.booking_id
-   where s.workspace_id = pg_temp.u(101) and s.starts_at = pg_temp.at(p_hh) and b.member_id = pg_temp.u(m)
+   where s.workspace_id = pg_temp.u(101) and s.starts_at = pg_temp.at(p_hh) and b.member_id = pg_temp.u(200 + m)
 $f$;
 -- the hold of that appointment ended a minute ago
 create function pg_temp.end_hold(p_hh text, m int) returns void language sql as $f$
@@ -139,12 +139,14 @@ select is(pg_temp.f(pg_temp.run_as(2, pg_temp.book(101, 902, 301, '09:00', 202))
 select is((select count(*)::int from public.invoices where workspace_id = pg_temp.u(101)), 1, 'and issues no second invoice');
 select is(pg_temp.run_as(2, pg_temp.book(101, 921, 301, '11:30', 202)), 'ERR DKO08 deposit_pending',
           'Bruno holds as many unpaid deposits as the business allows (1): another is refused until his is paid');
+-- Clara books a coaching (in its own statement, so the next one reads what it wrote)
+do $$ begin
+  perform set_config('t.coaching', pg_temp.f(pg_temp.run_as(3, format('select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text',
+            pg_temp.u(101), pg_temp.u(903), pg_temp.u(302), pg_temp.u(502), pg_temp.at('12:30'), pg_temp.u(203))), 'session_id'), true);
+end $$;
 select is((select format('%s %s %s', b.state, s.offered_price_minor, (select count(*) from public.session_deposits d where d.session_id = s.id))
              from public.sessions s join public.session_bookings b on b.session_id = s.id
-            where s.workspace_id = pg_temp.u(101) and s.service_id = pg_temp.u(302)
-              and s.id = (pg_temp.f(pg_temp.run_as(3, format('select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text',
-                            pg_temp.u(101), pg_temp.u(903), pg_temp.u(302), pg_temp.u(502), pg_temp.at('12:30'), pg_temp.u(203))),
-                          'session_id'))::uuid),
+            where s.id = current_setting('t.coaching')::uuid),
           'booked 3000 0', 'a coaching that asks no deposit is booked at once, its price frozen, nothing invoiced');
 
 -- ── confirmed by the settlement ─────────────────────────────────────────────────────────────────────────────────────
@@ -176,7 +178,8 @@ select is(pg_temp.f(pg_temp.run_as(4, pg_temp.book(101, 905, 301, '10:30', 204))
 insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
                              member_name, workspace_name, issuer_name, signature, period, issued_at, kind, source, service_date, due_on)
 values (pg_temp.u(701), pg_temp.u(101), pg_temp.u(204), pg_temp.u(201), 'DEP-OTHER', 'Other', '[]'::jsonb, 1000, 'EUR', 'Dora',
-        'Studio Acompte', 'Owner', 'sig', null, now() + interval '1 hour', 'full', 'standalone', current_date, current_date + 10);
+        'Studio Acompte', 'Owner', 'sig', null, now() + interval '1 hour', 'full', 'standalone', public.workspace_today(pg_temp.u(101)),
+        public.workspace_today(pg_temp.u(101)) + 10);
 select is(pg_temp.run_as(4, format($q$select reused::text from public.open_standalone_payment_intent_v1(%L, %L, 'stripe', 2500,
             'EUR', %L, array[%L, %L]::uuid[])$q$, pg_temp.u(101), pg_temp.u(204), pg_temp.u(906), (pg_temp.dep('10:30', 4)).invoice_id,
             pg_temp.u(701))),

@@ -24,12 +24,11 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../../application/credit_move_commands.dart';
 import '../../application/payment_candidates.dart';
 import '../../application/unassigned_money.dart';
-import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, mayManageBillingProvider;
 import '../../providers/money_providers.dart';
 import '../invoice_followup_actions.dart' show matchInvoiceToPayment;
 import 'assign_payment_sheet.dart';
@@ -207,7 +206,7 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
       children: [
         LateDepositsCard(
           workspaceId: workspaceId,
-          canSettle: ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling),
+          canSettle: ref.watch(mayManageBillingProvider),
         ),
         Expanded(child: body),
       ],

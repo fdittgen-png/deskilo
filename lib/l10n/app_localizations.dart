@@ -77827,12 +77827,6 @@ abstract class AppLocalizations {
   /// **'Country (creation catalogue)'**
   String get taxRefDomainCountry;
 
-  /// #3637 reference editor: the name of the domain saying whether an appointment's deposit is invoiced in a country
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment deposits invoiced'**
-  String get taxRefDomainDepositInvoice;
-
   /// #3850 document languages: taxRefDomainDocumentLanguage
   ///
   /// In en, this message translates to:

@@ -1,5 +1,4 @@
 {
-  "taxRefDomainDepositInvoice": "Acomptes de rendez-vous facturés",
   "settingLabelSessionsAppointmentHoldMinutes": "Rendez-vous : durée de réservation le temps de payer l’acompte",
   "settingHintSessionsAppointmentHoldMinutes": "Le nombre de minutes pendant lesquelles un rendez-vous qui demande un acompte reste réservé le temps que la personne le paie. S’il n’est pas payé d’ici là, le créneau redevient libre et la facture d’acompte est annulée par un avoir. La réservation se termine avant la fin de l’annulation gratuite.",
   "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte (% du prix)",
@@ -12,7 +11,7 @@
   "servicesDepositRange": "Un acompte est d’au plus {max} % du prix",
   "refusalSessionDepositUnsupported": "Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.",
   "refusalSessionDepositTooLate": "Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.",
-  "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{1 rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
+  "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentPayDeposit": "Payer",
   "lateDepositsTitle": "Acomptes payés après la fin de leur réservation",

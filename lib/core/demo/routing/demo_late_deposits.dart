@@ -3,15 +3,15 @@
 // #3637 -- the Demo's deposits paid after their hold ended, as 1183 lists and settles them: the reference business
 // has one, a massage whose deposit arrived once the time had been freed, open until whoever manages the billing says
 // whether it was refunded or is kept as credit. Settling it again the same way answers the same.
-import '../../../features/money/domain/late_deposits.dart';
+import '../data/demo_money.dart';
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_space_ids.dart';
-import 'demo_money.dart';
+import 'demo_routing_features.dart';
 
 class DemoLateDeposits implements LateDepositPort {
   DemoLateDeposits(DateTime now) {
     final day = demoDateOf(now);
-    _rows.add(LateDeposit(
+    _rows['demo-late-deposit-1'] = LateDeposit(
       depositId: 'demo-late-deposit-1',
       memberName: 'Chiara Rossi',
       serviceName: demoStudioMassage.name,
@@ -21,7 +21,7 @@ class DemoLateDeposits implements LateDepositPort {
       lateMinor: 1500,
       currency: 'EUR',
       state: LateDepositState.open,
-    ));
+    );
   }
 
   /// One per Demo business, on its money's clock.
@@ -29,22 +29,21 @@ class DemoLateDeposits implements LateDepositPort {
 
   static final _byMoney = Expando<DemoLateDeposits>('demo late deposits');
 
-  final List<LateDeposit> _rows = [];
+  final Map<String, LateDeposit> _rows = {};
 
   @override
   Future<List<LateDeposit>> list(String workspaceId) async => [
     if (workspaceId == demoFirstSpaceId)
-      for (final r in _rows) if (r.state == LateDepositState.open) r,
+      for (final r in _rows.values) if (r.state == LateDepositState.open) r,
     if (workspaceId == demoFirstSpaceId)
-      for (final r in _rows) if (r.state != LateDepositState.open) r,
+      for (final r in _rows.values) if (r.state != LateDepositState.open) r,
   ];
 
   @override
   Future<void> settle(String workspaceId, {required String depositId, required LateDepositOutcome outcome}) async {
-    final i = _rows.indexWhere((r) => r.depositId == depositId);
-    if (i < 0 || _rows[i].state != LateDepositState.open) return;
-    final r = _rows[i];
-    _rows[i] = LateDeposit(
+    final r = _rows[depositId];
+    if (r == null || r.state != LateDepositState.open) return;
+    _rows[depositId] = LateDeposit(
       depositId: r.depositId,
       memberName: r.memberName,
       serviceName: r.serviceName,

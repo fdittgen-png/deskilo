@@ -18,7 +18,6 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../domain/late_deposits.dart';
 import '../../providers/late_deposit_providers.dart';
 
 /// The open late deposits of [workspaceId], each with its two outcomes; [canSettle] false shows them without the buttons.
@@ -42,8 +41,10 @@ class LateDepositsCard extends ConsumerWidget {
         ),
       );
     }
-    final open = [for (final d in value.value ?? const <LateDeposit>[]) if (d.state == LateDepositState.open) d];
-    if (open.isEmpty) return const SizedBox.shrink();
+    // still reading, or nothing open: the card is not shown
+    final rows = value.value;
+    final open = rows == null ? null : [for (final d in rows) if (d.state == LateDepositState.open) d];
+    if (open == null || open.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
     return Padding(

@@ -49350,10 +49350,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefDomainCountry => 'Land (Anlagekatalog)';
 
   @override
-  String get taxRefDomainDepositInvoice =>
-      'Anzahlungen für Termine in Rechnung gestellt';
-
-  @override
   String get taxRefDomainDocumentLanguage => 'Dokumentsprachen';
 
   @override

@@ -5,8 +5,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../features/money/providers/late_deposit_providers.dart';
-import '../data/demo_late_deposits.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_credit_moves.dart';
@@ -14,6 +12,7 @@ import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
 import '../data/money/demo_settlement_reviews.dart';
 import '../demo_fixture.dart';
+import 'demo_late_deposits.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
 

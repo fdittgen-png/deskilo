@@ -27929,7 +27929,6 @@
     "description": "#2478 tax reference: Domain filter: the caveats shown beside a country's rate catalogue."
   },
   "taxRefDomainCountry": "Land (Anlagekatalog)",
-  "taxRefDomainDepositInvoice": "Anzahlungen für Termine in Rechnung gestellt",
   "taxRefDomainDocumentLanguage": "Dokumentsprachen",
   "taxRefDomainDocumentPaper": "Papiere der Dokumente",
   "taxRefDomainEuMember": "EU-Mitglieder",

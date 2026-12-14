@@ -27929,7 +27929,6 @@
     "description": "#2478 tax reference: Domain filter: the caveats shown beside a country's rate catalogue."
   },
   "taxRefDomainCountry": "Paese (catalogo di creazione)",
-  "taxRefDomainDepositInvoice": "Acconti degli appuntamenti fatturati",
   "taxRefDomainDocumentLanguage": "Lingue dei documenti",
   "taxRefDomainDocumentPaper": "Carte dei documenti",
   "taxRefDomainEuMember": "Membri UE",

@@ -49189,9 +49189,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxRefDomainCountry => 'País (catálogo de creación)';
 
   @override
-  String get taxRefDomainDepositInvoice => 'Anticipos de citas facturados';
-
-  @override
   String get taxRefDomainDocumentLanguage => 'Idiomas de los documentos';
 
   @override

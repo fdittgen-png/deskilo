@@ -75,7 +75,8 @@ const demoStudioMassageId = 'demo-service-massage';
 const demoStudioMassage = ServiceItem(
     id: demoStudioMassageId, workspaceId: 'ws-1', name: 'Massage', priceCents: 6000, active: true, durationMinutes: 60,
     session: ServiceSessionFacts(offeredAs: ServiceOffer.appointment, usualCapacity: 1, roomKind: 'Cabine',
-        delivery: ServiceDelivery.onSite, appointment: AppointmentTimes(bufferAfter: 15, step: 30, depositPercent: 25)));
+        delivery: ServiceDelivery.onSite,
+        appointment: AppointmentTimes(bufferAfter: 15, step: 30, depositPercent: 25)));
 
 /// #3631 -- Studio Brighton's two classes, in pence: Yoga Flow for twelve, Pilates Mat for eight, in a studio room.
 const demoStudioYogaFlowId = 'demo-studio-yoga-flow';

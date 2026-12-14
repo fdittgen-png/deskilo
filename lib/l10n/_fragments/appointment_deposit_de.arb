@@ -1,5 +1,4 @@
 {
-  "taxRefDomainDepositInvoice": "Anzahlungen für Termine in Rechnung gestellt",
   "settingLabelSessionsAppointmentHoldMinutes": "Termine: Reservierung, solange die Anzahlung bezahlt wird",
   "settingHintSessionsAppointmentHoldMinutes": "Wie viele Minuten ein Termin mit Anzahlung reserviert bleibt, während die Person sie bezahlt. Ist sie bis dahin nicht bezahlt, wird die Zeit wieder frei und die Anzahlungsrechnung gutgeschrieben. Die Reservierung endet vor dem Ende der kostenlosen Stornierung.",
   "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung (% des Preises)",

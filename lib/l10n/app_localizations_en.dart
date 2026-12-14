@@ -48791,9 +48791,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefDomainCountry => 'Country (creation catalogue)';
 
   @override
-  String get taxRefDomainDepositInvoice => 'Appointment deposits invoiced';
-
-  @override
   String get taxRefDomainDocumentLanguage => 'Document languages';
 
   @override

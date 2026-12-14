@@ -47,7 +47,7 @@ begin
     from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id;
   v_deposit := round(coalesce(v_price, 0) * coalesce(v_percent, 0) / 100.0)::bigint;
   if v_deposit > 0 then
-    if not public.deposit_invoice_supported(v_ws.country_code) then
+    if not public.deposit_invoice_supported(p_workspace_id) then
       perform public.refuse('DKO08', '{"reason": "deposit_unsupported", "missing": "country"}'::jsonb,
                             'a deposit is not invoiced in this country');
     end if;

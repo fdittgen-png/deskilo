@@ -63398,10 +63398,6 @@
   "@taxRefDomainCountry": {
     "description": "#2488 country catalogue: taxRefDomainCountry"
   },
-  "taxRefDomainDepositInvoice": "Appointment deposits invoiced",
-  "@taxRefDomainDepositInvoice": {
-    "description": "#3637 reference editor: the name of the domain saying whether an appointment's deposit is invoiced in a country"
-  },
   "taxRefDomainDocumentLanguage": "Document languages",
   "@taxRefDomainDocumentLanguage": {
     "description": "#3850 document languages: taxRefDomainDocumentLanguage"

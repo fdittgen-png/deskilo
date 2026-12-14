@@ -81,12 +81,7 @@ enum TaxDomain {
   /// #4536 -- a subdivision of a country's addresses (ISO 3166-2, the key is
   /// the part after the country) with the name its post prints. A country
   /// with rows offers its list; one without keeps a free-text region.
-  subdivision('subdivision'),
-
-  /// #3637 -- whether an appointment's deposit is invoiced in a country: one
-  /// standalone line of the service at its rate when it is asked, credited in
-  /// full when its hold lapses unpaid. A country with no row asks no deposit.
-  depositInvoice('deposit_invoice');
+  subdivision('subdivision');
 
   const TaxDomain(this.wire);
   final String wire;

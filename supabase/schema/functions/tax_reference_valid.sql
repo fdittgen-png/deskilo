@@ -285,10 +285,6 @@ begin
       if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'status') then return false; end if;
       return coalesce(jsonb_typeof(p_value -> 'status') = 'string'
          and (p_value ->> 'status') = any (array['taxable', 'exempt', 'not_applicable']), false);
-    when 'deposit_invoice' then
-      -- #3637: whether an appointment's deposit is invoiced in the country (key `appointment`).
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'supported') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'supported') = 'boolean', false);
     else
       return false;
   end case;

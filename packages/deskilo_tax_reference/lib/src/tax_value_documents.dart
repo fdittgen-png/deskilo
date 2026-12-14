@@ -2,7 +2,7 @@
 //
 // The values of the rows that say how a country's documents are made: the
 // languages they are written in (#3850) and the papers they are printed on
-// (#3852), and whether an appointment's deposit is invoiced there (#3637).
+// (#3852).
 part of 'tax_value.dart';
 
 /// #3850 -- `document_language` (key `document`, the seller's country): its official [languages]
@@ -32,16 +32,4 @@ class DocumentPaperValue extends TaxValue {
   TaxDomain get domain => TaxDomain.documentPaper;
   @override
   Map<String, Object?> toJson() => {'paper': ?paper, 'papers': ?papers};
-}
-
-/// #3637 -- `deposit_invoice` (key `appointment`): whether an appointment's deposit is invoiced in the country, as one
-/// standalone line of the service at its rate, credited in full when its hold lapses unpaid.
-class DepositInvoiceValue extends TaxValue {
-  const DepositInvoiceValue({required this.supported});
-  DepositInvoiceValue.read(JsonReader r) : this(supported: r.boolOr('supported', fallback: false));
-  final bool supported;
-  @override
-  TaxDomain get domain => TaxDomain.depositInvoice;
-  @override
-  Map<String, Object?> toJson() => {'supported': supported};
 }

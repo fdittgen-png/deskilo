@@ -23,11 +23,11 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
-import '../../../workspace/providers/workspace_tax_reference.dart' show watchWorkspaceTaxReference;
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
-import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider;
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
+        readyWorkspaceContextProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
@@ -120,7 +120,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   /// #3637 -- the business's country by name where no deposit is invoiced there; null where one is, or while unknown.
   String? _depositUnavailableIn(BuildContext context) {
     final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
-    final reference = watchWorkspaceTaxReference(ref);
+    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
     if (country == null || reference == null || reference.depositInvoiceSupported(country)) return null;
     return localizedCountryName(context.l10n, country);
   }

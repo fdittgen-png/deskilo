@@ -1538,7 +1538,6 @@ Map<String, _Getter> _part2() => {
   'taxCertTitle': (l) => l.taxCertTitle,
   'taxRefCents': (l) => l.taxRefCents,
   'taxRefChargeCents': (l) => l.taxRefChargeCents,
-  'taxRefDomainDepositInvoice': (l) => l.taxRefDomainDepositInvoice,
   'taxRefExemptionReason': (l) => l.taxRefExemptionReason,
   'templateDetailSearch': (l) => l.templateDetailSearch,
   'templateRequirementRemove': (l) => l.templateRequirementRemove,

@@ -19741,7 +19741,6 @@ const Set<String> uiLabelKeys = {
   'taxRefDomainAccountMap',
   'taxRefDomainCatalogueNote',
   'taxRefDomainCountry',
-  'taxRefDomainDepositInvoice',
   'taxRefDomainDocumentLanguage',
   'taxRefDomainDocumentPaper',
   'taxRefDomainEuMember',

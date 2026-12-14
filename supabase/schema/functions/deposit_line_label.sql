@@ -6,7 +6,6 @@ CREATE OR REPLACE FUNCTION public.deposit_line_label(p_service text, p_lang text
  IMMUTABLE
  SET search_path TO ''
 AS $function$
-  select case lower(left(coalesce(btrim(p_lang), 'en'), 2))
-           when 'fr' then 'Acompte : ' when 'de' then 'Anzahlung: ' when 'es' then 'Anticipo: '
-           when 'it' then 'Acconto: ' else 'Deposit: ' end || btrim(coalesce(p_service, ''))
+  select coalesce('{"fr": "Acompte : ", "de": "Anzahlung: ", "es": "Anticipo: ", "it": "Acconto: "}'::jsonb
+                    ->> lower(left(coalesce(btrim(p_lang), 'en'), 2)), 'Deposit: ') || btrim(coalesce(p_service, ''))
 $function$

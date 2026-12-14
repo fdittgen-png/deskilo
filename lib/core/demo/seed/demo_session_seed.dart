@@ -7,7 +7,6 @@
 // Saturday.
 import 'dart:convert' show jsonEncode;
 
-import '../../../features/money/domain/service_item.dart';
 import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -338,19 +337,17 @@ SessionHoldings demoSessionHoldings(DateTime today) {
 
 /// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults filled in.
 typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step,
-    ServiceItem item});
+    DepositAsked deposit});
 
 /// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
-
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
 typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to});
 
-/// #3637 -- the Demo's appointments, as 1176 keeps them: a service's free times are the hours of each
-/// practitioner who gives it (by name, then id) less what their appointments occupy, buffers included, on the
-/// service's step, with a room of its kind free for the same range, inside the booking window; one per start
-/// for anyone. Booking one makes a session of one in the Demo's book of classes and the booking in it; a time
-/// no longer free is refused with the next free times; the same request answers once.
+/// #3637 -- the Demo's appointments, as 1176 and 1183 keep them: a service's free times are the hours of each practitioner
+/// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
+/// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
+/// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times.
 class DemoAppointments implements AppointmentPort {
   DemoAppointments(this._money, this._book);
 
@@ -358,21 +355,21 @@ class DemoAppointments implements AppointmentPort {
   final DemoSessionBooking _book;
   final List<_Held> _held = [];
   final Map<String, AppointmentAnswer> _answers = {};
-  /// #3637 -- the deposits asked, settled and lapsed as the server does; a lapsed hold frees its time.
-  late final deposits = DemoAppointmentDeposits(_money, _book, (id) => _held.removeWhere((h) => h.sessionId == id));
+  late final deposits = DemoAppointmentDeposits(_money, held: (b) => _book.restate(b, SessionBookingState.held),
+      paid: (b) => _book.restate(b, SessionBookingState.booked),
+      lapsed: (b, s) => [_book.restate(b, SessionBookingState.cancelled), _held.removeWhere((h) => h.sessionId == s)]);
 
   Future<List<_Appt>> _services(String ws) async => [
-    for (final s in await _followed(ws))
+    for (final s in await deposits.follow().then((_) => _money.commercialTerms.fetchServices(ws)))
       if (s.active && s.session.offeredAs?.wire == 'appointment' && (s.durationMinutes ?? 0) > 0)
         (id: s.id, name: s.name, minutes: s.durationMinutes!, roomKind: s.session.roomKind.trim().toLowerCase(),
          online: s.session.delivery?.wire == 'online',
          before: s.session.appointment.bufferBefore ?? SettingDefaults.sessionsAppointmentBufferBeforeMinutes,
          after: s.session.appointment.bufferAfter ?? SettingDefaults.sessionsAppointmentBufferAfterMinutes,
-         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, item: s),
+         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, deposit: (id: s.id,
+         name: s.name, price: s.priceCents, percent: s.session.appointment.depositPercent, vatRateId: s.vatRateId)),
   ];
 
-  /// The services of [ws], once the deposits are settled or lapsed as the server's job does.
-  Future<List<ServiceItem>> _followed(String ws) => deposits.follow().then((_) => _money.commercialTerms.fetchServices(ws));
 
   Future<_Appt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
 
@@ -451,7 +448,7 @@ class DemoAppointments implements AppointmentPort {
     if (_answers[requestId] case final a?) return _replay(a);
     final s = await _service(workspaceId, serviceId);
     if (s == null) throw _refused({'reason': SessionBookingRefusal.notBookable.wire});
-    final deposit = deposits.depositFor(workspaceId, s.item, memberId: memberId, startsAt: startsAt);
+    final deposit = deposits.depositFor(workspaceId, s.deposit, memberId: memberId, startsAt: startsAt);
     final pick = _free(workspaceId, s, practitionerId, demoDateOf(startsAt))
         .where((f) => f.time.startsAt == startsAt)
         .firstOrNull;
@@ -465,8 +462,11 @@ class DemoAppointments implements AppointmentPort {
         capacity: 1, roomName: pick.rooms.first ?? '', practitionerId: t.practitionerId, serviceId: s.id);
     _book.put(session);
     final booked = await _book.book(workspaceId, requestId: requestId, sessionId: session.id, memberId: memberId);
-    final booking = deposit == 0 ? booked : await deposits.hold(workspaceId,
-        sessionId: session.id, booking: booked, memberId: memberId, service: s.item, amount: deposit);
+    final held = deposit == 0 ? null : await deposits.hold(workspaceId, sessionId: session.id,
+        bookingId: booked.bookingId, memberId: memberId, service: s.deposit, amount: deposit);
+    final booking = held == null ? booked : SessionBookingAnswer(bookingId: booked.bookingId, heldUntil: held.until,
+        state: SessionBookingState.held, deposit: DepositDue(invoiceId: held.invoiceId, number: held.number,
+            amountMinor: held.amount, currency: held.currency));
     _held.add((sessionId: session.id, practitionerId: t.practitionerId, room: pick.rooms.first,
         from: t.startsAt.subtract(Duration(minutes: s.before)), to: t.endsAt.add(Duration(minutes: s.after))));
     return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: session.id,

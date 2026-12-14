@@ -3,9 +3,11 @@
 // #3637 -- where the late deposits are read and settled. The Demo overrides the port.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../data/supabase_late_deposits.dart';
 import '../domain/late_deposits.dart';
+import 'money_workspace_seam.dart' show selectedWorkspaceClientProvider;
+
+export '../domain/late_deposits.dart';
 
 final lateDepositPortProvider = Provider<LateDepositPort>(
   (ref) => SupabaseLateDeposits(ref.watch(selectedWorkspaceClientProvider)),

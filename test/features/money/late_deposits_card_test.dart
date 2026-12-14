@@ -3,7 +3,6 @@
 // #3637 -- the deposits paid after their hold ended, on "Payments to match": each open one names the person, the
 // service, the day, what arrived and for which deposit invoice; whoever manages the billing marks it refunded or kept as
 // credit and it leaves the card; without that right the buttons are not offered; a failed read says so and asks again.
-import 'package:deskilo/features/money/domain/late_deposits.dart';
 import 'package:deskilo/features/money/presentation/invoicing/late_deposits_card.dart';
 import 'package:deskilo/features/money/providers/late_deposit_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';

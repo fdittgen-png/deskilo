@@ -35191,7 +35191,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n rendez-vous',
-      one: '1 rendez-vous',
+      one: '$n rendez-vous',
     );
     return 'Vous avez déjà $_temp0 dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.';
   }
@@ -49400,9 +49400,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taxRefDomainCountry => 'Pays (catalogue de création)';
-
-  @override
-  String get taxRefDomainDepositInvoice => 'Acomptes de rendez-vous facturés';
 
   @override
   String get taxRefDomainDocumentLanguage => 'Langues des documents';

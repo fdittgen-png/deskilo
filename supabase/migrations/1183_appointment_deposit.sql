@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (three settings; one nullable service column; a tax reference domain and its two rows; one table; the booking of an
+-- (three settings; one nullable service column; two issuing-gate rows; one table; the booking of an
 --  appointment answers a held time with its deposit; triggers on the invoice matches and the payment intents; a job)
 --
 -- #3637 (v3, studio S8, third slice) -- an appointment that asks a deposit: the time is held while the person pays it.
@@ -9,8 +9,8 @@
 --     0 asks none), overridden per service (services.session_deposit_percent). How long the time is held while it is paid:
 --     sessions.appointment_hold_minutes (30). How many unpaid deposits a person may hold at once:
 --     sessions.appointment_max_unpaid_deposits (1).
---   * Where a deposit is invoiced: a tax reference fact of the business's country (domain deposit_invoice, key
---     appointment), seeded for France and the United Kingdom; another country is a row once its treatment is verified.
+--   * Where a deposit is invoiced: a tax reference fact of the business's country (the issuing gate, key
+--     appointment_deposit), seeded for France and the United Kingdom; another country is a row once its treatment is verified.
 --     Elsewhere, booking a service that asks a deposit is refused (DKO08 deposit_unsupported) before anything is written
 --     or numbered; a service without a deposit books as before. A deposit also needs the standalone invoices and their
 --     credit notes on.
@@ -59,325 +59,30 @@ alter table public.services
   add column if not exists session_deposit_percent int check (session_deposit_percent between 0 and 100);
 
 -- ── 3. where a deposit is invoiced ──────────────────────────────────────────────────────────────────────────────────
--- the store learns the shape of a deposit_invoice row: {supported}
--- restates 1106: 4 of 294 lines change
-CREATE OR REPLACE FUNCTION public.tax_reference_valid(p_domain text, p_value jsonb)
- RETURNS boolean
- LANGUAGE plpgsql
- IMMUTABLE
- SET search_path TO 'public'
-AS $function$
-declare
-  v_allowed text[];
-begin
-  -- A missing key makes a comparison NULL, and a CHECK passes on NULL: every
-  -- answer is coalesced to false (the shapes of 0427 and 0430 had the hole).
-  if p_value is null or jsonb_typeof(p_value) <> 'object' then return false; end if;
-  case p_domain
-    when 'rate' then
-      v_allowed := array['label', 'percent', 'group', 'category', 'exemption_reason', 'position'];
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (v_allowed)) then return false; end if;
-      if jsonb_typeof(p_value -> 'label') is distinct from 'string'
-         or btrim(p_value ->> 'label') = '' then return false; end if;
-      if jsonb_typeof(p_value -> 'percent') is distinct from 'number' then return false; end if;
-      if (p_value ->> 'percent')::numeric < 0 or (p_value ->> 'percent')::numeric > 99.999 then return false; end if;
-      if jsonb_typeof(p_value -> 'group') is distinct from 'string'
-         or (p_value ->> 'group') <> all (array['standard', 'intermediate', 'reduced', 'super_reduced',
-                                               'zero', 'exempt', 'not_subject', 'deposit', 'excise']) then
-        return false;
-      end if;
-      if jsonb_typeof(p_value -> 'category') is distinct from 'string'
-         or (p_value ->> 'category') <> all (array['S', 'Z', 'E', 'O']) then return false; end if;
-      if p_value ? 'exemption_reason' and jsonb_typeof(p_value -> 'exemption_reason') <> 'string' then return false; end if;
-      if p_value ? 'position' and (jsonb_typeof(p_value -> 'position') <> 'number'
-                                   or (p_value ->> 'position') !~ '^[0-9]+$') then return false; end if;
-      return true;
-    when 'eu_member' then
-      -- A member state ({}), or another spelling of one ({alias_of}).
-      return coalesce(p_value = '{}'::jsonb
-          or (p_value ? 'alias_of'
-              and not exists (select 1 from jsonb_object_keys(p_value) k where k <> 'alias_of')
-              and jsonb_typeof(p_value -> 'alias_of') = 'string'
-              and (p_value ->> 'alias_of') ~ '^[A-Z]{2}$'), false);
-    when 'catalogue_note' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'text') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'text') = 'string' and btrim(p_value ->> 'text') <> '', false);
-    when 'group_example' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['group', 'text', 'position'])) then return false; end if;
-      if jsonb_typeof(p_value -> 'group') is distinct from 'string'
-         or (p_value ->> 'group') <> all (array['standard', 'intermediate', 'reduced', 'super_reduced',
-                                               'zero', 'exempt', 'not_subject', 'deposit', 'excise']) then
-        return false;
-      end if;
-      if p_value ? 'position' and (jsonb_typeof(p_value -> 'position') <> 'number'
-                                   or (p_value ->> 'position') !~ '^[0-9]+$') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'text') = 'string' and btrim(p_value ->> 'text') <> '', false);
-    when 'threshold' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['cents', 'effect', 'currency', 'charge_cents'])) then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'cents') = 'number' and (p_value ->> 'cents') ~ '^[1-9][0-9]*$'
-         and (p_value ->> 'effect') = any (array['next_year', 'immediate', 'annual_operations', 'simplified_invoice', 'stamp_duty'])
-         and jsonb_typeof(p_value -> 'currency') = 'string' and (p_value ->> 'currency') ~ '^[A-Z]{3}$'
-         and (not p_value ? 'charge_cents'
-              or (jsonb_typeof(p_value -> 'charge_cents') = 'number'
-                  and (p_value ->> 'charge_cents') ~ '^[1-9][0-9]*$')), false);
-    when 'tax_point' then
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['standard', 'invoice_option', 'cash_option', 'cash_backstop'])) then return false; end if;
-      return coalesce((p_value ->> 'standard') = any (array['invoice', 'receipt', 'service_period', 'earlier_of'])
-         and jsonb_typeof(p_value -> 'invoice_option') = 'boolean'
-         and jsonb_typeof(p_value -> 'cash_option') = 'boolean'
-         and (p_value ->> 'cash_backstop') = any (array['none', 'end_of_following_year', 'one_year_after_issue']), false);
-    when 'mandate' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['duty', 'from'])) then return false; end if;
-      if (p_value ->> 'duty') <> all (array['receive_all', 'issue_large', 'issue_all', 'e_reporting', 'invoice_records'])
-         or (p_value ->> 'duty') is null then return false; end if;
-      begin
-        return coalesce(jsonb_typeof(p_value -> 'from') = 'string'
-           and to_char((p_value ->> 'from')::date, 'YYYY-MM-DD') = (p_value ->> 'from'), false);
-      exception when invalid_datetime_format or datetime_field_overflow or invalid_text_representation then
-        return false;
-      end;
-    when 'issuing_gate' then
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['supported', 'requires_tax_number', 'national_channel_required', 'currency', 'tax_system',
-                           'outside_vat_postal_codes'])) then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'supported') = 'boolean'
-         and jsonb_typeof(p_value -> 'requires_tax_number') = 'boolean'
-         and jsonb_typeof(p_value -> 'national_channel_required') = 'boolean'
-         and (not p_value ? 'currency'
-              or (jsonb_typeof(p_value -> 'currency') = 'string' and (p_value ->> 'currency') ~ '^[A-Z]{3}$'))
-         and (not p_value ? 'tax_system'
-              or (jsonb_typeof(p_value -> 'tax_system') = 'string'
-                  and (p_value ->> 'tax_system') = any (array['vat', 'sales_tax'])))
-         and (not p_value ? 'outside_vat_postal_codes'
-              or (jsonb_typeof(p_value -> 'outside_vat_postal_codes') = 'array'
-                  and not exists (select 1 from jsonb_array_elements(p_value -> 'outside_vat_postal_codes') e
-                                   where jsonb_typeof(e) <> 'string'
-                                      or (e #>> '{}') !~ '^[0-9A-Z]{1,5}$'))), false);
-    when 'exemption_text' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['regime', 'text'])) then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'regime') = 'string' and btrim(p_value ->> 'regime') <> ''
-         and jsonb_typeof(p_value -> 'text') = 'string' and btrim(p_value ->> 'text') <> '', false);
-    when 'vat_id_pattern' then
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'pattern') then return false; end if;
-      if jsonb_typeof(p_value -> 'pattern') is distinct from 'string' or btrim(p_value ->> 'pattern') = '' then return false; end if;
-      -- A pattern the database cannot compile is not a pattern.
-      begin
-        perform '' ~ (p_value ->> 'pattern');
-      exception when invalid_regular_expression then
-        return false;
-      end;
-      return true;
-    when 'form_box' then
-      -- A rated box of a return form: the wording it prints and the fiscal
-      -- groups it adds up (or, for a catch-all box, every group but these).
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['label', 'groups', 'exclude_groups', 'categories'])) then return false; end if;
-      -- The line categories a box adds beyond the rated sales (CH 383: the
-      -- acquisition tax), each one the return lines know.
-      if p_value ? 'categories' and (
-           jsonb_typeof(p_value -> 'categories') <> 'array'
-           or jsonb_array_length(p_value -> 'categories') = 0
-           or exists (select 1 from jsonb_array_elements(p_value -> 'categories') e
-                       where jsonb_typeof(e) <> 'string'
-                          or (e #>> '{}') <> all (array['S', 'Z', 'E', 'O', 'AE', 'G', 'asset', 'acquisition']))) then
-        return false;
-      end if;
-      if jsonb_typeof(p_value -> 'label') is distinct from 'string'
-         or btrim(p_value ->> 'label') = '' then return false; end if;
-      declare
-        v_known text[] := array['standard', 'intermediate', 'reduced', 'super_reduced',
-                                'zero', 'exempt', 'not_subject', 'deposit', 'excise'];
-        v_take text[] := '{}';
-        v_left text[] := '{}';
-      begin
-        if p_value ? 'groups' then
-          if jsonb_typeof(p_value -> 'groups') <> 'array'
-             or exists (select 1 from jsonb_array_elements(p_value -> 'groups') e
-                         where jsonb_typeof(e) <> 'string') then return false; end if;
-          select coalesce(array_agg(e #>> '{}'), '{}') into v_take
-            from jsonb_array_elements(p_value -> 'groups') e;
-        end if;
-        if p_value ? 'exclude_groups' then
-          if jsonb_typeof(p_value -> 'exclude_groups') <> 'array'
-             or exists (select 1 from jsonb_array_elements(p_value -> 'exclude_groups') e
-                         where jsonb_typeof(e) <> 'string') then return false; end if;
-          select coalesce(array_agg(e #>> '{}'), '{}') into v_left
-            from jsonb_array_elements(p_value -> 'exclude_groups') e;
-        end if;
-        -- A box that selects nothing, a group nobody knows, or a group both
-        -- taken and excluded is not a selector.
-        return cardinality(v_take) + cardinality(v_left) > 0
-           and v_take <@ v_known and v_left <@ v_known
-           and not v_take && v_left;
-      end;
-    when 'account_map' then
-      -- A default an accounting export or the chart preview proposes: an
-      -- account number (or a chart's code) and/or the export's tax code.
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['format', 'role', 'account', 'tax_code', 'label'])) then return false; end if;
-      if (p_value ->> 'format') is null
-         or (p_value ->> 'format') <> all (array['coa', 'fec', 'datev', 'sage', 'saf_t', 'ch_kmu']) then return false; end if;
-      if jsonb_typeof(p_value -> 'role') is distinct from 'string'
-         or btrim(p_value ->> 'role') = '' then return false; end if;
-      if p_value ? 'label' and jsonb_typeof(p_value -> 'label') <> 'string' then return false; end if;
-      if p_value ? 'account' and (jsonb_typeof(p_value -> 'account') <> 'string'
-                                  or btrim(p_value ->> 'account') = '') then return false; end if;
-      if p_value ? 'tax_code' and (jsonb_typeof(p_value -> 'tax_code') <> 'string'
-                                   or btrim(p_value ->> 'tax_code') = '') then return false; end if;
-      return p_value ? 'account' or p_value ? 'tax_code';
-    when 'sales_tax' then
-      -- The tax a postal code carries, one component per jurisdiction.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['state', 'components'])) then return false; end if;
-      if jsonb_typeof(p_value -> 'state') is distinct from 'string'
-         or (p_value ->> 'state') !~ '^[A-Z]{2}$' then return false; end if;
-      if jsonb_typeof(p_value -> 'components') is distinct from 'array'
-         or jsonb_array_length(p_value -> 'components') = 0 then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where jsonb_typeof(c) <> 'object') then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where exists (select 1 from jsonb_object_keys(c) k
-                                 where k <> all (array['level', 'label', 'percent']))) then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where jsonb_typeof(c -> 'level') is distinct from 'string'
-                     or (c ->> 'level') <> all (array['state', 'county', 'city', 'district'])
-                     or jsonb_typeof(c -> 'label') is distinct from 'string'
-                     or btrim(c ->> 'label') = ''
-                     or jsonb_typeof(c -> 'percent') is distinct from 'number') then return false; end if;
-      return not exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                          where (c ->> 'percent')::numeric < 0 or (c ->> 'percent')::numeric > 20);
-    when 'document_language' then
-      -- The languages a document of a country may be written in.
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['languages', 'customer_language', 'required_by_subdivision'])) then return false; end if;
-      if jsonb_typeof(p_value -> 'languages') is distinct from 'array'
-         or jsonb_array_length(p_value -> 'languages') not between 1 and 10
-         or exists (select 1 from jsonb_array_elements(p_value -> 'languages') l
-                     where jsonb_typeof(l) <> 'string' or (l #>> '{}') !~ '^[a-z]{2}$') then return false; end if;
-      if jsonb_typeof(p_value -> 'customer_language') is distinct from 'boolean' then return false; end if;
-      return not (p_value ? 'required_by_subdivision')
-         or (jsonb_typeof(p_value -> 'required_by_subdivision') = 'object'
-             and not exists (select 1 from jsonb_each(p_value -> 'required_by_subdivision') s
-                              where s.key !~ '^[A-Z0-9]{1,3}$' or jsonb_typeof(s.value) <> 'string'
-                                 or (s.value #>> '{}') !~ '^[a-z]{2}$'));
-    when 'postal_country' then
-      -- #4536: a country an address may name, with its name in each language
-      -- the app speaks, every one written.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'names') then return false; end if;
-      if jsonb_typeof(p_value -> 'names') is distinct from 'object' then return false; end if;
-      if exists (select 1 from jsonb_object_keys(p_value -> 'names') k
-                  where k <> all (array['de', 'en', 'es', 'fr', 'it'])) then return false; end if;
-      return (select count(*) = 5 from jsonb_each(p_value -> 'names') n
-               where jsonb_typeof(n.value) = 'string' and btrim(n.value #>> '{}') <> '');
-    when 'subdivision' then
-      -- #4536: a subdivision of a country's addresses, with the name its post
-      -- prints.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'name') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'name') = 'string' and btrim(p_value ->> 'name') <> '', false);
-    when 'document_paper' then
-      -- #3852: the usual paper of a country's documents, and the papers they
-      -- may use: known papers, each once, holding the usual one.
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['paper', 'papers'])) then return false; end if;
-      if p_value ? 'paper'
-         and (jsonb_typeof(p_value -> 'paper') is distinct from 'string'
-              or (p_value ->> 'paper') <> all (array['A4', 'Letter'])) then
-        return false;
-      end if;
-      return not p_value ? 'papers'
-        or (jsonb_typeof(p_value -> 'papers') = 'array'
-            and jsonb_array_length(p_value -> 'papers') > 0
-            and not exists (select 1 from jsonb_array_elements(p_value -> 'papers') e
-                             where jsonb_typeof(e) is distinct from 'string'
-                                or (e #>> '{}') <> all (array['A4', 'Letter']))
-            and (select count(distinct e) = count(*) from jsonb_array_elements_text(p_value -> 'papers') e)
-            and (p_value -> 'papers') ? coalesce(p_value ->> 'paper', 'A4'));
-    when 'country' then
-      -- A country a workspace can be created in: its currency, the zone of
-      -- its capital and how its banks identify an account.
-      if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['currency', 'time_zone', 'banking_scheme', 'position', 'wallets'])) then return false; end if;
-      -- #4648 -- the phone wallets the payment instructions have a field for
-      if p_value ? 'wallets' and (jsonb_typeof(p_value -> 'wallets') is distinct from 'array'
-         or exists (select 1 from jsonb_array_elements(p_value -> 'wallets') w
-                     where jsonb_typeof(w) is distinct from 'string' or w #>> '{}' <> all (array['lydia', 'wero'])))
-        then return false; end if;
-      if jsonb_typeof(p_value -> 'currency') is distinct from 'string'
-         or (p_value ->> 'currency') !~ '^[A-Z]{3}$' then return false; end if;
-      if jsonb_typeof(p_value -> 'time_zone') is distinct from 'string'
-         or (p_value ->> 'time_zone') !~ '^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+){0,2}$'
-         or length(p_value ->> 'time_zone') > 64 then return false; end if;
-      if jsonb_typeof(p_value -> 'banking_scheme') is distinct from 'string'
-         or (p_value ->> 'banking_scheme') <> all (array['sepa', 'uk', 'us', 'ca', 'ch']) then return false; end if;
-      return not (p_value ? 'position')
-         or (jsonb_typeof(p_value -> 'position') = 'number' and (p_value ->> 'position') ~ '^[0-9]+$');
-    when 'retention' then
-      -- How long a kind of record is kept, and from when the clock runs.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['years', 'from'])) then return false; end if;
-      if jsonb_typeof(p_value -> 'years') is distinct from 'number'
-         or (p_value ->> 'years') !~ '^[0-9]+$' then return false; end if;
-      if (p_value ->> 'years')::int < 1 or (p_value ->> 'years')::int > 100 then return false; end if;
-      return jsonb_typeof(p_value -> 'from') = 'string'
-         and (p_value ->> 'from') = any (array['fiscal_year_end', 'document_date']);
-    when 'rate_component' then
-      -- The taxes inside a combined rate: they add up to the rate.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['percent', 'components'])) then return false; end if;
-      if jsonb_typeof(p_value -> 'percent') is distinct from 'number' then return false; end if;
-      if (p_value ->> 'percent')::numeric <= 0 or (p_value ->> 'percent')::numeric > 99.999 then return false; end if;
-      if jsonb_typeof(p_value -> 'components') is distinct from 'array'
-         or jsonb_array_length(p_value -> 'components') = 0 then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where jsonb_typeof(c) <> 'object') then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where exists (select 1 from jsonb_object_keys(c) k
-                                 where k <> all (array['scheme', 'authority', 'percent']))) then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where jsonb_typeof(c -> 'scheme') is distinct from 'string'
-                     or btrim(c ->> 'scheme') = ''
-                     or jsonb_typeof(c -> 'authority') is distinct from 'string'
-                     or btrim(c ->> 'authority') = ''
-                     or jsonb_typeof(c -> 'percent') is distinct from 'number') then return false; end if;
-      if exists (select 1 from jsonb_array_elements(p_value -> 'components') c
-                  where (c ->> 'percent')::numeric <= 0) then return false; end if;
-      return (select abs(sum((c ->> 'percent')::numeric) - (p_value ->> 'percent')::numeric) < 0.0000001
-                from jsonb_array_elements(p_value -> 'components') c);
-    when 'taxability' then
-      -- Whether a kind of line is taxed in a state.
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'status') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'status') = 'string'
-         and (p_value ->> 'status') = any (array['taxable', 'exempt', 'not_applicable']), false);
-    when 'deposit_invoice' then
-      -- #3637: whether an appointment's deposit is invoiced in the country (key `appointment`).
-      if exists (select 1 from jsonb_object_keys(p_value) k where k <> 'supported') then return false; end if;
-      return coalesce(jsonb_typeof(p_value -> 'supported') = 'boolean', false);
-    else
-      return false;
-  end case;
-end;
-$function$;
-revoke execute on function public.tax_reference_valid(text, jsonb) from public, anon, authenticated;
-
 -- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
 insert into public.tax_reference
   (domain, country, key, valid_from, value, source, confirmed)
 values
-('deposit_invoice', 'FR', 'appointment', '1900-01-01', '{"supported":true}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a down payment on a service is taxed when it is received, art. 269-2-c CGI), and credited in full when the hold lapses unpaid', false),
-('deposit_invoice', 'GB', 'appointment', '1900-01-01', '{"supported":true}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a deposit paid in advance creates a tax point when it is received, HMRC VAT Notice 700 section 14), and credited in full when the hold lapses unpaid', false)
+('issuing_gate', 'FR', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a down payment on a service is taxed when it is received, art. 269-2-c CGI), and credited in full when the hold lapses unpaid', false),
+('issuing_gate', 'GB', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a deposit paid in advance creates a tax point when it is received, HMRC VAT Notice 700 section 14), and credited in full when the hold lapses unpaid', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
--- Whether an appointment's deposit is invoiced in [country]: its own row in force says so.
-create or replace function public.deposit_invoice_supported(p_country text)
+-- Whether an appointment's deposit is invoiced for [p_workspace_id]: the issuing gate of its country, key
+-- appointment_deposit, in force on the business's day. Read by the booking only.
+create or replace function public.deposit_invoice_supported(p_workspace_id uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select coalesce((select (t.value ->> 'supported')::boolean
-                     from public.tax_reference t
-                    where t.domain = 'deposit_invoice' and t.key = 'appointment'
-                      and t.country = upper(btrim(coalesce(p_country, '')))
-                      and t.valid_from <= current_date and (t.valid_to is null or t.valid_to > current_date)
+                     from public.workspaces w
+                     join public.tax_reference t
+                       on t.domain = 'issuing_gate' and t.key = 'appointment_deposit'
+                      and t.country = upper(btrim(coalesce(w.country_code, '')))
+                      and t.valid_from <= public.workspace_today(w.id)
+                      and (t.valid_to is null or t.valid_to > public.workspace_today(w.id))
+                    where w.id = p_workspace_id
                     order by t.valid_from desc limit 1), false)
 $fn$;
-revoke execute on function public.deposit_invoice_supported(text) from public, anon;
-grant execute on function public.deposit_invoice_supported(text) to authenticated;
+revoke execute on function public.deposit_invoice_supported(uuid) from public, anon, authenticated;
 
 -- ── 4. the deposits ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- One per appointment that asked one: its invoice, its amount, until when its time was held and what became of it --
@@ -430,9 +135,8 @@ insert into public.export_tables (table_name, required_permission) values
 -- "Deposit: <service>" in the language [p_lang] names (fr, de, es, it; English otherwise)
 create or replace function public.deposit_line_label(p_service text, p_lang text)
 returns text language sql immutable set search_path = '' as $fn$
-  select case lower(left(coalesce(btrim(p_lang), 'en'), 2))
-           when 'fr' then 'Acompte : ' when 'de' then 'Anzahlung: ' when 'es' then 'Anticipo: '
-           when 'it' then 'Acconto: ' else 'Deposit: ' end || btrim(coalesce(p_service, ''))
+  select coalesce('{"fr": "Acompte : ", "de": "Anzahlung: ", "es": "Anticipo: ", "it": "Acconto: "}'::jsonb
+                    ->> lower(left(coalesce(btrim(p_lang), 'en'), 2)), 'Deposit: ') || btrim(coalesce(p_service, ''))
 $fn$;
 revoke execute on function public.deposit_line_label(text, text) from public, anon, authenticated;
 
@@ -631,7 +335,7 @@ begin
     from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id;
   v_deposit := round(coalesce(v_price, 0) * coalesce(v_percent, 0) / 100.0)::bigint;
   if v_deposit > 0 then
-    if not public.deposit_invoice_supported(v_ws.country_code) then
+    if not public.deposit_invoice_supported(p_workspace_id) then
       perform public.refuse('DKO08', '{"reason": "deposit_unsupported", "missing": "country"}'::jsonb,
                             'a deposit is not invoiced in this country');
     end if;

@@ -39,7 +39,6 @@ String _documentOrAddressSummary(TaxValue v) => switch (v) {
   DocumentPaperValue() => [v.paper ?? 'A4', ...?v.papers].join(' · '),
   PostalCountryValue() => PostalCountry('', v.names).nameIn('en'),
   SubdivisionValue() => v.name,
-  DepositInvoiceValue() => v.supported ? '✓' : '-', // #3637
   _ => '',
 };
 
@@ -65,7 +64,6 @@ String taxDomainLabel(BuildContext context, TaxDomain d) => switch (d) {
   TaxDomain.documentPaper => context.l10n.taxRefDomainDocumentPaper,
   TaxDomain.postalCountry => context.l10n.taxRefDomainPostalCountry,
   TaxDomain.subdivision => context.l10n.taxRefDomainSubdivision,
-  TaxDomain.depositInvoice => context.l10n.taxRefDomainDepositInvoice, // #3637
 };
 
 /// The lists of a return box as the version form edits them, comma
