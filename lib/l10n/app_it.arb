@@ -28314,6 +28314,8 @@
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Vendite per aliquota",
   "tillDayByTender": "Incassi per mezzo di pagamento",
+  "tillDayClosedWithUnsent": "Chiusa comunque da un responsabile: {count, plural, one{1 vendita} other{{count} vendite}}, {amount} in contanti, erano ancora in attesa su un dispositivo e non sono nel contante atteso.",
+  "tillDayClosedWithUnsentUnknown": "Chiusa comunque da un responsabile: il dispositivo non poteva leggere le sue vendite offline, quindi al contante atteso può mancare quanto venduto offline.",
   "tillDayCorrections": "Correzioni: {amount}",
   "tillDayDepositsReturned": "Vuoti resi: {amount}",
   "tillDayDifferences": "Differenza totale dei cassetti: {amount}",
