@@ -217,8 +217,12 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
         if (quoted != null)
           Container(
             key: const ValueKey('composer-quote'),
-            margin: const EdgeInsets.only(bottom: 4),
-            padding: const EdgeInsets.fromLTRB(8, 4, 0, 4),
+            margin: const EdgeInsets.only(bottom: AppSpacing.xs),
+            padding: const EdgeInsets.only(
+              left: AppSpacing.sm,
+              top: AppSpacing.xs,
+              bottom: AppSpacing.xs,
+            ),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               borderRadius: AppRadius.smAll,

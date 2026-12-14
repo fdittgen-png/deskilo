@@ -220,11 +220,10 @@ class _InvoicingHomeState extends State<InvoicingHome> {
             key: const ValueKey('invoicing-home'),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.md,
-                  AppSpacing.md,
-                  0,
+                padding: const EdgeInsets.only(
+                  left: AppSpacing.md,
+                  top: AppSpacing.md,
+                  right: AppSpacing.md,
                 ),
                 sliver: SliverList.list(
                   children: [

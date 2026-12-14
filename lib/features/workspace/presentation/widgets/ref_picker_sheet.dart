@@ -179,11 +179,10 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
-                AppSpacing.xs,
+              padding: const EdgeInsets.only(
+                left: AppSpacing.md,
+                right: AppSpacing.md,
+                bottom: AppSpacing.xs,
               ),
               child: Text(widget.title, style: theme.textTheme.titleMedium),
             ),
@@ -315,11 +314,10 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
                         for (var i = 0; i < visible.length; i++) ...[
                           if (grouped && _startsMonth(visible, i))
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                AppSpacing.md,
-                                AppSpacing.sm,
-                                AppSpacing.md,
-                                0,
+                              padding: const EdgeInsets.only(
+                                left: AppSpacing.md,
+                                top: AppSpacing.sm,
+                                right: AppSpacing.md,
                               ),
                               child: Text(
                                 visible[i].at == null

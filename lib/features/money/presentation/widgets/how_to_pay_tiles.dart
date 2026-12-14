@@ -153,7 +153,11 @@ class HowToPayCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+              padding: const EdgeInsets.only(
+                left: AppSpacing.lg,
+                top: AppSpacing.sm,
+                right: AppSpacing.lg,
+              ),
               child: Text(
                 l10n.paymentInstructionsTitle,
                 style: Theme.of(context).textTheme.titleMedium,
@@ -161,7 +165,11 @@ class HowToPayCard extends ConsumerWidget {
             ),
             if (onPayOnline != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+                padding: const EdgeInsets.only(
+                  left: AppSpacing.lg,
+                  top: AppSpacing.sm,
+                  right: AppSpacing.lg,
+                ),
                 child: FilledButton.icon(
                   key: const Key('pay-online-button'),
                   onPressed: onPayOnline,
