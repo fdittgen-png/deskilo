@@ -7,6 +7,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/cash_reason.dart';
@@ -21,8 +22,9 @@ Future<void> showDayReport(BuildContext context, DayReport report, {required Str
   context: context,
   builder: (c) => Dialog.fullscreen(
     child: Scaffold(
-      appBar: AppBar(
-        title: Text(c.l10n.tillDayReportTitle(report.number)),
+      appBar: pageBar(
+        c,
+        title: c.l10n.tillDayReportTitle(report.number),
         actions: [DayReportA4Button(report: report, currency: currency), DayReportPrintButton(report: report, currency: currency)], // #4368, #4367
         leading: IconButton(key: const ValueKey('day-report-close'), tooltip: MaterialLocalizations.of(c).closeButtonTooltip, icon: const Icon(Icons.close), onPressed: () => Navigator.of(c).pop()),
       ),

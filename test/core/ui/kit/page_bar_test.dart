@@ -282,4 +282,21 @@ void main() {
     expect(text.maxLines, 1);
     expect(text.overflow, TextOverflow.ellipsis);
   });
+
+  testWidgets('a page with no name of its own: its way back and its actions, '
+      'and no bar where it has neither', (tester) async {
+    await titled(
+      tester,
+      1200,
+      (context) => untitledPageBar(
+        context,
+        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.add))],
+      ),
+    );
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsOneWidget);
+    await titled(tester, 1200, untitledPageBar);
+    expect(find.byType(AppBar), findsNothing);
+    expect(tester.getTopLeft(find.text('body')).dy, 0);
+  });
 }

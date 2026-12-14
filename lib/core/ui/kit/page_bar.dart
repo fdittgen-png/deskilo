@@ -63,6 +63,26 @@ PreferredSizeWidget titledPageBar(
   );
 }
 
+/// The bar of a page with no name of its own to show: one still waiting for its record, one that failed to read it,
+/// one that only passes on to another page. Its way back and [actions] only; on the desk, where nothing implies a
+/// way back and there is no action, no bar at all, never an empty strip.
+PreferredSizeWidget untitledPageBar(
+  BuildContext context, {
+  Widget? leading,
+  List<Widget> actions = const [],
+}) {
+  final back = leading ?? PageBackButton.fallback(context);
+  final impliedBack =
+      ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+  if (back == null && actions.isEmpty && !impliedBack) {
+    return const PreferredSize(
+      preferredSize: Size.zero,
+      child: SizedBox.shrink(),
+    );
+  }
+  return AppBar(leading: back, actions: actions);
+}
+
 /// #4795 slice 1 -- the recipe of a list with an editor task, every records page the same: `pageBar` with one
 /// `pageBarAction` worded "New …" (the page's main action), a `RecordsTable` for the rows, and the editor opened
 /// on the kit's task surface (a sheet on a phone, a dialog or the side panel on the desk). No floating button, no

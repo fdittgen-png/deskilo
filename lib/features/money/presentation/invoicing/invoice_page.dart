@@ -174,21 +174,7 @@ class InvoicePage extends ConsumerWidget {
       handlers: _keys(context, ref, invoice),
       child: Scaffold(
       key: ValueKey('invoice-page-$invoiceId'),
-      appBar: switch (onClose) {
-        // beside the invoices: the invoice's own header and its close
-        final close? => titledRecordPaneBar(
-          context,
-          title: _numberTitle(l, invoice),
-          onClose: close,
-          closeKey: const ValueKey('invoice-page-close'),
-          actions: [menu],
-        ),
-        null => titledPageBar(
-          context,
-          title: _numberTitle(l, invoice),
-          actions: [menu],
-        ),
-      },
+      appBar: _bar(context, invoice, menu),
       // While a source the bar reads has failed, the bar would offer an
       // action on a guess: it stays away until the source reads again.
       bottomNavigationBar: r == null || _barSourceFailed(ref)
@@ -271,6 +257,21 @@ class InvoicePage extends ConsumerWidget {
       ),
     ),
     );
+  }
+
+  /// The invoice's bar: its header and close beside the invoices, or the bar of a page of its own.
+  PreferredSizeWidget _bar(BuildContext context, Invoice invoice, Widget menu) {
+    final title = _numberTitle(context.l10n, invoice);
+    return switch (onClose) {
+      final close? => titledRecordPaneBar(
+        context,
+        title: title,
+        onClose: close,
+        closeKey: const ValueKey('invoice-page-close'),
+        actions: [menu],
+      ),
+      null => titledPageBar(context, title: title, actions: [menu]),
+    };
   }
 
   /// Closes the page: the panel's own close beside the list, else the

@@ -11,8 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -418,14 +417,15 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
         if (leave && mounted) Navigator.of(this.context).pop();
       },
       child: Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
+        appBar: pageBar(
+          context,
           // #1180 — the screen's own name was cut to "Report e…". The
           // help symbol sat INSIDE the title, taking 48 dp of it plus the
           // title's leading spacing, while every other screen puts its
           // help dot in the actions. Moved there, the title has room and
           // the app is one shape less inconsistent.
           // #4618 -- beside the way back it is drawn smaller rather than cut
-          title: PageTitle(l10n.reportEditorTitle),
+          title: l10n.reportEditorTitle,
           actions: [
             HelpDot(l10n.helpTopicReportEditor,
               anchor: HelpAnchor.reportsEditor,
