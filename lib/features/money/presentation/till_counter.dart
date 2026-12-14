@@ -68,12 +68,14 @@ class _TillCounterState extends ConsumerState<TillCounter> {
     ..tillId = widget.till?.id
     ..currency = widget.currency;
   OfflineReport? _reported;
+  String? _soldSeen;
 
   @override
   void initState() {
     super.initState();
     _configureOffline();
     _session.offline.addListener(_offlineChanged);
+    _session.state.addListener(_saleChanged);
     _cachePrices();
   }
 
@@ -86,6 +88,7 @@ class _TillCounterState extends ConsumerState<TillCounter> {
   @override
   void dispose() {
     _session.offline.removeListener(_offlineChanged);
+    _session.state.removeListener(_saleChanged);
     _session.leave();
     super.dispose();
   }
@@ -116,11 +119,22 @@ class _TillCounterState extends ConsumerState<TillCounter> {
     if (keys != null) unawaited(_session.cacheOfflinePrices(keys));
   }
 
-  /// The answer of a send is said once, then dismissed.
+  /// #4958 -- the keys read the stock again once the server made a sale, whatever paid it (cash, a card accepted after
+  /// its request, a lost answer confirmed): never on a request, a refusal or a sale still waiting for its answer.
+  void _saleChanged() {
+    final sold = _session.state.value.sold?.receiptId;
+    if (sold == null || sold == _soldSeen) return;
+    _soldSeen = sold;
+    if (mounted) ref.invalidate(tillStockProvider(widget.workspaceId));
+  }
+
+  /// The answer of a send is said once, then dismissed. #4958 -- the sales it sent took their goods out: the keys read the
+  /// stock again.
   void _offlineChanged() {
     final report = _session.offline.value.report;
     if (report == null || identical(report, _reported)) return;
     _reported = report;
+    ref.invalidate(tillStockProvider(widget.workspaceId));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await showOfflineReport(context, report);
@@ -173,12 +187,7 @@ class _TillCounterState extends ConsumerState<TillCounter> {
           totalMinor: draft.totals.grossMinor,
           currency: draft.totals.currency,
         );
-    if (given != null) await _session.payCash(given);
-    if (mounted) {
-      ref.invalidate(
-        tillStockProvider(widget.workspaceId),
-      ); // #4520 a sale took goods out: the keys read the stock again
-    }
+    if (given != null) await _session.payCash(given); // #4520, #4958: the sale made, the keys read the stock again
   }
 
   /// A tap on a key: a weighed item asks the weight first, an age-restricted one the customer's age, an item with a
@@ -402,15 +411,7 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                         ? () => unawaited(_session.repairOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider)))
                         : null,
                     onReadOfflineAgain: () => unawaited(_session.readOfflineStoreAgain()),
-                    onCard: () => unawaited(
-                      _session.payCard().then(
-                        (_) => mounted
-                            ? ref.invalidate(
-                                tillStockProvider(widget.workspaceId),
-                              )
-                            : null,
-                      ),
-                    ),
+                    onCard: () => unawaited(_session.payCard()), // #4958 the stock moves on the accepted sale, not the request
                     onCardAnswer: (outcome) =>
                         unawaited(_session.cardAnswer(outcome)),
                     onReceipt: (id) => unawaited(
