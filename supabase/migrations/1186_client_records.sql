@@ -251,15 +251,18 @@ begin
     end if;
     raise exception 'a client record keeps its history' using errcode = 'DKO01', detail = 'history_kept';
   end if;
-  if tg_table_name = 'client_records'
-     and (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
-         is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at) then
-    return new;
-  end if;
-  if tg_table_name = 'client_record_assignments' and old.ended_at is null
-     and (to_jsonb(new) - 'ended_at' - 'ended_by_member_id' - v_kept)
-         is not distinct from (to_jsonb(old) - 'ended_at' - 'ended_by_member_id' - v_kept) then
-    return new;
+  -- each table's own columns are read only in its own branch: a row of another table has none of them
+  if tg_table_name = 'client_records' then
+    if (new.workspace_id, new.member_id, new.author_member_id, new.category, new.created_at)
+       is not distinct from (old.workspace_id, old.member_id, old.author_member_id, old.category, old.created_at) then
+      return new;
+    end if;
+  elsif tg_table_name = 'client_record_assignments' then
+    if (to_jsonb(old) ->> 'ended_at') is null
+       and (to_jsonb(new) - 'ended_at' - 'ended_by_member_id' - v_kept)
+           is not distinct from (to_jsonb(old) - 'ended_at' - 'ended_by_member_id' - v_kept) then
+      return new;
+    end if;
   end if;
   raise exception 'a client record keeps its history' using errcode = 'DKO01', detail = 'history_kept';
 end;
