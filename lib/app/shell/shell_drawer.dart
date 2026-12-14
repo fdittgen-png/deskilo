@@ -247,18 +247,14 @@ class ShellDrawer extends ConsumerWidget {
       );
     }
     // A group, then its second levels: each open as the table says. A
-    // module folds beside the others ([fold]): one open at a time.
-    Widget group(NavGroup g, [ModuleFold? fold]) => DrawerGroup(
+    // module folds beside the others ([folds]): one open at a time.
+    Widget group(NavGroup g, [ModuleFold Function(NavGroup, {required bool keep})? folds]) => DrawerGroup(
       group: g,
       tile: tile,
       expanded: g.opensAt(active),
-      fold: fold,
+      fold: folds?.call(g, keep: g.opensAt(active)),
       after: [for (final s in g.sub) if (!s.isEmpty) group(s)],
     );
-    Widget module(
-      NavGroup g,
-      ModuleFold Function(NavGroup, {required bool keep}) fold,
-    ) => group(g, fold(g, keep: g.opensAt(active)));
 
     // #4836 — the business and the way back to Me stay above the list: a
     // long menu scrolls under them, never them away.
@@ -295,11 +291,11 @@ class ShellDrawer extends ConsumerWidget {
                       for (final e in navigation) tile(e),
                       if (!groups.first.isEmpty) ...[
                         const Divider(),
-                        module(groups.first, fold),
+                        group(groups.first, fold),
                       ],
                       if (administration.isNotEmpty) const Divider(),
                       // Each group hides itself when empty (shell_nav_groups.dart).
-                      for (final g in groups.skip(1)) module(g, fold),
+                      for (final g in groups.skip(1)) group(g, fold),
                       const Divider(),
                       for (final e in account) tile(e),
                     ],

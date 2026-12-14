@@ -284,11 +284,11 @@ void main() {
         .text
         .style
         ?.fontWeight;
-    expect(weight('sales', _en.uxNavSales), FontWeight.bold);
-    expect(weight('purchases', _en.navPurchasesGroup), isNot(FontWeight.bold));
+    expect(weight('sales', _en.uxNavSales), FontWeight.w700);
+    expect(weight('purchases', _en.navPurchasesGroup), isNot(FontWeight.w700));
     for (final level in ['sales-reports', 'sales-setup']) {
       await openMenuGroup(tester, level);
-      await tester.pumpAndSettle();
+      await _settle(tester);
       final count = tester
           .widget<Text>(_key('drawer-level-count-$level'))
           .data;
@@ -304,16 +304,16 @@ void main() {
     final router = await _pump(tester, _sidebar);
     await _go(tester, router, '/reserve');
     await openMenuGroup(tester, 'sales');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(_key('drawer-quotes'), findsOneWidget);
     await openMenuGroup(tester, 'people');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(_key('drawer-members'), findsOneWidget);
     expect(_key('drawer-quotes'), findsNothing, reason: 'Sales folded');
 
     await _go(tester, router, '/money/quotes');
     await openMenuGroup(tester, 'people');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(_key('drawer-members'), findsOneWidget);
     expect(_key('drawer-quotes'), findsOneWidget,
         reason: 'the module of the page on screen stays open');

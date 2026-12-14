@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_typography.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_nav_groups.dart';
 
@@ -257,7 +258,7 @@ class _ModuleTitle extends StatelessWidget {
     final open = this.open;
     Widget text({required bool bold}) => Text(
       title,
-      style: bold ? const TextStyle(fontWeight: FontWeight.bold) : null,
+      style: bold ? const TextStyle().strong : null,
     );
     if (open == null) return text(bold: expanded);
     return ListenableBuilder(
