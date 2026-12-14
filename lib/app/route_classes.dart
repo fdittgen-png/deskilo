@@ -178,7 +178,7 @@ const List<RouteRule> routeRules = [
     RouteClass.nativeAccount, namesRole: true,
     chrome: RouteChrome.desk,
     place: 'drawer-settings',
-    // #3619 — its sections beside the one shown at the desk.
+    // #4795 — its sections as cards, in columns at the desk.
     measure: PageMeasure.work,
   ),
   RouteRule(
@@ -307,7 +307,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/stock/cycle-counts', RouteClass.workspace, namesRole: true, place: 'drawer-stock-cycle-counts', measure: PageMeasure.work), // #4295
   RouteRule('/stock/cycle-counts/:taskId', RouteClass.workspace, namesRole: true, place: 'drawer-stock-cycle-counts', measure: PageMeasure.work), // #4295
   RouteRule('/stock/transfers', RouteClass.workspace, namesRole: true, place: 'drawer-stock-transfers', measure: PageMeasure.work), // #4170
-  RouteRule('/stock/where/:itemId', RouteClass.workspace, namesRole: true, place: 'drawer-stock', measure: PageMeasure.work), // #4434
+  RouteRule('/stock/where/:itemId', RouteClass.workspace, namesRole: true, place: 'drawer-stock', measure: PageMeasure.reading), // #4434, #4795: an answer, read
   RouteRule('/stock/movements', RouteClass.workspace, namesRole: true, place: 'drawer-stock-movements', measure: PageMeasure.work), // #4299
   RouteRule('/stock/movements/:id', RouteClass.workspace, namesRole: true, place: 'drawer-stock-movements', measure: PageMeasure.work), // #4161
   RouteRule('/stock/items', RouteClass.workspace, namesRole: true, place: 'drawer-stock-items', measure: PageMeasure.work), // #4299

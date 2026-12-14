@@ -146,23 +146,18 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
       ),
       body: SingleChildScrollView(
         padding: AppSpacing.gutterAll,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                slot,
-                // #914 — who may administer this one, once the profile
-                // exists to be administered.
-                if (existing != null &&
-                    ref
-                        .watch(enabledFeaturesSyncProvider)
-                        .contains(WorkspaceFeature.managedProfileAccess))
-                  ManagedAccessEditor(member: existing),
-              ],
-            ),
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            slot,
+            // #914 — who may administer this one, once the profile
+            // exists to be administered.
+            if (existing != null &&
+                ref
+                    .watch(enabledFeaturesSyncProvider)
+                    .contains(WorkspaceFeature.managedProfileAccess))
+              ManagedAccessEditor(member: existing),
+          ],
         ),
       ),
     );

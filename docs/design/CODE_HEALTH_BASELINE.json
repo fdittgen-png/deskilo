@@ -67,7 +67,7 @@
 
       "lib/features/editor/presentation/screens/level_canvas_screen.dart": 13,
 
-      "lib/features/events/presentation/widgets/policy_editor_sheet.dart": 13,
+      "lib/features/events/presentation/widgets/policy_editor_sheet.dart": 12,
 
       "lib/features/help/presentation/screens/support_bundle_screen.dart": 7,
 
@@ -535,31 +535,6 @@
       "lib/features/workspace/presentation/widgets/member_note_body.dart": 1
     },
     "rawSpinner": {
-      "lib/features/auth/presentation/screens/auth_screen.dart": 1,
-
-      "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
-
-      "lib/features/money/presentation/screens/report_editor_screen.dart": 1,
-
-      "lib/features/money/presentation/widgets/usage_face.dart": 1,
-
-      "lib/features/profile/presentation/screens/developer_screen.dart": 1,
-
-      "lib/features/profile/presentation/screens/personal_info_screen.dart": 1,
-
-      "lib/features/profile/presentation/widgets/backend_candidate_form.dart": 1,
-
-      "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart": 1,
-
-      "lib/features/workspace/presentation/screens/workspace_code_screen.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/member_note_composer.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/public_holidays_sheet.dart": 1
     },
     "helpCards": {
       "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,
@@ -721,10 +696,6 @@
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 2,
 
-      "lib/features/auth/presentation/widgets/badge_pin_tile.dart": 2,
-
-      "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
-
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
@@ -732,8 +703,6 @@
       "lib/features/directory/presentation/directory_carousel.dart": 1,
 
       "lib/features/editor/presentation/widgets/editor_toolbar.dart": 1,
-
-      "lib/features/events/presentation/widgets/validation_policy_card.dart": 1,
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
@@ -743,19 +712,13 @@
 
       "lib/features/money/presentation/standalone/standalone_invoice_screen.dart": 1,
 
-      "lib/features/money/presentation/widgets/bill_view_cards.dart": 2,
-
       "lib/features/money/presentation/widgets/dev_label.dart": 1,
 
       "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,
 
       "lib/features/money/presentation/widgets/invoice_detail_sections.dart": 1,
 
-      "lib/features/money/presentation/widgets/invoice_journey_view.dart": 1,
-
       "lib/features/money/presentation/widgets/statement_desk.dart": 1,
-
-      "lib/features/money/presentation/widgets/usage_face.dart": 1,
 
       "lib/features/profile/presentation/widgets/backend_how_to.dart": 1,
 
@@ -763,16 +726,9 @@
 
       "lib/features/reservations/presentation/widgets/seat_legend.dart": 1,
 
-      "lib/features/reservations/presentation/widgets/space_act_form.dart": 2,
-
       "lib/features/reservations/presentation/widgets/space_scan_sheet.dart": 1,
 
-
-      "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/conversation_bubble.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart": 1
+      "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1
     },
     "rawDurationMs": {
       "lib/features/me/presentation/kit/me_tokens.dart": 6,
@@ -889,29 +845,17 @@
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
-      "lib/features/members/presentation/screens/managed_profile_screen.dart": 1,
-
-      "lib/features/members/presentation/screens/member_page.dart": 1,
-
-      "lib/features/money/presentation/screens/my_payment_terms_screen.dart": 1,
-
       "lib/features/money/presentation/till_drawer/day_report_view.dart": 1,
-
-      "lib/features/money/presentation/till_gates.dart": 1,
 
       "lib/features/money/presentation/widgets/report_layout_preview_dialog.dart": 1,
 
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
-
-      "lib/features/profile/presentation/screens/personal_info_screen.dart": 1,
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
 
 
       "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
-
-      "lib/features/workspace/presentation/screens/onboarding_screen.dart": 1,
 
       "lib/features/workspace/presentation/screens/pending_approval_screen.dart": 1,
 
@@ -995,15 +939,15 @@
     {"id":"lib/core/ui/app_sheet.dart#showAppSheet({required BuildContext context,required WidgetBuilder builder,bool isScrollControlled,bool? showDragHandle,bool useSafeArea,BoxConstraints? constraints,AnimationStyle? sheetAnimationStyle})","cog":0,"cyc":1,"len":26,"params":7},
     {"id":"lib/core/ui/wizard_scaffold.dart#WizardScaffold.build(BuildContext context)","cog":43,"cyc":21,"len":118,"params":1},
     {"id":"lib/features/auth/presentation/oauth_consent_screen.dart#_OAuthConsentScreenState.build(BuildContext context)","cog":31,"cyc":14,"len":77,"params":1},
-    {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":164,"params":2},
+    {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":156,"params":2},
     {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
     {"id":"lib/features/directory/presentation/public_page_editor.dart#_EditorState.build(BuildContext context)","cog":38,"cyc":23,"len":102,"params":1},
-    {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":46,"cyc":21,"len":246,"params":5},
-    {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":103,"params":7},
+    {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":39,"cyc":20,"len":220,"params":5},
+    {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":98,"params":7},
     {"id":"lib/features/events/presentation/event_lines.dart#eventLine(AppLocalizations l10n,WorkspaceEvent event,Map<String, String> names,Map<String, String> targets,MoneyFormat currency)","cog":25,"cyc":55,"len":146,"params":5},
     {"id":"lib/features/events/presentation/screens/validation_settings_screen.dart#ValidationSettingsScreen._edit(BuildContext context,WidgetRef ref,{required String? eventType,required String label})","cog":18,"cyc":26,"len":91,"params":4},
-    {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":28,"cyc":17,"len":269,"params":1},
+    {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":21,"cyc":15,"len":227,"params":1},
     {"id":"lib/features/events/providers/attention_providers.dart#workspaceAttention(Ref ref)","cog":23,"cyc":25,"len":32,"params":1},
     {"id":"lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart#showKioskActSheet(BuildContext context,{required String targetName,required BookingGranularity granularity,required DateTime now,required NfcUidReader reader,required bool nfcEnabled,QrScanWidgetBuilder? scanBuilder,BookingRefusal? Function(SpaceActChoice choice)? refusalOf,String Function(BookingRefusal refusal)? refusalTextOf,bool explainNoCamera})","cog":0,"cyc":1,"len":40,"params":10},
     {"id":"lib/features/mcp/application/assistant_setup.dart#AssistantSetup.new.derive({required String workspaceId,required IdentityBindingStatus? identity,required DatabaseCapabilities? capabilities,required McpPolicy? policy,required List<McpConnectionInfo>? connections,required bool featureOn,required bool canConfigure,required bool canManageIntegrations})","cog":32,"cyc":28,"len":104,"params":8},
@@ -1138,17 +1082,17 @@
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#biDashboardContent({required BiModule module,required BiModuleView view,required BiResult result,required BiSeries series,required BiDashboardExtras extras,required AppLocalizations l10n,required String locale,required DateTime from,required DateTime to,required DateTime now})","cog":0,"cyc":1,"len":24,"params":10},
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#_DashboardBuilder.new({required this.module,required this.view,required this.result,required this.series,required this.extras,required this.l10n,required this.locale,required this.from,required this.to,required this.now})","cog":0,"cyc":1,"len":18,"params":10},
     {"id":"lib/features/workspace/presentation/widgets/feature_switch_flow.dart#switchWorkspaceFeature(BuildContext context,WidgetRef ref,{required Workspace workspace,required Set<WorkspaceFeature> enabled,required WorkspaceFeature feature,required bool value,required Map<WorkspaceFeature, FeatureAssessment> assessments})","cog":14,"cyc":13,"len":113,"params":7},
-    {"id":"lib/features/workspace/presentation/widgets/group_info_sheet.dart#_GroupInfoSheet.build(BuildContext context,WidgetRef ref)","cog":34,"cyc":33,"len":185,"params":2},
+    {"id":"lib/features/workspace/presentation/widgets/group_info_sheet.dart#_GroupInfoSheet.build(BuildContext context,WidgetRef ref)","cog":34,"cyc":31,"len":173,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/invite_sheet.dart#buildInvitationMessage({required Workspace workspace,required String code,required InviteRole role,required String languageCode,String firstName,String lastName,String phone,bool monospaceCode,BackendEndpoint? target})","cog":6,"cyc":7,"len":53,"params":9},
     {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":161,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/member_note_sheet.dart#showMemberNoteSheet(BuildContext context,WidgetRef ref,{required MemberNote note,required String title,String? replyToMemberId,String replyToName,Future<void> Function()? onDelete})","cog":7,"cyc":5,"len":81,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":34,"len":167,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":35,"cyc":15,"len":125,"params":1},
-    {"id":"lib/features/workspace/presentation/widgets/question_editor_sheet.dart#_QuestionEditorSheetState.build(BuildContext context)","cog":28,"cyc":23,"len":185,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/question_editor_sheet.dart#_QuestionEditorSheetState.build(BuildContext context)","cog":21,"cyc":20,"len":167,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_filter.dart#applyRefFilter(List<T> all,RefFilter filter,{String? ignoreFacet})","cog":32,"cyc":23,"len":53,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#refCandidate({required String id,required String label,String? detail,required IconData icon,String extraKeywords,Map<String, RefFacetValue> facets,int? amountCents,DateTime? at})","cog":0,"cyc":2,"len":20,"params":8},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#_RefPickerSheetState.build(BuildContext context)","cog":38,"cyc":23,"len":198,"params":1},
-    {"id":"lib/features/workspace/presentation/widgets/save_template_sheet.dart#_SaveTemplateSheetState.build(BuildContext context)","cog":43,"cyc":26,"len":161,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/save_template_sheet.dart#_SaveTemplateSheetState.build(BuildContext context)","cog":38,"cyc":22,"len":143,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/template_apply_sheet.dart#_TemplateApplySheetState.build(BuildContext context)","cog":51,"cyc":19,"len":111,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/workspace_fields_section.dart#_WorkspaceFieldsSectionState._control(WorkspaceField field,FieldProblem? problem,AppLocalizations l10n,ThemeData theme)","cog":31,"cyc":26,"len":127,"params":4},
     {"id":"lib/features/workspace/presentation/widgets/workspace_readiness_card.dart#WorkspaceReadinessCard.build(BuildContext context,WidgetRef ref)","cog":45,"cyc":36,"len":170,"params":2},

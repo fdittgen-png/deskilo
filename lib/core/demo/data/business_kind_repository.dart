@@ -40,9 +40,9 @@ const demoShopProfile = {
   'counterTillSessions': true,
 };
 
-/// #3631 — the Demo studio's profile: no places, and the sessions given of its services. The studio kind's
-/// own proposal stays the no-places one until #3641's recipe.
-const demoStudioProfile = {...demoNoPlacesProfile, 'sessions': true};
+/// #3641 — the profile of a studio, a practice and a salon, as 1065 and 1073 give it on the server: no places, the
+/// sessions given of their services and the passes that pay for them. The Demo studio is configured through it.
+const _sessionKindProfile = {...demoNoPlacesProfile, 'sessions': true, 'sessionPasses': true};
 
 /// #4168 — the freelancer's profile: the money side of a one-person service
 /// business, no places, no provider, no messages, no public page.
@@ -58,22 +58,28 @@ const demoFreelancerProfile = {
   'purchases': true,
 };
 
+/// The Demo's kinds, as [DemoBusinessKindRepository.kinds] answers them.
+const _kinds = [
+  // #4619 switching back to coworking restores the places
+  BusinessKind(code: 'coworking', sortOrder: 10, profile: {'placeBooking': true}),
+  BusinessKind(code: 'studio', sortOrder: 20, profile: _sessionKindProfile),
+  BusinessKind(code: 'practice', sortOrder: 30, profile: _sessionKindProfile),
+  BusinessKind(code: 'salon', sortOrder: 40, profile: _sessionKindProfile),
+  BusinessKind(code: 'freelancer', sortOrder: 45, profile: demoFreelancerProfile),
+  BusinessKind(code: 'shop', sortOrder: 47, profile: demoShopProfile),
+  BusinessKind(code: 'service', sortOrder: 50, profile: demoNoPlacesProfile),
+];
+
+/// The profile the Demo's kind [code] proposes: a Demo business set up as that kind is made with it (#3641).
+Map<String, bool> demoKindProfile(String code) => _kinds.firstWhere((k) => k.code == code).profile;
+
 class DemoBusinessKindRepository implements BusinessKindRepository {
   const DemoBusinessKindRepository(this._settings);
 
   final SettingsStore _settings;
 
   @override
-  Future<List<BusinessKind>> kinds() async => const [
-    // #4619 switching back to coworking restores the places
-    BusinessKind(code: 'coworking', sortOrder: 10, profile: {'placeBooking': true}),
-    BusinessKind(code: 'studio', sortOrder: 20, profile: demoNoPlacesProfile),
-    BusinessKind(code: 'practice', sortOrder: 30, profile: demoNoPlacesProfile),
-    BusinessKind(code: 'salon', sortOrder: 40, profile: demoNoPlacesProfile),
-    BusinessKind(code: 'freelancer', sortOrder: 45, profile: demoFreelancerProfile),
-    BusinessKind(code: 'shop', sortOrder: 47, profile: demoShopProfile),
-    BusinessKind(code: 'service', sortOrder: 50, profile: demoNoPlacesProfile),
-  ];
+  Future<List<BusinessKind>> kinds() async => _kinds;
 
   @override
   Future<void> setKind(

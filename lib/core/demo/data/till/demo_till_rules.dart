@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../../../jurisdiction/installed_invoice_mentions.dart';
+import '../../demo_names.dart';
 import '../demo_money.dart'
     show
         demoCarnetTenItem,
@@ -14,7 +15,7 @@ import '../demo_money.dart'
 import 'demo_till_domain.dart';
 
 /// The Demo's bag of coffee beans, which the seeded book sells.
-const demoTillBeansName = 'Coffee beans';
+String get demoTillBeansName => DemoNames.of(DemoName.coffeeBeans); // #4819
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
 const demoTillUnstocked = <String, int>{
@@ -157,3 +158,15 @@ const demoTillGiftBasketTags = [
   'E2801160600002054AF3E001',
   'E2801160600002054AF3E002',
 ];
+
+/// #4896 -- a card tender's reference as the server makes it: six symbols without 0, O, 1, I or L, one per tender [n].
+String demoCardKey(int n) {
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var v = 7919 * n + 104729;
+  final key = StringBuffer();
+  for (var i = 0; i < 6; i++) {
+    key.write(alphabet[v % alphabet.length]);
+    v ~/= alphabet.length;
+  }
+  return key.toString();
+}

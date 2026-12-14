@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "Der eingegebene Code zeigt nur, um welches Terminal es sich handelt. Um es zu verbinden, scannen Sie den QR-Code auf dem Bildschirm des Terminals mit der Kamera oben: Halten Sie dazu die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
   "devicePairingNetworkByUsb": "Dieses Terminal erhält sein WLAN nur über sein USB-Kabel: Ist es noch nicht in Ihrem Netzwerk, schließen Sie es per USB an einen Computer an und führen Sie zuerst das Einrichtungswerkzeug der Kasse aus. Der Verbindungscode funktioniert, sobald das Terminal online ist.",
-  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen nur über einen Computer, per USB-Kabel. Ein Terminal so zu verbinden ist noch nicht möglich, daher kann dieses Terminal vorerst nicht hinzugefügt werden.",
+  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Computer auf Über diesen Computer verbinden. Verbinden Sie es dann hier wie jedes Terminal.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",
   "devicePairingTillInactive": "Diese Kasse ist nicht aktiv: Wählen Sie eine andere.",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",

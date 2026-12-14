@@ -382,6 +382,8 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
+**Cours.** Dans Moi › **Découvrir**, **Cours** liste les cours que vous pouvez réserver. Affinez-les avec **Cours**, **Intervenant** et **Niveau** (un filtre apparaît quand il y a un choix). **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Un cours réservé garde **Ajouter à mon agenda** dans la liste ; une place sur liste d’attente n’en a pas. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
+
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
@@ -1673,7 +1675,7 @@ Vous voulez savoir où se trouve un réglage avant de le chercher partout.
 
 1. Ouvrez [Réglages](app:/settings). Si votre espace l'appelle **Mon compte**, c'est le même écran.
 2. Restez sur **Mes réglages** pour tout ce qui vous concerne. Les propriétaires et les administrateurs voient aussi **Gérer l’espace**, qui contient la configuration de l'espace ; les membres qui n'administrent rien ne voient pas de second onglet.
-3. Utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**.
+3. Sur un téléphone, utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**. Sur un ordinateur, chaque section est une carte de la page, côte à côte : son nom, une ligne sur votre situation (votre nom, votre rôle) et ses entrées.
 4. Ouvrez **Retour à Moi** pour revenir à votre page Moi.
 
 **Bon à savoir**
@@ -3501,6 +3503,27 @@ Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, p
 
 **Encaisser en espèces** demande les **Espèces remises** ; les billets proposés sont calculés à partir de la devise, et **Compte juste** prend le total. Un montant inférieur au total est refusé avant tout envoi. La caisse indique ensuite la monnaie à rendre, et **Client suivant** ouvre un panier vide. Quand le paiement par carte est configuré, **Encaisser par carte** règle le même panier par carte.
 
+### Payer une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé.
+
+**Étapes**
+
+1. Dans **Caisse**, touchez **Payer une facture**.
+2. Choisissez la **Facture** : la caisse liste celles encore dues, du client de la vente s'il est nommé.
+3. Saisissez le **Montant** payé, au plus ce qui reste dû, et choisissez **Payé par**.
+4. Touchez **Encaisser** : la caisse indique le ticket et ce qui reste dû.
+
+**Bon à savoir**
+
+- Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
+- Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
+- Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
+- Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
+
 ### Imprimer le ticket et ouvrir le tiroir
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4784,7 +4807,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - Seul le propriétaire de l'entreprise obtient un code, approuve ou retire un terminal. Quiconque peut ouvrir les paramètres voit la liste.
 - **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
 - Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
-- Un terminal qui se connecte en USB, par l'application de l'ordinateur auquel il est branché (pour l'instant l'Elecrow CrowPanel Advance 10.1), est nommé quand on le scanne et ne reçoit pas de code de connexion : cette connexion est en préparation, et le terminal ne pourrait pas utiliser de code d'ici là.
+- Un terminal sans Wi-Fi (pour l'instant l'Elecrow CrowPanel Advance 10.1) joint l'entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez **Connecter par cet ordinateur** sous **Terminaux sur cet ordinateur** ; reliez-le ensuite avec son code QR comme tout terminal, tant que cet ordinateur reste allumé.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
 - Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
@@ -5938,7 +5961,7 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 
 #### Proposée en séance
 
-Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
 
 #### Promotion
 
@@ -8351,6 +8374,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
 - Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
 - Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)

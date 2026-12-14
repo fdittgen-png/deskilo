@@ -7,9 +7,12 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/kit/radio_row.dart';
 import '../../application/einvoice_resolve.dart';
 import '../../domain/einvoice_resolution.dart';
 
@@ -22,8 +25,9 @@ Future<void> showEInvoiceResolveDialog(
   BuildContext context, {
   required String workspaceId,
   required String transmissionId,
-}) => showAppDialog<void>(
-  context: context,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _ResolveDialog(
     workspaceId: workspaceId,
     transmissionId: transmissionId,
@@ -141,19 +145,14 @@ class _ResolveDialogState extends ConsumerState<_ResolveDialog> {
       (EInvoiceResolution.rejected, l10n.eInvoiceResolveRejected),
       (EInvoiceResolution.failed, l10n.eInvoiceResolveFailed),
     ];
-    return AlertDialog(
+    return TaskChoice(
       key: const ValueKey('einvoice-resolve-dialog'),
-      title: Row(
-        children: [
-          Expanded(child: Text(l10n.eInvoiceResolveTitle)),
-          HelpDot(
-            l10n.helpTopicEinvoice,
-            anchor: HelpAnchor.einvoiceSend,
-          ),
-        ],
+      title: l10n.eInvoiceResolveTitle,
+      help: HelpDot(
+        l10n.helpTopicEinvoice,
+        anchor: HelpAnchor.einvoiceSend,
       ),
-      content: SingleChildScrollView(
-        child: Column(
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -164,31 +163,31 @@ class _ResolveDialogState extends ConsumerState<_ResolveDialog> {
               groupValue: _draft.resolution,
               onChanged: (value) {
                 if (value != null && !_draft.saving) {
+                  TaskSession.maybeOf(context)?.markChanged();
                   _edit((d) => d.copyWith(resolution: value));
                 }
               },
               child: Column(
                 children: [
                   for (final (value, label) in choices)
-                    RadioListTile<EInvoiceResolution>(
+                    RadioRow<EInvoiceResolution>(
                       key: ValueKey('einvoice-resolve-${value.name}'),
                       value: value,
                       title: Text(label),
-                      contentPadding: EdgeInsets.zero,
+                      enabled: !_draft.saving,
                     ),
                 ],
               ),
             ),
             if (_draft.resolution == EInvoiceResolution.accepted)
-              SwitchListTile(
+              AppSwitchRow(
                 key: const ValueKey('einvoice-resolve-document-rejected'),
                 value: _draft.documentRejected,
                 onChanged: _draft.saving
                     ? null
                     : (value) =>
                           _edit((d) => d.copyWith(documentRejected: value)),
-                title: Text(l10n.eInvoiceResolveDocumentRejected),
-                contentPadding: EdgeInsets.zero,
+                title: l10n.eInvoiceResolveDocumentRejected,
               ),
             const FormGap(),
             AppTextField(
@@ -218,11 +217,10 @@ class _ResolveDialogState extends ConsumerState<_ResolveDialog> {
             ),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('einvoice-resolve-cancel'),
-          onPressed: _draft.saving ? null : () => Navigator.of(context).pop(),
+          onPressed: _draft.saving ? null : () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(

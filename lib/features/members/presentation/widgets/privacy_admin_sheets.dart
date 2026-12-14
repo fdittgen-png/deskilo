@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/application/privacy_admin.dart';
@@ -79,30 +80,22 @@ Future<void> showRecordRequestSheet(
         },
       ),
       builder: (ctx, refresh) => [
-        DropdownButtonFormField<String>(
-          isExpanded: true,
+        AppDropdownField<String>(
           key: const ValueKey('privacy-admin-member'),
-          initialValue: memberId,
-          decoration: InputDecoration(labelText: l10n.privacyAdminMember),
-          items: [
-            for (final m in members)
-              DropdownMenuItem(value: m.id, child: Text(m.name)),
-          ],
+          value: memberId,
+          label: l10n.privacyAdminMember,
+          items: [for (final m in members) (m.id, m.name)],
           onChanged: (v) {
             memberId = v;
             refresh();
           },
         ),
         const FormGap(),
-        DropdownButtonFormField<String>(
-          isExpanded: true,
+        AppDropdownField<String>(
           key: const ValueKey('privacy-admin-kind'),
-          initialValue: kind,
-          decoration: InputDecoration(labelText: l10n.privacyAdminKind),
-          items: [
-            for (final k in rightsRequestKinds)
-              DropdownMenuItem(value: k, child: Text(rightsKindLabel(l10n, k))),
-          ],
+          value: kind,
+          label: l10n.privacyAdminKind,
+          items: [for (final k in rightsRequestKinds) (k, rightsKindLabel(l10n, k))],
           onChanged: (v) {
             kind = v ?? kind;
             refresh();
@@ -253,15 +246,11 @@ Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
             .then((_) {}),
       ),
       builder: (ctx, refresh) => [
-        DropdownButtonFormField<ErasureOutcome>(
-          isExpanded: true,
+        AppDropdownField<ErasureOutcome>(
           key: const ValueKey('privacy-admin-outcome'),
-          initialValue: outcome,
-          decoration: InputDecoration(labelText: l10n.privacyAdminOutcomeKind),
-          items: [
-            for (final k in ErasureOutcome.values)
-              DropdownMenuItem(value: k, child: Text(_outcomeLabel(l10n, k))),
-          ],
+          value: outcome,
+          label: l10n.privacyAdminOutcomeKind,
+          items: [for (final k in ErasureOutcome.values) (k, _outcomeLabel(l10n, k))],
           onChanged: (v) {
             outcome = v ?? outcome;
             refresh();
@@ -322,24 +311,14 @@ Future<void> showIncidentSheet(
       builder: (ctx, refresh) => [
         Text(l10n.privacyAdminIncidentIntro),
         const SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<String>(
-          isExpanded: true,
+        AppDropdownField<String>(
           key: const ValueKey('privacy-admin-incident-kind'),
-          initialValue: kind,
-          decoration: InputDecoration(labelText: l10n.privacyAdminKind),
+          value: kind,
+          label: l10n.privacyAdminKind,
           items: [
-            DropdownMenuItem(
-              value: 'data_breach',
-              child: Text(l10n.privacyIncidentDataBreach),
-            ),
-            DropdownMenuItem(
-              value: 'wrong_invoice',
-              child: Text(l10n.privacyIncidentWrongInvoice),
-            ),
-            DropdownMenuItem(
-              value: 'other',
-              child: Text(l10n.privacyIncidentOther),
-            ),
+            ('data_breach', l10n.privacyIncidentDataBreach),
+            ('wrong_invoice', l10n.privacyIncidentWrongInvoice),
+            ('other', l10n.privacyIncidentOther),
           ],
           onChanged: (v) {
             kind = v ?? kind;

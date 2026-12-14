@@ -38,5 +38,38 @@
   "classAudienceLabel": "Shown to",
   "@classAudienceLabel": {
     "description": "#5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts)."
+  },
+  "classFilterChosen": "{filter}: {value}",
+  "@classFilterChosen": {
+    "description": "#3634 a class filter chip once a value is chosen: the filter's name and the chosen value.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "classFilterNone": "No class matches these filters.",
+  "@classFilterNone": {
+    "description": "#3634 the class list when no class matches the chosen filters."
+  },
+  "classBookedTitle": "You are booked",
+  "@classBookedTitle": {
+    "description": "#3634 the title of the confirmation once a class is booked."
+  },
+  "classBookedZone": "Times in the business's time zone ({zone})",
+  "@classBookedZone": {
+    "description": "#3634 under a booked class's time: the times are in the business's time zone, named (an IANA name such as Europe/Paris).",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "classAddToCalendar": "Add to my calendar",
+  "@classAddToCalendar": {
+    "description": "#3634 the action saving a booked class as a calendar file for the person's own calendar."
   }
 }

@@ -8,7 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/badge_sign_in.dart';
 import '../../providers/auth_providers.dart';
@@ -31,9 +32,9 @@ Future<void> showBadgeSignInSheet(
   BuildContext context, {
   String? scannedUid,
 }) =>
-    showAppSheet(
-      context: context,
-      isScrollControlled: true,
+    showTask(
+      context,
+      size: TaskSize.standard,
       builder: (_) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: AppSpacing.xl),
         child: _BadgeSignInSheet(scannedUid: scannedUid),
@@ -180,7 +181,7 @@ class _BadgeSignInSheetState extends ConsumerState<_BadgeSignInSheet> {
             style: Theme.of(context).textTheme.titleLarge,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           if (who == null) ..._scanStep(l10n) else ..._pinStep(l10n, who),
           if (_failure != null) ...[
             const SizedBox(height: AppSpacing.lg),
@@ -259,11 +260,7 @@ class _BadgeSignInSheetState extends ConsumerState<_BadgeSignInSheet> {
           key: const ValueKey('badge-signin-submit'),
           onPressed: _busy ? null : _submit,
           child: _busy
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
+              ? const ProgressMark()
               : Text(l10n.badgeSignInButton),
         ),
       ];

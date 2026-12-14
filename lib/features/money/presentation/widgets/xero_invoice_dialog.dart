@@ -9,8 +9,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/kit/radio_row.dart';
 import '../../domain/xero_invoice_csv.dart';
 
 /// Asks for the Xero settings of [rates]; null when the person backs out.
@@ -22,13 +24,13 @@ Future<XeroInvoiceSettings?> showXeroInvoiceDialog(
   final account = TextEditingController();
   final taxTypes = {for (final t in rates) xeroRateKey(t): TextEditingController()};
   var order = XeroDateOrder.dayFirst;
-  return showAppDialog<XeroInvoiceSettings>(
-    context: context,
+  return showTask<XeroInvoiceSettings>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
-        title: Text(l10n.xeroInvoiceAccountsTitle),
-        content: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      builder: (context, setState) => TaskChoice(
+        title: l10n.xeroInvoiceAccountsTitle,
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l10n.xeroInvoiceAccountsIntro, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: AppSpacing.sm),
             Text(
@@ -50,23 +52,30 @@ Future<XeroInvoiceSettings?> showXeroInvoiceDialog(
               ),
             const SizedBox(height: AppSpacing.md),
             Text(l10n.xeroInvoiceDateOrder, style: Theme.of(context).textTheme.labelLarge),
-            for (final (value, label) in [
-              (XeroDateOrder.dayFirst, l10n.xeroInvoiceDayFirst),
-              (XeroDateOrder.monthFirst, l10n.xeroInvoiceMonthFirst),
-            ])
-              ListTile(
-                key: ValueKey('xero-date-order-${value.name}'),
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(order == value ? Icons.radio_button_checked : Icons.radio_button_unchecked),
-                title: Text(label),
-                onTap: () => setState(() => order = value),
-              ),
+            RadioGroup<XeroDateOrder>(
+              key: const ValueKey('xero-date-order'),
+              groupValue: order,
+              onChanged: (v) => setState(() {
+                TaskSession.maybeOf(context)?.markChanged();
+                order = v ?? order;
+              }),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                for (final (value, label) in [
+                  (XeroDateOrder.dayFirst, l10n.xeroInvoiceDayFirst),
+                  (XeroDateOrder.monthFirst, l10n.xeroInvoiceMonthFirst),
+                ])
+                  RadioRow<XeroDateOrder>(
+                    key: ValueKey('xero-date-order-${value.name}'),
+                    value: value,
+                    title: Text(label),
+                  ),
+              ]),
+            ),
           ]),
-        ),
         actions: [
           TextButton(
             key: const ValueKey('xero-invoice-cancel'),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).maybePop(),
             child: Text(l10n.commonCancel),
           ),
           FilledButton(

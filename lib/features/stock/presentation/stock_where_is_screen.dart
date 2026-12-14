@@ -13,7 +13,6 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/date_field.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -87,30 +86,24 @@ class _Answer extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            Text(answer.itemName, key: const ValueKey('stock-where-item'), style: theme.textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.stockWhereIsOnHand(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(answer.onHand), answer.unit)),
-              key: const ValueKey('stock-where-on-hand'),
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            _DateChips(at: at, today: today, onDay: onDay, onNow: onNow),
-            const SizedBox(height: AppSpacing.md),
-            ..._places(context, answer, workspaceId),
-            ..._transit(context, answer),
-            ..._away(context, answer),
-            ..._pieces(context, answer, at, workspaceId),
-          ],
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        Text(answer.itemName, key: const ValueKey('stock-where-item'), style: theme.textTheme.titleLarge),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l10n.stockWhereIsOnHand(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(answer.onHand), answer.unit)),
+          key: const ValueKey('stock-where-on-hand'),
+          style: theme.textTheme.titleMedium,
         ),
-      ),
+        const SizedBox(height: AppSpacing.sm),
+        _DateChips(at: at, today: today, onDay: onDay, onNow: onNow),
+        const SizedBox(height: AppSpacing.md),
+        ..._places(context, answer, workspaceId),
+        ..._transit(context, answer),
+        ..._away(context, answer),
+        ..._pieces(context, answer, at, workspaceId),
+      ],
     );
   }
 }

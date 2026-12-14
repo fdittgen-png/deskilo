@@ -42,6 +42,11 @@ Future<bool> goodsDeliveryJourney() => withDemoSession((
     (i) => goodsLinesOf(i.lines).any((g) => g.quantity.text == '20'),
   );
   final goods = goodsLinesOf(invoice.lines);
+  // the seed issues the invoice, then records its delivery: wait for both, never read between them
+  await untilReal(
+    () async => (await port.deliveries('ws-1', GoodsDeliverySource.invoice, invoice.id)).isNotEmpty,
+    what: 'the seeded delivery',
+  );
   final made = await port.deliveries(
     'ws-1',
     GoodsDeliverySource.invoice,

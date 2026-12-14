@@ -76,6 +76,7 @@ Future<void> showLayoutQuickPreview(
     context: context,
     builder: (context) => Dialog(
       child: ConstrainedBox(
+        // content-fit: a dialog holding one paper page drawn at a size its text is read at
         constraints: const BoxConstraints(maxWidth: 680, maxHeight: 900),
         child: Column(
           mainAxisSize: MainAxisSize.min,

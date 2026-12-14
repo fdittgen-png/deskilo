@@ -60,5 +60,6 @@
   "receipt_copy": "",
   "receipt_footer": "",
   "receipt_note": "",
-  "receipt_customer": ""
+  "receipt_customer": "",
+  "receipt_seller": ""
 }

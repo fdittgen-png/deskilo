@@ -11,6 +11,7 @@ import '../../../features/money/domain/till_layout_edits.dart';
 import '../../../features/money/domain/till_layout_port.dart';
 import '../../../features/money/domain/till_layout_templates.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../demo_names.dart';
 import 'demo_stock_registry.dart';
 
 
@@ -41,8 +42,9 @@ class DemoTillLayouts implements TillLayoutPort {
     };
     // a template names no item: the Demo's counters carry the Demo's goods as keys, so they sell from the first tap
     // #4578 -- the front counter also sells the studio's passes from its passes tile
-    final retail = _withPasses(_withItems(TillLayoutTemplate.retail.build('Front counter', pageName: name)));
-    final bakery = _withItems(withCalculator(TillLayoutTemplate.bakery.build('Bakery counter', pageName: name)));
+    final front = DemoNames.of(DemoName.frontCounter), counter = DemoNames.of(DemoName.bakeryCounter); // #4819
+    final retail = _withPasses(_withItems(TillLayoutTemplate.retail.build(front, pageName: name)));
+    final bakery = _withItems(withCalculator(TillLayoutTemplate.bakery.build(counter, pageName: name)));
     _published[_frontTill] = TillLayout(name: retail.name, pages: retail.pages, version: 1, status: TillLayoutStatus.published);
     _published[demoBakeryTill] = TillLayout(name: bakery.name, pages: bakery.pages, version: 1, status: TillLayoutStatus.published);
   }
@@ -100,7 +102,12 @@ class DemoTillLayouts implements TillLayoutPort {
 }
 
 /// The Demo's goods, as keys: what the counters sell.
-const _demoItems = [('demo-item-beans', 'Coffee beans'), ('demo-item-milk', 'Oat milk'), ('demo-item-mugs', 'Mugs'), ('demo-item-syrup', 'Syrup')];
+List<(String, String)> get _demoItems => [ // #4819 in the Demo's language
+  ('demo-item-beans', DemoNames.of(DemoName.coffeeBeans)),
+  ('demo-item-milk', DemoNames.of(DemoName.oatMilk)),
+  ('demo-item-mugs', DemoNames.of(DemoName.mugs)),
+  ('demo-item-syrup', DemoNames.of(DemoName.syrup)),
+];
 
 /// [layout] with a key for each of the Demo's goods on every grid of its first page, at the first free places (two
 /// columns wide on the tablet and the desk).

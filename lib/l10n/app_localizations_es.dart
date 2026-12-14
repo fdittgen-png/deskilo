@@ -7084,6 +7084,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Clases y cursos: yoga, danza, música, arte.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'No se ha guardado nada: las funciones han cambiado desde que abrió esto. Revise la elección y confírmela.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.';
 
@@ -8221,6 +8225,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retiró este pago. Vuelva a seleccionar las facturas para pagarlas.';
 
   @override
+  String get classAddToCalendar => 'Añadir a mi calendario';
+
+  @override
   String get classAudienceLabel => 'Visible para';
 
   @override
@@ -8233,7 +8240,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classAudienceRegistered => 'Todas las cuentas de Deskilo';
 
   @override
+  String get classBookedTitle => 'Su plaza está reservada';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Horas en la zona horaria del negocio ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'No hay próximas clases.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get classFilterNone => 'Ninguna clase coincide con estos filtros.';
 
   @override
   String get classNeedsConsent =>
@@ -8883,6 +8906,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String counterLotsShort(String held, String asked) {
     return 'Solo hay aquí $held de los $asked pedidos. No se vendió nada.';
+  }
+
+  @override
+  String get counterPaymentReverse => 'Anular este pago';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return '¿Anular el pago $number? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pago anulado: ticket $number';
   }
 
   @override
@@ -9924,6 +9960,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoExamplesTitle => 'O empiece con un ejemplo';
 
   @override
+  String get demoNameBakeryCounter => 'Mostrador de panadería';
+
+  @override
+  String get demoNameBoardroom => 'Sala de juntas';
+
+  @override
+  String get demoNameBottleDeposit => 'Depósito de botella';
+
+  @override
+  String get demoNameCoffeeBeans => 'Café en grano';
+
+  @override
+  String get demoNameFirstFloor => 'Primera planta';
+
+  @override
+  String get demoNameFrontCounter => 'Mostrador';
+
+  @override
+  String get demoNameGroundFloor => 'Planta baja';
+
+  @override
+  String get demoNameInstallationCable => 'Cable de instalación';
+
+  @override
+  String get demoNameMainRoom => 'Sala principal';
+
+  @override
+  String get demoNameMarketStall => 'Puesto de mercado';
+
+  @override
+  String get demoNameMugs => 'Tazas';
+
+  @override
+  String get demoNameOatMilk => 'Bebida de avena';
+
+  @override
+  String get demoNameParking => 'Aparcamiento';
+
+  @override
+  String get demoNameSyrup => 'Jarabe';
+
+  @override
+  String get demoNameTenClassCard => 'Bono de 10 clases';
+
+  @override
+  String get demoNameTrialClass => 'Clase de prueba';
+
+  @override
+  String get demoNameWindowDesk => 'Puesto junto a la ventana';
+
+  @override
   String get demoNewVersion =>
       'Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.';
 
@@ -10582,7 +10669,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Este terminal no tiene Wi-Fi: solo puede llegar a su empresa a través de un ordenador, por su cable USB. Conectar un terminal así aún no es posible, por lo que este terminal no se puede añadir por ahora.';
+      'Este terminal no tiene Wi-Fi: llega a su empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque Conectar a través de este ordenador en Terminales en este ordenador, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';
@@ -11846,10 +11933,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get editorOpenTooltip => 'Editar espacio';
 
   @override
+  String get editorOrientationDown => 'Hacia abajo en el plano';
+
+  @override
   String get editorOrientationHint => 'Hacia dónde mira la silla en el plano.';
 
   @override
   String get editorOrientationLabel => 'Dirección de asiento';
+
+  @override
+  String get editorOrientationLeft => 'Hacia la izquierda en el plano';
+
+  @override
+  String get editorOrientationRight => 'Hacia la derecha en el plano';
+
+  @override
+  String get editorOrientationUp => 'Hacia arriba en el plano';
 
   @override
   String get editorParkingAccessible => 'Accesible';
@@ -34612,12 +34711,36 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aquí no se pueden vender ni recuperar mercancías: el libro de mercancías está desactivado, o no hay un lugar de donde tomarlas o donde devolverlas.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'El importe supera lo pendiente de esta factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Esta factura está anulada o saldada por otra factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Esta factura está en otra moneda que la de la caja. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Ya no hay nada pendiente en esta factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Esta factura no es de esta empresa. No se ha cobrado nada.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.';
 
   @override
   String get refusalCounterOfflineConflict =>
       'Una venta enviada desde la caja con este número ya se recibió con otro contenido. No se registró nada de nuevo; consulte la lista de ventas sin conexión.';
+
+  @override
+  String get refusalCounterPaymentNotReversible =>
+      'Este pago no se puede anular aquí: no es el pago de una factura, ya está anulado, espera su validación, le sigue un pago posterior de la factura o está fechado en un periodo contable cerrado. No se ha devuelto nada.';
 
   @override
   String get refusalCounterTenderState =>
@@ -36075,6 +36198,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningReceiptNote => 'La nota del cliente de la venta';
+
+  @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Quién hizo la venta, con su rótulo';
 
   @override
   String get reportFieldMeaningReceiptTax =>
@@ -47835,6 +47962,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskGuideSave => 'Guardar la guía';
 
   @override
+  String get taskGuideTextLabel => 'Texto';
+
+  @override
   String get taskGuideTitle => 'Borrador de guía';
 
   @override
@@ -48174,6 +48304,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taskRecorderNoteHint =>
       'Sus propias palabras, guardadas tal como las escribe';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Abrir el grabador de tareas';
@@ -50715,10 +50848,64 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOpReconcileTender => 'conciliación de un pago con tarjeta';
 
   @override
+  String get tillOpSettleInvoice => 'cobro de una factura';
+
+  @override
   String get tillOpSignFiscal => 'firma de un ticket fiscal';
 
   @override
   String get tillPayCash => 'Cobrar en efectivo';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'Es más de lo pendiente ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Escriba el importe pagado.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Como máximo lo pendiente; el resto sigue pendiente.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Elija la factura.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Recibo $number. Pendiente: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'El cliente paga una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado y el resto sigue pendiente.';
+
+  @override
+  String get tillPayInvoiceNone => 'Ninguna factura está pendiente.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Pagar una factura';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Recibo $number. La factura está pagada.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due pendiente';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Cobrar';
+
+  @override
+  String get tillPayInvoiceTender => 'Pagado con';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Recibo $number. El pago espera su validación.';
+  }
 
   @override
   String tillPieceTwice(String code) {
@@ -50903,6 +51090,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillReceiptChange => 'Cambio';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Cambio: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPIA $copy — no es un tique nuevo';
   }
@@ -50942,8 +51134,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
+  }
+
+  @override
   String get tillReceiptPrintNote =>
       'No hay ninguna impresora de tickets conectada a la aplicación: imprima desde el menú de compartir.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Atendido por: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Compartir el ticket';

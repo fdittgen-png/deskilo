@@ -239,7 +239,7 @@ class X {}
       );
       expect(v.required, isFalse);
       expect(v.reason, contains('outside the import closure'));
-      expect(v.psv, endsWith('|v6'));
+      expect(v.psv, endsWith('|v7'));
     });
 
     test('a file INSIDE the closure selects the job (the mutant flips the verdict)', () {

@@ -10,7 +10,8 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import 'ref_picker_filter.dart';
 
 /// Shows the panel; returns the filter the person settled on, or null when
@@ -22,13 +23,9 @@ Future<RefFilter?> showRefFiltersPanel<T extends RefFilterable>(
   required List<RefFacet> facets,
   required RefFilter initial,
   String Function(int cents)? formatAmount,
-}) => showAppSheet<RefFilter>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
-  constraints: BoxConstraints(
-    maxHeight: MediaQuery.sizeOf(context).height * 0.92,
-  ),
+}) => showTask<RefFilter>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _Panel<T>(
     keyPrefix: keyPrefix,
     all: all,
@@ -168,7 +165,7 @@ class _PanelState<T extends RefFilterable> extends State<_Panel<T>> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(facet.label, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.sm),
           if (refFacetOptions(widget.all, _filter, facet.key).length >=
               _searchableFrom)
             Padding(
@@ -184,22 +181,22 @@ class _PanelState<T extends RefFilterable> extends State<_Panel<T>> {
                 onChanged: (v) => setState(() => _search[facet.key] = v),
               ),
             ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
+          AppFilterChips<String>(
+            key: ValueKey('${widget.keyPrefix}-facet-${facet.key}-chips'),
+            choices: [
               for (final o in options)
-                FilterChip(
+                AppChoice(
+                  value: o.value.id,
+                  label: '${o.value.label} · ${o.count}',
                   key: Key(
                     '${widget.keyPrefix}-facet-${facet.key}-${o.value.id}',
                   ),
-                  label: Text('${o.value.label} · ${o.count}'),
-                  selected: chosen.contains(o.value.id),
-                  onSelected: (_) => setState(
-                    () => _filter = _filter.toggled(facet, o.value.id),
-                  ),
                 ),
             ],
+            selected: chosen,
+            onToggled: (id) => setState(
+              () => _filter = _filter.toggled(facet, id),
+            ),
           ),
         ],
       ),

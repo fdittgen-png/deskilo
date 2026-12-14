@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/loading_view.dart';
 import 'illustration_renderer.dart';
 import 'storyboard.dart';
 
@@ -171,7 +172,7 @@ class _FrameTile extends StatelessWidget {
       ),
       _ => const AspectRatio(
         aspectRatio: 1.6,
-        child: Center(child: CircularProgressIndicator()),
+        child: LoadingView(),
       ),
     };
     return Card(

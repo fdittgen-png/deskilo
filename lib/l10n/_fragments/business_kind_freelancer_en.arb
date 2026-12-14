@@ -19,5 +19,9 @@
   "businessKindSavedFlagsRefused": "The kind was saved, but its features were not changed: they changed meanwhile. Review them in Features.",
   "@businessKindSavedFlagsRefused": {
     "description": "#4168 the freelancer business kind and its review"
+  },
+  "businessKindFlagsMoved": "Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
   }
 }

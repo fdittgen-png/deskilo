@@ -27,6 +27,7 @@
 #include "esp_random.h"
 #include "esp_sntp.h"
 #include "esp_wifi.h"
+#include "usb_link_net.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 
@@ -135,6 +136,17 @@ static esp_http_client_handle_t conn_for(const char *url, esp_http_client_method
 static int64_t ms_since(int64_t us) { return (esp_timer_get_time() - us) / 1000; }
 
 static int http(esp_http_client_method_t m, const char *path, const char *body) {
+#if CONFIG_DESKILO_NET_USB_LINK
+    // #4906 -- a board without Wi-Fi: the same request over its USB cable, through the app on the computer
+    {
+        const int64_t t0 = esp_timer_get_time();
+        int status = usb_link_http(m == HTTP_METHOD_POST ? "POST" : "GET", path, g_cfg.anon, body, s_resp, RESP_MAX);
+        if (status >= 400) remember_refusal(status, path);
+        trace("%.40s %d in %lld ms (USB)", path, status, (long long)ms_since(t0));
+        if (status < 0) { snprintf(s_last_code, sizeof s_last_code, "no answer"); trace("%.40s: no answer from Deskilo", path); }
+        return status;
+    }
+#endif
     static char url[640];   // the server (95) and the longest query (the roll's, ~300) with room to spare
     if (snprintf(url, sizeof url, "%s%s", g_cfg.url, path) >= (int)sizeof url) {
         ESP_LOGE(TAG, "request address too long, not sent");

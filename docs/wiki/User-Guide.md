@@ -399,6 +399,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
+**Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
@@ -1746,7 +1748,7 @@ You want to know where a setting lives before you hunt for it.
 
 1. Open [Settings](https://fdittgen-png.github.io/deskilo/#/settings). If your workspace calls it **My account**, it is the same screen.
 2. Stay on **My settings** for everything about you. Owners and administrators also see **Manage workspace**, which holds the workspace configuration; members who administer nothing see no second tab.
-3. Use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**.
+3. On a phone, use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**. On a computer every section is a card of the page, side by side: its name, a line on where you stand (your name, your role), and its entries.
 4. Open **Back to Me** to return to your Me page.
 
 **Good to know**
@@ -3666,6 +3668,28 @@ To sell it **By price**, tap that choice and type the **Amount asked**, for exam
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
 
+<!-- anchor: user.money.till.invoice -->
+### Pay an invoice
+
+**Audience:** Administrator · Owner
+
+A customer pays an invoice you already issued, at the till. It is no new sale: the invoice is settled by what is paid.
+
+**Steps**
+
+1. In **Till**, press **Pay an invoice**.
+2. Choose the **Invoice**: the till lists those still due, of the sale's customer when one is named.
+3. Type the **Amount** paid, at most what is still due, and choose how it is **Paid by**.
+4. Press **Take the payment**: the till says the receipt and what is still due.
+
+**Good to know**
+
+- A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
+- Each partial payment has its own receipt; the invoice is paid once they reach what was due.
+- A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
+- Not yet in France or Germany: the till says so and nothing is taken.
+- To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
+
 <!-- anchor: user.money.till-printer -->
 ### Print the receipt and open the drawer
 
@@ -5030,7 +5054,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
-- A board that connects over USB, through the app on the computer it is plugged into (the Elecrow CrowPanel Advance 10.1 for now), is named when it is scanned and gets no connection code: that connection is being built, and the board could not use a code until then.
+- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through a computer. Plug it into a computer where DesKilo is open and, there, press **Connect through this computer** under **Boards on this computer**; then connect it with its QR code as any board, while that computer stays on.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -6250,7 +6274,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 <!-- anchor: user.money.services.session -->
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
 <!-- anchor: user.money.services.promotion -->
 #### Promotion

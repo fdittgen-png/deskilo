@@ -17,6 +17,7 @@ import '../../core/text/collation.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
+import '../../core/ui/dropdown_field.dart';
 import '../../core/ui/form_kit.dart';
 import '../../core/ui/kit/dashboard_grid.dart';
 import '../../core/ui/kit/kit_metrics.dart';
@@ -100,23 +101,17 @@ class _DeskFilters {
   }) => SizedBox(
     key: deskFilterKey(name),
     width: width,
-    child: DropdownButtonFormField<T?>(
+    child: AppDropdownField<T?>(
       key: ValueKey('desk-filter-field-$name-${value ?? 'all'}'),
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: label),
+      value: value,
+      label: label,
       items: [
-        DropdownMenuItem<T?>(
-          key: ValueKey('desk-filter-$name-all'),
-          child: Text(l10n.calendarDeskAll),
-        ),
-        for (final e in options.entries)
-          DropdownMenuItem<T?>(
-            key: ValueKey('desk-filter-$name-${e.key}'),
-            value: e.key,
-            child: Text(e.value, overflow: TextOverflow.ellipsis),
-          ),
+        (null, l10n.calendarDeskAll),
+        for (final e in options.entries) (e.key, e.value),
       ],
+      itemKey: (v) => v == null
+          ? ValueKey('desk-filter-$name-all')
+          : ValueKey('desk-filter-$name-$v'),
       onChanged: onPicked,
     ),
   );

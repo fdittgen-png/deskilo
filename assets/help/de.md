@@ -382,6 +382,8 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
+**Kurse.** In Ich › **Entdecken** listet **Kurse** die Kurse, die Sie buchen können. Grenzen Sie sie mit **Kurs**, **Fachkraft** und **Stufe** ein (ein Filter erscheint, wenn es eine Auswahl gibt). **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Ein gebuchter Kurs behält **Zu meinem Kalender hinzufügen** in der Liste; ein Platz auf der Warteliste hat keinen. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
+
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
@@ -1673,7 +1675,7 @@ Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
 1. Öffnen Sie [Einstellungen](app:/settings). Nennt Ihr Workspace sie **Mein Konto**, ist es derselbe Bildschirm.
 2. Bleiben Sie auf **Meine Einstellungen** für alles, was Sie betrifft. Inhaber und Administratoren sehen zusätzlich **Workspace verwalten**, das die Konfiguration des Workspace enthält; Mitglieder, die nichts verwalten, sehen keinen zweiten Tab.
-3. Springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**.
+3. Am Telefon springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**. Am Computer ist jeder Bereich eine Karte der Seite, nebeneinander: sein Name, eine Zeile zu Ihrem Stand (Ihr Name, Ihre Rolle) und seine Einträge.
 4. Öffnen Sie **Zurück zu Ich**, um zu Ihrer Seite Ich zurückzukehren.
 
 **Gut zu wissen**
@@ -3501,6 +3503,27 @@ Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld 
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte.
 
+### Rechnung bezahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen.
+
+**Schritte**
+
+1. Tippen Sie in **Kasse** auf **Rechnung bezahlen**.
+2. Wählen Sie die **Rechnung**: Die Kasse listet die offenen, vom Kunden des Verkaufs, wenn einer genannt ist.
+3. Geben Sie den gezahlten **Betrag** ein, höchstens den offenen Betrag, und wählen Sie **Bezahlt mit**.
+4. Tippen Sie auf **Zahlung annehmen**: Die Kasse nennt den Beleg und was noch offen ist.
+
+**Gut zu wissen**
+
+- Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
+- Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
+- Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
+- Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
+- Um eine Zahlung rückgängig zu machen, öffnen Sie ihren Beleg unter **Kassenbelege** und tippen Sie auf **Diese Zahlung zurückbuchen**: Ihre Zahlungsmittel werden aus der Lade der offenen Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Die jüngste Zahlung einer Rechnung wird zuerst zurückgebucht; aus der Buchhaltung wird nichts gelöscht.
+
 ### Den Beleg drucken und die Kassenlade öffnen
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -4784,7 +4807,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Nur der Inhaber des Unternehmens erhält einen Code, gibt ein Terminal frei oder entfernt es. Wer die Einstellungen öffnen darf, sieht die Liste.
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
-- Ein Terminal, das sich per USB über die App auf dem Computer verbindet, an den es angeschlossen ist (vorerst das Elecrow CrowPanel Advance 10.1), wird beim Scannen genannt und erhält keinen Verbindungscode: Diese Verbindung wird gerade gebaut, und bis dahin könnte das Terminal keinen Code verwenden.
+- Ein Terminal ohne WLAN (vorerst das Elecrow CrowPanel Advance 10.1) erreicht das Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter **Terminals an diesem Computer** auf **Über diesen Computer verbinden**; verbinden Sie es dann wie jedes Terminal mit seinem QR-Code, solange dieser Computer läuft.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -5938,7 +5961,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 
 #### Als Sitzung angeboten
 
-Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
 #### Aktion
 
@@ -8351,6 +8374,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
 - Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
+- Ein **Studio**, eine **Praxis** und ein **Salon** schlagen außerdem **Kurse und Termine** und **Sitzungskarten** vor. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](help:user.sessions.products)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)

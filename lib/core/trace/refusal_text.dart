@@ -81,6 +81,18 @@ enum KnownRefusal {
   /// #4373 (0937) -- DKL16: a request id or a sequence number of an offline sale already holds another sale.
   counterOfflineConflict,
 
+  /// #4970 (1169) -- DKL18..DKL22: an invoice paid at the till has nothing due, less due than the amount, is of another
+  /// business, is cancelled or settled by another, or is in another currency.
+  counterInvoiceNothingDue,
+  counterInvoiceAboveDue,
+  counterInvoiceOther,
+  counterInvoiceClosed,
+  counterInvoiceCurrency,
+
+  /// #5031 (1174) -- DKL23: a payment of an invoice taken at the till cannot be reversed there (not a payment, already
+  /// reversed, awaiting its validation, later payments first, or inside a closed period of the books).
+  counterPaymentNotReversible,
+
   /// #4008 (0782) — DKM01: a member who left comes back as a new member,
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
@@ -148,6 +160,12 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl14: KnownRefusal.counterDayClose,
   DkCode.dkl15: KnownRefusal.counterDayOpen,
   DkCode.dkl16: KnownRefusal.counterOfflineConflict,
+  DkCode.dkl18: KnownRefusal.counterInvoiceNothingDue,
+  DkCode.dkl19: KnownRefusal.counterInvoiceAboveDue,
+  DkCode.dkl20: KnownRefusal.counterInvoiceOther,
+  DkCode.dkl21: KnownRefusal.counterInvoiceClosed,
+  DkCode.dkl22: KnownRefusal.counterInvoiceCurrency,
+  DkCode.dkl23: KnownRefusal.counterPaymentNotReversible,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
@@ -232,6 +250,17 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
+      _ => _tillInvoiceRefusalText(l10n, refusal),
+    };
+
+/// #4970, #5031 -- the refusals of an invoice paid at the till, and of its reversal.
+String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => switch (refusal) {
+      KnownRefusal.counterInvoiceNothingDue => l10n.refusalCounterInvoiceNothingDue,
+      KnownRefusal.counterInvoiceAboveDue => l10n.refusalCounterInvoiceAboveDue,
+      KnownRefusal.counterInvoiceOther => l10n.refusalCounterInvoiceOther,
+      KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
+      KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
+      KnownRefusal.counterPaymentNotReversible => l10n.refusalCounterPaymentNotReversible,
       _ => null,
     };
 

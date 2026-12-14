@@ -325,15 +325,10 @@ class _FoundState extends ConsumerState<_Found> {
     }
   }
 
-  /// What the card offers for connecting the board: why a board without Wi-Fi cannot be added here, a scan for a typed
-  /// code, the new firmware for an older QR, the till and the code for the owner, nothing for anyone else.
+  /// What the card offers for connecting the board: a scan for a typed code, the new firmware for an older QR, the
+  /// till and the code for the owner, nothing for anyone else.
   Widget _connect(BuildContext context, DeviceCode code, String? workspaceId) {
     final l10n = context.l10n;
-    // #4906 -- a board without Wi-Fi reaches the business only through a computer, which is not finished: said first,
-    // whether its code was typed or scanned, so no one is sent to scan a QR that cannot connect it
-    if (code.profile.networkSetup == BoardNetworkSetup.usbHost) {
-      return Text(l10n.devicePairingUsbHost, key: const ValueKey('device-pairing-usb-host'));
-    }
     if (code.id == null) return Text(l10n.devicePairingScanToConnect, key: const ValueKey('device-pairing-scan-to-connect'));
     if (!code.connectable) return Text(l10n.devicePairingNeedsFirmware, key: const ValueKey('device-pairing-needs-firmware'));
     if (workspaceId == null) return const SizedBox.shrink();
@@ -380,9 +375,13 @@ class _FoundState extends ConsumerState<_Found> {
             Text(l10n.devicePairingBoard(code.shortId, code.profile.model)),
             Text(l10n.devicePairingFingerprint(code.fingerprintShown)),
             // #4906 -- a board put on its network only over USB claims a code once it is on it: said before the code
-            if (code.profile.networkSetup == BoardNetworkSetup.usbTool) ...[
+            // #4906 -- a board without Wi-Fi reaches the business through a computer: how, before its code
+            if (code.profile.networkSetup case BoardNetworkSetup.usbTool || BoardNetworkSetup.usbHost) ...[
               const FormGap.small(),
-              Text(l10n.devicePairingNetworkByUsb, key: const ValueKey('device-pairing-network-by-usb')),
+              if (code.profile.networkSetup == BoardNetworkSetup.usbHost)
+                Text(l10n.devicePairingUsbHost, key: const ValueKey('device-pairing-usb-host'))
+              else
+                Text(l10n.devicePairingNetworkByUsb, key: const ValueKey('device-pairing-network-by-usb')),
             ],
             const FormGap(),
             _connect(context, code, workspaceId),

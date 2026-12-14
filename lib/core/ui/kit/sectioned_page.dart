@@ -11,6 +11,11 @@
 // direction of its flex changes), so a resize keeps what was typed, the
 // focus and a switch in flight. The page scrolls as a form (FormScroll): Tab
 // walks the controls in the order they are built.
+//
+// A hub of settings areas (#4795, /settings) takes the cards layout instead:
+// each section is one card holding its name, a line on its current state and
+// its entries, and the cards stand in as many columns as the room holds, one
+// on a phone.
 import 'package:flutter/material.dart';
 
 import '../../theme/app_radius.dart';
@@ -37,9 +42,30 @@ abstract final class SectionedPageMetrics {
   /// Whether [room] holds a section's name beside its card.
   static bool beside(double room) => room >= besideMinWidth;
 
+  // content-fit: a card of tiles keeps a tile's title and its trailing control on one line
+  static const double cardMinWidth = 340;
+
+  /// The most columns of cards: a wider room widens the cards.
+  static const int maxColumns = 3;
+
+  /// The columns of cards a page [width] wide holds.
+  static int columns(double width) =>
+      ((width + KitMetrics.gap) / (cardMinWidth + KitMetrics.gap))
+          .floor()
+          .clamp(1, maxColumns);
+
   /// The width of the names' column in a page [width] wide.
   static double nameWidth(double width) =>
       (width * nameShare).clamp(nameMinWidth, nameMaxWidth);
+}
+
+/// How a [SectionedPage] lays out its sections.
+enum SectionLayout {
+  /// Each section's name beside its card, or above it in a narrow room.
+  beside,
+
+  /// Each section one card with its name inside, the cards in columns.
+  cards,
 }
 
 /// One section of a [SectionedPage].
@@ -61,7 +87,8 @@ class PageSection {
   final String id;
   final String title;
 
-  /// What the section is for, under its title.
+  /// What the section is for, under its title; in the cards layout, a line
+  /// on its current state.
   final String? description;
 
   /// The help symbol beside the title.
@@ -92,6 +119,7 @@ class SectionedPage extends StatelessWidget {
     this.header = const [],
     this.actions = const [],
     this.controller,
+    this.layout = SectionLayout.beside,
     super.key,
   });
 
@@ -107,14 +135,21 @@ class SectionedPage extends StatelessWidget {
   /// The scroll controller, when the page drives its scrolling.
   final ScrollController? controller;
 
+  final SectionLayout layout;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
+      final cards = layout == SectionLayout.cards;
       final beside = SectionedPageMetrics.beside(box.maxWidth);
       final gutter = beside ? AppSpacing.xl : AppSpacing.screenGutter;
       final width = (box.maxWidth - 2 * gutter).clamp(
         0.0,
-        beside ? SectionedPageMetrics.maxWidth : kFormColumnWidth,
+        cards
+            ? kWorkAreaMaxWidth
+            : beside
+            ? SectionedPageMetrics.maxWidth
+            : kFormColumnWidth,
       );
       return Column(
         children: [
@@ -137,6 +172,14 @@ class SectionedPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         ...header,
+                        if (cards)
+                          _CardColumns(
+                            pageId: id,
+                            sections: sections,
+                            first: header.isEmpty,
+                            columns: SectionedPageMetrics.columns(width),
+                          )
+                        else
                         for (final (i, section) in sections.indexed)
                           _Section(
                             key: ValueKey('$id-section-${section.id}'),
@@ -214,6 +257,95 @@ class _Section extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The cards layout: the sections in rows of [columns] cards, read along each
+/// row, each card as tall as its own entries.
+class _CardColumns extends StatelessWidget {
+  const _CardColumns({
+    required this.pageId,
+    required this.sections,
+    required this.first,
+    required this.columns,
+  });
+
+  final String pageId;
+  final List<PageSection> sections;
+  final bool first;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (var start = 0; start < sections.length; start += columns)
+        Padding(
+          padding: EdgeInsets.only(
+            top: first && start == 0 ? 0 : AppSpacing.md,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = start; i < start + columns; i++) ...[
+                if (i > start) const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: i < sections.length
+                      ? _CardSection(pageId: pageId, section: sections[i])
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        ),
+    ],
+  );
+}
+
+/// One section as a card: its name and state line on top, its entries under.
+class _CardSection extends StatelessWidget {
+  const _CardSection({required this.pageId, required this.section});
+
+  final String pageId;
+  final PageSection section;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: section.children,
+    );
+    return KeyedSubtree(
+      key: ValueKey('$pageId-section-${section.id}'),
+      child: _SectionCard(
+        padded: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                KitMetrics.cardPadding,
+                KitMetrics.cardPadding,
+                KitMetrics.cardPadding,
+                AppSpacing.xs,
+              ),
+              child: _SectionName(section: section, beside: false),
+            ),
+            KeyedSubtree(
+              key: ValueKey('$pageId-card-${section.id}'),
+              child: section.padded
+                  ? Padding(
+                      padding: const EdgeInsets.all(KitMetrics.cardPadding),
+                      child: entries,
+                    )
+                  : entries,
+            ),
+          ],
+        ),
       ),
     );
   }

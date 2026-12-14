@@ -10,8 +10,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -187,10 +191,7 @@ class _LevelList extends ConsumerWidget {
                 icon: Icon(
                   level.bookableAsWhole ? Icons.layers : Icons.layers_outlined,
                 ),
-                onPressed: () => showAppDialog<void>(
-                  context: context,
-                  builder: (_) => _LevelBookingDialog(level: level),
-                ),
+                onPressed: () => _openLevelBooking(context, level),
               ),
               MenuAnchor(
             builder: (context, controller, child) => IconButton(
@@ -221,10 +222,7 @@ class _LevelList extends ConsumerWidget {
               // price, per level.
               MenuItemButton(
                 key: ValueKey('editor-level-bookable-toggle-$index'),
-                onPressed: () => showAppDialog<void>(
-                  context: context,
-                  builder: (_) => _LevelBookingDialog(level: level),
-                ),
+                onPressed: () => _openLevelBooking(context, level),
                 child: Text(
                   l10n.levelBookableToggle,
                 ),
@@ -270,6 +268,10 @@ class _LevelList extends ConsumerWidget {
   }
 }
 
+
+/// Opens [level]'s whole-level booking as a short task.
+Future<void> _openLevelBooking(BuildContext context, Level level) =>
+    showTask<void>(context, size: TaskSize.short, builder: (_) => _LevelBookingDialog(level: level));
 
 /// Owner dialog (0050): mark [level] bookable as one whole booking and
 /// price it per half-day. Saves through setLevelBooking.
@@ -320,39 +322,32 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(scrollable: true,
-      title: Text(widget.level.name),
+    return TaskChoice(
+      title: widget.level.name,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('level-bookable-switch'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              l10n.levelBookableToggle,
-            ),
-            subtitle: Text(
-              l10n.levelBookableDesc,
-            ),
+            title: l10n.levelBookableToggle,
+            subtitle: l10n.levelBookableDesc,
             value: _bookable,
             onChanged: (v) => setState(() => _bookable = v),
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('level-price-field'),
             controller: _price,
             enabled: _bookable,
             keyboardType:
                 const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l10n.levelPriceLabel,
-            ),
+            label: l10n.levelPriceLabel,
           ),
         ],
       ),
       actions: [
         TextButton(
           key: const ValueKey('editor-cancel-3'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(

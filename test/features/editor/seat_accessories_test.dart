@@ -51,9 +51,14 @@ void main() {
       expect(chipContaining('Standing desk').selected, isFalse);
 
       // Toggle monitor OFF and standing desk ON, then save.
+      // The properties are a task: at this width a dialog that scrolls to its chips and its button.
+      await tester.ensureVisible(find.text('Standing desk'));
+      await tester.pump();
       await tester.tap(find.textContaining('Monitor'));
       await tester.tap(find.text('Standing desk'));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
 
@@ -78,6 +83,8 @@ void main() {
       final seatId = plans.seats.single.id;
 
       await openSeatSheet(tester);
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
 

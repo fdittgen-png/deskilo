@@ -16,11 +16,12 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_item.dart';
@@ -78,52 +79,47 @@ class UseCatalogueScreen extends ConsumerWidget {
         leading: PageBackButton.fallback(context),
         title: PageTitle(title),
         actions: [
+          if (workspaceId != null && inPlace != null)
+            pageBarAction(
+              key: const ValueKey('use-catalogue-add'),
+              label: inPlace.addLabel(l10n),
+              onPressed: () => open(null),
+            ),
           HelpDot(
             title,
             anchor: sessionsOnly ? HelpAnchor.sessionProducts : MoneyHelpAnchor.moneyUseCatalogue,
           ),
         ],
       ),
-      floatingActionButton: workspaceId == null || inPlace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('use-catalogue-add'),
-              onPressed: () => open(null),
-              icon: const Icon(Icons.add),
-              label: Text(inPlace.addLabel(l10n)),
-            ),
       body: workspaceId == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(sessionsOnly ? l10n.sessionProductsSubtitle : l10n.useCatalogueSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<CatalogueEntry>>.part(
-                        value: ref.watch(useCatalogueProvider(workspaceId)),
-                        onRetry: () =>
-                            ref.invalidate(useCatalogueProvider(workspaceId)),
-                        data: (all) => _Entries(
-                          all: [
-                            for (final e in all)
-                              if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
-                          ],
-                          inPlace: inPlace,
-                          onOpen: open,
-                          onSetActive: setActive,
-                          sessionsOnly: sessionsOnly,
-                          tillKeys: tillKeys
-                              ? (workspaceId: workspaceId, names: itemNames, afterChange: refresh)
-                              : null,
-                        ),
+              child: FormColumn(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(sessionsOnly ? l10n.sessionProductsSubtitle : l10n.useCatalogueSubtitle),
+                    const FormGap(),
+                    AsyncReadBody<List<CatalogueEntry>>.part(
+                      value: ref.watch(useCatalogueProvider(workspaceId)),
+                      onRetry: () =>
+                          ref.invalidate(useCatalogueProvider(workspaceId)),
+                      data: (all) => _Entries(
+                        all: [
+                          for (final e in all)
+                            if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
+                        ],
+                        inPlace: inPlace,
+                        onOpen: open,
+                        onSetActive: setActive,
+                        sessionsOnly: sessionsOnly,
+                        tillKeys: tillKeys
+                            ? (workspaceId: workspaceId, names: itemNames, afterChange: refresh)
+                            : null,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

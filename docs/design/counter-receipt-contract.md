@@ -42,7 +42,7 @@ A frozen line (the `commercial` v1 shape of the standalone invoice's lines): `{k
 
 `counter_receipt_finalize_v1(p_workspace_id, p_request_id, p_receipt_id, p_expected_revision, p_tenders)`; `p_tenders[]` entries:
 
-- `{ "kind": "cash" | "other", "amount_minor": <integer > 0> }`: recorded accepted at once. The amounts of all tenders must add up to the total **exactly**; the server records what was taken, so the client works out cash given and change (no change field in this slice).
+- `{ "kind": "cash" | "other", "amount_minor": <integer > 0>, "cash_given_minor": <integer ≥ amount_minor, cash only, optional> }`: recorded accepted at once. The amounts of all tenders must add up to the total **exactly**. A cash tender may carry the cash handed over (#4971, 1156): the server keeps it and the change (`cash_given_minor − amount_minor`) on the tender, the drawer counts `amount_minor` only, and less than the amount is refused (DKL06 `cash_given`). The online till sends what the cashier typed; the receipt prints both.
 - `{ "tender_id": "<uuid>" }`: a card tender already **accepted** on this receipt (below). An accepted card tender not named still counts toward the total.
 
 Card: `counter_tender_request_v1(ws, request id, receipt id, 'card', amount_minor)` on an open draft answers `{tender_id, part, state: "requested", provider_key, amount_minor, replayed}`; then `counter_tender_resolve_v1(ws, request id, tender_id, outcome, provider_ref)` with `outcome` `accepted`, `refused` or `unknown` answers `{tender_id, state, reconciliation, replayed}` (`reconciliation: "needed"` when it was accepted after the draft moved). While a tender of the sale is `unknown`, no new request is made (DKL11); an unknown one is settled by someone who may see the finances. `counter_tender_reconcile_v1(ws, request id, tender_id)` marks a `needed` reconciliation done (needs the right to see the finances). A refused tender is not paid. The finalize refuses while one is requested or unknown (DKL06 `tender_open`).
@@ -60,12 +60,17 @@ Corrections and money back, each its own command: `counter_receipt_correct_v1(ws
 | DKL03 | an edit of a finalized receipt, its lines, a tender's amount or a refund | none (a server guard) |
 | DKL04 | not an open draft; only a finalized sale is corrected; already issued for the source | for the source case JSON `{receipt_id, number}` of the receipt that exists |
 | DKL05 | the business names a customer on every sale (`counter.customerless_sales` = refused) and none was named | none |
-| DKL06 | tenders | plain text: `tenders_missing`, `tender_kind`, `tender_amount`, `tender_sum`, `tender_open`, `tender_state`, `refund_part` |
+| DKL06 | tenders | plain text: `tenders_missing`, `tender_kind`, `tender_amount`, `tender_sum`, `tender_open`, `tender_state`, `refund_part`, `cash_given` |
 | DKL07 | goods cannot be sold or taken back | plain text: `goods_off`, `from_place`, `to_place` |
 | DKL08 | a correction, refund or return beyond what is left | JSON `{line?, reason: "line_unknown" \| "quantity" \| "beyond_original" \| "amount_beyond" \| "empty" \| "refund_beyond" \| "return_beyond" \| "already_back", left?}` |
 | DKL09 | the versioned reader met a version it does not know | none |
 | DKL10 | the draft's revision moved | none |
 | DKL11 | a card authorization is unknown, already settled, or does not wait for a reconciliation | none |
+| DKL18 | a payment of an invoice: nothing is due on it (#4970) | none |
+| DKL19 | a payment of an invoice: the amount is more than what is due | JSON `{due_minor}` |
+| DKL20 | a payment of an invoice: the invoice is not one of this business | none |
+| DKL21 | a payment of an invoice: it is cancelled, or settled by another | plain text: `voided`, `settled` |
+| DKL22 | a payment of an invoice: it is in another currency than the business | none |
 | DKN01 | not allowed | none |
 | DKG01 | counter receipts are off in this business | none |
 
@@ -135,3 +140,27 @@ A sale already received (same `request_id`, same content) answers its first resu
 ### 7.5 Refusal
 
 DKL16: a request id, or a sequence number of the same device, already holds another sale. DKL12: the session is closed (the whole call). DKL02: a sale's cash is out of its bounds. DKG01 when `counterOfflineCash` is off.
+
+## 8. A payment of an invoice at the till (#4970, 1171)
+
+`counter_invoice_payment_v1(p_workspace_id, p_request_id, p_till_session_id, p_invoice_id, p_amount_minor, p_tenders)` makes a
+finalized receipt of kind `payment`: `source_kind = 'invoice'`, `source_ref` = the invoice, no lines, no stock, `total_minor`
+the amount and `tax_minor` 0. It credits the invoice's customer (a ledger credit, allocation `explicit`) and settles the invoice
+by that much through `match_invoice_part` (`exact` when the amount is what is due, else `under_accepted`). A payment whose
+tenders are all cash is confirmed at once; any other tender waits for the business's `invoice_payment` validation.
+
+- **No revenue.** Every revenue reader counts `kind = 'sale'` only: the day close, the period close, the French journal's
+  sales totals and the German TSE amounts leave a payment out. The drawer (`counter_session_cash`) counts its cash as
+  `cash_invoice_payments_minor` and in `expected_minor`.
+- **One receipt per payment.** Each partial payment is its own receipt with its own number; the same request id is a replay
+  (`replayed: true`) that credits nothing twice.
+- **Country.** The operation `settle_invoice` follows `issue_receipt` where no fiscal chain applies. Germany and France refuse
+  it (DKL01) until the payment is signed (#5016) or journalled (#5017); a business with `counterIscaFr` refuses it too.
+- **Refusals**, before a number is drawn: DKL02 (shape), DKL12 (no open session), DKL01, DKL18–DKL22, DKL06 (tenders: cash or
+  other, adding up to the amount exactly).
+- **Answer**: `{receipt_id, number, currency, invoice_id, paid_minor, due_after_minor, replayed}` (amounts as text).
+- **Frozen document**: `kind: "payment"`, `settles: {invoice_id, invoice_number, due_before_minor, paid_minor, due_after_minor,
+  ledger_id, event_id}`, `totals: {total_minor, tax_minor}`.
+
+A reversal of a payment is its own item: it will post its own ledger entry (the credit is never deleted) and a receipt of
+kind `payment` that corrects the payment.

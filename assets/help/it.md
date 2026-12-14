@@ -382,6 +382,8 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
+**Lezioni.** In Io › **Scopri**, **Lezioni** elenca i corsi che può prenotare. Li restringa con **Corso**, **Professionista** e **Livello** (un filtro compare quando c’è una scelta). **Prenotare** prenota subito il suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Un corso prenotato mantiene **Aggiungi al mio calendario** nell’elenco; un posto in lista d’attesa non lo ha. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
+
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
@@ -1673,7 +1675,7 @@ Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
 1. Apra [Impostazioni](app:/settings). Se il suo spazio di lavoro la chiama **Il mio account**, è la stessa schermata.
 2. Resti su **Le mie impostazioni** per tutto ciò che la riguarda. I proprietari e gli amministratori vedono anche **Gestisci spazio**, che contiene la configurazione dello spazio di lavoro; i membri che non amministrano nulla non vedono una seconda scheda.
-3. Usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**.
+3. Su un telefono, usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**. Su un computer ogni sezione è una scheda della pagina, una accanto all'altra: il suo nome, una riga sulla sua situazione (il suo nome, il suo ruolo) e le sue voci.
 4. Apra **Torna a Io** per tornare alla sua pagina Io.
 
 **Da sapere**
@@ -3501,6 +3503,27 @@ Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
 
+### Pagare una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato.
+
+**Passaggi**
+
+1. In **Cassa**, tocchi **Pagare una fattura**.
+2. Scelga la **Fattura**: la cassa elenca quelle ancora dovute, del cliente della vendita se indicato.
+3. Inserisca l'**Importo** pagato, al massimo quanto ancora dovuto, e scelga **Pagato con**.
+4. Tocchi **Incassare**: la cassa indica lo scontrino e quanto resta dovuto.
+
+**Da sapere**
+
+- Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
+- Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
+- Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
+- Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
+- Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
+
 ### Stampare lo scontrino e aprire il cassetto
 
 **Destinatari:** Amministratore · Proprietario
@@ -4784,7 +4807,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - Solo il titolare dell'attività ottiene un codice, approva un terminale o lo rimuove. Chi può aprire le impostazioni vede l'elenco.
 - **Rimuovere** termina il collegamento di un terminale con l'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.
 - Digitare il codice accanto al QR (dove non c'è fotocamera) mostra di quale terminale si tratta; per collegarlo, scansioni il suo codice QR. Un terminale il cui codice QR non viene accettato per il collegamento ha bisogno prima del nuovo firmware.
-- Un terminale che si collega via USB, tramite l'app del computer a cui è collegato (per ora l'Elecrow CrowPanel Advance 10.1), viene nominato quando lo si scansiona e non riceve un codice di connessione: questa connessione è in preparazione, e fino ad allora il terminale non potrebbe usare un codice.
+- Un terminale senza Wi-Fi (per ora l'Elecrow CrowPanel Advance 10.1) raggiunge l'attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi **Collega tramite questo computer** in **Terminali su questo computer**; poi lo colleghi con il suo codice QR come ogni terminale, finché quel computer resta acceso.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
 - Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
 - **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
@@ -5938,7 +5961,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 
 #### Offerto come sessione
 
-Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
 #### Promozione
 
@@ -8351,6 +8374,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Spazio di coworking** non propone nulla: lo spazio resta com’era.
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
+- Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)

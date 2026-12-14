@@ -382,6 +382,8 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
+**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar. Acótelas con **Clase**, **Profesional** y **Nivel** (un filtro aparece cuando hay donde elegir). **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Una clase reservada conserva **Añadir a mi calendario** en la lista; una plaza en lista de espera no lo tiene. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
+
 **Conviene saber**
 
 - Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.
@@ -1673,7 +1675,7 @@ Usted quiere saber dónde está un ajuste antes de ponerse a buscarlo.
 
 1. Abra [Ajustes](app:/settings). Si su espacio los llama **Mi cuenta**, es la misma pantalla.
 2. Quédese en **Mis ajustes** para todo lo que le concierne a usted. Los propietarios y los administradores ven además **Gestionar espacio**, que contiene la configuración del espacio; los miembros que no administran nada no ven una segunda pestaña.
-3. Use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**.
+3. En un teléfono, use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**. En un ordenador, cada sección es una tarjeta de la página, una al lado de otra: su nombre, una línea sobre su situación (su nombre, su rol) y sus entradas.
 4. Abra **Volver a Yo** para regresar a su página Yo.
 
 **Conviene saber**
@@ -3501,6 +3503,27 @@ Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**,
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
 
+### Pagar una factura
+
+**Público:** Administrador/a · Propietario
+
+Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado.
+
+**Pasos**
+
+1. En **Caja**, toque **Pagar una factura**.
+2. Elija la **Factura**: la caja lista las pendientes, del cliente de la venta si se ha indicado.
+3. Escriba el **Importe** pagado, como máximo lo pendiente, y elija **Pagado con**.
+4. Toque **Cobrar**: la caja indica el recibo y lo que sigue pendiente.
+
+**Conviene saber**
+
+- Un pago es un recibo propio y no suma ventas: el cierre del día lo cuenta en el cajón, no en las ventas.
+- Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
+- Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
+- Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
+- Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago**: sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
+
 ### Imprimir el tique y abrir el cajón
 
 **Público:** Administrador/a · Propietario
@@ -4784,7 +4807,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Solo el propietario de la empresa obtiene un código, aprueba un terminal o lo quita. Quien puede abrir la configuración ve la lista.
 - **Quitar** pone fin a la conexión de un terminal con la empresa. Para volver a usarlo, conéctelo con un código nuevo.
 - Escribir el código junto al QR (donde no hay cámara) muestra qué terminal es; para conectarlo, escanee su código QR. Un terminal cuyo código QR no se acepta para conectar necesita primero el nuevo firmware.
-- Un terminal que se conecta por USB, a través de la aplicación del ordenador al que está enchufado (por ahora el Elecrow CrowPanel Advance 10.1), se nombra al escanearlo y no recibe código de conexión: esa conexión se está preparando, y hasta entonces el terminal no podría usar un código.
+- Un terminal sin Wi-Fi (por ahora el Elecrow CrowPanel Advance 10.1) llega a la empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque **Conectar a través de este ordenador** en **Terminales en este ordenador**; después conéctelo con su código QR como cualquier terminal, mientras ese ordenador siga encendido.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
@@ -5938,7 +5961,7 @@ Al editar un servicio, el interruptor **Activo** decide si todavía se puede ven
 
 #### Ofrecido como sesión
 
-Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. El tipo de negocio decide cuál aparece primero: un **Estudio** muestra primero **Una clase**, una **Consulta** o un **Salón** **Una cita**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
 #### Promoción
 
@@ -8351,6 +8374,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 - **Espacio de coworking** no propone nada: el espacio se queda como estaba.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
 - Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)

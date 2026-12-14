@@ -25,6 +25,11 @@ abstract final class KitMetrics {
   // content-fit: a dropdown never stretches past the length of its longest choice
   static const double dropdownMaxWidth = 240;
 
+  /// #4795 -- the widest a paragraph is drawn inside a wider page (a hint, a notice, a sentence over a list): the page's
+  /// own measure is its route's.
+  // content-fit: a paragraph reads in lines of about eighty characters at the desk
+  static const double paragraphMaxWidth = 720;
+
   /// The size of the progress mark inside a busy button.
   static const double progressMark = 18;
 

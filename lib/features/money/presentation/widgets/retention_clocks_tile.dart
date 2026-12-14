@@ -6,7 +6,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/settings/setting_defaults.g.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/vat/retention.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'retention_holds_section.dart';
@@ -61,13 +62,13 @@ class RetentionClocksTile extends ConsumerWidget {
         [for (final r in rules) l10n.labelWithValue(retentionClassName(l10n, r.docClass), '${r.years}')].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showAppDialog<void>(
-        context: context,
-        builder: (_) => AlertDialog(
+      onTap: () => showTask<void>(
+        context,
+        size: TaskSize.standard,
+        builder: (_) => TaskChoice(
           key: const ValueKey('retention-clocks-dialog'),
-          title: Text(l10n.retentionTitle),
-          content: SingleChildScrollView(
-            child: Column(
+          title: l10n.retentionTitle,
+          content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -88,11 +89,10 @@ class RetentionClocksTile extends ConsumerWidget {
                 if (workspaceId != null) RetentionHoldsSection(workspaceId: workspaceId),
               ],
             ),
-          ),
           actions: [
             TextButton(
               key: const ValueKey('retention-clocks-close'),
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: () => Navigator.of(context).maybePop(),
               child: Text(MaterialLocalizations.of(context).closeButtonLabel),
             ),
           ],

@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
 
+import 'counter_book.dart' show CounterBookTender;
 import 'counter_receipt_tse.dart';
 import 'counter_till.dart';
 
@@ -174,6 +175,8 @@ class CounterReceiptDocument {
     this.note = '',
     this.customerId,
     this.tse,
+    this.paid = const [],
+    this.sellerId,
   });
 
   /// The one version this reader reads.
@@ -206,9 +209,16 @@ class CounterReceiptDocument {
   /// #4369 -- what the TSE signed for a German sale, or its outage; null where no TSE signs.
   final CounterReceiptTse? tse;
 
+  /// #4873 -- how the receipt was paid: its accepted tenders as the server keeps them (#4971: a cash tender with the cash
+  /// given and the change), in their order. Read beside the frozen document, which does not hold them.
+  final List<CounterBookTender> paid;
+
+  /// #4873 -- the member who made the sale (the receipt's `finalized_by_member_id`); null where it is not known.
+  final String? sellerId;
+
   /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read. [note] is the
   /// customer's note the receipt keeps beside its document.
-  factory CounterReceiptDocument.decode(Object? frozen, {String note = ''}) {
+  factory CounterReceiptDocument.decode(Object? frozen, {String note = '', List<CounterBookTender> paid = const [], String? sellerId}) {
     if (frozen is! Map) throw const CounterReceiptUnreadable('document');
     final r = JsonReader.of(frozen, context: 'counter_receipt');
     final version = r.raw('version');
@@ -244,6 +254,8 @@ class CounterReceiptDocument {
       note: note,
       customerId: r.textOrAbsent('financial_subject_id'),
       tse: CounterReceiptTse.read(r.objectOrAbsent('tse').json),
+      paid: [...paid.where((t) => t.settles)]..sort((a, b) => a.part.compareTo(b.part)),
+      sellerId: sellerId,
     );
   }
 

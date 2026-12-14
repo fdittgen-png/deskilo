@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/auth_providers.dart';
@@ -77,9 +77,9 @@ class _BadgePinTileState extends ConsumerState<BadgePinTile> {
     AppLocalizations l10n, {
     required bool has,
   }) async {
-    final changed = await showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
+    final changed = await showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _BadgePinSheet(hasPin: has),
     );
     if (changed == true) _refresh();
@@ -207,7 +207,7 @@ class _BadgePinSheetState extends ConsumerState<_BadgePinSheet> {
             l10n.badgePinExplain,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           _field(
             key: const ValueKey('badge-pin-new'),
             controller: _pin,
@@ -227,7 +227,7 @@ class _BadgePinSheetState extends ConsumerState<_BadgePinSheet> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           FilledButton(
             key: const ValueKey('badge-pin-save'),
             onPressed: _busy ? null : () => _save(l10n),

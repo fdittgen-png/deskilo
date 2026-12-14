@@ -13,6 +13,7 @@ typedef struct {
     int status;           // the answer's status code, once its status line is read
     bool keep_alive;      // the connection may carry the next request
     size_t body_len;      // the body's bytes read so far into the buffer
+    long long date;       // #4906 the answer's Date header in seconds since 1970 (UTC); 0 without one
     // private
     char *body;
     size_t cap;
@@ -35,3 +36,14 @@ uhp_result_t uhp_finish(uhp_t *p);
 // [body_len] bytes of body to follow. The number of bytes, or 0 when [cap] is too small.
 size_t uhr_write(char *out, size_t cap, const char *method, const char *host, const char *path, const char *anon,
                  size_t body_len);
+
+// #4906 -- a UTC civil time in seconds since 1970 (month 1..12); what a certificate's dates and an HTTP date are read as.
+long long uh_epoch(int year, int month, int day, int hour, int minute, int second);
+
+// #4906 -- an HTTP date (IMF-fixdate, "Sun, 13 Dec 2026 10:00:00 GMT") in seconds since 1970, UTC; 0 when it is not one.
+long long uhp_http_date(const char *s);
+
+// #4906 -- the host and the path of the board's server address (https://host[:port][/path], already checked by
+// server_url_ok), each into its buffer: the path without a trailing '/'. False for a port other than 443 (the link
+// carries 443 only) or a part longer than its buffer.
+bool uh_split_url(const char *url, char *host, size_t hcap, char *path, size_t pcap);

@@ -55,6 +55,8 @@ AS $function$
          and not exists (select 1 from public.ledger_credit_moves cm
                           where (cm.from_credit_id = le.id or cm.reversal_ledger_id = le.id)
                             and cm.created_datetime < p_cutoff)
+         and not exists (select 1 from public.counter_payment_reversals pr
+                          where pr.payment_ledger_id = le.id and pr.reversed_at < p_cutoff)
          and not exists (select 1 from public.invoices i
                           where le.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = p_member_id
                             and i.period = le.period and i.issued_at > le.created_at

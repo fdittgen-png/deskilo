@@ -22,9 +22,13 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/action_registry.dart' show uiRoutes;
 import '../../guide/guide_codec.dart';
 import '../../guide/guide_destination.dart';
@@ -77,8 +81,9 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
   });
 
   Future<void> _editText(GuideStep step) async {
-    final text = await showAppDialog<String>(
-      context: context,
+    final text = await showTask<String>(
+      context,
+      size: TaskSize.short,
       builder: (_) => _TextDialog(initial: step.text ?? ''),
     );
     if (text == null) return;
@@ -201,13 +206,11 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
             l10n.taskGuideIntro,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('guide-title-field'),
             controller: _title,
             maxLength: const GuideLimits().maxTitleLength,
-            decoration: InputDecoration(
-              labelText: l10n.taskWizardGuideName,
-            ),
+            label: l10n.taskWizardGuideName,
           ),
           const SizedBox(height: AppSpacing.sm),
           for (final step in _steps)
@@ -313,26 +316,19 @@ class _StepCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: ValueKey('guide-destination-${step.id}-$destination'),
-              initialValue: destination,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.guideHostDestination,
-                helperText: destination == null
-                    ? (l10n.guideHostDestinationMissing)
-                    : null,
-                prefixIcon: const Icon(Icons.link),
-              ),
+              value: destination,
+              label: l10n.guideHostDestination,
+              helper: destination == null
+                  ? (l10n.guideHostDestinationMissing)
+                  : null,
               items: [
                 for (final page in ({
                   ...uiRoutes.where(isGuideDestination),
                   ...guideMeDestinations,
                 }.toList()..sort()))
-                  DropdownMenuItem(
-                    value: page,
-                    child: Text(guideDestinationLabel(l10n, page)),
-                  ),
+                  (page, guideDestinationLabel(l10n, page)),
               ],
               onChanged: (value) {
                 if (value != null) onDestination(value);
@@ -347,10 +343,9 @@ class _StepCard extends StatelessWidget {
               ),
             ?(waits == null ? null : Text(waits)),
             ?(recovery == null ? null : Text(recovery)),
-            SwitchListTile(
+            AppSwitchRow(
               key: ValueKey('guide-optional-${step.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.taskGuideOptional),
+              title: l10n.taskGuideOptional,
               value: step.optional,
               onChanged: onOptional,
             ),
@@ -383,11 +378,12 @@ class _TextDialogState extends State<_TextDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.taskGuideEditText),
-      content: TextField(
+    return TaskChoice(
+      title: l10n.taskGuideEditText,
+      content: AppTextField(
         key: const ValueKey('guide-text-field'),
         controller: _text,
+        label: l10n.taskGuideTextLabel,
         autofocus: true,
         maxLines: 4,
         maxLength: const GuideLimits().maxTextLength,
@@ -395,7 +391,7 @@ class _TextDialogState extends State<_TextDialog> {
       actions: [
         TextButton(
           key: const ValueKey('guide-draft-text-button'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(material.cancelButtonLabel),
         ),
         FilledButton(

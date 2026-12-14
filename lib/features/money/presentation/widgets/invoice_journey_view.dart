@@ -162,7 +162,7 @@ class InvoiceJourneyBar extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     invoiceStepLabel(l10n, step),
                     key: ValueKey('invoice-journey-step-${step.name}'),

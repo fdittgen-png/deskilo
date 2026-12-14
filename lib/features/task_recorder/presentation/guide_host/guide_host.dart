@@ -335,6 +335,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
             alignment: dockTop ? Alignment.topCenter : Alignment.bottomCenter,
             child: ConstrainedBox(
               constraints: BoxConstraints(
+                // content-fit: a pane floating over the app it guides, as wide as its step and buttons, never the page
                 maxWidth: 520,
                 maxHeight:
                     (box.maxHeight -

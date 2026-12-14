@@ -7,6 +7,7 @@
 // beans weighed at the scale, a discount above the limit a supervisor approved and one refused (that basket sold at its
 // price), and a card whose answer was lost and read back from the terminal's journal. The day is the Saturday of the week before the Demo's day, so it is past whatever day the Demo
 // opens on.
+import '../demo_names.dart';
 import 'demo_stock_registry.dart';
 import 'demo_till.dart';
 
@@ -24,7 +25,8 @@ DateTime demoSaturdayBefore(DateTime now) {
 const String kDemoSaturdayMilkBill = 'demo-bill-milk-saturday';
 
 /// A coffee to go, sold at the counter as a service.
-const int _coffeeToGoMinor = 235;
+// #4873 -- the business's own coffee (service-coffee), at its promotion price: an item the till and Items both know
+const int _coffeeMinor = 120;
 
 /// #4576 -- the supervisor asked for the discounts above the limit, and the percent asked.
 const String _supervisor = 'demo-member';
@@ -66,7 +68,7 @@ DemoTill seedDemoSaturday(DemoTill till) {
     }
 
     // a weighed basket takes the exact weight from the scale, at the price of a kilogram
-    add('Coffee beans', _weighed(twist) ?? '${basket.beans}', 'kg', price('demo-item-beans'));
+    add(DemoNames.of(DemoName.coffeeBeans), _weighed(twist) ?? '${basket.beans}', 'kg', price('demo-item-beans'));
     if (twist == _Twist.approved || twist == _Twist.refused) {
       till.seedApproval(
         receiptId: id,
@@ -79,15 +81,15 @@ DemoTill seedDemoSaturday(DemoTill till) {
     // the approved discount is taken off each litre, as the server prices it; a refused one leaves the price
     final milk = price('demo-item-milk');
     final approved = (milk * (100 - int.parse(_discountPercent)) / 100).round();
-    add('Oat milk', '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
-    add('Mug', '${basket.mugs}', 'unit', price('demo-item-mugs'));
-    add('Coffee to go', '${basket.coffees}', 'unit', _coffeeToGoMinor, goods: false);
+    add(DemoNames.of(DemoName.oatMilk), '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
+    add(DemoNames.of(DemoName.mugs), '${basket.mugs}', 'piece', price('demo-item-mugs'));
+    add('Coffee', '${basket.coffees}', 'unit', _coffeeMinor, goods: false);
     till.seedSale(id, front, saturday.add(Duration(minutes: 30 * i)), lines, card: twist == _Twist.card);
   }
   drawer.seedClosedDay(
     session,
     paidOut: (minor: 1240, purchaseId: kDemoSaturdayMilkBill),
-    countedMinor: 95214,
+    countedMinor: 92224,
     reason: (code: 'coin_dropped', name: 'Coin dropped'),
     businessDate: saturday.toIso8601String().substring(0, 10),
   );

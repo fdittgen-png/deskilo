@@ -1193,6 +1193,28 @@ Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, p
 
 **Encaisser en espèces** demande les **Espèces remises** ; les billets proposés sont calculés à partir de la devise, et **Compte juste** prend le total. Un montant inférieur au total est refusé avant tout envoi. La caisse indique ensuite la monnaie à rendre, et **Client suivant** ouvre un panier vide. Quand le paiement par carte est configuré, **Encaisser par carte** règle le même panier par carte.
 
+<!-- anchor: user.money.till.invoice -->
+### Payer une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé.
+
+**Étapes**
+
+1. Dans **Caisse**, touchez **Payer une facture**.
+2. Choisissez la **Facture** : la caisse liste celles encore dues, du client de la vente s'il est nommé.
+3. Saisissez le **Montant** payé, au plus ce qui reste dû, et choisissez **Payé par**.
+4. Touchez **Encaisser** : la caisse indique le ticket et ce qui reste dû.
+
+**Bon à savoir**
+
+- Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
+- Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
+- Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
+- Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
+
 <!-- anchor: user.money.till-printer -->
 ### Imprimer le ticket et ouvrir le tiroir
 

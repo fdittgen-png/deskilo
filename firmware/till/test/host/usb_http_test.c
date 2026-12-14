@@ -68,6 +68,23 @@ int main(void) {
           "a request is written with its headers");
     CHECK(uhr_write(req, 20, "POST", "h", "/p", "k", 0) == 0, "a request that does not fit is not written");
 
+    // #4906 -- the clock a board takes only from a verified answer: its Date header
+    CHECK(read_in(&p, "HTTP/1.1 200 OK\r\nDate: Sun, 13 Dec 2026 10:00:00 GMT\r\nContent-Length: 0\r\n\r\n", 4, 0) == UHP_DONE
+              && p.date == 1797156000LL, "the Date header is read as seconds since 1970: %lld", p.date);
+    CHECK(uhp_http_date("Thu, 01 Jan 1970 00:00:00 GMT") == 0 && uhp_http_date("Sat, 29 Feb 2028 23:59:59 GMT") == 1835481599LL,
+          "a leap day is a day");
+    CHECK(uhp_http_date("13 Dec 2026") == 0 && uhp_http_date("Sun, 13 Foo 2026 10:00:00 GMT") == 0
+              && uhp_http_date("Sun, 13 Dec 2026 10:00:00 CET") == 0 && uhp_http_date(NULL) == 0,
+          "a date that is not an HTTP date is none");
+    char host[64], path[64];
+    CHECK(uh_split_url("https://ref.supabase.co", host, sizeof host, path, sizeof path) && !strcmp(host, "ref.supabase.co")
+              && !strcmp(path, ""), "a bare server address: its host, no path");
+    CHECK(uh_split_url("https://deskilo.example:443/api/", host, sizeof host, path, sizeof path) && !strcmp(host, "deskilo.example")
+              && !strcmp(path, "/api"), "port 443 and a path, its trailing slash dropped");
+    CHECK(!uh_split_url("https://deskilo.example:8443", host, sizeof host, path, sizeof path), "another port is refused");
+    CHECK(!uh_split_url("http://deskilo.example", host, sizeof host, path, sizeof path), "plain http is refused");
+    CHECK(!uh_split_url("https://deskilo.example", host, 5, path, sizeof path), "a host past its buffer is refused");
+
     if (failed) { printf("%d failed\n", failed); return 1; }
     printf("usb_http: all passed\n");
     return 0;

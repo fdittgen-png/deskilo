@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
-import '../ui/app_sheet.dart';
+import '../ui/adaptive/task_surface.dart';
 import 'time_zones.dart';
 
 /// A searchable sheet over the IANA zones (#711). Returns the picked
@@ -18,9 +18,9 @@ Future<String?> showTimeZonePicker(
   required String current,
   required DateTime now,
 }) =>
-    showAppSheet<String>(
-      context: context,
-      isScrollControlled: true,
+    showTask<String>(
+      context,
+      size: TaskSize.short,
       builder: (_) => _TimeZoneSheet(current: current, now: now),
     );
 

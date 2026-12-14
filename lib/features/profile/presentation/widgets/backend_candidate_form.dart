@@ -12,6 +12,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// #1651 — the three ways a device gets its server, as one choice.
@@ -270,11 +271,7 @@ class _BackendCandidateFormState extends ConsumerState<BackendCandidateForm> {
           key: const ValueKey('backend-test'),
           onPressed: _testing ? null : _test,
           icon: _testing
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
+              ? const ProgressMark()
               : const Icon(Icons.network_check),
           label: Text(_testing
               ? (l10n.backendTesting)

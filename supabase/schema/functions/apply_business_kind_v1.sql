@@ -14,19 +14,17 @@ declare
   v_flags_after jsonb;
   v_kind_outcome text;
   v_flags_outcome text := 'none';
-  v_refusal text := '';
   v_changed jsonb := '{}'::jsonb;
   v_key text;
   v_before text;
   v_after text;
   v_prior jsonb;
+  v_moved text[];
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not coalesce(public.has_permission(p_workspace, 'manageConfiguration'), false) then
-    raise exception 'not allowed to change this setting' using errcode = '42501';
-  end if;
+  perform public.command_actor(p_workspace, 'manageConfiguration', null,
+    'not allowed to change this setting', 'not allowed to change this setting');
   if p_request_id is null or p_kind is null then
-    raise exception 'a kind confirmation names its request and its kind' using errcode = '22023';
+    perform public.refuse('DKX11', '{"problem": "request"}'::jsonb, 'a kind confirmation names its request and its kind');
   end if;
   -- the same request answers what it recorded and writes nothing again
   select jsonb_object_agg(e.stage, e.outcome) into v_prior
@@ -38,7 +36,7 @@ begin
   end if;
   select * into v_row from public.business_kinds k where k.code = p_kind and k.active;
   if v_row.code is null then
-    raise exception 'unknown business kind: %', p_kind using errcode = '22023';
+    perform public.refuse('DKX11', jsonb_build_object('problem', 'kind', 'kind', p_kind), 'unknown business kind');
   end if;
   v_source := jsonb_build_object('source', 'business_kind', 'kind', v_row.code,
     'profile_version', v_row.profile_version, 'profile_digest', v_row.profile_digest);
@@ -51,9 +49,30 @@ begin
     return jsonb_build_object('request_id', p_request_id, 'replayed', false,
       'kind_stage', 'refused', 'flags_stage', 'none', 'refusal', 'profile_changed');
   end if;
-  -- the kind stage
   v_before := public.setting_value(p_workspace, 'business.kind') #>> '{}';
-  v_kind := public.set_business_kind(p_workspace, p_kind, p_more_kinds);
+  select coalesce(feature_flags, '{}'::jsonb) into v_flags_before from public.workspaces where id = p_workspace;
+  -- #3713 -- the kind and the features together: a refused feature write rolls the kind back with it
+  begin
+    v_kind := public.set_business_kind(p_workspace, p_kind, p_more_kinds);
+    if p_flags is not null and p_flags <> '{}'::jsonb then
+      perform public.set_feature_flags(p_workspace, p_flags, p_expected);
+    end if;
+  exception when sqlstate 'DK409' then
+    -- read again under the writer's own lock: the features that moved since they were read
+    select coalesce(array_agg(e.key order by e.key), '{}'::text[]) into v_moved
+      from jsonb_each(coalesce(p_expected, '{}'::jsonb)) e,
+           (select coalesce(feature_flags, '{}'::jsonb) as flags
+              from public.workspaces where id = p_workspace for update) w
+     where public.feature_raw(w.flags, e.key) is distinct from (e.value)::boolean;
+    insert into public.configuration_choice_events
+      (workspace_id, request_id, stage, outcome, actor_user_id, source, refusal)
+    values (p_workspace, p_request_id, 'kind', 'refused', auth.uid(), v_source, 'flags_moved'),
+           (p_workspace, p_request_id, 'flags', 'refused', auth.uid(), v_source, 'DK409');
+    return jsonb_build_object('request_id', p_request_id, 'replayed', false,
+      'kind_stage', 'refused', 'flags_stage', 'refused', 'refusal', 'flags_moved',
+      'moved', to_jsonb(v_moved));
+  end;
+  -- both written: each stage recorded with what it changed
   v_kind_outcome := case when v_kind ->> 'status' = 'saved' then 'applied' else 'no_change' end;
   v_after := p_kind;
   insert into public.configuration_choice_events
@@ -64,30 +83,21 @@ begin
                                  'business.more_kinds', jsonb_build_object('after', to_jsonb(v_kind ->> 'more_kinds')))
          else '{}'::jsonb end,
     md5(v_kind::text));
-  -- the flags stage
   if p_flags is not null and p_flags <> '{}'::jsonb then
-    select coalesce(feature_flags, '{}'::jsonb) into v_flags_before from public.workspaces where id = p_workspace;
-    begin
-      perform public.set_feature_flags(p_workspace, p_flags, p_expected);
-      select coalesce(feature_flags, '{}'::jsonb) into v_flags_after from public.workspaces where id = p_workspace;
-      for v_key in select jsonb_object_keys(p_flags) loop
-        if public.feature_raw(v_flags_before, v_key) is distinct from public.feature_raw(v_flags_after, v_key)
-           or (v_flags_before -> v_key) is distinct from (v_flags_after -> v_key) then
-          v_changed := v_changed || jsonb_build_object(v_key, jsonb_build_object(
-            'before', v_flags_before -> v_key, 'before_present', v_flags_before ? v_key,
-            'after', v_flags_after -> v_key, 'after_present', v_flags_after ? v_key));
-        end if;
-      end loop;
-      v_flags_outcome := case when v_changed = '{}'::jsonb then 'no_change' else 'applied' end;
-    exception when sqlstate 'DK409' then
-      v_flags_outcome := 'refused';
-      v_refusal := 'DK409';
-      v_flags_after := v_flags_before;
-    end;
+    select coalesce(feature_flags, '{}'::jsonb) into v_flags_after from public.workspaces where id = p_workspace;
+    for v_key in select jsonb_object_keys(p_flags) loop
+      if public.feature_raw(v_flags_before, v_key) is distinct from public.feature_raw(v_flags_after, v_key)
+         or (v_flags_before -> v_key) is distinct from (v_flags_after -> v_key) then
+        v_changed := v_changed || jsonb_build_object(v_key, jsonb_build_object(
+          'before', v_flags_before -> v_key, 'before_present', v_flags_before ? v_key,
+          'after', v_flags_after -> v_key, 'after_present', v_flags_after ? v_key));
+      end if;
+    end loop;
+    v_flags_outcome := case when v_changed = '{}'::jsonb then 'no_change' else 'applied' end;
     insert into public.configuration_choice_events
-      (workspace_id, request_id, stage, outcome, actor_user_id, source, changed, target_fingerprint, refusal)
+      (workspace_id, request_id, stage, outcome, actor_user_id, source, changed, target_fingerprint)
     values (p_workspace, p_request_id, 'flags', v_flags_outcome, auth.uid(), v_source, v_changed,
-            md5(v_flags_after::text), v_refusal);
+            md5(v_flags_after::text));
   end if;
   return jsonb_build_object('request_id', p_request_id, 'replayed', false,
     'kind_stage', v_kind_outcome, 'flags_stage', v_flags_outcome);

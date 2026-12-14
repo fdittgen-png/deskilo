@@ -39,7 +39,7 @@ begin
   end if;
   select coalesce(max(t.part), 0) + 1 into v_part from public.counter_tenders t where t.receipt_id = v_rec.id;
   insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, provider_key, request_id, offered_revision, recorded_by_member_id)
-  values (p_workspace_id, v_rec.id, v_part, 'card', p_amount_minor, 'requested', 'dk-' || p_request_id::text, p_request_id, v_rec.revision, v_me)
+  values (p_workspace_id, v_rec.id, v_part, 'card', p_amount_minor, 'requested', public.counter_tender_key(p_workspace_id), p_request_id, v_rec.revision, v_me)
   returning * into v_tender;
   v_result := jsonb_build_object('tender_id', v_tender.id, 'part', v_part, 'state', 'requested', 'provider_key', v_tender.provider_key,
                                  'amount_minor', p_amount_minor, 'replayed', false);

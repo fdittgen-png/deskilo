@@ -751,4 +751,151 @@ void main() {
       expect(File('${dir.path}/tests.psv').readAsStringSync(), contains('Tests|failure|'));
     });
   });
+
+  // A queue run scoped to the shards its change touches: a shard the scope
+  // leaves out records `skippedByScope`, valid only where the plan's scope
+  // excludes it, and nothing it did not run may be claimed.
+  group('skipped by scope', () {
+    ShardPlan scoped({bool skipMoney = true, String scope = 'gate,rest'}) =>
+        ShardPlan(
+          candidate: 'abc123',
+          runId: '42',
+          runAttempt: '1',
+          scope: scope,
+          shards: [
+            ShardSpec(id: 'gate', files: _gate),
+            ShardSpec(id: 'money', files: _money, skippedByScope: skipMoney),
+            ShardSpec(id: 'rest', files: _rest),
+          ],
+        );
+
+    ShardEnvelope skippedEnvelope(ShardPlan plan, ShardSpec spec) =>
+        ShardEnvelope(
+          schema: shardSchema,
+          candidate: plan.candidate,
+          runId: plan.runId,
+          runAttempt: plan.runAttempt,
+          shard: spec.id,
+          profile: 'p',
+          sdk: 's',
+          selectionDigest: spec.digest,
+          files: spec.files,
+          exitCode: 0,
+          completed: true,
+          emptySelection: false,
+          streamSha256: null,
+          lcovSha256: null,
+          skippedByScope: true,
+        );
+
+    ShardResult readSkipped(ShardPlan plan, ShardSpec spec, {String? stream}) =>
+        readShard(
+          plan: plan,
+          expected: spec,
+          envelope: skippedEnvelope(plan, spec),
+          stream: stream,
+          lcov: null,
+        );
+
+    test('a shard the scope excludes, recorded as skipped, merges green and '
+        'the report line says so', () {
+      final plan = scoped();
+      expect(plan.problems(), isEmpty);
+      final money = plan.shards[1];
+      final results = {
+        'gate': _read(plan, plan.shards[0]),
+        'money': readSkipped(plan, money),
+        'rest': _read(plan, plan.shards[2]),
+      };
+      expect(results['money']!.violations, isEmpty);
+      expect(results['money']!.ok, isTrue);
+      final merged = mergeValidatedShards(plan, results);
+      expect(merged.run.violations, isEmpty);
+      expect(merged.exitCode, 0);
+      expect(merged.run.suites.keys.toSet(), {..._gate, ..._rest});
+      expect(suiteRow(merged.run, exitCode: merged.exitCode).outcome, 'success');
+      expect(merged.summary, contains('money: skipped by scope'));
+    });
+
+    test('a skipped envelope where the scope INCLUDES the shard is a '
+        'violation: a scope can never hide a promised shard', () {
+      final plan = scoped(skipMoney: false, scope: 'full');
+      final r = readSkipped(plan, plan.shards[1]);
+      expect(r.violations, contains(contains('includes this shard')));
+      expect(r.ok, isFalse);
+    });
+
+    test('a run claimed where the scope excludes the shard is a violation', () {
+      final plan = scoped();
+      final money = plan.shards[1];
+      final r = _read(plan, money);
+      expect(r.violations, contains(contains('excludes this shard')));
+    });
+
+    test('a shard the scope excludes still has to leave its envelope', () {
+      final plan = scoped();
+      final r = _read(plan, plan.shards[1], withEnvelope: false);
+      expect(r.violations, contains(contains('no envelope')));
+    });
+
+    test('a skipped shard that produced a stream is a violation', () {
+      final plan = scoped();
+      final money = plan.shards[1];
+      final r = readSkipped(plan, money, stream: _stream(money.files));
+      expect(r.violations, contains(contains('produced a test stream')));
+    });
+
+    test('a skipped envelope for another candidate is still refused', () {
+      final plan = scoped();
+      final money = plan.shards[1];
+      final e = skippedEnvelope(plan, money);
+      final other = ShardEnvelope.fromJson({
+        ...e.toJson(),
+        'candidate': 'other',
+      });
+      final r = readShard(
+        plan: plan,
+        expected: money,
+        envelope: other,
+        stream: null,
+        lcov: null,
+      );
+      expect(r.violations, contains(contains('the plan is for abc123')));
+    });
+
+    test('a plan that skips a shard in a full run is not a plan', () {
+      expect(
+        scoped(scope: 'full').problems(),
+        contains('shard money is skipped by scope in a full run'),
+      );
+    });
+
+    test('scope and skippedByScope survive the JSON of plan and envelope', () {
+      final plan = ShardPlan.fromJson(scoped().toJson());
+      expect(plan.scope, 'gate,rest');
+      expect(plan.shards.map((s) => s.skippedByScope), [false, true, false]);
+      final e = ShardEnvelope.fromJson(
+        skippedEnvelope(plan, plan.shards[1]).toJson(),
+      );
+      expect(e.skippedByScope, isTrue);
+    });
+
+    test('the rows of a discipline whose tests all sat in a skipped shard say '
+        'not_in_scope; on a full run the same silence is red', () {
+      final manifest = parseManifest(
+        'Money rules|code|tests||test/features/money/|money\n'
+        'Lints|code|tests||test/lint/|lints\n',
+      );
+      final run = readRun(_stream(_gate));
+      final scopedRows = deriveRows(
+        manifest,
+        run,
+        job: 'code',
+        notInScope: _money.toSet(),
+      );
+      expect(scopedRows.map((r) => r.outcome), ['not_in_scope', 'success']);
+      final fullRows = deriveRows(manifest, run, job: 'code');
+      expect(fullRows.first.outcome, 'failure');
+    });
+  });
 }

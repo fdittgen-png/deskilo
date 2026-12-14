@@ -13,17 +13,20 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
-import '../../../core/ui/open_modal.dart';
 import '../domain/escpos_receipt.dart';
 import '../domain/receipt_sender.dart';
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
 import '../providers/till_printer_providers.dart';
 
-Future<void> showTillPrinterDialog(BuildContext context) => showAppDialog<void>(context: context, builder: (_) => const _PrinterDialog());
+Future<void> showTillPrinterDialog(BuildContext context) =>
+    showTask<void>(context, size: TaskSize.standard, builder: (_) => const _PrinterDialog());
 
 class _PrinterDialog extends ConsumerStatefulWidget {
   const _PrinterDialog();
@@ -148,15 +151,13 @@ class _PrinterDialogState extends ConsumerState<_PrinterDialog> {
   Widget _dialog(BuildContext context) {
     final l10n = context.l10n;
     final f = _form;
-    return AlertDialog(
+    return TaskChoice(
       key: const ValueKey('till-printer-dialog'),
-      title: Row(children: [Expanded(child: Text(l10n.tillPrinterTitle)), HelpDot(l10n.tillPrinterTitle, anchor: MoneyHelpAnchor.moneyTillPrinter)]),
-      content: SizedBox(
-        width: 420,
-        child: !f.loaded
+      title: l10n.tillPrinterTitle,
+      help: HelpDot(l10n.tillPrinterTitle, anchor: MoneyHelpAnchor.moneyTillPrinter),
+      content: !f.loaded
             ? const LoadingView()
-            : SingleChildScrollView(
-                child: Column(
+            : Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -197,10 +198,9 @@ class _PrinterDialogState extends ConsumerState<_PrinterDialog> {
                       ],
                       onChanged: (v) => f.change(mode: v),
                     ),
-                    SwitchListTile(
+                    AppSwitchRow(
                       key: const ValueKey('till-printer-drawer'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.tillPrinterDrawer),
+                      title: l10n.tillPrinterDrawer,
                       value: f.drawer,
                       onChanged: (v) => f.change(drawer: v),
                     ),
@@ -208,11 +208,9 @@ class _PrinterDialogState extends ConsumerState<_PrinterDialog> {
                     if (f.problem case final problem?) Text(problem, key: const ValueKey('till-printer-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
                   ],
                 ),
-              ),
-      ),
       actions: [
         TextButton(key: const ValueKey('till-printer-test'), onPressed: f.loaded ? _test : null, child: Text(l10n.tillPrinterTest)),
-        TextButton(key: const ValueKey('till-printer-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+        TextButton(key: const ValueKey('till-printer-cancel'), onPressed: () => Navigator.of(context).maybePop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
         FilledButton(key: const ValueKey('till-printer-save'), onPressed: f.loaded ? _save : null, child: Text(MaterialLocalizations.of(context).saveButtonLabel)),
       ],
     );

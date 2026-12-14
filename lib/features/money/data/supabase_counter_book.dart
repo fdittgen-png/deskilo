@@ -100,7 +100,7 @@ class SupabaseCounterBook implements CounterBookPort {
       ids: ids,
       build: (chunk) => _client
           .from('counter_tenders')
-          .select('id, receipt_id, part, kind, amount_minor, state, reconciliation, provider_key, provider_ref')
+          .select('id, receipt_id, part, kind, amount_minor, state, reconciliation, provider_key, provider_ref, cash_given_minor, change_minor')
           .eq('workspace_id', workspaceId)
           .inFilter('receipt_id', chunk)
           .order('id', ascending: true),

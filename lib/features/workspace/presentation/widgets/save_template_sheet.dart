@@ -6,8 +6,9 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/publish_template.dart';
@@ -28,9 +29,9 @@ import 'template_publish_summary.dart';
 Future<void> showSaveTemplateSheet(
     BuildContext context, WidgetRef ref, String workspaceId) async {
   final l10n = context.l10n;
-  final saved = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  final saved = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (_) => _SaveTemplateSheet(workspaceId: workspaceId),
   );
   if (saved == true && context.mounted) {
@@ -115,6 +116,29 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
     if (ok && mounted) Navigator.of(context).pop(true);
   }
 
+  /// Who may see the saved template.
+  Widget _visibilityChips(AppLocalizations l10n) => AppChoiceChips<TemplateVisibility>(
+        key: const ValueKey('save-template-visibility'),
+        choices: [
+          for (final v in [
+            TemplateVisibility.private,
+            TemplateVisibility.shared,
+            TemplateVisibility.public,
+          ])
+            AppChoice(
+              value: v,
+              key: ValueKey('save-template-${v.name}'),
+              label: switch (v) {
+                TemplateVisibility.private => l10n.libraryVisibilityPrivate,
+                TemplateVisibility.shared => l10n.libraryVisibilityShared,
+                _ => l10n.libraryVisibilityPublic,
+              },
+            ),
+        ],
+        selected: _visibility,
+        onSelected: (v) => setState(() => _visibility = v),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -177,25 +201,25 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                       style: theme.textTheme.titleSmall),
                   TemplateProfileLine(chosen: chosen.length, total: groups.length),
                   for (final g in groups)
-                    CheckboxListTile(
+                    AppCheckbox(
                       key: ValueKey('save-template-group-${g.wire}'),
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(templateGroupLabel(l10n, g)),
+                      title: templateGroupLabel(l10n, g),
                       value: chosen.contains(g),
                       onChanged: (on) => setState(() =>
-                          on == true ? chosen.add(g) : chosen.remove(g)),
+                          on ? chosen.add(g) : chosen.remove(g)),
                     ),
-                  if (chosen.contains(TemplateGroup.wording))
-                    CheckboxListTile(
+                  if (chosen.contains(TemplateGroup.wording)) ...[
+                    AppCheckbox(
                       key: const ValueKey('save-template-invitations'),
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(l10n.libraryInvitationTexts),
-                      subtitle: Text(l10n.libraryInvitationTextsHint(InvitationTags.workspaceName)),
+                      title: l10n.libraryInvitationTexts,
                       value: _invitationTexts,
-                      onChanged: (on) => setState(() => _invitationTexts = on == true),
+                      onChanged: (on) => setState(() => _invitationTexts = on),
                     ),
+                    Text(
+                      l10n.libraryInvitationTextsHint(InvitationTags.workspaceName),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
                   if (_wordingRefused)
                     Text(
                       l10n.libraryInvitationTextsRefused,
@@ -230,25 +254,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                 Text(l10n.libraryVisibility,
                     style: theme.textTheme.bodySmall),
                 const SizedBox(height: AppSpacing.xs),
-                Wrap(spacing: AppSpacing.sm, children: [
-                  for (final v in [
-                    TemplateVisibility.private,
-                    TemplateVisibility.shared,
-                    TemplateVisibility.public,
-                  ])
-                    ChoiceChip(
-                      key: ValueKey('save-template-${v.name}'),
-                      label: Text(switch (v) {
-                        TemplateVisibility.private =>
-                          l10n.libraryVisibilityPrivate,
-                        TemplateVisibility.shared =>
-                          l10n.libraryVisibilityShared,
-                        _ => l10n.libraryVisibilityPublic,
-                      }),
-                      selected: _visibility == v,
-                      onSelected: (_) => setState(() => _visibility = v),
-                    ),
-                ]),
+                _visibilityChips(l10n),
                 if (publication != null && chosen.isEmpty) ...[
                   const SizedBox(height: AppSpacing.sm),
                   Text(

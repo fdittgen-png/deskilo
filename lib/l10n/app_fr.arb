@@ -3871,6 +3871,10 @@
   "businessKindDescService": "Toute autre entreprise qui vend ses services.",
   "businessKindDescShop": "Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette.",
   "businessKindDescStudio": "Cours et ateliers : yoga, danse, musique, art.",
+  "businessKindFlagsMoved": "Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
+  },
   "businessKindHidesNeverDeletes": "Désactiver une fonction la masque ; rien n'est supprimé, et la réactiver la montre telle qu'elle était.",
   "businessKindKeepPlaces": "{floors, plural, one{Garder la réservation de places : {floors} étage et ses réservations restent tels quels} other{Garder la réservation de places : les {floors} étages et leurs réservations restent tels quels}}",
   "businessKindMoreTitle": "C’est aussi… (facultatif)",
@@ -4527,11 +4531,16 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
+  "classAddToCalendar": "Ajouter à mon agenda",
   "classAudienceLabel": "Visible pour",
   "classAudienceMembers": "Adhérents uniquement",
   "classAudienceOff": "Masqué",
   "classAudienceRegistered": "Tous les comptes Deskilo",
+  "classBookedTitle": "Votre place est réservée",
+  "classBookedZone": "Heures dans le fuseau horaire de l’établissement ({zone})",
   "classDirectoryEmpty": "Aucun cours à venir.",
+  "classFilterChosen": "{filter} : {value}",
+  "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
@@ -4854,6 +4863,9 @@
   },
   "counterLotsExpired": "Seuls {held} des {asked} demandés sont vendables ici : {expired} de plus ont dépassé leur date. Rien n'a été vendu.",
   "counterLotsShort": "Seuls {held} des {asked} demandés sont ici. Rien n'a été vendu.",
+  "counterPaymentReverse": "Annuler ce paiement",
+  "counterPaymentReverseConfirm": "Annuler le paiement {number} ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.",
+  "counterPaymentReversed": "Paiement annulé : ticket {number}",
   "counterSaleAnswerRefHint": "Telle qu'imprimée sur le journal ou le ticket du terminal (facultatif).",
   "counterSaleAnswerRefLabel": "Référence de transaction du terminal",
   "counterSaleAtMost": "Au plus {left}.",
@@ -5519,6 +5531,74 @@
   "demoExampleStudio": "Planifier les cours de la semaine",
   "demoExampleStudioWho": "En tant que propriétaire d'un studio",
   "demoExamplesTitle": "Ou commencez par un exemple",
+  "demoNameBakeryCounter": "Comptoir boulangerie",
+  "@demoNameBakeryCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBoardroom": "Salle de réunion",
+  "@demoNameBoardroom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBottleDeposit": "Consigne bouteille",
+  "@demoNameBottleDeposit": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeBeans": "Café en grains",
+  "@demoNameCoffeeBeans": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameFirstFloor": "Premier étage",
+  "@demoNameFirstFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameFrontCounter": "Comptoir",
+  "@demoNameFrontCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGroundFloor": "Rez-de-chaussée",
+  "@demoNameGroundFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameInstallationCable": "Câble d’installation",
+  "@demoNameInstallationCable": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameMainRoom": "Salle principale",
+  "@demoNameMainRoom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMarketStall": "Stand du marché",
+  "@demoNameMarketStall": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMugs": "Tasses",
+  "@demoNameMugs": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameOatMilk": "Lait d’avoine",
+  "@demoNameOatMilk": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameParking": "Places de stationnement",
+  "@demoNameParking": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameSyrup": "Sirop",
+  "@demoNameSyrup": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "Carte 10 cours",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Cours d'essai",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameWindowDesk": "Bureau côté fenêtre",
+  "@demoNameWindowDesk": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
   "demoNewVersion": "Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.",
   "demoOrganisationBody": "Cette démo est une organisation : {organisation}, avec des maisons dans {countries, plural, one{{countries} pays} other{{countries} pays}} et {currencies, plural, one{{currencies} devise} other{{currencies} devises}}. Chaque maison garde les règles de son pays et sa propre devise ; rien n’est additionné entre elles.",
   "@demoOrganisationBody": {
@@ -5982,7 +6062,7 @@
   "devicePairingTitle": "Appareils",
   "devicePairingType": "Saisir le code",
   "devicePairingTypeHelper": "Les 10 caractères à côté du code QR du terminal, par exemple 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il ne peut joindre votre entreprise que par un ordinateur, via son câble USB. Relier un terminal de cette façon n'est pas encore possible : ce terminal ne peut donc pas être ajouté pour l'instant.",
+  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.",
   "devicePairingWithdraw": "Retirer le code",
   "devicePairingWrongFingerprint": "L'empreinte ne correspond pas à cet appareil.",
   "devicesColBoard": "Carte",
@@ -6747,8 +6827,12 @@
   "editorOfficeNameNumbered": "Bureau {number}",
   "editorOfficeProperties": "Bureau",
   "editorOpenTooltip": "Modifier l'espace",
+  "editorOrientationDown": "Tournée vers le bas du plan",
   "editorOrientationHint": "Le sens dans lequel la chaise est tournée sur le plan.",
   "editorOrientationLabel": "Sens d'assise",
+  "editorOrientationLeft": "Tournée vers la gauche du plan",
+  "editorOrientationRight": "Tournée vers la droite du plan",
+  "editorOrientationUp": "Tournée vers le haut du plan",
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
@@ -19250,11 +19334,17 @@
   "refusalCounterDayOpen": "La journée de cette caisse est déjà clôturée : elle sera ouverte à nouveau demain.",
   "refusalCounterEssentials": "Il manque quelque chose à ce ticket ou ce n'est pas acceptable : rien n'a été numéroté et rien n'a été encaissé.",
   "refusalCounterGoods": "Les marchandises ne peuvent pas être vendues ou reprises ici : le registre des marchandises est désactivé, ou il n'y a pas de lieu d'où les prendre ou où les remettre.",
+  "refusalCounterInvoiceAboveDue": "Le montant dépasse ce qui reste dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceClosed": "Cette facture est annulée ou réglée par une autre facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
+  "refusalCounterInvoiceNothingDue": "Plus rien n'est dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
   "refusalCounterNotOpen": "Ce ticket n'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.",
   "refusalCounterOfflineConflict": "Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.",
   "@refusalCounterOfflineConflict": {
     "description": "#4373 refusal"
   },
+  "refusalCounterPaymentNotReversible": "Ce paiement ne peut pas être annulé ici : ce n'est pas le paiement d'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n'a été remboursé.",
   "refusalCounterTenderState": "Cette autorisation par carte est encore ouverte, inconnue ou déjà réglée : interrogez le prestataire au lieu de redemander.",
   "refusalCounterTenders": "Les règlements ne soldent pas exactement cette vente, ou l'un d'eux n'est pas pris en charge ici.",
   "refusalCounterTill": "La caisse n'est pas prête pour cela : ouvrez-la d'abord, ou elle est déjà ouverte ou fermée.",
@@ -20322,6 +20412,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
+  "reportFieldMeaningReceiptSeller": "Qui a fait la vente, précédé de son libellé",
   "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -27301,6 +27392,7 @@
   "taskGuideOptional": "Le lecteur peut la passer",
   "taskGuideRecovery": "En cas de refus : choisissez une autre place, un autre jour ou une autre période, puis confirmez à nouveau.",
   "taskGuideSave": "Enregistrer le guide",
+  "taskGuideTextLabel": "Texte",
   "taskGuideTitle": "Brouillon de guide",
   "taskGuideWaitsFor": "Attend : {outcomes}",
   "taskOutputBusy": "Ce fichier est déjà en cours de création.",
@@ -27392,6 +27484,7 @@
   "taskRecorderNoOutcome": "Aucune réponse enregistrée",
   "taskRecorderNoRecordings": "Aucun enregistrement sur cet appareil.",
   "taskRecorderNoteHint": "Vos propres mots, gardés tels que vous les écrivez",
+  "taskRecorderNoteLabel": "Remarque",
   "taskRecorderOpenRecorder": "Ouvrir l'enregistreur de tâches",
   "taskRecorderOutcomeCancelled": "Annulée",
   "taskRecorderOutcomeCheckedIn": "Arrivée enregistrée",
@@ -28834,8 +28927,22 @@
   "tillOpExportFiscal": "export des données fiscales",
   "tillOpIssueReceipt": "émission d'un ticket",
   "tillOpReconcileTender": "rapprochement d'un paiement par carte",
+  "tillOpSettleInvoice": "encaissement d'une facture",
   "tillOpSignFiscal": "signature d'un ticket fiscal",
   "tillPayCash": "Encaisser en espèces",
+  "tillPayInvoiceAboveDue": "C'est plus que ce qui reste dû ({due}).",
+  "tillPayInvoiceAmountBad": "Saisissez le montant payé.",
+  "tillPayInvoiceAmountHelper": "Au plus ce qui reste dû ; le reste reste dû.",
+  "tillPayInvoiceChoose": "Choisissez la facture.",
+  "tillPayInvoiceDone": "Ticket {number}. Reste dû : {due}.",
+  "tillPayInvoiceIntro": "Le client paie une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé, le reste reste dû.",
+  "tillPayInvoiceNone": "Aucune facture n'est encore due.",
+  "tillPayInvoiceOpen": "Payer une facture",
+  "tillPayInvoicePaid": "Ticket {number}. La facture est payée.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} dû",
+  "tillPayInvoiceStart": "Encaisser",
+  "tillPayInvoiceTender": "Payé par",
+  "tillPayInvoiceWaits": "Ticket {number}. Le paiement attend sa validation.",
   "tillPieceTwice": "La pièce {code} est déjà dans le panier.",
   "@tillPieceTwice": {
     "description": "#4436 the till: a piece scanned a second time into the same basket",
@@ -28982,6 +29089,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Rendu : {amount}",
   "tillReceiptCopy": "DUPLICATA {copy} — pas un nouveau ticket",
   "tillReceiptCorrects": "Corrige le ticket {number}",
   "tillReceiptCustomer": "Client : {name}",
@@ -28989,7 +29097,9 @@
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
   "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
+  "tillReceiptPaidLine": "{tender} : {amount}",
   "tillReceiptPrintNote": "Aucune imprimante de tickets n'est reliée à l'application : imprimez depuis le menu de partage.",
+  "tillReceiptSeller": "Servi par : {name}",
   "tillReceiptShare": "Partager le ticket",
   "tillReceiptShow": "Afficher le ticket",
   "tillReceiptTax": "dont taxe",

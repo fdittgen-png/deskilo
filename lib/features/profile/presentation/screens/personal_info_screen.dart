@@ -16,6 +16,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_field.dart';
 import '../../../workspace/presentation/widgets/workspace_fields_section.dart';
 import '../../../workspace/providers/workspace_fields_providers.dart';
@@ -149,7 +150,7 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
         ),
       ),
       body: profile.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const LoadingView(),
         error: (e, _) => ReadFailureBanner(
           error: e,
           onRetry: () => ref.invalidate(myProfileProvider),
@@ -161,28 +162,23 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
           }
           return SingleChildScrollView(
           padding: AppSpacing.gutterAll,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: PersonalInfoForm(
-                initial: p?.identity ?? PersonalInfo.empty,
-                workspaceCountry: workspaceCountry,
-                saving: _saving,
-                onSave: _save,
-                extraSection: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BirthdayField(
-                      key: const ValueKey('personal-info-birthday-field'),
-                      value: _birthday,
-                      today: ref.read(clockProvider).now(),
-                      enabled: !_saving,
-                      onChanged: (d) => setState(() => _birthday = d),
-                    ),
-                    ?_questions(),
-                  ],
+          child: PersonalInfoForm(
+            initial: p?.identity ?? PersonalInfo.empty,
+            workspaceCountry: workspaceCountry,
+            saving: _saving,
+            onSave: _save,
+            extraSection: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BirthdayField(
+                  key: const ValueKey('personal-info-birthday-field'),
+                  value: _birthday,
+                  today: ref.read(clockProvider).now(),
+                  enabled: !_saving,
+                  onChanged: (d) => setState(() => _birthday = d),
                 ),
-              ),
+                ?_questions(),
+              ],
             ),
           ),
         );

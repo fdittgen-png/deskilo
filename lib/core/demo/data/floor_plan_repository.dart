@@ -12,6 +12,8 @@ import 'package:deskilo/features/plan/domain/seat_context.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException;
 
+import '../demo_names.dart';
+
 /// In-memory [FloorPlanRepository] (fakes over mocks).
 class FakeFloorPlanRepository implements FloorPlanRepository {
   @override
@@ -30,7 +32,7 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
     final level = Level(
       id: _id('level'),
       workspaceId: workspaceId,
-      name: 'Ground floor',
+      name: DemoNames.of(DemoName.groundFloor), // #4819
       sortOrder: 0,
     );
     levels.add(level);
@@ -38,7 +40,7 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
       id: _id('office'),
       workspaceId: workspaceId,
       levelId: level.id,
-      name: 'Main room',
+      name: DemoNames.of(DemoName.mainRoom), // #4819
       color: 0,
       bookableAsWhole: false,
       rect: const GridRect(x: 0, y: 0, w: 30, h: 20),
@@ -48,7 +50,7 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
       id: _id('desk'),
       workspaceId: workspaceId,
       officeId: office.id,
-      name: 'Window desk',
+      name: DemoNames.of(DemoName.windowDesk), // #4819
       rect: const GridRect(x: 2, y: 2, w: 12, h: 4),
     );
     desks.add(desk);

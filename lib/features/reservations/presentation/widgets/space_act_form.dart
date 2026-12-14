@@ -350,7 +350,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                 ),
               ],
             ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             bookingRangeText(context, appFormatOf(context), l10n, _start, _end),
             key: ValueKey('$prefix-period-range'),
@@ -386,7 +386,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                 ],
               ),
             ),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSpacing.xs),
           // The rule behind the numbers — settings transparency.
           Text(
             _basisLine(l10n, timeLabel),

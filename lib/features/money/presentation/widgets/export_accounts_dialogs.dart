@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_export_profile.dart';
 
@@ -36,63 +39,52 @@ Future<FecAccounts?> showFecAccountsDialog(
   final bank = TextEditingController(text: initial.bank);
   final vat = TextEditingController(text: initial.vat);
   final expenses = TextEditingController(text: initial.expenses);
-  return showAppDialog<FecAccounts>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.fecAccountsTitle),
-      content: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+  return showTask<FecAccounts>(
+    context,
+    size: TaskSize.standard,
+    builder: (context) => TaskChoice(
+      title: l10n.fecAccountsTitle,
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(
             l10n.fecAccountsIntro,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('fec-account-customers'),
             controller: customers,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountCustomers,
-            ),
+            label: l10n.fecAccountCustomers,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('fec-account-revenue'),
             controller: revenue,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountRevenue,
-            ),
+            label: l10n.fecAccountRevenue,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('fec-account-vat'),
             controller: vat,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountVat,
-            ),
+            label: l10n.fecAccountVat,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('fec-account-bank'),
             controller: bank,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.bookRoleBank,
-            ),
+            label: l10n.bookRoleBank,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('fec-account-expenses'),
             controller: expenses,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountExpenses,
-            ),
+            label: l10n.fecAccountExpenses,
           ),
         ]),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('export-accounts-dialogs-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(
@@ -231,19 +223,19 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
     TextEditingController controller,
     String label, {
     TextInputType keyboardType = TextInputType.number,
-  }) => TextField(
+  }) => AppTextField(
     key: ValueKey(key),
     controller: controller,
     keyboardType: keyboardType,
-    decoration: InputDecoration(labelText: label),
+    label: label,
   );
 
-  return showAppDialog<DatevExportSettings>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.datevAccountsTitle),
-      content: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+  return showTask<DatevExportSettings>(
+    context,
+    size: TaskSize.standard,
+    builder: (context) => TaskChoice(
+      title: l10n.datevAccountsTitle,
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(
             l10n.datevAccountsIntro,
             style: Theme.of(context).textTheme.bodySmall,
@@ -268,10 +260,9 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
               keyboardType: TextInputType.text),
           ValueListenableBuilder<bool>(
             valueListenable: links,
-            builder: (context, on, _) => SwitchListTile(
+            builder: (context, on, _) => AppSwitchRow(
               key: const ValueKey('datev-voucher-links'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.datevVoucherLinks),
+              title: l10n.datevVoucherLinks,
               value: on,
               onChanged: (value) => links.value = value,
             ),
@@ -279,21 +270,19 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
           if (mayKeep)
             ValueListenableBuilder<bool>(
               valueListenable: keep,
-              builder: (context, on, _) => SwitchListTile(
+              builder: (context, on, _) => AppSwitchRow(
                 key: const ValueKey('datev-keep-profile'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.datevKeepProfile),
-                subtitle: Text(l10n.datevKeepProfileHint),
+                title: l10n.datevKeepProfile,
+                subtitle: l10n.datevKeepProfileHint,
                 value: on,
                 onChanged: (value) => keep.value = value,
               ),
             ),
         ]),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('export-accounts-dialogs-cancel-2'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(
@@ -338,54 +327,45 @@ Future<SageAccounts?> showSageAccountsDialog(
   final bank = TextEditingController(text: initial.bank);
   final taxCode = TextEditingController(text: initial.taxCode);
 
-  return showAppDialog<SageAccounts>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.sageAccountsTitle),
-      content: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+  return showTask<SageAccounts>(
+    context,
+    size: TaskSize.standard,
+    builder: (context) => TaskChoice(
+      title: l10n.sageAccountsTitle,
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(
             l10n.sageAccountsIntro,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('sage-account-debtors'),
             controller: debtors,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountCustomers,
-            ),
+            label: l10n.fecAccountCustomers,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('sage-account-sales'),
             controller: sales,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.fecAccountRevenue,
-            ),
+            label: l10n.fecAccountRevenue,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('sage-account-bank'),
             controller: bank,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.bookRoleBank,
-            ),
+            label: l10n.bookRoleBank,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('sage-tax-code'),
             controller: taxCode,
-            decoration: InputDecoration(
-              labelText: l10n.sageTaxCode,
-            ),
+            label: l10n.sageTaxCode,
           ),
         ]),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('export-accounts-dialogs-cancel-3'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(
@@ -430,19 +410,19 @@ Future<SafTLedgerChoice?> showSafTLedgerDialog(
   final vat = TextEditingController(text: initial.vat);
 
   Widget field(String key, TextEditingController controller, String label) =>
-      TextField(
+      AppTextField(
         key: ValueKey(key),
         controller: controller,
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(labelText: label),
+        label: label,
       );
 
-  return showAppDialog<SafTLedgerChoice>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.saftLedgerTitle),
-      content: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+  return showTask<SafTLedgerChoice>(
+    context,
+    size: TaskSize.standard,
+    builder: (context) => TaskChoice(
+      title: l10n.saftLedgerTitle,
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(
             l10n.saftLedgerIntro,
             style: Theme.of(context).textTheme.bodySmall,
@@ -455,11 +435,10 @@ Future<SafTLedgerChoice?> showSafTLedgerDialog(
           field('saft-account-vat', vat, l10n.fecAccountVat),
           field('saft-account-bank', bank, l10n.bookRoleBank),
         ]),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('export-accounts-dialogs-cancel-4'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         TextButton(

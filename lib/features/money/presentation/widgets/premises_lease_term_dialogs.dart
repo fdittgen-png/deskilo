@@ -9,8 +9,10 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
@@ -29,8 +31,9 @@ Future<bool?> showLeaseTermDialog(
   BuildContext context,
   String workspaceId,
   PremisesLease lease,
-) => showAppDialog<bool>(
-  context: context,
+) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _TermDialog(workspaceId: workspaceId, lease: lease),
 );
 
@@ -125,10 +128,9 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final now = ref.read(clockProvider).now();
-    return AlertDialog(
-      title: Text(l10n.leaseTermTitle),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l10n.leaseTermTitle,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -136,18 +138,15 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
               l10n.leaseTermHint,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            DropdownButtonFormField<LeaseTermKind>(
+            AppDropdownField<LeaseTermKind>(
               key: const ValueKey('term-kind'),
-              initialValue: _kind,
-              decoration: InputDecoration(labelText: l10n.leaseTermKind),
-              items: [
-                for (final k in LeaseTermKind.values)
-                  DropdownMenuItem(
-                    value: k,
-                    child: Text(leaseTermKindLabel(l10n, k)),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _kind = v ?? _kind),
+              value: _kind,
+              label: l10n.leaseTermKind,
+              items: [for (final k in LeaseTermKind.values) (k, leaseTermKindLabel(l10n, k))],
+              onChanged: (v) => setState(() {
+                TaskSession.maybeOf(context)?.markChanged();
+                _kind = v ?? _kind;
+              }),
             ),
             if (_kind == LeaseTermKind.other)
               AppTextField(
@@ -164,20 +163,20 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
                 decimal: true,
               ),
             ),
-            DropdownButtonFormField<int>(
+            AppDropdownField<int>(
               key: const ValueKey('term-every'),
-              initialValue: _every,
-              decoration: InputDecoration(labelText: l10n.leaseTermEvery),
+              value: _every,
+              label: l10n.leaseTermEvery,
               items: [
-                DropdownMenuItem(value: 1, child: Text(l10n.leaseEveryMonth)),
-                DropdownMenuItem(value: 3, child: Text(l10n.leaseEveryQuarter)),
-                DropdownMenuItem(
-                  value: 6,
-                  child: Text(l10n.leaseEveryHalfYear),
-                ),
-                DropdownMenuItem(value: 12, child: Text(l10n.leaseEveryYear)),
+                (1, l10n.leaseEveryMonth),
+                (3, l10n.leaseEveryQuarter),
+                (6, l10n.leaseEveryHalfYear),
+                (12, l10n.leaseEveryYear),
               ],
-              onChanged: (v) => setState(() => _every = v ?? _every),
+              onChanged: (v) => setState(() {
+                TaskSession.maybeOf(context)?.markChanged();
+                _every = v ?? _every;
+              }),
             ),
             const SizedBox(height: AppSpacing.sm),
             LeaseDateButton(
@@ -199,11 +198,10 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
               ),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('term-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(material.cancelButtonLabel),
         ),
         FilledButton(

@@ -14,13 +14,13 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../domain/counter_till.dart';
 import 'counter_readiness_panel.dart';
 import 'till_counter.dart' show TillScanReader;
 import 'till_gates.dart';
+import 'till_invoice_payment_task.dart';
 
 export 'till_counter.dart' show TillScanReader;
 
@@ -42,8 +42,8 @@ class TillScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final workspaceId = this.workspaceId;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(context.l10n.tillTitle),
+      appBar: pageBar(context,
+        title: context.l10n.tillTitle,
         actions: [
           // #4185 -- the receipts the till made: share, correct, give back, take back, settle a card
           IconButton(
@@ -52,6 +52,8 @@ class TillScreen extends ConsumerWidget {
             icon: const Icon(Icons.receipt_long_outlined),
             onPressed: () => context.push(Routes.tillReceipts),
           ),
+          // #4970 -- a customer pays an invoice already issued
+          if (workspaceId != null) TillPayInvoiceAction(workspaceId: workspaceId, currency: currency),
           if (workspaceId != null)
             IconButton(
               key: const ValueKey('till-readiness'),

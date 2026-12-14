@@ -7,6 +7,7 @@
 // Saturday.
 import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
+import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
@@ -140,12 +141,13 @@ Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.
-const demoSessionProducts = <String, List<SessionProduct>>{
+/// #4819 -- built when read: the pass and the trial are named in the Demo's language.
+Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<SessionProduct>>{
   'ws-1': [
     SessionProduct(
       id: 'demo-product-ten',
       kind: SessionProductKind.sessionPass,
-      name: 'Carte 10 cours',
+      name: DemoNames.of(DemoName.tenClassCard),
       sessions: 10,
       validityDays: 180,
       priceMinor: 12000,
@@ -155,14 +157,14 @@ const demoSessionProducts = <String, List<SessionProduct>>{
     SessionProduct(
       id: 'demo-product-trial',
       kind: SessionProductKind.trial,
-      name: "Cours d'essai",
+      name: DemoNames.of(DemoName.trialClass),
       sessions: 1,
       validityDays: 30,
       priceMinor: 1500,
       currency: 'EUR',
       catalogueItemId: demoStudioPassTrialId,
     ),
-    SessionProduct(
+    const SessionProduct(
       id: 'demo-product-membership',
       kind: SessionProductKind.membership,
       name: 'Deux cours par semaine',
@@ -171,7 +173,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       priceMinor: 5900,
       currency: 'EUR',
     ),
-    SessionProduct(
+    const SessionProduct(
       id: 'demo-product-five-old',
       kind: SessionProductKind.sessionPass,
       name: 'Carte 5 cours',
@@ -262,7 +264,7 @@ SessionHoldings demoSessionHoldings(DateTime today) {
       HeldEntitlement(
         id: 'demo-held-ten',
         kind: SessionProductKind.sessionPass,
-        name: 'Carte 10 cours',
+        name: DemoNames.of(DemoName.tenClassCard),
         state: HeldState.active,
         validFrom: day(-30),
         validUntil: day(157),
@@ -285,7 +287,7 @@ SessionHoldings demoSessionHoldings(DateTime today) {
       HeldEntitlement(
         id: 'demo-held-trial',
         kind: SessionProductKind.trial,
-        name: "Cours d'essai",
+        name: DemoNames.of(DemoName.trialClass),
         state: HeldState.active,
         validFrom: day(-75),
         validUntil: day(-45),

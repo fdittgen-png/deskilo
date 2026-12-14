@@ -8,5 +8,10 @@
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
   "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
   "classRequiresPass": "Gültiger Pass erforderlich",
-  "classAudienceLabel": "Sichtbar für"
+  "classAudienceLabel": "Sichtbar für",
+  "classFilterChosen": "{filter}: {value}",
+  "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
+  "classBookedTitle": "Ihr Platz ist gebucht",
+  "classBookedZone": "Zeiten in der Zeitzone des Betriebs ({zone})",
+  "classAddToCalendar": "Zu meinem Kalender hinzufügen"
 }

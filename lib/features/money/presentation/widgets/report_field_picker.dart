@@ -173,6 +173,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.receiptFooter: (l) => l.reportFieldMeaningReceiptFooter,
   ReportPlaceholder.receiptNote: (l) => l.reportFieldMeaningReceiptNote,
   ReportPlaceholder.receiptCustomer: (l) => l.reportFieldMeaningReceiptCustomer,
+  ReportPlaceholder.receiptSeller: (l) => l.reportFieldMeaningReceiptSeller,
   ReportPlaceholder.receiptTaxSplit: (l) => l.reportFieldMeaningReceiptTaxSplit,
 };
 
