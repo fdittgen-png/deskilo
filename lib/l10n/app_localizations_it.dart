@@ -1321,6 +1321,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get applicationsTitle => 'Richieste di accesso';
 
   @override
+  String get appointmentAnyone => 'Chiunque';
+
+  @override
+  String get appointmentBooked => 'Il Suo appuntamento è prenotato.';
+
+  @override
+  String get appointmentConfirm => 'Prenota';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Prenota $service il $when';
+  }
+
+  @override
+  String get appointmentDay => 'Giorno';
+
+  @override
+  String get appointmentNextTimes => 'Orari liberi successivi';
+
+  @override
+  String get appointmentNoServices =>
+      'Qui non si prenota ancora nulla come appuntamento.';
+
+  @override
+  String get appointmentNoTimes =>
+      'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
+
+  @override
+  String get appointmentPractitioner => 'Con chi';
+
+  @override
+  String get appointmentService => 'Cosa';
+
+  @override
+  String get appointmentTime => 'Orari liberi';
+
+  @override
+  String get appointmentTitle => 'Prenota un appuntamento';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'La documentazione delle procedure di questo archivio svizzero indica che ogni download è registrato nel registro delle esportazioni, e questo spazio non ne tiene: attivi prima i periodi contabili o i sistemi contabili.';
 
@@ -15490,6 +15530,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogo dei servizi e registrazione dei consumi.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Una persona prenota un appuntamento: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi, calcolati dagli orari del professionista meno ciò che è già prenotato, con il tempo tenuto libero prima e dopo. Se due persone chiedono lo stesso orario, una lo ottiene e all’altra vengono proposti gli orari liberi successivi.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Appuntamenti';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34895,6 +34942,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un appuntamento non va nell\'orario: si prende nel tempo libero del professionista.';
 
   @override
+  String get refusalSessionAppointmentTaken =>
+      'Questo orario non è più libero. Scelga uno degli orari liberi successivi.';
+
+  @override
   String get refusalSessionBookedChangeWaits =>
       'Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.';
 
@@ -38280,6 +38331,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get servicesActive => 'Attivo';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minuti tra gli orari liberi (vuoto: quelli dell’attività)';
+
+  @override
+  String get servicesAppointmentTimes => 'Tempi dell’appuntamento';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minuti tenuti liberi: da 0 a $max. Tra gli orari liberi: da $minStep a $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minuti tenuti liberi dopo (vuoto: quelli dell’attività)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minuti tenuti liberi prima (vuoto: quelli dell’attività)';
+
+  @override
   String get servicesCategory => 'Categoria';
 
   @override
@@ -40021,6 +40096,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Giorni in cui un invito personale può essere utilizzato dopo la creazione. Gli inviti già inviati mantengono la loro data. Può solo essere accorciata.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'I minuti tra due orari liberi offerti: 15 offre 9:00, 9:15, 9:30. Un servizio può fissare il proprio.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Quanti minuti dopo una sessione si chiudono le presenze: chi non è venuto risulta assente.';
 
@@ -40595,6 +40682,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validità di un invito';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Appuntamenti: tempo tenuto libero dopo';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Appuntamenti: tempo tenuto libero prima';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Appuntamenti: intervallo tra gli orari liberi';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>

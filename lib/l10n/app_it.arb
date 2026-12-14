@@ -628,6 +628,18 @@
   "@applicationsTitle": {
     "description": "Workspace admission history and discussion (#1791)"
   },
+  "appointmentAnyone": "Chiunque",
+  "appointmentBooked": "Il Suo appuntamento è prenotato.",
+  "appointmentConfirm": "Prenota",
+  "appointmentConfirmAt": "Prenota {service} il {when}",
+  "appointmentDay": "Giorno",
+  "appointmentNextTimes": "Orari liberi successivi",
+  "appointmentNoServices": "Qui non si prenota ancora nulla come appuntamento.",
+  "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
+  "appointmentPractitioner": "Con chi",
+  "appointmentService": "Cosa",
+  "appointmentTime": "Orari liberi",
+  "appointmentTitle": "Prenota un appuntamento",
   "archiveSwissNeedsExportLog": "La documentazione delle procedure di questo archivio svizzero indica che ogni download è registrato nel registro delle esportazioni, e questo spazio non ne tiene: attivi prima i periodi contabili o i sistemi contabili.",
   "assignPaymentAction": "Assegna alle fatture",
   "assignPaymentActionFor": "Assegna {amount} alle fatture",
@@ -9031,6 +9043,8 @@
   },
   "featureServices": "Servizi",
   "featureServicesDesc": "Catalogo dei servizi e registrazione dei consumi.",
+  "featureSessionAppointmentsDesc": "Una persona prenota un appuntamento: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi, calcolati dagli orari del professionista meno ciò che è già prenotato, con il tempo tenuto libero prima e dopo. Se due persone chiedono lo stesso orario, una lo ottiene e all’altra vengono proposti gli orari liberi successivi.",
+  "featureSessionAppointmentsTitle": "Appuntamenti",
   "featureSessionNoticesDesc": "Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria.",
   "featureSessionNoticesTitle": "Avvisi di sessione",
   "featureSessionPassesDesc": "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date.",
@@ -19421,6 +19435,7 @@
   "refusalSessionAlreadyCopied": "Questa lezione è già stata copiata in quel giorno.",
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
+  "refusalSessionAppointmentTaken": "Questo orario non è più libero. Scelga uno degli orari liberi successivi.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
   "refusalSessionBookedMoveRemoved": "Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.",
   "refusalSessionBookedUnknown": "Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.",
@@ -22064,6 +22079,11 @@
   },
   "serviceStockCount": "{count} in scorta",
   "servicesActive": "Attivo",
+  "servicesAppointmentStep": "Minuti tra gli orari liberi (vuoto: quelli dell’attività)",
+  "servicesAppointmentTimes": "Tempi dell’appuntamento",
+  "servicesAppointmentTimesRange": "Minuti tenuti liberi: da 0 a {max}. Tra gli orari liberi: da {minStep} a {maxStep}.",
+  "servicesBufferAfter": "Minuti tenuti liberi dopo (vuoto: quelli dell’attività)",
+  "servicesBufferBefore": "Minuti tenuti liberi prima (vuoto: quelli dell’attività)",
   "servicesCategory": "Categoria",
   "servicesCategoryNone": "Nessuna categoria",
   "@servicesCategoryNone": {
@@ -22959,6 +22979,9 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAppointmentBufferAfterMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.",
+  "settingHintSessionsAppointmentBufferBeforeMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.",
+  "settingHintSessionsAppointmentStepMinutes": "I minuti tra due orari liberi offerti: 15 offre 9:00, 9:15, 9:30. Un servizio può fissare il proprio.",
   "settingHintSessionsAttendanceCloseMinutes": "Quanti minuti dopo una sessione si chiudono le presenze: chi non è venuto risulta assente.",
   "settingHintSessionsBookingClosesMinutes": "Quanti minuti prima di una lezione si chiudono le prenotazioni. 0 le lascia aperte fino all'inizio.",
   "@settingHintSessionsBookingClosesMinutes": {
@@ -23290,6 +23313,9 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAppointmentBufferAfterMinutes": "Appuntamenti: tempo tenuto libero dopo",
+  "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appuntamenti: tempo tenuto libero prima",
+  "settingLabelSessionsAppointmentStepMinutes": "Appuntamenti: intervallo tra gli orari liberi",
   "settingLabelSessionsAttendanceCloseMinutes": "Lezioni: chiusura delle presenze (minuti dopo)",
   "settingLabelSessionsBookingClosesMinutes": "Lezioni: chiusura prenotazioni (minuti prima)",
   "@settingLabelSessionsBookingClosesMinutes": {

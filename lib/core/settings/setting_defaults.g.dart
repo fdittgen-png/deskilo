@@ -230,6 +230,12 @@ abstract final class SettingDefaults {
   static const int securityBadgeWorkspaceFailureLimit = 50;
   /// `security.invitation_expiry_days`
   static const int securityInvitationExpiryDays = 14;
+  /// `sessions.appointment_buffer_after_minutes`
+  static const int sessionsAppointmentBufferAfterMinutes = 0;
+  /// `sessions.appointment_buffer_before_minutes`
+  static const int sessionsAppointmentBufferBeforeMinutes = 0;
+  /// `sessions.appointment_step_minutes`
+  static const int sessionsAppointmentStepMinutes = 15;
   /// `sessions.attendance_close_minutes`
   static const int sessionsAttendanceCloseMinutes = 30;
   /// `sessions.booking_closes_minutes`

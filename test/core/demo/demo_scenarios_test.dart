@@ -27,6 +27,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -56,6 +57,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
+import 'package:deskilo/core/demo/demo_clock.dart' show demoDateOf;
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_london_space.dart';
@@ -76,7 +78,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoSessionProducts;
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/directory/application/availability_search.dart';
@@ -1747,6 +1749,33 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return told.length == 2 &&
           told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
           after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false';
+    },
+  ),
+  // #3637 — appointments: Bruno books a massage in Léa's first free time of the next working day; Clara, asking for
+  // the same time a moment later, is told it is taken and offered the next free times.
+  WorkspaceFeature.sessionAppointments: _action(
+    _member,
+    'Bruno books a massage with Léa at her first free time of the next working day; Clara, asking for the same time '
+        'a moment later, is told it is taken and offered the next free times',
+    (w) async {
+      final appointments = DemoAppointments(w.f.money, DemoSessionBooking(w.f.money.clock));
+      var day = demoDateOf(w.f.money.clock()).add(const Duration(days: 1));
+      if (day.weekday == DateTime.sunday) day = day.add(const Duration(days: 1));
+      const lea = 'demo-practitioner-lea';
+      final first = (await appointments.freeTimes(demoFirstSpaceId,
+              serviceId: demoStudioMassageId, practitionerId: lea, day: day))
+          .first;
+      final booked = await appointments.book(demoFirstSpaceId,
+          requestId: 'r-bruno', serviceId: demoStudioMassageId, practitionerId: lea, startsAt: first.startsAt,
+          memberId: 'member-2');
+      try {
+        await appointments.book(demoFirstSpaceId,
+            requestId: 'r-clara', serviceId: demoStudioMassageId, practitionerId: lea, startsAt: first.startsAt,
+            memberId: 'member-3');
+        return false;
+      } on PostgrestException catch (e) {
+        return booked.booking.state == SessionBookingState.booked && nextFreeTimesOf(e.details).isNotEmpty;
+      }
     },
   ),
   // #4620 — the main activity first: Ada puts the classes first for the members; the staff keep the calendar first.

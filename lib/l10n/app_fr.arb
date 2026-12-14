@@ -628,6 +628,18 @@
   "@applicationsTitle": {
     "description": "Workspace admission history and discussion (#1791)"
   },
+  "appointmentAnyone": "N’importe qui",
+  "appointmentBooked": "Votre rendez-vous est réservé.",
+  "appointmentConfirm": "Réserver",
+  "appointmentConfirmAt": "Réserver {service} le {when}",
+  "appointmentDay": "Jour",
+  "appointmentNextTimes": "Créneaux libres suivants",
+  "appointmentNoServices": "Rien ne se réserve encore en rendez-vous ici.",
+  "appointmentNoTimes": "Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.",
+  "appointmentPractitioner": "Avec qui",
+  "appointmentService": "Quoi",
+  "appointmentTime": "Créneaux libres",
+  "appointmentTitle": "Prendre rendez-vous",
   "archiveSwissNeedsExportLog": "La documentation des procédures de cette archive suisse indique que chaque téléchargement est inscrit au journal des exports, et cet espace n'en tient pas : activez d'abord les périodes comptables ou les systèmes comptables.",
   "assignPaymentAction": "Affecter aux factures",
   "assignPaymentActionFor": "Affecter {amount} aux factures",
@@ -9031,6 +9043,8 @@
   },
   "featureServices": "Services",
   "featureServicesDesc": "Catalogue de services et suivi des consommations.",
+  "featureSessionAppointmentsDesc": "Une personne prend rendez-vous : une prestation, un praticien ou n’importe lequel, un jour et l’un des créneaux libres, calculés à partir des horaires du praticien moins ce qui est déjà réservé, avec le temps gardé libre avant et après. Si deux personnes demandent le même créneau, l’une l’obtient et l’autre se voit proposer les créneaux libres suivants.",
+  "featureSessionAppointmentsTitle": "Rendez-vous",
   "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel.",
   "featureSessionNoticesTitle": "Avis de séance",
   "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
@@ -19421,6 +19435,7 @@
   "refusalSessionAlreadyCopied": "Ce cours a déjà été copié sur ce jour.",
   "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
   "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
+  "refusalSessionAppointmentTaken": "Ce créneau n’est plus libre. Choisissez l’un des créneaux libres suivants.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
   "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
   "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
@@ -22064,6 +22079,11 @@
   },
   "serviceStockCount": "{count} en stock",
   "servicesActive": "Actif",
+  "servicesAppointmentStep": "Minutes entre les créneaux (vide : celles de l’entreprise)",
+  "servicesAppointmentTimes": "Temps du rendez-vous",
+  "servicesAppointmentTimesRange": "Minutes gardées libres : 0 à {max}. Entre les créneaux : {minStep} à {maxStep}.",
+  "servicesBufferAfter": "Minutes gardées libres après (vide : celles de l’entreprise)",
+  "servicesBufferBefore": "Minutes gardées libres avant (vide : celles de l’entreprise)",
   "servicesCategory": "Catégorie",
   "servicesCategoryNone": "Aucune catégorie",
   "@servicesCategoryNone": {
@@ -22959,6 +22979,9 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAppointmentBufferAfterMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.",
+  "settingHintSessionsAppointmentBufferBeforeMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.",
+  "settingHintSessionsAppointmentStepMinutes": "Les minutes entre deux créneaux proposés : 15 propose 9:00, 9:15, 9:30. Une prestation peut fixer le sien.",
   "settingHintSessionsAttendanceCloseMinutes": "Combien de minutes après une séance ses présences sont closes : qui n'est pas venu est alors absent.",
   "settingHintSessionsBookingClosesMinutes": "Combien de minutes avant un cours les réservations ferment. 0 les laisse ouvertes jusqu'au début.",
   "@settingHintSessionsBookingClosesMinutes": {
@@ -23290,6 +23313,9 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAppointmentBufferAfterMinutes": "Rendez-vous : temps gardé libre après",
+  "settingLabelSessionsAppointmentBufferBeforeMinutes": "Rendez-vous : temps gardé libre avant",
+  "settingLabelSessionsAppointmentStepMinutes": "Rendez-vous : intervalle entre les créneaux",
   "settingLabelSessionsAttendanceCloseMinutes": "Cours : clôture des présences (minutes après)",
   "settingLabelSessionsBookingClosesMinutes": "Cours : clôture des réservations (minutes avant)",
   "@settingLabelSessionsBookingClosesMinutes": {

@@ -1320,6 +1320,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get applicationsTitle => 'Solicitudes de acceso';
 
   @override
+  String get appointmentAnyone => 'Cualquiera';
+
+  @override
+  String get appointmentBooked => 'Su cita está reservada.';
+
+  @override
+  String get appointmentConfirm => 'Reservar';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Reservar $service el $when';
+  }
+
+  @override
+  String get appointmentDay => 'Día';
+
+  @override
+  String get appointmentNextTimes => 'Siguientes horas libres';
+
+  @override
+  String get appointmentNoServices =>
+      'Aquí todavía no se reserva nada como cita.';
+
+  @override
+  String get appointmentNoTimes =>
+      'Ninguna hora libre ese día. Pruebe otro día o cualquiera.';
+
+  @override
+  String get appointmentPractitioner => 'Con quién';
+
+  @override
+  String get appointmentService => 'Qué';
+
+  @override
+  String get appointmentTime => 'Horas libres';
+
+  @override
+  String get appointmentTitle => 'Reservar una cita';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'La documentación de los procedimientos de este archivo suizo indica que cada descarga queda registrada en el registro de exportaciones, y este espacio no lleva ninguno: active primero los periodos contables o los sistemas contables.';
 
@@ -15480,6 +15520,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catálogo de servicios y registro de consumos.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Una persona reserva una cita: un servicio, un profesional o cualquiera, un día y una de las horas libres, calculadas a partir del horario del profesional menos lo ya reservado, con el tiempo que se deja libre antes y después. Si dos personas piden la misma hora, una la obtiene y a la otra se le ofrecen las siguientes horas libres.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Citas';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34854,6 +34901,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una cita no va en el horario: se toma en el tiempo libre del profesional.';
 
   @override
+  String get refusalSessionAppointmentTaken =>
+      'Esta hora ya no está libre. Elija una de las siguientes horas libres.';
+
+  @override
   String get refusalSessionBookedChangeWaits =>
       'Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.';
 
@@ -38232,6 +38283,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get servicesActive => 'Activo';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minutos entre horas libres (vacío: los del negocio)';
+
+  @override
+  String get servicesAppointmentTimes => 'Tiempos de la cita';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minutos libres: de 0 a $max. Entre horas libres: de $minStep a $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minutos libres después (vacío: los del negocio)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minutos libres antes (vacío: los del negocio)';
+
+  @override
   String get servicesCategory => 'Categoría';
 
   @override
@@ -39972,6 +40047,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Cuántos minutos una cita deja libres a su profesional y su sala después de terminar, para recoger. Un servicio puede fijar los suyos.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Cuántos minutos una cita deja libres a su profesional y su sala antes de empezar, para preparar. Un servicio puede fijar los suyos.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'Los minutos entre dos horas libres ofrecidas: 15 ofrece 9:00, 9:15, 9:30. Un servicio puede fijar el suyo.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.';
 
@@ -40547,6 +40634,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validez de una invitación';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Citas: tiempo libre después';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Citas: tiempo libre antes';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Citas: intervalo entre horas libres';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>
