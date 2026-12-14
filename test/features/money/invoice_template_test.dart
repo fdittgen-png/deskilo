@@ -258,15 +258,19 @@ void main() {
     await tester.pumpAndSettle();
 
     final header = tester
-        .widget<TextField>(
-            find.byKey(const ValueKey('invoice-template-header')))
+        .widget<TextField>(find.descendant(
+            of: find.byKey(const ValueKey('invoice-template-header')),
+            matching: find.byType(TextField),
+            matchRoot: true))
         .controller!
         .text;
     expect(header, contains('{{ workspace }}'));
     // #480 — even the Simple preset keeps the statutory clauses.
     final footer = tester
-        .widget<TextField>(
-            find.byKey(const ValueKey('invoice-template-footer')))
+        .widget<TextField>(find.descendant(
+            of: find.byKey(const ValueKey('invoice-template-footer')),
+            matching: find.byType(TextField),
+            matchRoot: true))
         .controller!
         .text;
     expect(footer, contains('{{ late_penalty }}'));

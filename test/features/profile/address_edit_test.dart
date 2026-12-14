@@ -148,7 +148,13 @@ void main() {
     await openForm(tester);
 
     String text(String field) => tester
-        .widget<TextField>(find.byKey(ValueKey('personal-info-$field')))
+        .widget<TextField>(
+          find.descendant(
+            of: find.byKey(ValueKey('personal-info-$field')),
+            matching: find.byType(TextField),
+            matchRoot: true,
+          ),
+        )
         .controller!
         .text;
     expect(text('first-name'), 'Anne');
