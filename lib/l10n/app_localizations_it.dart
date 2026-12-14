@@ -8912,6 +8912,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Storna questo pagamento';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Stornare il pagamento $number? I suoi mezzi di pagamento vengono restituiti dal cassetto e l\'importo torna dovuto sulla fattura. Non si può annullare.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pagamento stornato: scontrino $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Come stampato sul giornale o sulla ricevuta del terminale (facoltativo).';
 
