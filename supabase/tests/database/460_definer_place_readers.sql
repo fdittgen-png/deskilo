@@ -155,14 +155,21 @@ insert into listed (sig, tables, reason) values
   ('room_booked_spans(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
    'whoever manages the services: per placed class room, the times its place is booked; no member, no booking, no place (#4690)');
 
+-- a function that reads personal_export_tables (export_my_data, #4352) reads every table its rows name, by dynamic SQL
+-- the text scan cannot see: those tables count as read
 create function pg_temp.readers() returns table (sig text, tables text, applies boolean) language sql stable as $$
   select p.oid::regprocedure::text,
          array_to_string(array(select t from unnest(array['levels','offices','desks','seats','reservations']) t
-                                where p.prosrc ~* ('\m(from|join)\s+("?public"?\s*\.\s*)?"?' || t || '"?\M') order by t), ','),
+                                where p.prosrc ~* ('\m(from|join)\s+("?public"?\s*\.\s*)?"?' || t || '"?\M')
+                                   or (p.prosrc ~* '\mpersonal_export_tables\M'
+                                       and t in (select e.table_name from public.personal_export_tables e)) order by t), ','),
          p.prosrc ~* '\m(room_visible|level_visible|desk_room_visible|reservation_place_visible|place_visible_to|booking_place_hidden)\s*\('
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype
-     and p.prosrc ~* '\m(from|join)\s+("?public"?\s*\.\s*)?"?(reservations|seats|desks|offices|levels)"?\M';
+     and (p.prosrc ~* '\m(from|join)\s+("?public"?\s*\.\s*)?"?(reservations|seats|desks|offices|levels)"?\M'
+          or (p.prosrc ~* '\mpersonal_export_tables\M'
+              and exists (select 1 from public.personal_export_tables e
+                           where e.table_name in ('reservations','seats','desks','offices','levels'))));
 $$;
 
 select is((select coalesce(string_agg(r.sig, ', ' order by r.sig), '') from pg_temp.readers() r

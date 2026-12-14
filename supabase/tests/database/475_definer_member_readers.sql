@@ -186,7 +186,9 @@ begin
              or has_function_privilege('anon', p.oid, 'execute') as client
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype
-       and p.prosrc ~* v_read
+       and (p.prosrc ~* v_read
+            or (p.prosrc ~* '\mpersonal_export_tables\M'
+                and exists (select 1 from public.personal_export_tables e where e.table_name = 'members')))
      order by 1
   loop
     -- every read of members, with the alias it is given (an empty one when it has none)
@@ -201,6 +203,13 @@ begin
       v_qual || 'user_id\s*=\s*(auth\.uid\(\)|\(\s*select auth\.uid\(\)\s*\))', 'gi');
     select count(*) into v_gated from regexp_matches(r.prosrc,
       v_qual || 'status\s*(=|in)\s*\(?\s*''(active|paused|pending)''', 'gi');
+    -- #4352: a function that reads personal_export_tables (export_my_data) reads each table its rows name by dynamic
+    -- SQL the text scan cannot see; a row naming members is a read, own only when it is the account's user_id
+    if r.prosrc ~* '\mpersonal_export_tables\M' then
+      v_reads := v_reads + (select count(*) from public.personal_export_tables e where e.table_name = 'members');
+      v_own := v_own + (select count(*) from public.personal_export_tables e
+                         where e.table_name = 'members' and e.person_column = 'user_id' and e.scope like 'account%');
+    end if;
     sig := r.signature;
     tier := case when not r.client then 'service'
                  when v_own >= v_reads then 'own row'

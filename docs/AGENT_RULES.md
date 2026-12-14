@@ -104,6 +104,11 @@ The contract is [`docs/domain/contracts/data-integrity.md`](domain/contracts/dat
   The tables the workspace export writes whole are rows of `export_tables`
   (1047): a migration that adds one appends its row between the export table
   markers; `export_workspace_records()` is restated only when its logic changes.
+  The tables a person's own export reads whole are rows of
+  `personal_export_tables` (#4352): a migration that adds a personal table
+  appends its row (key, table, person column, scope) between the personal
+  export row markers; `export_my_data` is never restated or patched again
+  (`test/lint/gdpr_export_coverage_test.dart`).
   `test/lint/feature_registry_sql_test.dart` names the feature until it does.
 
 Every `WorkspaceFeature` also belongs to exactly one primary subprocess in
