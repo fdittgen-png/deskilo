@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3637 (1177): a shared room in an appointment's free times. A room linked to a place that members also book is taken
+-- #3637 (1182): a shared room in an appointment's free times. A room linked to a place that members also book is taken
 -- while a booking of that place, or of a place above or below it, meets the occupied range, buffers included; the free
 -- times say so, and the booking refuses the same time. A booking of a place elsewhere takes nothing; a cancelled booking
 -- frees the time again. With a second room of the kind free, the time is offered and the booking goes to that room.
