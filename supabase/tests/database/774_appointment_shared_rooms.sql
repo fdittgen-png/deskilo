@@ -3,9 +3,11 @@
 -- while a booking of that place, or of a place above or below it, meets the occupied range, buffers included; the free
 -- times say so, and the booking refuses the same time. A booking of a place elsewhere takes nothing; a cancelled booking
 -- frees the time again. With a second room of the kind free, the time is offered and the booking goes to that room.
--- Rolled back.
+-- The calculation reads every booking with its definer's rights (460 lists it), so it is the service role's only, and
+-- what a member reads of it is start times: a booking the member may not see still takes its time, and no column of
+-- the result names a booking, a person or a title. Rolled back.
 begin;
-select plan(10);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00036371' || lpad(n::text, 4, '0'))::uuid;
@@ -34,12 +36,12 @@ begin
   perform set_config('request.jwt.claims', '', true);
   return coalesce(v, 'null');
 end $f$;
--- Ana's free times for the massage that day, as person 2 reads them, as wall times
-create function pg_temp.times() returns text language sql as $f$
+-- the free times of a service (the massage) with a practitioner (Ana) that day, as person 2 reads them, as wall times
+create function pg_temp.times(p_service int default 301, p_practitioner int default 501) returns text language sql as $f$
   select pg_temp.run_as(2, format(
     $q$select coalesce(string_agg(to_char(f.starts_at at time zone 'Europe/Paris', 'HH24:MI'), ',' order by f.starts_at), '')
          from public.session_free_times_v1(%L, %L, %L, %L) f$q$,
-    pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.d()))
+    pg_temp.u(101), pg_temp.u(p_service), pg_temp.u(p_practitioner), pg_temp.d()))
 $f$;
 create function pg_temp.book_sql(p_req int, p_hh text) returns text language sql stable as $f$
   select format('select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
@@ -132,6 +134,44 @@ select is(pg_temp.booked(pg_temp.book_sql(902, '10:00')), 'Ana Cabin B',
           'the 10:00 is booked in the room whose place is free, past the first room by name');
 select is((select count(*)::int from public.sessions where workspace_id = pg_temp.u(101) and room_id = pg_temp.u(401)), 0,
           'and no session is written in the room whose place is booked');
+
+-- ── the calculation is the service role's; a member reads start times ──
+select is(has_function_privilege(r, 'public.session_free_times_core(uuid,uuid,uuid,date)', 'execute'), false,
+          'the calculation is not executable by ' || r)
+  from unnest(array['public', 'anon', 'authenticated']) r;
+select is(pg_get_function_result('public.session_free_times_v1(uuid,uuid,uuid,date)'::regprocedure),
+          'TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone)',
+          'a member reads a practitioner and a start and an end: no booking, no person, no title');
+
+-- a floor next door whose studio is rented to Clara alone; Cabin C, the studio, is the room of a facial Eva gives
+insert into public.levels (id, workspace_id, name, kind) values (pg_temp.u(611), pg_temp.u(101), 'Next door', 'external');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u(612), pg_temp.u(101), pg_temp.u(611), 'Studio', 0, 0, 10, 10);
+insert into public.desks (id, workspace_id, office_id, x, y, w, h) values (pg_temp.u(613), pg_temp.u(101), pg_temp.u(612), 1, 1, 4, 2);
+insert into public.seats (id, workspace_id, desk_id, x, y) values (pg_temp.u(614), pg_temp.u(101), pg_temp.u(613), 1, 1);
+insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(801), pg_temp.u(101), 'SUP-3637', 'Next door');
+insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, currency, status) values
+  (pg_temp.u(802), pg_temp.u(101), pg_temp.u(612), pg_temp.u(801), '2026-01-01', 'EUR', 'active');
+insert into public.room_rental_audience (workspace_id, rental_id, member_id) values (pg_temp.u(101), pg_temp.u(802), pg_temp.u(203));
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, room_kind,
+                             delivery, session_buffer_after_minutes, session_step_minutes) values
+  (pg_temp.u(302), pg_temp.u(101), 'Facial', 0, 60, 'appointment', 1, 'facial', 'on_site', 15, 60);
+insert into public.session_rooms (id, workspace_id, name, kind, capacity, place_kind, place_id) values
+  (pg_temp.u(403), pg_temp.u(101), 'Cabin C', 'facial', 1, 'office', pg_temp.u(612));
+insert into public.session_practitioners (id, workspace_id, display_name) values (pg_temp.u(502), pg_temp.u(101), 'Eva');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
+  (pg_temp.u(101), pg_temp.u(502), pg_temp.u(302));
+insert into public.session_practitioner_hours (workspace_id, practitioner_id, weekday, on_date, starts, ends, available)
+values (pg_temp.u(101), pg_temp.u(502), extract(isodow from pg_temp.d())::int, null, '09:00'::time, '12:00'::time, true);
+select is(pg_temp.times(302, 502), '09:00,10:00,11:00', 'Eva''s facial in the rented studio: every hour free');
+
+do $$ begin perform pg_temp.place(705, 'seat', 614, '09:00', '10:00', 203); end $$;
+select is(pg_temp.run_as(2, format('select count(*)::text from public.reservations where id = %L', pg_temp.u(705))), '0',
+          'Bruno, outside the studio''s audience, does not see Clara''s booking of its seat');
+select is(pg_temp.run_as(3, format('select count(*)::text from public.reservations where id = %L', pg_temp.u(705))), '1',
+          'Clara sees her own booking');
+select is(pg_temp.times(302, 502), '10:00,11:00',
+          'and the booking Bruno cannot see still takes 9:00 from the times he reads, naming nothing of it');
 
 select * from finish();
 rollback;
