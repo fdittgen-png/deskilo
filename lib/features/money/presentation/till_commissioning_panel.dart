@@ -50,7 +50,7 @@ class TillCommissioningPanel extends ConsumerWidget {
         Text(
           _stateText(l10n, format, c),
           key: ValueKey(
-            'till-commissioning-${c.state.wire.isEmpty ? 'unknown' : c.state.wire}',
+            'till-commissioning-state-${c.state.wire.isEmpty ? 'unknown' : c.state.wire}',
           ),
         ),
         if (c.exemptionBasis.isNotEmpty)
