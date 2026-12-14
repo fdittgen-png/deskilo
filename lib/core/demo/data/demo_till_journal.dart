@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4371 -- the Demo's French till journal, as 1072 and 1186 keep it: last month's front counter (opened, three sales, closed)
+// #4371 -- the Demo's French till journal, as 1072 and 1188 keep it: last month's front counter (opened, three sales, closed)
 // and its day close, each entry chained on the one before in its stream (the server's hash, till_journal.dart) and
 // signed with the Demo business's key (ECDSA P-256, as the signer does). A month or a year is closed once, after it
 // ended, freezing each stream's bounds and the period's totals; its archive holds the period's entries, the business

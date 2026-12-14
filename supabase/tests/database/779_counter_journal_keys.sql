@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4930 (1186): the French till journal's signing keys and what an archive carries to verify a period alone. Two first
+-- #4930 (1188): the French till journal's signing keys and what an archive carries to verify a period alone. Two first
 -- provisionings at once store one key; a replacement is asked for and keeps the old public key; the signer reads the
 -- active key id with its private key, and a signature made with a replaced key is refused, the entry left to sign
 -- again. An archive exported after a key replacement carries every public key with its rank and each entry the key that

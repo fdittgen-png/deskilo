@@ -400,7 +400,7 @@ $a$,
     $a$  -- a journalled business writes the payment as an entry of its own kind, outside the sales totals
 $a$);
   if v_new is null then
-    raise exception '1186: counter_invoice_payment_v1 journal anchor not found' using errcode = 'P0001';
+    raise exception '1188: counter_invoice_payment_v1 journal anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
@@ -418,4 +418,4 @@ update public.counter_country_operations s
    and i.country_code = 'FR' and i.operation = 'issue_receipt' and i.regime = s.regime;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1186);
+select public.set_deskilo_schema_version(1188);
