@@ -16,9 +16,13 @@ class TaskChoice extends StatelessWidget {
     required this.title,
     required this.content,
     required this.actions,
+    this.help,
   });
 
   final String title;
+
+  /// #4795 -- a help symbol at the end of the title, for a form whose dialog had one there.
+  final Widget? help;
   final Widget content;
   final List<Widget> actions;
 
@@ -43,7 +47,15 @@ class TaskChoice extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(title, style: Theme.of(context).textTheme.titleLarge),
+                  if (help case final help?)
+                    Row(
+                      children: [
+                        Expanded(child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
+                        help,
+                      ],
+                    )
+                  else
+                    Text(title, style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: AppSpacing.md),
                   content,
                 ],

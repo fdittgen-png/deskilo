@@ -31,7 +31,7 @@ const _ceilings = <String, int>{
   'rawProgress': 0, // the resource agenda waits with the kit's LoadingView; slice 10: every read waits in LoadingView, every action in flight shows the kit's ProgressMark
   'rawTabBar': 0, // slice 6: the diagnostics, the chart of accounts, the cycle counts and the member record
   'numericEdgeInsets': 154, // slice 4: the item groups; slice 2: the quote editor; #4994's line form and the resource agenda took AppSpacing
-  'tileListScreen': 26, // slice 7 part 2: whose calendar and Add a guide are choice menus; slice 6: the validation rules, the accessories, the setup launch and the wording; slice 3: the questions and the roles of the space; part 2: the kiosks, the customer links, the sites and the tax references
+  'tileListScreen': 25, // slice 10 part 5: the recorder's and the guide's switches are the kit's rows; slice 7 part 2: whose calendar and Add a guide are choice menus; slice 6: the validation rules, the accessories, the setup launch and the wording; slice 3: the questions and the roles of the space; part 2: the kiosks, the customer links, the sites and the tax references
 };
 
 /// The chrome itself: the shell's bars and Me's, outside the raw-bar count.

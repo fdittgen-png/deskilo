@@ -8,13 +8,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_connection_commands.dart';
 import '../../domain/accounting_connection.dart';
@@ -124,8 +124,9 @@ class _MappingsView extends ConsumerWidget {
             .value ??
         const AccountingMapChoices(); // empty-ok: a record not read is named by its key, never offered
     Future<void> edit([AccountingMap? map]) async {
-      final saved = await showAppDialog<bool>(
-        context: context,
+      final saved = await showTask<bool>(
+        context,
+        size: TaskSize.standard,
         builder: (_) => _MapDialog(
           connectionId: c.id,
           workspaceId: workspaceId,
@@ -320,10 +321,9 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
     final editing = widget.map != null;
     final picked = choices.find(_kind, _localId)?.localId;
     final flag = editing ? _stateText(l10n, widget.map!.localState) : null;
-    return AlertDialog(
-      title: Text(editing ? _mapKindLabel(context, _kind) : l10n.acctMapAdd),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: editing ? _mapKindLabel(context, _kind) : l10n.acctMapAdd,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -335,6 +335,7 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
               onChanged: editing
                   ? null
                   : (k) => setState(() {
+                      TaskSession.maybeOf(context)?.markChanged();
                       _kind = k ?? _kind;
                       _localId = null;
                       _problem = null;
@@ -352,6 +353,7 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
               onChanged: _recordFixed
                   ? null
                   : (id) => setState(() {
+                      TaskSession.maybeOf(context)?.markChanged();
                       _localId = id;
                       _problem = null;
                     }),
@@ -378,11 +380,10 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
             ),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('acct-map-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(

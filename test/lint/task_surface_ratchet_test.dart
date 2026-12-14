@@ -159,8 +159,10 @@ const int _sheetCallCeiling = 99;
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
 /// on 13 Dec 2026; only falls; 17 once the export accounts, the level booking, the saved view, the allocation rule,
 /// the server connection, the till price, the valuation, the equipment and the bank match forms open as tasks (#4795
-/// slice 10).
-const int _formDialogCeiling = 17;
+/// slice 10); 0 once the VAT treatment, the directory link, the recorder's note and step text, the till's weight and
+/// printer, the supplier's bank and contacts, the leases, the rented room, the SAF-T contact, the e-invoice
+/// resolution, the accounting mapping and token, the Xero settings and the retention clocks do (#4795 slice 10).
+const int _formDialogCeiling = 0;
 
 final _dialogCall = RegExp(r'\bshowAppDialog\s*(<[^(]*>)?\s*\(');
 

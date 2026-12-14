@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/roles/audience_roles.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../providers/room_rental_providers.dart';
 
 /// #2575 -- who else a rented room is open to: roles and plans as chips,
@@ -60,32 +63,24 @@ class RoomAudiencePickers extends ConsumerWidget {
       children: [
         if (roles.isNotEmpty) ...[
           Text(l10n.roomRentFieldRoles, style: label),
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
+          AppFilterChips<String>(
+            choices: [
               for (final role in roles)
-                FilterChip(
-                  key: ValueKey('room-rent-role-${role.id}'),
-                  label: Text(role.nameIn(language)),
-                  selected: roleIds.contains(role.id),
-                  onSelected: (on) => _toggle(roleIds, role.id, on: on),
-                ),
+                AppChoice(value: role.id, label: role.nameIn(language), key: ValueKey('room-rent-role-${role.id}')),
             ],
+            selected: roleIds,
+            onToggled: (id) => _toggle(roleIds, id, on: !roleIds.contains(id)),
           ),
         ],
         if (plans.isNotEmpty) ...[
           Text(l10n.roomRentFieldPlans, style: label),
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
+          AppFilterChips<String>(
+            choices: [
               for (final plan in plans)
-                FilterChip(
-                  key: ValueKey('room-rent-plan-${plan.id}'),
-                  label: Text(plan.name),
-                  selected: planIds.contains(plan.id),
-                  onSelected: (on) => _toggle(planIds, plan.id, on: on),
-                ),
+                AppChoice(value: plan.id, label: plan.name, key: ValueKey('room-rent-plan-${plan.id}')),
             ],
+            selected: planIds,
+            onToggled: (id) => _toggle(planIds, id, on: !planIds.contains(id)),
           ),
         ],
         if (members.isNotEmpty) ...[
@@ -97,23 +92,27 @@ class RoomAudiencePickers extends ConsumerWidget {
                 InputChip(
                   key: ValueKey('room-rent-member-$id'),
                   label: Text(members[id] ?? id),
-                  onDeleted: () => _toggle(memberIds, id, on: false),
+                  onDeleted: () {
+                    TaskSession.maybeOf(context)?.markChanged();
+                    _toggle(memberIds, id, on: false);
+                  },
                 ),
             ],
           ),
           // Re-created after each pick, so the field is ready again.
           KeyedSubtree(
             key: ValueKey(memberIds.length),
-            child: DropdownButtonFormField<String>(
+            child: AppDropdownField<String>(
               key: const ValueKey('room-rent-member-add'),
-              decoration: InputDecoration(labelText: l10n.roomRentAddMember),
+              label: l10n.roomRentAddMember,
               items: [
                 for (final e in members.entries)
-                  if (!memberIds.contains(e.key))
-                    DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  if (!memberIds.contains(e.key)) (e.key, e.value),
               ],
               onChanged: (v) {
-                if (v != null) _toggle(memberIds, v, on: true);
+                if (v == null) return;
+                TaskSession.maybeOf(context)?.markChanged();
+                _toggle(memberIds, v, on: true);
               },
             ),
           ),

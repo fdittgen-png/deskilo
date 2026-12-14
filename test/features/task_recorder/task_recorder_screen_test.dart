@@ -14,6 +14,7 @@ import 'dart:typed_data';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/task_recorder/application/recorder_controller.dart';
 import 'package:deskilo/features/task_recorder/data/recorder_store.dart';
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
@@ -457,7 +458,7 @@ void main() {
     final h = _Harness();
     await h.pump(tester);
     final toggle = find.byKey(const ValueKey('task-recorder-capture-values'));
-    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    expect(tester.widget<AppSwitchRow>(toggle).value, isFalse);
     // Started as it is: no values.
     await tester.tap(find.byKey(const ValueKey('task-recorder-start')));
     await tester.pumpAndSettle();
@@ -479,7 +480,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('task-recorder-stop')));
     await tester.pumpAndSettle();
     // The choice is not remembered: back to off.
-    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    expect(tester.widget<AppSwitchRow>(toggle).value, isFalse);
     await h.done(tester);
   });
 

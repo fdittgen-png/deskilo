@@ -12,8 +12,10 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/open_modal.dart';
 import '../domain/till_line.dart';
 import '../domain/till_quantity.dart';
 import 'till_keypad_pad.dart';
@@ -25,7 +27,7 @@ typedef TillWeighed = ({String typed, int? askedMinor});
 /// Asks the weight of [current]'s weighed item; with its [priceMinor] (minor units of one unit, above zero) the amount
 /// asked may be typed instead. Null when cancelled.
 Future<TillWeighed?> showTillWeighDialog(BuildContext context, {required TillLine current, int? priceMinor}) =>
-    showAppDialog<TillWeighed>(context: context, builder: (_) => _WeighDialog(current: current, priceMinor: priceMinor));
+    showTask<TillWeighed>(context, size: TaskSize.short, builder: (_) => _WeighDialog(current: current, priceMinor: priceMinor));
 
 class _WeighDialog extends StatefulWidget {
   const _WeighDialog({required this.current, this.priceMinor});
@@ -76,28 +78,23 @@ class _WeighDialogState extends State<_WeighDialog> {
     final l10n = context.l10n;
     final unit = widget.current.unit;
     final price = _price;
-    return AlertDialog(
-      scrollable: true,
-      title: Row(
-        children: [
-          Expanded(child: Text(widget.current.name)),
-          HelpDot(l10n.tillWeightTitle(unit), anchor: MoneyHelpAnchor.moneyTillWeighed),
-        ],
-      ),
+    return TaskChoice(
+      title: widget.current.name,
+      help: HelpDot(l10n.tillWeightTitle(unit), anchor: MoneyHelpAnchor.moneyTillWeighed),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (price != null) ...[
-            SegmentedButton<bool>(
+            AppSegmentedChoice<bool>(
               key: const ValueKey('till-weigh-mode'),
-              segments: [
-                ButtonSegment(value: false, label: Text(l10n.tillWeighByWeight, key: const ValueKey('till-weigh-by-weight'))),
-                ButtonSegment(value: true, label: Text(l10n.tillWeighByPrice, key: const ValueKey('till-weigh-by-price'))),
+              choices: [
+                AppChoice(value: false, label: l10n.tillWeighByWeight, key: const ValueKey('till-weigh-by-weight')),
+                AppChoice(value: true, label: l10n.tillWeighByPrice, key: const ValueKey('till-weigh-by-price')),
               ],
-              selected: {_byPrice},
-              onSelectionChanged: (s) => setState(() {
-                _byPrice = s.first;
+              selected: _byPrice,
+              onSelected: (v) => setState(() {
+                _byPrice = v;
                 _error = null;
               }),
             ),
@@ -121,7 +118,7 @@ class _WeighDialogState extends State<_WeighDialog> {
         ],
       ),
       actions: [
-        TextButton(key: const ValueKey('till-quantity-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+        TextButton(key: const ValueKey('till-quantity-cancel'), onPressed: () => Navigator.of(context).maybePop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
         FilledButton(key: const ValueKey('till-quantity-confirm'), onPressed: _confirm, child: Text(MaterialLocalizations.of(context).okButtonLabel)),
       ],
     );

@@ -48106,6 +48106,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskGuideSave => 'Leitfaden speichern';
 
   @override
+  String get taskGuideTextLabel => 'Wortlaut';
+
+  @override
   String get taskGuideTitle => 'Leitfaden-Entwurf';
 
   @override
@@ -48452,6 +48455,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taskRecorderNoteHint =>
       'Ihre eigenen Worte, so gespeichert, wie Sie sie schreiben';
+
+  @override
+  String get taskRecorderNoteLabel => 'Notiz';
 
   @override
   String get taskRecorderOpenRecorder => 'Aufgabenrekorder öffnen';

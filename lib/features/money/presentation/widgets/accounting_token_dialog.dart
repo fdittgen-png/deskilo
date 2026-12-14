@@ -10,8 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/accounting_connection.dart';
 import '../../domain/accounting_format.dart';
 import '../../domain/business_central_connection.dart';
@@ -27,8 +28,9 @@ Future<bool?> showTokenDialog(
   required String issuerId,
   required String issuerName,
   AccountingConnection? connection,
-}) => showAppDialog<bool>(
-  context: context,
+}) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _TokenDialog(
     workspaceId: workspaceId,
     target: target,
@@ -156,10 +158,9 @@ class _TokenDialogState extends ConsumerState<_TokenDialog> {
           error: invalid(field),
           onChanged: (_) => clear(),
         );
-    return AlertDialog(
-      title: Text(_entra ? l10n.acctEntraTitle(name) : l10n.acctTokenTitle(name)),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: _entra ? l10n.acctEntraTitle(name) : l10n.acctTokenTitle(name),
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -217,11 +218,10 @@ class _TokenDialogState extends ConsumerState<_TokenDialog> {
             ],
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('acct-token-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(
