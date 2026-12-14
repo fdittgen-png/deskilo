@@ -2216,6 +2216,78 @@ abstract class AppLocalizations {
   /// **'Workspace requests'**
   String get applicationsTitle;
 
+  /// #3637 any practitioner who gives the service
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get appointmentAnyone;
+
+  /// #3637 the appointment booked
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment is booked.'**
+  String get appointmentBooked;
+
+  /// #3637 the confirm button before a time is picked
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get appointmentConfirm;
+
+  /// #3637 the confirm button with the time picked
+  ///
+  /// In en, this message translates to:
+  /// **'Book {service} on {when}'**
+  String appointmentConfirmAt(String service, String when);
+
+  /// #3637 the day picked
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get appointmentDay;
+
+  /// #3637 the next free times a refusal names
+  ///
+  /// In en, this message translates to:
+  /// **'Next free times'**
+  String get appointmentNextTimes;
+
+  /// #3637 no service offered as an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is booked as an appointment here yet.'**
+  String get appointmentNoServices;
+
+  /// #3637 no free time on the day
+  ///
+  /// In en, this message translates to:
+  /// **'No free time that day. Try another day or anyone.'**
+  String get appointmentNoTimes;
+
+  /// #3637 the practitioner picked
+  ///
+  /// In en, this message translates to:
+  /// **'With whom'**
+  String get appointmentPractitioner;
+
+  /// #3637 the service picked
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get appointmentService;
+
+  /// #3637 the free times of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Free times'**
+  String get appointmentTime;
+
+  /// #3637 the page and its button on Classes
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get appointmentTitle;
+
   /// #2377 The Swiss archive refused: no export log is kept (neither book periods nor accounting systems on).
   ///
   /// In en, this message translates to:
@@ -24759,6 +24831,18 @@ abstract class AppLocalizations {
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
 
+  /// #3637 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A person books an appointment: a service, a practitioner or anyone, a day and one of the free times, worked out from the practitioner\'s hours less what is already booked, with the time kept free before and after. Of two people asking for the same time, one gets it and the other is offered the next free times.'**
+  String get featureSessionAppointmentsDesc;
+
+  /// #3637 the feature: appointments in a practitioner's free time
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get featureSessionAppointmentsTitle;
+
   /// #3639 what the feature does
   ///
   /// In en, this message translates to:
@@ -46208,6 +46292,48 @@ abstract class AppLocalizations {
   /// **'Your pinned tiles'**
   String get overviewPinned;
 
+  /// #4935 the Overview card counting the places reserved or checked in right now
+  ///
+  /// In en, this message translates to:
+  /// **'Places in use now'**
+  String get overviewPlacesInUse;
+
+  /// #4935 Places in use now: one line per kind of place; kind is a counted kind word (Seats, Meeting rooms), used and bookable are counts
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {used, plural, =0{none} one{1} other{{used}}} of {bookable, plural, one{1 in use} other{{bookable} in use}}'**
+  String overviewPlacesLine(String kind, int used, int bookable);
+
+  /// #4935 Places in use now when the plan holds no bookable place
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has no places to book.'**
+  String get overviewPlacesNone;
+
+  /// #4935 Places in use now: the parking spaces, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Parking spaces'**
+  String get overviewPlacesParking;
+
+  /// #4935 the link in Places in use now that opens Reserve
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get overviewPlacesPlan;
+
+  /// #4935 Places in use now: the meeting rooms, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting rooms'**
+  String get overviewPlacesRooms;
+
+  /// #4935 Places in use now: the seats, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get overviewPlacesSeats;
+
   /// #2583 the workspace overview
   ///
   /// In en, this message translates to:
@@ -55074,6 +55200,12 @@ abstract class AppLocalizations {
   /// **'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.'**
   String get refusalSessionAppointmentNotTimetabled;
 
+  /// #3637 an appointment's time taken meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This time is not free any more. Pick one of the next free times.'**
+  String get refusalSessionAppointmentTaken;
+
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
   ///
   /// In en, this message translates to:
@@ -60456,6 +60588,40 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get servicesActive;
 
+  /// #3637 the service's own step
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes between free times (empty: the business\'s)'**
+  String get servicesAppointmentStep;
+
+  /// #3637 the heading of an appointment's own buffers and step on the service sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment times'**
+  String get servicesAppointmentTimes;
+
+  /// #3637 the bounds of an appointment's own times
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free: 0 to {max}. Between free times: {minStep} to {maxStep}.'**
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  );
+
+  /// #3637 the service's own buffer after
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free after (empty: the business\'s)'**
+  String get servicesBufferAfter;
+
+  /// #3637 the service's own buffer before
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free before (empty: the business\'s)'**
+  String get servicesBufferBefore;
+
   /// #3552 the service editor: the group the service is listed under
   ///
   /// In en, this message translates to:
@@ -62909,6 +63075,24 @@ abstract class AppLocalizations {
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
 
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.'**
+  String get settingHintSessionsAppointmentBufferAfterMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.'**
+  String get settingHintSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.'**
+  String get settingHintSessionsAppointmentStepMinutes;
+
   /// #3635 settings: hint of sessions.attendance_close_minutes
   ///
   /// In en, this message translates to:
@@ -63814,6 +63998,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation validity'**
   String get settingLabelSecurityInvitationExpiryDays;
+
+  /// #3637 the setting: the buffer after an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time kept free after'**
+  String get settingLabelSessionsAppointmentBufferAfterMinutes;
+
+  /// #3637 the setting: the buffer before an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time kept free before'**
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting: the step between two free times
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: step between free times'**
+  String get settingLabelSessionsAppointmentStepMinutes;
 
   /// #3635 settings: label of sessions.attendance_close_minutes
   ///

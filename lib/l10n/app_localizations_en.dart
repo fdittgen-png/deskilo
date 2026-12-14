@@ -1312,6 +1312,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationsTitle => 'Workspace requests';
 
   @override
+  String get appointmentAnyone => 'Anyone';
+
+  @override
+  String get appointmentBooked => 'Your appointment is booked.';
+
+  @override
+  String get appointmentConfirm => 'Book';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Book $service on $when';
+  }
+
+  @override
+  String get appointmentDay => 'Day';
+
+  @override
+  String get appointmentNextTimes => 'Next free times';
+
+  @override
+  String get appointmentNoServices =>
+      'Nothing is booked as an appointment here yet.';
+
+  @override
+  String get appointmentNoTimes =>
+      'No free time that day. Try another day or anyone.';
+
+  @override
+  String get appointmentPractitioner => 'With whom';
+
+  @override
+  String get appointmentService => 'What';
+
+  @override
+  String get appointmentTime => 'Free times';
+
+  @override
+  String get appointmentTitle => 'Book an appointment';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'This Swiss archive\'s procedures document states that every download is written to the export log, and this space keeps none: switch on the book periods or the accounting systems first.';
 
@@ -15366,6 +15406,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
 
   @override
+  String get featureSessionAppointmentsDesc =>
+      'A person books an appointment: a service, a practitioner or anyone, a day and one of the free times, worked out from the practitioner\'s hours less what is already booked, with the time kept free before and after. Of two people asking for the same time, one gets it and the other is offered the next free times.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Appointments';
+
+  @override
   String get featureSessionNoticesDesc =>
       'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.';
 
@@ -29044,6 +29091,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewPinned => 'Your pinned tiles';
 
   @override
+  String get overviewPlacesInUse => 'Places in use now';
+
+  @override
+  String overviewPlacesLine(String kind, int used, int bookable) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used',
+      one: '1',
+      zero: 'none',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookable,
+      locale: localeName,
+      other: '$bookable in use',
+      one: '1 in use',
+    );
+    return '$kind: $_temp0 of $_temp1';
+  }
+
+  @override
+  String get overviewPlacesNone => 'The plan has no places to book.';
+
+  @override
+  String get overviewPlacesParking => 'Parking spaces';
+
+  @override
+  String get overviewPlacesPlan => 'Plan';
+
+  @override
+  String get overviewPlacesRooms => 'Meeting rooms';
+
+  @override
+  String get overviewPlacesSeats => 'Seats';
+
+  @override
   String get overviewThisMonth => 'This month';
 
   @override
@@ -34599,6 +34682,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.';
 
   @override
+  String get refusalSessionAppointmentTaken =>
+      'This time is not free any more. Pick one of the next free times.';
+
+  @override
   String get refusalSessionBookedChangeWaits =>
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
@@ -37942,6 +38029,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicesActive => 'Active';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minutes between free times (empty: the business\'s)';
+
+  @override
+  String get servicesAppointmentTimes => 'Appointment times';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minutes kept free: 0 to $max. Between free times: $minStep to $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minutes kept free after (empty: the business\'s)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minutes kept free before (empty: the business\'s)';
+
+  @override
   String get servicesCategory => 'Category';
 
   @override
@@ -39653,6 +39764,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'How many minutes after a session its attendance closes: whoever has not come is then a no-show.';
 
@@ -40196,6 +40319,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelSecurityInvitationExpiryDays => 'Invitation validity';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Appointments: time kept free after';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Appointments: time kept free before';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Appointments: step between free times';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>

@@ -78,7 +78,8 @@ void main() {
       practitioners: practitioners,
       sessions: [_session('b', room: null, practitioner: 'demo-practitioner-tom')],
     );
-    expect(columns.map((c) => c.id), ['demo-practitioner-ines', 'demo-practitioner-tom']);
+    // #3637 -- Léa gives the Demo's massage as an appointment
+    expect(columns.map((c) => c.id), ['demo-practitioner-ines', 'demo-practitioner-tom', 'demo-practitioner-lea']);
     expect(planColumnIdOf(PlanColumnSource.practitioners, _session('b', practitioner: 'demo-practitioner-tom')),
         'demo-practitioner-tom');
   });
