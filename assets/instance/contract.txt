@@ -2962,18 +2962,19 @@ constraint session_notices.session_notices_workspace_id_member_id_fkey FOREIGN K
 constraint session_notices.session_notices_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
 constraint session_notices.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_notices.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagement_members.session_practitioner_engagement_mem_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_members.session_practitioner_engagement_members_pkey PRIMARY KEY (engagement_id)
-constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
-constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_members.session_practitioner_engagement_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_members.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioner_engagement_members.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagemen_workspace_id_engagement_id_fkey1 FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_s_workspace_id_supplier_id_fkey FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_pkey PRIMARY KEY (engagement_id)
-constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
-constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_supplier_id_fkey FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagement_suppliers.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioner_engagement_suppliers.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagements.session_practitioner_engageme_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagements.session_practitioner_engagements_dates CHECK (((valid_until IS NULL) OR (valid_from IS NULL) OR (valid_from < valid_until)))
 constraint session_practitioner_engagements.session_practitioner_engagements_kind CHECK ((kind = ANY (ARRAY['owner'::text, 'employee'::text, 'contractor'::text, 'supplied'::text, 'unstated'::text])))
 constraint session_practitioner_engagements.session_practitioner_engagements_no_overlap EXCLUDE USING gist (practitioner_id WITH =, kind WITH =, daterange(valid_from, valid_until, '[)'::text) WITH &&)
@@ -2981,7 +2982,6 @@ constraint session_practitioner_engagements.session_practitioner_engagements_pke
 constraint session_practitioner_engagements.session_practitioner_engagements_start CHECK (((valid_from IS NOT NULL) OR (kind = 'unstated'::text)))
 constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_id_key UNIQUE (workspace_id, id)
-constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
 constraint session_practitioner_engagements.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioner_engagements.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_practitioner_hours.session_practitioner_hours_check CHECK (((weekday IS NULL) <> (on_date IS NULL)))

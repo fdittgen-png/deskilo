@@ -196,9 +196,11 @@ select is(pg_temp.as_user(1, pg_temp.read_sql(401, $e$count(*) > 0 and not bool_
 select is(pg_temp.as_user(1, pg_temp.save_sql(403, pg_temp.rev(403), jsonb_build_array(jsonb_build_object(
             'kind', 'owner', 'valid_from', '2026-01-01'))), '{"client_id": "assistant"}'::jsonb) like 'ERR DKN01%', true,
           'an assistant''s save is refused');
-select is(pg_temp.as_user(1, format($s$insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind,
-            valid_from) values (%L, %L, 'owner', '2026-01-01')$s$, pg_temp.u(101), pg_temp.u(403)),
-            '{"client_id": "assistant"}'::jsonb) like 'ERR 42501%', true, 'and so is its write to the table');
+-- refused by the assistants' deny policy (42501) or, before it, by the sessions' rule (DKN01): any other answer is shown
+select is(regexp_replace(pg_temp.as_user(1, format($s$insert into public.session_practitioner_engagements (workspace_id,
+            practitioner_id, kind, valid_from) values (%L, %L, 'owner', '2026-01-01')$s$, pg_temp.u(101), pg_temp.u(403)),
+            '{"client_id": "assistant"}'::jsonb), '^ERR (42501|DKN01):.*$', 'refused'), 'refused',
+          'and so is its write to the table');
 select is(pg_temp.engagements(403, 'owner'), 0, 'nothing an assistant sent is kept');
 
 -- ── a stale save ──
