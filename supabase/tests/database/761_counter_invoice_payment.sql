@@ -135,7 +135,7 @@ select is(pg_temp.pay(1, 101, 9205, current_setting('t.s')::uuid, pg_temp.u(303)
 select is(pg_temp.pay(1, 101, 9206, current_setting('t.s')::uuid, pg_temp.u(304), 1000, '[{"kind": "cash", "amount_minor": 900}]'),
           'ERR DKL06 tender_sum', 'tenders that do not add up to the amount: refused');
 select is(left(pg_temp.pay(1, 101, 9207, null, pg_temp.u(304), 1000), 9), 'ERR DKL12', 'without an open till: refused');
-select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', 'France takes it as it issues its receipts: here without a fiscal register (1186)');
+select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', 'France takes it as it issues its receipts: here without a fiscal register');
 select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 9), 'ERR DKL01', 'Germany refuses it until the payment is signed');
 select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
           'unavailable', 'Italy states it unavailable, as it states its receipts');
