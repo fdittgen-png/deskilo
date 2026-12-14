@@ -13168,6 +13168,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une séance que vous avez réservée est annulée';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor signale un pointage tardif à $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Une séance que vous avez réservée a été déplacée : votre place reste la vôtre';
 
@@ -13353,6 +13358,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Séance annulée';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Pointage tardif à un cours';
 
   @override
   String get eventTypeSessionMoved => 'Séance déplacée';
@@ -35204,6 +35212,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La salle est déjà prise à ce moment-là.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'La salle accueille moins de personnes que les places du cours.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown => 'Ce badge n\'est pas reconnu.';
 
   @override
@@ -35223,6 +35235,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette personne n\'a pas de place réservée dans cette séance.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Les présences de ce cours sont encore ouvertes : pointez plutôt la personne.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Le pointage depuis l\'app n\'est pas ouvert pour cette séance.';
 
@@ -35231,8 +35247,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette place n\'est pas réservée : personne ne peut s\'y pointer.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Seule une personne marquée absente peut être signalée comme arrivée en retard.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'La liste d\'appel l\'a refusé. Rien n\'a été modifié.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Ce pointage tardif a déjà été examiné.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38855,6 +38879,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'La fin vient après le début.';
 
   @override
+  String get sessionHoursEndOfDay => 'minuit';
+
+  @override
   String get sessionHoursExceptionAdd => 'Ajouter une exception';
 
   @override
@@ -38885,6 +38912,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'À $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Jusqu\'à la fin de la journée';
 
   @override
   String get sessionHoursWeekday => 'Jour';
@@ -39454,6 +39484,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cela n\'a pas fonctionné. Rien n\'a été modifié.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Envoyé pour validation : le pointage tardif de $person. Rien ne change tant qu\'il n\'est pas accepté.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'La réponse n\'est pas arrivée. Renvoyer est sans risque : personne n\'est pointé deux fois.';
 
@@ -39480,6 +39515,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Jour précédent';
+
+  @override
+  String get sessionRosterReportLate => 'Signaler un pointage tardif';
 
   @override
   String get sessionRosterSendAgain => 'Renvoyer';
@@ -39573,6 +39611,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionTimetableCapacity => 'Nombre de places';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'La salle accueille $capacity personnes',
+      one: 'La salle accueille $capacity personne',
+    );
+    return '$_temp0 : pas plus de places que cela.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Places de 1 à $max.';
   }
@@ -39631,6 +39680,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Aucune prestation n\'est encore proposée en cours collectif : choisissez-le dans sa fiche.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Aucun intervenant ne donne encore ce cours : ajoutez-le d\'abord aux prestations d\'un intervenant.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Cet horaire est en dehors des heures hebdomadaires de $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {

@@ -2,7 +2,9 @@
 //
 // #3635 (studio S6) -- the rosters in memory, for the Demo and the tests: the state rules of 1097 (check in from booked,
 // held or no-show; mark not come; bring a no-show back to booked; nothing once the session is completed; nobody is marked
-// absent before the start; the same request answering the same), without the server's windows, which are settings.
+// absent before the start; the same request answering the same), without the server's windows, which are settings; and
+// 1178's late check-in (only a no-show of a completed session; one open request per place, which stays a no-show here:
+// nobody decides in memory).
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -155,6 +157,24 @@ class InMemorySessionRoster implements SessionRosterPort {
     );
   }
 
+  @override
+  Future<RosterAnswer> reportLateCheckIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final (session, place) = _find(bookingId);
+    if (place.state != RosterPlaceState.noShow) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.notNoShow.wire);
+    }
+    if (!session.closed) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.notClosed.wire);
+    }
+    // asked again, the open request answers: the place stays a no-show until validators decide
+    return _answers[requestId] = RosterAnswer(bookingId: bookingId, state: place.state, pending: true);
+  }
+
   (SessionRoster, RosterPlace) _find(String bookingId) {
     for (final s in _sessions.values) {
       for (final p in s.places) {
@@ -175,6 +195,7 @@ class InMemorySessionRoster implements SessionRosterPort {
     state: a.state,
     checkedInAt: a.checkedInAt,
     replayed: true,
+    pending: a.pending,
   );
 
   static PostgrestException _refused(String code, String reason) =>

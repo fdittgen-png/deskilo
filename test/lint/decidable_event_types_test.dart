@@ -2,14 +2,16 @@
 //
 // #4143 -- the event types that can wait for a decision are those a
 // validation rule decides: the app's validation cards (_cardTypes in
-// validation_settings_screen.dart) and the server's
-// event_type_waits_for_decision (whose latest definition the migrations
-// hold) list the same types. A validator's rule reads only those types.
+// validation_settings_screen.dart) and the server's types that wait for a
+// decision (the rows of event_type_entries, 1178, which
+// event_type_waits_for_decision reads) list the same types. A validator's
+// rule reads only those types.
 import 'dart:io';
 
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'event_type_rows.dart';
 import 'lint_sources.dart';
 
 /// The db names of the `EventType.x` entries of `_cardTypes` in [dart].
@@ -24,36 +26,13 @@ Set<String> cardTypes(String dart) {
   return {for (final n in names) EventType.values.byName(n).dbName};
 }
 
-/// The types the latest definition of event_type_waits_for_decision in
-/// [migrations] answers true for.
-Set<String> serverDecidableTypes(Iterable<String> migrations) {
-  String? latest;
-  for (final sql in migrations) {
-    final i = sql.indexOf('function public.event_type_waits_for_decision(');
-    if (i >= 0) latest = sql.substring(i);
-  }
-  if (latest == null) return const {};
-  final m = RegExp(r"when p_type in \(([^)]*)\) then true").firstMatch(latest);
-  return {
-    for (final t in RegExp(r"'(\w+)'").allMatches(m?.group(1) ?? ''))
-      t.group(1)!,
-  };
-}
-
 void main() {
-  test('the parsers read the cards and the server list', () {
+  test('the parser reads the cards', () {
     expect(
       cardTypes(
         'const _cardTypes = [\n  EventType.payment,\n  // EventType.expense,\n  EventType.memberJoin,\n];',
       ),
       {'payment', 'member_join'},
-    );
-    expect(
-      serverDecidableTypes([
-        "create or replace function public.event_type_waits_for_decision(p_type text)\n"
-            "  select case when p_type in ('payment', 'expense') then true when p_type in ('adjustment') then false end;",
-      ]),
-      {'payment', 'expense'},
     );
   });
 
@@ -65,9 +44,12 @@ void main() {
           'lib/features/events/presentation/screens/validation_settings_screen.dart',
         ).readAsStringSync(),
       );
-      final server = serverDecidableTypes([
-        for (final f in sqlFiles('supabase/migrations')) f.readAsStringSync(),
-      ]);
+      final server = {
+        for (final MapEntry(:key, :value) in accumulatedEventTypes([
+          for (final f in sqlFiles('supabase/migrations')) f.readAsStringSync(),
+        ]).entries)
+          if (value.waits) key,
+      };
       expect(cards, isNotEmpty);
       expect(server, cards);
     },

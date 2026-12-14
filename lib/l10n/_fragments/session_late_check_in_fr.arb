@@ -1,0 +1,9 @@
+{
+  "eventTypeSessionLateCheckIn": "Pointage tardif à un cours",
+  "eventSessionLateCheckInLine": "{actor} signale un pointage tardif à {service}",
+  "sessionRosterReportLate": "Signaler un pointage tardif",
+  "sessionRosterLateSent": "Envoyé pour validation : le pointage tardif de {person}. Rien ne change tant qu'il n'est pas accepté.",
+  "refusalSessionRosterReviewed": "Ce pointage tardif a déjà été examiné.",
+  "refusalSessionRosterNotNoShow": "Seule une personne marquée absente peut être signalée comme arrivée en retard.",
+  "refusalSessionRosterNotClosed": "Les présences de ce cours sont encore ouvertes : pointez plutôt la personne."
+}

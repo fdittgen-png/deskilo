@@ -298,6 +298,8 @@ String _otherLine(
 ) => switch (event.type) {
   // #4825 -- who asked for which whole place, never the bare type.
   EventType.spaceReservation when target.isNotEmpty => l10n.eventSpaceReservationRequested(actor, target),
+  // #3635 -- validators decide on who asked, for which class; its time is the entry's when, its person follows.
+  EventType.sessionLateCheckIn => l10n.eventSessionLateCheckInLine(actor, lateCheckInServiceOf(event)),
   EventType.paymentAttemptUnreadable =>
     _paymentAttemptUnreadableLine(l10n, event, names, currency),
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),

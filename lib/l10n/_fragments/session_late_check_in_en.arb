@@ -1,0 +1,43 @@
+{
+  "eventTypeSessionLateCheckIn": "Late check-in to a class",
+  "@eventTypeSessionLateCheckIn": {
+    "description": "#3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts"
+  },
+  "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
+  "@eventSessionLateCheckInLine": {
+    "description": "#3635 events feed: who reported a late check-in to which class (the person it is for follows)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterReportLate": "Report a late check-in",
+  "@sessionRosterReportLate": {
+    "description": "#3635 the roster of a closed class: ask that a person marked as not come counts as checked in"
+  },
+  "sessionRosterLateSent": "Sent for review: {person}'s late check-in. Nothing changes until it is accepted.",
+  "@sessionRosterLateSent": {
+    "description": "#3635 the roster: a late check-in was sent to the validators",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
+  "@refusalSessionRosterReviewed": {
+    "description": "#3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused"
+  },
+  "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
+  "@refusalSessionRosterNotNoShow": {
+    "description": "#3635 refusal DKO14 not_no_show"
+  },
+  "refusalSessionRosterNotClosed": "The attendance of this class is still open: check the person in instead.",
+  "@refusalSessionRosterNotClosed": {
+    "description": "#3635 refusal DKO14 not_closed"
+  }
+}

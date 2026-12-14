@@ -297,6 +297,10 @@ class PractitionerHoursFields extends StatelessWidget {
   }
 }
 
+/// #4804 -- midnight at the end of a day (24:00), and the time a span untied from it ends at instead.
+const _endOfDay = 24 * 60;
+const _lateEvening = 23 * 60;
+
 /// One span: what leads it (a day or a date), its from and to, what stands below them, and its problem.
 class _SpanRow extends StatelessWidget {
   const _SpanRow({
@@ -323,13 +327,15 @@ class _SpanRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    String clock(int minute) => material.formatTimeOfDay(
-      TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
-    );
+    // #4804 -- a span may end at midnight, the end of the day, which no clock time names
+    String clock(int minute) => minute >= _endOfDay
+        ? l10n.sessionHoursEndOfDay
+        : material.formatTimeOfDay(TimeOfDay(hour: minute ~/ 60, minute: minute % 60));
     Future<int?> pick(int minute) async {
+      final shown = minute >= _endOfDay ? _endOfDay - 1 : minute;
       final picked = await showAppTimePicker(
         context: context,
-        initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
+        initialTime: TimeOfDay(hour: shown ~/ 60, minute: shown % 60),
       );
       return picked == null ? null : picked.hour * 60 + picked.minute;
     }
@@ -371,6 +377,12 @@ class _SpanRow extends StatelessWidget {
                 },
                 child: Text(l10n.sessionHoursTo(clock(endMinute))),
               ),
+            ),
+            AppCheckbox(
+              key: ValueKey('$keyPrefix-end-of-day'),
+              value: endMinute >= _endOfDay,
+              title: l10n.sessionHoursUntilEndOfDay,
+              onChanged: (on) => onTimes(startMinute, on ? _endOfDay : _lateEvening),
             ),
             if (error case final error?)
               Text(

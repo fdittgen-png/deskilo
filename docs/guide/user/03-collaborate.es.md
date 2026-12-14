@@ -171,7 +171,7 @@ Usted decide, para cada tipo de acto, si una persona debe confirmarlo primero y 
 
 **Conviene saber**
 
-- Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
+- Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.
 - Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.
 - El aviso de la parte superior se aplica a todas las reglas: **Nadie valida lo propio**.
 - Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.
