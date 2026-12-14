@@ -6,6 +6,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/app_spacing.dart';
 import 'notched_bar_border.dart';
 import 'shell_bar_collapse.dart';
 import 'shell_bar_double_tap.dart';
@@ -484,7 +485,7 @@ class ShellBarTab extends StatelessWidget {
               child: selected ? destination.selectedIcon : destination.icon,
             ),
             if (showLabel) ...[
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSpacing.xxs),
               _label(context, color),
             ],
           ],

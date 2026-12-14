@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/work_hours.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 
 class SetupWeekStrip extends StatelessWidget {
   const SetupWeekStrip({
@@ -133,7 +134,7 @@ class _DayRow extends StatelessWidget {
                             '${_openAt(hour) ? 'open' : 'closed'}',
                           ),
                           height: 16,
-                          margin: const EdgeInsets.symmetric(horizontal: 0.5),
+                          margin: const EdgeInsets.symmetric(horizontal: KitMetrics.cellGap),
                           color: _openAt(hour)
                               ? colors.primary
                               : colors.outlineVariant,

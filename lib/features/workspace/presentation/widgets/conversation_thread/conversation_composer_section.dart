@@ -66,7 +66,7 @@ class ConversationComposerSection extends ConsumerWidget {
         );
     final frame = this.frame;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+      padding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.lg, bottom: AppSpacing.lg),
       child: frame != null
           ? frame(onSend, note)
           : note(

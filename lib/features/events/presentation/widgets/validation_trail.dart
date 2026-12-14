@@ -19,6 +19,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/event_decision.dart';
 
 /// The ordered decision trail of one event.
@@ -96,7 +97,7 @@ class ValidationTrail extends StatelessWidget {
           ),
         if (awaiting)
           Padding(
-            padding: EdgeInsets.only(top: ordered.isEmpty ? 0 : 2),
+            padding: ordered.isEmpty ? EdgeInsets.zero : const EdgeInsets.only(top: AppSpacing.xxs),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -159,7 +160,7 @@ class _TrailEntry extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 1),
+          padding: const EdgeInsets.only(top: KitMetrics.hairline),
           child: Text(
             lead,
             style: theme.textTheme.bodySmall?.copyWith(

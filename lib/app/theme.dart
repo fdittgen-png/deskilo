@@ -10,6 +10,7 @@ import '../core/theme/app_spacing.dart';
 import '../core/theme/contrast.dart';
 import '../core/theme/contrast_audit.dart';
 import '../core/theme/shell_metrics.dart';
+import '../core/ui/kit/kit_metrics.dart';
 import 'shell/desk_page_frame.dart';
 
 /// DesKilo brand palette — muted burnt orange (spec §14, decided 2026-07-07).
@@ -40,7 +41,7 @@ const FlexSubThemesData _subThemes = FlexSubThemesData(
   // (settings, booking, editors) fit more on screen without scrolling.
   inputDecoratorIsDense: true,
   inputDecoratorContentPadding:
-      EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      EdgeInsets.symmetric(horizontal: KitMetrics.fieldInset, vertical: AppSpacing.md),
   snackBarRadius: AppRadius.lg,
 );
 
@@ -155,7 +156,7 @@ ThemeData _finish(ThemeData base, {required bool animations}) {
       // target keeps them above the 44dp floor the touch-target guard
       // enforces. (ChipThemeData has no visualDensity; a global one would
       // shrink IconButtons below the 48dp guard, so we tighten padding.)
-      labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+      labelPadding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,
         vertical: AppSpacing.xs,

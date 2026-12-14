@@ -174,7 +174,7 @@ class DirectoryMemberRow extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(
         horizontal: AppSpacing.screenGutter,
-        vertical: AppSpacing.xs / 2,
+        vertical: AppSpacing.xxs,
       ),
       child: Material(
         color: cardColor,
@@ -202,7 +202,7 @@ class DirectoryMemberRow extends StatelessWidget {
       background: Container(
         margin: const EdgeInsets.symmetric(
           horizontal: AppSpacing.screenGutter,
-          vertical: AppSpacing.xs / 2,
+          vertical: AppSpacing.xxs,
         ),
         decoration: BoxDecoration(
           color: AppStatusColors.successOf(brightness),

@@ -121,7 +121,7 @@ class MemberMoneyCard extends ConsumerWidget {
     };
 
     Widget label(String text) => Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 2),
+          padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xxs),
           child: Text(
             text.toUpperCase(),
             style: theme.textTheme.labelSmall?.copyWith(
@@ -172,7 +172,7 @@ class MemberMoneyCard extends ConsumerWidget {
           label(l10n.invoicePdfPayments),
           for (final payment in payments)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
               child: Row(children: [
                 Expanded(
                   child: Text(
@@ -236,7 +236,7 @@ class _InvoiceRow extends StatelessWidget {
             : (l10n.memberInvoicePaid);
     return Padding(
       key: ValueKey('member-invoice-${invoice.id}'),
-      padding: const EdgeInsets.symmetric(vertical: 2),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
       child: Row(children: [
         Expanded(
           child: Column(

@@ -172,7 +172,7 @@ void main() {
         findsOneWidget);
     expect(
       tester
-          .widget<PopupMenuItem<VoidCallback?>>(
+          .widget<ListTile>(
               find.byKey(const ValueKey('report-designer-undo-item')))
           .enabled,
       isFalse,

@@ -457,14 +457,14 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 **Conviene saber**
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
-- El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
+- El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee **Clases y citas › Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](#estilo-de-navegación) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
 
 <p><img src="images/user-start-navigation--header.es.bb6f8a2ed.jpg" width="280"></p>
 
-<p><img src="images/user-start-navigation--sidebar.es.b8fa17aa9.jpg" width="560"></p>
+<p><img src="images/user-start-navigation--sidebar.es.b5d6c3db6.jpg" width="560"></p>
 
 **Véase también:** [Estilo de navegación](#estilo-de-navegación) · [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios)
 
@@ -4994,6 +4994,10 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 **Conviene saber**
 
 - Las horas libres salen del horario del profesional, menos lo ya reservado, con el tiempo que el servicio deja libre antes y después. El negocio fija esos tiempos y el intervalo entre dos horas libres en sus ajustes (Citas: intervalo entre horas libres, tiempo libre antes, tiempo libre después); un servicio puede fijar los suyos en su ficha, en **Tiempos de la cita**.
+- Cuando un servicio pide un anticipo (una parte de su precio, fijada por la empresa o en la ficha del servicio en **Tiempos de la cita**), la reserva guarda la hora y emite la factura del anticipo. La hora queda reservada el tiempo que fija la empresa (30 minutos salvo otro ajuste) y esa reserva termina antes de que termine la cancelación gratuita. Pague la factura desde sus finanzas: **Pagar** en la confirmación las abre. Pagado entero a tiempo, la cita queda confirmada.
+- Si no está pagado cuando termina la reserva, la hora vuelve a quedar libre y la factura del anticipo se anula con una factura rectificativa: no debe nada. El dinero que llegue de todos modos sigue siendo su crédito con la empresa, que anota si se reembolsó o se mantiene como crédito; la cita no vuelve.
+- Solo se pide un anticipo donde el país de la empresa lo factura (hoy Francia y el Reino Unido); en otros lugares, un servicio que lo pide no se puede reservar y su ficha dice por qué. Una hora demasiado cerca del final de su cancelación gratuita no se reserva con anticipo, y usted tiene como máximo tantos anticipos sin pagar como permite la empresa (Citas: anticipos sin pagar por persona, uno salvo otro ajuste).
+- Para la empresa: un anticipo pagado después de terminar su reserva aparece arriba en **Pagos por conciliar**, donde quien gestiona la facturación lo marca como **Reembolsado** o **Mantenido como crédito**.
 - Cuando una sala es también un espacio que los miembros reservan (una oficina, una mesa), solo se ofrece una hora en ella si nadie ha reservado ese espacio, la planta en la que está o un puesto dentro de él, para esa hora. Otra sala libre del mismo tipo sigue ofreciendo la hora.
 - **Cualquiera** da la hora al primer profesional que la tiene libre, en un orden fijo. Solo se nombra a los profesionales que aceptaron mostrarse.
 - Si otra persona reservó la misma hora justo antes que usted, se le avisa y se le ofrecen las **Siguientes horas libres**: toque una para elegirla.

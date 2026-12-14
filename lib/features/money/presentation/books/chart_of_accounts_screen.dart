@@ -357,7 +357,7 @@ class _Entries extends ConsumerWidget {
     children: [
       Flexible(
         child: Padding(
-          padding: EdgeInsetsDirectional.only(start: k.qualifier == null ? 0 : AppSpacing.lg),
+          padding: k.qualifier == null ? EdgeInsetsDirectional.zero : const EdgeInsetsDirectional.only(start: AppSpacing.lg),
           child: Text(bookKindLabel(l10n, k.role, k.qualifier), overflow: TextOverflow.ellipsis),
         ),
       ),

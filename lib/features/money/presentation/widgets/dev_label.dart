@@ -5,6 +5,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 
 /// A development space's name with DEV beside it, in the development
 /// colour: test data must never read as production in Me.
@@ -34,7 +35,7 @@ class DevLabel extends StatelessWidget {
         const SizedBox(width: 6),
         Container(
           key: const ValueKey('dev-label-chip'),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+          padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: KitMetrics.hairline),
           decoration: BoxDecoration(
             border: Border.all(color: tone.withValues(alpha: .6)),
             borderRadius: AppRadius.smAll,

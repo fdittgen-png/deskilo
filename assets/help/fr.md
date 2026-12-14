@@ -438,14 +438,14 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 **Bon à savoir**
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
-- Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
+- Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours** : la page porte ce nom et c'est la première page du groupe, son chemin se lit donc **Cours et rendez-vous › Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](help:user.profile.settings.navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
 
 ![](assets/help/images/user-start-navigation--header.fr.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.fr.b5d6c3db6.jpg)
 
 **Voir aussi:** [Style de navigation](help:user.profile.settings.navigation) · [Moi : votre accueil et vos espaces](help:user.me.home)
 
@@ -4749,6 +4749,10 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 **Bon à savoir**
 
 - Les créneaux libres viennent des horaires du praticien, moins ce qui est déjà réservé, avec le temps que la prestation garde libre avant et après. Le commerce fixe ces temps et l’intervalle entre deux créneaux dans ses réglages (Rendez-vous : intervalle entre les créneaux, temps gardé libre avant, temps gardé libre après) ; une prestation peut fixer les siens sur sa fiche, sous **Temps du rendez-vous**.
+- Quand une prestation demande un acompte (une part de son prix, fixée par l’entreprise ou sur la fiche de la prestation sous **Temps du rendez-vous**), la réservation garde le créneau et émet la facture d’acompte. Le créneau est gardé pendant la durée fixée par l’entreprise (30 minutes sauf réglage contraire) et cette durée se termine avant la fin de l’annulation gratuite. Payez la facture depuis vos finances : **Payer** sur la confirmation les ouvre. Payé en entier à temps, le rendez-vous est confirmé.
+- S’il n’est pas payé à la fin de cette durée, le créneau redevient libre et la facture d’acompte est annulée par un avoir : vous ne devez rien. L’argent qui arrive malgré tout reste votre crédit auprès de l’entreprise, qui indique s’il a été remboursé ou gardé en crédit ; le rendez-vous ne revient pas.
+- Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée et sa fiche dit pourquoi. Un créneau trop proche de la fin de son annulation gratuite n’est pas gardé pour un acompte, et vous avez au plus autant d’acomptes impayés que l’entreprise le permet (Rendez-vous : acomptes impayés qu’une personne peut avoir, un sauf réglage contraire).
+- Pour l’entreprise : un acompte payé après la fin de sa réservation apparaît en haut de **Paiements à rapprocher**, où la personne qui gère la facturation le marque **Remboursé** ou **Gardé en crédit**.
 - Quand une salle est aussi un espace que les membres réservent (un bureau, une table), un créneau n’y est proposé que si personne n’a réservé cet espace, le niveau où il se trouve ou une place à l’intérieur, à ce moment-là. Une autre salle libre du même type propose toujours le créneau.
 - **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
 - Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.

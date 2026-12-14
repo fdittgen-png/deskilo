@@ -224,7 +224,7 @@ class _DirectoryPill extends StatelessWidget {
       key: chipKey,
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs / 2,
+        vertical: AppSpacing.xxs,
       ),
       decoration: BoxDecoration(
         color: background,

@@ -15,6 +15,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/seat_state_colors.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import 'week_grid.dart';
 import 'week_grid_pocket.dart';
 
@@ -415,7 +416,7 @@ class WeekGridEmptyHint extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 48),
+          padding: const EdgeInsets.only(top: KitMetrics.emptyStateTop),
           child: EmptyState(
             icon: Icons.view_week_outlined,
             title: context.l10n.planNoLevels,

@@ -149,6 +149,8 @@ class SessionBookingAnswer {
     this.waitingPosition,
     this.late = false,
     this.replayed = false,
+    this.heldUntil,
+    this.deposit,
   });
 
   factory SessionBookingAnswer.fromJson(Object? json) {
@@ -159,6 +161,16 @@ class SessionBookingAnswer {
       waitingPosition: r.intOrNull('waiting_position'),
       late: r.boolOr('late', fallback: false),
       replayed: r.boolOr('replayed', fallback: false),
+      heldUntil: r.dateTimeOrNull('held_until'),
+      deposit: switch (r.objectOrNull('deposit')) {
+        final d? => DepositDue(
+          invoiceId: d.string('invoice_id'),
+          number: d.stringOr('number'),
+          amountMinor: d.intOrNull('amount_minor') ?? 0,
+          currency: d.stringOr('currency'),
+        ),
+        null => null,
+      },
     );
   }
 
@@ -167,6 +179,24 @@ class SessionBookingAnswer {
   final int? waitingPosition;
   final bool late;
   final bool replayed;
+
+  /// #3637 -- until when an appointment that asks a deposit is held while it is paid; null for any other booking.
+  final DateTime? heldUntil;
+
+  /// #3637 -- the deposit invoice to pay for a held appointment.
+  final DepositDue? deposit;
+}
+
+/// #3637 -- the deposit invoice of a held appointment: paid in full while the time is held, the appointment is
+/// confirmed; otherwise the time is freed and the invoice credited.
+@immutable
+class DepositDue {
+  const DepositDue({required this.invoiceId, required this.number, required this.amountMinor, required this.currency});
+
+  final String invoiceId;
+  final String number;
+  final int amountMinor;
+  final String currency;
 }
 
 /// Where bookings are read and made: the server, or the Demo.
