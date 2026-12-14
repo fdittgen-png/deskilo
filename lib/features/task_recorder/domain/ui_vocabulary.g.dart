@@ -6474,6 +6474,7 @@ const List<String> uiKeyPatterns = [
   'demo-allocation-{}',
   'demo-annex-studio-{}-a',
   'demo-annex-studio-{}-b',
+  'demo-appointment-{}',
   'demo-asset-{}',
   'demo-bank-{}',
   'demo-bill-rent-{}',
