@@ -446,6 +446,10 @@ class DemoSessionBooking implements SessionBookingPort {
       PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');
 }
 
+/// #3637 -- a refusal of the Demo's sessions as the server raises it: [code] and its JSON [details].
+PostgrestException demoSessionRefusal(String code, String details) =>
+    PostgrestException(message: 'refused', code: code, details: details);
+
 final _books = Expando<DemoSessionBooking>('demo session bookings');
 
 /// #3636 -- the classes [memberId] holds in the Demo business whose money is [money], for its calendar.

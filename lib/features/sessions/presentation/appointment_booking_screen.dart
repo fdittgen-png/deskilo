@@ -93,8 +93,9 @@ class _PickerState extends ConsumerState<_Picker> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final today = ref.watch(businessDayProvider);
-    final day = _day ?? today;
+    // the first day offered: today on the business's calendar
+    final first = ref.watch(businessDayProvider);
+    final day = _day ?? first;
     return ListView(
       padding: AppSpacing.gutterAll,
       children: [
@@ -140,7 +141,7 @@ class _PickerState extends ConsumerState<_Picker> {
           child: Row(
             children: [
               for (var i = 0; i < _daysOffered; i++)
-                if (DateTime(today.year, today.month, today.day + i) case final d)
+                if (DateTime(first.year, first.month, first.day + i) case final d)
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                     child: ChoiceChip(

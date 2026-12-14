@@ -7,14 +7,12 @@
 // Saturday.
 import 'dart:convert' show jsonEncode;
 
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-
 import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
 import '../data/demo_money.dart';
-import '../data/demo_sessions.dart' show DemoSessionBooking;
+import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
@@ -484,8 +482,7 @@ class DemoAppointments implements AppointmentPort {
       booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true),
       sessionId: a.sessionId, practitionerId: a.practitionerId, startsAt: a.startsAt, endsAt: a.endsAt);
 
-  static PostgrestException _refused(Map<String, Object> detail) =>
-      PostgrestException(message: 'refused', code: DkCode.dko08, details: jsonEncode(detail));
+  static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));
 }
 
 /// How many next free times a refusal names (as 1176's session_next_free_times is asked for).

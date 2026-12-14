@@ -339,9 +339,7 @@ const List<ExportSource> workspaceExportSources = [
       'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes',
       // #4681 — its promotional price and its days.
       'promo_price_cents', 'promo_from', 'promo_until',
-      'session_min_participants',
-      // #3637 — an appointment's own buffers and the step of its free times.
-      'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes',
+      'session_min_participants', 'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', // #3637
       // #2833 — the terms its public price is compared by.
       'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
     },

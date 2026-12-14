@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader,
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
+import '../../../core/text/collation.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 
@@ -60,7 +61,7 @@ class SupabaseAppointments implements AppointmentPort {
             id: r.string('id'),
             name: r.stringOr('name'),
             durationMinutes: r.intOrNull('duration_minutes') ?? 0,
-            practitioners: [...?byService[r.string('id')]]..sort((a, b) => a.name.compareTo(b.name)),
+            practitioners: [...?byService[r.string('id')]]..sort((a, b) => compareNames(a.name, b.name)),
           ),
     ];
   }
