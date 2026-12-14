@@ -103,7 +103,7 @@ class InvoiceDetailSections {
                       ),
                     ),
                     // #4162 -- an issued commercial line's exact measure.
-                    if (invoiceLineMeasureText(l10n, position) case final measure?)
+                    if (invoiceLineMeasureText(l10n, position, appFormatOf(context)) case final measure?)
                       Text(
                         measure,
                         key: ValueKey('invoice-detail-line-measure-$i'),

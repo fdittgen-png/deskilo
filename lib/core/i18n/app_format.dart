@@ -188,6 +188,17 @@ class AppFormat {
     return '${_exactText(negative ? '-$major' : major)} $currency';
   }
 
+  /// #5002 -- an exact amount in major units (`9.5`, a unit price that may hold more digits than the currency's
+  /// minor units) in the member's format, at least the currency's own decimals, its code after it: `9.50 EUR`.
+  String exactMajor(String major, String currency) {
+    final exponent = exponentOf(currency);
+    final dot = major.indexOf('.');
+    final whole = dot < 0 ? major : major.substring(0, dot);
+    var fraction = dot < 0 ? '' : major.substring(dot + 1);
+    if (fraction.length < exponent) fraction = fraction.padRight(exponent, '0');
+    return '${_exactText(fraction.isEmpty ? whole : '$whole.$fraction')} $currency';
+  }
+
   /// A canonical decimal text (`-1234.5`) in the member's format: the whole
   /// part grouped when [grouped], the fraction kept as it is.
   String _exactText(String text, {bool grouped = true}) {

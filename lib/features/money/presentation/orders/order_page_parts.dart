@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/text_limits.dart';
@@ -114,7 +115,11 @@ class OrderLinesCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(numberedLineText(line)),
-                Text('${line.quantity} ${line.unitLabel} × ${line.unitPrice}', style: quiet),
+                // #5002 -- as a quote words its line: the quantity with its unit, the price as money
+                Text(
+                  quoteLineText(l10n, appFormatOf(context), line, shown.totals?.currency ?? appFormatOf(context).currencyCode),
+                  style: quiet,
+                ),
               ],
             ),
           if (shown.totals == null)
