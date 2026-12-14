@@ -453,8 +453,6 @@
 
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
 
-      "lib/features/money/presentation/widgets/report_template_toolbar.dart": 1,
-
       "lib/features/money/presentation/widgets/report_visual_editor.dart": 4,
 
       "lib/features/money/presentation/widgets/report_visual_editor_actions.dart": 4,

@@ -286,6 +286,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
+              key: const ValueKey('auth-password'),
               controller: _password,
               label: l10n.authPasswordLabel,
               action: IconButton(

@@ -127,6 +127,12 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
     }
   }
 
+  /// The text of [key]'s field; a field the form gained after it was opened gets its controller when first drawn.
+  TextEditingController _controllerOf(String key) => _controllers.putIfAbsent(key, () {
+    final value = widget.controller.answers[key];
+    return TextEditingController(text: value == null ? '' : '$value');
+  });
+
   @override
   void dispose() {
     for (final c in _controllers.values) {
@@ -290,11 +296,7 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
       case WorkspaceFieldType.date:
         return AppTextField(
           key: WorkspaceFieldsSection.keyOf(field.key),
-          // A field the form gained after it was opened gets its controller when it is first drawn.
-          controller: _controllers.putIfAbsent(field.key, () {
-            final value = widget.controller.answers[field.key];
-            return TextEditingController(text: value == null ? '' : '$value');
-          }),
+          controller: _controllerOf(field.key),
           enabled: widget.enabled,
           maxLines: field.type == WorkspaceFieldType.longText ? 4 : 1,
           keyboardType: switch (field.type) {
