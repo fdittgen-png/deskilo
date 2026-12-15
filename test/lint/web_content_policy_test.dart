@@ -13,13 +13,16 @@ import 'package:flutter_test/flutter_test.dart';
 /// The app page: its own files, the engine's compiled code and the style
 /// elements it inserts, and any server a person chooses at run time over
 /// TLS (its requests and its images), or a local one being set up.
+/// #5136 -- `blob:` under connect-src: a file a person picks is handed to
+/// the app as a blob address, and the app reads it with a request. Without
+/// it no picked file can be read: an import answers that it cannot open it.
 const _appPolicy =
     "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; "
     "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; "
     "font-src 'self'; "
     "connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:* "
     // #4831 -- no `http://[::1]:*`: a browser rejects a bracketed IPv6 host with a port wildcard
-    'ws://localhost:* ws://127.0.0.1:*; '
+    'ws://localhost:* ws://127.0.0.1:* blob:; '
     "manifest-src 'self'; object-src 'none'; base-uri 'self'; "
     "form-action 'self'";
 
@@ -66,6 +69,11 @@ void main() {
     final trace = File('tool/web/first_load_trace.mjs').readAsStringSync();
     expect(trace, contains("'securitypolicyviolation'"));
     expect(trace, contains("failOnRefusal('before the first frame')"));
+    expect(
+      trace,
+      contains('the page cannot read a file a person picks'),
+      reason: '#5136: the start-up step reads a blob the way a picked file is',
+    );
     final workflow = File('.github/workflows/web.yml').readAsStringSync();
     expect(workflow, contains('node tool/web/first_load_trace.mjs'));
   });
