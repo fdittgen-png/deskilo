@@ -25,6 +25,7 @@ import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/presentation/connect_with_identity_sheet.dart';
 import '../../directory/presentation/connection_outcome_text.dart';
@@ -40,7 +41,10 @@ class CreateHostSheet extends ConsumerStatefulWidget {
   /// no host is enrolled, otherwise the choice; back from it, what my home
   /// says now. A personal home that hosts no space never opens its own
   /// onboarding: the choice says there is nowhere to create.
-  static Future<void> start(BuildContext context, WidgetRef ref) async {
+  static Future<void> start(BuildContext context, WidgetRef ref) =>
+      runModalAction(context, #createHost, () => _start(context, ref));
+
+  static Future<void> _start(BuildContext context, WidgetRef ref) async {
     final hosts = ref.read(workspaceHostsProvider).value;
     final route = hosts != null && hosts.hosts.isEmpty && hosts.hereHosts
         ? '/onboarding'
