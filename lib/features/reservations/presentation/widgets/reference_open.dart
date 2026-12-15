@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/prepare_modal.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../../plan/domain/desk.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/level.dart';
@@ -30,6 +35,7 @@ Future<ResolvedSpace?> resolveSpaceById(
   String id,
 ) async {
   final levels = await ref.read(levelsProvider.future);
+  if (!ref.context.mounted) return null;
   if (kind == SpaceKind.level) {
     final level = levels.where((l) => l.id == id).firstOrNull;
     if (level == null) return null;
@@ -85,8 +91,16 @@ Future<void> openSpaceById(
   required SpaceKind kind,
   required String id,
 }) async {
+  await _openReference<ResolvedSpace>(
+    context, ref, (kind, id),
+    read: () => resolveSpaceById(ref, kind, id),
+    retry: () => openSpaceById(context, ref, kind: kind, id: id),
+    present: (resolved) => _presentSpace(context, ref, kind, resolved),
+  );
+}
+
+Future<void> _presentSpace(BuildContext context, WidgetRef ref, SpaceKind kind, ResolvedSpace? resolved) async {
   final l10n = context.l10n;
-  final resolved = await resolveSpaceById(ref, kind, id);
   if (!context.mounted) return;
   if (resolved == null) {
     AppSnack.error(
@@ -116,25 +130,56 @@ Future<void> openReservationById(
   WidgetRef ref,
   String reservationId,
 ) async {
+  await _openReference<Reservation>(
+    context, ref, (#reservation, reservationId),
+    read: () => ref.read(reservationRepositoryProvider).fetchById(reservationId),
+    retry: () => openReservationById(context, ref, reservationId),
+    present: (reservation) async {
+      if (reservation == null) {
+        AppSnack.error(context, context.l10n.noteRefGone);
+        return;
+      }
+      await showReservationDetail(context, ref, reservation);
+    },
+  );
+}
+
+Future<void> _openReference<T>(
+  BuildContext context,
+  WidgetRef ref,
+  Object target, {
+  required Future<T?> Function() read,
+  required Future<void> Function() retry,
+  required Future<void> Function(T?) present,
+}) {
+  final workspace = ref.read(currentWorkspaceProvider).value?.id;
   final l10n = context.l10n;
-  final Reservation? reservation;
-  try {
-    reservation = await ref
-        .read(reservationRepositoryProvider)
-        .fetchById(reservationId);
-  } on ReservationUnreadable catch (caught, caughtStack) {
-    TraceLogger.instance.log(TraceLevel.info, 'reservations', 'reference_open: ReservationUnreadable handled', error: caught, stackTrace: caughtStack);
-    // #3884 -- it exists; this version cannot show it. Not "gone".
-    if (context.mounted) AppSnack.error(context, l10n.reservationUnreadable);
-    return;
-  }
-  if (!context.mounted) return;
-  if (reservation == null) {
-    AppSnack.error(
-      context,
-      l10n.noteRefGone,
-    );
-    return;
-  }
-  await showReservationDetail(context, ref, reservation);
+  bool current() => ref.context.mounted && ref.read(currentWorkspaceProvider).value?.id == workspace;
+  return runModalAction(context, (workspace, target), () async {
+    final (T?,)? result;
+    try {
+      result = await prepareModal<T?>(
+        context,
+        read: read,
+        stillCurrent: current,
+        loadingLabel: l10n.myReservationsLoadingMore,
+      );
+    } on ReservationUnreadable catch (error, stack) {
+      TraceLogger.instance.log(TraceLevel.info, 'reservations', 'reference unreadable', error: error, stackTrace: stack);
+      if (context.mounted && current()) AppSnack.error(context, l10n.reservationUnreadable);
+      return;
+    } on Object catch (error, stack) {
+      TraceLogger.instance.error('reservations', 'reference read failed', error: error, stackTrace: stack);
+      if (!context.mounted || !current()) return;
+      AppSnack.error(
+        context,
+        l10n.workspaceGenericError,
+        action: SnackBarAction(label: l10n.commonRetry, onPressed: () {
+          if (context.mounted && current()) unawaited(retry());
+        }),
+      );
+      return;
+    }
+    if (result != null && context.mounted && current()) await present(result.$1);
+  });
 }
