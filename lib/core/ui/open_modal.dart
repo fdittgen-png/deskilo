@@ -33,6 +33,7 @@ Future<T?> openModal<T>(
   ModalKind kind = ModalKind.dialog,
   Object? id,
   bool presenting = false,
+  bool preparing = false,
   bool shareResult = true,
 }) {
   if (!context.mounted) return Future<T?>.value();
@@ -50,8 +51,8 @@ Future<T?> openModal<T>(
     if (identical(_presenting[scope], result)) _presenting.remove(scope);
   }
 
-  if (presenting) {
-    _presenting[scope] = result;
+  if (preparing || presenting) _presenting[scope] = result;
+  if (presenting && !preparing) {
     WidgetsBinding.instance.addPostFrameCallback((_) => releaseFrame());
   }
 
