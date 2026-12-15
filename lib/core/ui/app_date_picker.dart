@@ -27,7 +27,7 @@ Future<DateTime?> showAppDatePicker({
   AppFormat? format,
   String? helpText,
 }) =>
-    openModal(context, kind: ModalKind.picker, () => showDatePicker(
+    openModal(context, kind: ModalKind.picker, presenting: true, () => showDatePicker(
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,
@@ -44,7 +44,7 @@ Future<DateTimeRange?> showAppDateRangePicker({
   AppFormat? format,
   DateTimeRange? initialDateRange,
 }) =>
-    openModal(context, kind: ModalKind.picker, () => showDateRangePicker(
+    openModal(context, kind: ModalKind.picker, presenting: true, () => showDateRangePicker(
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,
