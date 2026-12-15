@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/money/presentation/screens/bank_accounts_screen.dart';
+import '../../features/money/presentation/screens/bank_statements_screen.dart';
 import '../../features/money/presentation/screens/expense_categories_screen.dart';
 import '../../features/money/presentation/screens/guest_passes_screen.dart';
 import '../../features/money/presentation/screens/money_hubs_screen.dart';
@@ -204,6 +205,17 @@ List<RouteBase> _moneyMasterDataRoutes(RouteEnv env) {
     GoRoute(
       path: Routes.moneyBankAccounts,
       builder: (context, state) => const BankAccountsScreen(),
+      redirect: env.guard(
+        const RouteAccess(
+          features: [WorkspaceFeature.bankImport],
+          to: '/money',
+        ),
+      ),
+    ),
+    // #5136 -- the bank statements: load a file, map its movements.
+    GoRoute(
+      path: Routes.moneyBank,
+      builder: (context, state) => const BankStatementsScreen(),
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.bankImport],

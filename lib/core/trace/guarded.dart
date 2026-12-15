@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
 import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
+import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
 import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
@@ -150,7 +151,7 @@ Future<String?> guardSubmit(
     return await submit();
   } on Object catch (e, st) {
     _traceCaught('ui', 'the save of the form "$form" threw instead of refusing', e, st, otherwise: TraceLevel.error);
-    return guardedFailureText(l10n, e, otherwise: l10n.kitCommitFailed);
+    return guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.kitCommitFailed));
   }
 }
 

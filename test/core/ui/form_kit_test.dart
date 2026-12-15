@@ -9,6 +9,7 @@
 // clears a field's problem as soon as that field is edited.
 import 'dart:async';
 
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -123,7 +124,14 @@ void main() {
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
-    expect(find.text('Not saved. Try again.'), findsOneWidget);
+    // The cause is not known: the sentence says so, and where to report it.
+    expect(
+      find.text(
+        'Not saved. Try again. The app could not determine the cause. If it happens again, report it at '
+        '${ProblemReport.issuesUrl} or write to ${ProblemReport.contact}.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('New thing'), findsOneWidget, reason: 'still open');
     expect(
       tester.widget<FilledButton>(find.byKey(const ValueKey('save'))).onPressed,

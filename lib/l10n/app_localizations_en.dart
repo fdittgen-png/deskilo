@@ -2814,7 +2814,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankCsvValueDate => 'Value date column';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Bank statement';
+
+  @override
+  String get bankFileUnreadable =>
+      'The file could not be opened: this browser or device did not hand it over. Nothing was imported. Choose the file again; if it happens again, save it on this device and choose it from there.';
 
   @override
   String get bankFormatCamt052 => 'ISO 20022 account report (camt.052)';
@@ -2860,11 +2869,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'The statement could not be imported. Nothing was added.';
+      'The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.';
 
   @override
   String get bankImportNeedsAccount =>
       'Add the bank account first, under Settings › Master data › Bank accounts.';
+
+  @override
+  String get bankImportReadFailed =>
+      'The file was read, but the bank accounts and open invoices of the business could not be loaded to compare it with. Nothing was imported. Check the connection, then import the file again.';
 
   @override
   String get bankImportRepeated =>
@@ -2968,10 +2981,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Map its movements';
+
+  @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankPageBack => 'Back to the statements';
+
+  @override
+  String get bankPageChoose =>
+      'Import a file or choose a statement: its movements appear here to be mapped.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Choose the file your bank produces (OFX, QFX, camt, MT940, CODA, CFONB, QIF or CSV), or drop it on this page. You see what was read before anything is imported.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Load the file';
+
+  @override
+  String get bankPageMapHint =>
+      'Money in settles an invoice. Money out is reconciled with a payment recorded as made. Nothing is written until you confirm.';
+
+  @override
+  String get bankPageMapTitle => '2 · Map the movements';
+
+  @override
+  String get bankPageStatements => 'Imported statements';
 
   @override
   String get bankPreviewAccount => 'Bank account';
@@ -14287,6 +14327,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'This part could not be shown. Go back and open it again.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what The app could not determine the cause. If it happens again, report it at $url or write to $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>

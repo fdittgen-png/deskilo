@@ -110,7 +110,7 @@
   "@bankImportRepeated": {
     "description": "#2380 Snack: this very file was imported before."
   },
-  "bankImportFailed": "The statement could not be imported. Nothing was added.",
+  "bankImportFailed": "The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.",
   "@bankImportFailed": {
     "description": "#2380 Snack: the server refused or could not be reached."
   },
