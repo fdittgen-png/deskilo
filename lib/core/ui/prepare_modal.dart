@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'loading_view.dart';
+import 'open_modal.dart';
 
 const _grace = Duration(milliseconds: 100);
 const _readLimit = Duration(seconds: 30);
@@ -17,7 +18,20 @@ Future<(T,)?> prepareModal<T>(
   required Future<T> Function() read,
   required bool Function() stillCurrent,
   required String loadingLabel,
-}) async {
+}) => openModal<(T,)>(
+  context,
+  () => _prepare<T>(context, read, stillCurrent, loadingLabel),
+  id: #preparingModal,
+  shareResult: false,
+  preparing: true,
+);
+
+Future<(T,)?> _prepare<T>(
+  BuildContext context,
+  Future<T> Function() read,
+  bool Function() stillCurrent,
+  String loadingLabel,
+) async {
   final navigator = Navigator.of(context, rootNavigator: true);
   final source = ModalRoute.of(context);
   final visible = ValueNotifier(false);
