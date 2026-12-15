@@ -85,9 +85,13 @@ class _GroupHeader extends ConsumerWidget {
   final InvoiceGroupView view;
   final VoidCallback onDeleted;
 
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+  Future<void> _delete(BuildContext context, WidgetRef ref) =>
+      runModalAction(context, (#deleteInvoiceGroup, view.group.id), () => _confirmDelete(context, ref));
+
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final yes = await showAppDialog<bool>(
+      id: (#deleteGroupConfirmation, view.group.id),
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('finances-group-delete-confirm'),
