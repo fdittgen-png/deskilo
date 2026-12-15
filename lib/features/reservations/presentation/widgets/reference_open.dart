@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -94,7 +92,6 @@ Future<void> openSpaceById(
   await _openReference<ResolvedSpace>(
     context, ref, (kind, id),
     read: () => resolveSpaceById(ref, kind, id),
-    retry: () => openSpaceById(context, ref, kind: kind, id: id),
     present: (resolved) => _presentSpace(context, ref, kind, resolved),
   );
 }
@@ -133,7 +130,6 @@ Future<void> openReservationById(
   await _openReference<Reservation>(
     context, ref, (#reservation, reservationId),
     read: () => ref.read(reservationRepositoryProvider).fetchById(reservationId),
-    retry: () => openReservationById(context, ref, reservationId),
     present: (reservation) async {
       if (reservation == null) {
         AppSnack.error(context, context.l10n.noteRefGone);
@@ -149,37 +145,54 @@ Future<void> _openReference<T>(
   WidgetRef ref,
   Object target, {
   required Future<T?> Function() read,
-  required Future<void> Function() retry,
   required Future<void> Function(T?) present,
 }) {
-  final workspace = ref.read(currentWorkspaceProvider).value?.id;
+  // A cold deep link can finish loading the initial workspace mid-read.
+  // Its future stays the same. Switching workspace replaces that future.
+  final workspace = ref.read(currentWorkspaceProvider.future)..ignore();
   final l10n = context.l10n;
-  bool current() => ref.context.mounted && ref.read(currentWorkspaceProvider).value?.id == workspace;
+  bool current() => ref.context.mounted && identical(ref.read(currentWorkspaceProvider.future), workspace);
   return runModalAction(context, (workspace, target), () async {
-    final (T?,)? result;
-    try {
-      result = await prepareModal<T?>(
-        context,
-        read: read,
-        stillCurrent: current,
-        loadingLabel: l10n.myReservationsLoadingMore,
-      );
-    } on ReservationUnreadable catch (error, stack) {
-      TraceLogger.instance.log(TraceLevel.info, 'reservations', 'reference unreadable', error: error, stackTrace: stack);
-      if (context.mounted && current()) AppSnack.error(context, l10n.reservationUnreadable);
-      return;
-    } on Object catch (error, stack) {
-      TraceLogger.instance.error('reservations', 'reference read failed', error: error, stackTrace: stack);
-      if (!context.mounted || !current()) return;
-      AppSnack.error(
-        context,
-        l10n.workspaceGenericError,
-        action: SnackBarAction(label: l10n.commonRetry, onPressed: () {
-          if (context.mounted && current()) unawaited(retry());
-        }),
-      );
+    while (context.mounted && current()) {
+      final (T?,)? result;
+      try {
+        result = await prepareModal<T?>(
+          context,
+          read: read,
+          stillCurrent: current,
+          loadingLabel: l10n.myReservationsLoadingMore,
+        );
+      } on ReservationUnreadable catch (error, stack) {
+        TraceLogger.instance.log(TraceLevel.info, 'reservations', 'reference unreadable', error: error, stackTrace: stack);
+        if (context.mounted && current()) AppSnack.error(context, l10n.reservationUnreadable);
+        return;
+      } on Object catch (error, stack) {
+        TraceLogger.instance.error('reservations', 'reference read failed', error: error, stackTrace: stack);
+        if (!context.mounted || !current()) return;
+        // Keep the deep-link host alive until the user decides whether to retry.
+        final retry = await showAppDialog<bool>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            content: Text(l10n.workspaceGenericError),
+            actions: [
+              TextButton(
+                key: const ValueKey('reference-read-cancel'),
+                onPressed: () => Navigator.of(dialog).pop(false),
+                child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+              ),
+              FilledButton(
+                key: const ValueKey('reference-read-retry'),
+                onPressed: () => Navigator.of(dialog).pop(true),
+                child: Text(l10n.commonRetry),
+              ),
+            ],
+          ),
+        );
+        if (retry != true) return;
+        continue;
+      }
+      if (result != null && context.mounted && current()) await present(result.$1);
       return;
     }
-    if (result != null && context.mounted && current()) await present(result.$1);
   });
 }
