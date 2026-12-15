@@ -77,6 +77,10 @@ enum BankFileProblem {
   /// An account or a bank id longer than a statement keeps
   /// ([BankColumnWidths]).
   tooLong,
+
+  /// #5136 -- several accounts in one file: a statement is of one account,
+  /// and the file is otherwise readable, so this is said and not "malformed".
+  severalAccounts,
 }
 
 /// The widths of the columns a statement and its movements are stored in

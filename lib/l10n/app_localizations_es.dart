@@ -2914,6 +2914,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicado';
 
   @override
@@ -3187,6 +3192,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'El archivo no indica ninguna cuenta. No se ha importado nada.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'El archivo contiene varias cuentas. Exporte un archivo por cuenta en el banco. No se ha importado nada.';
 
   @override
   String get bankRefusedTooLarge =>

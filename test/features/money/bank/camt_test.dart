@@ -231,7 +231,7 @@ void main() {
           text.replaceFirst('</Stmt>', '</Stmt>$other'),
           BankFileFormat.camt053,
         ),
-        _refused(BankFileProblem.malformed),
+        _refused(BankFileProblem.severalAccounts),
       );
     });
   });

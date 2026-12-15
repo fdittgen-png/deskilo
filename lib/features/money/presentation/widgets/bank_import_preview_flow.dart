@@ -7,10 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/scoped_form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/bank_import_commands.dart';
 import '../../application/bank_import_preview.dart';
 import '../../domain/bank/bank_file.dart';
 import '../../domain/bank/bank_match.dart';
@@ -22,6 +23,7 @@ import '../../providers/money_providers.dart';
 import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_import_preview_sheet.dart';
+import 'bank_notice.dart';
 
 /// One recognised file of [workspaceId], from its preview to its import.
 class BankImportPreviewFlow {
@@ -29,6 +31,9 @@ class BankImportPreviewFlow {
 
   final WidgetRef _ref;
   final String workspaceId;
+
+  /// #5136 -- where every outcome is said: in the statements' own content, never in a snackbar under their sheet.
+  BankNoticeController get _notice => _ref.read(bankNoticeProvider(workspaceId).notifier);
 
   /// Reads [bytes] as [format], shows what they will bring and imports them when the person says so.
   Future<void> run(
@@ -52,10 +57,7 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      AppSnack.error(
-        context,
-        bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines),
-      );
+      _notice.failed(bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines));
       return;
     }
     final BankImportPreview preview;
@@ -88,7 +90,7 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      if (context.mounted) AppSnack.error(context, l10n.bankImportFailed);
+      if (context.mounted) _notice.failed(l10n.bankImportFailed);
       return;
     }
     if (!context.mounted) return;
@@ -116,9 +118,7 @@ class BankImportPreviewFlow {
       ..invalidate(bankStatementsProvider(workspaceId))
       ..invalidate(unattachedBankNamesProvider(workspaceId))
       ..invalidate(bankAccountsProvider(workspaceId));
-    if (imported && done != null && context.mounted) {
-      AppSnack.success(context, done!);
-    }
+    if (imported && done != null && context.mounted) _notice.done(done!);
   }
 
   /// Imports the file into [target]: what to say when done, or the sentence of its refusal.
@@ -152,16 +152,26 @@ class BankImportPreviewFlow {
       );
       return (done: null, refusal: l10n.bankPreviewAccountFailed);
     }
-    final outcome = await ref
-        .read(bankImportCommandsProvider)
-        .importFile(
-          workspaceId,
-          bytes: bytes,
-          fileName: fileName,
-          format: format,
-          settings: settings,
-          into: (bankAccountId: accountId, csv: null, qif: qif),
-        );
+    // #5136 -- a save that fails (no connection, a right or a flag refused, a validation held) is a sentence of the
+    // form, which can be sent again
+    BankImportOutcome? answered;
+    final problem = await guardSave(
+      domain: 'money',
+      message: 'bank statement import failed',
+      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.bankImportFailed),
+      action: () async => answered = await ref
+          .read(bankImportCommandsProvider)
+          .importFile(
+            workspaceId,
+            bytes: bytes,
+            fileName: fileName,
+            format: format,
+            settings: settings,
+            into: (bankAccountId: accountId, csv: null, qif: qif),
+          ),
+    );
+    if (problem != null) return (done: null, refusal: problem);
+    final outcome = answered!;
     if (outcome.accountRefused case final r?) {
       return (done: null, refusal: bankAccountRefusalText(l10n, r));
     }
@@ -176,11 +186,8 @@ class BankImportPreviewFlow {
         ),
       );
     }
-    final result = outcome.result!;
     return (
-      done: result.repeated
-          ? l10n.bankImportRepeated
-          : l10n.bankImported(result.created, result.known, result.review),
+      done: bankImportedText(l10n, outcome.result!, originalLost: outcome.originalLost),
       refusal: null,
     );
   }

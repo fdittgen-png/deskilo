@@ -110,6 +110,31 @@ void main() {
     expect(find.text('New thing'), findsNothing, reason: 'closed on success');
   });
 
+  testWidgets('#5136 — a save that throws ends the wait: the sheet says it '
+      'failed and can be sent again', (tester) async {
+    var calls = 0;
+    await _openSheet(tester, () async {
+      calls++;
+      if (calls == 1) throw StateError('no answer (test)');
+      return null;
+    });
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
+    expect(find.text('Not saved. Try again.'), findsOneWidget);
+    expect(find.text('New thing'), findsOneWidget, reason: 'still open');
+    expect(
+      tester.widget<FilledButton>(find.byKey(const ValueKey('save'))).onPressed,
+      isNotNull,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pump();
+    expect(calls, 2, reason: 'sent again');
+  });
+
   testWidgets('saving cannot be pressed twice, and the sheet disposes what '
       'it was given', (tester) async {
     final gate = Completer<String?>();

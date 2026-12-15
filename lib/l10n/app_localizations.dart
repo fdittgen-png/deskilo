@@ -4693,6 +4693,12 @@ abstract class AppLocalizations {
   /// **'Imported: {created, plural, one{1 new entry} other{{created} new entries}}, {known, plural, one{1 already known} other{{known} already known}}, {review} to review.'**
   String bankImported(int created, int known, int review);
 
+  /// #5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
+  String bankImportedOriginalLost(String imported);
+
   /// #2380 Movement status: a duplicate, settles nothing.
   ///
   /// In en, this message translates to:
@@ -5124,6 +5130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file names no account. Nothing was imported.'**
   String get bankRefusedMissingAccount;
+
+  /// #5136 Refusal: the bank file holds the statements of more than one account; names the next step, an export per account.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds several accounts. Export one file per account at the bank. Nothing was imported.'**
+  String get bankRefusedSeveralAccounts;
 
   /// #2380 Refusal: the file is larger than the setting allows.
   ///

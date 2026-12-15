@@ -119,6 +119,41 @@ Future<bool> runGuarded(
   }
 }
 
+/// #5136 -- the sentence [runGuarded] shows for [error], for a place that says
+/// it itself (a form's problem line, a sheet's own result): held for
+/// validation, the reference it needs not ready, no connection, a refusal the
+/// server worded, else [otherwise].
+String guardedFailureText(
+  AppLocalizations l10n,
+  Object error, {
+  required String otherwise,
+}) {
+  if (error is PendingValidationException) return l10n.validationSentForApproval;
+  final unready = _notReadyText(error);
+  if (unready != null) return unready(l10n);
+  if (isTransientNetworkFailure(error)) return l10n.errorOffline;
+  return knownRefusalText(l10n, error) ?? otherwise;
+}
+
+/// #5136 -- a form sheet's [submit], which can no longer leave the form
+/// waiting: its answer (null when done, else its refusal), or, when it threw
+/// instead of refusing, the trace of that and the sentence of the failure
+/// ([guardedFailureText], else the kit's "Not saved. Try again."). The form
+/// shows it as it shows a refusal, and can be sent again.
+Future<String?> guardSubmit(
+  BuildContext context,
+  Future<String?> Function() submit, {
+  required String form,
+}) async {
+  final l10n = context.l10n;
+  try {
+    return await submit();
+  } on Object catch (e, st) {
+    _traceCaught('ui', 'the save of the form "$form" threw instead of refusing', e, st, otherwise: TraceLevel.error);
+    return guardedFailureText(l10n, e, otherwise: l10n.kitCommitFailed);
+  }
+}
+
 /// #4402 -- a form's save on the same guarded path as [runGuarded]: its start
 /// and end in the trace, the watcher told, and what it threw traced under
 /// [domain]/[message]. It answers instead of showing a snackbar: null when
