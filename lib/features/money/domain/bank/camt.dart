@@ -55,7 +55,7 @@ BankStatement readCamt(XmlDocument doc, BankFileFormat format) {
         : _text(acct, ['Id', 'Othr', 'Id']);
     if (account != null && number != account) {
       throw const BankFileException(
-        BankFileProblem.malformed,
+        BankFileProblem.severalAccounts,
         detail: 'several accounts in one file',
       );
     }

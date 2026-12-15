@@ -15,7 +15,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_import_commands.dart';
@@ -28,6 +27,7 @@ import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_csv_mapping_sheet.dart';
 import 'bank_import_preview_flow.dart';
+import 'bank_notice.dart';
 
 /// The file name endings the bank formats are delivered with.
 const List<String> _bankFileExtensions = [
@@ -42,6 +42,9 @@ class BankImportFlow {
   final WidgetRef _ref;
   final String workspaceId;
   final String currency;
+
+  /// #5136 -- where every outcome is said: in the statements' own content, never in a snackbar under their sheet.
+  BankNoticeController get _notice => _ref.read(bankNoticeProvider(workspaceId).notifier);
 
   /// What the place takes: the picker's filter and the drop zone's.
   static XTypeGroup typeGroup(AppLocalizations l10n) =>
@@ -59,14 +62,9 @@ class BankImportFlow {
     final ref = _ref;
     final l10n = context.l10n;
     final settings = ref.read(bankImportSettingsProvider);
-    // A file over the bound is refused before its bytes are read.
-    if (await file.length() > settings.maxBytes) {
-      if (!context.mounted) return;
-      AppSnack.error(context, l10n.bankRefusedTooLarge);
-      return;
-    }
-    final bytes = await file.readAsBytes();
-    if (!context.mounted) return;
+    _notice.clear();
+    final bytes = await _bytesOf(context, file, l10n, maxBytes: settings.maxBytes);
+    if (bytes == null || !context.mounted) return;
     // #5067 -- a recognised file goes straight to its preview; a spreadsheet or an unknown one asks its format
     final detected = detectBankFormat(bytes);
     final format = detected ??
@@ -107,11 +105,10 @@ class BankImportFlow {
       if (csv == null || !context.mounted) return;
     }
     BankImportOutcome? outcome;
-    final ok = await runGuarded(
-      context,
+    final problem = await guardSave(
       domain: 'money',
       message: 'bank statement import failed',
-      errorText: l10n.bankImportFailed,
+      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.bankImportFailed),
       action: () async => outcome = await ref
           .read(bankImportCommandsProvider)
           .importFile(
@@ -123,30 +120,39 @@ class BankImportFlow {
             into: (bankAccountId: account.id, csv: csv, qif: null),
           ),
     );
-    if (!ok || !context.mounted) return;
+    if (!context.mounted) return;
+    if (problem != null) {
+      _notice.failed(problem);
+      return;
+    }
     final accountRefused = outcome?.accountRefused;
     if (accountRefused != null) {
-      AppSnack.error(context, bankAccountRefusalText(l10n, accountRefused, account: account));
+      _notice.failed(bankAccountRefusalText(l10n, accountRefused, account: account));
       return;
     }
     final refused = outcome?.refused;
     if (refused != null) {
-      AppSnack.error(
-        context,
-        bankFileRefusal(l10n, refused, format: format, maxLines: settings.maxLines),
-      );
+      _notice.failed(bankFileRefusal(l10n, refused, format: format, maxLines: settings.maxLines));
       return;
     }
-    final result = outcome!.result!;
     ref
       ..invalidate(bankStatementsProvider(workspaceId))
       ..invalidate(unattachedBankNamesProvider(workspaceId));
-    AppSnack.success(
-      context,
-      result.repeated
-          ? l10n.bankImportRepeated
-          : l10n.bankImported(result.created, result.known, result.review),
-    );
+    _notice.done(bankImportedText(l10n, outcome!.result!, originalLost: outcome!.originalLost));
+  }
+
+  /// The bytes of [file]; null, with the reason said, for a file over the bound (refused before its bytes are read)
+  /// and, #5136, for one the device cannot open.
+  Future<List<int>?> _bytesOf(BuildContext context, XFile file, AppLocalizations l10n, {required int maxBytes}) async {
+    try {
+      if (await file.length() <= maxBytes) return await file.readAsBytes();
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'a bank file could not be opened: $e', error: e, stackTrace: st);
+      if (context.mounted) _notice.failed(l10n.bankImportFailed);
+      return null;
+    }
+    if (context.mounted) _notice.failed(l10n.bankRefusedTooLarge);
+    return null;
   }
 
   /// The account the file is imported into: the only active one, else the one the person picks; none, and the person
@@ -158,13 +164,13 @@ class BankImportFlow {
       all = await _ref.read(bankAccountsProvider(workspaceId).future);
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.info, 'money', 'the bank accounts could not be read', error: e, stackTrace: st);
-      if (context.mounted) AppSnack.error(context, l10n.bankImportFailed);
+      if (context.mounted) _notice.failed(l10n.bankImportFailed);
       return null;
     }
     final active = [for (final a in all) if (!a.archived) a];
     if (!context.mounted) return null;
     if (active.isEmpty) {
-      AppSnack.error(context, l10n.bankImportNeedsAccount);
+      _notice.failed(l10n.bankImportNeedsAccount);
       return null;
     }
     if (active.length == 1) return active.single;

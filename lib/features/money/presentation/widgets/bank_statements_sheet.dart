@@ -25,6 +25,7 @@ import '../bank_labels.dart';
 import '../invoice_actions.dart' show savePdfToDownloads;
 import 'bank_import_flow.dart';
 import 'bank_lines_sheet.dart';
+import 'bank_notice.dart';
 
 /// #3616 — the bank statements in their sheet: the button's door and the
 /// status page's tile.
@@ -116,6 +117,8 @@ class BankStatementsView extends ConsumerWidget {
           icon: const Icon(Icons.upload_file_outlined),
           label: Text(l10n.bankImportAction),
         ),
+        // #5136 -- what the import did, or why it did not: here, where it is seen
+        BankNoticeRegion(workspaceId: workspaceId),
         const FormGap(),
         // #3913 — the statements this version could not read, counted.
         UnreadableRowsNotice.area(bankStatementsArea(workspaceId)),

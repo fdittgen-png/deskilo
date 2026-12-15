@@ -5865,6 +5865,7 @@ Map<String, _Getter> _part11() => {
   'bankAccountsTitle': (l) => l.bankAccountsTitle,
   'bankFormatOfx': (l) => l.bankFormatOfx,
   'bankReconObservedDates': (l) => l.bankReconObservedDates,
+  'bankRefusedSeveralAccounts': (l) => l.bankRefusedSeveralAccounts,
   'bankUnmatchConfirm': (l) => l.bankUnmatchConfirm,
   'baseRoleUser': (l) => l.baseRoleUser,
   'biAllocationNotBilled': (l) => l.biAllocationNotBilled,
