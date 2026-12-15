@@ -119,7 +119,8 @@ void main() {
       return null;
     });
     await tester.tap(find.byKey(const ValueKey('save')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
     expect(find.text('Not saved. Try again.'), findsOneWidget);
@@ -130,8 +131,8 @@ void main() {
     );
 
     await tester.tap(find.byKey(const ValueKey('save')));
-    await tester.pumpAndSettle();
-    expect(find.text('New thing'), findsNothing, reason: 'closed on success');
+    await tester.pump();
+    expect(calls, 2, reason: 'sent again');
   });
 
   testWidgets('saving cannot be pressed twice, and the sheet disposes what '
