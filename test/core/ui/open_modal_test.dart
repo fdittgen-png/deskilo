@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/ui/app_sheet.dart';
 import 'package:deskilo/core/ui/open_modal.dart';
+import 'package:deskilo/core/ui/prepare_modal.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -44,6 +45,76 @@ Widget _dialog(String title) => AlertDialog(
 );
 
 void main() {
+  testWidgets('one owner through synchronous reentry, twenty clicks and the pending write', (tester) async {
+    final confirmed = Completer<void>();
+    final saved = Completer<void>();
+    var writes = 0;
+    var starts = 0;
+    late VoidCallback press;
+    await tester.pumpWidget(_page((context) {
+      unawaited(runModalAction(context, #delete, () async {
+        if (++starts == 1) press();
+        await confirmed.future;
+        writes++;
+        await saved.future;
+      }));
+    }));
+    press = tester.widget<FilledButton>(find.byKey(const ValueKey('opener'))).onPressed!;
+    for (var i = 0; i < 20; i++) {
+      press();
+    }
+    confirmed.complete();
+    await tester.pump();
+    press();
+    await tester.pump();
+    expect(starts, 1);
+    expect(writes, 1);
+    saved.complete();
+    await tester.pump();
+    press();
+    await tester.pump();
+    expect(writes, 2);
+  });
+
+  testWidgets('preparation shields other triggers, delays feedback and ignores a late answer', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(_page((_) => taps++));
+    final context = tester.element(find.byKey(const ValueKey('opener')));
+    final read = Completer<int>();
+    final pending = prepareModal<int>(context, read: () => read.future, stillCurrent: () => true, loadingLabel: 'Wait');
+    final other = showAppDialog<String>(context: context, builder: (_) => _dialog('other'));
+    await tester.pump();
+    expect(await other, isNull);
+    await tester.pump(const Duration(milliseconds: 99));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tester.tapAt(tester.getCenter(find.byKey(const ValueKey('opener'))));
+    expect(taps, 0);
+    await tester.pump(const Duration(milliseconds: 1));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(await pending, isNull);
+    read.complete(3);
+    await tester.pumpAndSettle();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('opener')));
+    expect(taps, 1);
+  });
+
+  testWidgets('a failed preparation releases the barrier and a fast retry succeeds', (tester) async {
+    await tester.pumpWidget(_page((_) {}));
+    final context = tester.element(find.byKey(const ValueKey('opener')));
+    Future<(int,)?> prepare(Future<int> Function() read) =>
+        prepareModal<int>(context, read: read, stillCurrent: () => true, loadingLabel: 'Wait');
+    final failure = expectLater(prepare(() => throw StateError('failed')), throwsStateError);
+    await tester.pumpAndSettle();
+    await failure;
+    final retry = prepare(() async => 42);
+    await tester.pumpAndSettle();
+    expect(await retry, (42,));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
   testWidgets('a double tap opens the dialog once, and both taps hear its answer', (tester) async {
     final answers = <Future<String?>>[];
     await tester.pumpWidget(
