@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 /// What kind of modal is asked for: part of its default identity.
 enum ModalKind { dialog, sheet, picker }
 
+final _presenting = <NavigatorState, Object>{};
 final Map<Object, Future<Object?>> _held = {};
 
 /// Opens what [open] shows, once per identity: [id] when given, else the
@@ -31,26 +32,48 @@ Future<T?> openModal<T>(
   Future<T?> Function() open, {
   ModalKind kind = ModalKind.dialog,
   Object? id,
+  bool presenting = false,
+  bool shareResult = true,
 }) {
-  final identity = id ?? (context, kind);
+  if (!context.mounted) return Future<T?>.value();
+  final scope = Navigator.of(context, rootNavigator: true);
+  final identity = (scope, id ?? (context, kind));
   final held = _held[identity];
   if (held != null) {
+    if (!shareResult) return Future<T?>.value();
     return held is Future<T?> ? held : held.then((answer) => answer is T ? answer : null);
   }
-  // an opener that fails before it returns holds nothing: its failure is the caller's
-  final opened = open();
-  _held[identity] = opened;
-  // The identity is freed when the modal closes, whatever it answers; the
-  // caller still sees the failure through its own future.
-  // (the callback returns nothing: returning the removed future would make whenComplete wait on it and rethrow a
-  // failed modal's error, unhandled; the removed future is the caller's to await)
-  unawaited(
-    opened.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
-      _held.remove(identity)?.ignore();
-    }),
-  );
-  return opened;
+  if (_presenting.containsKey(scope)) return Future<T?>.value();
+  final result = Completer<T?>();
+  _held[identity] = result.future;
+  void releaseFrame() {
+    if (identical(_presenting[scope], result)) _presenting.remove(scope);
+  }
+
+  if (presenting) {
+    _presenting[scope] = result;
+    WidgetsBinding.instance.addPostFrameCallback((_) => releaseFrame());
+  }
+
+  Future<void> run() async {
+    try {
+      result.complete(await open());
+    } on Object catch (error, stack) {
+      result.completeError(error, stack);
+    } finally {
+      releaseFrame();
+      _held.remove(identity);
+    }
+  }
+
+  unawaited(run());
+  return result.future;
 }
+
+/// Own the entire operation, including any write after a confirmation.
+/// A second invocation must never consume the first invocation's approval.
+Future<void> runModalAction(BuildContext context, Object id, Future<void> Function() action) =>
+    openModal<void>(context, action, id: (#action, id), shareResult: false);
 
 /// [showDialog] through the gate, with the parameters the app gives it: opened once.
 Future<T?> showAppDialog<T>({
@@ -62,6 +85,7 @@ Future<T?> showAppDialog<T>({
   context,
   () => showDialog<T>(context: context, builder: builder, barrierDismissible: barrierDismissible),
   id: id,
+  presenting: true,
 );
 
 /// [showTimePicker] through the gate: the same parameters the app gives it, opened once.
@@ -75,4 +99,5 @@ Future<TimeOfDay?> showAppTimePicker({
   () => showTimePicker(context: context, initialTime: initialTime, helpText: helpText),
   kind: ModalKind.picker,
   id: id,
+  presenting: true,
 );
