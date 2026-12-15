@@ -15,12 +15,13 @@ import 'open_modal.dart';
 Future<T?> showAppSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
+  Object? id,
   bool isScrollControlled = false,
   bool? showDragHandle,
   bool useSafeArea = false,
   BoxConstraints? constraints,
   AnimationStyle? sheetAnimationStyle,
-}) => openModal<T>(context, kind: ModalKind.sheet, () => showModalBottomSheet<T>(
+}) => openModal<T>(context, kind: ModalKind.sheet, id: id, presenting: true, () => showModalBottomSheet<T>(
   context: context,
   builder: builder,
   isScrollControlled: isScrollControlled,
