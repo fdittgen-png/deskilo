@@ -11,8 +11,8 @@ of one's own (#2390). It is published with the web app at
 |---|---|
 | `index.html` | The page, with its English text. Every translatable element carries `data-i18n` (text), `data-i18n-html`, `data-i18n-alt` or `data-i18n-aria`. |
 | `i18n.js` | French, German, Spanish and Italian, plus the few strings the script writes itself (`en`). |
-| `welcome.css` | Layout, light and dark themes, animations. Everything moves less under `prefers-reduced-motion`. |
-| `welcome.js` | Language choice (`?lang=`, then the visitor's last choice, then the browser), theme toggle, reveal-on-scroll, the hero and tour screens, the floor plan you can book on, the network of businesses (`#network`: the links are drawn from where the six nodes are, so one markup serves three columns and two), the kinds of business (`#businesses`: tabs with the script, one below the other without it), and the guide links: `.guide-link` opens the user guide and `.setup-guide-link` the setup guide in the page's language. |
+| `welcome.css` | Layout, light and dark themes, animations. A visitor whose system asks for less motion (`prefers-reduced-motion`) gets the page still, with a "Play the animations" button on the orbit. |
+| `welcome.js` | Language choice (`?lang=`, then the visitor's last choice, then the browser), theme toggle, reveal-on-scroll, the hero and tour screens, the floor plan you can book on, the orbit (`#orbit`: the kinds of business turn around Me on an ellipse, placed by the script from the size of the stage; the tile at the front writes its line into the note beside the phone, and a click brings a tile to the front), the examples of business (`#xcards`: four cards, the open one wide; all open without the script), the parts of Me (`#me-pick`), and the guide links: `.guide-link` opens the user guide and `.setup-guide-link` the setup guide in the page's language. |
 | `img/` | Screenshots per language (`<shot>.<lang>.webp`), the floor-plan photo, the icons and the share image `og.jpg`. |
 
 The page loads nothing from another site: no fonts, no analytics, no
@@ -40,27 +40,32 @@ The page says only what the guide documents (#2400):
 - **Messages**: only the people in a conversation can open it in the app; they are not end-to-end encrypted.
 - **Accounts**: one account per server; spaces on other servers ask for a sign-in there.
 - **Comparison**: ways of working (provider-run service, spreadsheet + chat), never named or unnamed products' features.
-- **Hosting and prices**: the same dates and amounts in `h1.p`, `q1.a`, the Pricing section (`pr.*`), the README cost paragraph and the `fastlane/metadata` listings. The tariff is marked as planned until the owner confirms it.
+- **Hosting and prices**: the page has no Pricing section since December 2026 (owner's decision). `h1.p` and `q1.a` still say until when the author's hosting is free and from how many subscribers it is paid, without amounts; keep those dates equal to the README cost paragraph and the `fastlane/metadata` listings.
 
 A link with `class="guide-link"` or `"setup-guide-link"` and a `data-anchor` follows the reader's language and
 keeps the anchor. The demo buttons open `#/demo` (the older `#/auth?demo=1` still works). The pause buttons (`.motion-btn`) stop everything that
-moves on its own and remember it (`deskilo.welcome.still`).
+moves on its own and remember it (`deskilo.welcome.still`: `1` still, `0` moving). With nothing remembered, the page
+moves unless the system asks for less motion. An entrance animation must be listed in the
+`:root.still … { animation: none }` rule of `welcome.css`, or its element waits invisible at its first frame.
 
 ## What is planned, and what is drawn
 
-The page shows three things the app does not do yet, and says so each time:
+The page shows what the app does not do yet in one way only, a drawing, and says so under it:
 
-- **A tag.** `tag.today` ("In the app today") and `tag.soon` ("Planned for version 3") head every list in
-  `#businesses`, every scene of `#network` and the last line of `#me`. A sentence about version 3 lives
-  under the amber tag, never under the green one.
 - **A drawing.** The app windows in `#businesses` and `#me` (`.win`) are HTML, not captures: they show the
-  screen as the open version 3 issues describe it, their caption says so, and amber (`.pill.new`) marks what
-  is new. A capture comes from the guides and carries `data-shot`; a drawing never does.
-- **The dashed link** of the network (`class="planned"`) is the order between two workspaces.
+  screen as the open version 3 issues describe it, their caption (`biz.cap`, `me.cap`) says so, and amber
+  (`.pill.new`) marks what is new. A capture comes from the guides and carries `data-shot`; a drawing never does.
+- **The orbit** shows only what Me holds on master: a class, a desk, an invoice to pay, a message, a
+  request. Its seven tiles are the kinds of business the app has, named as the app names them
+  (`discoveryKind*` in the ARB files).
+- **The four cards** of `#businesses` are examples, and the heading and the moving row of names say that
+  there are more. A sentence that claims a version 3 feature as present does not belong on the page.
 
-When a version 3 item lands on master, move its sentence under `tag.today` in all five languages and take
-the amber off its drawing. The businesses and people of the network (Willow Yoga, North Desk, Green
-Corner, Sam Yoga, Léa, Sam) are invented, as the note under the map says.
+When a version 3 item lands on master, take the amber off its drawing. The businesses and people in the
+drawings (Willow Yoga, North Desk, Green Corner, Sam Yoga, Sam) are invented.
+
+The page is meant to be looked at, not read: one sentence per section, the detail behind a choice the
+visitor makes (a tile, a card, a part of Me). Before adding a paragraph, look for the screen that says it.
 
 ## Changing the screenshots
 
