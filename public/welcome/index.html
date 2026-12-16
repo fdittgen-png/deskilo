@@ -19,11 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="welcome.css?v=df427951">
-<script src="i18n.js?v=df427951" defer></script>
-<script src="welcome.js?v=df427951" defer></script>
-<script src="../webmcp.js?v=df427951" defer></script>
-<script src="welcome_webmcp.js?v=df427951" defer></script>
+<link rel="stylesheet" href="welcome.css?v=d363737b">
+<script src="i18n.js?v=d363737b" defer></script>
+<script src="welcome.js?v=d363737b" defer></script>
+<script src="../webmcp.js?v=d363737b" defer></script>
+<script src="welcome_webmcp.js?v=d363737b" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -76,14 +76,11 @@
       <span class="brand-name">DesKilo</span>
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
-      <a href="#network" data-i18n="nav.network">The network</a>
       <a href="#businesses" data-i18n="nav.businesses">Businesses</a>
       <a href="#me" data-i18n="nav.me">Me</a>
       <a href="#tour" data-i18n="nav.tour">Tour</a>
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#hosting" data-i18n="nav.hosting">Hosting</a>
-      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-      <a href="#start" data-i18n="nav.start">Get started</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
     <div class="nav-tools">
@@ -107,428 +104,236 @@
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero night">
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="chip reveal"><span class="dot"></span><span data-i18n="hero.chip">Free &amp; open source · no licence fee</span></p>
-      <h1 class="reveal" data-i18n-html="hero.title">Independent businesses,<br><span class="grad">connected people.</span></h1>
-      <p class="lead reveal" data-i18n="hero.lead">One app for coworking spaces, studios, practices, shops and associations. “Me” gives every person their own place across every business they belong to, and an organisation runs its houses abroad, each in its own currency. Free software under the AGPL, in your language, on the shared server or on your own.</p>
-      <div class="cta-row reveal">
-        <a class="btn btn-primary" href="https://www.deskilo.org/app/#/demo"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.demo">Try the demo</span></a>
-        <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <p class="reveal"><a class="link" href="#network"><span data-i18n="hero.net">See one week across four businesses</span><svg class="ic"><use href="#i-arrow"/></svg></a></p>
-      <p class="hint reveal" data-i18n="hero.hint">No account needed: the demo opens with a short note, and nothing you do there leaves your device.</p>
-      <p class="beta-note reveal" data-i18n-html="hero.beta"><b>Beta</b> — ready for a pilot. <a href="#faq-ready">What it does today, and what not yet</a></p>
-      <ul class="proof reveal">
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="hero.p1">Web · Android · iPhone · Windows · macOS</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="hero.p2">English · Français · Deutsch · Español · Italiano</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="hero.p3">Your data on your server, if you want</span></li>
-      </ul>
+<!-- HERO: Me in the middle, the businesses around it -->
+<section class="hero night" id="hero">
+  <div class="wrap hero-c">
+    <h1 data-i18n-html="hero.title">Independent businesses,<br><span class="grad">connected people.</span></h1>
+    <p class="lead" data-i18n="hero.short">One app runs each business. Me follows you from one to the next.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.deskilo.org/app/#/demo"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.demo">Try the demo</span></a>
+      <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span></a>
     </div>
-    <div class="hero-art reveal" aria-label="Screens of the DesKilo app" data-i18n-aria="hero.art">
-      <div class="phone phone-back" aria-hidden="true"><div class="screen"><img data-shot="reserve-day-view" src="img/reserve-day-view.en.webp" alt="" width="468" height="922" loading="eager"></div></div>
-      <div class="phone phone-front">
-        <div class="screen rotator" id="hero-rotator">
-          <img class="on" data-shot="reserve-hub" src="img/reserve-hub.en.webp" alt="The live floor plan" data-i18n-alt="alt.plan" width="468" height="922" loading="eager">
-          <img data-shot="me-home" src="img/me-home.en.webp" alt="Home: all your spaces in one account" data-i18n-alt="alt.me" width="468" height="922">
-          <img data-shot="collaborate-contact" src="img/collaborate-contact.en.webp" alt="A private conversation" data-i18n-alt="alt.chat" width="468" height="922">
-          <img data-shot="money-statement--top" src="img/money-statement--top.en.webp" alt="A member's monthly statement" data-i18n-alt="alt.statement" width="468" height="922">
-          <img data-shot="collaborate-accept" src="img/collaborate-accept.en.webp" alt="Requests waiting for a decision" data-i18n-alt="alt.accept" width="468" height="922">
-        </div>
-      </div>
-      <button class="motion-btn on-hero" type="button" aria-pressed="false" aria-label="Pause the animations"><svg class="ic only-run"><use href="#i-pause"/></svg><svg class="ic only-still"><use href="#i-play"/></svg></button>
-      <div class="float f1" aria-hidden="true"><span class="fi ok"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-i18n="float.booked">Desk A3 booked</b><small data-i18n="float.when">Thu 14 May · 19:00 → 23:00</small></div></div>
-      <div class="float f2" aria-hidden="true"><span class="fi warn"><svg class="ic"><use href="#i-people"/></svg></span><div><b data-i18n="float.request">Bruno asks for 4 extra half-days</b><small><span class="mini-btn" data-i18n="float.accept">Accept</span></small></div></div>
-      <div class="float f3" aria-hidden="true"><span class="fi info"><svg class="ic"><use href="#i-chat"/></svg></span><div><b>Ada</b><small data-i18n="float.chat">Thursday morning is free — I moved it for you.</small></div></div>
-    </div>
+    <p class="hint" data-i18n="hero.chip">Free &amp; open source · no licence fee</p>
   </div>
-  <div class="wrap audience reveal">
-    <span data-i18n="aud.lead">Made for</span>
-    <ul>
-      <li data-i18n="aud.1">community-run coworkings</li>
-      <li data-i18n="aud.2">associations &amp; collectives</li>
-      <li data-i18n="aud.3">third places</li>
-      <li data-i18n="aud.4">small business centres</li>
-      <li data-i18n="aud.5">the people who move between them</li>
+
+  <div class="orbit" id="orbit">
+    <div class="orbit-glow" aria-hidden="true"></div>
+    <div class="orbit-ring" aria-hidden="true"></div>
+    <div class="orbit-me">
+      <div class="phone"><div class="screen"><img data-shot="me-home" src="img/me-home.en.webp" alt="Home: all your spaces in one account" data-i18n-alt="alt.me" width="468" height="922" loading="eager"></div></div>
+      <span class="me-tag"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nav.me">Me</span></span>
+      <div class="orbit-toast" id="orbit-toast" aria-hidden="true"><span class="fi"><svg class="ic"><use href="#i-check"/></svg></span><div><b id="orbit-toast-t"></b><small id="orbit-toast-s"></small></div></div>
+    </div>
+    <ul class="actors" id="actors" aria-label="Businesses around Me" data-i18n-aria="orb.aria">
+      <li><button class="actor t-coral" type="button"><span class="a-ic"><svg class="ic"><use href="#i-mat"/></svg></span><span class="a-name" data-i18n="orb.n.stu">Studios</span><span class="sr" data-i18n="me.m.2">Tue 18:00 · You teach Evening yoga</span></button></li>
+      <li><button class="actor t-mint" type="button"><span class="a-ic"><svg class="ic"><use href="#i-plan"/></svg></span><span class="a-name" data-i18n="orb.n.cow">Coworking</span><span class="sr" data-i18n="me.m.1">Tue 09:00 · Desk 14</span></button></li>
+      <li><button class="actor t-amber" type="button"><span class="a-ic"><svg class="ic"><use href="#i-store"/></svg></span><span class="a-name" data-i18n="orb.n.shop">Shops</span><span class="sr" data-i18n="me.m.3">Invoice to pay · 42.00 €</span></button></li>
+      <li><button class="actor t-sky" type="button"><span class="a-ic"><svg class="ic"><use href="#i-brief"/></svg></span><span class="a-name" data-i18n="orb.n.fre">Freelancers</span><span class="sr" data-i18n="orb.e.fre">New message</span></button></li>
+      <li><button class="actor t-violet" type="button"><span class="a-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="a-name" data-i18n="orb.n.pra">Practices</span><span class="sr" data-i18n="orb.e.pra">Session · Thu 10:30</span></button></li>
+      <li><button class="actor t-rose" type="button"><span class="a-ic"><svg class="ic"><use href="#i-spark"/></svg></span><span class="a-name" data-i18n="orb.n.sal">Salons</span><span class="sr" data-i18n="orb.e.sal">Booking confirmed</span></button></li>
+      <li><button class="actor t-lime" type="button"><span class="a-ic"><svg class="ic"><use href="#i-tune"/></svg></span><span class="a-name" data-i18n="orb.n.ser">Other services</span><span class="sr" data-i18n="orb.e.ser">A request waits for you</span></button></li>
     </ul>
+    <button class="motion-btn orbit-play" type="button" aria-pressed="false" aria-label="Pause the animations"><svg class="ic only-run"><use href="#i-pause"/></svg><svg class="ic only-still"><use href="#i-play"/></svg><span class="only-still" data-i18n="motion.play">Play the animations</span></button>
+  </div>
+
+  <ul class="facts wrap">
+    <li><b>1</b><span data-i18n="fact.1">account for every business you belong to</span></li>
+    <li><b>7</b><span data-i18n="fact.2">kinds of business in one app</span></li>
+    <li><b>5</b><span data-i18n="fact.3">languages, on the web, phone and desktop</span></li>
+    <li><b>0&nbsp;€</b><span data-i18n="fact.4">licence fee: free software</span></li>
+  </ul>
+</section>
+
+<!-- THE IDEA, in one sentence -->
+<section class="section say" id="idea">
+  <div class="wrap">
+    <p class="say-text reveal" data-i18n-html="say.text">You teach at a <span class="nb">studio <i class="ip ip-stu"></i>,</span> rent a desk at a <span class="nb">coworking <i class="ip ip-cow"></i></span> and shop at the <span class="nb">grocery <i class="ip ip-shop"></i>.</span> Three businesses, each with its own books. <span class="say-me">One Me.</span></p>
   </div>
 </section>
 
-<!-- NETWORK -->
-<section class="section night netsec" id="network">
+<!-- BUSINESSES: examples, not a list -->
+<section class="section band" id="businesses">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="net.kicker">One yoga class, six perspectives</p>
-      <h2 data-i18n="net.title">Four businesses and two people, in one ordinary week.</h2>
-      <p class="sub" data-i18n-html="net.sub">Choose a person to see their week in <b>Me</b>. Choose a business to see what its team runs in its <b>workspace</b>. Each one keeps its own books; only what two of them agreed on crosses.</p>
+      <h2 data-i18n="biz.h">Whatever you run.</h2>
+      <p class="sub" data-i18n="biz.s">Four examples. The same app also runs a practice, a salon, an association or a service business.</p>
     </header>
-    <div class="net-grid reveal">
-      <div class="net-stage" id="net-stage">
-        <svg class="net-lines" id="net-lines" aria-hidden="true" focusable="false"></svg>
-        <div class="net-nodes" id="net-nodes" role="group" aria-label="Four businesses and two people" data-i18n-aria="net.aria">
-          <button class="nnode n-me" type="button" data-node="lea" aria-pressed="false"><svg class="ic"><use href="#i-user"/></svg><b>Léa</b><small data-i18n="net.n.lea">Me · customer</small></button>
-          <button class="nnode n-hub" type="button" data-node="willow" aria-pressed="false"><svg class="ic"><use href="#i-mat"/></svg><b>Willow Yoga</b><small data-i18n="net.kind.studio">Studio workspace</small></button>
-          <button class="nnode n-me" type="button" data-node="sam" aria-pressed="false"><svg class="ic"><use href="#i-user"/></svg><b>Sam</b><small data-i18n="net.n.sam">Me · teacher</small></button>
-          <button class="nnode n-biz" type="button" data-node="green" aria-pressed="false"><svg class="ic"><use href="#i-store"/></svg><b>Green Corner</b><small data-i18n="net.kind.shop">Grocery workspace</small></button>
-          <button class="nnode n-biz" type="button" data-node="samyoga" aria-pressed="false"><svg class="ic"><use href="#i-brief"/></svg><b>Sam Yoga</b><small data-i18n="net.kind.free">Freelance workspace</small></button>
-          <button class="nnode n-biz" type="button" data-node="north" aria-pressed="false"><svg class="ic"><use href="#i-plan"/></svg><b>North Desk</b><small data-i18n="net.kind.cow">Coworking workspace</small></button>
-        </div>
-        <div class="net-labels" id="net-labels" aria-hidden="true">
-          <span data-a="lea" data-b="willow" data-i18n="net.l.books">books a class</span>
-          <span data-a="willow" data-b="sam" data-i18n="net.l.teaches">teaches</span>
-          <span data-a="sam" data-b="north" data-i18n="net.l.desk">books a desk</span>
-          <span data-a="sam" data-b="samyoga" data-i18n="net.l.runs">runs</span>
-          <span data-a="samyoga" data-b="willow" data-i18n="net.l.invoices">invoices</span>
-          <span data-a="lea" data-b="green" data-i18n="net.l.shops">shops there</span>
-          <span class="planned" data-a="green" data-b="north" data-i18n="net.l.supplies">supplies</span>
-        </div>
-      </div>
-      <div class="net-panel">
-        <div class="net-progress" aria-hidden="true"><i id="net-bar"></i></div>
-        <div class="scenes" aria-live="polite">
-          <article class="scene on" data-scene="willow" data-links="willow-sam">
-            <p class="scene-who"><b>Willow Yoga</b><span data-i18n="net.kind.studio">Studio workspace</span><span class="tag today" data-i18n="tag.today">In the app today</span></p>
-            <h3 data-i18n="sc1.t">The studio plans the class</h3>
-            <p data-i18n="sc1.p">Willow Yoga runs classes. In its workspace the team keeps the timetable, the session rooms, the practitioners and the passes. The owner puts Tuesday’s class in the week planner and names Sam as its teacher.</p>
-            <div class="views">
-              <div class="view"><strong>Willow Yoga <small data-i18n="sc1.a0">Week planner</small></strong><span data-i18n="sc1.a1">Tue 18:00 · Evening yoga · Room A</span><span data-i18n="sc1.a2">Teacher: Sam · 12 places</span></div>
-              <div class="view"><strong>Sam <small data-i18n="sc1.b0">Me · Calendar</small></strong><span data-i18n="sc1.b1">Tue 18:00 · You teach Evening yoga</span><span data-i18n="sc1.b2">Willow Yoga · Room A</span></div>
-            </div>
-            <a class="link" href="#biz-studio"><span data-i18n="sc1.more">How a studio runs on DesKilo</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="scene" data-scene="lea" data-links="lea-willow lea-green">
-            <p class="scene-who"><b>Léa</b><span data-i18n="net.n.lea">Me · customer</span><span class="tag today" data-i18n="tag.today">In the app today</span></p>
-            <h3 data-i18n="sc2.t">Léa books her place from Me</h3>
-            <p data-i18n="sc2.p">Léa finds the studio’s published classes in Discover, joins, and books Tuesday evening. Her place shows under Next up and in her calendar, beside everything she booked elsewhere. The studio sees its roster fill. It does not see her other bookings.</p>
-            <div class="views">
-              <div class="view"><strong>Léa <small data-i18n="sc2.a0">Me · Today</small></strong><span data-i18n="sc2.a1">Next up · Tue 18:00 · Evening yoga</span><span data-i18n="sc2.a2">Willow Yoga · place confirmed</span></div>
-              <div class="view"><strong>Willow Yoga <small data-i18n="sc2.b0">Roster</small></strong><span data-i18n="sc2.b1">Evening yoga · 1 of 12 booked</span><span data-i18n="sc2.b2">11 places left</span></div>
-            </div>
-            <a class="link" href="#me"><span data-i18n="sc2.more">What Me gives a person</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="scene" data-scene="sam" data-links="sam-north willow-sam">
-            <p class="scene-who"><b>Sam</b><span data-i18n="net.n.sam">Me · teacher</span><span class="tag today" data-i18n="tag.today">In the app today</span></p>
-            <h3 data-i18n="sc3.t">One calendar for two businesses</h3>
-            <p data-i18n="sc3.p">Sam books a desk at North Desk for the morning, to prepare the lesson. Me puts the desk and the class on one calendar. North Desk sees the reservation of its desk and nothing of the studio’s class list. The studio sees nothing of the coworking’s floor plan.</p>
-            <div class="views">
-              <div class="view"><strong>Sam <small data-i18n="sc3.a0">Me · Calendar</small></strong><span data-i18n="sc3.a1">Tue 09:00 · Desk 14 · North Desk</span><span data-i18n="sc3.a2">Tue 18:00 · You teach · Willow Yoga</span></div>
-              <div class="view"><strong>North Desk <small data-i18n="sc3.b0">Reservations</small></strong><span data-i18n="sc3.b1">Tue 09:00 · Desk 14</span><span data-i18n="sc3.b2">Reserved by Sam</span></div>
-            </div>
-            <a class="link" href="#me"><span data-i18n="sc3.more">How Me connects the businesses</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="scene" data-scene="north" data-links="sam-north green-north">
-            <p class="scene-who"><b>North Desk</b><span data-i18n="net.kind.cow">Coworking workspace</span><span class="tag today" data-i18n="tag.today">In the app today</span></p>
-            <h3 data-i18n="sc4.t">The coworking runs its floor</h3>
-            <p data-i18n="sc4.p">North Desk rents desks and rooms. Members book on a live floor plan, check in with a badge or at the kiosk, and read their own account. For the members’ fruit basket it buys from the grocery next door: a purchase on its side, a sale on the shop’s.</p>
-            <div class="views">
-              <div class="view"><strong>North Desk <small data-i18n="sc4.a0">Floor plan</small></strong><span data-i18n="sc4.a1">Desk 14 · reserved 09:00 to 13:00</span><span data-i18n="sc4.a2">9 of 24 places free today</span></div>
-              <div class="view"><strong>North Desk <small data-i18n="sc4.b0">Purchases</small></strong><span data-i18n="sc4.b1">Order to Green Corner · fruit basket</span><span data-i18n="sc4.b2">Delivery on Thursday</span></div>
-            </div>
-            <a class="link" href="#biz-coworking"><span data-i18n="sc4.more">How a coworking runs on DesKilo</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="scene" data-scene="green" data-links="green-north lea-green">
-            <p class="scene-who"><b>Green Corner</b><span data-i18n="net.kind.shop">Grocery workspace</span><span class="tag soon" data-i18n="tag.soon">Planned for version 3</span></p>
-            <h3 data-i18n="sc5.t">The grocery proposes the order</h3>
-            <p data-i18n="sc5.p">Green Corner keeps stock, sells at the till and delivers to businesses. Today each side enters its own document. With version 3 the shop’s sales order proposes the purchase order in North Desk’s workspace, once both have confirmed the link. Only the order crosses: reference, dates, currency and lines. Prices, VAT and books stay on each side.</p>
-            <div class="views">
-              <div class="view"><strong>Green Corner <small data-i18n="sc5.a0">Sales order</small></strong><span data-i18n="sc5.a1">North Desk · one fruit basket a week</span><span data-i18n="sc5.a2">Proposed to the customer’s workspace</span></div>
-              <div class="view"><strong>North Desk <small data-i18n="sc5.b0">Purchase order</small></strong><span data-i18n="sc5.b1">Proposal from Green Corner</span><span data-i18n="sc5.b2">Accept it and it joins your purchases</span></div>
-            </div>
-            <a class="link" href="#biz-shop"><span data-i18n="sc5.more">How a grocery runs on DesKilo</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="scene" data-scene="samyoga" data-links="sam-samyoga samyoga-willow">
-            <p class="scene-who"><b>Sam Yoga</b><span data-i18n="net.kind.free">Freelance workspace</span><span class="tag today" data-i18n="tag.today">In the app today</span></p>
-            <h3 data-i18n="sc6.t">The freelancer invoices the studio</h3>
-            <p data-i18n="sc6.p">After the class Sam leaves Me for the Sam Yoga workspace: customers, quotes and invoices, no premises. Sam Yoga invoices Willow Yoga for the session. The studio has confirmed that it is Sam Yoga’s customer, which grants Sam nothing inside the studio: Sam teaches there and never sees its accounts.</p>
-            <div class="views">
-              <div class="view"><strong>Sam Yoga <small data-i18n="sc6.a0">Invoice</small></strong><span data-i18n="sc6.a1">Teaching · 1 session</span><span data-i18n="sc6.a2">Billed to Willow Yoga</span></div>
-              <div class="view"><strong>Willow Yoga <small data-i18n="sc6.b0">Supplier invoices</small></strong><span data-i18n="sc6.b1">Sam Yoga · 1 session</span><span data-i18n="sc6.b2">Added from the e-invoice file · to pay</span></div>
-            </div>
-            <a class="link" href="#biz-freelancer"><span data-i18n="sc6.more">How a freelancer runs on DesKilo</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-          </article>
-        </div>
-        <div class="net-ctrl">
-          <button class="btn btn-ghost btn-sm" id="net-prev" type="button" data-i18n="net.prev">Back</button>
-          <button class="btn btn-primary btn-sm" id="net-play" type="button"><svg class="ic only-idle"><use href="#i-play"/></svg><svg class="ic only-playing"><use href="#i-pause"/></svg><span class="only-idle" data-i18n="net.play">Play the story</span><span class="only-playing" data-i18n="net.stop">Pause the story</span></button>
-          <button class="btn btn-ghost btn-sm" id="net-next" type="button" data-i18n="net.next">Next</button>
-          <button class="motion-btn" type="button" aria-pressed="false" aria-label="Pause the animations"><svg class="ic only-run"><use href="#i-pause"/></svg><svg class="ic only-still"><use href="#i-play"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <p class="small net-note reveal" data-i18n="net.note">An interactive example. The businesses and the people are invented. The moving dots show relationships, not automatic transfers of data; the dashed link is planned for version 3.</p>
   </div>
-</section>
-
-<!-- BUSINESSES -->
-<section class="section" id="businesses">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="biz.kicker">Four kinds of business</p>
-      <h2 data-i18n="biz.title">The same app, set up for what you sell.</h2>
-      <p class="sub" data-i18n="biz.sub">When you create a workspace you say what kind of business it is. The kind switches on the pages that business needs and leaves the others out. Here are four of them: what runs today, and what version 3 adds.</p>
-    </header>
-    <div class="biz-tabs reveal" role="tablist" aria-label="Kinds of business" data-i18n-aria="biz.tabs">
-      <button class="biz-tab on" type="button" role="tab" id="tab-coworking" aria-controls="biz-coworking" aria-selected="true"><svg class="ic"><use href="#i-plan"/></svg><span data-i18n="biz.t.cow">Coworking</span></button>
-      <button class="biz-tab" type="button" role="tab" id="tab-studio" aria-controls="biz-studio" aria-selected="false"><svg class="ic"><use href="#i-mat"/></svg><span data-i18n="biz.t.stu">Courses and classes</span></button>
-      <button class="biz-tab" type="button" role="tab" id="tab-shop" aria-controls="biz-shop" aria-selected="false"><svg class="ic"><use href="#i-store"/></svg><span data-i18n="biz.t.shop">Grocery</span></button>
-      <button class="biz-tab" type="button" role="tab" id="tab-freelancer" aria-controls="biz-freelancer" aria-selected="false"><svg class="ic"><use href="#i-brief"/></svg><span data-i18n="biz.t.fre">Freelancer</span></button>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-in">
+      <span class="mq t-coral"><svg class="ic"><use href="#i-mat"/></svg><span data-i18n="orb.n.stu">Studios</span></span>
+      <span class="mq t-mint"><svg class="ic"><use href="#i-plan"/></svg><span data-i18n="orb.n.cow">Coworking</span></span>
+      <span class="mq t-amber"><svg class="ic"><use href="#i-store"/></svg><span data-i18n="orb.n.shop">Shops</span></span>
+      <span class="mq t-sky"><svg class="ic"><use href="#i-brief"/></svg><span data-i18n="orb.n.fre">Freelancers</span></span>
+      <span class="mq t-violet"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="orb.n.pra">Practices</span></span>
+      <span class="mq t-rose"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="orb.n.sal">Salons</span></span>
+      <span class="mq t-lime"><svg class="ic"><use href="#i-tune"/></svg><span data-i18n="orb.n.ser">Other services</span></span>
+      <span class="mq t-mint"><svg class="ic"><use href="#i-people"/></svg><span data-i18n="aud.2">associations &amp; collectives</span></span>
+      <span class="mq t-amber"><svg class="ic"><use href="#i-compass"/></svg><span data-i18n="aud.3">third places</span></span>
+      <span class="mq t-sky"><svg class="ic"><use href="#i-layers"/></svg><span data-i18n="aud.4">small business centres</span></span>
+      <span class="mq t-coral"><svg class="ic"><use href="#i-mat"/></svg><span data-i18n="orb.n.stu">Studios</span></span>
+      <span class="mq t-mint"><svg class="ic"><use href="#i-plan"/></svg><span data-i18n="orb.n.cow">Coworking</span></span>
+      <span class="mq t-amber"><svg class="ic"><use href="#i-store"/></svg><span data-i18n="orb.n.shop">Shops</span></span>
+      <span class="mq t-sky"><svg class="ic"><use href="#i-brief"/></svg><span data-i18n="orb.n.fre">Freelancers</span></span>
+      <span class="mq t-violet"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="orb.n.pra">Practices</span></span>
+      <span class="mq t-rose"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="orb.n.sal">Salons</span></span>
+      <span class="mq t-lime"><svg class="ic"><use href="#i-tune"/></svg><span data-i18n="orb.n.ser">Other services</span></span>
+      <span class="mq t-mint"><svg class="ic"><use href="#i-people"/></svg><span data-i18n="aud.2">associations &amp; collectives</span></span>
+      <span class="mq t-amber"><svg class="ic"><use href="#i-compass"/></svg><span data-i18n="aud.3">third places</span></span>
+      <span class="mq t-sky"><svg class="ic"><use href="#i-layers"/></svg><span data-i18n="aud.4">small business centres</span></span>
     </div>
-
-    <article class="biz on" id="biz-coworking" role="tabpanel" aria-labelledby="tab-coworking">
-      <div class="biz-copy">
-        <h3 data-i18n="cow.t">Coworking: places on a floor plan, and a fair account for every member</h3>
-        <p data-i18n="cow.p">Members book seats, desks and rooms on a live floor plan. Memberships, guest passes and shared expenses land on each member’s own account, which the member reads line by line.</p>
-        <p class="tag today" data-i18n="tag.today">In the app today</p>
-        <ul class="checks">
-          <li data-i18n="cow.a1">Floor plan, calendar and reservations, for yourself or for someone else</li>
-          <li data-i18n="cow.a2">Check-in at the kiosk, by QR code or with an NFC badge</li>
-          <li data-i18n="cow.a3">Memberships, guest passes, shared expenses and invoices</li>
-          <li data-i18n="cow.a4">An organisation with several houses, each in its own currency</li>
-        </ul>
-        <p class="tag soon" data-i18n="tag.soon">Planned for version 3</p>
-        <ul class="checks soon">
-          <li data-i18n="cow.b1">Move a reservation to another place or time in one step</li>
-          <li data-i18n="cow.b2">Hire a room to a practitioner, by the hour</li>
-          <li data-i18n="cow.b3">A count on “What needs you” that agrees with every other badge</li>
-        </ul>
-        <p class="demo-line small" data-i18n="cow.demo">In the demo: Atelier du Marché, with houses in Pézenas, Leipzig, London, New York, Zurich and Milan.</p>
-      </div>
-      <figure class="mock">
-        <div class="win">
+  </div>
+  <div class="wrap">
+    <div class="xcards" id="xcards">
+      <article class="xcard t-mint on" id="biz-coworking">
+        <button class="x-head" type="button" aria-expanded="true" aria-controls="x-coworking"><span class="a-ic"><svg class="ic"><use href="#i-plan"/></svg></span><span class="x-name" data-i18n="biz.t.cow">Coworking</span></button>
+        <div class="x-body" id="x-coworking">
+          <h3 data-i18n="cow.t">Coworking: places on a floor plan, and a fair account for every member</h3>
+          <figure class="mock">
+          <div class="win">
           <div class="win-side">
-            <span class="win-brand">North Desk</span>
-            <span class="it" data-i18n="m.overview">Overview</span>
-            <span class="it" data-i18n="m.calendar">Calendar</span>
-            <span class="it on" data-i18n="m.reserve">Reserve</span>
-            <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">3</i></span>
-            <span class="it" data-i18n="m.members">Members</span>
-            <span class="it" data-i18n="m.finances">My finances</span>
+          <span class="win-brand">North Desk</span>
+          <span class="it" data-i18n="m.overview">Overview</span>
+          <span class="it" data-i18n="m.calendar">Calendar</span>
+          <span class="it on" data-i18n="m.reserve">Reserve</span>
+          <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">3</i></span>
+          <span class="it" data-i18n="m.members">Members</span>
+          <span class="it" data-i18n="m.finances">My finances</span>
           </div>
           <div class="win-main">
-            <h4 data-i18n="cow.m.t">Reserve · Tuesday</h4>
-            <div class="mini-floor" aria-hidden="true"><i></i><i class="t"></i><i></i><i class="m"></i><i></i><i class="t"></i><i></i><i></i><i class="t"></i><i></i><i class="t"></i><i></i></div>
-            <div class="row"><div><b data-i18n="cow.m.1">Desk 14 · 09:00 to 13:00</b><small data-i18n="cow.m.2">Reserved by Sam</small></div><span class="pill new" data-i18n="cow.m.3">Move</span></div>
-            <div class="row"><div><b data-i18n="cow.m.4">Room B · 14:00 to 16:00</b><small data-i18n="cow.m.5">Hired by a practitioner</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <h4 data-i18n="cow.m.t">Reserve · Tuesday</h4>
+          <div class="mini-floor" aria-hidden="true"><i></i><i class="t"></i><i></i><i class="m"></i><i></i><i class="t"></i><i></i><i></i><i class="t"></i><i></i><i class="t"></i><i></i></div>
+          <div class="row"><div><b data-i18n="cow.m.1">Desk 14 · 09:00 to 13:00</b><small data-i18n="cow.m.2">Reserved by Sam</small></div><span class="pill new" data-i18n="cow.m.3">Move</span></div>
+          <div class="row"><div><b data-i18n="cow.m.4">Room B · 14:00 to 16:00</b><small data-i18n="cow.m.5">Hired by a practitioner</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
           </div>
+          </div>
+          </figure>
         </div>
-        <figcaption data-i18n="biz.cap">A drawing of the screen as version 3 plans it, not a capture. Amber marks what is new.</figcaption>
-      </figure>
-    </article>
-
-    <article class="biz" id="biz-studio" role="tabpanel" aria-labelledby="tab-studio">
-      <div class="biz-copy">
-        <h3 data-i18n="stu.t">Courses and classes: a timetable, a roster and passes</h3>
-        <p data-i18n="stu.p">A studio, a school or a practice sells sessions, not places. The team plans the week, names who teaches and watches each roster fill. Members book a class and pay with a pass or a membership.</p>
-        <p class="tag today" data-i18n="tag.today">In the app today</p>
-        <ul class="checks">
-          <li data-i18n="stu.a1">Week planner and timetable, with session rooms and practitioners</li>
-          <li data-i18n="stu.a2">Booking a class, with its roster and its waiting list</li>
-          <li data-i18n="stu.a3">Session passes and memberships</li>
-          <li data-i18n="stu.a4">Classes published in Me, where people discover them</li>
-        </ul>
-        <p class="tag soon" data-i18n="tag.soon">Planned for version 3</p>
-        <ul class="checks soon">
-          <li data-i18n="stu.b1">Buying a pass from Me, without asking at the desk</li>
-          <li data-i18n="stu.b2">Appointments with a practitioner, shown in Me, with their deposit</li>
-          <li data-i18n="stu.b3">A class led by several teachers</li>
-        </ul>
-        <p class="demo-line small" data-i18n="stu.demo">In the demo: Studio Brighton, in pounds, and the practice Lindner Beratung in Berlin.</p>
-      </div>
-      <figure class="mock">
-        <div class="win">
+      </article>
+      <article class="xcard t-coral" id="biz-studio">
+        <button class="x-head" type="button" aria-expanded="false" aria-controls="x-studio"><span class="a-ic"><svg class="ic"><use href="#i-mat"/></svg></span><span class="x-name" data-i18n="biz.t.stu">Courses and classes</span></button>
+        <div class="x-body" id="x-studio">
+          <h3 data-i18n="stu.t">Courses and classes: a timetable, a roster and passes</h3>
+          <figure class="mock">
+          <div class="win">
           <div class="win-side">
-            <span class="win-brand">Willow Yoga</span>
-            <span class="it" data-i18n="m.overview">Overview</span>
-            <span class="it" data-i18n="m.calendar">Calendar</span>
-            <span class="it on" data-i18n="m.classes">Classes</span>
-            <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">2</i></span>
-            <span class="it" data-i18n="m.members">Members</span>
-            <span class="it" data-i18n="m.finances">My finances</span>
+          <span class="win-brand">Willow Yoga</span>
+          <span class="it" data-i18n="m.overview">Overview</span>
+          <span class="it" data-i18n="m.calendar">Calendar</span>
+          <span class="it on" data-i18n="m.classes">Classes</span>
+          <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">2</i></span>
+          <span class="it" data-i18n="m.members">Members</span>
+          <span class="it" data-i18n="m.finances">My finances</span>
           </div>
           <div class="win-main">
-            <h4 data-i18n="stu.m.t">Week planner</h4>
-            <div class="row"><div><b data-i18n="stu.m.1">Tue 18:00 · Evening yoga · 9 of 12</b><small data-i18n="stu.m.2">Room A · Sam and Mira</small></div><span class="pill new" data-i18n="stu.m.7">Two teachers</span></div>
-            <div class="row"><div><b data-i18n="stu.m.3">Wed 12:30 · Lunch flow · full</b><small data-i18n="stu.m.4">Room A · 2 on the waiting list</small></div></div>
-            <div class="row"><div><b data-i18n="stu.m.5">Pass of 10 sessions</b><small data-i18n="stu.m.6">Bought from Me by Léa</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <h4 data-i18n="stu.m.t">Week planner</h4>
+          <div class="row"><div><b data-i18n="stu.m.1">Tue 18:00 · Evening yoga · 9 of 12</b><small data-i18n="stu.m.2">Room A · Sam and Mira</small></div><span class="pill new" data-i18n="stu.m.7">Two teachers</span></div>
+          <div class="row"><div><b data-i18n="stu.m.3">Wed 12:30 · Lunch flow · full</b><small data-i18n="stu.m.4">Room A · 2 on the waiting list</small></div></div>
+          <div class="row"><div><b data-i18n="stu.m.5">Pass of 10 sessions</b><small data-i18n="stu.m.6">Bought from Me by Léa</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
           </div>
+          </div>
+          </figure>
         </div>
-        <figcaption data-i18n="biz.cap">A drawing of the screen as version 3 plans it, not a capture. Amber marks what is new.</figcaption>
-      </figure>
-    </article>
-
-    <article class="biz" id="biz-shop" role="tabpanel" aria-labelledby="tab-shop">
-      <div class="biz-copy">
-        <h3 data-i18n="shop.t">A grocery: stock, suppliers and a till</h3>
-        <p data-i18n="shop.p">A grocery, a bakery or a corner shop buys goods, keeps them in stock and sells them. DesKilo follows an item from the supplier’s delivery to the shelf and to the till, by lot where it matters.</p>
-        <p class="tag today" data-i18n="tag.today">In the app today</p>
-        <ul class="checks">
-          <li data-i18n="shop.a1">Items, stock places, deliveries, moves and lots, with scanning</li>
-          <li data-i18n="shop.a2">Reorder levels and orders to suppliers</li>
-          <li data-i18n="shop.a3">A till with its sessions and its day close</li>
-          <li data-i18n="shop.a4">Counter receipts, where the country’s rules are supported</li>
-        </ul>
-        <p class="tag soon" data-i18n="tag.soon">Planned for version 3</p>
-        <ul class="checks soon">
-          <li data-i18n="shop.b1">Sales orders with delivery addresses, partial deliveries and carriers</li>
-          <li data-i18n="shop.b2">Lots and serial numbers on the order</li>
-          <li data-i18n="shop.b3">An order proposed straight into a customer’s workspace</li>
-        </ul>
-        <p class="demo-line small" data-i18n="shop.demo">In the demo: Épicerie du Marché.</p>
-      </div>
-      <figure class="mock">
-        <div class="win">
+      </article>
+      <article class="xcard t-amber" id="biz-shop">
+        <button class="x-head" type="button" aria-expanded="false" aria-controls="x-shop"><span class="a-ic"><svg class="ic"><use href="#i-store"/></svg></span><span class="x-name" data-i18n="biz.t.shop">Grocery</span></button>
+        <div class="x-body" id="x-shop">
+          <h3 data-i18n="shop.t">A grocery: stock, suppliers and a till</h3>
+          <figure class="mock">
+          <div class="win">
           <div class="win-side">
-            <span class="win-brand">Green Corner</span>
-            <span class="it" data-i18n="m.overview">Overview</span>
-            <span class="it" data-i18n="m.till">Till</span>
-            <span class="it on" data-i18n="m.sales">Sales &amp; collections</span>
-            <span class="it" data-i18n="m.stock">Stock</span>
-            <span class="it" data-i18n="m.purchases">Purchases &amp; suppliers</span>
-            <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">4</i></span>
+          <span class="win-brand">Green Corner</span>
+          <span class="it" data-i18n="m.overview">Overview</span>
+          <span class="it" data-i18n="m.till">Till</span>
+          <span class="it on" data-i18n="m.sales">Sales &amp; collections</span>
+          <span class="it" data-i18n="m.stock">Stock</span>
+          <span class="it" data-i18n="m.purchases">Purchases &amp; suppliers</span>
+          <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">4</i></span>
           </div>
           <div class="win-main">
-            <h4 data-i18n="shop.m.t">Sales order · North Desk</h4>
-            <div class="row"><div><b data-i18n="shop.m.1">Fruit basket × 1, every week</b><small data-i18n="shop.m.2">Lot L-2406</small></div><span class="pill new" data-i18n="shop.m.3">Lot on the order</span></div>
-            <div class="row"><div><b data-i18n="shop.m.4">Delivery on Thursday, at the front desk</b><small data-i18n="shop.m.5">Partial delivery allowed · by bike courier</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
-            <div class="row"><div><b data-i18n="shop.m.6">Proposed to North Desk’s workspace</b><small data-i18n="shop.m.7">Waiting for their answer</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <h4 data-i18n="shop.m.t">Sales order · North Desk</h4>
+          <div class="row"><div><b data-i18n="shop.m.1">Fruit basket × 1, every week</b><small data-i18n="shop.m.2">Lot L-2406</small></div><span class="pill new" data-i18n="shop.m.3">Lot on the order</span></div>
+          <div class="row"><div><b data-i18n="shop.m.4">Delivery on Thursday, at the front desk</b><small data-i18n="shop.m.5">Partial delivery allowed · by bike courier</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <div class="row"><div><b data-i18n="shop.m.6">Proposed to North Desk’s workspace</b><small data-i18n="shop.m.7">Waiting for their answer</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
           </div>
+          </div>
+          </figure>
         </div>
-        <figcaption data-i18n="biz.cap">A drawing of the screen as version 3 plans it, not a capture. Amber marks what is new.</figcaption>
-      </figure>
-    </article>
-
-    <article class="biz" id="biz-freelancer" role="tabpanel" aria-labelledby="tab-freelancer">
-      <div class="biz-copy">
-        <h3 data-i18n="fre.t">A freelancer: customers, quotes and invoices, no premises</h3>
-        <p data-i18n="fre.p">One person selling their own services needs no floor plan and no members. The freelancer kind leaves those out and keeps what gets you paid: customers, quotes, invoices and what you bought.</p>
-        <p class="tag today" data-i18n="tag.today">In the app today</p>
-        <ul class="checks">
-          <li data-i18n="fre.a1">Customers, quotes and invoices</li>
-          <li data-i18n="fre.a2">Services delivered, then invoiced</li>
-          <li data-i18n="fre.a3">Purchases and supplier invoices</li>
-          <li data-i18n="fre.a4">Your own Me beside it, for the places where you are a member or teach</li>
-        </ul>
-        <p class="tag soon" data-i18n="tag.soon">Planned for version 3</p>
-        <ul class="checks soon">
-          <li data-i18n="fre.b1">Projects: time by timer or by hand, milestones, and a choice of what to invoice</li>
-          <li data-i18n="fre.b2">A Bank page: statements imported, one list of lines to match</li>
-          <li data-i18n="fre.b3">Complete sales orders, from the quote to the delivery</li>
-        </ul>
-        <p class="demo-line small" data-i18n="fre.demo">In the demo: Kessler Conseil.</p>
-      </div>
-      <figure class="mock">
-        <div class="win">
+      </article>
+      <article class="xcard t-sky" id="biz-freelancer">
+        <button class="x-head" type="button" aria-expanded="false" aria-controls="x-freelancer"><span class="a-ic"><svg class="ic"><use href="#i-brief"/></svg></span><span class="x-name" data-i18n="biz.t.fre">Freelancer</span></button>
+        <div class="x-body" id="x-freelancer">
+          <h3 data-i18n="fre.t">A freelancer: customers, quotes and invoices, no premises</h3>
+          <figure class="mock">
+          <div class="win">
           <div class="win-side">
-            <span class="win-brand">Sam Yoga</span>
-            <span class="it" data-i18n="m.overview">Overview</span>
-            <span class="it on" data-i18n="m.projects">Projects</span>
-            <span class="it" data-i18n="m.sales">Sales &amp; collections</span>
-            <span class="it" data-i18n="m.bank">Bank</span>
-            <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">1</i></span>
+          <span class="win-brand">Sam Yoga</span>
+          <span class="it" data-i18n="m.overview">Overview</span>
+          <span class="it on" data-i18n="m.projects">Projects</span>
+          <span class="it" data-i18n="m.sales">Sales &amp; collections</span>
+          <span class="it" data-i18n="m.bank">Bank</span>
+          <span class="it"><span data-i18n="m.needs">What needs you</span><i class="count">1</i></span>
           </div>
           <div class="win-main">
-            <h4 data-i18n="fre.m.t">Project · Autumn course for Willow Yoga</h4>
-            <div class="row"><div><b data-i18n="fre.m.1">Time this week · 6 h 30</b><small data-i18n="fre.m.2">By timer or by hand</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
-            <div class="row"><div><b data-i18n="fre.m.3">Milestone reached · programme delivered</b><small data-i18n="fre.m.4">4 sessions chosen to invoice</small></div><span class="pill new" data-i18n="fre.m.5">Invoice</span></div>
-            <div class="row"><div><b data-i18n="fre.m.6">Bank · 2 lines to match</b><small data-i18n="fre.m.7">Statements imported up to 12 December</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <h4 data-i18n="fre.m.t">Project · Autumn course for Willow Yoga</h4>
+          <div class="row"><div><b data-i18n="fre.m.1">Time this week · 6 h 30</b><small data-i18n="fre.m.2">By timer or by hand</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
+          <div class="row"><div><b data-i18n="fre.m.3">Milestone reached · programme delivered</b><small data-i18n="fre.m.4">4 sessions chosen to invoice</small></div><span class="pill new" data-i18n="fre.m.5">Invoice</span></div>
+          <div class="row"><div><b data-i18n="fre.m.6">Bank · 2 lines to match</b><small data-i18n="fre.m.7">Statements imported up to 12 December</small></div><span class="pill new" data-i18n="biz.v3">Version 3</span></div>
           </div>
+          </div>
+          </figure>
         </div>
-        <figcaption data-i18n="biz.cap">A drawing of the screen as version 3 plans it, not a capture. Amber marks what is new.</figcaption>
-      </figure>
-    </article>
+      </article>
+    </div>
+    <p class="cap" data-i18n="biz.cap">A drawing of the screen as version 3 plans it, not a capture. Amber marks what is new.</p>
   </div>
 </section>
 
 <!-- ME -->
-<section class="section band" id="me">
+<section class="section night me-sec" id="me">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="me.kicker">Me, the space of a person</p>
       <h2 data-i18n="me.title">A workspace belongs to a business. Me belongs to you.</h2>
-      <p class="sub" data-i18n="me.sub">Me gathers what concerns you in every business you deal with, as a member, a customer, a teacher or an owner. It is the one place where those businesses meet: in your hands, not in each other’s data.</p>
     </header>
-    <div class="me-grid">
-      <div class="me-tiles">
-        <article class="tile reveal"><span class="vic teal"><svg class="ic"><use href="#i-spark"/></svg></span><h3 data-i18n="me.1.t">Today</h3><p data-i18n="me.1.p">Your next booking or class, wherever it is. The documents to pay and the requests waiting for you. What you owe and what you are owed, one figure per currency, never added together.</p></article>
-        <article class="tile reveal"><span class="vic amber"><svg class="ic"><use href="#i-calendar"/></svg></span><h3 data-i18n="me.2.t">One calendar</h3><p data-i18n="me.2.p">Desks, classes you attend, classes you teach, meetings, invoices and reminders from every business, including those you are not a member of. A feed carries it to the calendar you already use.</p></article>
-        <article class="tile reveal"><span class="vic red"><svg class="ic"><use href="#i-plan"/></svg></span><h3 data-i18n="me.3.t">My places</h3><p data-i18n="me.3.p">Every business you belong to, your favourites in your own order, the other houses of an organisation, and places on other servers, which ask you to sign in there.</p></article>
-        <article class="tile reveal"><span class="vic teal"><svg class="ic"><use href="#i-compass"/></svg></span><h3 data-i18n="me.4.t">Discover</h3><p data-i18n="me.4.p">A map and a list of the businesses that chose to be found, with the classes they publish. Ask to join, or write to them first.</p></article>
-        <article class="tile reveal"><span class="vic amber"><svg class="ic"><use href="#i-chat"/></svg></span><h3 data-i18n="me.5.t">Messages</h3><p data-i18n="me.5.p">Your conversations with the people of each business, in one inbox. Only the people in a conversation can open it.</p></article>
-        <article class="tile reveal"><span class="vic red"><svg class="ic"><use href="#i-eye"/></svg></span><h3 data-i18n="me.6.t">Who sees me</h3><p data-i18n="me.6.p">You choose the audience of each part of your profile, and you can read what a business sees when you join it.</p></article>
+    <div class="me-stage reveal">
+      <div class="me-pick" id="me-pick" role="tablist" aria-label="Me" data-i18n-aria="nav.me">
+        <button class="me-tab on" type="button" role="tab" id="me-t1" aria-selected="true" aria-controls="me-p1"><span class="vic teal"><svg class="ic"><use href="#i-spark"/></svg></span><span data-i18n="me.1.t">Today</span></button>
+        <button class="me-tab" type="button" role="tab" id="me-t2" aria-selected="false" aria-controls="me-p2" tabindex="-1"><span class="vic amber"><svg class="ic"><use href="#i-calendar"/></svg></span><span data-i18n="me.2.t">One calendar</span></button>
+        <button class="me-tab" type="button" role="tab" id="me-t3" aria-selected="false" aria-controls="me-p3" tabindex="-1"><span class="vic red"><svg class="ic"><use href="#i-plan"/></svg></span><span data-i18n="me.3.t">My places</span></button>
+        <button class="me-tab" type="button" role="tab" id="me-t4" aria-selected="false" aria-controls="me-p4" tabindex="-1"><span class="vic teal"><svg class="ic"><use href="#i-compass"/></svg></span><span data-i18n="me.4.t">Discover</span></button>
+        <button class="me-tab" type="button" role="tab" id="me-t5" aria-selected="false" aria-controls="me-p5" tabindex="-1"><span class="vic amber"><svg class="ic"><use href="#i-chat"/></svg></span><span data-i18n="me.5.t">Messages</span></button>
+        <button class="me-tab" type="button" role="tab" id="me-t6" aria-selected="false" aria-controls="me-p6" tabindex="-1"><span class="vic red"><svg class="ic"><use href="#i-eye"/></svg></span><span data-i18n="me.6.t">Who sees me</span></button>
       </div>
-      <figure class="mock reveal">
-        <div class="win me-win">
+      <div class="me-show">
+        <div class="me-says">
+          <p class="me-say on" id="me-p1" role="tabpanel" aria-labelledby="me-t1" data-i18n="me.1.p">Your next booking or class, wherever it is. The documents to pay and the requests waiting for you. What you owe and what you are owed, one figure per currency, never added together.</p>
+          <p class="me-say" id="me-p2" role="tabpanel" aria-labelledby="me-t2" data-i18n="me.2.p">Desks, classes you attend, classes you teach, meetings, invoices and reminders from every business, including those you are not a member of. A feed carries it to the calendar you already use.</p>
+          <p class="me-say" id="me-p3" role="tabpanel" aria-labelledby="me-t3" data-i18n="me.3.p">Every business you belong to, your favourites in your own order, the other houses of an organisation, and places on other servers, which ask you to sign in there.</p>
+          <p class="me-say" id="me-p4" role="tabpanel" aria-labelledby="me-t4" data-i18n="me.4.p">A map and a list of the businesses that chose to be found, with the classes they publish. Ask to join, or write to them first.</p>
+          <p class="me-say" id="me-p5" role="tabpanel" aria-labelledby="me-t5" data-i18n="me.5.p">Your conversations with the people of each business, in one inbox. Only the people in a conversation can open it.</p>
+          <p class="me-say" id="me-p6" role="tabpanel" aria-labelledby="me-t6" data-i18n="me.6.p">You choose the audience of each part of your profile, and you can read what a business sees when you join it.</p>
+        </div>
+        <figure class="mock">
+          <div class="win me-win">
           <div class="me-tabs"><span class="on" data-i18n="me.m.today">Today</span><span data-i18n="m.calendar">Calendar</span><span data-i18n="me.m.places">Places</span><span data-i18n="me.m.who">Who sees me</span><span data-i18n="me.m.msg">Messages</span><span data-i18n="me.m.disc">Discover</span></div>
           <div class="win-main">
-            <h4 data-i18n="me.m.next">Next up</h4>
-            <div class="row"><div><b data-i18n="me.m.1">Tue 09:00 · Desk 14</b><small>North Desk</small></div><span class="pill new" data-i18n="me.m.cap1">Member</span></div>
-            <div class="row"><div><b data-i18n="me.m.2">Tue 18:00 · You teach Evening yoga</b><small>Willow Yoga</small></div><span class="pill new" data-i18n="me.m.cap2">Teacher</span></div>
-            <h4 data-i18n="me.m.needs">Needs you</h4>
-            <div class="row"><div><b data-i18n="me.m.3">Invoice to pay · 42.00 €</b><small>Green Corner</small></div><span class="pill new" data-i18n="me.m.cap3">Customer</span></div>
-            <h4 data-i18n="me.m.money">Money</h4>
-            <div class="pills"><span class="pill" data-i18n="me.m.pay">To pay · 42.00 €</span><span class="pill" data-i18n="me.m.recv">To receive · 180.00 €</span><span class="pill" data-i18n="me.m.recv2">To receive · 60.00 £</span></div>
+          <h4 data-i18n="me.m.next">Next up</h4>
+          <div class="row"><div><b data-i18n="me.m.1">Tue 09:00 · Desk 14</b><small>North Desk</small></div><span class="pill new" data-i18n="me.m.cap1">Member</span></div>
+          <div class="row"><div><b data-i18n="me.m.2">Tue 18:00 · You teach Evening yoga</b><small>Willow Yoga</small></div><span class="pill new" data-i18n="me.m.cap2">Teacher</span></div>
+          <h4 data-i18n="me.m.needs">Needs you</h4>
+          <div class="row"><div><b data-i18n="me.m.3">Invoice to pay · 42.00 €</b><small>Green Corner</small></div><span class="pill new" data-i18n="me.m.cap3">Customer</span></div>
+          <h4 data-i18n="me.m.money">Money</h4>
+          <div class="pills"><span class="pill" data-i18n="me.m.pay">To pay · 42.00 €</span><span class="pill" data-i18n="me.m.recv">To receive · 180.00 €</span><span class="pill" data-i18n="me.m.recv2">To receive · 60.00 £</span></div>
           </div>
-        </div>
-        <figcaption data-i18n="me.cap">A drawing of Me on a wide screen, as version 3 plans it. Today, Calendar, My places, Messages and Discover are in the app now; amber marks what is new.</figcaption>
-      </figure>
+          </div>
+          <figcaption data-i18n="me.cap">A drawing of Me on a wide screen, as version 3 plans it. Today, Calendar, My places, Messages and Discover are in the app now; amber marks what is new.</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="cards3 me-links">
       <article class="vcard reveal"><span class="vic teal"><svg class="ic"><use href="#i-roles"/></svg></span><h3 data-i18n="me.c1.t">One person, several capacities</h3><p data-i18n="me.c1.p">Sam is a member at North Desk, a teacher at Willow Yoga and the owner of Sam Yoga. One account and one sign-in, three roles that never leak into each other.</p></article>
       <article class="vcard reveal"><span class="vic amber"><svg class="ic"><use href="#i-shield"/></svg></span><h3 data-i18n="me.c2.t">Each business sees its own part</h3><p data-i18n="me.c2.p">Rights are granted business by business, and nothing is copied from one to the other. The coworking does not see the class list. The studio does not see the freelancer’s invoices to others.</p></article>
       <article class="vcard reveal"><span class="vic red"><svg class="ic"><use href="#i-check"/></svg></span><h3 data-i18n="me.c3.t">What crosses is what both confirmed</h3><p data-i18n="me.c3.p">A business can ask another to confirm that it is its customer. Confirming grants nothing by itself. With version 3, an order can then be proposed from one workspace into the other.</p></article>
-    </div>
-    <p class="me-plan reveal"><span class="tag soon" data-i18n="tag.soon">Planned for version 3</span><span data-i18n="me.plan">For each business, in what capacity it holds you and what it sees, with the means to end what is yours to end. Passes and appointments bought from Me.</span></p>
-  </div>
-</section>
-
-<!-- VERSION 3 -->
-<section class="section" id="v3">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="v3.kicker">Version 3</p>
-      <h2 data-i18n="v3.title">What the next version completes.</h2>
-      <p class="sub" data-i18n="v3.sub">The drawings above follow the open specifications of version 3. No date is promised; the work is public, and each item below is an issue you can read.</p>
-    </header>
-    <div class="cards3">
-      <article class="tile reveal"><span class="vic teal"><svg class="ic"><use href="#i-check"/></svg></span><h3 data-i18n="v3.1.t">What needs you, complete</h3><p data-i18n="v3.1.p">One page lists the open work of every feature, one line per kind of work, and its count in the menu agrees with every badge.</p></article>
-      <article class="tile reveal"><span class="vic amber"><svg class="ic"><use href="#i-doc"/></svg></span><h3 data-i18n="v3.2.t">Sales orders, end to end</h3><p data-i18n="v3.2.p">Status, currency and contact on the order, configured prices and discounts on its lines, delivery addresses, partial deliveries and carriers.</p></article>
-      <article class="tile reveal"><span class="vic red"><svg class="ic"><use href="#i-people"/></svg></span><h3 data-i18n="v3.3.t">Orders between workspaces</h3><p data-i18n="v3.3.p">A sales order proposes a purchase order to a partner on the same server, or the reverse. Each side keeps its own books, VAT and prices.</p></article>
-      <article class="tile reveal"><span class="vic teal"><svg class="ic"><use href="#i-brief"/></svg></span><h3 data-i18n="v3.4.t">Projects</h3><p data-i18n="v3.4.p">A team, time, milestones and a selection of what to invoice. A member sees their own time and never the money.</p></article>
-      <article class="tile reveal"><span class="vic amber"><svg class="ic"><use href="#i-wallet"/></svg></span><h3 data-i18n="v3.5.t">Bank</h3><p data-i18n="v3.5.p">One page for the bank: for each account how far the statements reach, an import that says what it did, and one list of lines to match.</p></article>
-      <article class="tile reveal"><span class="vic red"><svg class="ic"><use href="#i-user"/></svg></span><h3 data-i18n="v3.6.t">Me on a wide screen</h3><p data-i18n="v3.6.p">Today, Calendar, Places, Who sees me, Messages and Discover side by side, with a command bar, and the capacity in which each business holds you.</p></article>
-    </div>
-    <p class="center-line reveal"><a class="link" href="https://github.com/fdittgen-png/deskilo/issues/3557"><span data-i18n="v3.link">Follow the version 3 work on GitHub</span><svg class="ic"><use href="#i-arrow"/></svg></a></p>
-  </div>
-</section>
-
-<!-- VALUE -->
-<section class="section" id="value">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="val.kicker">Three questions, answered at a glance</p>
-      <h2 data-i18n="val.title">Everyone sees the same truth.</h2>
-      <p class="sub" data-i18n="val.sub">Built for the members as much as for the people who run the space: the member and the treasurer read the same plan, the same figures and the same history.</p>
-    </header>
-    <div class="cards3">
-      <article class="vcard reveal">
-        <span class="vic teal"><svg class="ic"><use href="#i-plan"/></svg></span>
-        <h3 data-i18n="val.q1">Where can I work?</h3>
-        <p data-i18n="val.a1">A live floor plan shows every desk and who holds it, for any day. Book a half-day, a desk or a whole room, once or as a series, then check in at the door.</p>
-      </article>
-      <article class="vcard reveal">
-        <span class="vic amber"><svg class="ic"><use href="#i-wallet"/></svg></span>
-        <h3 data-i18n="val.q2">What do I owe?</h3>
-        <p data-i18n="val.a2">One transparent account per member: subscription, extra use, shared expenses and payments — with the same figures for the member and for whoever keeps the books.</p>
-      </article>
-      <article class="vcard reveal">
-        <span class="vic red"><svg class="ic"><use href="#i-roles"/></svg></span>
-        <h3 data-i18n="val.q3">Who decides?</h3>
-        <p data-i18n="val.a3">Roles and approval rules your community chooses. Whatever an admin does on your behalf waits for your confirmation, and every decision keeps its history.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -537,7 +342,6 @@
 <section class="section band" id="try">
   <div class="wrap try-in">
     <div class="try-copy reveal">
-      <p class="kicker" data-i18n="try.kicker">Try it right here</p>
       <h2 data-i18n="try.title">Booking feels like pointing at a desk.</h2>
       <p class="sub" data-i18n="try.sub">Tap a free desk to book it. Green is free, blue is taken, amber means someone has checked in. In the app the plan is your own — drawn on a grid or on top of a photo of your floor.</p>
       <ul class="legend">
@@ -573,7 +377,6 @@
 <section class="section" id="tour">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="tour.kicker">A tour in eight screens</p>
       <h2 data-i18n="tour.title">From the first booking to the last invoice.</h2>
     </header>
     <p class="swipe-hint" aria-hidden="true"><span data-i18n="tour.swipe">Swipe through the screens</span><svg class="ic"><use href="#i-arrow"/></svg></p>
@@ -649,233 +452,90 @@
 <section class="section band" id="features">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="feat.kicker">Everything a community needs</p>
       <h2 data-i18n="feat.title">One app instead of a spreadsheet, a calendar, a group chat and an invoicing tool.</h2>
       <p class="sub" data-i18n="feat.sub">Start small. Switch on what your space needs today and add the rest when it needs it. Each module declares what it depends on, so nothing half-works, and switching one off deletes nothing.</p>
     </header>
     <div class="bento">
       <h3 class="stage reveal"><span class="stage-n">1</span><span data-i18n="stage.1">Day one — book and welcome</span></h3>
-      <article class="tile t-wide reveal">
+      <article tabindex="0" class="tile t-wide reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-calendar"/></svg></span>
         <h3 data-i18n="f1.t">Bookings, the way you work</h3>
         <p data-i18n="f1.p">Half-days, whole days or exact hours, series, whole rooms or a whole level, opening hours, closure days, public holidays and limits per member.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-roles"/></svg></span>
         <h3 data-i18n="f7.t">Roles &amp; approvals</h3>
         <p data-i18n="f7.p">Owner, co-owners, admins, hosts, accountants — and a permission matrix you can read.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic amber"><svg class="ic"><use href="#i-people"/></svg></span>
         <h3 data-i18n="f11.t">One “Me” across all your spaces</h3>
         <p data-i18n="f11.p">One account for every space on a server. Spaces on other servers sit on the same Home and ask you to sign in there. Favourites, ratings and your own order.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic red"><svg class="ic"><use href="#i-chat"/></svg></span>
         <h3 data-i18n="f9.t">Messenger</h3>
         <p data-i18n="f9.p">Conversations, groups, message requests and a block list you control.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic red"><svg class="ic"><use href="#i-shield"/></svg></span>
         <h3 data-i18n="f12.t">Privacy built in</h3>
         <p data-i18n="f12.p">Export, erase, see who accessed your data — buttons, not e-mails.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-globe"/></svg></span>
         <h3 data-i18n="f10.t">Be found</h3>
         <p data-i18n="f10.p">Publish a public page in the shared directory and on the map — only if you want to.</p>
       </article>
-      <article class="tile t-min reveal">
+      <article tabindex="0" class="tile t-min reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-book"/></svg></span>
         <h3 data-i18n="fmin.t">A minimal space, step by step</h3>
         <p data-i18n="fmin.p">A floor plan, opening hours and an invitation: the setup guide walks a small space through it.</p>
         <a class="tile-link setup-guide-link" data-anchor="setup.features.profile-tiny" href="https://www.deskilo.org/guide/setup-en.html#setup.features.profile-tiny"><span data-i18n="fmin.a">Open the setup guide</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
       <h3 class="stage reveal"><span class="stage-n">2</span><span data-i18n="stage.2">When members pay — plans and money</span></h3>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic amber"><svg class="ic"><use href="#i-euro"/></svg></span>
         <h3 data-i18n="f2.t">Memberships</h3>
         <p data-i18n="f2.p">Plans, tiers, day packages, negotiated prices and overage rules per member.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-wallet"/></svg></span>
         <h3 data-i18n="f4.t">Shared expenses</h3>
         <p data-i18n="f4.p">Coffee, cleaning, internet: split a cost among members, once or on a schedule.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic red"><svg class="ic"><use href="#i-doc"/></svg></span>
         <h3 data-i18n="f3.t">Invoicing &amp; VAT</h3>
         <p data-i18n="f3.p">Invoices, credit notes, reminders and VAT, issued in the app for spaces in France and Germany. Reverse charge, export and exempt cases go through your accountant.</p>
         <a class="tile-link guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope"><span data-i18n="f3.a">What the app issues</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic amber"><svg class="ic"><use href="#i-download"/></svg></span>
         <h3 data-i18n="f5.t">Accounting exports</h3>
         <p data-i18n="f5.p">FEC, SAF-T, CSV, an audit trail and a yearly archive, rebuilt from invoices and payments. Your accountant keeps the ledger.</p>
       </article>
       <h3 class="stage reveal"><span class="stage-n">3</span><span data-i18n="stage.3">When the space grows</span></h3>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic red"><svg class="ic"><use href="#i-tune"/></svg></span>
         <h3 data-i18n="f6.t">A report designer, page-true</h3>
         <p data-i18n="f6.p">Invoices, statements and agreements in your own layout, per language, with a live A4 preview — or start from a ready-made preset.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic amber"><svg class="ic"><use href="#i-kiosk"/></svg></span>
         <h3 data-i18n="f8.t">Kiosk, QR &amp; NFC</h3>
         <p data-i18n="f8.p">A wall tablet at the entrance, badges and printed desk codes for check-in.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic teal"><svg class="ic"><use href="#i-spark"/></svg></span>
         <h3 data-i18n="f13.t">AI assistants, on your terms</h3>
         <p data-i18n="f13.p">Let an assistant book or read for you through MCP, limited to what the workspace allows.</p>
       </article>
-      <article class="tile reveal">
+      <article tabindex="0" class="tile reveal">
         <span class="vic amber"><svg class="ic"><use href="#i-tune"/></svg></span>
         <h3 data-i18n="f14.t">Your look, your words</h3>
         <p data-i18n="f14.p">Colours, a pattern, your own wording and guided tours recorded in the app.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- MAKE IT YOURS -->
-<section class="section" id="yours">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="yrs.kicker">Made to measure</p>
-      <h2 data-i18n="yrs.title">Each space, set up the way it works.</h2>
-      <p class="sub" data-i18n="yrs.sub">Switch features on one by one, start from another space's template, print in your own layout and show newcomers how things are done — all from inside the app.</p>
-    </header>
-    <div class="show">
-      <article class="show-row">
-        <div class="show-copy reveal">
-          <span class="vic teal"><svg class="ic"><use href="#i-tune"/></svg></span>
-          <h3 data-i18n="y1.t">Configured feature by feature</h3>
-          <p data-i18n="y1.p">Every workspace switches its features on or off for itself, on the Features screen: Series booking, Kiosk mode, Online payments, Public holidays, Task recorder and many more. Each switch says what it does, what it needs first and how mature it is.</p>
-          <ul class="ticks">
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y1.b1">Search by name, or browse the features by process</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y1.b2">Switched off, a feature's screens disappear; the data already stored stays untouched</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y1.b3">The setup questions in the app recommend the features that fit your space</span></li>
-          </ul>
-        </div>
-        <div class="show-shot reveal"><div class="phone"><div class="screen"><img data-shot="features-switches" src="img/features-switches.en.webp" alt="The Features screen: one switch per feature" data-i18n-alt="alt.features" width="468" height="922" loading="lazy"></div></div></div>
-      </article>
-      <article class="show-row flip">
-        <div class="show-copy reveal">
-          <span class="vic amber"><svg class="ic"><use href="#i-layers"/></svg></span>
-          <h3 data-i18n="y2.t">Start from a template</h3>
-          <p data-i18n="y2.p">A workspace can save itself as a template: its floor plan and how it works — the feature collection together with its settings, such as opening hours, prices, roles and wording. Another workspace then starts ready-made from it, or applies it later after previewing every change.</p>
-          <ul class="ticks">
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y2.b1">You choose who may see it: only you, people you invite by e-mail, or everyone in the library</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y2.b2">Bank details, legal identity, addresses and document links never travel with it</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y2.b3">The space file (XML) can carry a whole configuration from one space to another, too</span></li>
-          </ul>
-        </div>
-        <div class="show-shot reveal"><div class="phone"><div class="screen"><img data-shot="setup-before-template" src="img/setup-before-template.en.webp" alt="A new space starting from a template" data-i18n-alt="alt.template" width="468" height="922" loading="lazy"></div></div></div>
-      </article>
-      <article class="show-row">
-        <div class="show-copy reveal">
-          <span class="vic red"><svg class="ic"><use href="#i-doc"/></svg></span>
-          <h3 data-i18n="y3.t">Reports in your own layout</h3>
-          <p data-i18n="y3.p">The report editor lays out invoices, proformas, statements, reminders and the other documents on a real A4 page. Edit a line where it sits, drag to reorder, insert your logo or a signature, then preview with your own data before you save.</p>
-          <ul class="ticks">
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y3.b1">Start from a ready-made design: Professional, Classic, Simple, Detailed or Formal letter</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y3.b2">One design for all languages, or a design of its own per language</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y3.b3">Export a design as a file and import it into another space</span></li>
-          </ul>
-        </div>
-        <div class="show-shot reveal"><div class="phone"><div class="screen"><img data-shot="money-reports-editor" src="img/money-reports-editor.en.webp" alt="The report editor" data-i18n-alt="alt.report" width="468" height="922" loading="lazy"></div></div></div>
-      </article>
-      <article class="show-row flip">
-        <div class="show-copy reveal">
-          <span class="vic teal"><svg class="ic"><use href="#i-rec"/></svg></span>
-          <h3 data-i18n="y4.t">Task recorder and guided wizards</h3>
-          <p data-i18n="y4.p">Record a task once: each step notes the screen, the action and what the app answered, such as Booked or Refused. The recording documents a procedure or a test case and exports as a Word document; with values captured on purpose, it becomes an issue report a developer can reproduce. Turn it into a guide, and the task wizard walks the next person through the task step by step, on the real app.</p>
-          <ul class="ticks">
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y4.b1">Stays on the device: nothing is uploaded until you export it</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y4.b2">Passwords, payment details and protected screens are never recorded</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="y4.b3">Guides that come with the app, such as “Book a place”</span></li>
-          </ul>
-        </div>
-        <div class="show-shot pair reveal">
-          <div class="phone"><div class="screen"><img data-shot="advanced-record" src="img/advanced-record.en.webp" alt="The task recorder" data-i18n-alt="alt.recorder" width="468" height="922" loading="lazy"></div></div>
-          <div class="phone"><div class="screen"><img data-shot="advanced-wizard" src="img/advanced-wizard.en.webp" alt="The task wizard and its guides" data-i18n-alt="alt.wizard" width="468" height="922" loading="lazy"></div></div>
-        </div>
-      </article>
-    </div>
-    <aside class="extend reveal">
-      <span class="vic"><svg class="ic"><use href="#i-spark"/></svg></span>
-      <div class="extend-copy">
-        <h3 data-i18n="ext.t">Extensions and exclusive features, on request</h3>
-        <p data-i18n="ext.p">Need something DesKilo does not do yet? Customisations and extensions can be commissioned from the author — including exclusive features built for your space only.</p>
-      </div>
-      <a class="btn btn-light" href="https://github.com/fdittgen-png"><svg class="ic"><use href="#i-github"/></svg><span data-i18n="ext.a">Contact the author on GitHub</span></a>
-    </aside>
-  </div>
-</section>
-
-<!-- USER GUIDE -->
-<section class="section band" id="guide">
-  <div class="wrap guide-in">
-    <div class="guide-copy">
-      <header class="sec-head left reveal">
-        <p class="kicker" data-i18n="gd.kicker">Learn as you go</p>
-        <h2 data-i18n="gd.title">A user guide in your language.</h2>
-        <p class="sub" data-i18n="gd.sub">Every screen explained step by step, with screenshots of the app in English, French, German, Spanish and Italian. Each section names who it is for — member, administrator or owner — and the same guide is built into the app as its help.</p>
-      </header>
-      <div class="cta-row reveal">
-        <a class="btn btn-primary guide-link" href="https://www.deskilo.org/guide/en.html"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="gd.a">Read the user guide</span></a>
-        <a class="btn btn-ghost setup-guide-link" href="https://www.deskilo.org/guide/setup-en.html"><span data-i18n="gd.b">Read the setup guide</span><svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <p class="hint reveal" data-i18n="gd.hint">The setup guide explains the why, the order and the consequences of setting a space up — open, run, grow.</p>
-    </div>
-    <div class="toc reveal">
-      <div class="toc-head"><svg class="ic"><use href="#i-book"/></svg><b data-i18n="gd.toc">User guide</b></div>
-      <ol>
-        <li data-i18n="gd.c1">Getting started</li>
-        <li data-i18n="gd.c2">Reserve</li>
-        <li data-i18n="gd.c3">Collaborate</li>
-        <li data-i18n="gd.c4">Settings &amp; profile</li>
-        <li data-i18n="gd.c5">Money</li>
-        <li data-i18n="gd.c6">Your space, set up by you</li>
-        <li data-i18n="gd.c7">Members, plans and billing</li>
-        <li data-i18n="gd.c8">Tax, invoicing and accounting</li>
-        <li data-i18n="gd.c9">Advanced</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- WHY / COMPARISON -->
-<section class="section" id="why">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="why.kicker">Why DesKilo and not something else</p>
-      <h2 data-i18n="why.title">Built for the members as much as for the managers.</h2>
-    </header>
-    <div class="why-grid">
-      <article class="why reveal"><span class="vic teal"><svg class="ic"><use href="#i-lock"/></svg></span><h3 data-i18n="w1.t">No licence fee, no lock-in</h3><p data-i18n="w1.p">The code is free software (AGPL-3.0). Export everything — configuration, members, plan, books — and move whenever you like.</p></article>
-      <article class="why reveal"><span class="vic amber"><svg class="ic"><use href="#i-server"/></svg></span><h3 data-i18n="w2.t">Your server, if you want it</h3><p data-i18n="w2.p">Start on the shared reference server in minutes, or run your own instance: the app sets it up for you.</p></article>
-      <article class="why reveal"><span class="vic red"><svg class="ic"><use href="#i-people"/></svg></span><h3 data-i18n="w3.t">Built for members too</h3><p data-i18n="w3.p">Members see their own account, approve what is done in their name, and carry one profile across spaces.</p></article>
-      <article class="why reveal"><span class="vic teal"><svg class="ic"><use href="#i-shield"/></svg></span><h3 data-i18n="w4.t">Rules enforced on the server</h3><p data-i18n="w4.p">Booking conflicts, permissions and financial invariants live in the database — every device sees the same truth.</p></article>
-    </div>
-    <div class="compare reveal" role="region" aria-labelledby="cmp-cap" tabindex="0">
-      <table>
-        <caption id="cmp-cap" data-i18n="cmp.cap">Three ways to run a space, compared as ways of working — not as named products</caption>
-        <thead>
-          <tr><th scope="col"></th><th scope="col" class="us">DesKilo</th><th scope="col" data-i18n="cmp.saas">A provider-run service</th><th scope="col" data-i18n="cmp.diy">Spreadsheet + group chat</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row" data-i18n="cmp.r1">Licence cost</th><td class="us" data-i18n="cmp.r1a">None</td><td data-i18n="cmp.r1b">A subscription, priced by the provider</td><td data-i18n="cmp.r1c">None</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r2">Who holds the data</th><td class="us" data-i18n="cmp.r2a">You choose: shared server or your own</td><td data-i18n="cmp.r2b">The provider</td><td data-i18n="cmp.r2c">Scattered files and threads</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r3">Source code</th><td class="us" data-i18n="cmp.r3a">Open (AGPL-3.0)</td><td data-i18n="cmp.r3b">Up to the provider</td><td>—</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r4">Live floor plan &amp; check-in</th><td class="us"><span class="yes" data-i18n="cmp.yes">Yes</span></td><td data-i18n="cmp.r4b">Depends on the product and the plan</td><td><span class="no" data-i18n="cmp.no">No</span></td></tr>
-          <tr><th scope="row" data-i18n="cmp.r5">Member sees the same account as the admin</th><td class="us"><span class="yes" data-i18n="cmp.yes">Yes</span></td><td data-i18n="cmp.r5b">Depends on the product</td><td data-i18n="cmp.r5c">Only if someone shares it</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r6">Approvals by people the community names</th><td class="us"><span class="yes" data-i18n="cmp.yes">Yes</span></td><td data-i18n="cmp.r6b">Depends on the product</td><td data-i18n="cmp.r6c">In the chat, if at all</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r7">Invoices, VAT, accounting exports</th><td class="us" data-i18n="cmp.r7a">In France and Germany; exports for your accountant</td><td data-i18n="cmp.r7b">Depends on the product</td><td data-i18n="cmp.r7c">By hand</td></tr>
-          <tr><th scope="row" data-i18n="cmp.r8">Leave whenever you like</th><td class="us" data-i18n="cmp.r8a">Full export, self-hosting</td><td data-i18n="cmp.r8b">Depends on the provider's export</td><td data-i18n="cmp.r8c">Yes</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -885,7 +545,6 @@
   <div class="wrap host-in">
     <div class="host-copy">
       <header class="sec-head left reveal">
-        <p class="kicker" data-i18n="host.kicker">Shared server or your own — or both</p>
         <h2 data-i18n="host.title">Your data lives where you decide.</h2>
         <p class="sub" data-i18n="host.sub">Any DesKilo server can be linked to the global directory, so its public spaces are found next to everyone else's. Home lists your spaces from every server you use; each server keeps its own sign-in.</p>
       </header>
@@ -894,7 +553,7 @@
           <span class="vic teal"><svg class="ic"><use href="#i-globe"/></svg></span>
           <div>
             <h3 data-i18n="h1.t">The reference server</h3>
-            <p data-i18n="h1.p">Create an account and a space in minutes. Hosted in the EU on the reference deployment run by the author, which also carries the global directory. Free for everyone until 31 December 2027; from 1 January 2028 it stays free up to five active subscribers (eight for nonprofits) and is priced above that — see Pricing.</p>
+            <p data-i18n="h1.p">Create an account and a space in minutes. Hosted in the EU on the reference deployment run by the author, which also carries the global directory. Free for everyone until 31 December 2027; from 1 January 2028 it stays free up to five active subscribers (eight for nonprofits) and is priced above that.</p>
           </div>
         </article>
         <article class="hcard reveal">
@@ -941,81 +600,10 @@
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section" id="pricing">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker" data-i18n="pr.kicker">Costs, plainly</p>
-      <h2 data-i18n="pr.title">The software is free. Hosting is free for everyone until the end of 2027.</h2>
-      <p class="sub" data-i18n="pr.sub">From 1 January 2028 the author’s hosting is free for small spaces and paid from six active subscribers. The software never costs anything, and running it on your own server never has a fee.</p>
-    </header>
-    <div class="tiers">
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n0">Community</h3>
-          <p class="price"><b>€0</b> <span data-i18n="pr.mo">per month</span></p>
-          <p class="who" data-i18n="pr.w0">Up to 5 active subscribers (8 for nonprofits) · shared server</p>
-        </article>
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n1">Shared</h3>
-          <p class="price"><b>€29</b> <span data-i18n="pr.mo">per month</span></p>
-          <p class="who" data-i18n="pr.w1">6 to 15 active subscribers · shared server, published limits</p>
-        </article>
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n2">Essential</h3>
-          <p class="price"><b>€79</b> <span data-i18n="pr.mo">per month</span></p>
-          <p class="who" data-i18n="pr.w2">16 to 25 active subscribers · your own isolated project</p>
-        </article>
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n3">Growth</h3>
-          <p class="price"><b>€149</b> <span data-i18n="pr.mo">per month</span></p>
-          <p class="who" data-i18n="pr.w3">26 to 75 active subscribers · your own isolated project</p>
-        </article>
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n4">Scale</h3>
-          <p class="price"><b>€299</b> <span data-i18n="pr.mo">per month</span></p>
-          <p class="who" data-i18n="pr.w4">76 to 200 active subscribers · isolated project, larger compute</p>
-        </article>
-        <article class="tier reveal">
-          <h3 data-i18n="pr.n5">Larger</h3>
-          <p class="price"><b data-i18n="pr.quote">On quotation</b></p>
-          <p class="who" data-i18n="pr.w5">More than 200, or unusual workloads · sized after a workload review</p>
-        </article>
-    </div>
-    <div class="price-notes">
-        <article class="hcard reveal">
-          <div>
-            <h3 data-i18n="pr.free.t">Free for everyone until 31 December 2027</h3>
-            <p data-i18n="pr.free.p">Until then no space pays for hosting, whatever its size. Before any charge starts you will see the price and the choice of moving to your own server, at least 90 days ahead.</p>
-          </div>
-        </article>
-        <article class="hcard reveal">
-          <div>
-            <h3 data-i18n="pr.own.t">Your own server: never a fee</h3>
-            <p data-i18n="pr.own.p">Run DesKilo on your own Supabase project with every feature and no licence fee, at any size. Setting it up for you, or looking after it, can be ordered separately.</p>
-          </div>
-        </article>
-        <article class="hcard reveal">
-          <div>
-            <h3 data-i18n="pr.svc.t">Help from the author, at a fixed price</h3>
-            <p data-i18n="pr.svc.p">Assisted launch and member import from €490, migrations, invoice and report templates, integrations and customisation as agreed projects. The report designer itself stays free; you pay for the design, the checks and the handover.</p>
-          </div>
-        </article>
-        <article class="hcard reveal">
-          <div>
-            <h3 data-i18n="pr.def.t">What counts as a subscriber</h3>
-            <p data-i18n="pr.def.p">One person with an active recurring membership, whoever pays for it. Invitations not yet accepted, former members, day visitors and administrators without a membership do not count.</p>
-          </div>
-        </article>
-    </div>
-    <p class="small reveal" data-i18n="pr.plan">Planned tariff, excluding VAT, from 1 January 2028; amounts may change before then and will be confirmed at least 90 days in advance.</p>
-  </div>
-</section>
-
 <!-- GET STARTED -->
 <section class="section" id="start">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="start.kicker">From idea to first booking</p>
       <h2 data-i18n="start.title">Three steps, about twenty minutes.</h2>
     </header>
     <ol class="timeline">
@@ -1073,11 +661,10 @@
 <section class="section band" id="faq">
   <div class="wrap narrow">
     <header class="sec-head reveal">
-      <p class="kicker" data-i18n="faq.kicker">Questions</p>
       <h2 data-i18n="faq.title">Before you start</h2>
     </header>
     <div class="faq">
-      <details class="reveal"><summary data-i18n="q1.q">Is it really free?</summary><p data-i18n="q1.a">The software is, and it stays free: no licence fee, no per-member price, every feature included, also on your own server. Hosting by the author, the reference server included, is free for everyone until 31 December 2027. From 1 January 2028 it remains free up to five active subscribers (eight for nonprofits) and is paid above that, from €29 a month; the planned tariff is under Pricing. Your own hosting, payment providers or other external services may cost something.</p></details>
+      <details class="reveal"><summary data-i18n="q1.q">Is it really free?</summary><p data-i18n="q1.a">The software is, and it stays free: no licence fee, no per-member price, every feature included, also on your own server. Hosting by the author, the reference server included, is free for everyone until 31 December 2027. From 1 January 2028 it remains free up to five active subscribers (eight for nonprofits) and is paid above that. Your own hosting, payment providers or other external services may cost something.</p></details>
       <details class="reveal"><summary data-i18n="q2.q">Where is our data stored?</summary><p data-i18n="q2.a">On the server you choose. The reference deployment is hosted in the EU, with no tracking and no advertising. A self-hosted instance keeps its workspaces, members and conversations on that instance only.</p></details>
       <details class="reveal"><summary data-i18n="q3.q">Do members have to install anything?</summary><p data-i18n="q3.a">No. The web app works in any browser. The Android and iPhone apps add push notifications and scanning QR codes with the camera.</p></details>
       <details class="reveal"><summary data-i18n="q4.q">How do I run my own server?</summary><p data-i18n="q4.a">Open a free account at supabase.com, make a personal access token and choose “Create a new instance” on the app's server screen. The wizard creates the project, installs the schema, deploys the server functions and sets up sign-in. The technical guide covers backups and upgrades.</p></details>

@@ -1,5 +1,5 @@
-source: fdittgen-png/deskilo@df427951e981b91ef62e99d6e3b0da4ed1cd76e9
-built: 2026-12-16T14:36:47.988Z
+source: fdittgen-png/deskilo@d363737b01b8f323d8d1824241781d30c07ed28f
+built: 2026-12-16T15:34:54.816Z
 site_url: https://www.deskilo.org
 app_url: https://www.deskilo.org/app/
 mode: pages + web app
