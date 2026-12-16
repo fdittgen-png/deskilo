@@ -12,7 +12,7 @@ of one's own (#2390). It is published with the web app at
 | `index.html` | The page, with its English text. Every translatable element carries `data-i18n` (text), `data-i18n-html`, `data-i18n-alt` or `data-i18n-aria`. |
 | `i18n.js` | French, German, Spanish and Italian, plus the few strings the script writes itself (`en`). |
 | `welcome.css` | Layout, light and dark themes, animations. Everything moves less under `prefers-reduced-motion`. |
-| `welcome.js` | Language choice (`?lang=`, then the visitor's last choice, then the browser), theme toggle, reveal-on-scroll, the hero and tour screens, the floor plan you can book on, and the guide links: `.guide-link` opens the user guide and `.setup-guide-link` the setup guide in the page's language. |
+| `welcome.js` | Language choice (`?lang=`, then the visitor's last choice, then the browser), theme toggle, reveal-on-scroll, the hero and tour screens, the floor plan you can book on, the network of businesses (`#network`: the links are drawn from where the six nodes are, so one markup serves three columns and two), the kinds of business (`#businesses`: tabs with the script, one below the other without it), and the guide links: `.guide-link` opens the user guide and `.setup-guide-link` the setup guide in the page's language. |
 | `img/` | Screenshots per language (`<shot>.<lang>.webp`), the floor-plan photo, the icons and the share image `og.jpg`. |
 
 The page loads nothing from another site: no fonts, no analytics, no
@@ -45,6 +45,22 @@ The page says only what the guide documents (#2400):
 A link with `class="guide-link"` or `"setup-guide-link"` and a `data-anchor` follows the reader's language and
 keeps the anchor. The demo buttons open `#/demo` (the older `#/auth?demo=1` still works). The pause buttons (`.motion-btn`) stop everything that
 moves on its own and remember it (`deskilo.welcome.still`).
+
+## What is planned, and what is drawn
+
+The page shows three things the app does not do yet, and says so each time:
+
+- **A tag.** `tag.today` ("In the app today") and `tag.soon` ("Planned for version 3") head every list in
+  `#businesses`, every scene of `#network` and the last line of `#me`. A sentence about version 3 lives
+  under the amber tag, never under the green one.
+- **A drawing.** The app windows in `#businesses` and `#me` (`.win`) are HTML, not captures: they show the
+  screen as the open version 3 issues describe it, their caption says so, and amber (`.pill.new`) marks what
+  is new. A capture comes from the guides and carries `data-shot`; a drawing never does.
+- **The dashed link** of the network (`class="planned"`) is the order between two workspaces.
+
+When a version 3 item lands on master, move its sentence under `tag.today` in all five languages and take
+the amber off its drawing. The businesses and people of the network (Willow Yoga, North Desk, Green
+Corner, Sam Yoga, Léa, Sam) are invented, as the note under the map says.
 
 ## Changing the screenshots
 
