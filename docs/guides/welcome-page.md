@@ -67,6 +67,26 @@ drawings (Willow Yoga, North Desk, Green Corner, Sam Yoga, Sam) are invented.
 The page is meant to be looked at, not read: one sentence per section, the detail behind a choice the
 visitor makes (a tile, a card, a part of Me). Before adding a paragraph, look for the screen that says it.
 
+## Colours
+
+Every colour of the page comes from the red of the app icon (`--logo`, `#d32f2f`). `welcome.css` declares
+three families at its top, set in OKLCH so they weigh the same next to each other: the red of the icon, a
+green that keeps the hue of the forest sections, and a golden yellow. Each family has a colour for text and
+line work (`--green`, `--amber`, `--red`), a fill with the colour of what stands on it (`--green-fill` and
+`--on-green`, and so on), a wash (`--green-soft`) and a light step for tiles and for anything that stands on
+the forest (`--green-light`). The dark theme and the forest sections (`.night`) redeclare the same names.
+
+- **Red is DesKilo itself**: the logo, the mark above a heading, the line under the current chapter, the
+  place that is yours on the plan (as "Mine" is red in the app).
+- **Green is where you act**: buttons, links, what is free on the plan.
+- **Yellow is what waits for you**: counts, what is new in a drawing (`.pill.new`), a checked-in place.
+
+A rule takes a colour by its name, never by a new hex value, and no gradient runs from one family into
+another. The seven tiles of the orbit take their tone from the three families and the sand of the paper
+(`.t-red`, `.t-red-2`, `.t-yellow`, `.t-yellow-2`, `.t-green`, `.t-green-2`, `.t-sand`). The blue of a
+reserved place is the one exception: it is the colour the app gives it, and `try.sub` names it. The
+neighbourhood drawing of the first screen carries its colours as attributes, taken from the same families.
+
 ## Changing the screenshots
 
 The screenshots are the user and setup guides' captures of the demo
