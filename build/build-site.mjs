@@ -81,6 +81,21 @@ for (const f of walk(out).filter((p) => (textual.test(p) || textualJs(p)) && !pi
   if (after !== before) { writeFileSync(f, after); rewritten++; }
 }
 
+// The host's front end tells browsers to keep .css and .js for 31 days whatever this server answers (seen on
+// 16 December 2026: `Cache-Control: public, max-age=2678400` over our `no-cache`), while the pages themselves
+// revalidate. So every page names its stylesheets and scripts with the build's stamp: a returning visitor gets
+// the new page AND the new files, never the new page with last month's stylesheet. The app's own entry is pinned
+// and stays as Flutter wrote it.
+const stamp = (process.env.SOURCE_SHA || '').slice(0, 8) || Date.now().toString(36);
+let stamped = 0;
+for (const f of walk(out).filter((p) => p.endsWith('.html') && !pinned(p))) {
+  const before = readFileSync(f, 'utf8');
+  const after = before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^"?#:]+\.(?:css|js))(")/g,
+    (m, head, ref, tail) => (ref.startsWith('/') ? m : `${head}${ref}?v=${stamp}${tail}`));
+  if (after !== before) { writeFileSync(f, after); stamped++; }
+}
+console.log(`${stamped} pages name their stylesheets and scripts with ?v=${stamp}`);
+
 // Every relative reference must resolve — a deploy that 404s its own images is worse than no deploy.
 const missing = [];
 for (const f of walk(out).filter((p) => p.endsWith('.html'))) {
