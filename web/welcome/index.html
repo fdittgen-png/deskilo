@@ -25,7 +25,7 @@
 <script src="../webmcp.js" defer></script>
 <script src="welcome_webmcp.js" defer></script>
 </head>
-<body>
+<body id="top">
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></symbol>
@@ -69,13 +69,15 @@
 
 <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="DesKilo">
       <span class="logo" aria-hidden="true"><span></span><span></span></span>
       <span class="brand-name">DesKilo</span>
     </a>
+    <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-i18n-aria="nav.menu"><svg class="ic"><use href="#i-menu"/></svg></button>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#idea" data-i18n="nav.idea">Overview</a>
       <a href="#businesses" data-i18n="nav.businesses">Businesses</a>
       <a href="#me" data-i18n="nav.me">Me</a>
       <a href="#tour" data-i18n="nav.tour">Tour</a>
@@ -97,7 +99,6 @@
       <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark" data-i18n-aria="nav.theme"><svg class="ic only-light"><use href="#i-moon"/></svg><svg class="ic only-dark"><use href="#i-sun"/></svg></button>
       <a class="icon-btn gh" href="https://github.com/fdittgen-png/deskilo" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
       <a class="btn btn-primary btn-sm nav-cta" data-entry="app" href="https://fdittgen-png.github.io/deskilo/" data-i18n="nav.open">Open the app</a>
-      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-i18n-aria="nav.menu"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -108,13 +109,13 @@
 <section class="hero" id="hero">
   <div class="wrap intro">
   <div class="hero-c">
+    <p class="hint" data-i18n="hero.chip">Free &amp; open source · no licence fee</p>
     <h1 data-i18n-html="hero.title">Your business.<br><span class="grad">Your people.</span></h1>
     <p class="lead" data-i18n="hero.short">Manage bookings, sales and invoices in your own workspace. Your team and customers see bookings from every business in one personal calendar.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://fdittgen-png.github.io/deskilo/#/demo"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.demo">Try the demo</span></a>
       <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
-    <p class="hint" data-i18n="hero.chip">Free &amp; open source · no licence fee</p>
   </div>
 
   <div class="district">
@@ -147,7 +148,9 @@
       <path fill="url(#awning)" transform="translate(0 325)" d="M0 0h175v50H0z"/>
       <path fill="#ffce6d" d="M394 279h146v192H394z"/>
       <path fill="#f17951" d="M379 281l87-82 89 82z"/>
-      <circle cx="467" cy="250" r="14" fill="#1e5152" stroke="#fff1d2" stroke-width="5"/>
+      <circle cx="467" cy="250" r="17" fill="#183f3b" stroke="#fff1d2" stroke-width="3"/>
+      <path d="M459 246h16" stroke="#fff1d2" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="467" cy="254" r="3" fill="#fff1d2"/>
       <path fill="url(#arches)" d="M396 289h144v181H396z"/>
       <path fill="#f9dca8" d="M0 470h540v50H0z"/>
       <path fill="#edb788" d="M0 493h540v27H0z"/>
@@ -159,16 +162,21 @@
     <a class="moment yoga" href="#me"><svg class="ic"><use href="#i-mat"/></svg><span>Willow Yoga<b data-i18n="me.m.2">Tue 18:00 · You teach Evening yoga</b></span></a>
   </div>
   </div>
+  <a class="explore" href="#idea">
+    <span data-i18n="nav.idea">Overview</span>
+    <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </a>
+</section>
+
+<!-- THE IDEA, in one sentence -->
+<section class="section say night" id="idea">
   <ul class="facts wrap">
     <li><b>1</b><span data-i18n="fact.1">account for every business you belong to</span></li>
     <li><b>7</b><span data-i18n="fact.2">kinds of business in one app</span></li>
     <li><b>5</b><span data-i18n="fact.3">languages, on the web, phone and desktop</span></li>
     <li><b>0&nbsp;€</b><span data-i18n="fact.4">licence fee: free software</span></li>
   </ul>
-</section>
 
-<!-- THE IDEA, in one sentence -->
-<section class="section say night" id="idea">
   <div class="wrap">
     <p class="say-text reveal" data-i18n-html="say.text">You teach at a <span class="nb">studio <i class="ip ip-stu"></i>,</span> rent a desk at a <span class="nb">coworking <i class="ip ip-cow"></i></span> and shop at the <span class="nb">grocery <i class="ip ip-shop"></i>.</span> Three businesses, each with its own books. <span class="say-me">One Me.</span></p>
   </div>
