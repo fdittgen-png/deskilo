@@ -105,17 +105,73 @@
 <main id="main">
 
 <!-- HERO: Me in the middle, the businesses around it -->
-<section class="hero night" id="hero">
-  <div class="wrap hero-c">
-    <h1 data-i18n-html="hero.title">Independent businesses,<br><span class="grad">connected people.</span></h1>
-    <p class="lead" data-i18n="hero.short">One app runs each business. Me follows you from one to the next.</p>
+<section class="hero" id="hero">
+  <div class="wrap intro">
+  <div class="hero-c">
+    <h1 data-i18n-html="hero.title">Your business.<br><span class="grad">Your people.</span></h1>
+    <p class="lead" data-i18n="hero.short">Manage bookings, sales and invoices in your own workspace. Your team and customers see bookings from every business in one personal calendar.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://fdittgen-png.github.io/deskilo/#/demo"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.demo">Try the demo</span></a>
-      <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span></a>
+      <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
     <p class="hint" data-i18n="hero.chip">Free &amp; open source · no licence fee</p>
   </div>
 
+  <div class="district">
+    <svg class="street" viewBox="0 0 540 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="arches" width="54" height="82" patternUnits="userSpaceOnUse">
+          <path fill="#fff1d2" d="M7 73V30a19 19 0 0 1 38 0v43Z"/>
+          <path fill="#25545a" d="M11 70V30a15 15 0 0 1 30 0v40Z"/>
+          <path stroke="#ffdaaa" stroke-width="3" d="M26 14v56M10 35h32"/>
+        </pattern>
+        <pattern id="awning" width="38" height="50" patternUnits="userSpaceOnUse">
+          <path fill="#fffbdf" d="M0 0h38v38q-9 16-19 0-10 16-19 0Z"/>
+          <path fill="#e75436" d="M0 0h19v38Q9 54 0 38Z"/>
+        </pattern>
+        <g id="tree">
+          <ellipse cy="-63" rx="33" ry="58" fill="#087868"/>
+          <path d="M0 0v-99m0 65-19-24m19 4 19-25" stroke="#103e42" stroke-width="5" fill="none"/>
+        </g>
+      </defs>
+      <path fill="#c1ebe2" d="M0 0h540v520H0z"/>
+      <circle cx="414" cy="106" r="67" fill="#ffc554"/>
+      <path fill="#fcffef" d="M-20 92q17-26 39-19 21-55 65-11 24-4 42 30ZM397 154q9-22 35-20 29-52 64-14 40-12 64 34Z"/>
+      <path fill="none" stroke="#19514c" stroke-width="3" stroke-linecap="round" d="M113 46q9-1 14 8 6-10 16-8m-53 13q7-1 10 5 4-7 11-6"/>
+      <path fill="#81c6b7" d="M0 258h85v-73h70v44h246v-44h58v59h81v276H0Z"/>
+      <path fill="#f6976a" d="M0 218h171v252H0z"/>
+      <path fill="#ffdaa3" d="M0 208h177v14H0z"/>
+      <path fill="url(#arches)" d="M0 241h170v83H0z"/>
+      <path fill="#20464c" d="M0 355h160v116H0z"/>
+      <path stroke="#ffbb91" stroke-width="7" d="M45 355v116m62-116v116"/>
+      <path fill="url(#awning)" transform="translate(0 325)" d="M0 0h175v50H0z"/>
+      <path fill="#ffce6d" d="M394 279h146v192H394z"/>
+      <path fill="#f17951" d="M379 281l87-82 89 82z"/>
+      <circle cx="467" cy="250" r="14" fill="#1e5152" stroke="#fff1d2" stroke-width="5"/>
+      <path fill="url(#arches)" d="M396 289h144v181H396z"/>
+      <path fill="#f9dca8" d="M0 470h540v50H0z"/>
+      <path fill="#edb788" d="M0 493h540v27H0z"/>
+      <use href="#tree" x="115" y="478"/><use href="#tree" x="511" y="481"/>
+      <path stroke="#fff1cf" stroke-width="5" stroke-dasharray="48 26" d="M0 510h540"/>
+    </svg>
+    <div class="phone"><div class="screen"><img data-shot="me-home" src="img/me-home.en.webp" alt="Home: all your spaces in one account" data-i18n-alt="alt.me" width="468" height="922" loading="eager"></div></div>
+    <a class="moment desk" href="#try"><svg class="ic"><use href="#i-plan"/></svg><span>North Desk<b data-i18n="me.m.1">Tue 09:00 · Desk 14</b></span></a>
+    <a class="moment yoga" href="#me"><svg class="ic"><use href="#i-mat"/></svg><span>Willow Yoga<b data-i18n="me.m.2">Tue 18:00 · You teach Evening yoga</b></span></a>
+  </div>
+  </div>
+  <ul class="facts wrap">
+    <li><b>1</b><span data-i18n="fact.1">account for every business you belong to</span></li>
+    <li><b>7</b><span data-i18n="fact.2">kinds of business in one app</span></li>
+    <li><b>5</b><span data-i18n="fact.3">languages, on the web, phone and desktop</span></li>
+    <li><b>0&nbsp;€</b><span data-i18n="fact.4">licence fee: free software</span></li>
+  </ul>
+</section>
+
+<!-- THE IDEA, in one sentence -->
+<section class="section say night" id="idea">
+  <div class="wrap">
+    <p class="say-text reveal" data-i18n-html="say.text">You teach at a <span class="nb">studio <i class="ip ip-stu"></i>,</span> rent a desk at a <span class="nb">coworking <i class="ip ip-cow"></i></span> and shop at the <span class="nb">grocery <i class="ip ip-shop"></i>.</span> Three businesses, each with its own books. <span class="say-me">One Me.</span></p>
+  </div>
   <div class="orbit" id="orbit">
     <div class="orbit-glow" aria-hidden="true"></div>
     <div class="orbit-ring" aria-hidden="true"></div>
@@ -136,19 +192,6 @@
     <button class="motion-btn orbit-play" type="button" aria-pressed="false" aria-label="Pause the animations"><svg class="ic only-run"><use href="#i-pause"/></svg><svg class="ic only-still"><use href="#i-play"/></svg><span class="only-still" data-i18n="motion.play">Play the animations</span></button>
   </div>
 
-  <ul class="facts wrap">
-    <li><b>1</b><span data-i18n="fact.1">account for every business you belong to</span></li>
-    <li><b>7</b><span data-i18n="fact.2">kinds of business in one app</span></li>
-    <li><b>5</b><span data-i18n="fact.3">languages, on the web, phone and desktop</span></li>
-    <li><b>0&nbsp;€</b><span data-i18n="fact.4">licence fee: free software</span></li>
-  </ul>
-</section>
-
-<!-- THE IDEA, in one sentence -->
-<section class="section say" id="idea">
-  <div class="wrap">
-    <p class="say-text reveal" data-i18n-html="say.text">You teach at a <span class="nb">studio <i class="ip ip-stu"></i>,</span> rent a desk at a <span class="nb">coworking <i class="ip ip-cow"></i></span> and shop at the <span class="nb">grocery <i class="ip ip-shop"></i>.</span> Three businesses, each with its own books. <span class="say-me">One Me.</span></p>
-  </div>
 </section>
 
 <!-- BUSINESSES: examples, not a list -->
