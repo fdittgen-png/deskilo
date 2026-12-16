@@ -45,6 +45,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/till/day': '#4367 a list of closed days and a full-screen report; widget tests render it at phone and desk',
   '/till/receipts': '#4185 the receipts the till made with their sheets; widget tests render them at phone and desk',
   '/money/bank-accounts': '#4496 the accounts and a sheet; its widget tests render them at phone and desk',
+  '/money/bank': '#5136 the statements and their movements; its widget test renders the page at phone and desk',
   '/money/expense-categories': '#4512 the categories and a sheet; its widget tests render them at phone and desk',
   '/money/payment-term-profiles': '#4522 the profiles and a sheet; its widget tests render them at phone and desk',
   '/money/catalogue': '#4718 a read-only list by kind; use_catalogue_test renders it at phone and desk',

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/app_info.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/guide_site.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -14,11 +15,9 @@ import '../../../auth/providers/sign_out.dart';
 // UI language — consts like the endonyms, not l10n keys.
 const _appName = 'DesKilo';
 const _authorName = 'Florian DITTGEN';
-const _authorEmail = 'fdittgen@gmail.com';
 const _repoUrl = 'https://github.com/fdittgen-png/deskilo';
 const _privacyUrl =
     'https://github.com/fdittgen-png/deskilo/blob/master/PRIVACY.md';
-const _issuesUrl = 'https://github.com/fdittgen-png/deskilo/issues/new';
 const _paypalName = 'PayPal';
 const _paypalHandle = 'paypal.me/FlorianDITTGEN';
 const _revolutName = 'Revolut';
@@ -55,9 +54,9 @@ List<Widget> aboutSettingsTiles(
             key: const ValueKey('about-author'),
             leading: const Icon(Icons.person_outline),
             title: const Text(_authorName),
-            subtitle: const Text(_authorEmail),
+            subtitle: const Text(ProblemReport.contact),
             onTap: () => ref.read(linkLauncherProvider)(
-              Uri(scheme: 'mailto', path: _authorEmail),
+              Uri(scheme: 'mailto', path: ProblemReport.contact),
             ),
           ),
           ListTile(
@@ -90,7 +89,7 @@ List<Widget> aboutSettingsTiles(
             title: Text(
               l10n.aboutReportBug,
             ),
-            onTap: () => ref.read(linkLauncherProvider)(Uri.parse(_issuesUrl)),
+            onTap: () => ref.read(linkLauncherProvider)(Uri.parse(ProblemReport.issuesUrl)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(

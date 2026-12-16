@@ -82,6 +82,9 @@ abstract final class Routes {
   static const moneySuppliers = '/money/suppliers';
   /// #4496 -- the bank accounts statements are imported into.
   static const moneyBankAccounts = '/money/bank-accounts';
+
+  /// #5136 -- the bank statements: load a file, map its movements.
+  static const moneyBank = '/money/bank';
   static const guestPasses = '/money/guest-passes'; // #3308
   static const useCatalogue = '/money/catalogue'; // #4718
   /// #4512 -- the categories an expense is filed under.

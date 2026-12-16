@@ -2851,7 +2851,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankCsvValueDate => 'Colonne de la date de valeur';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file : $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Relevé bancaire';
+
+  @override
+  String get bankFileUnreadable =>
+      'Le fichier n\'a pas pu être ouvert : ce navigateur ou cet appareil ne l\'a pas transmis. Rien n\'a été importé. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis là.';
 
   @override
   String get bankFormatCamt052 => 'Rapport de compte ISO 20022 (camt.052)';
@@ -2897,11 +2906,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'Le relevé n\'a pas pu être importé. Rien n\'a été ajouté.';
+      'Le fichier a été lu, mais l\'enregistrement du relevé a échoué. Rien n\'a été ajouté. Importez à nouveau le même fichier : aucun mouvement n\'est importé deux fois.';
 
   @override
   String get bankImportNeedsAccount =>
       'Ajoutez d\'abord le compte bancaire, sous Réglages › Données de base › Comptes bancaires.';
+
+  @override
+  String get bankImportReadFailed =>
+      'Le fichier a été lu, mais les comptes bancaires et les factures ouvertes de l\'entreprise n\'ont pas pu être chargés pour le comparer. Rien n\'a été importé. Vérifiez la connexion, puis importez à nouveau le fichier.';
 
   @override
   String get bankImportRepeated =>
@@ -3005,11 +3018,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Affecter ses mouvements';
+
+  @override
   String get bankOutNone =>
       'Aucun paiement de ce montant n\'est enregistré comme effectué.';
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
+
+  @override
+  String get bankPageBack => 'Retour aux relevés';
+
+  @override
+  String get bankPageChoose =>
+      'Importez un fichier ou choisissez un relevé : ses mouvements s\'affichent ici pour être affectés.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Choisissez le fichier que produit votre banque (OFX, QFX, camt, MT940, CODA, CFONB, QIF ou CSV), ou déposez-le sur cette page. Vous voyez ce qui a été lu avant tout import.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Charger le fichier';
+
+  @override
+  String get bankPageMapHint =>
+      'Une entrée d\'argent règle une facture. Une sortie est rapprochée d\'un paiement enregistré comme effectué. Rien n\'est écrit avant votre confirmation.';
+
+  @override
+  String get bankPageMapTitle => '2 · Affecter les mouvements';
+
+  @override
+  String get bankPageStatements => 'Relevés importés';
 
   @override
   String get bankPreviewAccount => 'Compte bancaire';
@@ -14458,6 +14498,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'Cette partie n\'a pas pu être affichée. Revenez en arrière et ouvrez-la de nouveau.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what L\'application n\'a pas pu en déterminer la cause. Si cela se reproduit, signalez-le sur $url ou écrivez à $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>

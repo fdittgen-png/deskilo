@@ -20,7 +20,7 @@
   "bankFormatRead": "Lire",
   "bankImported": "Importé : {created, plural, one{{created} nouvelle écriture} other{{created} nouvelles écritures}}, {known, plural, one{{known} déjà connue} other{{known} déjà connues}}, {review} à vérifier.",
   "bankImportRepeated": "Ce fichier a déjà été importé. Rien n'a été ajouté.",
-  "bankImportFailed": "Le relevé n'a pas pu être importé. Rien n'a été ajouté.",
+  "bankImportFailed": "Le fichier a été lu, mais l'enregistrement du relevé a échoué. Rien n'a été ajouté. Importez à nouveau le même fichier : aucun mouvement n'est importé deux fois.",
   "bankImportedOriginalLost": "{imported} Le fichier lui-même n'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.",
   "bankRefusedTooLarge": "Le fichier dépasse la taille que ce serveur importe. Rien n'a été importé.",
   "bankRefusedTooManyLines": "{max, plural, one{Le fichier contient plus de {max} mouvement. Scindez-le par période à la banque. Rien n'a été importé.} other{Le fichier contient plus de {max} mouvements. Scindez-le par période à la banque. Rien n'a été importé.}}",

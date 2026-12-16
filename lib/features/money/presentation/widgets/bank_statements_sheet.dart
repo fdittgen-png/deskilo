@@ -3,14 +3,20 @@
 // #2380 — the bank statements of the space: every imported file with its
 // account, period and what is still waiting for a person, the door to
 // import another, and to the movements of each.
+// #5136 -- they are the first part of the bank page (`/money/bank`): the file
+// is loaded here, and the statement it makes is opened beside to map its
+// movements. The door's button goes to that page.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -27,56 +33,14 @@ import 'bank_import_flow.dart';
 import 'bank_lines_sheet.dart';
 import 'bank_notice.dart';
 
-/// #3616 — the bank statements in their sheet: the button's door and the
-/// status page's tile.
-Future<void> showBankStatementsSheet(
-  BuildContext context, {
-  required String workspaceId,
-  required String currency,
-  required bool canMatch,
-  required bool canReconcile,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  builder: (_) => BankStatementsView(
-    workspaceId: workspaceId,
-    currency: currency,
-    canMatch: canMatch,
-    canReconcile: canReconcile,
-  ),
-);
-
-/// The door to the bank statements, for those who match payments.
+/// The door to the bank statements, for those who read them: their page.
 class BankStatementsButton extends StatelessWidget {
-  const BankStatementsButton({
-    required this.workspaceId,
-    required this.currency,
-    required this.canMatch,
-    required this.canReconcile,
-    super.key,
-  });
-
-  final String workspaceId;
-
-  /// The space's currency: a spreadsheet's default.
-  final String currency;
-
-  /// Imports and matches money in (issueInvoices).
-  final bool canMatch;
-
-  /// Reconciles money out (recordOutgoingPayments).
-  final bool canReconcile;
+  const BankStatementsButton({super.key});
 
   @override
   Widget build(BuildContext context) => OutlinedButton.icon(
     key: const ValueKey('bank-statements-button'),
-    onPressed: () => showBankStatementsSheet(
-      context,
-      workspaceId: workspaceId,
-      currency: currency,
-      canMatch: canMatch,
-      canReconcile: canReconcile,
-    ),
+    onPressed: () => context.go(Routes.moneyBank),
     icon: const Icon(Icons.account_balance_outlined),
     label: Text(context.l10n.bankStatementsTitle),
   );
@@ -89,6 +53,8 @@ class BankStatementsView extends ConsumerWidget {
     required this.currency,
     required this.canMatch,
     required this.canReconcile,
+    this.onOpen,
+    this.selectedId,
     super.key,
   });
 
@@ -97,15 +63,30 @@ class BankStatementsView extends ConsumerWidget {
   final bool canMatch;
   final bool canReconcile;
 
+  /// #5136 -- on the bank page: opens the statement of this id beside the
+  /// list, to map its movements. Null where the view stands alone: a
+  /// statement then opens over it.
+  final ValueChanged<String>? onOpen;
+
+  /// The statement open beside the list, on the page.
+  final String? selectedId;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final statements = ref.watch(bankStatementsProvider(workspaceId));
     final day = appFormatOf(context).dates(DateShape.date);
-    final shell = SheetShell(
-      title: l10n.bankStatementsTitle,
-      children: [
-        Text(l10n.bankStatementsIntro, style: Theme.of(context).textTheme.bodySmall),
+    final onPage = onOpen != null;
+    final titles = Theme.of(context).textTheme.titleMedium;
+    final content = [
+        if (onPage) ...[
+          Text(l10n.bankPageLoadTitle, key: const ValueKey('bank-page-load'), style: titles),
+          const FormGap(),
+        ],
+        Text(
+          onPage ? l10n.bankPageLoadHint : l10n.bankStatementsIntro,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const FormGap(),
         if (canMatch) FilledButton.icon(
           key: const ValueKey('bank-import'),
@@ -118,8 +99,12 @@ class BankStatementsView extends ConsumerWidget {
           label: Text(l10n.bankImportAction),
         ),
         // #5136 -- what the import did, or why it did not: here, where it is seen
-        BankNoticeRegion(workspaceId: workspaceId),
+        BankNoticeRegion(workspaceId: workspaceId, onMap: onOpen),
         const FormGap(),
+        if (onPage) ...[
+          const FormGap(),
+          Text(l10n.bankPageStatements, style: titles),
+        ],
         // #3913 — the statements this version could not read, counted.
         UnreadableRowsNotice.area(bankStatementsArea(workspaceId)),
         AsyncReadBody.part(
@@ -136,6 +121,7 @@ class BankStatementsView extends ConsumerWidget {
                       ListTile(
                         key: ValueKey('bank-statement-${s.id}'),
                         contentPadding: EdgeInsets.zero,
+                        selected: s.id == selectedId,
                         leading: const Icon(Icons.receipt_long_outlined),
                         title: Text(
                           l10n.bankStatementPeriod(
@@ -162,13 +148,19 @@ class BankStatementsView extends ConsumerWidget {
                             const Icon(Icons.chevron_right),
                           ],
                         ),
-                        onTap: () => _open(context, s),
+                        onTap: () => onPage ? onOpen!(s.id) : _open(context, s),
                       ),
                   ],
                 ),
         ),
-      ],
-    );
+    ];
+    final Widget shell = onPage
+        ? ListView(
+            key: const ValueKey('bank-page-statements'),
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            children: content,
+          )
+        : SheetShell(title: l10n.bankStatementsTitle, children: content);
     // #3623 — a bank file dropped onto the sheet is imported as a picked one.
     if (!canMatch) return shell;
     return BankImportDropZone(

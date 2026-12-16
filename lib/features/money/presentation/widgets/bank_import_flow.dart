@@ -8,6 +8,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -62,7 +63,7 @@ class BankImportFlow {
     final ref = _ref;
     final l10n = context.l10n;
     final settings = ref.read(bankImportSettingsProvider);
-    _notice.clear();
+    _notice.begin(file.name);
     final bytes = await _bytesOf(context, file, l10n, maxBytes: settings.maxBytes);
     if (bytes == null || !context.mounted) return;
     // #5067 -- a recognised file goes straight to its preview; a spreadsheet or an unknown one asks its format
@@ -108,7 +109,7 @@ class BankImportFlow {
     final problem = await guardSave(
       domain: 'money',
       message: 'bank statement import failed',
-      problem: (e) => guardedFailureText(l10n, e, otherwise: l10n.bankImportFailed),
+      problem: (e) => guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankImportFailed)),
       action: () async => outcome = await ref
           .read(bankImportCommandsProvider)
           .importFile(
@@ -138,7 +139,10 @@ class BankImportFlow {
     ref
       ..invalidate(bankStatementsProvider(workspaceId))
       ..invalidate(unattachedBankNamesProvider(workspaceId));
-    _notice.done(bankImportedText(l10n, outcome!.result!, originalLost: outcome!.originalLost));
+    _notice.done(
+      bankImportedText(l10n, outcome!.result!, originalLost: outcome!.originalLost),
+      statementId: outcome!.result!.statementId,
+    );
   }
 
   /// The bytes of [file]; null, with the reason said, for a file over the bound (refused before its bytes are read)
@@ -148,7 +152,7 @@ class BankImportFlow {
       if (await file.length() <= maxBytes) return await file.readAsBytes();
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a bank file could not be opened: $e', error: e, stackTrace: st);
-      if (context.mounted) _notice.failed(l10n.bankImportFailed);
+      if (context.mounted) _notice.failed(causeUnknown(l10n, l10n.bankFileUnreadable));
       return null;
     }
     if (context.mounted) _notice.failed(l10n.bankRefusedTooLarge);
@@ -164,7 +168,9 @@ class BankImportFlow {
       all = await _ref.read(bankAccountsProvider(workspaceId).future);
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.info, 'money', 'the bank accounts could not be read', error: e, stackTrace: st);
-      if (context.mounted) _notice.failed(l10n.bankImportFailed);
+      if (context.mounted) {
+        _notice.failed(guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankImportReadFailed)));
+      }
       return null;
     }
     final active = [for (final a in all) if (!a.archived) a];

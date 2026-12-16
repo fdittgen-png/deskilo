@@ -2837,7 +2837,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankCsvValueDate => 'Colonna della data valuta';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Estratto conto';
+
+  @override
+  String get bankFileUnreadable =>
+      'Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.';
 
   @override
   String get bankFormatCamt052 => 'Rendiconto di conto ISO 20022 (camt.052)';
@@ -2883,11 +2892,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'Non è stato possibile importare l\'estratto. Non è stato aggiunto nulla.';
+      'Il file è stato letto, ma non è stato possibile salvare l\'estratto. Non è stato aggiunto nulla. Importi di nuovo lo stesso file: nessun movimento viene importato due volte.';
 
   @override
   String get bankImportNeedsAccount =>
       'Aggiunga prima il conto bancario, in Impostazioni › Dati anagrafici › Conti bancari.';
+
+  @override
+  String get bankImportReadFailed =>
+      'Il file è stato letto, ma non è stato possibile caricare i conti bancari e le fatture aperte dell\'azienda per confrontarlo. Non è stato importato nulla. Controlli la connessione, poi importi di nuovo il file.';
 
   @override
   String get bankImportRepeated =>
@@ -2991,11 +3004,38 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Assegnare i suoi movimenti';
+
+  @override
   String get bankOutNone =>
       'Nessun pagamento di questo importo risulta registrato come effettuato.';
 
   @override
   String get bankOutTitle => 'Il pagamento registrato come effettuato';
+
+  @override
+  String get bankPageBack => 'Torna agli estratti';
+
+  @override
+  String get bankPageChoose =>
+      'Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Caricare il file';
+
+  @override
+  String get bankPageMapHint =>
+      'Un\'entrata salda una fattura. Un\'uscita viene riconciliata con un pagamento registrato come eseguito. Nulla viene scritto finché Lei non conferma.';
+
+  @override
+  String get bankPageMapTitle => '2 · Assegnare i movimenti';
+
+  @override
+  String get bankPageStatements => 'Estratti importati';
 
   @override
   String get bankPreviewAccount => 'Conto bancario';
@@ -14400,6 +14440,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'Questa parte non può essere mostrata. Torni indietro e la apra di nuovo.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what L\'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su $url o scriva a $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
