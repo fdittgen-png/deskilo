@@ -20,7 +20,7 @@ window.DESKILO_I18N = {
 
   fr: {
     // The orbit, the facts, the sentence and the examples of business.
-    'hero.short': 'Une application fait tourner chaque entreprise. Moi vous suit de l’une à l’autre.',
+    'hero.short': 'Gérez réservations, ventes et factures dans votre espace. Vos clients et vos équipes retrouvent tous leurs rendez-vous dans leur agenda personnel.',
     'orb.aria': 'Les entreprises autour de Moi',
     'orb.e.fre': 'Nouveau message',
     'orb.e.pra': 'Séance · jeu. 10:30',
@@ -62,7 +62,7 @@ window.DESKILO_I18N = {
     'nav.theme': 'Mode clair ou sombre',
     'nav.menu': 'Menu',
     'hero.chip': 'Libre et open source · sans licence payante',
-    'hero.title': 'Des entreprises indépendantes,<br><span class="grad">des personnes reliées.</span>',
+    'hero.title': 'Votre activité.<br><span class="grad">Votre monde.</span>',
     'hero.demo': 'Essayer la démo',
     'hero.start': 'Créer votre espace',
     'aud.2': 'les associations et collectifs',
@@ -317,7 +317,7 @@ window.DESKILO_I18N = {
 
   de: {
     // The orbit, the facts, the sentence and the examples of business.
-    'hero.short': 'Eine App führt jeden Betrieb. Ich begleitet dich von einem zum nächsten.',
+    'hero.short': 'Verwalte Buchungen, Verkäufe und Rechnungen in deinem Arbeitsbereich. Dein Team und deine Kunden sehen alle Termine in ihrem persönlichen Kalender.',
     'orb.aria': 'Betriebe rund um Ich',
     'orb.e.fre': 'Neue Nachricht',
     'orb.e.pra': 'Sitzung · Do. 10:30',
@@ -359,7 +359,7 @@ window.DESKILO_I18N = {
     'nav.theme': 'Hell oder dunkel',
     'nav.menu': 'Menü',
     'hero.chip': 'Frei und quelloffen · keine Lizenzgebühr',
-    'hero.title': 'Unabhängige Betriebe,<br><span class="grad">verbundene Menschen.</span>',
+    'hero.title': 'Dein Betrieb.<br><span class="grad">Deine Leute.</span>',
     'hero.demo': 'Demo ausprobieren',
     'hero.start': 'Euren Space anlegen',
     'aud.2': 'Vereine und Kollektive',
@@ -614,7 +614,7 @@ window.DESKILO_I18N = {
 
   es: {
     // The orbit, the facts, the sentence and the examples of business.
-    'hero.short': 'Una aplicación lleva cada negocio. Yo te acompaña de uno a otro.',
+    'hero.short': 'Gestiona reservas, ventas y facturas en tu espacio. Tus clientes y tu equipo ven todas sus reservas en su calendario personal.',
     'orb.aria': 'Los negocios alrededor de Yo',
     'orb.e.fre': 'Mensaje nuevo',
     'orb.e.pra': 'Sesión · jue. 10:30',
@@ -656,7 +656,7 @@ window.DESKILO_I18N = {
     'nav.theme': 'Modo claro u oscuro',
     'nav.menu': 'Menú',
     'hero.chip': 'Libre y de código abierto · sin licencia de pago',
-    'hero.title': 'Negocios independientes,<br><span class="grad">personas conectadas.</span>',
+    'hero.title': 'Tu negocio.<br><span class="grad">Tu gente.</span>',
     'hero.demo': 'Probar la demo',
     'hero.start': 'Crear tu espacio',
     'aud.2': 'asociaciones y colectivos',
@@ -911,7 +911,7 @@ window.DESKILO_I18N = {
 
   it: {
     // The orbit, the facts, the sentence and the examples of business.
-    'hero.short': 'Un’app gestisce ogni attività. Io ti segue dall’una all’altra.',
+    'hero.short': 'Gestisci prenotazioni, vendite e fatture nel tuo spazio. Clienti e collaboratori ritrovano tutti gli appuntamenti nel proprio calendario.',
     'orb.aria': 'Le attività intorno a Io',
     'orb.e.fre': 'Nuovo messaggio',
     'orb.e.pra': 'Seduta · gio 10:30',
@@ -953,7 +953,7 @@ window.DESKILO_I18N = {
     'nav.theme': 'Tema chiaro o scuro',
     'nav.menu': 'Menu',
     'hero.chip': 'Libero e open source · nessuna licenza a pagamento',
-    'hero.title': 'Attività indipendenti,<br><span class="grad">persone connesse.</span>',
+    'hero.title': 'La tua attività.<br><span class="grad">La tua comunità.</span>',
     'hero.demo': 'Prova la demo',
     'hero.start': 'Crea il tuo spazio',
     'aud.2': 'associazioni e collettivi',
