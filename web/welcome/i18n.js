@@ -221,6 +221,7 @@ window.DESKILO_I18N = {
     'foot.commercial': 'Licence commerciale',
     'foot.note': 'Les écrans montrent l’espace de démonstration « Atelier du Marché » — chaque personne et chaque chiffre sont inventés.',
     // The kinds of business and Me.
+    'nav.idea': 'Présentation',
     'nav.businesses': 'Entreprises',
     'nav.me': 'Moi',
     'biz.t.cow': 'Coworking',
@@ -518,6 +519,7 @@ window.DESKILO_I18N = {
     'foot.commercial': 'Kommerzielle Lizenz',
     'foot.note': 'Die Bildschirme zeigen den Demo-Arbeitsbereich „Atelier du Marché“ — alle Personen und Zahlen sind erfunden.',
     // The kinds of business and Me.
+    'nav.idea': 'Überblick',
     'nav.businesses': 'Betriebe',
     'nav.me': 'Ich',
     'biz.t.cow': 'Coworking',
@@ -815,6 +817,7 @@ window.DESKILO_I18N = {
     'foot.commercial': 'Licencia comercial',
     'foot.note': 'Las pantallas muestran el espacio de demostración «Atelier du Marché» — todas las personas y cifras son inventadas.',
     // The kinds of business and Me.
+    'nav.idea': 'Resumen',
     'nav.businesses': 'Negocios',
     'nav.me': 'Yo',
     'biz.t.cow': 'Coworking',
@@ -1112,6 +1115,7 @@ window.DESKILO_I18N = {
     'foot.commercial': 'Licenza commerciale',
     'foot.note': 'Le schermate mostrano lo spazio dimostrativo «Atelier du Marché» — ogni persona e ogni cifra sono inventate.',
     // The kinds of business and Me.
+    'nav.idea': 'Panoramica',
     'nav.businesses': 'Attività',
     'nav.me': 'Io',
     'biz.t.cow': 'Coworking',
