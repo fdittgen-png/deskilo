@@ -526,7 +526,6 @@ p { margin: 0; }
 .night .btn-primary { color: #092235; background: linear-gradient(135deg, #9af1dc, #5fd6c0 140%); box-shadow: 0 10px 28px -12px rgba(133, 234, 209, .7), inset 0 1px 0 rgba(255, 255, 255, .5); }
 .night .btn-primary:hover { box-shadow: 0 16px 36px -12px rgba(133, 234, 209, .85), inset 0 1px 0 rgba(255, 255, 255, .5); }
 .night .grad { background-image: linear-gradient(100deg, #85ead1 0%, #8fb8ff 45%, #ffb3a1 100%); }
-.hero.night { padding-bottom: 56px; }
 
 /* ---------- the network ---------- */
 /* The scenes share one cell, so the panel keeps the height of the longest and nothing below it jumps. */
@@ -581,7 +580,7 @@ p { margin: 0; }
 /* English and the Romance languages read better unbroken in the narrow tiles; German keeps its hyphens. */
 
 /* ==========================================================================
-   December 2026: a floating bar, a centred hero, and Me with the businesses
+   December 2026: a floating bar, a split hero, and Me with the businesses
    turning around it. Everything below overrides what stands above.
    ========================================================================== */
 :root { --display: "Segoe UI Variable Display", "SF Pro Display", Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -612,23 +611,6 @@ section[id] { scroll-margin-top: 84px; }
 .nav .lang select option { color: #1b2236; }
 
 /* ---------- hero ---------- */
-.hero.night {
-  padding: 138px 0 0;
-  background: radial-gradient(ellipse 110% 62% at 50% 0%, #17324e 0%, #0a1626 72%);
-}
-.hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero h1 {
-  font: 800 clamp(40px, 7.8vw, 104px)/.95 var(--display); letter-spacing: -.055em;
-  margin: 0 0 28px; max-width: 12em; text-wrap: balance;
-}
-.hero h1 .grad {
-  display: inline-block; margin-top: .08em; padding: .02em .17em .09em; border-radius: .17em; transform: rotate(-1.6deg);
-  background: #9af1dc; -webkit-background-clip: border-box; background-clip: border-box;
-  color: #06202b; -webkit-text-fill-color: #06202b; animation: none;
-}
-.hero .lead { font-size: clamp(18px, 1.75vw, 23px); line-height: 1.4; color: var(--ink-2); max-width: 28em; margin: 0 auto 30px; text-wrap: balance; }
-.hero .cta-row { justify-content: center; }
-.hero .hint { margin: 18px auto 0; }
 .night .btn-ghost { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
 
 /* ---------- the orbit ---------- */
@@ -816,7 +798,6 @@ section[id] { scroll-margin-top: 84px; }
   .nav { top: 10px; }
   .nav-links { top: 74px; }
   .nav-in { height: 56px; padding: 0 8px 0 12px; }
-  .hero.night { padding-top: 104px; }
   .hero h1 { letter-spacing: -.045em; }
   .orbit { height: 560px; margin-top: 30px; }
   .orbit-glow { top: 452px; }
@@ -835,4 +816,69 @@ section[id] { scroll-margin-top: 84px; }
   .me-sec { margin: 0 6px; border-radius: 30px; }
   .x-body { padding: 0 14px 18px; }
   .xcard { border-radius: 24px; }
+}
+
+/* The neighbourhood and the two appointments in Me */
+.nav-in { width: min(1152px, calc(100% - 32px)); margin: auto; justify-content: space-between; background: #102832; }
+.nav-links, .nav-tools { margin-left: 0; }
+.hero { padding: 126px 0 0; }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 5%; }
+.hero h1 { font: 800 clamp(42px,5.25vw,68px)/1.04 var(--display); letter-spacing: -.065em; margin: 0 0 24px; }
+.hero .grad { color: var(--teal); background: none; -webkit-text-fill-color: currentColor; }
+.hero .lead { color: var(--ink-2); font-size: clamp(18px,1.55vw,21px); line-height: 1.55; max-width: 25em; margin: 0 0 30px; }
+.hero .hint { margin: 20px 0 0; }
+.hero .hint::before { content: "✓"; color: var(--teal); font-weight: bold; margin-right: 7px; }
+.hero .cta-row { justify-content: flex-start; }
+.hero .btn-primary { background: #086c62; color: white; }
+.district { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; aspect-ratio: 1.04; isolation: isolate; }
+.street { position: absolute; width: 100%; height: 100%; border-radius: 40px; z-index: -1; }
+.district .phone { width: 42%; padding: 1.25%; border-radius: 16% / 8%; transform: rotate(4deg); box-shadow: 0 24px 36px -12px #14393980; }
+.district .screen { border-radius: 14% / 7%; }
+.district .phone::before { display: none; }
+.moment { position: absolute; display: flex; gap: 10px; align-items: center; max-width: 50%; padding: 12px 15px; border-radius: 16px; background: white; color: #53606d; text-decoration: none; font-size: 13px; line-height: 1.35; box-shadow: 0 10px 24px -6px #14393944; transition: transform .2s; }
+.moment b { display: block; color: #112e37; font-size: 15px; }
+.moment .ic { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 12px; color: #09594c; background: #bcf2dc; }
+.desk { left: -3%; top: 23%; }
+.yoga { right: -2%; bottom: 17%; }
+.yoga .ic { background: #ffe2cc; color: #9c3815; }
+.moment:is(:hover,:focus-visible) { transform: translateY(-4px); }
+.hero .facts { padding-block: 54px; }
+.facts li { display: flex; align-items: center; gap: 16px; }
+.facts b { font-size: clamp(36px,3.8vw,52px); color: var(--teal); }
+.facts span { margin: 0; font-size: 15px; }
+.section { padding-block: clamp(60px,7vw,98px); }
+.sec-head h2, .say-text { font-size: clamp(30px,4vw,52px); }
+.say { background: #102832; padding-bottom: 12px; }
+.band { background: var(--bg-2); }
+@media (max-width: 1140px) {
+  .nav-tools { margin-left: auto; }
+  .nav-links { top: 66px; }
+}
+@media (max-width: 960px) {
+  .moment { font-size: 12px; padding: 9px; gap: 6px; max-width: 55%; }
+  .moment b { font-size: 13px; }
+  .moment .ic { width: 30px; height: 30px; padding: 5px; }
+  .hero .btn { padding-inline: 16px; }
+}
+@media (max-width: 800px) {
+  .hero { padding-top: 110px; }
+  .intro { grid-template-columns: 100%; gap: 36px; text-align: center; }
+  .hero h1 { font-size: clamp(36px,10vw,62px); margin-bottom: 18px; }
+  .hero .lead { margin: 0 auto 22px; font-size: 17px; }
+  .hero .cta-row { justify-content: center; }
+  .hero .hint { margin: 16px auto 0; }
+  .district { width: min(100%,480px); margin: auto; text-align: left; }
+  .hero .facts { padding-block: 36px; }
+}
+@media (max-width: 560px) {
+  .brand-name { display: inline; }
+  .facts li { flex-direction: column; align-items: start; gap: 6px; }
+  .street { border-radius: 26px; }
+  .hero .btn { font-size: 15px; padding-inline: 13px; }
+  .moment { max-width: 61%; }
+  .desk { left: -4%; top: 14%; }
+  .yoga { right: -4%; bottom: 10%; }
+}
+@media (max-width: 370px) {
+  .brand-name { display: none; }
 }
