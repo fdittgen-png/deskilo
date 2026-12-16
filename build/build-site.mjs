@@ -14,7 +14,7 @@
 //   SOURCE_SHA    the DesKilo commit, recorded in public/BUILD.txt
 //
 // What it does: copies the welcome page, the user guide, the setup guide, the
-// setup questionnaire, the evaluation page, the privacy page and the API docs;
+// evaluation page, the privacy page and the API docs;
 // copies only the guide images the pages reference; points the links that were
 // written for GitHub Pages at SITE_URL (our pages) and APP_URL (the app);
 // then fails if any relative link or image does not resolve.
@@ -39,19 +39,21 @@ const images = new Set();
 
 if (webArg) {
   const web = resolve(webArg);
-  for (const need of ['index.html', 'flutter_bootstrap.js', 'main.dart.js', 'welcome/index.html', 'guide/en.html', 'setup.html']) {
+  for (const need of ['index.html', 'flutter_bootstrap.js', 'main.dart.js', 'welcome/index.html', 'guide/en.html', 'guide/setup-en.html']) {
     if (!existsSync(join(web, need))) { console.error(`not a DesKilo web build: ${need} missing in ${web}`); process.exit(2); }
   }
   cpSync(web, out, { recursive: true });
 } else {
   const src = resolve(srcArg);
-  for (const need of ['web/welcome/index.html', 'web/guide/en.html', 'web/setup.html', 'assets/help/images']) {
+  for (const need of ['web/welcome/index.html', 'web/guide/en.html', 'web/guide/setup-en.html', 'assets/help/images']) {
     if (!existsSync(join(src, need))) { console.error(`not a DesKilo checkout: ${need} missing in ${src}`); process.exit(2); }
   }
   const copy = (from, to = from) => cpSync(join(src, from), join(out, to), { recursive: true });
-  ['web/welcome', 'web/guide', 'web/api', 'web/setup_l10n', 'web/icons'].forEach((d) => copy(d, d.slice(4)));
-  ['setup.html', 'setup_catalogue.js', 'setup_l10n.js', 'product.html', 'product.js', 'product_capabilities.js',
-    'cost_planner.js', 'privacy.html', 'favicon.png'].forEach((f) => copy(`web/${f}`, f));
+  // The setup questionnaire is no longer in web/ (master since 11 December 2026): what is copied is what
+  // the checkout has, and the check below still refuses a link to a page that is gone.
+  ['web/welcome', 'web/guide', 'web/api', 'web/workspace-xml', 'web/icons'].filter((d) => existsSync(join(src, d))).forEach((d) => copy(d, d.slice(4)));
+  ['product.html', 'product.js', 'product_capabilities.js', 'product_webmcp.js', 'webmcp.js', 'cost_planner.js', 'privacy.html',
+    'favicon.png'].filter((f) => existsSync(join(src, 'web', f))).forEach((f) => copy(`web/${f}`, f));
   // Only the screenshots the guide pages show (the app bundles all of them).
   for (const f of readdirSync(join(out, 'guide')).filter((n) => n.endsWith('.html'))) {
     for (const m of readFileSync(join(out, 'guide', f), 'utf8').matchAll(/assets\/assets\/help\/images\/([^"'\s)]+)/g)) images.add(m[1]);

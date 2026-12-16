@@ -1,8 +1,8 @@
 # DesKilo site — Node.js package for GoDaddy
 
 The DesKilo **welcome page as the landing page** (`/` goes to `/welcome/#top`), the **web
-app under `/app/`**, and the five-language user guide, the setup guide, the setup
-questionnaire, the evaluation page, the privacy page and the API docs beside them — served by a dependency-free Node.js server
+app under `/app/`**, and the five-language user guide, the setup guide,
+the evaluation page, the privacy page and the API docs beside them — served by a dependency-free Node.js server
 (`server.js`). `public/` is committed, so the host needs no build step and
 `npm install` downloads nothing.
 
@@ -13,7 +13,6 @@ questionnaire, the evaluation page, the privacy page and the API docs beside the
 | `/app/` | the web app (any path under it the app routes, e.g. `/app/money`, opens it too) |
 | `/guide/en.html` (`fr` `de` `es` `it`) | the user guide |
 | `/guide/setup-en.html` (…) | the setup guide |
-| `/setup.html` | the setup questionnaire |
 | `/product.html`, `/privacy.html`, `/api/` | evaluation planner, privacy, API docs |
 | `/healthz` | `ok` — for a monitor |
 
