@@ -2,9 +2,9 @@
 
 **DesKilo — votre espace, ensemble.**
 
-## Un espace de coworking géré par celles et ceux qui l’utilisent
+## Des entreprises indépendantes, des personnes connectées
 
-Imaginez une salle où des indépendants, des artisans et de petites équipes partagent des tables, une bouilloire et un mot de passe Wi-Fi — et où les seules questions à se poser sont *où puis-je m’asseoir aujourd’hui, que dois-je, et qui doit dire oui ?* DesKilo répond à ces trois questions pour les communautés qui gèrent leur propre espace.
+DesKilo est un ERP configurable pour les indépendants, épiceries, commerces, studios de yoga et de sport, écoles de langues, espaces de coworking, locations, parkings et petites organisations ayant des sites dans différents pays. Un espace de travail représente une entreprise, avec des sites et ressources facultatifs. L’espace personnel Me relie les activités entre entreprises sans fusionner leurs données ni leurs droits. Selon la configuration, les entreprises gèrent les cours, réservations, achats, stocks, ventes en caisse et finances.
 
 - **Savoir où s’asseoir.** Un plan vivant des lieux, des réservations à la demi-journée ou à l’heure, l’arrivée et le départ, un calendrier partagé.
 - **Savoir ce que l’on doit.** Un compte honnête par membre : abonnement, jours en plus, dépenses communes, paiements, relevés et factures — les mêmes chiffres pour le membre et pour la personne qui anime l’espace.
@@ -72,7 +72,7 @@ Dans ce chapitre :
 - [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 - [S'orienter dans l'application](help:user.start.navigation)
 - [La carte Premiers pas et les astuces](help:user.start.get-started)
-- [Préparer un espace avec le questionnaire de mise en place](help:user.start.questionnaire)
+- [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire)
 
 ### Ce qu'est DesKilo et qui fait quoi
 
@@ -80,7 +80,9 @@ Dans ce chapitre :
 
 Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. DesKilo répond à trois questions de tous les jours dans un espace partagé : où puis-je travailler, que dois-je, et qui doit valider ceci. Autour des espaces se trouve **Moi**, votre propre compte, qui vous suit dans chaque espace dont vous faites partie.
 
-![](assets/help/images/user-start-what-is.fr.b8fa17aa9.jpg)
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
+
+![](assets/help/images/user-roles-matrix.fr.b8fa17aa9.jpg)
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
 
@@ -208,8 +210,8 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Utilisez la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un membre** ou **Un administrateur**. Chaque appui sur le nom passe au suivant.
-4. Touchez **Réinitialiser la démo** pour tout remettre comme au départ.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
 ![](assets/help/images/user-start-demo--bar.fr.b8fa17aa9.jpg)
@@ -219,7 +221,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 - La bande porte la mention **Démo** et reste au-dessus de chaque écran : vous ne pouvez donc pas la confondre avec un espace réel.
 - Voir le même écran en tant que propriétaire, administrateur et membre est le moyen le plus rapide de comprendre ce que chaque rôle peut faire.
 - La démo reste sur cet appareil. La quitter ne crée pas de compte.
-- **Découvrir** dans Moi liste l'espace de démonstration et deux voisins inventés, Le Quai Numérique et La Fabrique des Halles. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Écrire aux hôtes** : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
+- **Découvrir** dans Moi liste l'espace de démonstration, ses deux voisins inventés Le Quai Numérique et La Fabrique des Halles, et les autres lieux de la démo. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Envoyer un message** aux hôtes : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
 
 **Voir aussi:** [Ce qu'est DesKilo et qui fait quoi](help:user.start.what-is) · [Créer un compte ou se connecter](help:user.start.account)
 
@@ -275,7 +277,7 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
-**Voir aussi:** [Préparer un espace avec le questionnaire de mise en place](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
+**Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
 
 ### Trouver un espace
 
@@ -290,7 +292,11 @@ Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les 
 1. Touchez **Trouver un espace de travail** sur l'écran de connexion, ou ouvrez **Découvrir** sur [Moi](app:/me).
 2. Saisissez un nom ou un lieu dans **Rechercher des espaces**.
 3. Passez de la **Carte** à la **Liste** avec le bouton en haut.
-4. Ouvrez un résultat pour lire sa page publique. Là, **Demander un profil dans cet espace** demande à le rejoindre, et **Entrer** ouvre un espace dont vous faites déjà partie.
+4. Choisissez **Voir** sur une fiche pour lire sa page publique. Les actions proposées dépendent de ce que l’entreprise prend en charge ; **Demander à rejoindre** sollicite une adhésion et **Entrer** ouvre une entreprise dont vous faites déjà partie.
+
+Les fiches montrent les équipements, l’accessibilité et les horaires habituels publiés, avec l’image, le lieu et le type d’activité. La page regroupe ces mêmes informations, la présentation, les informations complémentaires et les moyens de contact. **Non publié** signifie inconnu : cela ne veut pas dire qu’un équipement est absent ou que le lieu est inaccessible. Les horaires utilisent le fuseau de l’entreprise et ne garantissent pas une disponibilité réelle. Si l’actualisation échoue, un avis signale les informations conservées et **Réessayer** interroge à nouveau la même source.
+
+**Filtres** affine Discover selon ce que les entreprises publient : équipements et accessibilité, avec le type d’entreprise et les mots saisis. Choisissez les points qui vous importent ; une entreprise n’apparaît que si elle les publie tous. Une entreprise qui ne publie rien sur un point n’apparaît pas pour ce critère, car ce qui n’est pas publié est inconnu. Si un annuaire ne sait pas filtrer selon ces critères, un avis dit qu’il n’a pas été interrogé : ses entreprises manquent au résultat, elles n’en sont pas absentes. Votre recherche, vos filtres et votre sélection restent quand vous ouvrez une page puis revenez, ou quand vous changez d’onglet et revenez.
 
 **Bon à savoir**
 
@@ -323,6 +329,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Le motif sur le bord gauche de la carte est l'identité propre de l'espace. Si les animations sont désactivées, l'espace s'ouvre simplement.
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
+- **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
@@ -352,6 +359,39 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 - **Gérer mes espaces**, en bas, ouvre la liste des profils.
 
 **Voir aussi:** [Profils : un compte, plusieurs espaces](help:user.profile.profiles) · [Effacer mes données](help:user.privacy.erase)
+
+### Votre agenda
+
+**Public:** Tout le monde
+
+Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans **Moi** → **Préférences** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. L'**Accueil**, vos espaces et **Mes données**, où se trouvent les factures reçues, restent toujours là.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
+
+**Étapes**
+
+1. Dans Moi, ouvrez le menu et choisissez **Agenda** (aussi sous **Avancé** dans Moi › Moi).
+2. Choisissez la semaine, le mois ou l'agenda, et avancez avec les flèches ou **Aujourd'hui**.
+3. Touchez un jour pour lire ses dates. Chacune nomme son entreprise, dans la couleur de celle-ci.
+4. Affinez avec **Entreprise** (ou **Toutes les entreprises**) et avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
+5. Touchez une date. Dans une entreprise dont vous êtes membre, elle s'ouvre. Une facture ou une relance envoyée par une autre entreprise s'ouvre dans **Mes finances**, telle que vous l'avez reçue.
+
+Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
+
+**Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
+
+**Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
+
+**Cours.** Dans Moi › **Découvrir**, **Cours** liste les cours que vous pouvez réserver. Affinez-les avec **Cours**, **Intervenant** et **Niveau** (un filtre apparaît quand il y a un choix). **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Un cours réservé garde **Ajouter à mon agenda** dans la liste ; une place sur liste d’attente n’en a pas. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
+
+**Bon à savoir**
+
+- Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
+- Vous seul lisez votre agenda. Un assistant qui agit pour vous ne le lit pas.
+- Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.
+- Si les dates ne peuvent pas être lues, l'agenda le dit et propose **Réessayer**.
+
+**Voir aussi :** [Mettre de l'ordre dans vos espaces](help:user.me.organise)
 
 ### Profils : un compte, plusieurs espaces
 
@@ -383,28 +423,29 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 
 Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul menu, et quelques boutons se trouvent en haut.
 
-![](assets/help/images/user-start-navigation--menu.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--menu.fr.bb6f8a2ed.jpg)
 
 **Étapes**
 
 1. Touchez le bouton ☰ en haut à gauche. Le menu s'ouvre avec le nom de votre espace, **Retour à Moi** et les destinations du quotidien : **Réserver**, **Calendrier**, **Membres**, **Mes finances**.
 2. Touchez une destination pour l'ouvrir. Un nombre bleu à côté indique ce qui vous y attend.
-3. Ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise.
-4. En bas, **Bibliothèque de documents**, **Confidentialité et données** et **Réglages** restent toujours à portée de main.
+3. Sous **Gérer**, ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise. Un groupe liste ses pages du quotidien directement sous son nom ; ce qui se consulte attend sous **Rapports** et ce qui se configure sous **Paramétrage**, un niveau plus bas. Le nombre à côté de **Rapports** ou **Paramétrage** compte ses pages. Un groupe montre toutes ses pages, aussi celle d'une de vos activités principales : **Caisse** est aussi dans **Ventes et encaissements**, **Emploi du temps** dans **Cours et rendez-vous**. Une seule des deux lignes est mise en évidence : celle du groupe tant que le groupe est ouvert, sinon celle de l'activité principale. Un seul groupe est ouvert à la fois : en ouvrir un autre referme celui qui l'était, sauf s'il contient la page affichée.
+4. En bas, sous **Cet espace**, **Assistant de tâches**, **Bibliothèque de documents**, **Confidentialité et données** et **Réglages** restent toujours à portée de main.
 5. Touchez l'avatar en haut à droite, ou **Retour à Moi**, pour quitter l'espace et revenir à [Moi](app:/me).
 
-![](assets/help/images/user-start-navigation--groups.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--groups.fr.bb6f8a2ed.jpg)
 
 **Bon à savoir**
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
+- Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours** : la page porte ce nom et c'est la première page du groupe, son chemin se lit donc **Cours et rendez-vous › Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](help:user.profile.settings.navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
 
-![](assets/help/images/user-start-navigation--header.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--header.fr.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.fr.b5d6c3db6.jpg)
 
 **Voir aussi:** [Style de navigation](help:user.profile.settings.navigation) · [Moi : votre accueil et vos espaces](help:user.me.home)
 
@@ -426,6 +467,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 **Bon à savoir**
 
+- Une activité sans lieux s’ouvre sur **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu affiche **Non disponible**, jamais zéro.
 - **Adhésions actives** compte des adhésions, pas des personnes. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Personnaliser** demande le droit de lire les chiffres de l'espace et le concepteur de rapports.
@@ -456,27 +498,25 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Voir aussi:** [Rétablir les astuces](help:user.profile.settings.restore-hints) · [S'orienter dans l'application](help:user.start.navigation)
 
-### Préparer un espace avec le questionnaire de mise en place
+### Configurer une entreprise avec le guide de configuration de l'application
 
 **Public:** Propriétaire
 
-Vous êtes sur le point d'ouvrir un espace et avez beaucoup de décisions à prendre : à quoi ressemble une réservation, combien coûte un mois, ce que doit dire une facture. Le questionnaire de mise en place vous permet de les prendre toutes d'un coup, avant de commencer, sur grand écran et, si vous le souhaitez, avec votre comptable ou votre conseil d'administration.
+Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
 
 **Étapes**
 
-1. Ouvrez le questionnaire dans un navigateur : [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Il n'y a rien à installer et aucun compte à créer.
-2. Répondez aux étapes dans l'ordre : *Identité*, *Fonctionnalités*, *Disponibilité*, *Plan*, *Abonnements*, *Identité légale et TVA*, *Services et accessoires*, *Instructions de paiement*, *Rôles et validations*, *Membres et invitations*. Chaque étape ne pose que les questions que vos réponses précédentes rendent possibles.
-3. Lisez le *Récapitulatif des fonctionnalités* et décochez ce que vous ne voulez pas : cette fonctionnalité démarre désactivée dans l'application et rien à son sujet n'est exporté.
-4. À l'étape *Vérifier et exporter*, corrigez les points bloquants, puis touchez **Exporter le XML**.
-5. Dans l'application, ouvrez les réglages de l'espace et choisissez **Importer l'espace (XML)** pour créer les réglages, les accessoires et le plan.
-6. Conservez le fichier. *Charger un fichier…* rétablit vos réponses plus tard, et **Réinitialiser** repart de zéro.
+1. Créez ou ouvrez votre espace dans l'application.
+2. Ouvrez le guide de configuration depuis le menu de l'espace.
+3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
+4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
+5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
 
 **Bon à savoir**
 
-- Vos réponses sont enregistrées dans votre propre navigateur et ne sont envoyées nulle part. Vous pouvez fermer l'onglet et revenir.
-- Le fichier est en texte brut : laissez les jetons et les clés vides et saisissez-les plutôt dans l'application.
-- Chaque question indique où se trouve le réglage dans l'application, ce qui vous permet de terminer le reste écran par écran.
-- Le sauter ne coûte rien : chaque réponse est un réglage que vous pourrez faire ou modifier plus tard dans l'application.
+- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
+- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](help:user.start.create) · [Importer l'espace (XML)](help:user.workspace.export.space-import)
 
@@ -681,6 +721,8 @@ Vous voulez savoir quels jours ont de la place. La vue **Mois** compte les place
 **Public:** Membre · Administrateur·rice · Propriétaire
 
 Vous voulez une place pour un jour et une heure donnés. Depuis le plan, quelques touches suffisent : le jour, l'heure, la place et une confirmation.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-desk) · Voyez la réservation du bureau 14 par Sam du côté de North Desk. La liste des élèves de Willow Yoga reste privée.
 
 **Étapes**
 
@@ -986,6 +1028,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos chec
 
 - Les réservations apparaissent pour tout le monde dans l'espace, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
 - Un membre qui détient la permission sur les finances ou sur les membres peut basculer la liste sur un autre membre avec la pastille **Moi**. Ce que le serveur n'autorise pas s'affiche verrouillé, et non comme un jour vide.
+- Si vous émettez des factures depuis les Ventes, chaque jour se termine par une section **Projets** : le travail de projet qui porte une date et une heure, comme le temps saisi. Il se présente comme la ligne d'un cours et ouvre son projet. Le travail sans heure, et le projet lui-même, restent hors du Calendrier, Dans le Calendrier d'un autre membre, la section montre le travail que ce membre a saisi, prévu ou effectué. Choisissez **Projets** dans les filtres, à côté de **Cours**, pour l'afficher ou la masquer.
 - Si votre espace garde le calendrier simplifié, vous choisissez un jour ou une plage de jours au lieu des trois vues.
 
 **Voir aussi:** [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
@@ -1054,6 +1097,7 @@ La liste est longue et vous ne cherchez que des réservations. Les pastilles sou
 
 - Plusieurs pastilles peuvent être actives en même temps.
 - Les pastilles proposées dépendent de ce que votre espace a activé, par exemple les validations.
+- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise.
 
 **Voir aussi:** [L'onglet Calendrier](help:user.reserve.calendar) · [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views)
 
@@ -1246,7 +1290,7 @@ Vous décidez, pour chaque type d'acte, si une personne doit d'abord le confirme
 
 **Bon à savoir**
 
-- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
+- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les pointages tardifs à un cours, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
 - Chaque décision est un événement : qui a décidé, quand, et sur quoi. Rien n'est validé en silence.
 - La bannière du haut s'applique à toutes les règles : **Personne ne valide le sien**.
 - Vous avez besoin de la permission de configurer les règles de validation ; les propriétaires l'ont toujours.
@@ -1544,6 +1588,27 @@ Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
 **Voir aussi:** [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
+### Recherche de disponibilités
+
+**Public:** Tout le monde
+
+Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparer leurs prix.
+
+**Étapes**
+
+1. Cherchez dans [Découvrir](app:/discover) les entreprises à interroger.
+2. Touchez **Rechercher des disponibilités chez ces entreprises** en haut.
+3. Choisissez **Quoi**, **Pour combien de personnes** et les dates (demain si vous ne les changez pas), puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
+4. Lisez la réponse de chaque entreprise sous son nom : **Disponible**, **Disponible, prix catalogue**, **Pas de place à ces dates**, **Ne répond pas à cette recherche**, **N’a pas répondu** ou **Réponse expirée : recherchez à nouveau**.
+5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver.
+
+**Bon à savoir**
+
+- Chaque entreprise répond pour elle-même. Une recherche ne réserve rien : l’entreprise confirme ses horaires, ses règles et son accord quand vous réservez.
+- Les prix ne sont côte à côte que pour la même chose : la même unité, ce qui est proposé, pour combien, qui peut en profiter, le même traitement de la taxe et les frais. **Le moins cher** désigne le plus bas prix devisé encore valable ; une offre qui ne peut être comparée dit pourquoi.
+- Quand une entreprise ne répond pas, la page dit que la recherche est incomplète. Ce n’est jamais la même chose que « pas de place ».
+- L’installation décide si cette recherche est proposée.
+
 ### Votre profil public
 
 **Public:** Tout le monde
@@ -1561,7 +1626,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom, votre profession et votre présentation. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 
@@ -1595,7 +1660,7 @@ Dans ce chapitre :
 - Votre compte : [photo](help:user.profile.settings.photo), [informations personnelles](help:user.profile.settings.personal-info), [adresse](help:user.profile.settings.address), [numéro de TVA](help:user.profile.settings.vat-id), [conditions de paiement](help:user.profile.settings.payment-terms), [WhatsApp](help:user.profile.settings.whatsapp), [statut](help:user.profile.settings.status), [période de réservation par défaut](help:user.profile.settings.default-period)
 - Votre badge : [le badge](help:user.profile.settings.badge) et [son code](help:user.profile.settings.badge-pin)
 - L'aspect et la lecture de l'application : [langue](help:user.profile.settings.language), [thème](help:user.profile.settings.theme), [navigation](help:user.profile.settings.navigation), [nombres et dates](help:user.profile.settings.regional-formats), [horloge](help:user.profile.settings.clock), [fuseau horaire](help:user.profile.settings.device-zone), [astuces](help:user.profile.settings.restore-hints), [caméra avant](help:user.profile.settings.front-camera), [comptes liés](help:user.profile.settings.linked-accounts)
-- Confidentialité et vos données : [qui peut voir mes données](help:user.privacy.visibility), [qui me voit](help:user.privacy.audiences), [profil public](help:user.privacy.public-profile), [export](help:user.privacy.export), [effacement](help:user.privacy.erase), [demandes d'exercice de droits](help:user.privacy.requests), [notifications push](help:user.privacy.push), [vos droits](help:user.privacy.consent)
+- Confidentialité et vos données : [qui peut voir mes données](help:user.privacy.visibility), [qui me voit](help:user.privacy.audiences), [profil public](help:user.privacy.public-profile), [export](help:user.privacy.export), [effacement](help:user.privacy.erase), [demandes d'exercice de droits](help:user.privacy.requests), [notifications push](help:user.privacy.push), [rapports d'erreur](help:user.privacy.error-reports), [vos droits](help:user.privacy.consent)
 - [Votre propre serveur](help:user.backend.server)
 
 ### Comment les Réglages sont organisés
@@ -1610,7 +1675,7 @@ Vous voulez savoir où se trouve un réglage avant de le chercher partout.
 
 1. Ouvrez [Réglages](app:/settings). Si votre espace l'appelle **Mon compte**, c'est le même écran.
 2. Restez sur **Mes réglages** pour tout ce qui vous concerne. Les propriétaires et les administrateurs voient aussi **Gérer l’espace**, qui contient la configuration de l'espace ; les membres qui n'administrent rien ne voient pas de second onglet.
-3. Utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**.
+3. Sur un téléphone, utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**. Sur un ordinateur, chaque section est une carte de la page, côte à côte : son nom, une ligne sur votre situation (votre nom, votre rôle) et ses entrées.
 4. Ouvrez **Retour à Moi** pour revenir à votre page Moi.
 
 **Bon à savoir**
@@ -1917,6 +1982,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 **Bon à savoir**
 
 - La ligne est masquée dans la version web, qui utilise toujours le menu, et n'apparaît que si votre espace la propose.
+- Quand votre entreprise permet de choisir l'ordre des activités principales, les Paramètres d'un espace montrent aussi **Ce qui ouvre votre menu** : mettez l'une de vos activités principales en tête sur cet appareil, ou gardez **Comme votre entreprise l'a réglé**.
 
 **Voir aussi:** [Comment les Réglages sont organisés](help:user.settings.organisation)
 
@@ -2170,7 +2236,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
-- La ligne apparaît avec l'export des données. Elle est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
+- La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 
 **Voir aussi:** [Exporter mes données](help:user.privacy.export)
 
@@ -2212,6 +2278,29 @@ Vous voulez cesser d'envoyer des notifications à cet appareil, ou les réactive
 
 - Désactivé, l'application continue de fonctionner et rien n'est envoyé à cet appareil.
 - Activé, l'adresse de cet appareil et chaque notification passent par le service de notifications push.
+
+**Voir aussi:** [Vos données, vos droits](help:user.privacy.consent)
+
+### Envoyer les rapports d'erreur
+
+**Public:** Tout le monde
+
+Vous voulez savoir ce que l'application envoie quand quelque chose se passe mal, ou l'en empêcher.
+
+<!-- image: user-privacy-error-reports -->
+
+**Étapes**
+
+1. Ouvrez [Confidentialité et données](app:/privacy).
+2. Désactivez ou activez **Envoyer les rapports d'erreur**. Il reste activé tant que vous ne le désactivez pas, et le choix est conservé sur cet appareil.
+
+**Bon à savoir**
+
+- Un rapport part uniquement vers l'installation à laquelle vous êtes connecté, jamais vers une autre société. Son opérateur le lit ; les entreprises dont vous êtes membre ne le voient pas.
+- Il indique la version de l'application, la plateforme, le type d'erreur et l'endroit de l'application où elle s'est produite. Il ne contient jamais ce que vous avez saisi, le texte de l'erreur, une adresse e-mail, un nom ou une clé.
+- Chaque personne envoie au plus un nombre fixé de rapports par heure, un rapport a une taille maximale, et l'installation supprime les rapports après un nombre de jours fixé. L'opérateur règle les trois.
+- Désactivé, rien ne quitte l'appareil : l'erreur reste dans le journal de cet appareil. Un assistant relié à votre compte n'envoie jamais de rapport.
+- Là où une entreprise active **Temps des formulaires**, ce même réglage permet aussi à l'app d'envoyer le temps qu'a mis chaque formulaire à s'afficher et ce qu'il a attendu : le modèle d'adresse du formulaire, le nom de ce qu'il a chargé et la durée de chaque partie. Jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder. Désactivé, aucun temps ne quitte l'appareil.
 
 **Voir aussi:** [Vos données, vos droits](help:user.privacy.consent)
 
@@ -2411,6 +2500,7 @@ Vous voulez retrouver une facture, voir si elle est payée et obtenir son PDF.
 - Touchez l'icône de paiement sur une facture en cours pour aller à **Paiements**.
 - Si la liste est vide, l'espace ne vous a pas encore facturé ; il facture un mois une fois celui-ci clôturé.
 - Les factures ne se modifient pas. Une facture erronée est marquée **Erronée** et remplacée par une nouvelle, et l'erronée disparaît de votre liste. Quand des factures sont regroupées en une seule, la facture regroupée les remplace dans votre liste.
+- Une ligne facturée à l'heure, au jour ou au poids (par exemple *1.5 h à 90 EUR*, ou *0.75 kg à 12.5 EUR pour 10 kg*) affiche sous son libellé la quantité exacte, son unité et le prix saisi, comme le PDF les imprime ; son montant est celui fixé à l'émission de la facture. Une ligne enregistrée par une version plus récente de l'application est affichée telle quelle et indique qu'elle ne peut pas être utilisée ici : mettez l'application à jour pour la traiter.
 
 **Voir aussi:** [Payer ce que vous devez](help:user.money.payments) · [Vos finances dans tous vos espaces](help:user.money.finances)
 
@@ -2628,7 +2718,9 @@ Vous voulez trouver au même endroit tout ce que l'espace vend et facture.
 
 Un invité qui n'est pas membre prend une place pour une journée ou quelques heures, paie à l'accueil et reçoit une facture.
 
-<!-- image: user-money-guest-passes -->
+![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
+
+*Pass vendus*
 
 **Étapes**
 
@@ -2839,6 +2931,171 @@ Vous voulez voir l'argent enregistré en entrée et en sortie, et ce qui reste �
 
 **Voir aussi:** [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay)
 
+### Comptes bancaires
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un compte bancaire est un seul enregistrement de l'entreprise : le compte dans lequel ses relevés sont importés, quel que soit le nom que lui donnent les fichiers de la banque.
+
+**Étapes**
+
+1. Ouvrez **Réglages**, puis **Données de base**, puis **Comptes bancaires**.
+2. Touchez **Ajouter un compte bancaire** et indiquez son **Nom**, son **IBAN**, d'éventuels **Autres identifiants** et les noms sous lesquels il est **Aussi appelé** (un par ligne), sa **Devise** et, si l'entreprise tient sa comptabilité ici, son **Compte comptable**.
+3. À l'import d'un relevé, choisissez son compte : un fichier d'un même compte sous deux noms n'importe jamais deux fois un mouvement.
+
+**Bon à savoir**
+
+- **Relevés sans compte** liste les noms sous lesquels des relevés ont été importés et qu'aucun compte ne porte encore. Touchez **Ajouter à un compte** pour ajouter un nom à son compte : ses relevés sont alors de ce compte.
+- Un nom, un IBAN ou un identifiant n'appartient qu'à un seul compte.
+- Un compte qui ne sert plus est archivé : ses relevés le gardent.
+
+### Catalogue des abonnements et carnets
+
+**Public:** Administrateur·rice · Propriétaire
+
+Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule page : les abonnements, les carnets d'un nombre d'usages et les usages uniques, ceux du coworking comme ceux du studio. Chaque entrée indique ce qu'est un usage (une demi-journée, une séance, un jour ou une heure), combien d'usages elle contient ou quelle part du mois un abonnement permet, combien de temps les usages restent valables, et le prix.
+
+**Étapes**
+
+1. Activez **Catalogue des abonnements et carnets** dans **Paramètres**, puis **Fonctionnalités**.
+2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
+3. Touchez un carnet ou un abonnement du studio pour le modifier ici ; **Ajouter un produit** en crée un, le bouton d'archive cesse de le proposer et **Proposer de nouveau** le remet en vente. Les parts et tranches tarifaires, les carnets, les forfaits de jours et les pass invités ouvrent toujours la page où ils se modifient.
+4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
+5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend.
+
+**Bon à savoir**
+
+- Catalogue activé, un carnet compté en heures paie un rendez-vous selon sa durée : un rendez-vous de deux heures en utilise deux, et l'annuler les rend.
+- Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
+- Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
+- La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+
+### Catégories de dépenses
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les catégories sous lesquelles une dépense ou un justificatif est classé forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec quatre : Café et cuisine, Fournitures, Équipement et Autre.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de dépenses**.
+2. Touchez **Nouvelle catégorie**, donnez son **Nom** et enregistrez. Touchez une catégorie pour la renommer, ou utilisez **Monter** et **Descendre** pour les ranger dans l’ordre où le formulaire de dépense les propose.
+3. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée pour une nouvelle dépense. **Catégories retirées** les liste, avec **Rétablir**.
+
+**Bon à savoir**
+
+- Une dépense garde la catégorie sous laquelle elle a été classée : renommer ou retirer une catégorie ne change jamais ce qui est déjà classé.
+- Une catégorie intégrée se lit avec les mots de l’application jusqu’à ce que vous lui donniez un nom à vous ; enregistrer un nom vide rend les mots de l’application.
+- Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
+- Le formulaire de dépense et celui du justificatif ne proposent que les catégories de cette liste.
+
+### Catégories de services
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les catégories sous lesquelles les services sont présentés, sur la page des services et sur la page publique, forment la liste propre de l’entreprise, avec ses propres mots. Une entreprise commence avec les textes que ses services portaient déjà.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services**.
+2. Touchez **Nouvelle catégorie**, donnez son **Nom** et enregistrez. Touchez une catégorie pour la renommer, ou utilisez **Monter** et **Descendre** pour les ranger.
+3. Touchez **Retirer** sur une catégorie qui ne sert plus : elle n’est plus proposée à un autre service. **Catégories retirées** les liste, avec **Rétablir**.
+4. Dans la fiche d’un service, choisissez sa **Catégorie** dans cette liste, ou **Aucune catégorie**.
+
+**Bon à savoir**
+
+- Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
+- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
+- Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
+- La fiche d’un service ne propose que les catégories de cette liste.
+
+### Profils d’export comptable
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les numéros dont le fichier d’un comptable a besoin sont conservés une fois pour chaque émetteur au lieu d’être saisis à chaque export. Pour DATEV : les numéros de conseiller et de client, la longueur des comptes et les premiers comptes de débiteurs et de créanciers. Un export part de son profil, et le journal des exports nomme le profil utilisé.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils d’export comptable**.
+2. Touchez **Nouveau profil**, choisissez l’**Émetteur** (un site, ou l’ensemble de l’entreprise), remplissez les numéros et enregistrez. Touchez un profil pour changer ses numéros.
+3. Touchez **Retirer** sur un profil qui ne sert plus : aucun export n’en part. **Profils retirés** les liste, avec **Rétablir**.
+4. À l’export DATEV, choisissez le **Profil** : les numéros sont remplis. Activez **Conserver ces numéros** pour garder ce que vous avez saisi pour l’export suivant.
+
+**Bon à savoir**
+
+- Chaque émetteur a un profil DATEV actif.
+- Un export parti d’un profil le montre dans le journal des exports, quoi qu’il arrive ensuite au profil.
+- Le numéro de conseiller compte de 1 à 7 chiffres et le numéro de client de 1 à 5 ; la longueur des comptes va de 4 à 8.
+
+### Profils de déclaration de TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Qui dépose les déclarations de TVA est conservé par pays, avec le jour à partir duquel chaque ensemble d’informations s’applique : le service des impôts, le numéro fiscal allemand (Steuernummer), la périodicité, le déclarant italien et les indicateurs espagnols. Chaque déclaration garde les informations avec lesquelles elle a été préparée : le fichier d’une déclaration déposée ne change pas quand l’entreprise ou ses informations changent ensuite.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de déclaration de TVA**.
+2. Touchez **Ajouter des informations de déclaration**, choisissez le **Pays** et le jour à partir duquel les informations s’appliquent, remplissez ce que le pays demande et enregistrez.
+3. Pour changer les informations, touchez une ligne : une nouvelle ligne part de ses informations avec un jour qui lui est propre. La ligne précédente reste pour les déclarations préparées avec elle.
+4. Touchez **Retirer** sur une ligne qui ne s’applique plus. **Profils retirés** les liste, avec **Rétablir**.
+
+**Bon à savoir**
+
+- Une déclaration enregistre, quand elle est préparée, l’entreprise telle qu’elle est et la ligne en vigueur le dernier jour de la période. Préparée de nouveau, elle les reprend ; déposée, elle les garde.
+- La première fois qu’un fichier de TVA demande les informations du pays (le déclarant italien, les indicateurs espagnols, la Steuernummer), les réponses sont conservées ici à partir du premier jour de la période : le fichier suivant ne demande plus rien.
+- Une déclaration déposée avant cette fonction n’a pas d’informations enregistrées : son fichier les demande de nouveau et le dit.
+
+### Profils de paiement
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un profil de paiement dit quand une facture ou une facture fournisseur est due : les jours après sa date, puis jusqu’à la fin de ce mois ou non. Il porte aussi un escompte (un pourcentage et ses jours), la pénalité de retard en taux annuel et l’indemnité de recouvrement. Un profil est celui de l’entreprise par défaut ; un membre ou un fournisseur peut avoir le sien.
+
+**Étapes**
+
+1. Ouvrez **Paramètres**, puis **Données de référence**, puis **Profils de paiement**.
+2. Touchez **Nouveau profil**, indiquez **Nom** et **Jours avant échéance**, activez **Puis jusqu'à la fin de ce mois** s’il y a lieu, et remplissez **Escompte (%)** avec **Escompte sous (jours)**, **Pénalité de retard (% par an)** et **Indemnité de recouvrement** si l’entreprise les indique. Activez **Par défaut pour l'entreprise** pour le profil que suit un membre ou un fournisseur qui n’a pas le sien.
+3. Sur un profil, touchez l’étoile pour en faire le profil par défaut, ou **Retirer** pour ne plus le proposer ; un profil retiré revient avec **Rétablir**.
+4. Pour un membre, ouvrez sa page : la carte **Conditions de paiement** nomme le profil selon lequel ses factures sont dues. Un administrateur qui peut changer les conditions de paiement choisit un autre **Profil de paiement** et touche **Demander ce profil** ; le changement passe en validation comme un changement du texte des conditions.
+5. Pour un fournisseur, ouvrez ses **Contacts** et choisissez son **Profil de paiement** sous les conditions convenues avec lui.
+6. Sur un devis ou une facture libre, **Conditions de paiement** affiche **Conditions du client** ; choisissez un autre profil lorsque ce document seul est payable autrement. Une facture propose alors son échéance d'après ce profil.
+
+**Bon à savoir**
+
+- Une facture est due selon le profil de son membre, sinon le profil par défaut, sinon les jours des réglages de relance. La date est fixée à l’émission : changer un profil ensuite ne déplace aucune facture émise.
+- L'impression suit aussi le profil : une facture, un brouillon ou une proforma, le relevé, la convention et la lettre de paiement d'un membre impriment les clauses de paiement du profil en vigueur (celui du membre, sinon le profil par défaut), et le rapport de l'entreprise celles du profil par défaut. Le texte de loi des pénalités de retard et de l'indemnité de recouvrement est cité pour le pays de l'entreprise. Une clause que l'entreprise a rédigée elle-même dans ses mentions de facture l'emporte toujours.
+- Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
+- Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
+- Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
+- Un devis garde le profil avec lequel il a été envoyé ; un avenant part de celui-ci, et la facture du devis accepté est émise sous ce profil. La facture émise imprime les conditions de ce profil, non celles du client, et le devis lui-même aussi.
+
+### Contacts et conditions des fournisseurs
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré. Il porte aussi ce qui a été convenu une fois : la devise de ses commandes, les jours d’échéance de ses factures et les jours de livraison de ses commandes.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-order) · Willow Yoga commande douze tapis. Comparez l’achat du studio et la vente du fournisseur. Celui-ci n’a pas besoin des coordonnées des élèves.
+
+**Étapes**
+
+1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
+2. Touchez **Nouveau contact**, indiquez **Nom**, **Rôle**, **E-mail** et **Téléphone**, et activez **Contact d’achat préféré** pour la personne à qui une nouvelle commande est adressée. Un autre contact préféré ne l’est plus.
+3. Sous **Conditions convenues avec ce fournisseur**, saisissez **Devise de ses commandes**, **Jours d’échéance d’une facture après sa date** et **Jours de livraison attendus d’une commande après son envoi**, puis enregistrez.
+4. Ouvrez **Paramètres**, puis **Données de référence**, puis **Rôles des contacts** pour ajouter, renommer, ordonner ou retirer les rôles.
+
+**Bon à savoir**
+
+- Le contact d’achat préféré a une adresse e-mail. Une nouvelle commande au fournisseur démarre avec cette adresse comme destinataire et avec le délai comme jour attendu ; ce que vous saisissez par-dessus reste.
+- Un contact retiré n’est plus préféré et peut être rétabli. Un contact n’est jamais supprimé.
+- L’ancien texte de contact d’un fournisseur peut devenir son premier contact avec **Faire un contact de l’ancien texte de contact**.
+- Les rôles sont Commandes, Factures et paiements, Livraison, Comptabilité et Autre jusqu’à ce que vous teniez votre propre liste.
+- Une nouvelle facture du fournisseur propose son échéance : la date de la facture (ou aujourd’hui) plus les jours d’échéance. Le bon de commande et son e-mail nomment le contact d’achat préféré.
+- L'association d'un article du fournisseur à un article en stock (**Stock → Articles → Modifier les articles fournisseur**) porte aussi ce qu'un achat demande, le tout facultatif : une **Description d'achat**, le **Prix net par unité d'achat** avec la **Devise du prix**, la **Quantité minimale de commande** (un multiple du **Multiple de commande**) et le **Délai en jours**. Quand vous choisissez cet article sur une commande au fournisseur, une ligne vide part de ces valeurs : la description, l'unité, la quantité portée au minimum et au multiple, le prix et, d'après le délai, la date attendue (la plus longue des lignes, sinon celle du fournisseur). Ce que vous avez saisi reste, et la commande garde ce avec quoi elle a démarré : une modification ultérieure de l'article ne la réécrit jamais. Un prix dans une autre devise que celle de la commande est montré sous le champ et n'est pas appliqué.
+
 ### Soldes des fournisseurs
 
 **Public:** Administrateur·rice · Propriétaire
@@ -2846,6 +3103,703 @@ Vous voulez voir l'argent enregistré en entrée et en sortie, et ce qui reste �
 Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est distinct des achats enregistrés pour l'année ; les devises sont affichées séparément. Un montant en attente fait partie du solde dû, mais n'est pas payable actuellement.
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
+
+Un fournisseur qui est aussi l'un de vos membres (un enseignant qui vous vend des tapis, un membre qui répare vos chaises) peut être lié à ce membre comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre** puis le membre ; un membre du nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre**, et la page du membre **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que le membre vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
+
+Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace de coworking**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
+
+Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours donné (terminé et non annulé) avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
+
+### Clients facturés
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
+
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Le numéro de TVA n'est contrôlé que dans sa forme, jamais vérifié. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
+
+### Accès par compte d'un client facturé
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez un client et choisissez **Gérer** sous **Accès par compte**. C'est ici que vous permettez à un client de lire ses propres factures depuis son propre compte, sans en faire un membre. Il faut le droit de gérer les clients facturés.
+
+Choisissez **Créer un code d'invitation**. Le code s'affiche une seule fois, avec son dernier jour : remettez-le au client tout de suite, car il ne peut plus être relu. Le client le saisit dans **Utiliser un code de facturation** sous **Mes finances**, vérifie qui l'invite et accepte. D'ici là, l'invitation attend. Un code ne sert qu'à un compte ; un client peut être lu par plusieurs comptes, invités chacun à part, et un compte peut lire plusieurs clients : une personne qui achète pour elle-même et pour une entreprise garde donc deux débiteurs distincts.
+
+La liste montre chaque invitation comme invitée, en lecture, expirée ou terminée. **Mettre fin à l'accès** arrête la lecture à partir de là ; rien n'est effacé, les factures et leur historique restent tels quels. Le client n'est jamais un membre : aucune réservation, aucun annuaire, aucune communauté, aucun rôle ni forfait ne découle de l'accès. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide ; si une réponse n'arrive pas, choisissez à nouveau **Créer un code d'invitation** : la même demande donne la même invitation, jamais une seconde.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing)
+
+### Lier un client facturé à son entreprise
+
+**Public:** Administrateur·rice · Propriétaire
+
+Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'application, vous pouvez lui demander de confirmer que votre fiche client est cette entreprise. Un lien dit aux deux parties qui est qui et n'accorde rien à aucune : ce que le client lit de vos factures vient toujours de l'**Accès par compte**.
+
+**Étapes**
+
+1. Demandez au client un code de liaison. Un administrateur de cette entreprise ouvre **Espace de coworking**, puis **Codes de liaison pour les fournisseurs**, choisit **Créer un code** et le copie avec **Copier le code**. Le code n'est affiché qu'à ce moment ; il sert une fois, pendant deux semaines.
+2. Ouvrez **Ventes et encaissements** puis **Clients facturés**, ouvrez le client et choisissez **Gérer** sous **Lien entreprise**. Il vous faut le droit de gérer les clients facturés.
+3. Saisissez ou collez le code et choisissez **Demander à l'entreprise**. Dès que l'entreprise confirme, le client affiche **Entreprise vérifiée**.
+4. Dans l'entreprise sollicitée, le propriétaire est averti dans sa boîte de réception. Un administrateur ouvre **Espace de coworking**, puis **Liens clients demandés à cette entreprise**, lit qui demande et pour quel client, et choisit **Confirmer** ou **Refuser**.
+
+**Bon à savoir**
+
+- Un code mal saisi, utilisé, expiré ou révoqué, et un code de votre propre entreprise, sont refusés avec les mêmes mots : un code ne dit jamais s'il a existé. Les espaces, les tirets et la casse des lettres ne comptent pas.
+- L'entreprise qui a créé un code liste ses codes sur le même écran, avec le jour où chacun cesse de servir, et révoque celui qu'elle ne veut plus voir utilisé avec **Révoquer**.
+- Choisir de nouveau **Demander à l'entreprise** après une réponse perdue ne demande qu'une fois. Après un refus, vous pouvez redemander : c'est une nouvelle demande.
+- Chaque partie met fin à un lien avec **Mettre fin au lien**. Rien n'est effacé : la demande et sa réponse restent enregistrées.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access)
+
+### Une facture client sans mois
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez rendu un service à un client désigné aujourd'hui (une consultation, un cours, un livrable convenu) et vous voulez le facturer tout de suite, sans réservation, sans abonnement ni mois derrière. Il faut le droit d'émettre des factures et la fonction **Factures ponctuelles**.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-invoice) · Sam facture un cours à Willow Yoga. Comparez la facture de vente de Sam et la facture fournisseur enregistrée par le studio.
+
+**Étapes**
+
+1. Ouvrez **Factures** et choisissez **Facture client sans mois**.
+2. Choisissez le client, puis la date de la prestation et l'échéance.
+3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres.
+4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
+5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
+
+**Bon à savoir**
+
+- La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
+- Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
+- Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
+- Modifier ensuite le catalogue ou le client ne change jamais une facture émise.
+- Une ligne vendue depuis le stock démarre dans l’unité de vente de l’article : le sélecteur **Unité** propose les unités dont l’article se convertit (ses unités de vente, d’achat et de stock et celles qui s’y convertissent), les mêmes que la facture acceptera. Une ligne sans article, ou un article non suivi en stock, propose les unités de l’entreprise. Le même sélecteur et la même règle servent les ventes, devis, achats, réceptions et missions Pour une unité dont l’article ne se convertit pas encore, un membre qui peut modifier l’article a **Ajouter une conversion…** en fin de liste : choisissez l’unité, indiquez combien d’unités de l’article elle contient (1 carton = 12 pièces), et la ligne la prend. Les unités se créent dans la page Données de référence..
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Payer des factures sans mois](help:user.money.finances.standalone)
+
+### Des biens sur une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur un devis accepté que vous facturez) vend un article que vous gardez en stock. Le stock suit la facture.
+
+**Bon à savoir**
+
+- L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
+- Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
+- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
+
+**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Choisir une ligne parmi vos services](help:user.money.lines.service)
+
+### Avoirs
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un avoir corrige une facture sans mois émise à bon droit : le client rend deux articles sur trois, ou une prestation s'est révélée plus petite. C'est un document numéroté à part entière qui cite la facture et les lignes et quantités qu'il crédite, aux prix et à la TVA facturés. Il vous faut le droit d'émettre des factures et la fonctionnalité **Avoirs sur factures**.
+
+**Étapes**
+
+1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
+2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
+3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+
+**Bon à savoir**
+
+- Un avoir ou marquer comme erronée. **Marquer comme erronée** dit que la facture n'aurait jamais dû être émise, et une facture de remplacement suit. Un avoir garde la facture telle quelle et en corrige une partie ou la totalité. Dès qu'une facture a un avoir, ce sont ses avoirs qui la corrigent : elle ne peut plus être marquée comme erronée, et **Annuler cette facture, émise par erreur** n'est plus proposé.
+- Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
+- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
+- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+
+**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Des biens sur une facture](help:user.money.invoices.goods)
+
+### Devis
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Devis**. C'est ici que vous faites une offre à un client facturé avant de le facturer.
+
+Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enregistrer le brouillon** le garde ; **Envoyer** fige cette révision, prend la référence suivante de la série des devis et calcule les montants d'après vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois le devis envoyé. Un devis envoyé ne change jamais : **Modifier** crée une autre révision et **Annuler le devis** le retire. Une offre dont la date est passée est lue comme expirée. Un devis ne facture, ne comptabilise et n'encaisse rien ; la facturation d'un devis accepté vient ensuite.
+
+Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, quoi qu'il arrive ensuite à cette facture.
+
+La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
+
+**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Pas des numéros de ligne des devis et commandes**, dans les paramètres de l'espace.
+
+Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
+
+### Commandes clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Commandes clients**. C'est ici que vous notez ce qu'un client facturé a commandé (par téléphone, par e-mail ou au comptoir) avant de le livrer et de le facturer. La fonction est désactivée tant que vous ne l'activez pas dans **Fonctionnalités** ; elle a besoin des clients facturés.
+
+Choisissez **Nouvelle commande**, le client, la date **Commandée le** et, si le client a demandé un jour, **Souhaitée pour le**, la **Référence du client** s'il en a donné une, puis les lignes. **Enregistrer le brouillon** la garde ; **Confirmer la commande** fige cette révision, prend le numéro suivant de la série des commandes (ORD- et l'année, pour commencer) et calcule les montants selon vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois la commande confirmée.
+
+Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouvre une autre révision à modifier et confirmer, **Supprimer le brouillon** abandonne une révision dont vous ne voulez plus (une commande jamais confirmée disparaît avec elle) et **Annuler la commande** retire une commande confirmée, avec le motif que vous donnez. Une commande confirmée n'est jamais supprimée.
+
+Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par elle, et elle ne prend aucun numéro de facture. Qui émet les factures prend et confirme les commandes ; qui lit les finances les voit.
+
+**À partir d'un devis.** Quand le client a accepté un devis, ouvrez-le et choisissez **Créer la commande** : la commande est écrite en brouillon pour le même client, avec les lignes acceptées, le bon de commande du client comme référence et les notes du devis. Vérifiez-la et confirmez-la comme toute commande. La commande affiche **Issue du devis** et le numéro du devis, à un geste du devis ; le devis propose alors **Ouvrir la commande** au lieu de **Facturer ce devis**, car il est facturé par sa commande, jamais à côté. Un devis a au plus une commande : redemander, ou une seconde personne qui demande, ouvre la même commande. Si la commande est annulée, le devis peut de nouveau être facturé directement. Sans les commandes clients, un devis accepté est facturé comme avant.
+
+**Facturée.** Une commande confirmée propose **Facturer cette commande**. Indiquez les dates de prestation et d'échéance et choisissez **Vérifier la facture** : la facture est calculée selon vos propres réglages fiscaux et comparée au total figé par la commande ; si elle diffère (la date, les coordonnées du client ou les faits fiscaux ont changé), vous confirmez l'avoir examinée. **Émettre la facture** l'émet une seule fois : redemander, ou une seconde personne qui demande, donne la même facture, et une réponse qui n'est pas revenue est recherchée dans la commande avant que quoi que ce soit d'autre soit proposé. La facture reprend la référence du client et les **Conditions de paiement** que nomme la commande ; la commande est alors facturée et ouvre sa facture ; elle ne peut plus être modifiée ni annulée. Une commande dont une modification est ouverte est facturée une fois la modification confirmée ou abandonnée. Quand la commande vient d'un devis, le devis est facturé avec elle, par la même facture.
+
+**Livrée.** Quand les marchandises sortent par des livraisons à part, une commande confirmée affiche ses lignes de marchandises avec ce qui reste de chacune ; **Livrer** sort du stock tout ou partie d'une ligne, jamais plus que ce qui reste, et une commande déjà facturée peut encore être livrée. Ce qui a été livré compte sur toute la chaîne : ce que le devis a livré avant la commande, ce que la commande a livré et ce que sa facture a livré sont comptés une seule fois, si bien que rien ne sort deux fois et que la facture ne sort rien. Un devis qui a une commande livre par sa commande. Une commande dont quelque chose a été livré ne s'annule pas : facturez-la, et un avoir ramène ce qui est rendu. Dans la liste, **À livrer** montre les commandes dont des marchandises restent à livrer.
+
+**La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe.
+
+### Choisir une ligne parmi vos services
+
+**Public:** Administrateur·rice · Propriétaire
+
+Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans votre catalogue de services au lieu d’être écrite de zéro. Dans la ligne, ouvrez **Service du catalogue** et choisissez-en un. La ligne est remplie avec le nom du service (quand la description est vide ou porte encore le nom du service choisi avant), son prix en prix TTC, son taux de TVA et ce qu’il fournit, et elle retient de quel service elle vient. Choisissez **Aucun service (ligne libre)** pour écrire une ligne avec vos propres mots : les deux sortes peuvent se mêler dans un même document.
+
+**Bon à savoir**
+
+- Tout ce que le service a rempli reste modifiable sur la ligne. Ce qui reste sur la ligne, c’est ce que vous avez convenu avec le client.
+- Modifier ou retirer ensuite le service du catalogue ne change jamais un devis, un brouillon ou une facture déjà écrits. Un service retiré reste affiché sur la ligne qui le porte et n’est plus proposé pour une nouvelle ligne.
+- Les articles gardés en stock ne sont pas des services : choisissez-les avec **Vendu depuis le stock** sur la ligne.
+- Un service qui n’est pas l’un de vos services actifs est refusé à l’enregistrement du devis ou du brouillon, et la ligne est nommée.
+
+### Livrer les marchandises à part de la facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous facturez des marchandises maintenant et les remettez plus tard, en une fois ou en plusieurs, ou vous les livrez sur un devis accepté avant de le facturer.
+
+Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
+
+Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer.
+
+### Prestations suivies
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Prestations suivies**. C'est ici que vous suivez chaque prestation commandée, de la commande au travail terminé.
+
+Ouvrez le suivi d'une ligne de devis accepté avec **Suivre cette prestation** sur le devis, ou choisissez **Nouvelle prestation** pour en engager une directement, avant tout devis ou facture : le client, ce qui est commandé et en quelle quantité. Une prestation est **Commandée**, puis **Commencée**, puis **Terminée** ; avant qu'elle soit terminée, vous pouvez **Annuler la prestation**, en en donnant le motif. Chaque étape reste dans son historique.
+
+Le devis, la facture et les paiements restent exactement tels quels à côté : la prestation montre les factures sur lesquelles elle est facturée, ce qui a été payé et toute correction, mais suivre le travail ne facture, n'encaisse et ne change rien. Il n'existe qu'une prestation par ligne commandée, quel que soit le chemin : depuis le devis, ou depuis la facture qui l'a facturée.
+
+Une prestation engagée directement se facture depuis sa page. **La facturer** ouvre une nouvelle facture où le client et la ligne de la prestation sont déjà écrits : indiquez le prix, vérifiez-la et **Émettre la facture** ; la ligne émise est liée à la prestation, qui s'ouvre de nouveau avec la facture sous **Facturée sur**. Si vous l'avez facturée autrement, **Lier une facture** liste les lignes des factures émises à ce client : choisissez celle qui l'a facturée. Une ligne déjà liée à une autre prestation, ou celle d'un autre client, est refusée, et rien n'est lié.
+
+Si une étape est refusée parce que la prestation a évolué entre-temps, elle est relue et vous réessayez ; si aucune réponse n'est arrivée, la même demande est renvoyée et le serveur ne la traite qu'une fois.
+
+### Stock
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
+
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte.
+- **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
+- **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
+- **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
+- **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
+
+**Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
+
+**Sortir des marchandises.** Lorsque la fonction *Sortir des marchandises* est activée et que votre rôle peut déplacer le stock, **Sortir des marchandises** enregistre ce que l'entreprise a utilisé ou perdu, et cela quitte le stock définitivement. Une perte dit pourquoi : choisissez sa cause — date dépassée, abîmée, avariée, manquante ou autre — et ajoutez une remarque si vous le souhaitez ; une perte sans cause n'est pas enregistrée. La cause et la remarque s'affichent avec le mouvement.
+
+Une vente qui ne peut pas être confirmée parce que le magasin principal contient moins que demandé indique ce que contient le magasin et propose **Ouvrir le stock** pour cet article.
+
+Une entrée n'apparaît que lorsque sa fonction est activée et que votre rôle autorise sa page : qui peut seulement consulter voit les pages, pas les réglages. Les achats gardent ce qui s'achète ; les ventes, ce qui se vend.
+
+### Emplacements et adresses
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez dire où les choses sont rangées, pour que la réception, l’inventaire et le prélèvement sachent où aller.
+
+Ouvrez **Stock → Paramétrage → Emplacements**. Un emplacement a un niveau : **Site** (une succursale ou un dépôt central), **Zone** (une surface de vente, une réserve, une cour), **Allée**, **Travée** et **Étagère** ou **Bac**. Un emplacement se place seulement sous le niveau juste au-dessus : une zone sous un site, une allée sous une zone, une travée sous une allée, une étagère sous une travée. Un comptoir, une cuisine, un véhicule, une machine ou un casier se place n’importe où. Un entrepôt créé avant les niveaux compte comme un site.
+
+Chaque emplacement a une **adresse**, écrite avec les codes de ses parents : `MAIN-SALES-A03-B02-S4` est le magasin principal, la surface de vente, l’allée 3, la travée 2, l’étagère 4. Le code d’un emplacement doit seulement différer de ses voisins sous le même parent : chaque travée peut avoir son étagère `S4`. Renommez un emplacement et les adresses en dessous suivent. Saisissez une partie d’une adresse, un nom ou un code-barres dans la recherche pour trouver un emplacement. Un emplacement est lu par son adresse partout où il apparaît : dans le stock, les mouvements, le trajet d’un transfert et les emplacements qu’un déplacement propose. **Imprimer les étiquettes** crée un PDF des emplacements affichés, une étiquette chacun : l’adresse en grand, le nom dessous et un code-barres (celui de l’emplacement, sinon son adresse) qu’un scan retrouve.
+
+**Bon à savoir**
+- Un site indique s’il **reçoit des fournisseurs** ; désactivé, les marchandises n’y arrivent que par transfert depuis un autre site.
+- Un emplacement sous un site est **prélèvement** (en rayon) ou **réserve** (surstock) ; c’est un conseil, jamais une quantité.
+- Le caractère entre les niveaux est le paramètre de l’entreprise **Séparateur dans l’adresse d’un emplacement** (un tiret, un point, une barre oblique ou deux-points) ; seule l’écriture de l’adresse change. Il se règle dans **Réglages du stock**.
+
+### Réapprovisionnement : ce qui est bas et ce qu'il faut commander
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez voir ce qui va manquer et le commander sans passer en revue les rayons.
+
+Quand un article tombe à son seuil, qui peut gérer le stock ou les achats reçoit **un avis** dans la boîte de réception (sous Argent) : l’article, le site, ce qui est en stock et le seuil. Il n’est donné qu’une fois tant que le stock reste bas, et dit quand le stock repasse au-dessus du seuil. Le toucher ouvre cette page.
+
+Ouvrez **Stock → Réapprovisionnement** (la fonction *Seuils de réapprovisionnement* doit être activée). La page a deux listes.
+
+- **Stock bas** liste chaque article ou variante au niveau de son seuil ou en dessous, par site, avec ce qui est en stock et le seuil. Elle est lue dans le registre du stock, exactement, dans l’unité de l’article ; un article sans seuil n’est jamais listé. Un emplacement en transit ne compte pas comme stock disponible.
+- **Que commander** regroupe ce qui est bas par fournisseur dont l’article est marqué **préféré**, dans l’unité d’achat de cet article, arrondi à l’unité entière supérieure. Un article sans article fournisseur préféré figure sous **Aucun fournisseur choisi** : marquez-en un dans les articles fournisseur de l’article.
+
+**Créer un brouillon de commande** crée un brouillon de commande d’achat à partir d’un groupe. Ce n’est qu’un brouillon : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas dans les commandes d’achat. Il faut le droit de gérer les achats ; demander deux fois le même brouillon ne le crée qu’une fois.
+
+Les **seuils de réapprovisionnement** (sous les deux listes) font qu’un article est bas. Chacun montre l’article, le site, le seuil et ce qu’il faut commander alors : une quantité, *jusqu’à* un niveau, ou rien (il signale seulement). Qui peut gérer le stock en ajoute un avec **Ajouter un seuil** ou ouvre un seuil pour le modifier. Le seuil et la quantité sont des nombres exacts (la virgule décimale convient) ; un niveau à atteindre doit être au-dessus du seuil, un seuil donne une quantité ou un niveau, pas les deux, et un article a un seuil par site (et par variante). L’article, la variante et le site d’un seuil ne se changent pas ensuite : créez-en un autre. Un seuil désactivé est conservé et ne signale rien.
+
+### Le registre des articles
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez une seule liste qui dise, pour chaque article et chaque variante, ce que c’est, ce que cela coûte et se vend, où c’est rangé et combien il y en a.
+
+Ouvrez **Stock → Articles**. Chaque article montre son nom, puis son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas*, *Sans prix* ou *Sans emplacement*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix** ou **En stock**. Ouvrez un article pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)), ou agissez depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
+
+- **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui en attend encore un.
+- **Recherchez** par nom, code-barres ou adresse. Saisir ou scanner un code-barres dans la recherche et valider ouvre cet article.
+- Les longues listes se chargent par pages : choisissez *Afficher plus*.
+- Le dernier coût connu n’apparaît sur la page de l’article que si votre rôle peut voir les finances ou gérer les achats ; sinon elle indique *coût non affiché*. Un coût qu’aucune livraison n’a encore donné reste *coût inconnu*, jamais zéro.
+
+### Agir sur un article depuis la liste
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez changer une chose d’un article — son prix, son emplacement, son groupe — sans ouvrir sa page.
+
+- **Sur un téléphone**, chaque carte se termine par une rangée de puces, chacune une icône et un mot : **Modifier** (nom, prix et TVA), **Emplacement**, **Groupe**, **Puces**, **Réglages**, **Variantes** et **Fournisseurs**. Faites glisser la rangée de côté quand elle ne tient pas. Une puce ouvre le même éditeur que la page de l’article ; touchez la carte elle-même pour ouvrir la page.
+- **Sur une tablette tenue à l’horizontale ou un ordinateur**, cliquez une ligne pour la sélectionner : elle est mise en évidence et cochée. La barre au-dessus du tableau nomme alors l’article et propose **Modifier le nom, le prix et la TVA**, **Emplacement**, **Groupe**, **Puces**, **Réglages du stock**, **Variantes**, **Articles fournisseur** et **Ouvrir**. Les flèches déplacent la sélection ; Entrée ou un double clic ouvre l’article à côté de la liste ; **Effacer la sélection** le relâche.
+- Sans sélection, la barre dit *Sélectionnez un article pour agir dessus* et propose **Ajouter un article**. La recherche, l’emplacement et *Sans emplacement de rangement* sont à sa gauche.
+
+**Bon à savoir**
+
+- Seul ce que votre rôle permet est proposé : sur un téléphone les autres puces n’apparaissent pas, celui qui peut seulement voir le stock n’en a donc aucune ; sur un ordinateur elles sont grisées. **Modifier le nom, le prix et la TVA** demande le droit de gérer les prestations, le reste celui de gérer le stock.
+- Après un enregistrement, la liste relit l’article : la ligne reste sélectionnée et montre ses nouvelles valeurs.
+- **Groupe** et **Puces** apparaissent là où l’entreprise utilise les groupes d’articles et les puces.
+
+**Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [La page d’un article](help:user.money.stock.item)
+
+### La page d’un article
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque partie là où vous la lisez.
+
+Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, double-cliquez sa ligne, appuyez sur Entrée ou choisissez **Ouvrir** : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et sa sélection. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
+
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier le nom, le prix et la TVA** ouvre l’éditeur du service.
+- **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
+- **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
+- **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
+- **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières.
+
+**Bon à savoir**
+
+- **Modifier le nom, le prix et la TVA** demande le droit de gérer les services ; toute autre action, le droit de gérer le stock. Qui peut seulement voir le stock lit l’aperçu, le stock et les variantes, sans aucune action.
+- **Unité de vente** et **Unité d'achat**, dans l'éditeur de l'article, sont les unités dans lesquelles une ligne démarre. Laissées vides, elles suivent le groupe de l'article en direct : le champ indique *Groupe : <unité>*. Celle que vous choisissez est celle de l'article, et **Reprendre celle du groupe** la rend. L'unité de stock est figée dès que le stock a bougé dans cette unité.
+- Les badges en haut de la page disent ce que l’article attend encore.
+- Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
+
+**Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [Groupes d’articles](help:user.money.stock.groups)
+
+### Groupes d’articles
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez dire une fois ce qu’une famille d’articles a en commun — combien de temps elle se garde, comment elle est suivie, à quelle fréquence elle est comptée — et que chaque article suive.
+
+Ouvrez **Stock → Paramétrage → Groupes d’articles** (il faut la fonction *Groupes d’articles* sous la gestion du stock). Un groupe a un nom, se place au sommet ou dans un autre groupe (un seul niveau de sous-groupes) et porte les réglages que vous choisissez : **suivi**, **durée de conservation**, **mode de puce**, **unité de stock**, **compter tous les n jours**, **âge minimum** et **vendu au poids**. Un réglage laissé *Non défini* n’est pas décidé à ce niveau.
+
+- **Un article suit son groupe tant qu’il n’a pas sa propre valeur.** La valeur en vigueur est celle de l’article s’il en a une, sinon celle de son sous-groupe, sinon celle de son groupe. Ouvrez un article dans **Stock → Articles** et choisissez **Changer de groupe** pour voir d’où vient chaque réglage (*Du groupe Boissons depuis le 3 déc.* ou *Valeur propre*), le déplacer dans un autre groupe et rendre une valeur propre avec **Utiliser la valeur du groupe**. Dans les **réglages de stock** de l’article, *Valeur propre* s’affiche à côté d’un réglage pour lequel l’article garde sa propre valeur face à son groupe (suivi, durée de conservation, unité de stock).
+- **Chaque changement est prévisualisé.** En enregistrant un groupe, vous voyez d’abord ce que le changement atteint : *s’applique à 1, 1 gardent leur propre valeur, 0 ne peuvent pas être atteints*. Rien n’est appliqué avant un deuxième enregistrement ; toute modification entre-temps demande un nouvel aperçu. Un article que le changement ne peut pas atteindre (par exemple une unité sur un article qui a déjà des mouvements) est listé, et le changement du groupe est enregistré pour les autres.
+- **Propositions et prix.** Un groupe peut proposer à un nouvel article une **unité d'achat par défaut** avec son facteur (un nombre ou une fraction comme 1/3), un **seuil et une quantité de réapprovisionnement** et une **zone de rangement** : ils sont copiés dans un nouvel article comme point de départ et n'atteignent aucun article existant. Le **taux de TVA**, la **nature de la prestation**, l'**arrondi du prix** et la **marge cible sur le coût** ne sont montrés et réglés que par qui peut gérer les services et voir les finances ; pour tous les autres, ils ne sont ni montrés ni modifiés par un enregistrement.
+- **Taxe et unité de réception.** Un groupe nomme aussi la **TVA à la vente**, la **TVA à l'achat** (chacune choisie parmi les taux de l'entreprise) et l'**Unité de réception des marchandises** avec son facteur. Comme les unités du groupe, elles sont suivies en direct : un article sans valeur propre lit la valeur actuelle de son groupe et le dit, une modification du groupe l'atteint aussitôt, et un article peut prendre la sienne et la rendre au groupe. Une nouvelle ligne de commande ou de facture pour l'article démarre sous ce taux, et une réception de marchandises propose l'unité de réception en plus des unités de la ligne. Elles ne sont montrées et modifiées que par qui peut gérer les services et voir les finances.
+- **Historique.** La feuille du groupe liste chaque changement avec le nombre d’articles atteints ; la ligne d’origine d’un article dit depuis quand.
+- Un sous-groupe ne peut pas avoir de sous-groupes ; les puces par pièce demandent un suivi à la pièce ; un groupe encore utilisé par des articles ne se supprime pas (déplacez-les d’abord). Ce qui est déjà enregistré — factures, réceptions, mouvements — ne change jamais.
+- Modifier les groupes demande le droit de gérer le stock ; les lire, celui de le voir.
+
+### Étiquettes de rayon et étiquettes de prix
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que les rayons affichent le nom, le prix et le code-barres de chaque article, imprimés à partir de ce que DesKilo sait déjà.
+
+Il faut la fonction *Étiquettes de rayon et étiquettes de prix* sous la gestion du stock. Un groupe d'articles, ou un article qui garde le sien, nomme un **format d'étiquette** choisi dans une liste :
+
+- **Étiquettes de rayon, A4, 2 × 7** et **Étiquettes de rayon, A4, 3 × 8** : une feuille d'étiquettes, faite en PDF et envoyée à l'impression ou au partage du système.
+- **Étiquette de prix, rouleau de 58 mm** et **Étiquette de prix, rouleau de 80 mm** : des étiquettes imprimées l'une après l'autre sur l'imprimante de la caisse de cet appareil.
+
+Choisissez le format dans la fiche du groupe (**Format d'étiquette**), ou pour un article dans **Changer de groupe** (**Format d'étiquette de cet article**). Un article suit le format de son groupe, sauf s'il garde le sien.
+
+Pour imprimer, ouvrez **Stock → Articles** et choisissez **Imprimer des étiquettes**. Cochez les articles (ou **Tous ceux affichés**), réglez les exemplaires de chacun (un par défaut) et vérifiez le **Format de cette impression** : il part du format qu'ont la plupart des articles cochés. **Aperçu** montre les étiquettes telles qu'elles s'imprimeront — les pages A4 dans la grille du format, ou les étiquettes à la largeur du rouleau — et **Imprimer** les imprime.
+
+- **Ce que dit une étiquette.** Le nom de l'article ; son prix tel que la caisse le vend, dans la devise de l'entreprise ; quand il se vend dans une autre unité que son unité de stock (une bouteille de 0,75 l), le prix par unité de stock (par l, kg ou pièce) ; et son code-barres : son GTIN en EAN-13, sinon son propre code en Code 128.
+- **Seul ce que cet appareil peut imprimer est proposé.** Sans imprimante de caisse définie sur cet appareil, les étiquettes de prix ne sont pas proposées ; sur une imprimante de 58 mm, seule celle de 58 mm l'est.
+- **Articles d'un autre format.** Les articles dont le format propre diffère s'impriment dans celui choisi pour cette impression, et la fenêtre dit combien.
+- **Format à choisir à nouveau.** Un format d'étiquette saisi en texte libre avant que les formats soient une liste garde son format quand son texte en nomme un ; tout autre est effacé, et le groupe ou l'article affiche *Format à choisir à nouveau* avec le texte qu'il contenait, jusqu'à ce qu'un format soit choisi.
+- Imprimer des étiquettes demande le droit de voir le stock. Fonction désactivée, aucun format n'est proposé et rien n'est imprimé ; un format déjà défini est conservé.
+
+### Travailler avec un scanner
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez recevoir, déplacer et sortir des marchandises en scannant, sans toucher un champ.
+
+Un scanner de codes-barres en mode clavier (il saisit le code puis appuie sur Entrée) fonctionne dans les feuilles de déplacement et de sortie, au rangement d’une livraison, et sous **Stock → Articles** et **Stock → Paramétrage → Emplacements**. Il n’est pas nécessaire de toucher un champ d’abord. Un champ de texte qui a le focus garde sa propre saisie : ce que vous tapez n’est jamais pris pour un scan.
+
+- **Scannez l’emplacement, puis les articles.** Un code d’emplacement fixe l’emplacement courant ; il reste jusqu’à ce que vous en scanniez un autre et s’affiche en haut (*Rangement dans …*). Pour un déplacement, le premier emplacement est la source et le second la destination. Un code d’article, de variante ou de conditionnement désigne l’article et le compte : un code de carton ajoute la quantité exacte du carton (par exemple 12 pièces), une étiquette de lot fixe le lot.
+- **Un scan répété** en ajoute un de plus ou, si votre entreprise l’a choisi dans les réglages du stock (*Scan répété*), vous place sur le champ de quantité.
+- **Un code qui ne désigne rien** affiche *Code … inconnu — l’ajouter à un article ?* ; qui peut gérer le stock ouvre les articles et le donne à l’un d’eux. Un emplacement qui ne peut pas recevoir de marchandises, ou un article non tenu en stock, est refusé en toutes lettres et rien n’est rempli.
+- **Un scan n’envoie rien.** Il remplit seulement le formulaire ; le bouton que vous pressez exécute la même commande, avec les mêmes droits, que sans scanner.
+- **La caméra.** Sur un téléphone ou une tablette, **Scanner avec la caméra** (dans la barre de scan d’une feuille de marchandises) ouvre la caméra comme scanner : codes-barres de produits (EAN-13, EAN-8, UPC-A/E, Code 128) et étiquettes 2D des emplacements et des produits GS1 (DataMatrix, QR). Chaque code suit le même chemin qu’avec un scanner qui tape, et la caméra reste ouverte pour des scans répétés, en disant combien de codes elle a lus et la dernière ligne. Un code-barres dont la clé de contrôle est fausse est *mal lu* : scannez à nouveau, rien n’est envoyé. Une étiquette GS1 fixe l’article et, quand l’article suit les lots ou la péremption, le lot et la date de péremption. La confirmation d’une lecture (rien, une vibration, un clic) est un réglage de l’appareil sous **Stock → Paramétrage → Réglages du stock → Scanner**. Si la caméra ne démarre pas, autorisez l’accès à la caméra pour DesKilo dans les réglages de l’appareil ; dans un navigateur ou sur un ordinateur, saisissez le code ou utilisez un scanner matériel.
+- **Réglages.** L’usage du scanner dépend de la fonction *Scanner* de l’entreprise, sous la gestion du stock. Le plus long intervalle entre deux touches d’un scan (une personne tape moins vite qu’un scanner) et ce qui termine un code (Entrée, Tab ou les deux) sont propres à l’appareil, sous **Stock → Paramétrage → Réglages du stock → Scanner**.
+
+### Puces avec le NFC du téléphone
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez associer une puce NFC à un article ou à un emplacement, et lire des puces en travaillant, avec le téléphone que vous avez déjà.
+
+Avec la fonction *Puces* activée et un téléphone qui lit le NFC, **Modifier les puces** sur la page d’un article et le bouton de puces de chaque ligne de **Stock → Paramétrage → Emplacements** lisent une puce, et la barre de scan d’une feuille de marchandises affiche **Lire une puce**. Le bouton est absent sur un appareil sans NFC (un ordinateur, la plupart des tablettes, un téléphone dont le NFC est coupé) : utilisez-y un scanner ou un lecteur portable.
+
+- **Associer une puce.** Ouvrez les puces d’un article ou d’un emplacement, touchez **Lire une puce** et approchez la puce du dos du téléphone. Une lecture associe une puce. Relire la même puce indique qu’elle était déjà associée ici et n’associe rien de nouveau ; une puce associée à autre chose est refusée et dit à quoi. Un propriétaire peut porter plusieurs puces. Le serveur accepte le code en majuscules ou minuscules, avec espaces, deux-points ou tirets.
+- **Retirer une puce** perdue, abîmée ou remplacée : choisissez le motif. Une puce retirée récemment ne peut pas être associée de nouveau tout de suite (le délai est un réglage du stock), et une puce sur une pièce encore en stock ne peut pas être retirée.
+- **Lire dans une feuille de marchandises.** Une puce se lit comme un code scanné : une puce d’emplacement fixe l’emplacement courant, une puce d’article compte l’article. Une puce lue deux fois dans une feuille est ignorée (*déjà lue*) ; une puce qui ne désigne rien dit *Puce inconnue*.
+- **Les étiquettes UHF** ne sont pas lisibles par un téléphone. Un article qui n’en a que de telles dit *utilisez le lecteur RFID*.
+- Associer demande le droit de gérer le stock ; lire, celui de le voir.
+
+### Caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous servez des clients au comptoir et voulez que chaque vente soit faite en quelques secondes, numérotée et payée en espèces.
+
+Ouvrez **Caisse** dans le menu des ventes (elle demande la fonction tickets de caisse et le droit d'émettre des factures). Les articles sont des touches : un appui en enregistre un, un second en ajoute un. Touchez une ligne pour saisir exactement la **Quantité vendue**, par exemple 0,350 pour un article pesé (une virgule est lue comme un point ; la quantité doit être supérieure à zéro, avec six décimales au plus). Le serveur tarife le panier, taxe comprise, et la caisse affiche **Total à payer** ; rien n'est calculé sur le téléphone.
+
+Appuyez sur **Encaisser en espèces** et saisissez les **Espèces remises** (ou **Compte juste**). Moins que le total est refusé avant tout envoi. Le serveur numérote la vente et la caisse indique la monnaie à rendre ; **Client suivant** repart d'un panier vide. Envoyer deux fois la même vente ne la vend jamais deux fois.
+
+Là où votre pays n'autorise pas encore la caisse, elle nomme l'opération manquante et ne propose rien : rien n'est numéroté ni encaissé. Une ligne de marchandise demande la gestion de stock ; un refus du serveur est dit en mots.
+
+Un article tracé indique d'où il a été pris. Quand vous vendez un article suivi par lot sans choisir de lot, la vente le prend dans les lots en stock, celui qui expire le premier d'abord et jamais un lot périmé ; sous la ligne vendue, la caisse affiche le code de chaque lot tel qu'il a été reçu, avec la quantité prise, par exemple **Lot SUP-A × 2 · Lot SUP-B × 1**, et chaque pièce par son étiquette. Si l'entreprise utilise un lecteur, scannez l'étiquette d'une pièce pour l'ajouter : la vente prend exactement les pièces scannées, et la même pièce deux fois est refusée. Ces identifiants de traçabilité sont figés avec le ticket : modifier plus tard un lot ou une étiquette ne change jamais un ticket déjà émis. Dans le stock, la traçabilité d'un lot ou d'une pièce indique le ticket qui l'a vendu. La caisse prend les marchandises dans son lieu de vente et dans tous les lieux qui en dépendent — le magasin principal `MAIN`, sauf si vous en choisissez un autre : par caisse en modifiant la caisse, ou pour toute l'entreprise dans le réglage *Lieu d'où la caisse vend*. Un lieu voisin, comme une réserve, ne sert pas à la vente.
+
+Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : les lots en stock sont listés avec leur date et ce qu'il en reste, le premier à expirer en premier. Un lot dont la date est dépassée est affiché et ne peut pas être choisi. **Le premier à expirer (choisi par le stock)** rend le choix au stock. Un article qui n'est pas suivi par lot dit qu'il n'a pas de lot à choisir.
+
+**Stock sur les touches.** Un article dont le réglage **Afficher le stock à la caisse** est activé, sur son groupe d'articles ou sur l'article lui-même, indique sur sa touche combien il y en a en stock, dans son unité de stock (**12 en stock**). Le nombre compte les emplacements de l'entreprise qui tiennent du stock, ni les pertes ni la marchandise en route, et il est relu après chaque vente. C'est une information : la caisse vend toujours un article à 0. C'est une fonction à demander : activez d'abord **Stock sur les touches de caisse** dans l'écran **Fonctionnalités**.
+
+#### Panier
+
+Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il dit *Touchez un article pour commencer une vente.* Touchez une ligne pour changer sa **Quantité vendue**, ou retirez-la avec *Retirer … du panier*, tant qu'elle n'est pas payée. Le serveur recalcule le prix de chaque ligne après un changement, et la caisse affiche **Total à payer**, taxes comprises.
+
+**Nommer le client** sous les lignes choisit le membre à qui la vente est faite, trouvé par son nom ; le ticket est alors le sien, et imprime son nom sous la date, comme chacun de ses duplicatas. **Client** le change tant que la vente n'est pas payée, et **Aucun client** le retire. Là où l'entreprise nomme un client à chaque vente (le réglage du comptoir **Ventes sans client nommé**), la caisse le dit tant qu'aucun n'est nommé, et refuse le paiement sans client. Le client suivant commence sans. Pendant la vente hors ligne, une vente ne garde aucun client.
+
+**Ajouter une note** sous les lignes écrit la note du client de la vente : jusqu'à 500 caractères, imprimée sur le ticket sous le paiement. Changez-la avec **Note sur le ticket** tant que la vente n'est pas payée ; enregistrée vide, elle disparaît. Le client suivant commence sans note. Pendant la vente hors ligne, une vente ne garde aucune note.
+
+#### Touches rapides
+
+Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil. Une caisse dont les touches sont disposées montre les touches que sa disposition place ; les pastilles apparaissent sur une caisse sans disposition.
+
+#### Articles pesés
+
+Un article vendu au poids demande son **Poids en** kg (dans l'unité de l'article) quand on touche sa touche : tapez le poids exact de la balance, par exemple 0,350. Aucun poids, ou un poids de 0, est refusé avec *Pesez d'abord cet article.* Peser de nouveau le même article ajoute exactement ce poids à sa ligne.
+
+Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, par exemple 5,00 de fromage : la caisse affiche le poids exact qu'il donne au prix de l'article et enregistre ce poids, et la ligne garde *5,00 demandé*. Quand aucun poids ne fait exactement le montant, la caisse indique le montant que fait le poids. Un montant de 0 est refusé sous son champ.
+
+#### Encaisser en espèces
+
+**Encaisser en espèces** demande les **Espèces remises** ; les billets proposés sont calculés à partir de la devise, et **Compte juste** prend le total. Un montant inférieur au total est refusé avant tout envoi. La caisse indique ensuite la monnaie à rendre, et **Client suivant** ouvre un panier vide. Quand le paiement par carte est configuré, **Encaisser par carte** règle le même panier par carte.
+
+### Payer une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé.
+
+**Étapes**
+
+1. Dans **Caisse**, touchez **Payer une facture**.
+2. Choisissez la **Facture** : la caisse liste celles encore dues, du client de la vente s'il est nommé.
+3. Saisissez le **Montant** payé, au plus ce qui reste dû, et choisissez **Payé par**.
+4. Touchez **Encaisser** : la caisse indique le ticket et ce qui reste dû.
+
+**Bon à savoir**
+
+- Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
+- Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
+- Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
+- Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
+
+### Imprimer le ticket et ouvrir le tiroir
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez au comptoir avec une imprimante de tickets sur votre réseau (80 ou 58 mm, ESC/POS), peut-être avec un tiroir-caisse branché dessus.
+
+Activez **Imprimante de tickets** (il faut les sessions de caisse). L'appareil de chaque caisse règle sa propre imprimante : après une vente, appuyez sur **Configurer l'imprimante de tickets**, ou ouvrez **Imprimante de tickets**, puis saisissez l'adresse de l'imprimante sur votre réseau (Adresse de l'imprimante) et son port (9100 sauf indication contraire de l'imprimante), la largeur du papier, la page de codes, si un tiroir-caisse y est relié et si une vente s'imprime d'elle-même, après demande ou seulement à la demande. **Impression d'essai** imprime une page de test.
+
+Après une vente en espèces, le tiroir s'ouvre. **Imprimer le ticket** imprime le ticket ; **Imprimer une copie** l'imprime de nouveau marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. : un duplicata est compté et ne prend jamais un nouveau numéro de ticket. La touche **Ouvrir le tiroir** d'une disposition de caisse ouvre le tiroir hors vente. Quand l'imprimante est injoignable, la caisse affiche **Ticket non imprimé — la vente est terminée. Imprimez à nouveau, ou affichez le ticket pour le partager.** : la vente est terminée dans tous les cas, et le ticket peut être affiché et partagé. Dans un navigateur rien ne s'imprime : l'impression demande l'application.
+
+Dans un navigateur, la caisse n'a pas d'imprimante à elle : **Imprimer le ticket** ouvre la fenêtre d'impression du navigateur avec le ticket sur une page de la largeur du rouleau de la caisse (80 ou 58 mm, d'après **Imprimante de tickets**), et **Imprimer une copie** l'imprime de nouveau marqué comme copie, comptée de la même façon. Un ticket ouvert plus tard, et le rapport de journée, offrent la même chose. Le tiroir ne s'ouvre pas depuis un navigateur.
+
+Testé à ce jour : les octets par rapport aux fichiers de référence et un récepteur local. Aucun modèle d'imprimante n'a encore été essayé.
+
+### Ouvrir la caisse, compter et fermer
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez un tiroir-caisse et voulez savoir que l'argent qu'il contient est juste en fin de journée.
+
+Ouvrez **Caisses et tiroirs** dans le menu des ventes (il demande la fonction sessions de caisse et le droit d'émettre des factures ou de voir les finances). Chaque caisse de l'entreprise est listée avec son état. Une personne qui gère les sites ajoute une caisse avec **Ajouter une caisse** et peut la renommer ou la désactiver. Dans la fiche d'une caisse, **Billets et pièces de ce tiroir** fixe ceux avec lesquels elle est comptée ; un tiroir sans pièces de 1 et 2 centimes, par exemple, ne les liste jamais. Un comptage qui nomme un billet ou une pièce que la caisse ne porte pas est refusé.
+
+Une nouvelle caisse se règle dans la même fiche qu’une caisse existante : son **Site**, **Ticket après une vente**, ce qui ouvre son tiroir et **Billets et pièces de ce tiroir**. La caisse entière est enregistrée d’un coup : quand une partie est refusée, la fiche dit laquelle et rien de la caisse ne change. Un tiroir garde au moins un billet ou une pièce.
+
+**Ticket après une vente**, dans la fiche d'une caisse, fixe ce que la caisse fait du ticket une fois la vente faite : **L'imprimer** l'imprime de lui-même sur l'imprimante de tickets de la caisse, **L'ouvrir pour le partager** l'ouvre pour être partagé, **Rien de lui-même** le laisse au caissier. **Selon l'imprimante de tickets de cet appareil** s'en remet au réglage **Imprimante de tickets** de l'appareil. Quel que soit le choix, le caissier peut toujours imprimer ou montrer le ticket.
+
+**Le tiroir s'ouvre par**, dans la fiche d'une caisse, désigne ce qui ouvre le tiroir de la caisse, un seul choix par caisse pour qu'une imprimante et un terminal n'ouvrent jamais le même tiroir : **L'imprimante de tickets** l'ouvre après une vente en espèces, **Le terminal de caisse** le laisse au terminal de la caisse et aucune imprimante ne l'ouvre, **Rien : il s'ouvre à la main** ne l'ouvre par rien. **Selon l'imprimante de cet appareil** le laisse au réglage **Imprimante de tickets** de l'appareil, comme avant. L'imprimante et le terminal ne sont proposés que si l'entreprise les utilise. La touche **Ouvrir le tiroir** le dit quand le tiroir de la caisse n'est pas celui de son imprimante.
+
+**Console du terminal**, sur la même page, montre ce qu'un terminal de caisse enregistre en ce moment : la vente ouverte la plus récente de l'entreprise, ligne par ligne, avec le prix, la taxe et le total que Deskilo lui donne. Elle ne fait que montrer la vente ; rien n'y est vendu ni payé. Sans vente ouverte sur un terminal, elle le dit.
+
+#### Ouvrir la caisse
+
+Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre entreprise compte par coupure, le nombre de chaque billet et de chaque pièce que la caisse liste ; une devise dont l'application ne connaît pas les billets se compte en saisissant la valeur de chacun) et confirmez. Une caisse n'a qu'une session ouverte à la fois, et avec les sessions de caisse la caisse ne vend que sur une session ouverte : sans session ouverte, elle propose **Ouvrir la caisse** au lieu de vendre.
+
+**Entrée ou sortie d'espèces** enregistre l'argent mis dans le tiroir ou retiré, avec un **Motif** choisi dans la liste de votre entreprise : seuls les motifs utilisés pour ce sens sont proposés, par leur nom. Une sortie au-delà de la limite de l'entreprise est enregistrée par une personne qui peut enregistrer des paiements sortants.
+
+#### Compter et fermer
+
+**Compter et fermer** demande les **Espèces comptées dans le tiroir** et ce qui est **Déposé à la banque**. Quand l'entreprise compte à l'aveugle, les espèces attendues ne s'affichent pas avant le comptage ; une personne qui peut voir les finances les voit, ainsi que l'écart pendant la saisie.
+
+#### Écart de comptage
+
+Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
+
+**Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
+
+**Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
+
+#### Clôture de la journée
+
+**Clôture de la journée.** Une personne qui peut voir les finances ouvre **Clôture de la journée** depuis le tiroir-caisse et appuie sur **Clôturer la journée** quand chaque caisse est fermée (une caisse encore ouverte est nommée et refuse la clôture). Les sessions fermées du jour forment un rapport numéroté : chaque session avec l'attendu, le compté, l'écart et son motif, les encaissements par moyen de paiement et par taux de taxe, les espèces entrées et sorties, les remboursements et la plage des numéros de tickets. **Journées clôturées** liste les rapports déjà faits ; une journée clôturée ne change jamais. C'est le registre propre de l'entreprise ; le contenu légal qu'un pays demande à une clôture de journée vient avec son propre module.
+
+**Enregistrer en A4 pour la comptabilité** enregistre le rapport en PDF sur une feuille A4, sur tout appareil et quel que soit le papier de la caisse. Dans la Démo, le samedi du comptoir est déjà clôturé : ouvert avec 150,00, vingt ventes (dix-neuf en espèces, une par carte dont la réponse s'était perdue et a été relue dans le journal du terminal ; deux avec du café pesé sur la balance, une avec une remise qu'un responsable a approuvée), 12,40 de lait d'avoine payés depuis le tiroir pour sa facture, et 952,14 comptés pour 952,64 attendus, les 0,50 manquants fermés avec **Coin dropped**.
+
+#### TSE (Allemagne)
+
+En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif technique de sécurité) la signe. Avec **TSE à la caisse (Allemagne)** activée, une entreprise allemande connecte sa TSE cloud de fiskaly SIGN DE : le tiroir-caisse propose **Module de signature** à qui gère les sites, et seul le propriétaire la connecte. Le propriétaire saisit l'**ID de la TSS** que fiskaly affiche pour la TSS, choisit **Test** ou **Production**, et saisit une fois la **Clé d'API**, le **Secret d'API** et le **PIN admin de la TSS** : ils restent sur le serveur et ne sont plus jamais affichés. À la réouverture, chacun indique qu'il est défini ; laissé vide, il garde celui qui l'est. Une autre personne qui gère les sites voit si la TSE est connectée, combien de caisses signent et combien de pannes de la TSE sont ouvertes, et apprend que seul le propriétaire la connecte.
+
+Chaque vente d'une caisse allemande a alors une transaction TSE dès sa première ligne : le premier article mis dans le panier la démarre, chaque modification du panier met à jour la même transaction, et le paiement la termine et signe la vente. Une fois le paiement demandé, le panier attend la réponse de la TSE : pour le modifier, le paiement de la vente est d'abord annulé, et une vente signée est finalisée telle qu'elle a été signée. Une vente abandonnée avant son paiement (panier vidé, ou laissé pour le client suivant) voit sa transaction annulée auprès de la TSE, et une vente encore ouverte à la clôture de la session de caisse est annulée à ce moment ; ce qui n'a pas pu atteindre la TSE y est annulé dès qu'elle répond de nouveau. Si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Une correction d'une vente allemande (un retour ou l'annulation de ses lignes) est signée de la même façon, comme sa propre transaction avec les montants qu'elle crédite, négatifs, et son ticket les imprime ; la TSE injoignable, elle est définitive avec sa panne. L'argent rendu pour une correction et les espèces entrées dans le tiroir ou sorties de celui-ci sont signés aussi, chacun comme sa propre transaction ; la TSE injoignable, ils sont enregistrés avec la panne. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE puis reprise, le retour signé lui aussi, et une seconde vendue pendant que la TSE était injoignable.
+
+**Mise en service.** Une caisse ne vend qu'une fois mise en service là où elle se trouve. La disponibilité de la caisse (le bouton liste de contrôle de la caisse) indique, sous **Mise en service**, ce que demande le pays : en France sous l'obligation de caisse le **Certificat ou attestation de la version de l'app** et l'**Identifiant d'installation de la caisse** ; en Allemagne la **Certification de la TSE** de la TSS connectée, l'**Enregistrement de la caisse comme client chez le fournisseur TSE** pour chaque caisse, et une TSE connectée en production (une TSS de test ne met rien en service). Le propriétaire enregistre chacune avec **Enregistrer une preuve** : sa référence, la version de l'app qu'elle couvre le cas échéant, et éventuellement sa date de fin de validité. Une preuve enregistrée pour une autre version, un autre site ou une autre TSS, ou échue, ne compte plus. Sans elle, le propriétaire peut **Accorder une exemption** avec son **Motif** et le jour où elle **Expire le**, tous deux obligatoires ; la disponibilité indique alors **Exemptée jusqu'au** ce jour, et ensuite la caisse n'est plus mise en service. La mise en service est vérifiée à nouveau à l'ouverture d'une caisse et avant que chaque vente soit numérotée. Un caissier voit l'état et ses dates ; les preuves, le motif de l'exemption et la raison d'une panne sont montrés au propriétaire et à qui gère les sites. En Allemagne, une caisse dont la TSE ne répond pas continue de vendre, chaque ticket imprimant l'échec de la TSE et le début de la panne ; une fois la panne plus ancienne que le **Délai de panne TSE (heures)** (un réglage du comptoir, 48 par défaut : une valeur du produit, pas un seuil légal, à faire confirmer par un conseiller fiscal), les nouvelles ventes sont refusées jusqu'à ce que la TSE réponde ou que le propriétaire choisisse **Rouvrir les ventes** avec un **Motif**, ce qui rouvre les ventes pour une période de plus. Par défaut, la mise en service ne fait qu'avertir : une caisse non mise en service continue d'ouvrir et de vendre sous un avis disant ce qui manque, chaque session et ticket l'enregistre, et le délai de panne ne fait qu'avertir lui aussi. Le propriétaire passe **Mise en service des caisses** à **Imposer** avec **Changer le mode de mise en service**, accepté seulement une fois les preuves ou une exemption en place ; les refus ci-dessus s'appliquent alors.
+
+### Tenir le journal de caisse (France)
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise française soumise à la caisse sécurisée garde chaque enregistrement de caisse inaltérable, chaîné et clôturé par période (art. 286 I 3° bis CGI).
+
+Activez **Journal de caisse (France)** dans les fonctions ; il n'est proposé qu'en France, avec les sessions de caisse. Dès lors, chaque vente, correction, réimpression (marquée duplicata avec son numéro), ouverture ou fermeture de caisse, entrée d'espèces, modification d'une caisse ou d'un paramètre de caisse et clôture du jour est écrite une fois dans le journal. Chaque écriture est chaînée à la précédente et signée avec la clé de l'entreprise, et personne ne peut la modifier ni la supprimer, pas même le propriétaire. Les totaux perpétuels de chaque caisse ne font que croître. Tant qu'une entreprise française déclare une obligation de caisse enregistreuse, sa caisse ne vend, ne compte et ne clôture qu'avec le journal activé ; sans lui, la caisse indique où l'activer.
+
+Une personne qui peut voir les finances ouvre **Journal de caisse** depuis le tiroir-caisse. Le premier bouton clôture le mois dernier, le second l'année dernière : une période se clôture une seule fois, après sa fin, et seulement quand toutes ses écritures sont signées (les signatures arrivent en une ou deux minutes). Chaque période clôturée est listée ; **Enregistrer l'archive** la garde comme un fichier que l'entreprise conserve. **Vérifier une archive** relit une archive conservée et dit si chaque écriture est encore chaînée à la précédente et si chaque signature est valide avec la clé publique de l'entreprise : une écriture supprimée, modifiée ou déplacée est détectée.
+
+Un mois se clôture une fois chacune de ses sessions de caisse fermée et comprise dans une clôture journalière, et un exercice une fois chacun de ses mois clôturé. L'exercice court sur douze mois à partir du **Mois de début de l'exercice** (un paramètre de la caisse, janvier par défaut) et porte le nom de l'année où il commence ; un exercice qui en chevauche un déjà clôturé est refusé. Une clôture fige ce que contient sa période, caisse par caisse : une écriture faite après la fin de la période et avant sa clôture (une clôture journalière plus tardive, un paramètre modifié) entre dans l'archive comme preuve seulement, pour que la chaîne atteigne la clôture, et ne compte jamais dans les totaux de la période. L'archive contient toutes les clés publiques que l'entreprise a utilisées et une notice en français pour la vérifier sans l'application. **Vérifier une archive** dit alors, à part, si elle fait preuve fiscale : la clôture est signée, chaque écriture est signée par une clé que l'entreprise publie, et les écritures et les totaux sont exactement ceux que déclare la clôture. Un paiement de facture à la caisse est journalisé comme un paiement : chaîné et signé comme toute écriture, jamais compté comme une vente.
+
+Voici ce que couvre le journal : les conditions techniques d'une caisse inaltérable. Ce n'est pas une certification : aucun certificat (NF 525 ou équivalent) n'existe pour ce logiciel, et l'état de préparation de la caisse le dit. Dans la démo, l'entreprise de référence clôture le mois dernier de son comptoir et vérifie l'archive.
+
+### Regrouper les touches de la caisse en catégories
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez beaucoup d'articles au comptoir et voulez que la caisse les présente sous quelques puces — café, frais, cadeaux — dans l'ordre que vous choisissez.
+
+La caisse regroupe ses touches sous des puces, une par **Catégorie de caisse**, dans l'ordre de la liste de votre entreprise ; **Tous** montre toutes les touches. Un groupe choisit sa catégorie dans sa fiche (**Catégorie en caisse**), et un article sans catégorie propre montre celle de son groupe. Seule une catégorie de la liste peut être choisie, jamais un mot tapé : deux orthographes du même mot font toujours une seule puce.
+
+Activez **Catégories de caisse** (cela demande les sessions de caisse) et ouvrez **Données de base** › **Catégories de caisse**, où une personne qui peut configurer les caisses les modifie. **Ajouter une catégorie** en crée une avec son **Nom** ; une autre catégorie active du même nom est refusée. Les flèches montent ou descendent une catégorie : c'est l'ordre des puces en caisse. Une catégorie **Archivée** n'est plus proposée ; les groupes et les articles qui la portent la gardent, et sa puce reste tant qu'une touche la porte. Les catégories qu'une entreprise tapait sur ses groupes et ses articles sont devenues sa liste une fois : les orthographes qui ne diffèrent que par les majuscules ou les espaces ont formé une seule catégorie, nommée comme elle était le plus souvent écrite. Fonction désactivée, la caisse et la fiche du groupe utilisent la liste telle quelle, et aucune n'est modifiée.
+
+### Disposer votre caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez au comptoir et voulez une caisse adaptée à votre façon de vendre : de grandes touches pour le pain pesé, des pages par catégorie pour un bar, un champ de scan d'abord pour une quincaillerie.
+
+Activez **Dispositions de caisse** (il faut les sessions de caisse). Dans **Caisses et tiroirs**, une personne qui peut disposer les caisses (par défaut les propriétaires et les administrateurs) appuie sur le bouton de disposition d'une caisse. Une caisse sans disposition part d'un modèle : **Commerce**, **Boulangerie et produits pesés**, **Café et bar**, **Accueil de studio** ou **Quincaillerie et catalogue**.
+
+La disposition a une grille pour chaque largeur où la caisse est utilisée : **Largeur téléphone**, **Largeur tablette** et **Largeur bureau**. **Ajouter un élément** place une touche article, une touche de fonction (comme **Encaisser en espèces** ou **Client suivant**), un pavé numérique, une calculatrice, le panier, le total et la monnaie ou un autre outil à la première place libre où il tient. Touchez un élément pour le sélectionner ; les boutons sous la grille le déplacent et l'élargissent, le rétrécissent, l'allongent ou le raccourcissent d'un pas à la fois. Un pas qui sortirait de la grille, chevaucherait un autre élément ou rendrait un outil trop petit n'est pas proposé.
+
+Le bouton d'orientation à côté des tailles passe de la grille en **Paysage** à la grille en **Portrait** : le téléphone et la tablette se disposent dans les deux sens, le bureau seulement en largeur. Une taille pas encore disposée dans l'autre sens part de sa grille habituelle, tournée, et est gardée dès que vous la modifiez ; d'ici là, une caisse tenue ainsi montre la grille habituelle, comme avant. Une caisse tenue en hauteur ou en largeur montre la grille correspondante quand la page en a une.
+
+**Enregistrer** garde un brouillon ; **Publier sur la caisse** en fait la disposition de la caisse. Une disposition publiée pendant une vente ne change pas cette vente : dès que le panier est vide, la caisse propose **Charger la nouvelle disposition** et affiche la nouvelle disposition quand vous appuyez dessus. Si quelqu'un d'autre a modifié la disposition depuis que vous l'avez ouverte, l'enregistrement est refusé avec **Quelqu'un a modifié cette disposition ; rechargez-la.** Une disposition que le serveur ne peut pas accepter est refusée avec son premier problème. Une caisse sans disposition publiée garde les touches qu'elle génère à partir de vos articles. Une disposition sans touche d'article ni de catégorie ne vend rien : la caisse et son boîtier gardent les touches qu'ils font de vos articles, et l'éditeur le dit avant que vous la publiiez.
+
+Un terminal de caisse affiche au plus 6 pages d'une disposition, et 24 touches par page. Dans l'éditeur d'une caisse qui a un terminal, une disposition plus grande le dit : le terminal garde la disposition qu'il avait jusqu'à ce que celle publiée tienne.
+
+À la caisse, les touches agissent comme vous les avez placées. Le **pavé numérique** saisit une quantité avec le séparateur décimal de votre langue (1,5) ; la touche d'article suivante vend cette quantité, et un article pesé la prend comme poids au lieu de la demander. **Quantité ×** place plutôt la quantité saisie sur la dernière ligne. La **calculatrice** compte exactement, et **Sur la ligne choisie** fait de son résultat la quantité de cette ligne : celle que vous avez touchée dans le panier, sinon la dernière. Pour un membre qui a le droit de modifier un prix, **Prendre comme prix** propose le résultat comme prix de la ligne et en demande la raison. Le pavé saisit dans le champ qui a le focus (un code-barres dans le champ de lecture), et un poids, un prix ou l'espèces remises reprennent le même pavé dans leur fenêtre. Une **touche de catégorie** ouvre la page qu'elle nomme.
+
+**Copier sur une autre caisse** enregistre la disposition comme brouillon d'une autre caisse, à publier là-bas. **Revenir aux touches générées** supprime, après confirmation, la disposition et le brouillon de cette caisse : la caisse utilise de nouveau les touches qu'elle crée à partir de vos articles. Dans la démo, le **Bakery counter** montre le modèle Boulangerie avec son pavé et sa calculatrice.
+
+**Changer un prix** modifie le prix de la dernière ligne : saisissez le nouveau prix (ou d'abord sur le pavé) et un **Motif**, que le ticket conserve à côté du prix de l'article. Il faut le droit **Modifier un prix à la caisse** (propriétaires et administrateurs par défaut) ; sans lui, la caisse le dit et la ligne reste au prix de l'article. **Remise sur une ligne** retire un pourcentage du prix de l'article de la dernière ligne, au plus **Remise maximale à la caisse** (0 par défaut, soit aucune remise à la caisse) ; une remise plus forte est refusée en nommant la limite. Une ligne prend une remise ou un prix modifié, pas les deux. Une vente que la caisse envoie après avoir vendu hors ligne garde son prix, dans la tolérance de prix hors ligne. Les motifs de votre entreprise utilisés pour un prix modifié sont proposés au-dessus du motif : touchez-en un et son nom devient les mots, que vous pouvez encore changer ; le ticket garde les deux.
+
+Une remise au-delà de **Remise maximale à la caisse** demande quelqu'un qui détient le droit **Accorder une remise au-delà de la limite à la caisse** (titulaires et administrateurs par défaut). Un caissier qui le détient accorde la remise ; un autre touche **Demander à un responsable** sous le refus, choisit quelqu'un qui le détient, et cette personne tape son code PIN. La remise vaut alors pour cette vente, cet article et au plus ce pourcentage, et la ligne nomme qui l'a approuvée. Un code PIN erroné est refusé et la ligne garde son prix ; après trop de codes erronés, les approbations de cette personne attendent, comme un badge ; une vente qui a changé entre-temps est redemandée.
+
+**Réimprimer le dernier ticket** affiche de nouveau le ticket de la dernière vente, marqué **DUPLICATA 1**, **DUPLICATA 2**, etc. Un duplicata ne prend jamais un nouveau numéro de ticket, et chaque duplicata imprimé est compté.
+
+**Retour de consigne** reprend la consigne du dernier article enregistré (les bouteilles d'un pack d'eau, par exemple) : saisissez d'abord le nombre sur le pavé, sinon une seule est reprise. La consigne est déduite de la vente et figure comme **Consigne reprise** sur le ticket ; elle revient en stock quand la vente est faite. Il faut le droit **Modifier un prix à la caisse**, ce n'est pas possible hors ligne, une consigne suivie par lot ou étiquette n'est pas reprise à la caisse, et une vente dont le total ne serait pas supérieur à zéro n'est pas faite (remboursez alors les consignes depuis le tiroir).
+
+#### La grille
+
+Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faites un appui long sur un élément puis faites-le glisser ailleurs (avec une souris, appuyez et faites glisser) : un contour montre où il arrive, en rouge là où il ne peut pas aller, et il revient à sa place si vous le lâchez là. La poignée au coin de l'élément sélectionné l'agrandit ou le réduit. Les boutons sous la grille font la même chose pas à pas, et au clavier les flèches déplacent l'élément sélectionné et Maj avec une flèche le redimensionne. Un élément ne sort jamais de la grille, ne recouvre jamais un autre élément et ne devient jamais plus petit que ce que son outil demande.
+
+#### Les éléments à ajouter
+
+**Ajouter un élément** liste tout ce qu'une caisse peut afficher : touches d'article, touches de catégorie, touches de fonction, pavé numérique, calculatrice, champ de scan, panier, total et monnaie, billets suggérés, et client et note. Une touche d'article demande l'article qu'elle vend ; une touche de fonction demande la fonction qu'elle lance.
+
+À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
+
+**Abonnements du studio** montre une touche par carte, cours d'essai ou séance à l'unité que l'entreprise vend en caisse, lorsque la fonction **Cartes de séances** est activée. Un produit n'apparaît qu'une fois qu'il indique l'article sous lequel il est **Vendu en caisse comme** (Données de base › Cartes et abonnements). Une touche l'ajoute comme un article ; choisissez d'abord le client, car la carte lui revient une fois la vente payée.
+
+#### Aperçu
+
+L'aperçu montre la page à la largeur choisie telle que la caisse la dispose, aux proportions de la caisse, et ne réagit à aucun toucher. Sur un grand écran il est à côté de la grille ; sur un téléphone, **Afficher l'aperçu** l'ouvre sous la grille.
+
+### Quand la caisse est hors ligne
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez au comptoir et la connexion est perdue : vous voulez continuer à vendre et être sûr que rien ne se perd ni ne se compte deux fois.
+
+Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction des sessions de caisse). Quand un appel au serveur reste sans réponse, la caisse indique **Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.** et continue à vendre en espèces uniquement, aux prix qu'elle avait lors de sa dernière connexion ; un article dont l'appareil n'a pas le prix n'est pas vendu. Chaque vente est conservée sur l'appareil sous le numéro suivant de sa session de caisse ; le reçu porte **Enregistrée hors ligne** avec ce numéro et **Non signé. Il est envoyé au serveur au retour de la connexion.** : il n'a pas de numéro de reçu tant que le serveur ne l'a pas reçu.
+
+La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintenant** le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.
+
+Trois réglages de l'entreprise bornent ce qui est accepté : **Durée maximale hors ligne (minutes)**, **Nombre maximal de ventes hors ligne par session de caisse** et **Écart de prix toléré hors ligne (%)**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
+
+### Tickets et réponses de carte à la caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous encaissez par carte au comptoir, ou une vente doit être corrigée après coup, et vous voulez voir ce que la caisse a fait et ce qui attend encore.
+
+**Encaisser par carte** demande le total au terminal ; la réponse du terminal décide de la vente : **Acceptée** la conclut, **Refusée** laisse le panier à payer autrement, et **Pas de réponse** laisse la vente sous **En attente d'une réponse de carte** dans les **Tickets de caisse** (ouverts par **Tickets** depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.
+
+Les **Tickets de caisse** listent ce que la caisse a fait. **Corriger cette vente** émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un **Motif**. **Rembourser** rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.
+
+### Les pièces étiquetées en caisse
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez des marchandises qui portent une étiquette, une par pièce ou une par lot, et voulez que la caisse les enregistre par leur étiquette et les reprenne de la même façon.
+
+- **Une pièce par son étiquette.** En caisse, l'étiquette d'une pièce enregistre cette pièce : une ligne de son article, qui la nomme. Une deuxième pièce du même article rejoint la ligne. La même étiquette lue deux fois est refusée, car une pièce se vend une fois. Une fois la vente payée, la pièce sort du stock comme vendue. Une pièce qui n'est pas en stock, ou qu'une autre caisse a vendue avant, est refusée et la caisse le dit.
+- **Un lot par son étiquette.** Avec *Étiquettes en caisse* activé (Paramètres → Fonctionnalités, sous les sessions de caisse), l'étiquette d'un lot enregistre un article de ce lot ; chaque nouvelle lecture en ajoute un à la même ligne.
+- **Le NFC du téléphone.** Avec *Étiquettes en caisse* activé, et là où l'entreprise utilise les étiquettes, le lecteur NFC du téléphone se trouve à côté du champ de scan. Une étiquette lue va là où va un code scanné.
+- **Reprendre une pièce.** Après une correction, **Reprendre** liste les étiquettes des pièces que la ligne a vendues. Cochez les pièces revenues : il en revient autant que vous en cochez, et chaque pièce revient une fois. Une pièce jamais vendue, ou déjà revenue, est refusée avec son étiquette. Une pièce revenue puis vendue à nouveau appartient à la nouvelle vente.
+- Vendre et reprendre une pièce par son étiquette fonctionne que *Étiquettes en caisse* soit activé ou non : un article suivi pièce par pièce ne se vend pas autrement.
+
+### Puces RFID : une par lot ou une par pièce
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous décidez si une puce sur un article désigne un lot ou une pièce, et ce que compte une lecture en masse.
+
+Avec la fonction *Puces* activée, un article a un **mode de puce**, posé sur son groupe et gardé par l'article tant qu'il n'a pas de valeur propre. Ouvrez les réglages de groupe d'un article (**Changer de groupe** sur sa page dans **Stock → Articles**) et lisez **Étiquette sur cet article** : elle dit d'où vient la valeur (*De Boissons depuis le 3 déc.* ou *Valeur propre*), laisse donner à l'article une valeur propre, et **Reprendre la valeur du groupe** la rend.
+
+- **Pas de puce.** L'article ne porte pas de puce.
+- **Une puce par lot.** Une puce désigne un lot ou un colis : une caisse, un seau, un carton. La lire compte un lot, jamais une pièce.
+- **Une puce par pièce.** Une puce désigne une pièce, ce qui demande que l'article soit suivi pièce par pièce. Sous **Puces** de l'article, **Pièces étiquetées une à une (n)** liste chaque pièce avec sa puce.
+
+- Une lecture en masse ne compte des pièces que pour les articles à une puce par pièce. Pour un article à une puce par lot, elle compte des lots et montre la quantité enregistrée du lot à côté du compte, jamais comme un chiffre compté.
+- Le mode d'un article qui a déjà des puces ne change pas tant que ses puces ne sont pas retirées ou que son stock n'est pas nul ; le changement d'un groupe saute alors l'article et le liste comme conservé. Une puce sur un emplacement désigne toujours un seul emplacement.
+- Un code de puce est une étiquette UHF (EPC ; un SGTIN-96 est lu par le serveur comme GTIN et numéro de série) ou une puce NFC, enregistré en hexadécimal majuscule et unique dans l'entreprise entre articles, pièces et emplacements. Lier et retirer demandent le droit de gérer le stock ; lire demande celui de le voir.
+
+### Unités de manutention
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez que les marchandises voyagent dans la palette ou le carton où elles sont arrivées, ou dans des boîtes à vous, et savoir quand même où est chaque lot et chaque pièce.
+
+Avec la fonction *Unités de manutention* activée, ouvrez **Stock → Paramétrage → Unités de manutention**. Une unité a un code à vous (et l'étiquette du fournisseur quand elle est arrivée sur une palette étiquetée), un genre (palette, carton, caisse, boîte), un emplacement et un contenu : des articles avec leur lot, leur quantité et leurs pièces. La liste montre les unités ouvertes, à un emplacement ou partout.
+
+- **Créer une unité.** Appuyez sur *Créer une unité* : son code, son genre, son emplacement et son contenu. Une unité ne réclame que du stock **en vrac** à cet emplacement (ce que l'emplacement détient moins ce que d'autres unités y détiennent déjà) ; en demander plus est refusé et dit combien est en vrac.
+- **Déplacer.** *Déplacer* emmène tout le contenu vers un autre emplacement en une seule demande : chaque lot et chaque pièce garde sa trace. Si quelqu'un a déplacé ou défait l'unité depuis votre lecture, le déplacement est refusé et vous relisez.
+- **Défaire.** *Défaire* laisse le contenu où il est, en vrac, et l'unité n'est plus ouverte.
+- **Reconditionner en boîtes.** *Reconditionner en boîtes* sort une quantité d'une unité et la met dans des boîtes à vous (un nombre de boîtes, une quantité dans chacune). Ce qui entre est exactement ce qui est sorti : le total du stock ne change jamais, et un lot suivi à travers le reconditionnement se retrouve des deux côtés. Un reconditionnement se fait en un emplacement ; déplacez ensuite les nouvelles boîtes.
+
+- Un stock emballé dans une unité ne peut pas être sorti en vrac : le serveur refuse et nomme l'unité. Déplacez ou défaites d'abord l'unité.
+- Le suivi d'un article se choisit par article (ou s'hérite de son groupe) : non suivi, par lot (avec date limite là où elle est posée) ou par pièce (une puce par pièce).
+
+### Le rapport de péremption
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez savoir, à une date choisie, ce qui est périmé en stock et ce qui est sur le point de l'être, et l'imprimer.
+
+Avec la fonction *Rapport de péremption* activée, ouvrez **Stock → Rapports → Rapport de péremption**. Il liste chaque lot en stock, et chaque pièce d'un article suivi pièce par pièce, **périmé** à la date de référence (sa date limite est antérieure) ou qui **périme** à partir de cette date, une ligne chacun avec l'article, le lot, l'emplacement, la quantité dans son unité et l'écart de sa date à la date de référence (*il y a 6 j*, *aujourd'hui*, *dans 9 j*). La liste est triée par date puis par emplacement ; un lot dont il ne reste rien n'y figure pas, et une pièce montre sa puce.
+
+- **Date de référence.** Aujourd'hui dans le calendrier de l'entreprise, jusqu'à ce que vous choisissiez un autre jour.
+- **Ce qu'il faut lister.** *Périmé*, *Bientôt périmé* ou *Périmé et bientôt périmé*.
+- **Horizon.** Combien de jours après la date comptent comme « bientôt périmé ». Vide, le réglage de l'entreprise s'applique (30 jours sauf changement).
+- **Emplacement et groupe d'articles.** Ne garder que ce qu'un emplacement contient, ou les articles d'un groupe (sous-groupes compris).
+
+- **Imprimer le rapport** ouvre le moteur de rapports : aperçu rapide, enregistrer ou partager. Le rapport est le document `stock_expiry` : sa mise en page se modifie comme celle de tout rapport dans le concepteur de rapports, qui liste aussi ses mots et ses champs de données.
+- Une liste de plus de 2 000 lignes est coupée et le dit : restreignez la date, l'emplacement ou le groupe. Pouvoir voir le stock suffit pour le consulter et l'imprimer.
+
+### Lecture de nombreuses étiquettes
+
+**Public:** Membre
+
+Avec les fonctions *Étiquettes* et *Lecture d'étiquettes* activées, une tâche de comptage propose **Lire de nombreuses étiquettes**. Dirigez un lecteur UHF (il tape comme un clavier) vers l'étagère : chaque étiquette est gardée une fois, même lue souvent, jusqu'au nombre maximal d'étiquettes d'une lecture (**500** sauf autre valeur fixée par votre administrateur). La feuille montre, pendant la lecture, combien de pièces de chaque article ont été trouvées ; les étiquettes inconnues, les pièces qui ne sont pas en stock et les étiquettes qui ne désignent aucune pièce sont listées à part.
+
+- Appuyez sur **Arrêter la lecture** pour figer le total, puis sur **Remplir le comptage**. Rien ne change avant, et une nouvelle tentative ne répond qu'une fois.
+- Une ligne d'un article suivi à la pièce est comptée par les pièces de son article lues à son emplacement ; les autres lignes restent ouvertes. La première lecture d'une ligne est définitive : l'étiquette d'une ligne déjà comptée est écartée.
+- Qui ne peut que compter voit ce qui a été lu, jamais ce qui était attendu. Qui gère le stock voit aussi quelles pièces attendues n'ont pas été lues.
+- Le comptage attend ensuite son approbation comme tout comptage ; aucun solde ne bouge.
+
+### Où est-ce
+
+**Public:** Membre
+
+Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce lot) : tous les emplacements qui le tiennent, avec la quantité, la variante et le lot. Les marchandises chargées pour un autre site disent de quel emplacement à quel emplacement. Ce qui est parti chez un client ou en perte, ou revenu, est montré à part avec le mouvement qui l'a déplacé. Les pièces d'un article suivi à la pièce sont listées avec leur emplacement, leur état et leurs étiquettes.
+
+- **Maintenant** est ce que le stock tient à cet instant ; **À une date…** montre ce qu'il tenait à la fin de ce jour, rejoué depuis les mouvements. Regarder ne change rien.
+- Les emplacements sur une étagère s'additionnent toujours à la quantité affichée en haut.
+- À un jour passé, les marchandises en route ne sont pas montrées ; les pièces le sont, depuis le jour où elles sont suivies (une pièce faite avant n'a pas d'historique avant).
+- Touchez un emplacement qui tient un lot pour voir **Tous les mouvements** de ce lot, de la livraison par laquelle il est arrivé jusqu'à sa sortie ; le bouton chronologie d'une pièce montre **Tous les mouvements de cette pièce**. Un document que vous ne pouvez pas voir est nommé par son type, jamais omis.
+- **Retrouver un code de traçabilité** (le bouton code en haut du **Stock**) prend un code de lot tel que reçu, le code de l'étiquette d'un lot ou l'étiquette d'une pièce, saisi ou scanné. Il liste les lots et les pièces qui le portent et les ventes qui les ont pris. Touchez un lot ou une pièce pour tous ses mouvements ; touchez une vente pour voir ce que cette ligne de ticket a pris : chaque lot avec sa quantité, chaque pièce par son étiquette. Un ticket que vous ne pouvez pas voir est nommé par son type et ne s'ouvre pas. Si rien n'est trouvé, c'est dit ; une recherche refusée ou en échec le dit et peut être relancée.
+
+### Valeur du stock et origine des marchandises
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez voir ce que vaut le stock en main, et d’où vient une livraison et si elle a été payée.
+
+Ouvrez **Stock → Rapports → Valeur du stock** (il faut le droit de gérer les achats ou de lire les finances). La page montre le **coût connu** de ce qui est en stock, à une date, avec le moment du calcul et le nombre de mouvements. C’est une *valeur opérationnelle* : les mouvements enregistrés au coût enregistré de chaque lot. Ce n’est pas un solde comptabilisé du stock et elle n’indique aucun coût des marchandises.
+
+Les marchandises au coût **inconnu** (un lot reçu sans coût, ou sans lot) sont listées par quantité et ne sont **pas** dans le total ; la page indique *Incomplet* tant qu’il en existe, et un coût connu de zéro est une ligne valorisée, pas un coût inconnu. Un mouvement enregistré plus tard avec une date antérieure change un calcul ultérieur, jamais les faits enregistrés avant.
+
+Ouvrez un mouvement (**Stock → Mouvements**) et lisez **D’où cela vient** : la réception, la commande, les factures fournisseur liées à cette commande, ce que doit chacune et les paiements et annulations qui la règlent. Seul ce qui est enregistré est montré ; rien n’est rapproché par un nom, une date ou un montant. Une partie que vous ne pouvez pas voir indique *ne vous est pas montré* (ce n’est pas la même chose que impayé) ; une partie sans rien d’enregistré indique *non lié* ; une liste tronquée le dit. Lier une facture ne change jamais le coût de la marchandise. L’ouvrir ne change rien.
+
+### Retours, corrections et comptages
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez reprendre des marchandises, annuler un mouvement ou corriger un chiffre faux sur l’étagère, sans réécrire l’historique.
+
+Ouvrez un mouvement dans **Stock → Mouvements**. Là où la fonction *Retours et corrections* est activée et où votre rôle peut déplacer du stock, la page dit combien de ce mouvement peut encore être annulé et propose : **Retour du client** (pour une vente), **Retour au fournisseur** (pour une livraison) ou **Corriger ce mouvement** (pour les autres). Le formulaire montre ce qui a bougé et ce qui reste avant de confirmer. Un retour au fournisseur part du lieu où se trouvent les marchandises ; celles qui reviennent d’un client rentrent au lieu que vous choisissez. Une correction est un mouvement inverse, et une correction peut elle-même être corrigée.
+
+**Comptages.** Là où la fonction *Comptages de stock* est activée, **Stock → Comptages de stock** liste ce qui a été compté face à ce que le registre contenait. **Compter** enregistre un article à un endroit et ne déplace rien : le comptage attend quelqu’un qui peut approuver les ajustements, et l’indique. L’approbation applique exactement l’écart, et seulement si le stock n’a pas bougé depuis le comptage ; sinon elle dit qu’il faut recompter. Celui qui a compté n’approuve pas son propre comptage tant qu’un autre peut le faire ; le propriétaire d’une entreprise d’une seule personne fait les deux.
+
+**Bon à savoir**
+
+- Un retour ou une correction ne dépasse jamais ce que permet le mouvement qu’il annule, quel que soit le nombre d’envois.
+- Aucun paiement, remboursement ni avoir n’est fait : si de l’argent est en jeu, corrigez-le dans la facture ou le paiement du fournisseur.
+- Renvoyer le même formulaire après une réponse perdue ne l’enregistre qu’une fois.
+
+### Inventaires tournants
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez contrôler des parties du stock selon un calendrier, boutique ouverte, sans inventaire complet.
+
+Ouvrez **Stock → Inventaires tournants** (les fonctions *Inventaires du stock* et *Inventaires tournants* doivent être actives). La page a jusqu’à trois onglets.
+
+- **À compter** liste les tâches. Toute personne qui a le droit de compter (ou qui gère le stock) ouvre une tâche et la compte **à l’aveugle** : chaque ligne dit quoi compter et où, jamais ce que le stock enregistré attend, pour que le chiffre n’influence pas le comptage. Scannez ou saisissez un code-barres pour trouver la ligne, puis **Compter** et saisissez ce que vous avez trouvé, ou **Passer** avec une raison. Qui ne peut que compter apprend que la ligne est comptée, rien de plus ; qui gère le stock apprend l’écart. La tâche est terminée quand chaque ligne est comptée ou passée.
+- **Plans** (pour qui gère le stock) disent quoi compter et quand : *Emplacements* (avec tout ce qu’ils contiennent), *Articles* ou *Forte valeur* (marchandises valant au moins un seuil, le vôtre ou celui de l’entreprise), une fois ou tous les n jours à partir d’un jour d’échéance. Quand un plan est dû, il crée une tâche listant ses lignes ; le même jour n’en crée jamais deux.
+- **Historique** dit, pour chaque article à chaque emplacement, quand il a été compté pour la dernière fois et combien de comptages étaient exacts.
+
+Une ligne comptée est un comptage des *Inventaires du stock* : il attend quelqu’un qui peut approuver les ajustements, et seul un comptage approuvé change un solde, en appliquant exactement son écart et seulement si le stock n’a pas bougé depuis. Une tâche encore ouverte après les jours de retard de l’entreprise déclenche un avis dans la boîte de réception, qui ouvre cette page ; il s’éteint quand la tâche est terminée.
 
 ### Comment les montants sont affichés
 
@@ -2883,13 +3837,82 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 
+### Factures qu'une entreprise a établies à votre nom en tant que client
+
+**Public:** Membre
+
+Une entreprise qui vous facture peut vous remettre un code, pour que vous lisiez ses factures depuis votre propre compte, sans la rejoindre.
+
+**Étapes**
+
+1. Ouvrez [Mes finances](app:/money) et, sous **À payer**, choisissez **Utiliser un code de facturation**.
+2. Saisissez le code et choisissez **Vérifier le code**. Vous voyez quelle entreprise vous invite et à quel nom ses factures sont établies.
+3. Choisissez **Accepter**. Les factures apparaissent sous **Facturé en tant que client**.
+
+**Bon à savoir**
+
+- Une carte par entreprise et par débiteur : une personne qui achète pour elle-même et pour une entreprise a deux cartes, et deux débiteurs d'une même entreprise ne sont jamais additionnés. Les montants de devises différentes ne le sont pas non plus.
+- Ces factures ne sont pas comptées avec ce que vous devez en tant que membre, et ne figurent ni dans vos listes de membre ni dans vos exports.
+- Un code inutilisable (erroné, expiré, retiré ou déjà pris par un autre compte) reçoit toujours la même réponse : demandez-en un nouveau à l'entreprise.
+- Accepter ne fait pas de vous un membre de l'entreprise. L'entreprise peut mettre fin à l'accès, et vous aussi ; rien n'est effacé à la fin.
+- Si vous avez payé, choisissez **Déclarer comme payé** sur la carte et confirmez : ses factures ouvertes sont déclarées payées pour ce débiteur, et l'entreprise confirme le paiement. Si l'entreprise refuse, la raison s'affiche et rien n'est enregistré ; si la réponse se perd, déclarez à nouveau.
+- Pour payer en ligne, choisissez **Payer** sur la carte et confirmez : le paiement s'ouvre pour ce débiteur au montant que ses factures ouvertes doivent encore, chez le prestataire de paiement de l'entreprise. Si l'entreprise ne prend pas de paiements en ligne, cela vous est dit ; un paiement interrompu peut être repris depuis les mêmes factures.
+
+**Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
+
+### Payer des factures sans mois
+
+**Public:** Membre
+
+Une entreprise vous a émis des factures qui n'appartiennent à aucun mois. Elles se règlent ensemble, à part.
+
+**Étapes**
+
+1. Ouvrez [Mes finances](app:/money) et cochez les factures sans mois à payer. Elles relèvent d'une seule entreprise et d'une seule devise.
+2. Une barre indique combien vous en avez cochées et leur total. Choisissez **Payer** pour payer en ligne, ou **J’ai payé** si vous avez déjà payé autrement.
+3. La confirmation liste les factures et un seul total. Confirmez : un paiement en ligne s'ouvre, ou une seule déclaration est envoyée.
+
+**Bon à savoir**
+
+- Les factures sans mois et les factures mensuelles ne se règlent jamais ensemble : une fois un type coché, l'autre ne peut plus l'être, et une ligne le dit. Si l'entreprise refuse tout de même un mélange, vous en êtes informé et rien n'est débité.
+- Le montant est ce que les factures doivent encore. S'il a changé, actualisez et recommencez.
+- Si la réponse s'est perdue en route, choisissez à nouveau **Payer** : c'est le même paiement, retrouvé, jamais un second. Un paiement n'est affiché comme payé qu'une fois reçu par l'entreprise.
+- L'argent est comptabilisé le mois où il arrive. Ce qu'une facture ne prend pas reste votre crédit auprès de l'entreprise jusqu'à son affectation.
+- Une entreprise dont le service de paiement est trop ancien le dit avant tout envoi.
+
+**Voir aussi:** [Vos finances entre espaces](help:user.money.finances)
+
+### Vos activités en un coup d'œil
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous dirigez ou gérez une ou plusieurs activités et vous voulez voir, depuis Moi, ce que chacune doit encore recevoir et ce que chacune doit payer.
+
+**Étapes**
+
+1. Ouvrez [Mes finances](app:/money). Si vous pouvez lire les finances d'une activité, un sélecteur en haut propose **Personnel** et **Mes activités**.
+2. Choisissez **Mes activités**. Chaque activité a une carte avec un bloc par devise : **À encaisser**, **Déclaré, en attente de confirmation**, **Reçu, pas encore rapproché** et **En attente d'approbation**.
+3. Touchez un montant pour voir les factures qui le composent, **Afficher plus** s'il y en a davantage, et touchez une facture pour l'ouvrir dans son activité.
+4. Sous **À payer**, **Fournisseurs** et **Notes de frais dues aux membres** sont listés à part ; touchez l'un ou l'autre pour voir les obligations qui le composent.
+
+**Bon à savoir**
+
+- Les devises ne sont jamais additionnées, et rien n'est compensé avec ce que l'activité doit. Un remboursement dû aux clients (**Remboursements dus aux clients**) est une ligne à part.
+- Un montant à payer mis en attente fait partie de ce qui reste, il ne s'y ajoute pas.
+- Une activité qui n'a pas pu être lue le dit, avec **Réessayer** ; cela ne veut pas dire que rien n'est dû. Une activité dont vous ne pouvez pas lire les finances n'apparaît pas.
+- Être client d'une activité ne donne aucun accès à ses chiffres. Ouvrir une ligne vous amène seulement à l'activité : ce que vous pouvez y faire dépend de votre rôle.
+
+**Voir aussi:** [Vos finances dans tous vos espaces](help:user.money.finances)
+
 ### La facturation en un coup d'œil
 
 **Public:** Administrateur·rice facturation · Propriétaire
 
 Vous émettez et relancez les factures de tout l'espace et voulez savoir par où commencer.
 
-![](assets/help/images/user-money-invoicing.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
+
+*À recevoir*
 
 **Étapes**
 
@@ -3017,6 +4040,26 @@ Vous voulez qu'une pièce ou une table porte son propre nom et puisse être rés
 - Une pièce réservable en entier ne peut être réservée que si rien de ce qu'elle contient n'est réservé.
 
 **Voir aussi:** [Réserver un étage entier](help:user.space.editor.level-booking) · [Propriétés d'une place](help:user.space.editor.seat)
+
+### Louer un espace
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous louez un niveau, un bureau, une table ou une place de votre entreprise à une société qui n’est pas membre, pour un nombre d’heures, de demi-journées, de jours, de semaines, de mois ou d’années, ou pour un temps libre, et voulez le réserver et le facturer en une fois.
+
+**Étapes**
+
+1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
+2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
+
+**Bon à savoir**
+
+- Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
+- La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
 
 ### Configurer une place
 
@@ -3305,10 +4348,11 @@ Vous voulez dire jusqu'à quand à l'avance on peut réserver, quelle durée min
 **Étapes**
 
 1. Dans [Disponibilité](app:/availability), trouvez **Réservations simultanées par membre** et utilisez les boutons moins et plus.
-2. Sous **Limites de réservation**, réglez **Horizon de réservation**, **Durée minimale** et **Durée maximale**.
+2. Sous **Limites de réservation**, réglez **Horizon de réservation**, **Série la plus longue**, **Durée minimale** et **Durée maximale**.
 
 **Bon à savoir**
 
+- **Série la plus longue** est le nombre de jours après sa première réservation pendant lesquels une réservation récurrente peut durer (180 jours sauf si vous le changez). Une fin plus tardive est refusée.
 - **Réservations simultanées par membre** est le nombre de réservations qui se chevauchent qu'un membre peut détenir. 1 garde une seule place à la fois.
 - Une réservation se termine le jour où elle commence : une journée entière est donc le maximum.
 - Le minimum ne peut pas dépasser le maximum, sinon aucune réservation ne serait acceptée. L'écran vous avertit.
@@ -3379,11 +4423,16 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Bon à savoir**
 
-- La réservation de cours et de rendez-vous ne fait pas partie de cette version. Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
+- Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 - Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
 - Le coworking ne propose rien, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
+
+- **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique. C’est un type à part entière : **Service** reste inchangé.
+- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La vente au comptoir sera proposée quand elle existera ; les puces RFID sont offertes, jamais proposées.
+- Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
 
@@ -3476,6 +4525,360 @@ Vous voulez que vos factures et vos lettres s'impriment sur le papier qu'utilise
 
 **Voir aussi:** [Pays](help:user.workspace.settings.country)
 
+### Données de base
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les données de base sont les listes avec lesquelles votre entreprise est configurée et que ses sélecteurs lisent : les unités, les taux de TVA, les articles, les fournisseurs et le reste. **Données de base** montre chaque sorte en un seul endroit, par groupe. Chaque carte nomme la sorte, dit en une ligne ce qu’elle est et combien d’enregistrements elle contient, et ouvre l’écran qui la modifie.
+
+**Étapes**
+
+1. Dans [Espace](app:/workspace-settings), ouvrez **Données de base**, ou choisissez **Données de base** sous **Configurer l’espace** dans le menu.
+2. Tapez dans **Rechercher** pour ne garder que les cartes dont le nom correspond.
+3. Touchez une carte et modifiez ses enregistrements dans l’écran qu’elle ouvre.
+
+**Bon à savoir**
+
+- Vous ne voyez une carte que si vous pouvez ouvrir son écran : sa fonctionnalité est activée et vous détenez son autorisation.
+- Un nombre qui ne peut pas être lu le dit, avec **Réessayer** ; il n’est jamais affiché comme 0.
+
+#### Mesures et taxes
+
+**Unités de mesure** avec leurs conversions, et **Taux de TVA**. Les unités sont toujours là, que la fonctionnalité **Unités de mesure** soit activée ou non.
+
+#### Catalogue de vente
+
+**Articles**, **Groupes d’articles** et **Services** : ce que l’entreprise stocke et vend.
+
+#### Emplacements et stock
+
+**Emplacements**, où les marchandises sont rangées, et **Caisses** : les caisses du comptoir, chacune avec la disposition de ses touches, et **Appareils** : les terminaux de caisse, chacun relié par son code QR ou son code (voir [Appareils](help:user.workspace.settings.devices)).
+
+**Salles des séances** : voir [Salles des séances](help:user.sessions.rooms).
+
+#### Partenaires
+
+**Fournisseurs** et **Clients facturés**.
+
+#### Organisation
+
+**Sites** : les adresses de l’entreprise et les niveaux de chacune.
+
+**Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
+
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](app:/settings/number-sequences).
+
+**Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
+
+### Salles des séances
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez les salles où se donnent vos séances : leur type et le nombre de personnes que chacune accueille.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Salles des séances**.
+2. Touchez **Ajouter une salle**, donnez à la salle un nom, son **Type de salle** et sa **Capacité**, puis enregistrez.
+
+**Bon à savoir**
+
+- La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
+- Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners)
+
+### Intervenants
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Intervenants**.
+2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**.
+3. Ajoutez ses horaires et ses exceptions (ci-dessous), puis enregistrez.
+
+**Bon à savoir**
+
+- Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
+- La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
+- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
+
+#### Horaires et exceptions
+
+**Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
+
+#### Engagements
+
+Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne.
+
+**Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
+
+### Emploi du temps
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées pour les semaines à venir.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Emploi du temps**.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+
+**Bon à savoir**
+
+- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier, ou, un jour sans cours, au début de la journée de travail de l'entreprise (ses heures de travail). Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
+- Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
+- Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
+- Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
+- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
+- Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
+- Dans le **Planning de la semaine**, **Projets** à côté de **Intervenants** montre le travail de projet daté à la place des cours, une colonne par jour, chaque travail comme la ligne d'un cours ; un toucher ouvre son projet. Il est proposé à qui émet des factures depuis les Ventes.
+- Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
+- Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
+- Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
+- Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
+- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+
+### Cartes et abonnements
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de plusieurs séances, un essai, une séance unique ou un abonnement.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Cartes et abonnements**.
+2. Touchez **Ajouter un produit** et choisissez son type : **Carte**, **Essai**, **Séance unique** ou **Abonnement**.
+3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois).
+4. Indiquez son **Prix**, choisissez les **Catégories de services couvertes** (aucune : tous les services en séance) et, si la caisse le vend, l'article sous lequel il est **Vendu en caisse**. Enregistrez.
+
+**Bon à savoir**
+
+- La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
+- Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
+- Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
+- Deux produits actifs ne sont jamais vendus comme le même article de caisse.
+- Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.
+- Un produit n'est jamais supprimé : touchez **Retirer** pour ne plus le vendre, et **Rétablir** depuis la liste **Retirés**.
+
+**Voir aussi:** [Salles des séances](help:user.sessions.rooms)
+
+### Cours
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-class) · Léa réserve une des douze places. Comparez sa confirmation dans son espace personnel avec les onze places encore disponibles pour le studio.
+
+**Étapes**
+
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous.
+2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
+3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
+
+**Bon à savoir**
+
+- Quand une place se libère, la première personne en attente la prend. S'il faut d'abord payer, la place lui est réservée un moment : **Prendre la place** la réserve ; passé ce délai, elle va à la personne suivante.
+- Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
+- Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
+- **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
+- Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
+- Un cycle se réserve en entier : toutes ses séances, ou aucune.
+
+### Mes cartes et abonnements
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
+3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
+
+**Bon à savoir**
+
+- Ce que vous détenez garde les conditions de sa vente : un changement ultérieur du produit n'y change rien.
+- Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
+- Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
+- Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
+
+### Avis que je reçois
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce envoie les avis de séance, vous êtes averti dans votre compte et par notification pour les cours que vous réservez : la réservation confirmée, un rappel avant le début, une place gardée pour vous depuis la liste d’attente, un cours annulé.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Avis que je reçois**.
+2. Activez ou désactivez **Quand une réservation est confirmée** ou **Un rappel avant le début de la séance**. Chaque interrupteur est enregistré aussitôt.
+3. Touchez une entrée de votre compte pour ouvrir le cours dont elle parle.
+
+**Bon à savoir**
+
+- Une place gardée pour vous et un cours annulé sont toujours signalés : ils changent ce que vous avez à faire ou ce que vous avez payé.
+- Une notification ne dit jamais quel cours, quand ni où ; l’entrée de votre compte le dit.
+- Un rappel est vérifié à nouveau juste avant son envoi : un cours déplacé, annulé ou que vous avez annulé n’en envoie aucun, pas plus qu’un rappel désactivé après la réservation.
+- Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
+- Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
+
+### Prendre rendez-vous
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce propose des rendez-vous (un massage, un cours particulier), vous en prenez un sur un créneau libre d’un praticien : une prestation, un praticien ou n’importe qui, un jour et l’un des créneaux libres.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Prendre rendez-vous**.
+2. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, un praticien ou **N’importe qui**.
+3. Choisissez un **Jour**, puis l’un des **Créneaux libres**, et touchez **Réserver**.
+
+**Bon à savoir**
+
+- Les créneaux libres viennent des horaires du praticien, moins ce qui est déjà réservé, avec le temps que la prestation garde libre avant et après. Le commerce fixe ces temps et l’intervalle entre deux créneaux dans ses réglages (Rendez-vous : intervalle entre les créneaux, temps gardé libre avant, temps gardé libre après) ; une prestation peut fixer les siens sur sa fiche, sous **Temps du rendez-vous**.
+- Quand une prestation demande un acompte (une part de son prix, fixée par l’entreprise ou sur la fiche de la prestation sous **Temps du rendez-vous**), la réservation garde le créneau et émet la facture d’acompte. Le créneau est gardé pendant la durée fixée par l’entreprise (30 minutes sauf réglage contraire) et cette durée se termine avant la fin de l’annulation gratuite. Payez la facture depuis vos finances : **Payer** sur la confirmation les ouvre. Payé en entier à temps, le rendez-vous est confirmé.
+- S’il n’est pas payé à la fin de cette durée, le créneau redevient libre et la facture d’acompte est annulée par un avoir : vous ne devez rien. L’argent qui arrive malgré tout reste votre crédit auprès de l’entreprise, qui indique s’il a été remboursé ou gardé en crédit ; le rendez-vous ne revient pas.
+- Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée et sa fiche dit pourquoi. Un créneau trop proche de la fin de son annulation gratuite n’est pas gardé pour un acompte, et vous avez au plus autant d’acomptes impayés que l’entreprise le permet (Rendez-vous : acomptes impayés qu’une personne peut avoir, un sauf réglage contraire).
+- Pour l’entreprise : un acompte payé après la fin de sa réservation apparaît en haut de **Paiements à rapprocher**, où la personne qui gère la facturation le marque **Remboursé** ou **Gardé en crédit**.
+- Quand une salle est aussi un espace que les membres réservent (un bureau, une table), un créneau n’y est proposé que si personne n’a réservé cet espace, le niveau où il se trouve ou une place à l’intérieur, à ce moment-là. Une autre salle libre du même type propose toujours le créneau.
+- **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
+- Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.
+- Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.
+- Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne ; vous l’annulez là, selon les règles du commerce.
+
+### Liste d'appel
+
+**Public:** Administrateur·rice · Propriétaire
+
+Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-les à leur arrivée.
+
+**Étapes**
+
+1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose pas **Les miennes**. Les flèches passent à un autre jour.
+2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
+3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
+
+**Bon à savoir**
+
+- Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
+- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente.
+- À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
+- Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
+- Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
+- Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
+
+### Registres de confidentialité
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une entreprise peut tenir ses registres de confidentialité : ses **Politiques de conservation**, combien de temps elle conserve ce que chacune couvre et sur quelle base, et ses **Stockages de données**, où elle conserve des données personnelles, dans quel but et selon quelle politique. Un avis de confidentialité et un gel de conservation désignent alors une politique au lieu de la décrire en mots. Une entreprise qui n’en tient pas écrit sa conservation en mots, comme avant. La fonction **Registres de confidentialité** l’active.
+
+**Étapes**
+
+1. Ouvrez **Données de base**, puis **Politiques de conservation**, et touchez **Ajouter une politique**. Indiquez un nom, la **Durée en mois** (vide quand la base fixe la durée, comme celle d’un contrat) et la **Base légale ou motif**, puis enregistrez.
+2. Ouvrez **Stockages de données** et touchez **Ajouter un stockage de données**. Indiquez un nom et la **Finalité du traitement**, choisissez sa **Politique de conservation**, et enregistrez.
+3. Touchez **Retirer** sur un registre qui ne sert plus ; **Registres retirés** le liste, avec **Rétablir**.
+4. Quand vous posez un gel de conservation, choisissez la **Politique de conservation** qu’il suit à côté de son motif.
+
+**Bon à savoir**
+
+- Un avis de confidentialité qui désigne une politique affiche sa durée et sa base depuis le registre. Une politique retirée plus tard reste sur les avis, stockages et gels qui la désignent ; un nouveau ne désigne qu’une politique active.
+- Deux registres actifs d’un même type ne peuvent pas partager un nom. Un registre n’est jamais supprimé, seulement retiré.
+- Une durée est un nombre entier de mois de 1 à 1200.
+
+### Unités de mesure
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vos articles, devis et factures sont mesurés dans des unités, et certaines se convertissent en d’autres : 1 km vaut 1000 m. Chaque entreprise commence avec les unités usuelles (pièce, g, kg, ml, cl, l, mm, cm, m, km, m², min, h) ; vous ajoutez les vôtres, par exemple un touret de câble de 50 m.
+
+<!-- image: user-workspace-settings--units -->
+
+**Étapes**
+
+1. Dans [Unités de mesure](app:/settings/units), atteint depuis **Données de base**, touchez **Nouvelle unité**.
+2. Renseignez **Code de l’unité** (il ne pourra plus changer), **Votre nom pour l’unité**, **Elle mesure** et **Une unité vaut** dans l’unité de base de ce qu’elle mesure : 1000 pour un km compté en m, 0,001 pour un mm.
+3. Si vous le souhaitez, renseignez **Code UN/ECE (pour les factures électroniques)**, que portent les factures électroniques (KMT pour un km).
+4. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- Une unité de base garde sa dimension et son facteur ; vous pouvez lui donner votre propre nom.
+- Une unité utilisée (un article compté avec elle, un mouvement de stock, un devis ou une ligne de facture) garde pour toujours sa dimension et son facteur : une correction est une nouvelle unité. Une unité que personne n’utilise peut être archivée (**Archiver**) puis affichée de nouveau (**Afficher de nouveau**).
+- Une conversion est exacte : 2,5 km font 2500 m. Deux sortes d’unités ne se convertissent jamais, et un résultat que six décimales ne peuvent pas contenir est refusé, jamais arrondi.
+- Seuls le propriétaire et les administrateurs autorisés à modifier les réglages de l’espace tiennent les unités.
+- Les unités sont toujours là. La fonctionnalité **Unités de mesure** sous **Fonctionnalités** décide si les devis et les factures proposent vos propres unités et si les sélecteurs d’un article proposent toutes les unités ; tant qu’elle est désactivée, ils ne proposent que les unités habituelles.
+
+**Voir aussi:** [Papier des documents](help:user.workspace.settings.paper)
+
+### Appareils
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reliez à votre entreprise depuis **Appareils** : l'application lit le code QR du terminal, indique de quel terminal il s'agit et vous donne le code qui le relie à une caisse. Le terminal attend ensuite votre approbation.
+
+**Étapes**
+
+1. Activez **Terminaux de caisse** sous **Fonctionnalités** (il demande **Sessions de caisse et clôture de journée** et reste désactivé tant que vous ne le demandez pas).
+2. Sur le terminal, maintenez le bouton **BOOT** 3 secondes : il affiche son code QR et son code, par exemple 3DNGP-UN9CG. Un terminal pas encore configuré les affiche de lui-même.
+3. Dans [Appareils](app:/settings/devices), présentez le code QR à la caméra. Comparez le terminal et son **Empreinte** avec l'écran du terminal.
+4. Choisissez la **Caisse** que sert le terminal et touchez **Obtenir un code de connexion**. Le code vaut une seule fois, pour ce terminal seulement, pendant les minutes que donnent vos paramètres (5 par défaut).
+5. Quand le terminal a utilisé le code, il apparaît dans la liste comme **En attente de votre approbation**. Touchez **Approuver**, vérifiez que l'écran du terminal affiche l'empreinte indiquée par l'application, puis confirmez : le terminal est **Connecté**.
+
+**Bon à savoir**
+
+- Seul le propriétaire de l'entreprise obtient un code, approuve ou retire un terminal. Quiconque peut ouvrir les paramètres voit la liste.
+- **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
+- Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
+- Un terminal sans Wi-Fi (pour l'instant l'Elecrow CrowPanel Advance 10.1) joint l'entreprise par l'appareil auquel il est branché. Branchez-le sur un ordinateur, un téléphone ou une tablette où DesKilo est ouvert et, sur cet appareil, touchez **Connecter par cet appareil** sous **Terminaux sur cet appareil** ; reliez-le ensuite avec son code QR comme tout terminal, tant que cet appareil reste allumé.
+- Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
+- Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
+- **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
+- Un terminal affiche au plus 6 pages de la disposition de sa caisse, et 24 touches par page. Quand la disposition publiée est plus grande, la fiche du terminal dans **Appareils** le dit, et le terminal garde la disposition qu'il avait.
+- **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
+- **Étiquette de prix**. Sur la carte d'un terminal connecté, **Usage** en fait une **Caisse** ou une **Étiquette de prix**. Une étiquette affiche un article, choisi sous **Article affiché** parmi les articles que l'entreprise vend : son nom et son prix, relus chaque minute. Elle ne vend rien et ne demande aucun caissier. Un terminal qui garde un paiement reste une caisse jusqu'à ce que ce paiement soit réglé. Un article qui n'est plus vendu laisse l'étiquette vide ; quand le terminal n'atteint pas le serveur, il garde le dernier prix et dit depuis quand.
+- **Afficheur de place**. **Usage** peut aussi faire d'un terminal connecté l'**Afficheur de place** d'une place de votre plan, choisie sous **Place affichée** : un siège, un bureau, une salle ou un niveau. Le terminal affiche le nom de la place, libre ou occupée avec l'horaire de la réservation, et la prochaine réservation du jour ; une réservation du bureau, de la salle ou du niveau qui contient la place compte aussi. Il n'affiche jamais qui a réservé. Il affiche le code de la place : qui le scanne avec l'app Deskilo s'enregistre ou réserve sur place, en son propre nom. Quand le terminal n'atteint pas le serveur, il garde ce qu'il affichait et dit depuis combien de temps ; il n'affiche jamais une place libre qu'il n'a pas pu lire.
+- **Borne**. **Usage** peut faire d'un terminal connecté la **Borne** d'un niveau, choisi sous **Niveau affiché** : un écran mural à l'entrée qui montre chaque place de ce niveau (les salles et bureaux réservés en entier, puis les places) libre ou occupée avec l'heure de la réservation, et la prochaine réservation du jour. Elle ne montre jamais qui a réservé. Un appui sur une place ouvre son code : qui le scanne avec l'app Deskilo s'y enregistre ou réserve, en son nom ; la carte se ferme d'elle-même après une minute. Un niveau qui a plus de places que la borne n'en montre le dit. Quand le terminal n'atteint pas le serveur, il garde ce qu'il montrait et dit depuis quand ; il ne montre jamais libre une place qu'il n'a pas pu lire. Un terminal réglé pour suivre l'app (la carte de 10,1 pouces) passe ici de **Caisse** à **Borne**, sans nouvelle installation.
+- **Une carte sans écran tactile** (la petite carte) se connecte d'elle-même. Une fois réglée pour son réseau, elle affiche son QR code d'elle-même : scannez-le, choisissez la caisse et touchez **Connecter**. En quelques secondes, elle apparaît **En attente de votre approbation** : approuvez-la, puis choisissez sous **Usage** si elle est une **Étiquette de prix** ou un **Afficheur de place**, et la carte l'affiche. Son QR code change à chaque affichage et toutes les quelques minutes pendant qu'il est affiché : seul le QR code affiché maintenant la connecte.
+- Un terminal qui garde un paiement qu'il n'a pas pu confirmer le dit sur sa fiche : le montant, le ticket et depuis quand. **Retirer** le retire quand même, une fois que vous avez confirmé après avoir lu quel ticket vérifier à la caisse ; un code qui le relierait à une autre caisse attend que ce paiement soit réglé.
+- La fiche de chaque terminal indique son micrologiciel et **Dernier contact** avec la date et l'heure où le serveur l'a entendu pour la dernière fois, ou **Aucun contact pour l'instant**. C'est une heure, pas le signe que le terminal est allumé : lisez-la en regardant l'horloge.
+- Un code ne contient jamais 0, O, 1, I ni L. Un caractère faux, ou deux inversés, est refusé aussitôt, en clair sous le champ ; majuscules, espaces et tirets ne comptent pas.
+
+### Installer sur un terminal
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'ordinateur sur lequel il est branché : l'application écrit le micrologiciel et les réglages du terminal par le câble USB, sans autre programme.
+
+**Étapes**
+
+1. Branchez le terminal sur cet appareil avec un câble USB qui transmet les données. Il apparaît sous **Terminaux sur cet appareil** dans [Appareils](app:/settings/devices).
+2. Touchez **Installer sur un terminal** à côté de son port.
+3. Touchez **Choisir les fichiers du paquet** et choisissez install.json et les images qu'il nomme, tels que la compilation du micrologiciel les emballe pour votre terminal.
+4. Vérifiez le **Modèle de terminal**, tel qu'imprimé sur le terminal. Choisissez son **Usage** et la **Langue de son écran**.
+5. Saisissez jusqu'à trois réseaux Wi-Fi et leurs mots de passe, dans l'ordre où le terminal les essaie.
+6. Touchez **Installer**. L'application montre chaque étape : le terminal en mode téléchargement, le paquet vérifié, l'écriture, le redémarrage.
+
+**Bon à savoir**
+
+- Le terminal joindra l'installation à laquelle cette application est connectée, avec sa clé publique : rien d'autre n'est à saisir.
+- Un paquet construit pour un autre modèle de terminal ou une autre puce est refusé avant toute écriture. De même pour une image qui ne correspond pas à ce qu'annonce le paquet.
+- Chaque image est relue par le terminal après son écriture. Si l'une ne se relit pas à l'identique, le terminal n'est pas redémarré dessus : réessayez.
+- Ce que le terminal contenait est remplacé, y compris ses réseaux Wi-Fi. Connectez-le ensuite avec son code QR, comme ci-dessus.
+
 ### Organisation
 
 **Public:** Propriétaire
@@ -3504,6 +4907,28 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 - Seul un propriétaire de l'entreprise et de la tête peut modifier l'organisation.
 
 **Voir aussi:** [Pays](help:user.workspace.settings.country)
+
+### Mes entreprises
+
+**Public:** Propriétaire · Administrateur·rice
+
+Vous gérez deux entreprises ou plus et voulez voir d'un coup d'œil où en est chacune aujourd'hui. L'application s'ouvre sur **Mes entreprises**.
+
+**Étapes**
+
+1. Ouvrez l'application : une personne qui gère deux entreprises ou plus arrive sur **Mes entreprises**, une carte par entreprise.
+2. Chaque carte montre les réservations du jour (et les séances), les décisions qui vous attendent et les factures à encaisser, avec celles en retard et leur montant dans la devise de l'entreprise.
+3. Touchez une carte pour ouvrir cette entreprise ; touchez les décisions pour les ouvrir, ou la ligne en retard pour ouvrir ses factures.
+
+**Bon à savoir**
+
+- Les montants de devises différentes ne sont jamais additionnés. Les entreprises d'une même devise ont leur propre total, qui dit quand l'une d'elles n'a pas donné de chiffre.
+- Une entreprise dont vous ne pouvez pas lire les chiffres le dit, et une entreprise qui n'a pas répondu garde son **Réessayer**. Les autres cartes s'affichent quand même.
+- Aujourd'hui est le jour de chaque entreprise, dans son fuseau horaire.
+- Activez **Ouvrir sur la dernière entreprise utilisée** pour ouvrir dans la dernière entreprise utilisée, comme avant. Ce choix est gardé sur cet appareil.
+- Une personne qui n'a qu'une entreprise continue de s'ouvrir dedans. Le propriétaire peut désactiver la page avec la fonctionnalité **Synthèse de mes entreprises**.
+
+**Voir aussi:** [Organisation](help:user.workspace.settings.organisation)
 
 ### Adresse d'en-tête
 
@@ -3609,7 +5034,8 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 - Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce que vous remplacez.
 - **Réinitialiser** supprime votre mot au lieu de copier celui du produit. Le terme suit alors le produit quand son vocabulaire change.
-- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**.
+- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**, et **Séances** quand votre activité propose des séances.
+- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité. Sous chaque mot, **Mot de votre genre d’activité** signale le mot de votre type d'activité et **Mot du produit** celui du produit.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 
@@ -3705,6 +5131,8 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 Vous voulez que les personnes extérieures à votre espace le trouvent et voient ce qu'il propose.
 
+Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que vous pouvez confirmer. Une case non cochée ne publie aucune information sur ce point ; elle ne signifie pas que l’entreprise est inaccessible. Les **Horaires d’ouverture** suivent les jours, les heures et le fuseau configurés pour une entreprise avec des places réservables. Utilisez **Modifier les disponibilités** pour les changer. Tant que ces horaires ne sont pas configurés, la page indique **Non publié**. Une entreprise sans places réservables peut rédiger une note sur ses horaires habituels dans son propre fuseau. Il ne s’agit ni d’une disponibilité en temps réel ni d’une liste de fermetures. Modifier un autre champ conserve ces faits ; décocher un choix le retire de la liste publiée.
+
 ![](assets/help/images/user-workspace-settings-public-page.fr.b8fa17aa9.jpg)
 
 **Étapes**
@@ -3727,6 +5155,8 @@ Vous voulez que les personnes extérieures à votre espace le trouvent et voient
 **Public:** Propriétaire · Copropriétaire
 
 Vous voulez décider des permissions que détient chaque rôle. **Rôles** montre une carte par rôle, avec une coche pour chaque permission détenue.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-access) · Sam peut donner un cours sans accéder aux comptes du studio. Comparez ce rôle avec son espace de travail indépendant.
 
 ![](assets/help/images/user-roles-matrix.fr.b8fa17aa9.jpg)
 
@@ -3835,7 +5265,7 @@ Vous voulez que les membres pointent en approchant une carte, sans téléphone.
 - Le gestionnaire de badges permet aussi d'émettre un **Nouveau badge**, d'en **Révoquer** un et de l'**Enregistrer en PDF** pour l'imprimer. Un badge révoqué peut être supprimé définitivement.
 - **Me connecte** est désactivé par défaut : un badge qui vous pointe ne vous connecte pas tant que le membre ne le choisit pas.
 - Chaque membre peut aussi créer son propre badge dans ses réglages personnels.
-- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles. Le questionnaire conserve le plafond choisi comme réponse à saisir dans l’application.
+- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles.
 - Lorsque vous gérez les badges d’un membre, un avis demande de renouveler le PIN si sa longueur enregistrée est inférieure au minimum actuel ou inconnue parce qu’il a été créé avant le suivi de longueur. Les anciens PIN restent utilisables jusqu’à leur modification par leur propriétaire ; le gestionnaire ne révèle ni le PIN ni son empreinte.
 
 **Voir aussi:** [Une tablette murale pour le pointage](help:user.kiosk.mode)
@@ -4175,6 +5605,7 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
+- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
 
@@ -4393,9 +5824,9 @@ Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque pa
 **Étapes**
 
 1. Ouvrez [Facturation](app:/billing) depuis le menu.
-2. Sous **Paliers tarifaires**, réglez **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** sur chaque ligne.
-3. Touchez **Ajouter un palier** pour scinder le dernier palier, ou l'icône moins pour en retirer un.
-4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré dès que vous le choisissez.
+2. Sous **Paliers tarifaires**, le tableau montre la plage, l'abonnement mensuel et le dépassement de chaque palier. Touchez un palier pour régler **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** à côté du tableau, puis touchez **Appliquer**.
+3. Touchez **Ajouter un palier** pour scinder le dernier palier. Pour retirer un palier, ouvrez-le et touchez **Supprimer le palier**.
+4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page.
 5. Touchez **Enregistrer** pour enregistrer les paliers.
 
 **Bon à savoir**
@@ -4429,14 +5860,14 @@ Vous voulez choisir les pourcentages que vous proposez quand vous donnez une for
 **Étapes**
 
 1. Dans [Facturation](app:/billing), repérez **Niveaux d'abonnement**.
-2. Touchez une valeur prédéfinie (25 %, 50 %, 75 %, 100 %) pour l'activer ou la désactiver.
-3. Pour ajouter la vôtre, saisissez un nombre dans **Niveau (1–100)** et touchez **Ajouter un niveau**.
+2. Le tableau liste les niveaux proposés (25 %, 50 %, 75 %, 100 %) et les vôtres. Touchez un niveau proposé pour l'offrir ou non, puis touchez **Appliquer**.
+3. Pour ajouter le vôtre, touchez **Ajouter un niveau**, saisissez un nombre dans **Niveau (1–100)** et touchez à nouveau **Ajouter un niveau**.
 4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Les niveaux que vous retenez sont ceux proposés dans l'[Abonnement](help:user.members.subscription) d'un membre.
-- Retirez un niveau que vous avez ajouté avec la croix de sa pastille.
+- Pour retirer un niveau que vous avez ajouté, ouvrez-le et touchez **Retirer le niveau**.
 
 **Voir aussi:** [Paliers tarifaires](help:user.money.billing.fee-bands)
 
@@ -4458,7 +5889,7 @@ Vous voulez vendre des blocs de jours aux membres qui épuisent leur quota.
 
 **Étapes**
 
-1. Dans [Facturation](app:/billing), repérez **Forfaits de jours**. Chaque ligne affiche les jours, le prix et un interrupteur.
+1. Dans [Facturation](app:/billing), repérez **Forfaits de jours**. Le tableau montre les jours, le prix et le taux de TVA de chaque forfait, et un interrupteur. Touchez un forfait pour le corriger à côté du tableau.
 2. Désactivez un forfait pour arrêter de le vendre, ou activez-le pour le vendre à nouveau.
 3. Pour créer un forfait, suivez [Nouveau forfait](help:user.money.billing.package-new).
 
@@ -4479,14 +5910,14 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 
 **Étapes**
 
-1. Dans [Facturation](app:/billing), sous **Nouveau forfait**, saisissez le nom, les jours et le prix.
+1. Dans [Facturation](app:/billing), sous **Forfaits de jours**, touchez **Ajouter un forfait**. Saisissez le nom, les jours et le prix.
 2. Choisissez son **Taux de TVA**.
-3. Touchez **Ajouter un forfait**.
+3. Touchez **Ajouter un forfait** pour l'ajouter.
 
 **Bon à savoir**
 
 - Le forfait est en vente dès qu'il apparaît, activé.
-- Lorsque la fonctionnalité des carnets est activée, un éditeur **Carnets** se trouve en dessous.
+- Lorsque la fonctionnalité des carnets est activée, un tableau **Carnets** se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.
 
 **Voir aussi:** [Forfaits de jours](help:user.money.billing.packages)
 
@@ -4543,6 +5974,8 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page.
+- **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
+- **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
 **Voir aussi:** [Accessoires](help:user.money.accessories) · [La page du membre](help:user.members.page)
 
@@ -4561,6 +5994,14 @@ Où la TVA de ce service est due. **Rattaché aux locaux**, la valeur par défau
 #### Actif
 
 Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encore être vendu. Désactivez-le pour ce qui est arrêté ; la liste le grise et écrit **Inactif**.
+
+#### Proposée en séance
+
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+
+#### Promotion
+
+Avec la fonction **Prix promotionnels** active, une prestation ou un article peut porter un **Prix promotionnel**, avec un **Premier jour** et un **Dernier jour**, tous deux facultatifs : vide, il n’y a pas de limite de ce côté. Tant que la date de votre entreprise est entre les deux, la caisse facture le prix promotionnel, une ligne de devis ou de facture choisie dans le catalogue le prend, et une étiquette de prix l’affiche avec le prix normal au-dessus, barré. Une remise à la caisse se calcule sur le prix promotionnel. Le prix promotionnel est supérieur à zéro et inférieur au prix normal, et le dernier jour tombe le premier jour ou après ; un prix normal abaissé en dessous est refusé. Un ticket ou une facture garde le prix facturé : une correction rembourse ce prix, la promotion terminée ou non. Videz le prix promotionnel pour mettre fin à une promotion.
 
 ### Accessoires
 
@@ -4750,11 +6191,13 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 1. Ouvrez [Espace de coworking](app:/workspace-settings) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
-3. Touchez **Enregistrer** en bas.
+3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
 **Bon à savoir**
 
-- L'écran n'affiche que les champs dont votre régime de TVA a besoin. Changez de régime et le formulaire suit.
+- L'écran n'affiche que les champs dont votre régime de TVA a besoin : le motif d'absence de TVA n'est demandé que si vous n'en facturez pas. Changez de régime et le formulaire suit.
+- Les pénalités de retard, l'indemnité forfaitaire de recouvrement et l'escompte apparaissent là où la loi de votre pays les exige sur la facture d'un client professionnel (la France, par exemple).
+- Un champ que votre régime ou votre pays n'utilise pas reste visible tant qu'il contient une valeur : rien d'enregistré n'est jamais masqué.
 - Les factures déjà émises gardent l'identité avec laquelle elles ont été signées. Un changement s'applique aux suivantes.
 - Seuls les propriétaires peuvent ouvrir cet écran.
 
@@ -4814,12 +6257,16 @@ Vos factures indiquent la forme juridique de votre entreprise et, le cas échéa
 **Étapes**
 
 1. Dans **Mentions de facturation**, touchez **Forme juridique et capital**.
-2. Saisissez la ligne telle qu'elle doit s'imprimer, par exemple « SARL au capital de 7 500 € » (une association écrira peut-être « Association loi 1901 »).
-3. Touchez **Enregistrer**.
+2. Sous **Forme juridique**, choisissez la forme de votre entreprise dans la liste de votre pays, par exemple SARL ou SAS.
+3. Si la forme a un capital social, saisissez-le sous **Capital social**. La ligne en dessous montre la mention telle que les factures l'impriment, par exemple « SARL au capital de 7 500 € ».
+4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Le texte est imprimé tel que vous le saisissez, jusqu'à 300 caractères. Vérifiez avec votre comptable la formulation exacte exigée pour votre forme juridique.
+- Si votre forme n'est pas dans la liste, choisissez **Autre : garder mon texte** et saisissez la ligne telle qu'elle doit s'imprimer, jusqu'à 300 caractères (une association écrira peut-être « Association loi 1901 »).
+- Dans un pays sans liste, vous saisissez la ligne vous-même.
+- Si vous aviez saisi la ligne avant que la liste existe et qu'elle se lit comme une forme de la liste, l'écran propose cette entrée ; touchez **L'utiliser** pour la reprendre, ou gardez votre texte.
+- Vérifiez avec votre comptable la formulation exacte exigée pour votre forme juridique.
 
 **Voir aussi:** [Registre du commerce](help:user.money.legal.registration)
 
@@ -5221,7 +6668,7 @@ Un groupe dit de quel type de taux il s'agit, pour que la facture le range dans 
 
 1. Ouvrez [TVA](app:/vat).
 2. Sur chaque taux, lorsque la fonctionnalité **Groupes de TVA** est activée, choisissez un **Groupe** : **Normal**, **Intermédiaire**, **Réduit**, **Super-réduit**, **Taux zéro**, **Exonéré**, **Non assujetti**, **Consigne (hors TVA)** ou **Produit à accises**.
-3. Pour un groupe exonéré ou non assujetti, renseignez la **Mention d'exonération** qui apparaît.
+3. Pour un groupe exonéré ou non assujetti, choisissez la **Mention d'exonération** qui apparaît : l'article de la directive TVA qui l'exonère, ou **Non soumis à la TVA**. La facture en imprime la formule légale dans la langue de vos documents ; une mention saisie avant la liste reste affichée tant que vous n'en choisissez pas une.
 4. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -5265,8 +6712,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 1. Ouvrez [TVA](app:/vat) et vérifiez que le taux est enregistré.
 2. Touchez le bouton **Changement par la loi** sur le taux.
-3. Saisissez **Nouveau taux %** et la **Date d'effet (AAAA-MM-JJ)**.
-4. Touchez **Enregistrer** dans la boîte de dialogue, puis **Enregistrer** sur l'écran.
+3. Saisissez **Nouveau taux %** et la **Date d'effet**, écrite comme vous écrivez les dates ou choisie dans le calendrier. Un jour qui ne suit pas le début du taux actuel est signalé sous le champ ; rien de ce que vous avez saisi n'est perdu.
+4. Touchez **Enregistrer** dans le panneau (une feuille sur un téléphone), puis **Enregistrer** sur l'écran.
 
 **Bon à savoir**
 
@@ -5279,7 +6726,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 **Public:** Propriétaire
 
-Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable.
+Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
 ![](assets/help/images/user-money-vat-declaration.fr.b8fa17aa9.jpg)
 
@@ -5588,7 +7035,9 @@ Vos membres lisent leurs documents dans leur propre langue.
 
 Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire et les factures de chaque client.
 
-![](assets/help/images/user-invoicing-hub.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
+
+*À faire*
 
 **Étapes**
 
@@ -5613,7 +7062,9 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 Le mois qui vient de s'achever a des clients encore à facturer, et vous les facturez en une fois.
 
-<!-- image: user-invoicing-month -->
+![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
+
+*À compléter*
 
 **Étapes**
 
@@ -5657,13 +7108,40 @@ Vous facturez un membre pour un mois.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
 
+### Classer un projet dans une catégorie de services
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous classez un projet client dans l'une de vos catégories de services, pour que projets et services soient regroupés de la même façon.
+
+**Étapes**
+
+1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
+2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
+3. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
+- Une catégorie retirée n'est pas proposée pour un nouveau projet.
+- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
+- Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
+- Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
+- Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+- Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
+- Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
+
+**Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
+
 ### Suivre une facture
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seule chose à faire maintenant.
 
-![](assets/help/images/user-invoicing-open.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
+
+*Ce qui s’est passé*
 
 **Étapes**
 
@@ -5688,7 +7166,9 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
-<!-- image: user-invoicing-reminders -->
+![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
+
+*Relances à partager*
 
 **Étapes**
 
@@ -5712,7 +7192,13 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
 Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
 
-<!-- image: user-invoicing-payments -->
+![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
+
+*Paiements à rapprocher*
+
+![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
+
+*Affecter aux factures*
 
 **Étapes**
 
@@ -5736,7 +7222,9 @@ Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
 
 L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'il a été remboursé.
 
-<!-- image: user-invoicing-refunds -->
+![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+
+*L’entreprise doit ce remboursement*
 
 **Étapes**
 
@@ -5757,7 +7245,13 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lui envoyer.
 
-<!-- image: user-invoicing-customer -->
+![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
+
+*Doit*
+
+![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
+
+*Historique*
 
 **Étapes**
 
@@ -5897,7 +7391,7 @@ Toutes les factures dans une seule liste triable.
 
 1. Ouvrez [Registre des factures](app:/invoice-register).
 2. Choisissez l'**Année** ou **Toutes les années**.
-3. Triez par **Date**, **Nom** ou **Montant** ; le total est en bas.
+3. Triez par **Numéro**, **Date**, **Nom** ou **Montant** ; le total est en bas.
 
 **Bon à savoir**
 
@@ -5972,6 +7466,48 @@ Vous tenez vos registres de TVA dans un autre système comptable, et vous devez 
 
 **Voir aussi:** [Exports comptables](help:user.invoicing.accounting-export) · [Où les registres sont conservés](help:user.invoicing.records-location)
 
+### Relier vos éléments au système comptable
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous remettez des documents à Pennylane ou à Business Central, et l'autre système doit savoir quel compte, quel code de taxe et quel client représente chacun de vos éléments.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](app:/money/accounting), touchez **Systèmes comptables**, puis les correspondances de la connexion.
+2. Touchez **Ajouter une correspondance** et choisissez **Ce qui est mis en correspondance** : un compte, un code de TVA, un client ou un article.
+3. Choisissez l'élément dans votre propre comptabilité : le **Rôle dans la comptabilité** de votre plan comptable, le **Taux de TVA**, ou le **Membre, site ou fournisseur**.
+4. Indiquez le **Code dans le système** (ou son identifiant) que l'autre système utilise, puis enregistrez.
+
+**Bon à savoir**
+
+- Vous ne saisissez jamais de clé. L'application la déduit de l'élément choisi : un élément renommé garde sa correspondance.
+- Un taux de TVA garde sa correspondance quand son pourcentage change ; un document est remis avec le code du taux en vigueur à sa date.
+- Un rôle n'est proposé que si votre plan comptable a un compte derrière lui.
+- Une correspondance dont l'élément a été désactivé, supprimé ou jamais retrouvé est listée avec **Retiré — à relier de nouveau**, **Disparu — à relier de nouveau** ou **Non relié à un élément — choisissez-en un**. Elle reste lue lors des remises ; ouvrez-la et choisissez un élément pour la relier de nouveau.
+
+**Voir aussi:** [Transferts : le lien numérique vers votre système comptable](help:user.invoicing.transfers)
+
+### Le plan comptable
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture.
+
+**Étapes**
+
+1. Ouvrez [Plan comptable](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou depuis sa carte de la page **Données de base**. Avec plusieurs sites, choisissez le site dans la barre.
+2. Un site sans comptes propose **Partir du plan proposé** : lisez les comptes et le type d’écriture proposé pour chacun, puis touchez **Ajouter ces comptes**.
+3. Touchez **Ajouter un compte**, ou un compte pour le modifier. Le numéro est à côté du type ; chaque problème est indiqué sous son champ.
+4. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour à partir duquel il vaut (aujourd’hui sauf si vous le changez), puis enregistrez.
+
+**Bon à savoir**
+
+- Clients, Produits et Banque sont marqués **Obligatoire** : un livre local ne peut pas démarrer sans eux.
+- Dès qu’un type d’écriture passe par un compte, son numéro, son type et ses écritures restent tels quels. Ajoutez plutôt un nouveau compte et redirigez-y le type d’écriture. Un compte qu’aucun type d’écriture n’utilise peut être supprimé.
+- Une modification vaut à partir de son jour et ne réécrit rien de ce qui a été comptabilisé avant ; les versions précédentes sont listées dans la modification.
+- Si l’ajout du plan proposé s’est arrêté en route, la page propose de le terminer et n’ajoute que ce qui manque.
+
 ### Où les registres sont conservés
 
 **Public:** Propriétaire · Administrateur·rice facturation · Opérateur·rice
@@ -6026,6 +7562,8 @@ Vous regardez comment l'espace se porte.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
+**Analyses affichées** choisit les analyses que la page montre et leur ordre : cochez celles que vous voulez et faites glisser la poignée d’une ligne pour la déplacer (les flèches à côté font de même au clavier). Votre choix est mémorisé pour vous dans cet espace, sur tout appareil, et s’ouvre de nouveau la fois suivante ; une adresse qui nomme des analyses, ou une vue que vous ouvrez, l’emporte pour cette visite. **Retour au standard** l’efface.
+
 **Bon à savoir**
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
@@ -6065,8 +7603,8 @@ Ce qui entoure le travail de tous les jours : le côté test d'un espace et le c
 
 Dans ce chapitre :
 - [Un espace a deux côtés](help:user.advanced.environments) · [Entrer d'un côté](help:user.advanced.enter-environment) · [Un espace de test](help:user.advanced.test-space) · [Qui peut déployer](help:user.advanced.deploy-permissions) · [Déployer entre les côtés](help:user.advanced.deploy) · [Situation de l'espace et archive de l'exercice](help:user.advanced.status-archive)
-- [Votre propre serveur](help:user.advanced.own-server)
-- [Les assistants](help:user.advanced.assistants) · [Connecter un assistant](help:user.advanced.assistants-connect) · [Les autorisations](help:user.advanced.assistants-approve) · [Ce que les assistants peuvent faire](help:user.advanced.assistants-policy)
+- [Votre propre serveur](help:user.advanced.own-server) · [Quand une installation exige une application plus récente](help:user.advanced.app-floor) · [Publier une nouvelle version](help:user.advanced.releases)
+- [Les assistants](help:user.advanced.assistants) · [Connecter un assistant](help:user.advanced.assistants-connect) · [Les autorisations](help:user.advanced.assistants-approve) · [Ce que les assistants peuvent faire](help:user.advanced.assistants-policy) · [Rapports d'erreur](help:user.advanced.error-reports)
 - [L'enregistreur de tâches](help:user.advanced.recorder) · [Enregistrer une tâche](help:user.advanced.recorder-record) · [Relire un enregistrement](help:user.advanced.recorder-review) · [Créer un guide](help:user.advanced.guide-make) · [Suivre un guide](help:user.advanced.guide-play) · [Le menu rond](help:user.advanced.guide-circle) · [Modifier un guide](help:user.advanced.guide-edit) · [Confidentialité des enregistrements](help:user.advanced.recorder-privacy)
 - [L'espace de démonstration](help:user.advanced.demo) · [Mode tournage](help:user.advanced.filming)
 - [Les plateformes](help:user.advanced.platforms) · [Détails pour l'assistance](help:user.advanced.support) · [Quand quelque chose ne fonctionne pas](help:user.advanced.troubleshooting)
@@ -6220,6 +7758,75 @@ Vous voulez les données de votre communauté sur un serveur que vous maîtrisez
 
 **Voir aussi:** [Votre propre serveur](help:user.backend.server)
 
+### Quand une installation exige une application plus récente
+
+**Public:** Opérateur·rice · Propriétaire
+
+Une installation peut indiquer que seule une application plus récente peut l'utiliser. Vous voulez savoir quand c'est justifié et ce que verront vos testeurs et vos membres.
+
+**Étapes**
+
+1. Relevez le seuil seulement quand une ancienne application serait fausse, et non simplement incomplète : un correctif de sécurité, ou un changement de sens des données enregistrées. Une fonction manquante n'est pas une raison.
+2. Relevez-le dans une modification à part, et seulement après que l'application plus récente a été disponible pour tous les testeurs et membres pendant la période de prise en charge. Les testeurs de l'installation de référence sont bloqués dès que le seuil est relevé.
+3. Dites d'abord aux personnes quelle application installer et où : le store d'origine, la page des versions, ou le rechargement de l'application web.
+4. Ensuite, ouvrez l'application sur un ancien appareil et vérifiez que **Cette application doit être mise à jour** apparaît.
+
+**Bon à savoir**
+
+- Une application sous le seuil voit un seul écran, **Cette application doit être mise à jour**, avec la façon de la mettre à jour sur sa plateforme, **Vérifier à nouveau**, **Réglages du serveur** et **Se déconnecter**. L'aide, la confidentialité et la démo restent ouvertes.
+- Le seuil appartient à une seule installation : la même application continue de fonctionner sur toutes les autres installations de la personne. Quand seule l'installation d'une entreprise refuse l'application, seule cette entreprise affiche l'écran, qui propose alors aussi **Retour à Moi** ; vos autres entreprises restent ouvertes.
+- Si le seuil ne peut pas être lu, l'application n'est pas bloquée. Un refus déjà lu reste en place jusqu'à ce qu'une réponse plus récente le lève, et l'application redemande au retour.
+- Le seuil est une courtoisie pour les applications qui le connaissent, pas un verrou : les règles d'argent et de droits sont décidées par le serveur, quelle que soit l'application.
+
+**Voir aussi :** [Faire tourner votre propre serveur](help:user.advanced.own-server) · [Plateformes](help:user.advanced.platforms)
+
+### Publier une nouvelle version : le serveur d'abord
+
+**Public:** Opérateur·rice
+
+Vous exploitez une installation et une nouvelle version de l'application arrive. Le serveur est toujours mis à jour avant l'application, et une ancienne application n'est jamais écartée sans prévenir.
+
+**Étapes**
+
+1. Mettez d'abord le serveur à jour : appliquez ses nouvelles migrations, puis ses fonctions. Rien ne change pour les membres : une application déjà installée continue de fonctionner, car le serveur ne fait qu'ajouter.
+2. Publiez l'application. Avant tout envoi, le train de publication lit l'installation qu'il dessert et s'arrête, en nommant les migrations manquantes, quand l'installation est en retard, refuse la nouvelle application ou ne peut pas être lue. Une fois l'application publiée, la version du serveur y indique *À jour*, et une ancienne application indique *Le serveur est plus récent que cette app — mettez l'app à jour dès que possible*.
+3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Versions de l'application**.
+4. Lisez le relèvement au plus tôt dans **Disponibilité des applications** : le jour où l'application est devenue disponible sur le dernier canal promis, plus le **Délai de prise en charge des anciennes applications**. Tant qu'un canal promis n'a pas de justificatif, le numéro indique *Pas encore dû* avec les canaux qui manquent.
+5. À partir de ce jour, relevez l'application la plus ancienne acceptée par l'installation, dans une migration à part qui appelle d'abord `public.app_floor_raise_check(<numéro>)`. Avant ce jour, ou tant qu'un canal promis n'a pas de justificatif, la migration est refusée (DKY01) et rien n'en est appliqué. Une application sous le nouveau plancher affiche **Cette application doit être mise à jour** avec la façon de la mettre à jour sur sa plateforme ; rien de ce que le membre a saisi n'est perdu.
+
+**Bon à savoir**
+
+- Une application plus récente que son serveur indique *Mise à jour nécessaire : cette app a besoin du schéma …*. C'est le cas que l'ordre « le serveur d'abord » évite.
+- Pour annuler un relèvement, abaissez de nouveau l'application la plus ancienne acceptée, ou supprimez ce seuil, dans une nouvelle migration : une application bloquée refonctionne à son prochain démarrage ou à son retour au premier plan.
+- Le train de publication ne fait que lire l'installation : il n'applique aucune migration et ne change pas qui peut publier.
+- Ne relevez jamais l'application la plus ancienne acceptée dans la migration qui a besoin de la nouvelle application : les testeurs de cette installation seraient bloqués dès qu'elle est appliquée.
+
+**Voir aussi:** [Faire tourner votre propre serveur](help:user.advanced.own-server) · [Disponibilité des applications](help:user.advanced.app-availability)
+
+### Disponibilité des applications
+
+**Public:** Opérateur·rice
+
+Vous exploitez l'installation et enregistrez depuis quand chaque application est disponible sur chaque canal où vous la promettez. Le jour où l'application la plus ancienne acceptée peut être relevée se compte à partir de ces justificatifs.
+
+<!-- image: user-advanced-app-availability -->
+
+**Étapes**
+
+1. Ouvrez [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications**. Le haut nomme les canaux promis et le délai de prise en charge.
+2. Quand une application est disponible sur un canal, touchez **Ajouter un justificatif** et saisissez son **Numéro de compatibilité**, le **Canal**, **Disponible depuis** (aujourd'hui au plus tard, compté en UTC) et la **Preuve** : une fiche de boutique, une page de version ou un commit servi.
+3. Sous chaque numéro de compatibilité, du plus récent au plus ancien, lisez ses justificatifs et soit *Relèvement du plancher au plus tôt* avec sa date, soit *Pas encore dû* avec les canaux promis qui n'ont aucun justificatif de ce numéro ou d'un plus récent.
+4. Pour rectifier un justificatif, touchez **Corriger** : le même formulaire, avec son numéro et son canal, enregistre un nouveau justificatif qui désigne celui qu'il corrige.
+
+**Bon à savoir**
+
+- Seul le propriétaire de la plateforme lit et enregistre les justificatifs.
+- Le relèvement au plus tôt est le jour où une application de ce numéro ou d'un plus récent est devenue disponible sur le dernier canal promis, plus le délai de prise en charge.
+- Un justificatif n'est jamais modifié ni supprimé. Parmi les justificatifs d'un même numéro et d'un même canal, le jour le plus tardif compte : une correction n'avance jamais le relèvement.
+- Les canaux promis sont les réglages **Versions de l'application** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
+
+**Voir aussi:** [Publier une nouvelle version : le serveur d'abord](help:user.advanced.releases)
+
 ### Les assistants : ce que c'est
 
 **Public:** Tout le monde
@@ -6260,6 +7867,7 @@ Vous voulez que votre assistant travaille avec vos propres réservations et votr
 - La connexion demande la fonctionnalité **Interface MCP** dans l'espace. Si elle est désactivée, l'écran vous renvoie vers Assistants.
 - Ça ne marche pas ? **Tester la connexion** dit ce qu'elle attend encore.
 - **Déconnecter** retire l'assistant de tous les espaces de cette base de données. Ce qu'il a déjà lu n'est pas repris.
+- Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison.
 
 **Voir aussi:** [Les autorisations](help:user.advanced.assistants-approve)
 
@@ -6282,6 +7890,7 @@ Les assistants sont autorisés par couches, pour qu'une personne ne puisse pas e
 - L'autorisation expire ; l'écran indique les jours restants et vous la demandez à nouveau.
 - Une demande confirmée suit toujours les règles de validation de l'espace.
 - Sans autre administrateur de la base, l'opérateur autorise l'accès, avec un motif, pour 30 jours au plus.
+- Sous **Adresse de l'appelant**, l'opérateur indique quel en-tête de requête donne l'adresse d'un visiteur de la recherche de disponibilités : **Derrière Cloudflare**, **Votre proxy** ou **Aucun**. La limite par visiteur ne lit que cet en-tête ; avec **Aucun**, seul le plafond de chaque entreprise s'applique.
 
 **Voir aussi:** [Ce que les assistants peuvent faire](help:user.advanced.assistants-policy)
 
@@ -6308,6 +7917,49 @@ Vous décidez quels services un espace propose aux assistants.
 - C'est réservé aux personnes qui détiennent la permission d'intégrations ; les propriétaires l'ont toujours.
 
 **Voir aussi:** [Un interrupteur de fonctionnalité](help:user.features.switch)
+
+### Rapports d'erreur
+
+**Public:** Opérateur·rice
+
+Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les applications qui y sont connectées.
+
+<!-- image: user-advanced-error-reports -->
+
+**Étapes**
+
+1. Ouvrez [Installation : assistants](app:/installation/assistants).
+2. Touchez **Rapports d'erreur**. Les plus récents viennent en premier.
+3. Touchez un rapport pour lire sa pile, masquée par l'application. **Rapports plus anciens** lit les suivants.
+
+**Bon à savoir**
+
+- Un rapport indique l'endroit de l'application et le type d'erreur, son code, la version de l'application, la plateforme et l'heure. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, un nom ou une clé.
+- Seul l'opérateur de l'installation les lit ; les entreprises de l'installation ne les voient jamais.
+- Dans les paramètres, **Rapports d'erreur par personne et par heure**, **Taille maximale d'un rapport d'erreur** et **Durée de conservation des rapports d'erreur** fixent combien en arrivent, leur taille et leur durée. Chaque personne peut désactiver les rapports sur son appareil.
+
+**Voir aussi:** [Envoyer les rapports d'erreur](help:user.privacy.error-reports)
+
+### Diagnostic
+
+**Public:** Opérateur·rice
+
+Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal passé dans les apps et où passe le temps de chaque formulaire.
+
+**Étapes**
+
+1. Ouvrez **Lieux**. En tant qu'opérateur de l'installation, vous voyez **Diagnostic** à côté de **Créer une entreprise**.
+2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
+3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
+4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
+
+**Bon à savoir**
+
+- Les temps n'arrivent que des entreprises qui ont activé **Temps des formulaires**, et seulement des personnes dont le réglage Confidentialité autorise les rapports d'erreur.
+- Un temps nomme le formulaire par son modèle d'adresse et ce qu'il a attendu par son nom, jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder.
+- Dans les paramètres, **Temps de formulaires par personne et par heure**, **Plus court temps de formulaire conservé**, **Conserver les temps de formulaires** et **Temps de formulaires par envoi** fixent combien en arrivent et pour combien de temps.
+
+**Voir aussi:** [Rapports d'erreur](help:user.advanced.error-reports)
 
 ### L'enregistreur de tâches et les visites guidées
 
@@ -6495,8 +8147,8 @@ Vous voulez regarder autour de vous avant de vous engager. La démo est un espac
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la courte note, puis touchez **Commencer**.
-3. Utilisez **Voir en tant que** pour voir le même espace comme **Le propriétaire**, **Un administrateur** ou **Un membre**.
-4. Touchez **Réinitialiser la démo** pour la remettre comme au départ, ou **Quitter la démo**.
+3. Touchez **Voir en tant que** dans la bande en haut : les quatre regards se déplient, **Le propriétaire**, **Un administrateur**, **Un membre** et **La tablette d’accueil**, l’actuel marqué. Choisissez-en un pour voir le même espace à travers lui.
+4. Touchez **Réinitialiser la démo** et confirmez pour la remettre comme au départ (ce que vous y avez fait est perdu), ou touchez **Quitter la démo**.
 
 **Bon à savoir**
 
@@ -6673,7 +8325,7 @@ Vous êtes bloqué sur un champ ou sur un écran.
 
 # Guide de démarrage
 
-**DesKilo — construisez votre espace, pas à pas.** Pour la personne qui s’apprête à créer un espace de coworking, la salle d’une association ou un bureau partagé, et qui veut savoir ce qui est possible, ce qui est nécessaire et dans quel ordre.
+**DesKilo — construisez votre espace, pas à pas.** Pour la personne qui s’apprête à créer une activité avec des places à réserver (un espace de coworking, la salle d’une association, un bureau partagé) ou sans places (un cabinet, un studio, un salon, un·e indépendant·e, une autre entreprise de services), et qui veut savoir ce qui est possible, ce qui est nécessaire et dans quel ordre.
 
 ## Comment utiliser ce guide
 
@@ -6695,6 +8347,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 | Vous voulez… | Commencez ici |
 |---|---|
+| Savoir quelles étapes votre genre d’activité comporte, avec ou sans places | [Quel genre d’activité est-ce ?](help:setup.kind.overview) |
 | Savoir ce que DesKilo sait faire et ce qu’il faut préparer | [Avant de commencer](help:setup.before.overview) |
 | Un lieu que les membres peuvent réserver dès aujourd’hui | [Construire le lieu](help:setup.place.overview) |
 | Dire qui peut faire quoi, et qui valide | [La matrice des rôles](help:user.roles.matrix) |
@@ -6706,9 +8359,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- La page de l’assistant de configuration (`setup.html`) vous permet de tout préparer dans votre navigateur avant de toucher à l’application : les réponses sont enregistrées dans le navigateur, rien n’est envoyé ailleurs, et vous pouvez exporter un fichier que l’application lit. C’est le meilleur endroit pour réfléchir avec votre comptable. Voir [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.fr.b8fa17aa9.jpg)
+- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](help:user.advanced.demo).
 
@@ -6717,6 +8368,107 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 - Chaque section nomme son public à la deuxième ligne : vous passez ce qui ne vous concerne pas.
 - Un bloc qui commence par **Attention** signale une décision qui devient difficile à défaire, et indique quand.
 - Ce guide ne certifie rien sur le plan juridique ou fiscal : il dit ce que fait l’application et ce qu’il faut confirmer avec un comptable.
+
+## Commencer par le genre d’activité
+
+La première question de la configuration ne porte ni sur les étages ni sur les tarifs : c’est **Quel genre d’activité est-ce ?** La réponse décide des étapes que vous rencontrez. Un espace de coworking, la salle d’une association ou un bureau partagé a des places à réserver et passe par toutes les étapes. Un cabinet, un studio, un salon, un·e indépendant·e ou une autre entreprise de services n’a pas de places et ne rencontre pas les étapes qui les concernent. Ce chapitre montre la question, ce qu’une activité sans places ne reçoit pas, et un exemple de l’étape du genre jusqu’à la première facture.
+
+Dans ce chapitre :
+- [Quel genre d’activité est-ce ?](help:setup.kind.choose)
+- [Ce qu’une activité sans places ne reçoit pas](help:setup.kind.without-places)
+- [Un exemple suivi : un cabinet sans places](help:setup.kind.example)
+
+### Quel genre d’activité est-ce ?
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. La première étape du guide dans l’application, **Nom, pays et fuseau horaire**, s’ouvre sur cette question.
+
+<!-- image: setup-kind-choose -->
+
+*Les genres*
+
+| Genre | Ce que c’est |
+|---|---|
+| **Espace de coworking** | Les membres réservent places, bureaux et salles sur un plan. |
+| **Studio** | Cours et ateliers : yoga, danse, musique, art. |
+| **Cabinet** | Rendez-vous : massage, thérapie, coaching, conseil. |
+| **Salon** | Beauté, coiffure, ongles, tatouage. |
+| **Indépendant·e** | Une personne qui vend et facture ses propres services : clients, devis et factures, sans local. |
+| **Commerce** | Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette. |
+| **Entreprise de services** | Toute autre entreprise qui vend ses services. |
+
+**Étapes**
+
+1. Ouvrez [Espace](app:/workspace-settings), ou suivez la première étape du guide de configuration.
+2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
+3. Lisez ce qu’il **Active** et **Désactive**, puis touchez **Enregistrer**. **Tout afficher** liste chaque fonction.
+
+**Bon à savoir**
+
+- Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
+- **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
+- Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
+- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](help:user.money.services.session)).
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](help:user.sessions.booking)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](help:user.sessions.products)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+
+**Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)
+
+### Ce qu’une activité sans places ne reçoit pas
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou une autre entreprise de services, et vous voulez savoir quelles étapes ne sont pas pour vous. Un genre sans places désactive tout ce qui concerne les places : sièges, plan, borne, salles.
+
+*Étapes qu’une activité sans places ne se voit pas proposer*
+
+| Étape | Pourquoi elle n’y est pas |
+|---|---|
+| **Places sur le plan** | Il n’y a ni salles, ni bureaux, ni sièges à dessiner. |
+| **Tarifs et formules** | Ils tarifent la présence dans un lieu : il leur faut les places autant que la facturation. |
+| **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
+| **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
+| **Une première réservation** | Il n’y a pas de place à réserver. |
+| **Une salle de cours partagée avec le coworking** | Elle fait d’une salle de cours l’une des places : il lui faut donc des places. |
+| **Espaces loués** | Ce qui est loué est un bureau ou un étage du plan. |
+
+*Les étapes qui ne concernent pas les places restent, par exemple*
+
+- **Nom, pays et fuseau horaire**, **Horaires d’ouverture** et **Ce que les membres peuvent faire**.
+- **Inviter des membres**, **Services**, **Comment les membres paient** et **Paiement en ligne**.
+- Les étapes de facturation : **Identité légale**, **TVA**, **Numérotation des factures**, **Présentation des factures**, **Facturation électronique**, **Comptabilité** et **Relances**.
+
+**Bon à savoir**
+
+- Les étapes reviennent quand l’activité est d’un genre qui a des places, ou quand les places sont réactivées. Rien n’est supprimé : le plan et les réservations reviennent avec elles.
+- Le reste de ce guide est écrit autour d’*Atelier du Marché*, qui a des places. Quand une section traite du plan, des sièges, de la borne ou des règles de réservation, une activité sans places la saute.
+
+**Voir aussi :** [Vérifier votre espace](help:setup.place.check) · [Activer et désactiver des fonctions](help:user.features.processes)
+
+### Un exemple suivi : un cabinet sans places
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez voir une configuration complète pour une activité sans places, du genre jusqu’à la première facture. L’exemple est le cabinet de l’espace de démonstration, *Lindner Beratung*, un cabinet de conseil à Berlin. Ses personnes et ses chiffres sont inventés ; ouvrez-le dans [L’espace de démonstration](help:user.advanced.demo) pour suivre.
+
+**Étapes**
+
+1. **Quel genre d’activité est-ce ?** Choisissez **Cabinet**. La proposition désactive les places et laisse activés la facturation, le paiement en ligne, les messages et la page publique. Touchez **Enregistrer**.
+2. **Nom, pays et fuseau horaire.** Nommez-le *Lindner Beratung*, pays Allemagne, devise EUR, fuseau Europe/Berlin (voir [Pays, devise, fuseau horaire et langue](help:setup.place.where)).
+3. **Horaires d’ouverture** et **Ce que les membres peuvent faire.** Les clients du cabinet sont ses membres : fixez les jours d’ouverture et ce qu’un client voit de son propre compte. Il n’y a pas d’étape **Places sur le plan**.
+4. **Services.** Listez ce que le cabinet vend, chacun avec un nom, un prix et le taux de TVA (voir [Un service](help:user.money.services.overview)). Il n’y a pas d’étape **Tarifs et formules** : un service a son propre prix.
+5. **Identité légale.** Choisissez le régime de TVA **Assujetti à la TVA (facture la TVA)**, saisissez le numéro d’immatriculation et l’adresse, Kastanienallee 12, 10435 Berlin (voir [Votre identité légale, et ce qu’il faut demander à votre comptable](help:setup.money.identity)).
+6. **TVA** et **Numérotation des factures.** Le cabinet facture la TVA allemande de 19 % et garde les numéros de facture que l’application propose (voir [La TVA en bref](help:setup.money.vat)).
+7. **La première facture.** Ouvrez [Facturation](app:/invoices), touchez **Nouvelle**, choisissez le client et le mois, puis touchez **Émettre la facture** (voir [Émettre une facture](help:user.invoicing.new-invoice)).
+
+**Bon à savoir**
+
+- Le cabinet de démonstration montre le résultat : trois ans de factures mensuelles pour ses propres services, en euros avec la TVA allemande, et un plan vide.
+- L’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne, et le cabinet est en Allemagne.
+- Aucune étape de cette liste n’attend une place : le cabinet peut facturer dès le premier jour.
+
+**Voir aussi :** [Argent et fiscalité](help:setup.money.overview) · [Facturer à la main ou automatiquement](help:setup.money.invoicing)
 
 ## Avant de commencer
 
@@ -6863,7 +8615,7 @@ Vous voulez avoir les faits sous la main pour que la configuration prenne quelqu
 - Vous pouvez ouvrir sans l’identité légale ni les coordonnées bancaires ; il vous les faut avant la première facture.
 - Faites d’abord le croquis sur papier. L’application dessine des étages, des salles, des bureaux et des places ; il est plus rapide de saisir un plan que vous avez déjà pensé.
 
-**Voir aussi :** [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire)
+**Voir aussi :** [Répondre aux questions de configuration dans l'application](help:setup.features.profiles)
 
 ### Les décisions difficiles à défaire
 
@@ -7070,6 +8822,7 @@ Dans ce chapitre :
 - [Désactiver ne supprime rien](help:setup.features.off)
 - [Bêta, non évaluée, et la question avant d’activer](help:setup.features.maturity)
 - [Trois points de départ](help:setup.features.profiles)
+- [Ajouts à côté des niveaux](help:setup.features.additions)
 - [L’ordre d’activation](help:setup.features.order)
 - [Activer une fonctionnalité en sécurité](help:setup.features.safely)
 - [Éviter les fonctionnalités qui se contredisent](help:setup.features.consistency)
@@ -7238,11 +8991,24 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 **Public:** Propriétaire · Copropriétaire
 
-Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée. Le questionnaire hors ligne suit la même règle et bloque l’export si une réponse reste incertaine.
+Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
 Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à l’emploi de l’application. Le troisième est construit à partir des fonctionnalités elles-mêmes. Ils portent le nom de ce qu’ils offrent, pas d’une taille.
+
+### Ajouts à côté des niveaux
+
+**Public:** Propriétaire · Copropriétaire
+
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six : **Une tablette à l'entrée** (réservations, dès le niveau simple), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+
+- **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
+- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
+- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
+- **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 
 ### Quelques places partagées
 
@@ -7308,6 +9074,30 @@ Ajoutez ensuite seulement ce qui vous concerne :
 - Activez-les une par une et émettez d’abord une facture d’essai dans un espace de test. Voir [L’ordre d’activation](help:setup.features.order).
 
 **Voir aussi :** [Argent et facturation](help:setup.money.overview) · [Partir d’un modèle ou de rien](help:setup.before.template)
+
+### Vendre ou stocker des marchandises
+
+**Public:** Propriétaire
+
+Vous vendez des marchandises ou tenez un stock, et voulez savoir où mettre articles, emplacements, livraisons et mouvements. Tout commence par un interrupteur, puis quelques autres, dans cet ordre.
+
+| # | À faire | Où le trouver ensuite |
+|---|---|---|
+| 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock, Mouvements, Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
+| 2 | Ajoutez votre premier emplacement : **Stock → Paramétrage → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Paramétrage → Emplacements** |
+| 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et ses réglages de stock s’ouvrent avec le réglage déjà activé (son unité, ses unités de conditionnement, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
+| 4 | Activez **Achats** et **Commander aux fournisseurs** pour commander des marchandises, puis **Réception en stock** pour ranger une livraison depuis sa commande. | **Achats et fournisseurs → Commandes**, puis **Enregistrer la livraison** |
+| 5 | Activez **Sorties de marchandises** pour ce qui part (vendu, utilisé, perdu), **Lots et péremption** pour les marchandises avec lots ou date limite, et **Seuils de réapprovisionnement** pour savoir ce qui manque. | **Stock → Mouvements** (sortie), **Stock → Réapprovisionnement** |
+
+Recevez ensuite une livraison, déplacez des marchandises vers une étagère et sortez-en une : la page Stock montre chaque opération aussitôt.
+
+**Bon à savoir**
+
+- Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
+- Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
+- Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](help:setup.features.off).
+
+**Voir aussi :** [L’ordre pour activer les fonctions](help:setup.features.order) · [Des fonctions qui en demandent d’autres](help:setup.features.dependencies)
 
 ### L’ordre d’activation
 
@@ -7779,7 +9569,7 @@ Vous voulez choisir, acte par acte, si une seconde personne doit donner son acco
 | Groupe | Domaines, en mots simples | Pendant l’attente |
 |---|---|---|
 | **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé | Le montant ne compte sur le relevé de personne. |
-| **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation** | La place reste telle qu’elle était. |
+| **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation**, un **Pointage tardif à un cours** après la clôture des présences | La place reste telle qu’elle était. |
 | **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions | La personne garde l’accès qu’elle a actuellement. |
 
 Chaque domaine démarre sur **Hérite de la règle par défaut** : une validation par n’importe quel administrateur ou propriétaire. **Règle par défaut** est la règle dont héritent toutes les autres. Un domaine que vous ouvrez et enregistrez devient **Personnalisée**.
@@ -8058,7 +9848,7 @@ Vous choisissez où va l'argent d'un membre, et quelle part du travail DesKilo f
 
 **Étapes**
 
-1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence.
+1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence. Un IBAN, un BIC, un QR-IBAN ou un code bancaire mal saisi est refusé sous son champ, avec ce qui ne va pas, avant tout enregistrement.
 2. Les membres voient ces informations sur un relevé impayé. Quand un paiement arrive sur votre compte, vous ou un·e administrateur·rice facturation [l'enregistrez](help:user.money.payments.record).
 3. Seulement si vous voulez que les membres paient dans l'app, connectez un prestataire dans [Paiements en ligne](help:user.money.payments.provider) : PayPal, Stripe ou Mollie. Cela demande la fonction **Paiements en ligne** et votre propre compte chez le prestataire.
 
@@ -8184,6 +9974,7 @@ Vous voulez savoir ce que la TVA va vous demander avant de l'activer.
 - Le serveur calcule chaque déclaration à partir de vos factures, de vos encaissements et de l'exigibilité. Déposez-la vous-même auprès de l'administration fiscale, puis marquez-la déposée avec la référence de l'accusé de réception : l'application ne transmet rien.
 - Choisissez la périodicité sous **Périodicité de la déclaration de TVA** dans l'identité légale. Une période déposée est verrouillée : ce qui y change ensuite est déclaré en régularisation dans la déclaration suivante.
 - Le journal des déclarations a sa propre série de numéros.
+- Sur le taux de TVA, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [Quand la TVA devient exigible](help:user.money.vat.due)
 
@@ -8207,12 +9998,13 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 **Étapes**
 
-1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction **Séquences de numérotation**.
+1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction **Séquences de numérotation**.
 2. Montrez le résultat à votre expert-comptable avant la première facture.
 3. Choisissez le pays, la devise et le fuseau horaire dans [Réglages de l'espace](help:user.workspace.settings.country) avant que quiconque réserve.
 
 **Bon à savoir**
 
+- Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
 
@@ -8910,8 +10702,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 **Étapes**
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**, puis **Commencer**. Si vous êtes déjà connecté, touchez plutôt **L’essayer dans la démo** sur une étape de mise en place : votre connexion est conservée et la démo s'ouvre à cette étape. Voir [L'espace de démonstration](help:user.advanced.demo).
-2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**. Faites les trois exercices de chaque personne ci-dessous.
-3. Touchez **Réinitialiser la démo** quand vous voulez la retrouver comme au départ.
+2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**, et regardez une fois à travers **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Faites les trois exercices de chaque personne ci-dessous.
+3. Touchez **Réinitialiser la démo** et confirmez quand vous voulez la retrouver comme au départ : ce que vous y avez fait est perdu.
 4. Si vous avez ouvert la démo depuis votre espace, touchez **Revenir à mon espace** quand vous avez terminé : vous retrouvez le même écran de mise en place, avec les choix que vous n'aviez pas encore appliqués. Les modifications faites dans la démo n'atteignent jamais votre espace.
 
 *En tant que membre*
@@ -8927,7 +10719,7 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 | Exercice | Résultat attendu |
 |---|---|
 | Ouvrez la liste des membres et lisez la fiche d'un membre. | Vous voyez sa formule, son statut et son compte. |
-| Répondez à une demande de note de frais en attente (par exemple le papier de l'imprimante). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. D'autres demandes peuvent aussi exiger le propriétaire et restent ouvertes. |
+| Répondez à la demande en attente d'un autre membre (par exemple les demi-journées supplémentaires de Bruno). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. Une demande que vous avez faite vous-même, comme le papier de l'imprimante, attend le propriétaire ; d'autres peuvent aussi exiger le propriétaire et restent ouvertes. |
 | Ouvrez le [Registre des factures](app:/invoice-register) et lisez une facture. | Vous voyez les lignes, le statut et une marque d'intégrité. |
 
 *En tant que propriétaire*
@@ -8936,7 +10728,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 |---|---|
 | Ouvrez [Fonctionnalités](app:/features) et lisez les cartes de deux processus. Voir [Fonctionnalités et processus](help:user.features.processes). | Vous voyez quelles capacités sont activées, lesquelles attendent un prérequis, et pourquoi. |
 | Ouvrez [Rôles](app:/roles) et comparez **Administrateur** et **Propriétaire**. | Le propriétaire détient tous les droits, l'administrateur une partie d'entre eux. |
-| Ouvrez l'éditeur de rapports et regardez l'**Aperçu** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture telle qu'un membre la recevrait. |
+| Répondez à la note de frais de l'administratrice pour le papier de l'imprimante. Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste, et l'administratrice la voit validée par vous. |
+| Ouvrez l'éditeur de rapports et ouvrez l'**Aperçu rapide** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture mise en page par le modèle que vous modifiez. |
 
 *C'est terminé quand*
 
@@ -9105,7 +10898,7 @@ Vous butez sur un champ ou sur une décision.
 **Étapes**
 
 1. Touchez le **?** à côté d'un champ. Le guide s'ouvre à ce champ.
-2. Ouvrez l'[Aide](app:/help) et utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
+2. Ouvrez l'[Aide](app:/help) et cherchez-y un mot, ou utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
 3. Quand c'est l'app qui échoue, ouvrez **Détails pour l’assistance** et envoyez l'aperçu. Voir [Détails pour l'assistance](help:user.advanced.support).
 4. Pour une décision de droit ou de fiscalité, demandez à votre expert-comptable. Pour votre installation, demandez à son opérateur. Pour savoir comment d'autres propriétaires ont fait, demandez à votre communauté.
 

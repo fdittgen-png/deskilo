@@ -2,9 +2,9 @@
 
 **DesKilo — il tuo spazio, insieme.**
 
-## Uno spazio di coworking gestito da chi lo usa
+## Imprese indipendenti, persone connesse
 
-Immagini una sala dove freelance, artigiani e piccoli team condividono tavoli, un bollitore e la password del wifi — e dove le uniche domande da farsi sono *dove posso sedermi oggi, quanto devo e chi deve dire di sì?* DesKilo risponde a queste tre domande per le comunità che gestiscono il proprio spazio.
+DesKilo è un ERP configurabile per freelance, negozi alimentari, attività commerciali, studi di yoga e fitness, scuole di lingue, coworking, noleggi, parcheggi e piccole organizzazioni con sedi in diversi Paesi. Uno spazio di lavoro rappresenta un'impresa, con sedi e risorse facoltative. Lo spazio personale Me collega le attività tra imprese senza unificarne dati o autorizzazioni. Secondo la configurazione, le imprese gestiscono corsi, prenotazioni, acquisti, scorte, vendite alla cassa e finanze.
 
 - **Sapere dove sedersi.** Una pianta viva degli spazi, prenotazioni per mezze giornate o per ore, check-in e check-out, un calendario condiviso.
 - **Sapere quanto si deve.** Un conto onesto per ogni membro: quota, giorni in più, spese comuni, pagamenti, estratti e fatture — le stesse cifre per il membro e per chi gestisce lo spazio.
@@ -72,7 +72,7 @@ In questo capitolo:
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
-- [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+- [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire)
 
 ### Che cos'è DesKilo e chi fa cosa
 
@@ -80,7 +80,9 @@ In questo capitolo:
 
 Vuole sapere a cosa serve l'app e che cosa può farci. DesKilo risponde a tre domande di tutti i giorni in uno spazio condiviso: dove posso lavorare, che cosa devo e chi deve approvare. Attorno agli spazi c'è **Io**, il suo account personale, che la segue in ogni spazio a cui appartiene.
 
-![](assets/help/images/user-start-what-is.it.b8fa17aa9.jpg)
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-overview) · Esplora Willow Yoga. Seleziona Sam per vedere il calendario personale e poi Willow Yoga per scoprire cosa gestisce il centro.
+
+![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
 
 All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si sommano: tutti sono membri, gli altri ruoli si aggiungono a questo.
 
@@ -208,8 +210,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la nota, poi tocchi **Inizia**.
-3. Usi la barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Membro** o **Amministratore**. Ogni tocco sul nome passa al successivo.
-4. Tocchi **Reimposta la demo** per rimettere tutto come all'inizio.
+3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, con quello attuale segnato.
+4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
 ![](assets/help/images/user-start-demo--bar.it.b8fa17aa9.jpg)
@@ -219,7 +221,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 - La barra è contrassegnata da **Demo** e resta sopra ogni schermata, così non può scambiarla per uno spazio reale.
 - Vedere la stessa schermata come proprietario, amministratore e membro è il modo più rapido per capire che cosa può fare ciascun ruolo.
 - La demo resta su questo dispositivo. Uscirne non crea un account.
-- **Scopri** in Io elenca lo spazio dimostrativo e due vicini inventati, Le Quai Numérique e La Fabrique des Halles. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o usi **Scrivi ai gestori**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
+- **Scopri** in Io elenca lo spazio dimostrativo, i suoi due vicini inventati Le Quai Numérique e La Fabrique des Halles, e gli altri luoghi della demo. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o scriva ai gestori con **Invia un messaggio**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
 
 **Vedi anche:** [Che cos'è DesKilo e chi fa cosa](help:user.start.what-is) · [Creare un account o accedere](help:user.start.account)
 
@@ -275,7 +277,7 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+**Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
 ### Trovare uno spazio
 
@@ -290,7 +292,11 @@ Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubb
 1. Tocchi **Trova uno spazio di lavoro** nella schermata di accesso, oppure apra **Scopri** su [Io](app:/me).
 2. Digiti un nome o un luogo in **Cerca spazi**.
 3. Passi dalla **Mappa** all'**Elenco** con il pulsante in alto.
-4. Apra un risultato per leggerne la pagina pubblica. Lì, **Richiedi un profilo nello spazio** chiede di aderire e **Entra** apre uno spazio a cui già appartiene.
+4. Selezioni **Vedi** su una scheda per leggere la pagina pubblica. Le azioni disponibili dipendono da ciò che l’attività supporta; **Chiedi di unirti** richiede l’adesione ed **Entra** apre un’attività di cui fa già parte.
+
+Le schede mostrano dotazioni, accessibilità e orari abituali pubblicati, accanto all’immagine, al luogo e al tipo di attività. La pagina raggruppa gli stessi dati, la panoramica, le informazioni aggiuntive e le opzioni di contatto. **Non pubblicato** significa sconosciuto: non indica che manchi una dotazione o che il luogo sia inaccessibile. Gli orari usano il fuso dell’attività e non garantiscono la disponibilità effettiva. Se l’aggiornamento non riesce, un avviso identifica i dati conservati e **Riprova** interroga di nuovo la stessa fonte.
+
+**Filtri** restringe Discover in base a ciò che le aziende pubblicano: servizi e accessibilità, insieme al tipo di azienda e alle parole digitate. Scelga i dati che le servono; un’azienda compare solo se li pubblica tutti. Un’azienda che non pubblica nulla su un dato non compare per quel criterio, perché ciò che non è pubblicato è sconosciuto. Se un elenco non sa filtrare per questi dati, un avviso dice che non è stato interpellato: le sue aziende mancano dal risultato, non ne sono assenti. La ricerca, i filtri e la selezione restano quando apre una pagina e torna indietro, o cambia scheda e ritorna.
 
 **Da sapere**
 
@@ -323,6 +329,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 - Il motivo sul bordo sinistro della scheda è l'identità propria dello spazio. Se le animazioni sono disattivate, lo spazio si apre semplicemente.
 - Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
 - Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
+- **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -352,6 +359,39 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 - **Gestisci i miei spazi** in fondo apre l'elenco dei profili.
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
+
+### Il suo calendario
+
+**Destinatari:** Tutti
+
+Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in **Io** → **Preferenze**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. La **Home**, i Suoi spazi e **I miei dati**, dove sono le fatture ricevute, restano sempre.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
+
+**Passi**
+
+1. In Io, apra il menu e scelga **Calendario** (anche in **Avanzate** in Io › Io).
+2. Scelga la settimana, il mese o l'agenda, e si sposti con le frecce o **Oggi**.
+3. Tocchi un giorno per leggerne le date. Ognuna nomina la sua attività, nel colore di questa.
+4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
+
+Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
+
+**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
+
+**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
+
+**Lezioni.** In Io › **Scopri**, **Lezioni** elenca i corsi che può prenotare. Li restringa con **Corso**, **Professionista** e **Livello** (un filtro compare quando c’è una scelta). **Prenotare** prenota subito il suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Un corso prenotato mantiene **Aggiungi al mio calendario** nell’elenco; un posto in lista d’attesa non lo ha. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
+
+**Buono a sapersi**
+
+- Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
+- Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.
+- Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
+- Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
+
+**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
 ### Profili: un account, più spazi
 
@@ -383,28 +423,29 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 È in uno spazio e vuole raggiungere una schermata. Tutto si trova in un unico menu e pochi pulsanti stanno in alto.
 
-![](assets/help/images/user-start-navigation--menu.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--menu.it.bb6f8a2ed.jpg)
 
 **Passaggi**
 
 1. Tocchi il pulsante ☰ in alto a sinistra. Il menu si apre con il nome del suo spazio, **Torna a Io** e le destinazioni di ogni giorno: **Prenota**, **Calendario**, **Membri**, **Le mie finanze**.
 2. Tocchi una destinazione per aprirla. Un numero blu accanto indica ciò che vi attende.
-3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente.
-4. In fondo, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
+3. Sotto **Gestire**, apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo elenca le sue pagine di ogni giorno direttamente sotto il suo nome; ciò che si consulta attende sotto **Report** e ciò che si configura sotto **Configurazione**, un livello più in basso. Il numero accanto a **Report** o **Configurazione** conta le sue pagine. Un gruppo mostra tutte le sue pagine, anche quella di una delle sue attività principali: **Cassa** è anche in **Vendite e incassi**, **Orario** in **Lezioni e appuntamenti**. Solo una delle due righe è evidenziata: quella del gruppo finché il gruppo è aperto, altrimenti quella dell'attività principale. È aperto un solo gruppo alla volta: aprirne un altro chiude quello aperto, a meno che contenga la pagina sullo schermo.
+4. In fondo, sotto **Questo spazio**, **Assistente attività**, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](app:/me).
 
-![](assets/help/images/user-start-navigation--groups.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--groups.it.bb6f8a2ed.jpg)
 
 **Da sapere**
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
+- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
 
-![](assets/help/images/user-start-navigation--header.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--header.it.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.it.b5d6c3db6.jpg)
 
 **Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua casa e i suoi spazi](help:user.me.home)
 
@@ -426,6 +467,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Da sapere**
 
+- Un’attività senza luoghi si apre su **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere mostra **Non disponibile**, mai zero.
 - **Iscrizioni attive** conta iscrizioni, non persone. **Crediti scaduti** esclude le fatture senza scadenza provata o in sospeso e le conta a parte. Sono cifre di oggi: non se ne conserva lo storico.
 - **Personalizzi** richiede il diritto di leggere le cifre dello spazio e il designer dei report.
@@ -456,27 +498,25 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Vedi anche:** [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints) · [Orientarsi nell'app](help:user.start.navigation)
 
-### Preparare uno spazio con il questionario di configurazione
+### Configurare un'attività con la configurazione guidata dell'app
 
 **Destinatari:** Proprietario
 
-Sta per aprire uno spazio e ha molte decisioni da prendere: com'è fatta una prenotazione, quanto costa un mese, che cosa deve dire una fattura. Il questionario di configurazione le permette di prenderle tutte insieme, prima di iniziare, su uno schermo grande e, se vuole, con il suo commercialista o il suo consiglio direttivo.
+Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
 
 **Passaggi**
 
-1. Apra il questionario in un browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Non c'è nulla da installare e nessun account.
-2. Risponda ai passaggi in ordine: *Identità*, *Funzioni*, *Disponibilità*, *Piantina*, *Abbonamenti*, *Identità legale e IVA*, *Servizi e accessori*, *Istruzioni di pagamento*, *Ruoli e convalide*, *Membri e inviti*. Ogni passaggio chiede solo ciò che le risposte precedenti rendono possibile.
-3. Legga il *Riepilogo delle funzioni* e tolga la spunta a ciò che non vuole: quella funzione resta disattivata nell'app e nulla che la riguardi viene esportato.
-4. In *Controlla ed esporta*, risolva le voci bloccanti, poi tocchi **Esporta XML**.
-5. Nell'app, apra le impostazioni dello spazio e scelga **Importa lo spazio (XML)** per creare le impostazioni, gli accessori e la piantina.
-6. Conservi il file. *Carica file…* riporta le sue risposte più tardi e **Azzera** ricomincia da capo.
+1. Crei o apra il Suo spazio nell'app.
+2. Apra la configurazione guidata dal menu dello spazio.
+3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
+4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
+5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
 
 **Da sapere**
 
-- Le sue risposte sono salvate nel suo browser e non vengono inviate da nessuna parte. Può chiudere la scheda e tornare.
-- Il file è testo semplice: lasci vuoti token e chiavi e li digiti nell'app.
-- Ogni domanda indica dove si trova l'impostazione nell'app, così può completare il resto schermata per schermata.
-- Saltarlo non costa nulla: ogni risposta è un'impostazione che può fare o modificare più tardi nell'app.
+- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
+- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
 
@@ -681,6 +721,8 @@ Vuole sapere quali giorni hanno ancora posto. La vista **Mese** conta i posti li
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole un posto per un certo giorno e un certo orario. Dalla piantina bastano pochi tocchi: il giorno, l'orario, il posto e una conferma.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-desk) · Guarda la prenotazione della scrivania 14 dal punto di vista di North Desk. I nomi degli allievi di Willow Yoga restano riservati.
 
 **Passaggi**
 
@@ -986,6 +1028,7 @@ Vuole tutto ciò che ha una data in un unico posto: le sue prenotazioni, i check
 
 - Le prenotazioni compaiono per tutti nello spazio, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
 - Un membro con il permesso sulle finanze o sui membri può passare l'elenco a un altro membro con il chip **Io**. Ciò che il server non consente appare bloccato, non come un giorno vuoto.
+- Se emette fatture dalle Vendite, ogni giorno termina con una sezione **Progetti**: il lavoro di progetto che porta una data e un'ora, come il tempo registrato. Si presenta come la riga di un corso e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, restano fuori dal Calendario, Nel Calendario di un altro membro la sezione mostra il lavoro che quel membro ha registrato, previsto o svolto. Scelga **Progetti** nei filtri, accanto a **Lezioni**, per mostrarla o nasconderla.
 - Se il suo spazio mantiene il calendario più semplice, scelga un giorno o un intervallo di giorni invece delle tre viste.
 
 **Vedi anche:** [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
@@ -1054,6 +1097,7 @@ L'elenco è lungo e Lei cerca solo prenotazioni. I chip sotto la barra lo restri
 
 - Più chip possono essere attivi insieme.
 - I chip offerti dipendono da ciò che il suo spazio ha attivato, per esempio le convalide.
+- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
 
@@ -1246,7 +1290,7 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 **Da sapere**
 
-- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
+- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
 - Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
@@ -1544,6 +1588,27 @@ Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
 
 **Vedi anche:** [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
+### Cerca disponibilità
+
+**Destinatari:** Tutti
+
+Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e confrontarne i prezzi.
+
+**Passaggi**
+
+1. Cerchi in [Scopri](app:/discover) le attività da interpellare.
+2. Tocchi **Cerca disponibilità presso queste attività** in alto.
+3. Scelga **Cosa**, **Per quante persone** e le date (domani, se non le cambia), poi tocchi **Cerca**. Tocchi **Interrompi** per tenere solo ciò che è già arrivato.
+4. Legga la risposta di ogni attività sotto il suo nome: **Disponibile**, **Disponibile, prezzo di listino**, **Nessun posto in queste date**, **Non risponde a questa ricerca**, **Non ha risposto** o **Risposta scaduta: cerchi di nuovo**.
+5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì.
+
+**Da sapere**
+
+- Ogni attività risponde per sé. Una ricerca non prenota nulla: l'attività conferma orari, regole e approvazione quando prenota.
+- I prezzi stanno fianco a fianco solo quando valgono per la stessa cosa: la stessa unità, ciò che si offre, per quante persone, chi può usufruirne, lo stesso trattamento fiscale e i costi. **Il più economico** indica il prezzo preventivato più basso ancora valido; un'offerta che non si può confrontare dice perché.
+- Quando un'attività non risponde, la pagina dice che la ricerca è incompleta. Non è mai la stessa cosa di nessun posto.
+- L'installazione decide se questa ricerca è offerta.
+
 ### Il suo profilo pubblico
 
 **Destinatari:** Tutti
@@ -1561,7 +1626,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Da sapere**
 
-- Chiunque abbia il link, connesso o no, legge il suo nome, la sua professione e la sua biografia. I recapiti, la presenza e gli spazi restano privati.
+- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Su di me** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
 - Un link a un profilo ritirato o sconosciuto indica **Questo profilo non è pubblico.**
 - **Come mi vedono gli altri** mostra in anteprima ciò che vede ciascun pubblico.
 
@@ -1595,7 +1660,7 @@ In questo capitolo:
 - Il suo account: [foto](help:user.profile.settings.photo), [dati personali](help:user.profile.settings.personal-info), [indirizzo](help:user.profile.settings.address), [partita IVA](help:user.profile.settings.vat-id), [condizioni di pagamento](help:user.profile.settings.payment-terms), [WhatsApp](help:user.profile.settings.whatsapp), [stato](help:user.profile.settings.status), [periodo di prenotazione predefinito](help:user.profile.settings.default-period)
 - Il suo badge: [il badge](help:user.profile.settings.badge) e [il suo PIN](help:user.profile.settings.badge-pin)
 - Aspetto e lettura dell'app: [lingua](help:user.profile.settings.language), [tema](help:user.profile.settings.theme), [navigazione](help:user.profile.settings.navigation), [numeri e date](help:user.profile.settings.regional-formats), [orologio](help:user.profile.settings.clock), [fuso orario](help:user.profile.settings.device-zone), [suggerimenti](help:user.profile.settings.restore-hints), [fotocamera frontale](help:user.profile.settings.front-camera), [account collegati](help:user.profile.settings.linked-accounts)
-- Privacy e dati personali: [chi può vedere i miei dati](help:user.privacy.visibility), [chi mi vede](help:user.privacy.audiences), [profilo pubblico](help:user.privacy.public-profile), [esportazione](help:user.privacy.export), [cancellazione](help:user.privacy.erase), [richieste sui diritti](help:user.privacy.requests), [notifiche push](help:user.privacy.push), [i suoi diritti](help:user.privacy.consent)
+- Privacy e dati personali: [chi può vedere i miei dati](help:user.privacy.visibility), [chi mi vede](help:user.privacy.audiences), [profilo pubblico](help:user.privacy.public-profile), [esportazione](help:user.privacy.export), [cancellazione](help:user.privacy.erase), [richieste sui diritti](help:user.privacy.requests), [notifiche push](help:user.privacy.push), [segnalazioni di errore](help:user.privacy.error-reports), [i suoi diritti](help:user.privacy.consent)
 - [Il suo server](help:user.backend.server)
 
 ### Come sono organizzate le Impostazioni
@@ -1610,7 +1675,7 @@ Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
 1. Apra [Impostazioni](app:/settings). Se il suo spazio di lavoro la chiama **Il mio account**, è la stessa schermata.
 2. Resti su **Le mie impostazioni** per tutto ciò che la riguarda. I proprietari e gli amministratori vedono anche **Gestisci spazio**, che contiene la configurazione dello spazio di lavoro; i membri che non amministrano nulla non vedono una seconda scheda.
-3. Usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**.
+3. Su un telefono, usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**. Su un computer ogni sezione è una scheda della pagina, una accanto all'altra: il suo nome, una riga sulla sua situazione (il suo nome, il suo ruolo) e le sue voci.
 4. Apra **Torna a Io** per tornare alla sua pagina Io.
 
 **Da sapere**
@@ -1917,6 +1982,7 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 **Da sapere**
 
 - La riga è nascosta nella versione web, che usa sempre il menu, e compare solo quando il suo spazio di lavoro la offre.
+- Quando la Sua azienda permette di scegliere l'ordine delle attività principali, le Impostazioni di uno spazio mostrano anche **Cosa apre il Suo menu**: metta una delle Sue attività principali per prima su questo dispositivo, oppure mantenga **Come l'ha impostato la Sua azienda**.
 
 **Vedi anche:** [Come sono organizzate le Impostazioni](help:user.settings.organisation)
 
@@ -2170,7 +2236,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 - Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
-- La riga compare insieme all'esportazione dei dati. È in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
+- La riga c'è sempre, che l'esportazione dei dati sia attiva o no. **Cancella** è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
 
 **Vedi anche:** [Esportare i miei dati](help:user.privacy.export)
 
@@ -2212,6 +2278,29 @@ Vuole che non vengano più inviate notifiche a questo dispositivo, oppure riatti
 
 - Disattivate, l'app continua a funzionare e nulla viene inviato a questo dispositivo.
 - Attivate, l'indirizzo di questo dispositivo e ogni notifica vanno al servizio push.
+
+**Vedi anche:** [I suoi dati, i suoi diritti](help:user.privacy.consent)
+
+### Inviare le segnalazioni di errore
+
+**Destinatari:** Tutti
+
+Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
+
+<!-- image: user-privacy-error-reports -->
+
+**Passaggi**
+
+1. Apra [Privacy e dati](app:/privacy).
+2. Disattivi o attivi **Inviare le segnalazioni di errore**. Resta attivo finché non lo disattiva, e la scelta è conservata su questo dispositivo.
+
+**Da sapere**
+
+- Una segnalazione va solo all'installazione a cui ha effettuato l'accesso, mai a un'altra società. Il suo operatore la legge; le aziende di cui è membro non la vedono.
+- Indica la versione dell'app, la piattaforma, il tipo di errore e il punto dell'app in cui è avvenuto. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, un nome o una chiave.
+- Ogni persona invia al massimo un numero stabilito di segnalazioni all'ora, una segnalazione ha una dimensione massima e l'installazione elimina le segnalazioni dopo un numero stabilito di giorni. L'operatore stabilisce tutti e tre.
+- Disattivato, nulla lascia il dispositivo: l'errore resta nel registro di questo dispositivo. Un assistente collegato al Suo account non invia mai una segnalazione.
+- Dove un'azienda attiva **Tempi dei moduli**, lo stesso interruttore consente anche all'app di inviare quanto ha impiegato ogni modulo a comparire e cosa ha atteso: lo schema di indirizzo del modulo, i nomi di ciò che ha caricato e la durata di ogni parte. Mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli. Disattivato, nessun tempo lascia il dispositivo.
 
 **Vedi anche:** [I suoi dati, i suoi diritti](help:user.privacy.consent)
 
@@ -2411,6 +2500,7 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 - Tocchi l'icona del pagamento su una fattura aperta per passare a **Pagamenti**.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
 - Le fatture non si possono modificare. Una fattura sbagliata è contrassegnata come **Errata** e sostituita da una nuova, e quella errata scompare dal Suo elenco. Quando più fatture vengono raggruppate in una, la fattura raggruppata le sostituisce nel suo elenco.
+- Una riga fatturata a ore, a giorni o a peso (ad esempio *1.5 h a 90 EUR*, oppure *0.75 kg a 12.5 EUR per 10 kg*) mostra sotto la descrizione la quantità esatta, la sua unità e il prezzo inserito, come li stampa il PDF; il suo importo è quello fissato all'emissione della fattura. Una riga registrata da una versione più recente dell'app è mostrata così com'è e indica che non può essere usata qui: per lavorarci occorre aggiornare l'app.
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 
@@ -2628,7 +2718,9 @@ Vuole trovare in un solo posto tutto ciò che lo spazio vende e fattura.
 
 Un ospite che non è membro occupa un posto per un giorno o qualche ora, paga all'accoglienza e riceve una fattura.
 
-<!-- image: user-money-guest-passes -->
+![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
+
+*Pass venduti*
 
 **Passaggi**
 
@@ -2839,6 +2931,171 @@ Vuole vedere il denaro registrato in entrata e in uscita, e ciò che resta da pa
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
+### Conti bancari
+
+**Destinatari:** Amministratore · Proprietario
+
+Un conto bancario è un unico record dell'attività: il conto in cui si importano i suoi estratti, qualunque nome gli diano i file della banca.
+
+**Passaggi**
+
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi **Conti bancari**.
+2. Tocchi **Aggiungere un conto bancario** e indichi **Nome**, **IBAN**, eventuali **Altri identificativi** e i nomi con cui è **Noto anche come** (uno per riga), la **Valuta** e, se l'attività tiene qui la contabilità, il **Conto contabile**.
+3. All'importazione di un estratto, scelga il suo conto: un file dello stesso conto con due nomi non importa mai due volte un movimento.
+
+**Da sapere**
+
+- **Estratti senza conto** elenca i nomi con cui sono stati importati estratti e che nessun conto porta ancora. Tocchi **Aggiungere a un conto** per aggiungere un nome al suo conto: i suoi estratti sono allora di quel conto.
+- Un nome, un IBAN o un identificativo appartiene a un solo conto.
+- Un conto non più usato si archivia: i suoi estratti lo conservano.
+
+### Catalogo di abbonamenti e carnet
+
+**Destinatari:** Amministratore · Proprietario
+
+Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gli abbonamenti, i carnet di un numero di usi e gli usi singoli, quelli del coworking come quelli dello studio. Ogni voce indica che cos'è un uso (una mezza giornata, una sessione, un giorno o un'ora), quanti usi contiene o quale quota del mese consente un abbonamento, quanto restano validi gli usi e il prezzo.
+
+**Passaggi**
+
+1. Attivi **Catalogo di abbonamenti e carnet** in **Impostazioni**, poi **Funzionalità**.
+2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
+3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
+4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
+
+**Da sapere**
+
+- Con il catalogo attivo, un carnet contato in ore paga un appuntamento in base alla sua durata: un appuntamento di due ore ne usa due, e annullarlo le restituisce.
+- Un abbonamento a quota è tariffato secondo la fascia in cui cade la sua quota: cambiare una fascia ne cambia qui il prezzo.
+- Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
+- Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
+- La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+
+### Categorie di spesa
+
+**Destinatari:** Amministratore · Proprietario
+
+Le categorie sotto cui si registra una spesa o un giustificativo sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con quattro: Caffè e cucina, Materiale, Attrezzatura e Altro.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di spesa**.
+2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle come le propone il modulo di spesa.
+3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta per una spesa nuova. **Categorie ritirate** le elenca, con **Ripristinare**.
+
+**Da sapere**
+
+- Una spesa conserva la categoria sotto cui è stata registrata: rinominare o ritirare una categoria non cambia mai ciò che è già registrato.
+- Una categoria predefinita si legge con le parole dell’app finché non le si dà un nome proprio; salvare un nome vuoto restituisce le parole dell’app.
+- Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
+- Il modulo di spesa e quello del giustificativo propongono solo le categorie di questo elenco.
+
+### Categorie di servizi
+
+**Destinatari:** Amministratore · Proprietario
+
+Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nella pagina pubblica, sono l’elenco proprio dell’attività, con parole proprie. Un’attività inizia con i testi che i suoi servizi portavano già.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**.
+2. Toccare **Nuova categoria**, indicare il **Nome** e salvare. Toccare una categoria per rinominarla, oppure usare **Sposta su** e **Sposta giù** per ordinarle.
+3. Toccare **Ritirare** su una categoria non più usata: non viene più proposta a un altro servizio. **Categorie ritirate** le elenca, con **Ripristinare**.
+4. Nella scheda di un servizio, scegliere la sua **Categoria** da questo elenco, oppure **Nessuna categoria**.
+
+**Da sapere**
+
+- Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
+- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
+- Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
+- La scheda di un servizio propone solo le categorie di questo elenco.
+
+### Profili di esportazione contabile
+
+**Destinatari:** Amministratore · Proprietario
+
+I numeri che servono al file di un commercialista sono conservati una volta per ogni emittente invece di essere digitati a ogni esportazione. Per DATEV sono i numeri di consulente e di cliente, la lunghezza dei conti e i primi conti di debitori e creditori. Un’esportazione parte dal suo profilo, e il registro delle esportazioni nomina il profilo usato.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di esportazione contabile**.
+2. Toccare **Nuovo profilo**, scegliere l’**Emittente** (una sede, o l’intera attività), compilare i numeri e salvare. Toccare un profilo per cambiare i suoi numeri.
+3. Toccare **Ritirare** su un profilo non più usato: nessuna esportazione parte da esso. **Profili ritirati** li elenca, con **Ripristinare**.
+4. Nell’esportazione DATEV, scegliere il **Profilo** e i numeri sono compilati. Attivare **Conservare questi numeri** per tenere quanto digitato per la prossima esportazione.
+
+**Da sapere**
+
+- Ogni emittente ha un profilo DATEV attivo.
+- Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
+- Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
+
+### Profili di dichiarazione IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Chi presenta le dichiarazioni IVA viene conservato per Paese, con il giorno da cui si applica ciascun insieme di dati: l’ufficio delle entrate, il numero fiscale tedesco (Steuernummer), la periodicità, il dichiarante italiano e gli indicatori spagnoli. Ogni dichiarazione conserva i dati con cui è stata preparata: il file di una dichiarazione presentata non cambia quando l’impresa o i suoi dati cambiano in seguito.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di dichiarazione IVA**.
+2. Toccare **Aggiunga dati di dichiarazione**, scegliere il **Paese** e il giorno da cui si applicano i dati, compilare ciò che il Paese richiede e salvare.
+3. Per cambiare i dati, toccare una riga: una nuova riga parte dai suoi dati con un giorno proprio. La riga precedente resta per le dichiarazioni preparate con essa.
+4. Toccare **Ritirare** su una riga che non si applica più. **Profili ritirati** le elenca, con **Ripristinare**.
+
+**Da sapere**
+
+- Una dichiarazione registra, quando viene preparata, l’impresa così com’è e la riga in vigore l’ultimo giorno del periodo. Preparata di nuovo, li riprende; presentata, li conserva.
+- La prima volta che un file IVA chiede i dati del Paese (il dichiarante italiano, gli indicatori spagnoli, la Steuernummer), le risposte vengono conservate qui dal primo giorno del periodo: il file successivo non chiede più nulla.
+- Una dichiarazione presentata prima di questa funzione non ha dati registrati: il suo file li chiede di nuovo e lo indica.
+
+### Profili di pagamento
+
+**Destinatari:** Amministratore · Proprietario
+
+Un profilo di pagamento dice quando scade una fattura o una fattura del fornitore: i giorni dopo la data, poi fino alla fine di quel mese oppure no. Porta anche uno sconto per pagamento anticipato (una percentuale e i suoi giorni), la penale di mora come tasso annuo e l’indennità di recupero. Un profilo è quello predefinito dell’azienda; un membro o un fornitore può averne uno proprio.
+
+**Passaggi**
+
+1. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Profili di pagamento**.
+2. Toccare **Nuovo profilo**, indicare **Nome** e **Giorni alla scadenza**, attivare **Poi fino alla fine di quel mese** dove vale, e compilare **Sconto per pagamento anticipato (%)** con **Sconto entro (giorni)**, **Penale di mora (% annuo)** e **Indennità di recupero** dove l’azienda li indica. Attivare **Predefinito dell'azienda** per il profilo che segue un membro o un fornitore senza un profilo proprio.
+3. Su un profilo, toccare la stella per renderlo predefinito, o **Ritirare** per non offrirlo più; un profilo ritirato torna con **Ripristinare**.
+4. Per un membro, aprire la sua pagina: la scheda **Condizioni di pagamento** nomina il profilo secondo cui scadono le sue fatture. Un amministratore che può cambiare le condizioni di pagamento sceglie un altro **Profilo di pagamento** e tocca **Richiedere questo profilo**; la modifica passa in convalida come una modifica del testo delle condizioni.
+5. Per un fornitore, aprire i suoi **Contatti** e scegliere il suo **Profilo di pagamento** tra le condizioni concordate con lui.
+6. Su un preventivo o una fattura libera, **Condizioni di pagamento** mostra **Condizioni del cliente**; scelga un altro profilo quando solo questo documento scade diversamente. La fattura propone allora la sua scadenza secondo quel profilo.
+
+**Da sapere**
+
+- Una fattura scade secondo il profilo del suo membro, altrimenti secondo il profilo predefinito, altrimenti secondo i giorni delle impostazioni dei solleciti. La data si fissa all’emissione: cambiare un profilo in seguito non sposta nessuna fattura emessa.
+- Anche la stampa segue il profilo: una fattura, una bozza o proforma, l'estratto, l'accordo e la lettera di pagamento di un membro stampano le clausole di pagamento del profilo in vigore (quello del membro, altrimenti il predefinito), e il rapporto dell'attività quelle del predefinito. La norma della penale di mora e dell'indennità di recupero è citata per il paese dell'attività. Una clausola che l'attività ha scritto nelle sue menzioni di fattura prevale sempre.
+- Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
+- Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
+- I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
+- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente, e così il preventivo stesso.
+
+### Contatti e condizioni dei fornitori
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito. Porta anche quanto concordato una volta: la valuta dei suoi ordini, i giorni di scadenza delle sue fatture e i giorni di consegna dei suoi ordini.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-order) · Willow Yoga ordina dodici tappetini. Confronta l’acquisto del centro con la vendita del fornitore, che non ha bisogno dei dati degli allievi.
+
+**Passaggi**
+
+1. Aprire **Acquisti**, poi **Fornitori**, e toccare **Contatti** su un fornitore.
+2. Toccare **Nuovo contatto**, indicare **Nome**, **Ruolo**, **E-mail** e **Telefono**, e attivare **Contatto di acquisto preferito** per la persona a cui è indirizzato un nuovo ordine. Un altro contatto che era preferito smette di esserlo.
+3. In **Condizioni concordate con questo fornitore** inserire **Valuta dei suoi ordini**, **Giorni di scadenza di una fattura dopo la sua data** e **Giorni di consegna attesi per un ordine dopo il suo invio**, e salvare.
+4. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Ruoli dei contatti** per aggiungere, rinominare, ordinare o ritirare i ruoli.
+
+**Da sapere**
+
+- Il contatto di acquisto preferito ha un indirizzo e-mail. Un nuovo ordine al fornitore parte con quell’indirizzo come destinatario e con il tempo di consegna come giorno atteso; ciò che si scrive sopra resta.
+- Un contatto ritirato non è più preferito e si può ripristinare. Un contatto non viene mai eliminato.
+- Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
+- I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
+- Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
+- L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo netto per unità di acquisto** con la **Valuta del prezzo**, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
+
 ### Saldi dei fornitori
 
 **Destinatari:** Amministratore · Proprietario
@@ -2846,6 +3103,703 @@ Vuole vedere il denaro registrato in entrata e in uscita, e ciò che resta da pa
 Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è distinto dalla spesa annuale dei documenti di acquisto; le valute sono mostrate separatamente. Un importo in sospeso fa parte del saldo, ma non è attualmente pagabile.
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
+
+Un fornitore che è anche uno dei suoi membri (un insegnante che le vende tappetini, un membro che ripara le sue sedie) può essere collegato a quel membro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro** e poi il membro; un membro con il nome del fornitore compare per primo. La scheda indica allora **Anche membro**, e la pagina del membro **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che il membro le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+
+Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso: chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
+
+Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+
+### Clienti fatturati
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le persone e le aziende a cui si fattura, con o senza account. Non sono membri: non hanno un account, non vedono nulla dell'attività e non contano tra i membri.
+
+Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. La partita IVA è controllata solo nella forma, mai verificata. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
+
+Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
+
+### Accesso con account per un cliente fatturato
+
+**Destinatari:** Amministratore · Proprietario
+
+Apra **Vendite e incassi** e poi **Clienti fatturati**, apra un cliente e scelga **Gestire** sotto **Accesso con account**. Qui permette a un cliente di leggere le proprie fatture dal proprio account, senza farne un membro. Serve il diritto di gestire i clienti fatturati.
+
+Scelga **Creare un codice d'invito**. Il codice viene mostrato una sola volta, con il suo ultimo giorno: lo consegni subito al cliente, perché non può essere riletto. Il cliente lo inserisce in **Usare un codice di fatturazione**, sotto **Le mie finanze**, verifica chi lo invita e accetta. Fino ad allora l'invito resta in attesa. Un codice vale per un account; un cliente può essere letto da più account, ciascuno invitato a parte, e un account può leggere più clienti: chi acquista a titolo personale e per un'azienda mantiene due debitori distinti.
+
+L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Terminare l'accesso** ferma la lettura da quel momento; non viene cancellato nulla, le fatture e la loro cronologia restano come sono. Il cliente non è mai un membro: dall'accesso non derivano prenotazioni, elenco, community, ruolo né piano. Se l'elenco non può essere letto, riprovi invece di crederlo vuoto; se una risposta non arriva, scelga di nuovo **Creare un codice d'invito**: la stessa richiesta dà lo stesso invito, mai un secondo.
+
+**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing)
+
+### Collegare un cliente fatturato alla sua azienda
+
+**Destinatari:** Amministratore · Proprietario
+
+Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, può chiederle di confermare che la sua scheda cliente è quell'azienda. Un collegamento dice a entrambe le parti chi è chi e non concede nulla a nessuna: ciò che il cliente legge delle sue fatture continua a venire dall'**Accesso con account**.
+
+**Passaggi**
+
+1. Chieda al cliente un codice di collegamento. Un amministratore di quell'azienda apre **Spazio di coworking** e poi **Codici di collegamento per i fornitori**, sceglie **Crea un codice** e lo copia con **Copia il codice**. Il codice è mostrato solo allora; vale una volta, per due settimane.
+2. Apra **Vendite e incassi** e poi **Clienti fatturati**, apra il cliente e scelga **Gestire** sotto **Collegamento aziendale**. Le serve il diritto di gestire i clienti fatturati.
+3. Scriva o incolli il codice e scelga **Chiedi all'azienda**. Appena l'azienda conferma, il cliente mostra **Azienda verificata**.
+4. Nell'azienda interpellata, il proprietario riceve un avviso nella posta in arrivo. Un amministratore apre **Spazio di coworking** e poi **Collegamenti cliente richiesti a questa azienda**, legge chi chiede e per quale cliente, e sceglie **Conferma** o **Rifiuta**.
+
+**Da sapere**
+
+- Un codice scritto male, usato, scaduto o revocato, e un codice della sua stessa azienda, sono rifiutati con le stesse parole: un codice non dice mai se è esistito. Spazi, trattini e maiuscole o minuscole non contano.
+- L'azienda che ha creato un codice vede i suoi codici nella stessa schermata, con il giorno in cui ciascuno smette di valere, e revoca quello che non vuole più far usare con **Revoca**.
+- Scegliere di nuovo **Chiedi all'azienda** dopo una risposta persa chiede una sola volta. Dopo un rifiuto può chiedere di nuovo: è una nuova richiesta.
+- Ciascuna parte termina un collegamento con **Termina il collegamento**. Nulla viene cancellato: la richiesta e la sua risposta restano registrate.
+
+**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access)
+
+### Una fattura cliente senza mese
+
+**Destinatari:** Amministratore · Proprietario
+
+Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un risultato concordato) e vuole fatturarlo subito, senza prenotazione, abbonamento o mese alle spalle. Servono il diritto di emettere fatture e la funzione **Fatture singole**.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-invoice) · Sam fattura una lezione a Willow Yoga. Confronta la fattura di vendita di Sam con la fattura di acquisto registrata dal centro.
+
+**Passaggi**
+
+1. Apra **Fatture** e scelga **Fattura cliente senza mese**.
+2. Scelga il cliente, poi la data della prestazione e la scadenza.
+3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole.
+4. Scelga **Verificare la fattura**. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.
+5. Scelga **Emettere la fattura** per confermare. La fattura viene numerata, conservata così come emessa e aperta.
+
+**Da sapere**
+
+- La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
+- Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
+- La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
+- Modificare poi il catalogo o il cliente non cambia mai una fattura emessa.
+- Una riga venduta dalle scorte parte nell’unità di vendita dell’articolo: il selettore **Unità** offre le unità in cui l’articolo si converte (le sue unità di vendita, di acquisto e di giacenza e quelle che si convertono in esse), le stesse che la fattura accetterà. Una riga senza articolo, o un articolo senza gestione delle scorte, offre le unità dell’attività. Lo stesso selettore e la stessa regola servono vendite, preventivi, acquisti, ricezioni e incarichi Per un’unità in cui l’articolo non si converte ancora, un membro che può modificare l’articolo trova **Aggiungi una conversione…** in fondo all’elenco: scelga l’unità, indichi quante unità dell’articolo contiene (1 scatola = 12 pezzi) e la riga la prende. Le unità si creano nella pagina Dati anagrafici..
+
+**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Pagare fatture senza mese](help:user.money.finances.standalone)
+
+### Beni su una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un preventivo accettato che Lei fattura) vende un articolo che tiene a scorta. Le scorte seguono la fattura.
+
+**Da sapere**
+
+- L'emissione fa uscire i beni. Quando sceglie **Emettere la fattura**, i beni escono dal luogo indicato in **Impostazioni del magazzino** → **Regole del magazzino** → **Luogo da cui escono i beni venduti in fattura**, nello stesso passo in cui la fattura riceve il suo numero. Un articolo gestito a lotti esce dal lotto che la riga indica, altrimenti prima da quello con la scadenza più vicina; un articolo gestito pezzo per pezzo esce con i pezzi che la riga indica.
+- Una mancanza è segnalata prima dell'emissione. **Verificare la fattura** nomina la riga i cui beni non sono disponibili. La sua emissione è rifiutata, e nulla viene numerato, a meno che l'attività consenta **Le scorte possono scendere sotto zero**. Anche allora, un articolo gestito a lotti o pezzo per pezzo non scende mai sotto zero.
+- Segnare la fattura come errata fa rientrare i beni. **Segna come errata** li riporta al luogo da cui sono usciti, con il loro lotto e i loro pezzi, registrati come reso del cliente di quella fattura. I beni che il cliente ha già reso tramite le scorte non rientrano una seconda volta.
+- Una fattura mensile non porta articoli a scorta, e le sue scorte non sono toccate.
+
+**Vedere anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Scegliere una riga tra i propri servizi](help:user.money.lines.service)
+
+### Note di credito
+
+**Destinatari:** Amministratore · Proprietario
+
+Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente rende due articoli su tre, o un servizio è risultato più piccolo. È un documento numerato a sé che cita la fattura e le righe e quantità che accredita, ai prezzi e all'IVA fatturati. Le servono il diritto di emettere fatture e la funzione **Note di credito sulle fatture**.
+
+**Passaggi**
+
+1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
+2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
+3. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
+
+**Da sapere**
+
+- Una nota di credito o segnare come errata. **Segna come errata** dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e **Annulla questa fattura, emessa per errore** non è più proposto.
+- Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
+- I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
+- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
+
+**Vedi anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
+
+### Preventivi
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprire **Vendite e incassi** e poi **Preventivi**. Qui si fa un'offerta a un cliente fatturato prima di fatturargli.
+
+Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Salva bozza** la conserva; **Invia** congela quella revisione, prende il riferimento successivo della serie dei preventivi e calcola gli importi in base alle impostazioni fiscali proprie. Una bozza non mostra importi: esistono solo dopo l'invio. Un preventivo inviato non cambia mai: **Modifica** crea un'altra revisione e **Annulla il preventivo** lo ritira. Un'offerta oltre la sua data risulta scaduta. Un preventivo non fattura, non registra e non incassa nulla; la fatturazione di uno accettato viene dopo.
+
+Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, qualunque cosa succeda poi a quella fattura.
+
+Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Validità predefinita di un preventivo** (all’inizio 30 giorni) e **Validità massima di un preventivo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
+
+**Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Passo dei numeri di riga di preventivi e ordini**, nelle impostazioni dello spazio.
+
+Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
+
+### Ordini clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprire **Vendite e incassi** e poi **Ordini clienti**. Qui si annota ciò che un cliente fatturato ha ordinato (per telefono, per e-mail o al banco) prima di consegnarlo e fatturarlo. La funzione è disattivata finché non la si attiva in **Funzionalità**; richiede i clienti fatturati.
+
+Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chiesto un giorno, **Desiderato entro il**, il **Riferimento del cliente** se ne ha dato uno, e le righe. **Salva bozza** la conserva; **Conferma l'ordine** congela quella revisione, prende il numero successivo della serie degli ordini (ORD- e l'anno, per cominciare) e calcola gli importi secondo le proprie impostazioni fiscali. Una bozza non mostra importi: esistono solo una volta confermato l'ordine.
+
+Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato.
+
+Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e non prende alcun numero di fattura. Chi emette fatture prende e conferma gli ordini; chi legge le finanze li vede.
+
+**Da un preventivo.** Quando il cliente ha accettato un preventivo, lo apra e scelga **Creare l'ordine**: l'ordine viene scritto come bozza per lo stesso cliente, con le righe accettate, l'ordine d'acquisto del cliente come riferimento e le note del preventivo. Lo controlli e lo confermi come ogni ordine. L'ordine mostra **Dal preventivo** e il numero del preventivo, a un tocco dal preventivo; il preventivo offre allora **Aprire l'ordine** invece di **Fatturare questo preventivo**, perché viene fatturato dal suo ordine, mai accanto. Un preventivo ha al massimo un ordine: richiederlo, anche da parte di una seconda persona, apre lo stesso ordine. Se l'ordine viene annullato, il preventivo può di nuovo essere fatturato direttamente. Senza gli ordini dei clienti, un preventivo accettato viene fatturato come prima.
+
+**Fatturato.** Un ordine confermato offre **Fatturare questo ordine**. Indichi le date della prestazione e di scadenza e scelga **Controllare la fattura**: la fattura è calcolata secondo le Sue impostazioni fiscali e confrontata con il totale che l'ordine ha fissato; se differisce (la data, i dati del cliente o i dati fiscali sono cambiati), Lei conferma di averla esaminata. **Emettere la fattura** la emette una sola volta: richiederlo, anche da parte di una seconda persona, dà la stessa fattura, e una risposta che non è tornata viene cercata nell'ordine prima di offrire qualsiasi altra cosa. La fattura riporta il riferimento del cliente e le **Condizioni di pagamento** indicate dall'ordine; poi l'ordine è fatturato e apre la sua fattura; non può più essere modificato né annullato. Un ordine con una modifica aperta viene fatturato quando la modifica è confermata o scartata. Quando l'ordine viene da un preventivo, il preventivo è fatturato con esso, con la stessa fattura.
+
+**Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
+
+**La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta.
+
+### Scegliere una riga tra i propri servizi
+
+**Destinatari:** Amministratore · Proprietario
+
+In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal catalogo dei servizi invece di essere scritta da zero. Nella riga, aprire **Servizio del catalogo** e sceglierne uno. La riga viene compilata con il nome del servizio (quando la descrizione è vuota o porta ancora il nome del servizio scelto prima), il suo prezzo come prezzo IVA inclusa, la sua aliquota IVA e ciò che fornisce, e ricorda da quale servizio proviene. Scegliere **Nessun servizio (riga libera)** per scrivere una riga con parole proprie: i due tipi possono convivere in uno stesso documento.
+
+**Da sapere**
+
+- Tutto ciò che il servizio ha compilato resta modificabile nella riga. Nella riga resta ciò che è stato concordato con il cliente.
+- Modificare o ritirare poi il servizio dal catalogo non cambia mai un preventivo, una bozza o una fattura già scritti. Un servizio ritirato resta visibile nella riga che lo contiene e non viene più proposto per una riga nuova.
+- Gli articoli tenuti in magazzino non sono servizi: si scelgono con **Venduto dalle scorte** nella riga.
+- Un servizio che non è tra i servizi attivi viene rifiutato al salvataggio del preventivo o della bozza, e la riga viene indicata.
+
+### Consegnare le merci a parte dalla fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppure le consegnate su un preventivo accettato prima di fatturarlo.
+
+Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
+
+Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
+
+### Servizi in corso
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprite **Vendite e incassi** e poi **Servizi in corso**. Qui seguite ogni servizio che vi è stato ordinato, dall'ordine al lavoro concluso.
+
+Aprite l'avanzamento di una riga di un preventivo accettato con **Seguire questo servizio** sul preventivo, oppure scegliete **Nuovo servizio** per concordarne uno direttamente, prima di qualsiasi preventivo o fattura: il cliente, ciò che è ordinato e in che quantità. Un servizio è **Ordinato**, poi **Avviato**, poi **Concluso**; prima che sia concluso potete **Annullare il servizio**, indicando il motivo. Ogni passaggio resta nella sua cronologia.
+
+Il preventivo, la fattura e i pagamenti restano esattamente come sono: il servizio mostra le fatture su cui è fatturato, quanto è stato pagato ed eventuali correzioni, ma seguire il lavoro non fattura, non incassa e non cambia nulla. Esiste un solo servizio per riga ordinata, comunque lo raggiungiate: dal preventivo o dalla fattura che l'ha fatturato.
+
+Un servizio impegnato direttamente si fattura dalla sua pagina. **Fatturarlo** apre una nuova fattura con il cliente e la riga del servizio già scritti: indica il prezzo, controllala e **Emettere la fattura**; la riga emessa viene collegata al servizio, che si riapre con la fattura sotto **Fatturato su**. Se l'hai fatturato in altro modo, **Collega una fattura** elenca le righe delle fatture emesse a quel cliente: scegli quella che l'ha fatturato. Una riga già collegata a un altro servizio, o quella di un altro cliente, viene rifiutata e nulla viene collegato.
+
+Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.
+
+### Magazzino
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
+
+- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta.
+- **Movimenti** è il registro di ogni movimento; apritene uno per vedere cosa si è mosso, come memorizzato e come inserito.
+- **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
+- **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
+- **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
+- **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
+
+**Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
+
+**Prelevare merce.** Quando la funzione *Prelevare merce* è attiva e il vostro ruolo può muovere le giacenze, **Prelevare merce** registra ciò che l'attività ha consumato o perso, e che esce definitivamente dalle giacenze. Una perdita dice perché: scegliete la causa — scaduta, danneggiata, deteriorata, mancante o altro — e aggiungete una nota se volete; una perdita senza causa non viene registrata. La causa e la nota sono mostrate con il movimento.
+
+Una vendita che non si può confermare perché il magazzino principale contiene meno del richiesto indica ciò che il magazzino contiene e propone **Aprire il magazzino** per quell'articolo.
+
+Una voce compare solo quando la sua funzione è attiva e il vostro ruolo consente la sua pagina: chi può solo guardare vede le pagine, non le impostazioni. Gli acquisti tengono ciò che si compra; le vendite, ciò che si vende.
+
+### Ubicazioni e indirizzi
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole indicare dove si tiene ogni cosa, perché ricevimento, conteggio e prelievo sappiano dove andare.
+
+Apra **Magazzino → Configurazione → Ubicazioni**. Un’ubicazione ha un livello: **Sede** (una filiale o un deposito centrale), **Zona** (area di vendita, retro, cortile), **Corsia**, **Campata** e **Scaffale** o **Cassetto**. Un’ubicazione sta solo sotto il livello immediatamente superiore: una zona sotto una sede, una corsia sotto una zona, una campata sotto una corsia, uno scaffale sotto una campata. Un banco, una cucina, un veicolo, una macchina o uno slot si colloca ovunque. Un magazzino creato prima dei livelli conta come sede.
+
+Ogni ubicazione ha un **indirizzo**, scritto con i codici dei suoi livelli superiori: `MAIN-SALES-A03-B02-S4` è il negozio principale, l’area di vendita, la corsia 3, la campata 2, lo scaffale 4. Il codice di un’ubicazione deve solo differire da quelli accanto sotto lo stesso livello superiore, quindi ogni campata può avere il proprio scaffale `S4`. Se rinomina un’ubicazione, gli indirizzi sotto di esso lo seguono. Digiti una parte di un indirizzo, un nome o un codice a barre nella ricerca per trovare un’ubicazione. Un’ubicazione si legge con il suo indirizzo ovunque compaia: nel magazzino, nei movimenti, nel percorso di un trasferimento e nelle ubicazioni che un movimento propone. **Stampa le etichette** crea un PDF delle ubicazioni mostrate, un’etichetta ciascuna: l’indirizzo in grande, il nome sotto e un codice a barre (quello dell’ubicazione, altrimenti il suo indirizzo) che una scansione ritrova.
+
+**Da sapere**
+- Una sede indica se **riceve dai fornitori**; disattivato, la merce vi arriva solo per trasferimento da un’altra sede.
+- Un’ubicazione sotto una sede è **prelievo** (area di vendita) o **riserva** (scorta); è un’indicazione, mai una quantità.
+- Il carattere tra i livelli è l’impostazione dell’azienda **Separatore nell’indirizzo di un’ubicazione** (trattino, punto, barra o due punti); cambia solo come si scrive l’indirizzo. Si imposta in **Impostazioni del magazzino**.
+
+### Riordino: cosa è basso e cosa ordinare
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole vedere cosa sta per finire e ordinarlo senza scorrere gli scaffali.
+
+Quando un articolo scende al suo punto di riordino, chi può gestire il magazzino o gli acquisti riceve **un avviso** nella posta in arrivo (sotto Denaro): l’articolo, la sede, la disponibilità e il punto. Viene dato una sola volta finché la scorta resta bassa, e lo dice quando la scorta risale sopra il punto. Toccandolo si apre questa pagina.
+
+Apra **Magazzino → Riordino** (la funzione *Punti di riordino* deve essere attiva). La pagina ha due elenchi.
+
+- **Scorta bassa** elenca ogni articolo o variante al suo punto di riordino o sotto, per sede, con la giacenza e il punto. Viene letta dal registro del magazzino, esatta, nell’unità dell’articolo; un articolo senza punto di riordino non compare mai. Un’ubicazione in transito non conta come giacenza.
+- **Cosa ordinare** raggruppa ciò che è basso per fornitore il cui articolo è indicato come **preferito**, nell’unità d’acquisto di quell’articolo, arrotondata a unità intere. Un articolo senza articolo del fornitore preferito compare sotto **Nessun fornitore scelto**: ne indichi uno negli articoli del fornitore dell’articolo.
+
+**Crea bozza d’ordine** crea una bozza d’ordine d’acquisto da un gruppo. È solo una bozza: nulla viene ordinato, valorizzato o inviato finché non la conferma negli ordini d’acquisto. Serve il diritto di gestire gli acquisti; chiedere due volte la stessa bozza la crea una sola volta.
+
+I **punti di riordino** (sotto le due liste) rendono basso un articolo. Ognuno mostra l’articolo, la sede, il livello e che cosa ordinare allora: una quantità, *fino a* un livello, o niente (segnala soltanto). Chi può gestire il magazzino ne aggiunge uno con **Aggiungi un punto di riordino** o ne apre uno per modificarlo. Il livello e la quantità sono numeri esatti (la virgola decimale va bene); un livello fino a cui ordinare deve essere sopra il punto, un punto indica una quantità o un livello, non entrambi, e un articolo ha un punto per sede (e variante). L’articolo, la variante e la sede di un punto non si cambiano dopo: ne crei un altro. Un punto disattivato viene conservato e non segnala nulla.
+
+### Il registro degli articoli
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole un’unica lista che dica, per ogni articolo e variante, che cos’è, quanto costa e a quanto si vende, dove va e quanto ce n’è.
+
+Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, poi il suo prezzo, ciò che è disponibile e la sua ubicazione abituale, e un contrassegno quando all’articolo manca qualcosa: *Scorta bassa*, *Senza prezzo* o *Senza ubicazione*. Su un telefono ogni articolo è una scheda; su un tablet tenuto in orizzontale o su un computer gli articoli formano una tabella con le colonne **Nome**, **Prezzo**, **Disponibile**, **Ubicazione abituale**, **Gruppo** e **Stato**, ordinata con un clic su **Nome**, **Prezzo** o **Disponibile**. Apra un articolo per vedere e modificare tutto ([La pagina di un articolo](help:user.money.stock.item)), oppure agisca dalla lista ([Agire su un articolo dalla lista](help:user.money.stock.actions)).
+
+- **Filtri** per un’ubicazione per vedere ciò che vi è sistemato e nelle ubicazioni sottostanti, oppure scelga il chip *Senza ubicazione abituale* per vedere ciò che ne ha ancora bisogno.
+- **Cerchi** per nome, codice a barre o indirizzo. Digitare o scansionare un codice a barre nella ricerca e confermare apre quell’articolo.
+- Le liste lunghe si caricano a pagine: scelga *Mostra altri*.
+- L’ultimo costo noto compare sulla pagina dell’articolo solo se il suo ruolo può vedere le finanze o gestire gli acquisti; altrimenti dice *costo non mostrato*. Un costo che nessuna consegna ha ancora dato resta *costo sconosciuto*, mai zero.
+
+### Agire su un articolo dalla lista
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gruppo — senza aprirne la pagina.
+
+- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
+- **Su un tablet tenuto in orizzontale o su un computer**, faccia clic su una riga per selezionarla: viene evidenziata e spuntata. La barra sopra la tabella nomina allora l’articolo e offre **Modifica nome, prezzo e IVA**, **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni del magazzino**, **Varianti**, **Articoli del fornitore** e **Apri**. Le frecce spostano la selezione; Invio o un doppio clic apre l’articolo accanto alla lista; **Annulla la selezione** lo rilascia.
+- Senza selezione, la barra dice *Selezioni un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
+
+**Da sapere**
+
+- Viene offerto solo ciò che il Suo ruolo consente: su un telefono gli altri chip non compaiono, quindi chi può solo vedere il magazzino non ne ha nessuno; su un computer sono in grigio. **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi, il resto quello di gestire il magazzino.
+- Dopo un salvataggio la lista rilegge l’articolo: la riga resta selezionata e mostra i nuovi valori.
+- **Gruppo** e **Tag** compaiono dove l’attività usa i gruppi di articoli e i tag.
+
+**Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [La pagina di un articolo](help:user.money.stock.item)
+
+### La pagina di un articolo
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogni parte dove la legge.
+
+Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia doppio clic sulla sua riga, prema Invio su di essa o scelga **Apri**: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la sua selezione. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
+
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica nome, prezzo e IVA** apre l’editor del servizio.
+- **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
+- **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
+- **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
+- **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere.
+
+**Da sapere**
+
+- **Modifica nome, prezzo e IVA** richiede il diritto di gestire i servizi; ogni altra azione quello di gestire il magazzino. Chi può solo vedere il magazzino legge la panoramica, il magazzino e le varianti, senza alcuna azione.
+- **Unità di vendita** e **Unità di acquisto**, nell'editor dell'articolo, sono le unità in cui parte una riga. Lasciate vuote, seguono il gruppo dell'articolo in tempo reale: il campo indica *Gruppo: <unità>*. Quella scelta è dell'articolo, e **Usi quella del gruppo** la restituisce. L'unità di giacenza è fissa quando la giacenza si è già mossa in essa.
+- I contrassegni in cima alla pagina dicono che cosa manca ancora all’articolo.
+- Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
+
+**Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [Gruppi di articoli](help:user.money.stock.groups)
+
+### Gruppi di articoli
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole dire una volta ciò che una famiglia di articoli ha in comune — quanto dura, come viene tracciata, ogni quanto viene contata — e che ogni articolo la segua.
+
+Apra **Magazzino → Configurazione → Gruppi di articoli** (serve la funzione *Gruppi di articoli* sotto la gestione del magazzino). Un gruppo ha un nome, sta in alto o dentro un altro gruppo (un solo livello di sottogruppi) e porta le impostazioni che sceglie: **tracciamento**, **durata di conservazione**, **modalità tag**, **unità di magazzino**, **conta ogni n giorni**, **età minima** e **venduto a peso**. Un’impostazione lasciata *Non impostato* non è decisa a questo livello.
+
+- **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per vedere da dove viene ogni impostazione (*Dal gruppo Bevande dal 3 dic.* o *Valore proprio*), spostarlo in un altro gruppo e restituire un valore proprio con **Usa il valore del gruppo**. Nelle **impostazioni di magazzino** dell’articolo, *Valore proprio* compare accanto a un’impostazione per cui l’articolo mantiene un valore proprio rispetto al suo gruppo (tracciamento, scadenza, unità di inventario).
+- **Ogni modifica è mostrata in anteprima.** Salvando un gruppo vede prima cosa raggiunge la modifica: *si applica a 1, 1 mantengono il proprio valore, 0 non sono raggiungibili*. Nulla viene applicato finché non salva una seconda volta; ogni modifica intermedia chiede una nuova anteprima. Un articolo che la modifica non può raggiungere (ad esempio un’unità su un articolo che ha già movimenti) viene elencato, e la modifica del gruppo viene salvata per gli altri.
+- **Proposte e prezzi.** Un gruppo può proporre a un nuovo articolo un'**unità di acquisto predefinita** con il suo fattore (un numero o una frazione come 1/3), un **punto e una quantità di riordino** e una **zona di giacenza**: vengono copiati in un nuovo articolo come punto di partenza e non raggiungono nessun articolo esistente. L'**aliquota IVA**, il **tipo di operazione**, l'**arrotondamento del prezzo** e il **margine obiettivo sul costo** li mostra e li imposta solo chi può gestire i servizi e vedere le finanze; per tutti gli altri non sono né mostrati né modificati da un salvataggio.
+- **Imposta e unità di ricezione.** Un gruppo indica anche l'**IVA alla vendita**, l'**IVA all'acquisto** (ognuna scelta tra le aliquote dell'azienda) e l'**Unità di ricezione delle merci** con il suo fattore. Come le unità del gruppo, sono seguite in diretta: un articolo senza valore proprio legge quello attuale del suo gruppo e lo dice, una modifica del gruppo lo raggiunge subito, e un articolo può prendere il proprio e restituirlo al gruppo. Una nuova riga d'ordine o di fattura per l'articolo parte con quell'aliquota, e una ricezione di merci propone l'unità di ricezione oltre alle unità della riga. Sono mostrate e modificate solo da chi può gestire i servizi e vedere le finanze.
+- **Cronologia.** Il foglio del gruppo elenca ogni modifica con quanti articoli ha raggiunto; la riga di origine di un articolo dice da quando.
+- Un sottogruppo non può avere sottogruppi; i tag per pezzo richiedono il tracciamento per pezzo; un gruppo ancora usato da articoli non si elimina (li sposti prima). Ciò che è già registrato — fatture, ricezioni, movimenti — non cambia mai.
+- Modificare i gruppi richiede il diritto di gestire il magazzino; leggerli, quello di vederlo.
+
+### Etichette da scaffale e cartellini prezzo
+
+**Destinatari:** Amministratore · Proprietario
+
+Desidera che gli scaffali mostrino nome, prezzo e codice a barre di ogni articolo, stampati da ciò che DesKilo sa già.
+
+Serve la funzione *Etichette da scaffale e cartellini prezzo* sotto la gestione del magazzino. Un gruppo di articoli, o un articolo che mantiene il proprio, indica un **formato di etichetta** scelto da un elenco:
+
+- **Etichette da scaffale, A4, 2 × 7** ed **Etichette da scaffale, A4, 3 × 8**: un foglio di etichette, creato come PDF e inviato alla stampa o alla condivisione del sistema.
+- **Cartellino prezzo, rotolo da 58 mm** e **Cartellino prezzo, rotolo da 80 mm**: cartellini stampati uno dopo l'altro sulla stampante di cassa di questo dispositivo.
+
+Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Modifica il gruppo** (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
+
+Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. Selezioni gli articoli (o **Tutti quelli mostrati**), imposti le copie di ciascuno (una per impostazione predefinita) e controlli il **Formato di questa stampa**: parte dal formato che ha la maggior parte degli articoli selezionati. **Anteprima** mostra le etichette come verranno stampate — le pagine A4 nella griglia del formato, o i cartellini alla larghezza del rotolo — e **Stampare** le stampa.
+
+- **Cosa riporta un'etichetta.** Il nome dell'articolo; il suo prezzo come lo vende la cassa, nella valuta dell'azienda; quando si vende in un'unità diversa dalla sua unità di magazzino (una bottiglia da 0,75 l), il prezzo per unità di magazzino (per l, kg o pezzo); e il suo codice a barre: il suo GTIN come EAN-13, altrimenti il suo codice come Code 128.
+- **Si propone solo ciò che questo dispositivo può stampare.** Senza una stampante di cassa impostata su questo dispositivo i cartellini prezzo non sono proposti; su una stampante da 58 mm solo quello da 58 mm.
+- **Articoli di un altro formato.** Gli articoli il cui formato proprio è diverso si stampano in quello scelto per questa stampa, e la finestra indica quanti sono.
+- **Formato da scegliere di nuovo.** Un formato di etichetta inserito come testo libero prima che i formati fossero un elenco mantiene il suo formato quando il testo ne indica uno; qualsiasi altro viene cancellato, e il gruppo o l'articolo mostra *Formato da scegliere di nuovo* con il testo che conteneva, finché non si sceglie un formato.
+- Stampare etichette richiede il diritto di vedere il magazzino. Con la funzione disattivata non si propone alcun formato e non si stampa nulla; un formato già impostato viene conservato.
+
+### Lavorare con uno scanner
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole ricevere, spostare e scaricare merce scansionando, senza toccare un campo.
+
+Uno scanner di codici a barre in modalità tastiera (digita il codice e preme Invio) funziona nei fogli di spostamento e di prelievo, nello stoccaggio di una consegna e in **Magazzino → Articoli** e **Magazzino → Configurazione → Posizioni**. Non serve toccare prima un campo. Un campo di testo con il focus mantiene la propria digitazione: ciò che scrive non viene mai scambiato per una scansione.
+
+- **Scansioni la posizione, poi gli articoli.** Un codice di posizione imposta la posizione corrente; resta finché non ne scansiona un’altra ed è mostrata in alto (*Sistemazione in …*). In uno spostamento la prima posizione è l’origine e la seconda la destinazione. Un codice di articolo, variante o confezione indica l’articolo e lo conta: un codice di cartone aggiunge la quantità esatta del cartone (ad esempio 12 pezzi) e un’etichetta di lotto imposta il lotto.
+- **Una scansione ripetuta** ne aggiunge una in più oppure, se la sua attività l’ha scelto nelle impostazioni del magazzino (*Scansione ripetuta*), la porta sul campo della quantità.
+- **Un codice che non indica nulla** dice *Codice … sconosciuto: aggiungerlo a un articolo?*; chi può gestire il magazzino apre gli articoli e lo assegna a uno. Una posizione che non può ricevere merce, o un articolo non tenuto a magazzino, viene rifiutato a parole e non si compila nulla.
+- **Una scansione non invia nulla.** Compila solo il modulo; il pulsante che preme esegue lo stesso comando, con gli stessi diritti, che senza scanner.
+- **La fotocamera.** Su un telefono o un tablet, **Scansiona con la fotocamera** (nella barra di scansione di un foglio di merce) apre la fotocamera come scanner: codici a barre dei prodotti (EAN-13, EAN-8, UPC-A/E, Code 128) ed etichette 2D di posizioni e prodotti GS1 (DataMatrix, QR). Ogni codice segue lo stesso percorso di uno scanner che digita, e la fotocamera resta aperta per scansioni ripetute, dicendo quanti codici ha letto e l’ultima riga. Un codice a barre con la cifra di controllo errata *non è stato letto bene*: scansioni di nuovo, non viene inviato nulla. Un’etichetta GS1 imposta l’articolo e, dove l’articolo traccia lotti o scadenza, il lotto e la data di scadenza. Come si conferma una lettura (nulla, una vibrazione, un clic) è un’impostazione del dispositivo in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**. Se la fotocamera non si avvia, consenta l’accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo; in un browser o su un computer, digiti il codice o usi uno scanner hardware.
+- **Impostazioni.** L’uso dello scanner dipende dalla funzione *Scanner* dell’attività, sotto la gestione del magazzino. L’intervallo massimo tra due tasti di una scansione (una persona scrive più lentamente di uno scanner) e ciò che termina un codice (Invio, Tab o entrambi) sono del dispositivo, in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**.
+
+### Tag con l’NFC del telefono
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole associare un chip NFC a un articolo o a una posizione e leggere chip mentre lavora, con il telefono che ha già.
+
+Con la funzione *Tag* attiva e un telefono che legge l’NFC, **Modifica i tag** sulla pagina di un articolo e il pulsante dei tag di ogni riga di **Magazzino → Configurazione → Posizioni** leggono un tag, e la barra di scansione di un foglio di merce mostra **Leggi un tag**. Il pulsante manca su un dispositivo senza NFC (un computer, la maggior parte dei tablet, un telefono con l’NFC spento): lì usi uno scanner o un lettore portatile.
+
+- **Associare un tag.** Apra i tag di un articolo o di una posizione, tocchi **Leggi un tag** e avvicini il chip al retro del telefono. Una lettura associa un tag. Rileggere lo stesso chip dice che era già associato qui e non associa nulla di nuovo; un chip associato a qualcos’altro viene rifiutato e dice a cosa. Un proprietario può avere più tag. Il server accetta il codice in maiuscolo o minuscolo, con spazi, due punti o trattini.
+- **Ritirare un tag** perso, danneggiato o sostituito: scelga il motivo. Un tag ritirato da poco non può essere associato di nuovo subito (l’attesa è un’impostazione del magazzino) e un tag su un pezzo ancora a magazzino non può essere ritirato.
+- **Leggere in un foglio di merce.** Un chip si legge come un codice scansionato: un tag di posizione imposta la posizione corrente, uno di articolo conta l’articolo. Un chip letto due volte in un foglio viene ignorato (*già letto*); un chip che non indica nulla dice *Tag sconosciuto*.
+- **Le etichette UHF** non sono leggibili da un telefono. Un articolo che ha solo quelle dice *usi il lettore RFID*.
+- Associare richiede il diritto di gestire il magazzino; leggere, quello di vederlo.
+
+### Cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+Serve clienti al banco e vuole ogni vendita in pochi secondi, numerata e pagata in contanti.
+
+Apra **Cassa** nel menu delle vendite (richiede la funzione scontrini di cassa e il diritto di emettere fatture). Gli articoli sono tasti: un tocco ne registra uno, un secondo tocco ne aggiunge un altro. Tocchi una riga per digitare esattamente la **Quantità venduta**, ad esempio 0,350 per un articolo a peso (una virgola è letta come punto; la quantità deve essere maggiore di zero, con al massimo sei decimali). Il server calcola il prezzo del carrello, imposta inclusa, e la cassa mostra **Totale da pagare**; sul telefono non si calcola nulla.
+
+Prema **Incassare in contanti** e digiti i **Contanti dati** (o **Importo esatto**). Meno del totale viene rifiutato prima di inviare qualsiasi cosa. Il server numera la vendita e la cassa dice il resto; **Cliente successivo** riparte da un carrello vuoto. Inviare due volte la stessa vendita non la vende mai due volte.
+
+Dove il suo paese non consente ancora la cassa, questa indica l'operazione mancante e non offre nulla: nulla viene numerato né incassato. Una riga di merce richiede la gestione del magazzino; un rifiuto del server è detto a parole.
+
+Un articolo tracciato indica da dove è stato preso. Quando vende un articolo gestito a lotti senza scegliere un lotto, la vendita lo preleva dai lotti in giacenza, prima quello che scade per primo e mai uno scaduto; sotto la riga venduta la cassa mostra il codice di ogni lotto come è stato ricevuto, con la quantità prelevata, per esempio **Lotto SUP-A × 2 · Lotto SUP-B × 1**, e ogni pezzo con la sua etichetta. Se l'azienda usa un lettore, scansioni l'etichetta di un pezzo per aggiungerlo: la vendita preleva esattamente i pezzi scansionati, e lo stesso pezzo due volte viene rifiutato. Questi identificativi di tracciabilità sono fissati con lo scontrino: modificare in seguito un lotto o un'etichetta non altera mai uno scontrino già emesso. Nel magazzino, la tracciabilità di un lotto o di un pezzo indica lo scontrino che lo ha venduto. La cassa prende la merce dal suo luogo di vendita e da tutti i luoghi sottostanti: il magazzino principale `MAIN`, salvo che ne scelga un altro, per cassa modificando la cassa o per tutta l'attività nell'impostazione *Luogo da cui vende la cassa*. Da un luogo accanto, come un retrobottega, non si vende.
+
+Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti disponibili sono elencati con la data e quanto resta, il primo a scadere per primo. Un lotto scaduto è mostrato e non può essere scelto. **Il primo a scadere (scelto dal magazzino)** restituisce la scelta al magazzino. Un articolo non tracciato per lotto dice che non ha un lotto da scegliere.
+
+**Giacenza sui tasti.** Un articolo con l'impostazione di cassa **Mostrare la giacenza alla cassa** attiva, sul suo gruppo di articoli o sull'articolo stesso, mostra sul tasto quanti ce ne sono in giacenza, nella sua unità di magazzino (**12 in giacenza**). Il numero conta i luoghi dell'attività che tengono giacenza, né le perdite né la merce in viaggio, e viene riletto dopo ogni vendita. È solo un'informazione: la cassa vende comunque un articolo a 0. È una funzione da richiedere: attivare prima **Giacenza sui tasti di cassa** nella schermata **Funzionalità**.
+
+#### Carrello
+
+Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto, dice *Tocchi un articolo per iniziare una vendita.* Tocchi una riga per cambiare la sua **Quantità venduta**, o la tolga con *Togliere … dal carrello*, finché non è pagata. Il server riprezza ogni riga dopo una modifica, e la cassa mostra il **Totale da pagare** con le imposte incluse.
+
+**Indica il cliente** sotto le righe sceglie il membro a cui è fatta la vendita, cercato per nome; lo scontrino è allora suo, e stampa il suo nome sotto la data, come ogni sua copia. **Cliente** lo cambia finché la vendita non è pagata, e **Nessun cliente** lo toglie. Dove l'attività indica un cliente in ogni vendita (l'impostazione del banco **Vendite senza cliente indicato**), la cassa lo dice finché nessuno è indicato, e rifiuta il pagamento senza cliente. Il cliente successivo comincia senza. Mentre la cassa vende offline, una vendita non tiene alcun cliente.
+
+**Aggiungi una nota** sotto le righe scrive la nota del cliente della vendita: fino a 500 caratteri, stampata sullo scontrino sotto il pagamento. La cambi con **Nota sullo scontrino** finché la vendita non è pagata; salvata vuota, sparisce. Il cliente successivo comincia senza nota. Mentre la cassa vende offline, una vendita non tiene alcuna nota.
+
+#### Tasti rapidi
+
+Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo di articoli. Quando gli articoli hanno una categoria di cassa, delle etichette sopra i tasti mostrano una categoria alla volta; **Tutti** mostra tutti i tasti. Un lettore scrive in **Scansiona un codice**: un codice scansionato batte il suo articolo come un tocco, e scansionarlo di nuovo ne aggiunge uno. Un codice che non indica nulla, o un articolo che non è un tasto, è rifiutato a parole. Su un telefono o un tablet, il pulsante della fotocamera accanto al campo (**Scansiona con la fotocamera**) legge i codici allo stesso modo e resta aperto per il successivo; ciò che la cassa fa di ogni codice è detto sotto la fotocamera. Se la fotocamera non si avvia, consenti l'accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo. Una cassa con i tasti disposti mostra i tasti che la sua disposizione colloca; i chip compaiono su una cassa senza disposizione.
+
+#### Articoli pesati
+
+Un articolo venduto a peso chiede il suo **Peso in** kg (nell'unità dell'articolo) quando si tocca il suo tasto: digiti il peso esatto della bilancia, per esempio 0,350. Nessun peso, o un peso di 0, è rifiutato con *Pesi prima questo articolo.* Pesare di nuovo lo stesso articolo aggiunge esattamente quel peso alla sua riga.
+
+Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**, per esempio 5,00 di formaggio: la cassa mostra il peso esatto che dà al prezzo dell'articolo e registra quel peso, e la riga conserva *5,00 richiesto*. Quando nessun peso fa esattamente l'importo, la cassa indica l'importo che fa il peso. Un importo di 0 è rifiutato sotto il suo campo.
+
+#### Incassare in contanti
+
+**Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
+
+### Pagare una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato.
+
+**Passaggi**
+
+1. In **Cassa**, tocchi **Pagare una fattura**.
+2. Scelga la **Fattura**: la cassa elenca quelle ancora dovute, del cliente della vendita se indicato.
+3. Inserisca l'**Importo** pagato, al massimo quanto ancora dovuto, e scelga **Pagato con**.
+4. Tocchi **Incassare**: la cassa indica lo scontrino e quanto resta dovuto.
+
+**Da sapere**
+
+- Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
+- Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
+- Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
+- Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
+- Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
+
+### Stampare lo scontrino e aprire il cassetto
+
+**Destinatari:** Amministratore · Proprietario
+
+Vende al banco con una stampante di scontrini nella Sua rete (80 o 58 mm, ESC/POS), forse con un cassetto collegato.
+
+Attivi **Stampante di scontrini** (servono le sessioni di cassa). Il dispositivo di ogni cassa imposta la propria stampante: dopo una vendita prema **Configura la stampante di scontrini**, oppure apra **Stampante di scontrini**, e inserisca l'indirizzo della stampante nella Sua rete (Indirizzo della stampante) e la porta (9100 salvo indicazione diversa della stampante), la larghezza della carta, la tabella di codici, se vi è collegato un cassetto e se una vendita si stampa da sé, dopo una domanda o solo su richiesta. **Stampa di prova** stampa una pagina di prova.
+
+Dopo una vendita in contanti il cassetto si apre. **Stampa lo scontrino** stampa lo scontrino; **Stampa una copia** lo stampa di nuovo contrassegnato **COPIA 1**, **COPIA 2** e così via: una copia è contata e non prende mai un nuovo numero di scontrino. Il tasto **Aprire il cassetto** di un layout di cassa apre il cassetto fuori da una vendita. Quando la stampante non risponde, la cassa dice **Scontrino non stampato — la vendita è completa. Stampi di nuovo, o mostri lo scontrino per condividerlo.**: la vendita è comunque completa, e lo scontrino può essere mostrato e condiviso. In un browser non si stampa nulla: stampare richiede l'app.
+
+In un browser la cassa non ha una stampante propria: **Stampa lo scontrino** apre la finestra di stampa del browser con lo scontrino su una pagina larga quanto il rotolo della cassa (80 o 58 mm, da **Stampante di scontrini**), e **Stampa una copia** lo stampa di nuovo segnato come copia, contata allo stesso modo. Uno scontrino aperto in seguito, e il rapporto giornaliero, offrono lo stesso. Il cassetto non si apre da un browser.
+
+Provato finora: i byte rispetto ai file di riferimento e un ricevitore locale. Nessun modello di stampante è stato ancora provato.
+
+### Aprire la cassa, contare e chiudere
+
+**Destinatari:** Amministratore · Proprietario
+
+Si gestisce un cassetto di cassa e si vuole sapere che il denaro al suo interno sia corretto a fine giornata.
+
+Aprire **Casse e cassetti** nel menu delle vendite (richiede la funzione sessioni di cassa e il diritto di emettere fatture o di vedere le finanze). Ogni cassa dell'attività è elencata con il suo stato. Chi gestisce le sedi aggiunge una cassa con **Aggiungere una cassa** e può rinominarla o disattivarla. Nella scheda di una cassa, **Banconote e monete di questo cassetto** stabilisce con quali viene contata; un cassetto senza monete da 1 e 2 centesimi, per esempio, non le elenca mai. Un conteggio che nomina una banconota o una moneta che la cassa non tiene viene rifiutato.
+
+Una nuova cassa si imposta nella stessa scheda di una esistente: la sua **Sede**, **Scontrino dopo una vendita**, ciò che apre il cassetto e **Banconote e monete di questo cassetto**. L’intera cassa viene salvata in una volta: se una parte viene rifiutata, la scheda dice quale e nulla della cassa cambia. Un cassetto conserva almeno una banconota o una moneta.
+
+**Scontrino dopo una vendita**, nella scheda di una cassa, stabilisce cosa fa la cassa dello scontrino una volta fatta la vendita: **Stamparlo** lo stampa da sé sulla stampante di scontrini della cassa, **Aprirlo per condividerlo** lo apre per condividerlo, **Niente da sé** lo lascia al cassiere. **Come è impostata la stampante di scontrini di questo dispositivo** segue l'impostazione **Stampante di scontrini** del dispositivo. Qualunque sia la scelta, il cassiere può sempre stampare o mostrare lo scontrino.
+
+**Il cassetto si apre con**, nella scheda di una cassa, indica cosa apre il cassetto della cassa, una sola scelta per cassa perché stampante e terminale non aprano mai lo stesso cassetto: **La stampante di scontrini** lo apre dopo una vendita in contanti, **Il terminale di cassa** lo lascia al terminale della cassa e nessuna stampante lo apre, **Niente: si apre a mano** non lo apre niente. **Come è impostata la stampante di questo dispositivo** lo lascia all'impostazione **Stampante di scontrini** del dispositivo, come prima. Stampante e terminale sono proposti solo se l'azienda li usa. Il tasto **Aprire il cassetto** lo dice quando il cassetto della cassa non è quello della sua stampante.
+
+**Console del terminale**, nella stessa pagina, mostra ciò che un terminale di cassa sta registrando ora: la vendita aperta più recente dell'attività, riga per riga, con il prezzo, l'imposta e il totale che Deskilo le dà. Mostra soltanto la vendita; lì non si vende né si paga nulla. Se nessuna vendita è aperta su un terminale, lo dice.
+
+#### Aprire la cassa
+
+Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'attività conta per taglio, quanti pezzi di ogni banconota e moneta elencata dalla cassa; una valuta di cui l'app non conosce le banconote si conta digitando il valore di ciascun pezzo) e confermare. Una cassa ha una sola sessione aperta alla volta e, con le sessioni di cassa, la cassa vende solo su una sessione aperta: senza sessione aperta propone **Aprire la cassa** invece di vendere.
+
+**Versamento o prelievo** registra il denaro messo nel cassetto o prelevato, con un **Motivo** scelto dall'elenco dell'attività: sono proposti, per nome, solo i motivi di quel verso. Un prelievo oltre il limite dell'attività viene registrato da chi può registrare i pagamenti in uscita.
+
+#### Contare e chiudere
+
+**Contare e chiudere** chiede i **Contanti contati nel cassetto** e quanto viene **Portato in banca**. Quando l'attività conta alla cieca, i contanti attesi non vengono mostrati prima del conteggio; chi può vedere le finanze li vede, insieme alla differenza mentre digita.
+
+#### Differenza di conteggio
+
+Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti. Un conteggio chiuso non cambia mai: il denaro ritrovato dopo si registra con **Versamento o prelievo** nella sessione successiva della cassa.
+
+**Vendite non ancora inviate**. Il contante che questo dispositivo ha venduto offline nella sessione e non ha ancora inviato non è nei contanti attesi. La chiusura dice quante vendite e quanto contante attendono su questo dispositivo, e che una differenza che spiegano è quel denaro; **Inviarle ora** le invia e rilegge i contanti attesi. Finché attendono, chiude solo un responsabile, con **Chiudere comunque: le vendite restano su questo dispositivo per un responsabile**. La chiusura parla solo di questo dispositivo: un altro dispositivo della sessione tiene le proprie vendite e le invia da sé.
+
+**Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
+
+#### Chiusura della giornata
+
+**Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
+
+**Salvare in A4 per la contabilità** salva il rapporto in PDF su un foglio A4, su ogni dispositivo e qualunque sia la carta della cassa. Nella Demo, il sabato del bancone è già chiuso: aperto con 150,00, venti vendite (diciannove in contanti, una con carta la cui risposta era andata persa ed è stata riletta dal giornale del terminale; due con caffè pesato sulla bilancia, una con uno sconto approvato da un responsabile), 12,40 di latte d'avena pagati dal cassetto per la sua fattura, e 952,14 contati contro 952,64 attesi; gli 0,50 mancanti sono stati chiusi con **Coin dropped**.
+
+#### TSE (Germania)
+
+In Germania una vendita alla cassa è definitiva appena una TSE (dispositivo tecnico di sicurezza) la firma. Con **TSE alla cassa (Germania)** attiva, un'attività tedesca collega la sua TSE cloud di fiskaly SIGN DE: il cassetto di cassa offre **Unità di firma** a chi gestisce le sedi, e solo il titolare la collega. Il titolare inserisce l'**ID della TSS** che fiskaly mostra per la TSS, sceglie **Test** o **Produzione**, e inserisce una volta la **Chiave API**, il **Segreto API** e il **PIN di amministrazione della TSS**: restano sul server e non vengono più mostrati. Riaperto, ognuno indica che è impostato; lasciato vuoto, mantiene quello impostato. Chi altro gestisce le sedi vede se la TSE è collegata, quante casse firmano e quanti guasti della TSE sono aperti, e gli viene detto che solo il titolare la collega.
+
+Ogni vendita di una cassa tedesca ha allora una transazione TSE dalla sua prima riga: il primo articolo messo nel carrello la avvia, ogni modifica del carrello aggiorna la stessa transazione, e il pagamento la conclude e firma la vendita. Una volta chiesto il pagamento, il carrello attende la risposta della TSE: per modificarlo, il pagamento della vendita viene prima annullato, e una vendita firmata si chiude così come è stata firmata. Una vendita lasciata prima del pagamento (carrello svuotato, o abbandonato per il cliente successivo) ha la sua transazione annullata presso la TSE, e una vendita ancora aperta alla chiusura della sessione di cassa viene annullata allora; ciò che non ha raggiunto la TSE vi viene annullato appena risponde di nuovo. Se la cassa non ha ancora raggiunto la TSE, la interroga un'altra volta prima di rifiutare la vendita, mai in un ciclo. Lo scontrino stampa la transazione TSE, il suo inizio e la sua fine, il contatore delle firme, la firma, il numero di serie della TSE e quello della cassa, e il codice QR della TSE. Quando la TSE non è raggiungibile la vendita resta definitiva, il guasto viene registrato e lo scontrino stampa **Guasto della TSE: questo scontrino non è firmato dalla TSE**. Una correzione di una vendita tedesca (un reso o l'annullamento delle sue righe) viene firmata allo stesso modo, come transazione propria con gli importi che accredita, negativi, e il suo scontrino li stampa; con la TSE non raggiungibile è definitiva con il suo guasto. Anche il denaro restituito per una correzione e i contanti versati nel cassetto o prelevati da esso vengono firmati, ciascuno come transazione propria; con la TSE non raggiungibile vengono registrati con il guasto. Nella Demo, la cassa della casa di Lipsia è tedesca: una tazza firmata dalla TSE e resa, anche il reso firmato, e una seconda venduta mentre la TSE non era raggiungibile.
+
+**Messa in servizio.** Una cassa vende solo una volta messa in servizio dove si trova. La disponibilità della cassa (il pulsante lista di controllo della cassa) indica, sotto **Messa in servizio**, ciò che chiede il paese: in Francia con l'obbligo di cassa il **Certificato o attestazione della versione dell'app** e l'**Identificativo di installazione della cassa**; in Germania la **Certificazione della TSE** della TSS collegata, la **Registrazione della cassa come client presso il fornitore TSE** per ogni cassa e una TSE collegata in produzione (una TSS di prova non mette in servizio nulla). Il titolare registra ciascuna con **Registra una prova**: il suo riferimento, la versione dell'app che copre quando ne copre una, e facoltativamente fino a quando vale. Una prova registrata per un'altra versione, un'altra sede o un'altra TSS, o scaduta, non conta più. Senza, il titolare può **Concedi un'esenzione** con la sua **Motivazione** e il giorno in cui **Scade il**, entrambi obbligatori; la disponibilità dice allora **Esentata fino al** quel giorno, e dopo la cassa non è più messa in servizio. La messa in servizio è verificata di nuovo all'apertura di una cassa e prima che ogni vendita sia numerata. Un cassiere vede lo stato e le sue date; le prove, la motivazione dell'esenzione e il motivo di un guasto sono mostrati al titolare e a chi gestisce le sedi. In Germania una cassa la cui TSE non risponde continua a vendere, e ogni scontrino stampa il guasto della TSE e quando è iniziato; quando il guasto supera il **Termine per guasto TSE (ore)** (un'impostazione del banco, 48 per impostazione predefinita: un valore del prodotto, non una soglia di legge, da far confermare da un consulente fiscale), le nuove vendite sono rifiutate finché la TSE non risponde o il titolare sceglie **Riapri le vendite** con un **Motivo**, che riapre le vendite per un periodo in più. Per impostazione predefinita la messa in servizio si limita ad avvisare: una cassa non messa in servizio continua ad aprire e vendere sotto un avviso di ciò che manca, ogni sessione e scontrino lo registra, e anche il termine per guasto si limita ad avvisare. Il titolare porta **Messa in servizio delle casse** a **Imporre** con **Cambia la modalità di messa in servizio**, accettato solo quando sono registrate le prove o un'esenzione; allora valgono i rifiuti sopra.
+
+### Tenere il giornale di cassa (Francia)
+
+**Destinatari:** Amministratore · Proprietario
+
+Un'attività francese tenuta a una cassa sicura mantiene ogni registrazione di cassa inalterabile, concatenata e chiusa per periodo (art. 286 I 3° bis CGI).
+
+Attivi **Giornale di cassa (Francia)** nelle funzioni; è offerto solo in Francia, con le sessioni di cassa. Da allora ogni vendita, correzione, ristampa (segnata come duplicato con il suo numero), apertura o chiusura della cassa, movimento di contanti, modifica di una cassa o di un'impostazione di cassa e chiusura del giorno è scritta una volta nel giornale. Ogni registrazione è concatenata alla precedente e firmata con la chiave dell'attività, e nessuno può modificarla né cancellarla, nemmeno il proprietario. I totali perpetui di ogni cassa possono solo crescere. Finché un'attività francese dichiara un obbligo di registratore di cassa, la sua cassa vende, conta e chiude solo con il giornale attivo; senza, la cassa dice dove attivarlo.
+
+Chi può vedere le finanze apre **Giornale di cassa** dal cassetto della cassa. Il primo pulsante chiude il mese scorso e il secondo l'anno scorso: un periodo si chiude una volta, dopo la sua fine, e solo quando tutte le sue registrazioni sono firmate (le firme arrivano in un paio di minuti). Ogni periodo chiuso è elencato; **Salvare l'archivio** lo conserva come file che l'attività tiene. **Verificare un archivio** rilegge un archivio conservato e dice se ogni registrazione è ancora concatenata alla precedente e se ogni firma è valida con la chiave pubblica dell'attività: una registrazione rimossa, modificata o spostata viene trovata.
+
+Un mese si chiude quando ciascuna delle sue sessioni di cassa è chiusa e in una chiusura giornaliera, e un esercizio quando ciascuno dei suoi mesi è chiuso. L'esercizio copre dodici mesi dal **Mese di inizio dell'esercizio** (un'impostazione della cassa, gennaio per impostazione predefinita) e porta il nome dell'anno in cui inizia; un esercizio che si sovrappone a uno già chiuso viene rifiutato. Una chiusura fissa ciò che il suo periodo contiene, cassa per cassa: una registrazione scritta dopo la fine del periodo e prima della sua chiusura (una chiusura giornaliera successiva, un'impostazione cambiata) entra nell'archivio solo come prova, perché la catena raggiunga la chiusura, e non conta mai nei totali del periodo. L'archivio contiene ogni chiave pubblica usata dall'azienda e una nota in francese per verificarlo senza l'app. **Verificare un archivio** dice allora, a parte, se è una prova fiscale: la chiusura è firmata, ogni registrazione è firmata con una chiave che l'azienda pubblica, e registrazioni e totali sono esattamente quelli che la chiusura dichiara. Un pagamento di una fattura alla cassa è registrato come pagamento: concatenato e firmato come ogni registrazione, mai contato come vendita.
+
+Ecco cosa copre il giornale: le condizioni tecniche di una cassa inalterabile. Non è una certificazione: per questo software non esiste alcun certificato (NF 525 o equivalente), e la prontezza della cassa lo dice. Nella demo, l'attività di riferimento chiude il mese scorso del suo banco e verifica l'archivio.
+
+### Raggruppare i tasti della cassa in categorie
+
+**Destinatari:** Amministratore · Proprietario
+
+Si vendono molti articoli al banco e si vuole che la cassa li mostri sotto pochi chip — caffè, freschi, regali — nell'ordine scelto.
+
+La cassa raggruppa i tasti sotto chip, uno per categoria di cassa, nell'ordine dell'elenco dell'attività; **Tutti** mostra ogni tasto. Un gruppo sceglie la sua categoria nella sua scheda (**Categoria in cassa**), e un articolo senza una propria mostra quella del gruppo. Si può scegliere solo una categoria dell'elenco, mai una parola digitata: due grafie della stessa parola sono sempre un solo chip.
+
+Attivare **Categorie di cassa** (richiede le sessioni di cassa) e aprire **Dati anagrafici** › **Categorie di cassa**, dove le modifica chi può configurare le casse. **Aggiungi una categoria** ne crea una con il suo **Nome**; un'altra categoria attiva con lo stesso nome viene rifiutata. Le frecce spostano una categoria in alto o in basso: è l'ordine dei chip in cassa. Una categoria **Archiviata** non viene più proposta; i gruppi e gli articoli che la portano la conservano, e il suo chip resta finché un tasto la porta. Le categorie che un'attività digitava su gruppi e articoli sono diventate una volta il suo elenco: le grafie diverse solo per maiuscole o spazi sono diventate una categoria, chiamata come era scritta più spesso. Con la funzione disattivata, la cassa e la scheda del gruppo usano l'elenco così com'è, e nessuna viene modificata.
+
+### Organizzare la Sua cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+Vende al banco e vuole che la cassa si adatti al Suo modo di vendere: tasti grandi per il pane pesato, pagine per categoria per un bar, prima un campo di scansione per una ferramenta.
+
+Attivi **Layout di cassa** (richiede le sessioni di cassa). In **Casse e cassetti**, chi può organizzare le casse (per impostazione i titolari e gli amministratori) preme il pulsante di layout di una cassa. Una cassa senza layout parte da un modello: **Negozio**, **Panetteria e merce pesata**, **Caffè e bar**, **Reception dello studio** o **Ferramenta e catalogo**.
+
+Il layout ha una griglia per ogni larghezza in cui la cassa è usata: **Larghezza telefono**, **Larghezza tablet** e **Larghezza desktop**. **Aggiungere un elemento** colloca un tasto articolo, un tasto funzione (come **Incassare in contanti** o **Cliente successivo**), un tastierino numerico, una calcolatrice, il carrello, il totale e il resto o un altro strumento nel primo posto libero in cui entra. Tocchi un elemento per selezionarlo; i pulsanti sotto la griglia lo spostano e lo rendono più largo, più stretto, più alto o più basso un passo alla volta. Un passo che uscirebbe dalla griglia, si sovrapporrebbe a un altro elemento o renderebbe uno strumento troppo piccolo non viene offerto.
+
+Il pulsante di orientamento accanto alle dimensioni passa dalla griglia **Orizzontale** a quella **Verticale**: telefono e tablet si dispongono nei due sensi, la scrivania solo in orizzontale. Una dimensione non ancora disposta nell'altro senso parte dalla sua griglia abituale, ruotata, e viene tenuta appena la modifica; fino ad allora una cassa tenuta così mostra la griglia abituale, come prima. Una cassa tenuta in verticale o in orizzontale mostra la griglia corrispondente quando la pagina ne ha una.
+
+**Salvare** conserva una bozza; **Pubblicare sulla cassa** la rende il layout usato dalla cassa. Un layout pubblicato durante una vendita non cambia quella vendita: appena il carrello è vuoto, la cassa propone **Carichi il nuovo layout** e mostra il nuovo layout quando lo si tocca. Se qualcun altro ha modificato il layout da quando lo ha aperto, il salvataggio viene rifiutato con **Qualcuno ha modificato questo layout; lo ricarichi.** Un layout che il server non può accettare viene rifiutato con il suo primo problema. Una cassa senza layout pubblicato mantiene i tasti che genera dai Suoi articoli. Un layout senza tasti di articolo né di categoria non vende nulla: la cassa e il suo terminale mantengono i tasti generati dagli articoli, e l'editor lo dice prima della pubblicazione.
+
+Un terminale di cassa mostra al massimo 6 pagine di un layout e 24 tasti per pagina. Nell'editor di una cassa con terminale, un layout più grande lo dice: il terminale tiene il layout che aveva finché quello pubblicato non ci sta.
+
+Alla cassa, i tasti agiscono come li ha posizionati. Il **tastierino numerico** digita una quantità con il separatore decimale della Sua lingua (1,5); il tasto articolo successivo vende quella quantità, e un articolo pesato la prende come peso invece di chiederlo. **Quantità ×** mette invece la quantità digitata sull'ultima riga. La **calcolatrice** calcola in modo esatto, e **Sulla riga scelta** rende il suo risultato la quantità di quella riga: quella che ha toccato nel carrello, altrimenti l'ultima. Per chi può modificare un prezzo, **Usa come prezzo** propone il risultato come prezzo della riga e ne chiede il motivo. Il tastierino digita nel campo che ha il focus (un codice a barre nel campo di lettura), e un peso, un prezzo o il contante consegnato ricevono lo stesso tastierino nella loro finestra. Un **tasto categoria** apre la pagina che indica.
+
+**Copiare su un'altra cassa** salva il layout come bozza di un'altra cassa, da pubblicare lì. **Tornare ai tasti generati** rimuove, dopo conferma, il layout e la bozza di questa cassa: la cassa usa di nuovo i tasti che crea dai Suoi articoli. Nella demo, il **Bakery counter** mostra il modello Panetteria con tastierino e calcolatrice.
+
+**Cambiare un prezzo** modifica il prezzo dell'ultima riga: digiti il nuovo prezzo (o prima sul tastierino) e un **Motivo**, che lo scontrino conserva accanto al prezzo dell'articolo. Serve il diritto **Modificare un prezzo alla cassa** (titolari e amministratori per impostazione predefinita); senza, la cassa lo dice e la riga resta al prezzo dell'articolo. **Sconto su una riga** toglie una percentuale dal prezzo dell'articolo dell'ultima riga, al massimo **Sconto massimo alla cassa** (0 per impostazione predefinita, cioè nessuno sconto alla cassa); uno sconto maggiore è rifiutato indicando il limite. Una riga prende uno sconto o un prezzo modificato, non entrambi. Una vendita che la cassa invia dopo aver venduto offline mantiene il suo prezzo, entro la tolleranza di prezzo offline. I motivi dell'attività per un prezzo modificato sono proposti sopra il motivo: toccandone uno, il suo nome diventa le parole, che si possono ancora cambiare; lo scontrino conserva entrambi.
+
+Uno sconto oltre **Sconto massimo alla cassa** richiede qualcuno con il diritto **Approvare uno sconto oltre il limite alla cassa** (titolari e amministratori per impostazione predefinita). Un cassiere che lo ha dà lo sconto; ogni altro tocca **Chiedere a un responsabile** sotto il rifiuto, sceglie qualcuno che lo abbia, e quella persona digita il suo PIN. Lo sconto vale allora per questa vendita, questo articolo e al massimo questa percentuale, e la riga nomina chi lo ha approvato. Un PIN errato è rifiutato e la riga mantiene il suo prezzo; dopo troppi PIN errati, le approvazioni di quella persona attendono, come un badge; una vendita cambiata nel frattempo va chiesta di nuovo.
+
+**Ristampare l'ultimo scontrino** mostra di nuovo lo scontrino dell'ultima vendita, contrassegnato **COPIA 1**, **COPIA 2** e così via. Una copia non prende mai un nuovo numero di scontrino, e ogni copia stampata viene contata.
+
+**Reso cauzione** riprende il vuoto dell'ultimo articolo registrato (le bottiglie di una cassa d'acqua, ad esempio): digiti prima il numero sul tastierino, altrimenti se ne riprende uno. Il vuoto è tolto dalla vendita e compare come **Vuoto reso** sullo scontrino; torna in magazzino quando la vendita è fatta. Serve il diritto **Modificare un prezzo alla cassa**, non si fa offline, un vuoto tracciato per lotto o etichetta non viene ripreso alla cassa, e una vendita il cui totale non sarebbe sopra lo zero non viene fatta (paghi allora i vuoti dal cassetto).
+
+#### La griglia
+
+Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto un elemento e lo trascini in un altro punto (con un mouse, prema e trascini): un contorno mostra dove arriva, in rosso dove non può andare, e torna al suo posto se lo rilascia lì. La maniglia nell'angolo dell'elemento selezionato lo ingrandisce o lo rimpicciolisce. I pulsanti sotto la griglia fanno lo stesso un passo alla volta, e con una tastiera le frecce spostano l'elemento selezionato e Maiusc con una freccia lo ridimensiona. Un elemento non esce mai dalla griglia, non si sovrappone mai a un altro e non diventa mai più piccolo di quanto il suo strumento richiede.
+
+#### Gli elementi che può aggiungere
+
+**Aggiungere un elemento** elenca tutto ciò che una cassa può mostrare: tasti articolo, tasti categoria, tasti funzione, tastierino numerico, calcolatrice, campo di scansione, carrello, totale e resto, banconote suggerite, e cliente e nota. Un tasto articolo chiede quale articolo vende; un tasto funzione chiede quale funzione esegue.
+
+Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il totale da pagare e, una volta pagata la vendita in contanti, il resto. Il carrello mostra quante righe ha la vendita e il loro importo; le righe si modificano nel carrello accanto ai tasti. **Banconote suggerite** propone le banconote che un cliente può dare: ne tocchi una e la vendita viene pagata in contanti con quella, e la cassa indica il resto. Il campo di scansione occupa il suo elemento; una disposizione senza di esso mantiene il campo di scansione sopra i tasti.
+
+**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata.
+
+#### Anteprima
+
+L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con le proporzioni della cassa, e non reagisce a nessun tocco. Su uno schermo largo sta accanto alla griglia; su un telefono, **Mostra l'anteprima** la apre sotto la griglia.
+
+### Quando la cassa è offline
+
+**Destinatari:** Amministratore · Proprietario
+
+Vende al banco e la connessione si perde: vuole continuare a vendere ed essere certo che nulla vada perso o venga contato due volte.
+
+Attivi **Vendere offline, solo in contanti** (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica **Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.** e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta **Registrata offline** con quel numero e **Non firmato. Viene inviato al server quando la connessione torna.**: non ha un numero di scontrino finché il server non l'ha ricevuto.
+
+La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
+
+Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
+
+### Scontrini e risposte della carta alla cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vedere cosa ha fatto la cassa e cosa è ancora in attesa.
+
+**Incassare con carta** chiede il totale al terminale; la risposta del terminale decide la vendita: **Accettata** la conclude, **Rifiutata** lascia il carrello da pagare in altro modo e **Nessuna risposta** lascia la vendita sotto **In attesa della risposta della carta** negli **Scontrini di cassa** (si aprono con **Scontrini** dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.
+
+Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare questa vendita** emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un **Motivo**. **Restituire denaro** restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.
+
+### Pezzi etichettati alla cassa
+
+**Destinatari:** Amministratore · Proprietario
+
+Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete che la cassa le registri dalla loro etichetta e le riprenda allo stesso modo.
+
+- **Un pezzo dalla sua etichetta.** Alla cassa, l'etichetta di un pezzo registra quel pezzo: una riga del suo articolo che lo nomina. Un secondo pezzo dello stesso articolo si aggiunge alla riga. La stessa etichetta letta due volte è rifiutata, perché un pezzo si vende una volta. Pagata la vendita, il pezzo esce dal magazzino come venduto. Un pezzo che non è in magazzino, o che un'altra cassa ha venduto prima, è rifiutato e la cassa lo dice.
+- **Un lotto dalla sua etichetta.** Con *Etichette alla cassa* attivo (Impostazioni → Funzioni, sotto le sessioni di cassa), l'etichetta di un lotto registra un articolo di quel lotto; ogni nuova lettura ne aggiunge uno alla stessa riga.
+- **L'NFC del telefono.** Con *Etichette alla cassa* attivo, e dove l'azienda usa le etichette, il lettore NFC del telefono è accanto al campo di scansione. Un'etichetta letta va dove va un codice scansionato.
+- **Riprendere un pezzo.** Dopo una rettifica, **Riprendere** elenca le etichette dei pezzi venduti dalla riga. Spuntate i pezzi tornati: ne tornano tanti quanti ne spuntate, e ogni pezzo torna una volta. Un pezzo mai venduto, o già tornato, è rifiutato con la sua etichetta. Un pezzo tornato e venduto di nuovo appartiene alla nuova vendita.
+- Vendere e riprendere un pezzo dalla sua etichetta funziona con *Etichette alla cassa* attivo o no: un articolo seguito pezzo per pezzo non si vende in altro modo.
+
+### Tag RFID: uno per lotto o uno per pezzo
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei decide se un tag su un articolo indica un lotto o un singolo pezzo, e che cosa conta una lettura massiva.
+
+Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostata sul suo gruppo e mantenuta dall'articolo finché non ha un valore proprio. Apra le impostazioni di gruppo di un articolo (**Modifica il gruppo** sulla sua pagina in **Magazzino → Articoli**) e legga **Etichetta su questo articolo**: dice da dove viene il valore (*Da Bevande dal 3 dic.* oppure *Valore proprio*), permette di dare all'articolo un valore proprio, e **Usa il valore del gruppo** lo restituisce.
+
+- **Nessun tag.** L'articolo non porta tag.
+- **Un tag per lotto.** Un tag indica un lotto o una confezione: una cassa, un secchio, uno scatolone. Leggerlo conta un lotto, mai un pezzo.
+- **Un tag per pezzo.** Un tag indica un pezzo, il che richiede che l'articolo sia tracciato pezzo per pezzo. Sotto **Tag** dell'articolo, **Pezzi etichettati uno a uno (n)** elenca ogni pezzo con il suo tag.
+
+- Una lettura massiva conta pezzi solo per gli articoli con un tag per pezzo. Per un articolo con un tag per lotto conta lotti e mostra la quantità registrata del lotto accanto al conteggio, mai come cifra contata.
+- La modalità di un articolo che ha già dei tag non cambia finché i tag non sono ritirati o la giacenza non è zero; la modifica di un gruppo salta allora l'articolo e lo elenca come mantenuto. Un tag su un luogo indica sempre un solo luogo.
+- Un codice tag è un'etichetta UHF (EPC; il server legge un SGTIN-96 come GTIN e numero di serie) o un chip NFC, salvato in esadecimale maiuscolo e unico nell'azienda tra articoli, pezzi e luoghi. Collegare e ritirare richiedono il diritto di gestire il magazzino; leggere, quello di vederlo.
+
+### Unità di movimentazione
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole che la merce viaggi nel bancale o nel cartone in cui è arrivata, o in scatole proprie, sapendo comunque dov'è ogni lotto e ogni pezzo.
+
+Con la funzione *Unità di movimentazione* attiva, apra **Magazzino → Configurazione → Unità di movimentazione**. Un'unità ha un codice proprio (e l'etichetta del fornitore quando è arrivata su un bancale etichettato), un tipo (bancale, cartone, cassa, scatola), un luogo e un contenuto: articoli con il loro lotto, quantità e pezzi. L'elenco mostra le unità aperte, in un luogo o ovunque.
+
+- **Crea un'unità.** Prema *Crea un'unità*: il suo codice, il tipo, il luogo e ciò che contiene. Un'unità reclama solo giacenza **sfusa** in quel luogo (ciò che il luogo detiene meno ciò che altre unità vi detengono già); chiederne di più viene rifiutato e dice quanto è sfuso.
+- **Sposta.** *Sposta* porta tutto il contenuto in un altro luogo con una sola richiesta: ogni lotto e ogni pezzo conserva la sua traccia. Se qualcuno ha spostato o disfatto l'unità dopo la sua lettura, lo spostamento viene rifiutato e la rilegga.
+- **Disfa.** *Disfa* lascia il contenuto dov'è, sfuso, e l'unità non è più aperta.
+- **Riconfeziona in scatole.** *Riconfeziona in scatole* toglie una quantità da un'unità e la mette in scatole proprie (un numero di scatole, una quantità in ciascuna). Ciò che entra è esattamente ciò che è uscito: il totale della giacenza non cambia mai, e un lotto seguito attraverso il riconfezionamento si ritrova da entrambi i lati. Un riconfezionamento avviene in un luogo; sposti poi le scatole nuove.
+
+- La giacenza imballata in un'unità non si può prelevare sfusa: il server rifiuta e nomina l'unità. Sposti o disfi prima l'unità.
+- Come si traccia un articolo si sceglie per articolo (o si eredita dal gruppo): non tracciato, per lotto (con data di scadenza dove impostata) o per pezzo (un tag per pezzo).
+
+### Il rapporto di scadenza
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole sapere, a una data scelta, che cosa in magazzino è scaduto e che cosa sta per scadere, e stamparlo.
+
+Con la funzione *Rapporto di scadenza* attiva, apra **Magazzino → Report → Rapporto di scadenza**. Elenca ogni lotto in giacenza, e ogni pezzo di un articolo tracciato pezzo per pezzo, **scaduto** alla data di riferimento (la sua data è anteriore) o che **scade** da quella data, una riga ciascuno con articolo, lotto, luogo, quantità nella sua unità e distanza della sua data da quella di riferimento (*6 g fa*, *oggi*, *tra 9 g*). L'elenco è ordinato per data e poi per luogo; un lotto senza giacenza non compare, e un pezzo mostra il suo tag.
+
+- **Data di riferimento.** Oggi nel calendario dell'azienda, finché non sceglie un altro giorno.
+- **Che cosa elencare.** *Scaduto*, *In scadenza* o *Scaduto e in scadenza*.
+- **Orizzonte.** Quanti giorni dopo la data contano come in scadenza. Vuoto, vale l'impostazione dell'azienda (30 giorni salvo modifica).
+- **Luogo e gruppo di articoli.** Solo ciò che un luogo contiene, o gli articoli di un gruppo (sottogruppi inclusi).
+
+- **Stampa il rapporto** apre il motore dei rapporti: anteprima rapida, salva o condividi. Il rapporto è il documento `stock_expiry`: il suo layout si modifica come quello di ogni rapporto nel designer dei rapporti, che ne elenca anche le parole e i campi dati.
+- Un elenco di più di 2000 righe viene tagliato e lo dice: restringa la data, il luogo o il gruppo. Basta poter vedere la giacenza per consultarlo e stamparlo.
+
+### Lettura di molte etichette
+
+**Destinatari:** Membro
+
+Con le funzioni *Etichette* e *Lettura di etichette* attive, un'attività di conteggio offre **Leggi molte etichette**. Punti un lettore UHF (digita come una tastiera) verso lo scaffale: ogni etichetta è tenuta una volta, per quante volte sia letta, fino al massimo di etichette di una lettura (**500**, salvo altro valore fissato dal suo amministratore). Il foglio mostra, durante la lettura, quanti pezzi di ogni articolo sono stati trovati; le etichette sconosciute, i pezzi che non sono in giacenza e le etichette senza pezzo sono elencati a parte.
+
+- Prema **Interrompi la lettura** per fissare il totale, poi **Compila il conteggio**. Prima non cambia nulla, e un nuovo tentativo risponde una sola volta.
+- Una riga di un articolo seguito a pezzi è contata con i pezzi del suo articolo letti nel suo luogo; le altre righe restano aperte. La prima lettura di una riga è definitiva: l'etichetta di una riga già contata è esclusa.
+- Chi può solo contare vede ciò che è stato letto, mai ciò che era atteso. Chi gestisce il magazzino vede anche quali pezzi attesi non sono stati letti.
+- Il conteggio attende poi la sua approvazione come ogni conteggio; nessun saldo si muove.
+
+### Dov'è
+
+**Destinatari:** Membro
+
+Apra una riga di **Magazzino** per vedere **Dov'è** quell'articolo (o quel lotto): ogni luogo che lo tiene, con quantità, variante e lotto. La merce caricata per un altro sito dice da quale luogo a quale. Ciò che è uscito verso un cliente o una perdita, o è tornato, è mostrato a parte con il movimento che l'ha spostato. I pezzi di un articolo seguito a pezzi sono elencati con luogo, stato ed etichette.
+
+- **Adesso** è ciò che il magazzino tiene in questo momento; **In un giorno…** mostra ciò che teneva a fine giornata, ricostruito dai movimenti. Guardare non cambia nulla.
+- I luoghi su uno scaffale sommano sempre la quantità mostrata in alto.
+- In un giorno passato la merce in viaggio non è mostrata; i pezzi sì, dal giorno in cui sono seguiti (un pezzo fatto prima non ha storico prima).
+- Tocchi un luogo che tiene un lotto per vedere **Tutti i movimenti** di quel lotto, dalla consegna con cui è arrivato fino alla sua uscita; il pulsante cronologia di un pezzo mostra **Tutti i movimenti di questo pezzo**. Un documento che non può vedere è indicato con il suo tipo, mai omesso.
+- **Cercare un codice di tracciabilità** (il pulsante codice in alto in **Magazzino**) accetta un codice di lotto come ricevuto, il codice sull'etichetta di un lotto o l'etichetta di un pezzo, digitato o scansionato. Elenca i lotti e i pezzi che lo portano e le vendite che li hanno presi. Un tocco su un lotto o un pezzo mostra tutti i suoi movimenti; un tocco su una vendita mostra ciò che quella riga dello scontrino ha preso: ogni lotto con la sua quantità, ogni pezzo con la sua etichetta. Uno scontrino non visibile è indicato dal suo tipo e non si apre. Se non si trova nulla, viene detto; una ricerca rifiutata o non riuscita lo dice e si può ripetere.
+
+### Valore del magazzino e origine della merce
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole vedere quanto vale il magazzino, da dove viene una consegna e se è stata pagata.
+
+Apra **Magazzino → Report → Valore del magazzino** (serve il diritto di gestire gli acquisti o di leggere le finanze). La pagina mostra il **costo noto** di ciò che è disponibile, a una data, con il momento del calcolo e il numero di movimenti. È un *valore operativo*: i movimenti registrati al costo registrato di ogni lotto. Non è un saldo contabilizzato del magazzino e non indica un costo del venduto.
+
+La merce dal costo **ignoto** (un lotto ricevuto senza costo, o senza lotto) è elencata per quantità e **non** è nel totale; la pagina dice *Non completo* finché ne esiste, e un costo noto di zero è una riga valorizzata, non ignota. Un movimento registrato dopo con data anteriore cambia un calcolo successivo, mai i fatti registrati prima.
+
+Apra un movimento (**Magazzino → Movimenti**) e legga **Da dove viene**: la ricezione, l’ordine, le fatture fornitore collegate a quell’ordine, quanto deve ciascuna e i pagamenti e gli storni che la regolano. Si mostra solo ciò che è registrato; nulla viene abbinato per nome, data o importo. Una parte che non può vedere dice *non le viene mostrato* (non equivale a non pagato); una parte senza nulla di registrato dice *non collegato*; un elenco troncato lo dice. Collegare una fattura non cambia mai quanto costa la merce. Aprirla non cambia nulla.
+
+### Resi, correzioni e conteggi
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole riprendere della merce, annullare un movimento o correggere una cifra sbagliata sullo scaffale, senza riscrivere la storia.
+
+Apra un movimento in **Magazzino → Movimenti**. Dove la funzione *Resi e correzioni* è attiva e il suo ruolo può muovere il magazzino, la pagina dice quanto di quel movimento si può ancora annullare e propone: **Reso dal cliente** (per una vendita), **Reso al fornitore** (per una consegna) o **Correggi questo movimento** (per gli altri). Il modulo mostra, prima di confermare, ciò che si è mosso e ciò che resta. Un reso al fornitore parte dal luogo in cui la merce si trova ora; quella che torna da un cliente rientra nel luogo che sceglie. Una correzione è un movimento inverso, e una correzione può a sua volta essere corretta.
+
+**Conteggi.** Dove la funzione *Conteggi di magazzino* è attiva, **Magazzino → Conteggi di magazzino** elenca ciò che è stato contato rispetto a ciò che il registro conteneva. **Conta** registra un articolo in un luogo e non muove nulla: il conteggio attende qualcuno che possa approvare le rettifiche, e lo dice. L’approvazione applica esattamente la differenza, e solo se la giacenza non si è mossa dal conteggio; altrimenti dice che bisogna contare di nuovo. Chi ha contato non approva il proprio conteggio finché un altro può farlo; il titolare di un’attività di una sola persona fa entrambe le cose.
+
+**Da sapere**
+
+- Un reso o una correzione non supera mai ciò che consente il movimento che annulla, quante volte sia inviato.
+- Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
+- Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
+
+### Conteggi ciclici
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole controllare parti del magazzino secondo un calendario, a negozio aperto, senza un inventario completo.
+
+Apra **Magazzino → Conteggi ciclici** (le funzioni *Conteggi di magazzino* e *Conteggi ciclici* devono essere attive). La pagina ha fino a tre schede.
+
+- **Da contare** elenca i compiti. Chi ha il diritto di contare (o gestisce il magazzino) apre un compito e lo conta **alla cieca**: ogni riga dice che cosa contare e dove, mai che cosa si aspetta il registrato, perché la cifra non influenzi il conteggio. Scansioni o digiti un codice a barre per trovare la riga, poi **Conta** e inserisca ciò che ha trovato, oppure **Salta** con un motivo. Chi può solo contare sa che la riga è contata, nient’altro; chi gestisce il magazzino conosce la differenza. Il compito è completo quando ogni riga è contata o saltata.
+- **Piani** (per chi gestisce il magazzino) dicono che cosa contare e quando: *Posizioni* (con tutto ciò che contengono), *Articoli* o *Alto valore* (merce di valore minimo una soglia, la sua o quella dell’azienda), una volta o ogni n giorni da un giorno di scadenza. Quando un piano è dovuto, crea un compito con le sue righe; lo stesso giorno non ne crea mai due.
+- **Storico** dice, per ogni articolo in ogni posizione, quando è stato contato l’ultima volta e quanti conteggi erano esatti.
+
+Una riga contata è un conteggio dei *Conteggi di magazzino*: attende chi può approvare le rettifiche, e solo un conteggio approvato cambia un saldo, applicando esattamente la sua differenza e solo se il magazzino non si è mosso da allora. Un compito ancora aperto oltre i giorni di ritardo dell’azienda genera un avviso nella posta in arrivo, che apre questa pagina; termina quando il compito è completato.
 
 ### Come sono mostrati gli importi
 
@@ -2883,13 +3837,82 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices)
 
+### Fatture che un'azienda ha emesso a Suo nome come cliente
+
+**Destinatari:** Membro
+
+Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fattura dal Suo account, senza unirsi all'azienda.
+
+**Passaggi**
+
+1. Apra [Le mie finanze](app:/money) e, sotto **Da pagare**, scelga **Usare un codice di fatturazione**.
+2. Inserisca il codice e scelga **Verificare il codice**. Vede quale azienda La invita e a nome di chi emette le fatture.
+3. Scelga **Accettare**. Le fatture compaiono sotto **Fatturato come cliente**.
+
+**Da sapere**
+
+- Una scheda per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due schede, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
+- Queste fatture non sono conteggiate con ciò che deve come membro e non compaiono nei Suoi elenchi di membro né nelle esportazioni.
+- Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
+- Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
+- Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
+- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
+
+**Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
+
+### Pagare fatture senza mese
+
+**Destinatari:** Membro
+
+Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Si pagano insieme, a parte.
+
+**Passaggi**
+
+1. Apra [Le mie finanze](app:/money) e spunti le fatture senza mese da pagare. Appartengono a un'azienda e a una valuta.
+2. Una barra indica quante ne ha spuntate e il loro totale. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
+3. La conferma elenca le fatture e un solo totale. Confermi: si apre un pagamento oppure viene inviata una sola dichiarazione.
+
+**Da sapere**
+
+- Le fatture senza mese e quelle mensili non si pagano mai insieme: spuntato un tipo, l'altro non si può spuntare, e una riga lo dice. Se l'azienda rifiuta comunque una miscela, Lei ne è informato e non viene addebitato nulla.
+- L'importo è ciò che le fatture devono ancora. Se è cambiato, aggiorni e riprovi.
+- Se la risposta si è persa per strada, scelga di nuovo **Paga**: è lo stesso pagamento, ritrovato, mai un secondo. Un pagamento figura come pagato solo quando l'azienda lo ha ricevuto.
+- Il denaro è contabilizzato nel mese in cui arriva. Ciò che una fattura non assorbe resta un Suo credito presso l'azienda finché non viene assegnato.
+- Un'azienda il cui servizio di pagamento è troppo vecchio lo dice prima di inviare qualunque cosa.
+
+**Vedere anche:** [Le Sue finanze tra spazi](help:user.money.finances)
+
+### Le attività a colpo d'occhio
+
+**Destinatari:** Amministratore · Proprietario
+
+Si dirigono o si gestiscono una o più attività e si vuole vedere, da Io, ciò che ciascuna è ancora in credito e ciò che ciascuna deve pagare.
+
+**Passaggi**
+
+1. Aprire [Le mie finanze](app:/money). Se è consentito leggere le finanze di un'attività, un selettore in alto offre **Personale** e **Le mie attività**.
+2. Scegliere **Le mie attività**. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
+3. Toccare un importo per vedere le fatture che lo compongono, **Mostra altro** se ce ne sono altre, e toccare una fattura per aprirla nella sua attività.
+4. Sotto **Da pagare**, **Fornitori** e **Spese dovute ai membri** sono elencati a parte; toccarne uno per vedere gli obblighi che lo compongono.
+
+**Da sapere**
+
+- Le valute non vengono mai sommate e nulla viene compensato con ciò che l'attività deve. Un rimborso dovuto ai clienti (**Rimborsi dovuti ai clienti**) è una riga a sé.
+- Un importo da pagare sospeso fa parte di ciò che resta, non si aggiunge.
+- Un'attività che non ha potuto essere letta lo dice, con **Riprovare**; non significa che non sia dovuto nulla. Un'attività di cui non è consentito leggere le finanze non compare.
+- Essere cliente di un'attività non dà accesso ai suoi dati. Aprire una riga porta solo all'attività: ciò che vi si può fare dipende dal ruolo.
+
+**Vedi anche:** [Le finanze in tutti gli spazi](help:user.money.finances)
+
 ### La fatturazione in sintesi
 
 **Destinatari:** Amministratore fatturazione · Proprietario
 
 Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove cominciare.
 
-![](assets/help/images/user-money-invoicing.it.b8fa17aa9.jpg)
+![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
+
+*Da incassare*
 
 **Passaggi**
 
@@ -3017,6 +4040,26 @@ Vuole che una stanza o una scrivania abbia un nome proprio e si possa prenotare 
 - Una stanza prenotabile per intero si può riservare solo finché nulla al suo interno è prenotato.
 
 **Vedi anche:** [Prenotare un intero piano](help:user.space.editor.level-booking) · [Proprietà del posto](help:user.space.editor.seat)
+
+### Affittare uno spazio
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una società che non è membro, per un numero di ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero, e vuole prenotarlo e addebitarlo in un solo passaggio.
+
+**Passaggi**
+
+1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
+2. Apra [Tariffe d’affitto](app:/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, e tocchi lo spazio. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
+3. Sulla pianta, tocchi lo spazio, poi **Affitta**. Scelga l’inizio, il cliente di fatturazione e la **Durata**: **Come scelto**, o un numero di un’unità. L’attività mostra quando finisce l’affitto e quanto è addebitato secondo quale riga. Tocchi **Affitta**.
+
+**Da sapere**
+
+- Un tavolo, un ufficio o un posto senza prezzi propri non è addebitato ai prezzi dello spazio superiore, a meno che non attivi **Usare i prezzi di …** nel suo listino.
+- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.
+- Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
+- L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato.
 
 ### Configurare un posto
 
@@ -3305,10 +4348,11 @@ Vuole stabilire con quanto anticipo si può prenotare, quanto può essere breve 
 **Passaggi**
 
 1. In [Disponibilità](app:/availability), trovi **Prenotazioni simultanee per membro** e usi i pulsanti meno e più.
-2. Sotto **Limiti di prenotazione**, imposti **Orizzonte di prenotazione**, **Durata minima** e **Durata massima**.
+2. Sotto **Limiti di prenotazione**, imposti **Orizzonte di prenotazione**, **Serie più lunga**, **Durata minima** e **Durata massima**.
 
 **Da sapere**
 
+- **Serie più lunga** è quanti giorni dopo la prima prenotazione può durare una prenotazione ricorrente (180 giorni se non lo cambia). Una fine successiva viene rifiutata.
 - **Prenotazioni simultanee per membro** è il numero di prenotazioni sovrapposte che un membro può avere. Con 1 si ha un solo posto alla volta.
 - Una prenotazione termina nel giorno in cui inizia, quindi una giornata intera è il massimo possibile.
 - Il minimo non può superare il massimo, altrimenti nessuna prenotazione verrebbe accettata. La schermata la avvisa.
@@ -3379,11 +4423,16 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Da sapere**
 
-- La prenotazione di lezioni e appuntamenti non fa parte di questa versione. Oggi ha: i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
+- Oggi ha: i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
 - Un tipo senza posti disattiva tutto ciò che riguarda i posti — sedute, planimetria, chiosco, sale. **Mostra tutto** elenca ogni funzione.
 - Nulla cambia prima di **Salva**; **Annulla** lascia tutto com’è. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
 - Una funzione non ancora stabile si attiva solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Il coworking non propone nulla, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
+
+- **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica. È un tipo a sé: **Servizio** resta com’era.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista o negozio di quartiere: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La vendita al banco verrà proposta quando esisterà; i tag RFID sono offerti, mai proposti.
+- Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
 
@@ -3476,6 +4525,360 @@ Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo pae
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
+### Dati anagrafici
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i suoi selettori leggono: le unità, le aliquote IVA, gli articoli, i fornitori e il resto. **Dati anagrafici** mostra ogni tipo in un unico posto, per gruppi. Ogni scheda nomina il tipo, dice in una riga che cos’è e quanti record contiene, e apre la schermata che lo modifica.
+
+**Passaggi**
+
+1. In [Spazio di lavoro](app:/workspace-settings), apra **Dati anagrafici**, oppure scelga **Dati anagrafici** sotto **Configurare lo spazio** nel menu.
+2. Scriva in **Cerca** per tenere solo le schede il cui nome corrisponde.
+3. Tocchi una scheda e modifichi i suoi record nella schermata che apre.
+
+**Da sapere**
+
+- Vede una scheda solo se può aprirne la schermata: la sua funzionalità è attiva e Lei ne ha il permesso.
+- Un numero che non si può leggere lo dice, con **Riprova**; non è mai mostrato come 0.
+
+#### Misure e imposte
+
+**Unità di misura** con le loro conversioni, e **Aliquote IVA**. Le unità sono sempre qui, che la funzionalità **Unità di misura** sia attiva o no.
+
+#### Catalogo
+
+**Articoli**, **Gruppi di articoli** e **Servizi**: ciò che l’attività tiene a magazzino e vende.
+
+#### Ubicazioni e magazzino
+
+**Ubicazioni**, dove si conservano le merci, e **Casse**: le casse al banco, ciascuna con la disposizione dei suoi tasti, e **Dispositivi**: i terminali di cassa, ciascuno collegato tramite il codice QR o il codice (vedi [Dispositivi](help:user.workspace.settings.devices)).
+
+**Sale delle sessioni**: vedi [Sale delle sessioni](help:user.sessions.rooms).
+
+#### Partner commerciali
+
+**Fornitori** e **Clienti fatturati**.
+
+#### Organizzazione
+
+**Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
+
+**Professionisti**: vedi [Professionisti](help:user.sessions.practitioners).
+
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences).
+
+**Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
+
+### Sale delle sessioni
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone accoglie ciascuna.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Sale delle sessioni**.
+2. Tocchi **Aggiungi una sala**, dia alla sala un nome, il suo **Tipo di sala** e la sua **Capienza**, e salvi.
+
+**Da sapere**
+
+- La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
+- Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners)
+
+### Professionisti
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Professionisti**.
+2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**.
+3. Aggiunga orari ed eccezioni (sotto) e salvi.
+
+**Da sapere**
+
+- Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
+- La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
+- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **La sua attività** (per il codice, veda [Collegare un cliente fatturato alla sua attività](help:user.money.customers.link)).
+
+#### Orari ed eccezioni
+
+**Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
+
+#### Rapporti di lavoro
+
+Come la persona lavora per l'attività, ciascun rapporto con le sue date; possono valerne diversi insieme. Tocca **Aggiungi un rapporto**, scegli **Come lavora qui** — **Titolare**, **Dipendente** (collegato a un membro dell'attività), **Libero professionista** o **Messo a disposizione da un'altra attività** (ciascuno collegato a uno dei tuoi fornitori) — e il giorno in cui inizia in **Dal**; **Termina** ne chiude uno oggi. Due rapporti dello stesso tipo non si sovrappongono mai, ma uno che termina un giorno e il successivo che inizia quel giorno sì. Un libero professionista o una persona messa a disposizione richiede gli **Acquisti**: finché sono disattivati, quelle due scelte sono in grigio con il motivo. **Anche dipendente** apre il membro e **Anche fornitore** il fornitore, per chi può leggerli: il membro con il diritto sulle paghe, il fornitore con il diritto sugli acquisti. Una persona di prima, o senza rapporto, si legge **Non indicato**. Nulla qui fattura o paga qualcuno.
+
+**Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
+
+### Orario
+
+**Destinatari:** Amministratore · Proprietario
+
+Metti le lezioni una volta nella settimana; le loro sessioni si creano per le prossime settimane.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici** e tocca **Orario**.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, il **Professionista**, la **Sala** e il **Giorno**, e l'ora.
+3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
+
+**Da sapere**
+
+- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima o, in un giorno vuoto, quando inizia la giornata di lavoro dell'attività (il suo orario di lavoro). Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
+- Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
+- Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
+- Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
+- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
+- Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
+- Nella **Pianificazione settimanale**, **Progetti** accanto a **Professionisti** mostra il lavoro di progetto datato al posto delle lezioni, una colonna al giorno, ogni lavoro come la riga di una lezione; un tocco apre il suo progetto. È offerto a chi emette fatture dalle Vendite.
+- Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
+- Dopo **Pubblica**, una data che qualcuno aveva prenotato mantiene l’orario, la sala e il professionista di prima, così nessuna prenotazione si sposta a sua insaputa. La pianificazione elenca allora queste date sotto **Date prenotate lasciate com’erano**, ciascuna con il suo corso, il giorno e l’ora; modificale una alla volta se devono cambiare anche loro.
+- Quando una modifica della bozza tocca una lezione che qualcuno ha prenotato, chiede sotto la sua riga nella **Bozza** (e nel modulo di quella data): **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**. La risposta resta con la modifica e si applica a **Pubblica**, con il resto o per niente. Spostare lascia a ciascuno il suo posto e lo avvisa una volta, nel suo account e con una notifica; annullare libera le persone, restituisce ciò che ha pagato il loro posto (la lezione torna sul loro carnet) e avvisa ciascuna una volta. Un **Pubblica** ripetuto non avvisa nessuno due volte e non rimborsa nessuno due volte. Una data tolta dall’orario si lascia o si annulla, mai si sposta. Le due risposte funzionano sempre. Con gli **Avvisi di sessione** disattivati, lo spostamento o l’annullamento si applica comunque e nessuno viene avvisato: l’elenco dopo **Pubblica**, che nomina le lezioni lasciate, spostate e annullate, indica allora **I membri non vengono avvisati: gli avvisi sono disattivati.**
+- Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
+- **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
+### Carnet e abbonamenti
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più sessioni, una prova, una sessione singola o un abbonamento.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Carnet e abbonamenti**.
+2. Tocchi **Aggiungi un prodotto** e ne scelga il tipo: **Carnet**, **Prova**, **Sessione singola** o **Abbonamento**.
+3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese).
+4. Indichi il **Prezzo**, scelga le **Categorie di servizi coperte** (nessuna: tutti i servizi a sessione) e, se la cassa lo vende, l'articolo come cui è **Venduto in cassa**. Salvi.
+
+**Da sapere**
+
+- La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
+- Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
+- Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
+- Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
+- Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.
+- Un prodotto non si elimina mai: tocchi **Ritira** per non venderlo più, e **Ripristina** dall'elenco **Ritirati**.
+
+**Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms)
+
+### Lezioni
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-class) · Léa prenota uno dei dodici posti. Confronta la conferma personale con gli undici posti ancora disponibili per il centro.
+
+**Passaggi**
+
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto.
+2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
+3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
+
+**Da sapere**
+
+- Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
+- Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
+- Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
+- **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
+- Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
+- Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+
+### I miei carnet e abbonamenti
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in cui si trova: cosa resta e fino a quando, e i suoi abbonamenti mensili.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo tocchi in **Le mie finanze**.
+2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
+3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
+
+**Da sapere**
+
+- Ciò che possiede mantiene le condizioni della sua vendita: una modifica successiva del prodotto non cambia nulla qui.
+- Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
+- Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
+- Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
+
+### Avvisi che ricevo
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo account e con una notifica sulle lezioni che prenota: la prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lei dalla lista d’attesa, una lezione annullata.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **Avvisi che ricevo**.
+2. Attivi o disattivi **Quando una prenotazione è confermata** o **Un promemoria prima che inizi la sessione**. Ogni interruttore viene salvato subito.
+3. Tocchi una voce del suo account per aprire la lezione di cui parla.
+
+**Da sapere**
+
+- Un posto tenuto per lei e una lezione annullata sono sempre comunicati: cambiano ciò che deve fare o ciò che ha pagato.
+- Una notifica non dice mai quale lezione, quando né dove; la voce del suo account sì.
+- Un promemoria viene controllato di nuovo poco prima dell’invio: una lezione spostata, annullata o che lei ha disdetto non ne invia, e nemmeno un promemoria disattivato dopo la prenotazione.
+- L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
+- Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
+
+### Prenota un appuntamento
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenota uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **Prenota un appuntamento**.
+2. In **Cosa**, scelga il servizio; in **Con chi**, un professionista o **Chiunque**.
+3. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
+
+**Da sapere**
+
+- Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
+- Quando un servizio chiede un acconto (una parte del suo prezzo, fissata dall’azienda o nella scheda del servizio in **Tempi dell’appuntamento**), la prenotazione tiene l’orario ed emette la fattura d’acconto. L’orario resta riservato per il tempo fissato dall’azienda (30 minuti salvo altra impostazione) e la prenotazione finisce prima della fine della cancellazione gratuita. Paghi la fattura dalle Sue finanze: **Paga** nella conferma le apre. Pagato per intero in tempo, l’appuntamento è confermato.
+- Se non è pagato quando la prenotazione finisce, l’orario torna libero e la fattura d’acconto è stornata da una nota di credito: non deve nulla. Il denaro che arriva comunque resta il Suo credito presso l’azienda, che annota se è stato rimborsato o resta come credito; l’appuntamento non torna.
+- Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare e la sua scheda dice perché. Un orario troppo vicino alla fine della sua cancellazione gratuita non è riservato con acconto, e Lei ha al massimo tanti acconti non pagati quanti l’azienda ne consente (Appuntamenti: acconti non pagati per persona, uno salvo altra impostazione).
+- Per l’azienda: un acconto pagato dopo la fine della sua prenotazione compare in cima a **Pagamenti da abbinare**, dove chi gestisce la fatturazione lo segna come **Rimborsato** o **Tenuto come credito**.
+- Quando una sala è anche uno spazio che i membri prenotano (un ufficio, un tavolo), vi si offre un orario solo se nessuno ha prenotato quello spazio, il piano in cui si trova o un posto al suo interno, per quell’orario. Un’altra sala libera dello stesso tipo continua a offrire l’orario.
+- **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
+- Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.
+- Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
+- Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulla secondo le regole dell’attività.
+
+### Elenco presenze
+
+**Destinatari:** Amministratore · Proprietario
+
+Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arrivano.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
+3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
+
+**Da sapere**
+
+- Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
+- Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
+- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
+- La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
+
+### Registri della privacy
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un’attività può tenere i propri registri della privacy: le sue **Politiche di conservazione**, per quanto tempo conserva ciò che ciascuna copre e su quale base, e i suoi **Archivi di dati**, dove conserva dati personali, per quale finalità e secondo quale politica. Un’informativa sulla privacy e un blocco di conservazione indicano allora una politica invece di descriverla a parole. Un’attività che non ne tiene scrive la propria conservazione a parole, come prima. La funzione **Registri della privacy** la attiva.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici**, poi **Politiche di conservazione**, e tocca **Aggiungi una politica**. Indica un nome, il **Periodo in mesi** (vuoto quando la base fissa il termine, come la durata di un contratto) e la **Base giuridica o motivo**, poi salva.
+2. Apri **Archivi di dati** e tocca **Aggiungi un archivio di dati**. Indica un nome e la **Finalità del trattamento**, scegli la sua **Politica di conservazione** e salva.
+3. Tocca **Ritirare** su un registro non più in uso; **Registri ritirati** lo elenca, con **Ripristinare**.
+4. Quando imposti un blocco di conservazione, scegli accanto al suo motivo la **Politica di conservazione** che segue.
+
+**Buono a sapersi**
+
+- Un’informativa sulla privacy che indica una politica mostra il suo periodo e la sua base dal registro. Una politica ritirata in seguito resta sulle informative, sugli archivi e sui blocchi che la indicano; uno nuovo indica solo una politica attiva.
+- Due registri attivi dello stesso tipo non possono condividere un nome. Un registro non viene mai eliminato, solo ritirato.
+- Un periodo è un numero intero di mesi da 1 a 1200.
+
+### Unità di misura
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
+
+<!-- image: user-workspace-settings--units -->
+
+**Passaggi**
+
+1. In [Unità di misura](app:/settings/units), raggiunta da **Dati anagrafici**, tocchi **Nuova unità**.
+2. Compili **Codice dell’unità** (non potrà più cambiare), **Il suo nome per l’unità**, **Misura** e **Un’unità equivale a** nell’unità di base di ciò che misura: 1000 per un km contato in m, 0,001 per un mm.
+3. Se vuole, compili **Codice UN/ECE (per le fatture elettroniche)**, che le fatture elettroniche riportano (KMT per un km).
+4. Tocchi **Salva**.
+
+**Da sapere**
+
+- Un’unità di base mantiene la sua grandezza e il suo fattore; può darle un nome suo.
+- Un’unità in uso (un articolo contato con essa, un movimento di magazzino, un preventivo o una riga di fattura) mantiene per sempre grandezza e fattore: una correzione è una nuova unità. Un’unità che nessuno usa può essere archiviata (**Archivia**) e mostrata di nuovo (**Mostra di nuovo**).
+- Una conversione è esatta: 2,5 km sono 2500 m. Due tipi di unità non si convertono mai, e un risultato che sei decimali non possono contenere viene rifiutato, mai arrotondato.
+- Solo il proprietario e gli amministratori autorizzati a modificare le impostazioni dello spazio gestiscono le unità.
+- Le unità sono sempre qui. La funzionalità **Unità di misura** in **Funzionalità** decide se i preventivi e le fatture offrono le unità proprie dell’attività e se i selettori di un articolo offrono ogni unità; finché è disattivata, offrono solo le unità consuete.
+
+**Vedi anche:** [Carta dei documenti](help:user.workspace.settings.paper)
+
+### Dispositivi
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega all'attività da **Dispositivi**: l'app legge il codice QR del terminale, mostra di quale terminale si tratta e Le dà il codice che lo collega a una cassa. Il terminale attende poi la Sua approvazione.
+
+**Passaggi**
+
+1. Attivi **Terminali di cassa** in **Funzionalità** (richiede **Sessioni di cassa e chiusura della giornata** ed è disattivato finché non lo richiede).
+2. Sul terminale, tenga premuto il pulsante **BOOT** per 3 secondi: mostra il codice QR e il codice, per esempio 3DNGP-UN9CG. Un terminale non ancora configurato li mostra da sé.
+3. In [Dispositivi](app:/settings/devices), avvicini il codice QR alla fotocamera. Confronti il terminale e la sua **Impronta** con lo schermo del terminale.
+4. Scelga la **Cassa** servita dal terminale e tocchi **Ottenere un codice di collegamento**. Il codice vale una sola volta, solo per questo terminale, per i minuti indicati dalle impostazioni (5 per impostazione predefinita).
+5. Quando il terminale ha usato il codice, compare nell'elenco come **In attesa della Sua approvazione**. Tocchi **Approvare**, verifichi che lo schermo del terminale mostri l'impronta indicata dall'app e confermi: il terminale è **Collegato**.
+
+**Da sapere**
+
+- Solo il titolare dell'attività ottiene un codice, approva un terminale o lo rimuove. Chi può aprire le impostazioni vede l'elenco.
+- **Rimuovere** termina il collegamento di un terminale con l'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.
+- Digitare il codice accanto al QR (dove non c'è fotocamera) mostra di quale terminale si tratta; per collegarlo, scansioni il suo codice QR. Un terminale il cui codice QR non viene accettato per il collegamento ha bisogno prima del nuovo firmware.
+- Un terminale senza Wi-Fi (per ora l'Elecrow CrowPanel Advance 10.1) raggiunge l'attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi **Collega tramite questo dispositivo** in **Terminali su questo dispositivo**; poi lo colleghi con il suo codice QR come ogni terminale, finché quel computer resta acceso.
+- Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
+- Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
+- **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
+- Un terminale mostra al massimo 6 pagine del layout della sua cassa e 24 tasti per pagina. Quando il layout pubblicato è più grande, la scheda del terminale in **Dispositivi** lo dice, e il terminale tiene il layout che aveva.
+- **Anteprima sul terminale** mostra cosa un terminale mostra del layout pubblicato della sua cassa, prima di collegare un terminale (una volta scelta la cassa) e sulla scheda di ogni terminale: ogni pagina nelle proporzioni del terminale, i tasti che esegue e quelli che mette in grigio con il motivo: un articolo non più in vendita, un tasto di categoria la cui pagina non mostra, o un tasto che non esegue ancora (solo alla cassa dell'app).
+- **Cartellino prezzo**. Sulla scheda di un terminale connesso, **Uso** lo rende una **Cassa** o un **Cartellino prezzo**. Un cartellino mostra un articolo, scelto in **Articolo mostrato** tra gli articoli che l'attività vende: il suo nome e il suo prezzo, riletti ogni minuto. Non vende nulla e non chiede alcun cassiere. Un terminale che tiene un pagamento resta una cassa finché quel pagamento non è regolato. Un articolo non più venduto lascia il cartellino vuoto; quando il terminale non raggiunge il server, tiene l'ultimo prezzo e dice da quando.
+- **Display del posto**. **Uso** può anche rendere un terminale connesso il **Display del posto** di un posto della vostra pianta, scelto in **Posto mostrato**: una sedia, una scrivania, una sala o un piano. Il terminale mostra il nome del posto, libero o occupato con l'orario della prenotazione, e la prossima prenotazione del giorno; conta anche una prenotazione della scrivania, della sala o del piano che contiene il posto. Non mostra mai chi ha prenotato. Mostra il codice del posto: chi lo scansiona con l'app Deskilo fa il check-in o prenota lì, a proprio nome. Quando il terminale non raggiunge il server, tiene ciò che mostrava e dice da quanto; non mostra mai libero un posto che non ha potuto leggere.
+- **Chiosco**. **Uso** può rendere un terminale connesso il **Chiosco** di un piano, scelto in **Piano mostrato**: uno schermo a parete all'ingresso che mostra ogni posto di quel piano (le sale e le scrivanie prenotate per intero, poi i posti) libero o occupato con l'orario della prenotazione, e la prossima prenotazione del giorno. Non mostra mai chi ha prenotato. Un tocco su un posto apre il suo codice: chi lo scansiona con l'app Deskilo fa il check-in o prenota lì, a proprio nome; la scheda si chiude da sola dopo un minuto. Un piano con più posti di quanti il terminale ne mostri lo dice. Quando il terminale non raggiunge il server, mantiene ciò che mostrava e dice da quando; non mostra mai libero un posto che non ha potuto leggere. Un terminale impostato per seguire l'app (la scheda da 10,1 pollici) passa qui da **Cassa** a **Chiosco**, senza nuova installazione.
+- **Una scheda senza schermo tattile** (la scheda piccola) si collega da sola. Impostata una volta per la sua rete, mostra da sola il suo codice QR: lo scansioni, scelga la cassa e tocchi **Collega**. In pochi secondi compare **In attesa della Sua approvazione**: la approvi, poi scelga in **Uso** se è un **Cartellino prezzo** o un **Display del posto**, e la scheda lo mostra. Il suo codice QR cambia ogni volta che viene mostrato e ogni pochi minuti mentre lo è: solo il codice QR mostrato ora la collega.
+- Un terminale che tiene un pagamento che non ha potuto confermare lo indica sulla sua scheda: l'importo, lo scontrino e da quando. **Rimuovere** lo rimuove comunque, una volta confermato dopo aver letto quale scontrino controllare alla cassa; un codice che lo collegherebbe a un'altra cassa attende che quel pagamento sia risolto.
+- La scheda di ogni terminale indica il suo firmware e **Ultimo contatto** con la data e l'ora in cui il server lo ha sentito l'ultima volta, oppure **Nessun contatto finora**. È un'ora, non un segno che il terminale sia acceso: la legga guardando l'orologio.
+- Un codice non contiene mai 0, O, 1, I o L. Un carattere sbagliato, o due invertiti, viene rifiutato subito, a parole sotto il campo; maiuscole, spazi e trattini non contano.
+
+### Installa su un terminale
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a cui è collegato: l'app scrive il firmware e le impostazioni del terminale tramite il cavo USB, senza altri programmi.
+
+**Passaggi**
+
+1. Colleghi il terminale a questo dispositivo con un cavo USB che trasmette dati. Compare sotto **Terminali su questo dispositivo** in [Dispositivi](app:/settings/devices).
+2. Tocchi **Installa su un terminale** accanto alla sua porta.
+3. Tocchi **Scegli i file del pacchetto** e scelga install.json e le immagini che nomina, come le impacchetta la compilazione del firmware per il suo terminale.
+4. Verifichi il **Modello di terminale**, come stampato sul terminale. Scelga il suo **Uso** e la **Lingua del suo schermo**.
+5. Inserisca fino a tre reti Wi-Fi e le loro password, nell'ordine in cui il terminale le prova.
+6. Tocchi **Installa**. L'app mostra ogni passo: il terminale in modalità download, il pacchetto verificato, la scrittura, il riavvio.
+
+**Da sapere**
+
+- Il terminale raggiungerà l'installazione a cui questa app è collegata, con la sua chiave pubblica: non c'è altro da inserire.
+- Un pacchetto costruito per un altro modello di terminale o un altro chip viene rifiutato prima di scrivere qualsiasi cosa. Così anche un'immagine che non è ciò che il pacchetto dichiara.
+- Il terminale rilegge ogni immagine dopo averla scritta. Se una non si rilegge uguale, il terminale non viene riavviato: riprovi.
+- Ciò che il terminale conteneva viene sostituito, comprese le sue reti Wi-Fi. Poi lo colleghi con il suo codice QR, come sopra.
+
 ### Organizzazione
 
 **Destinatari:** Proprietario
@@ -3504,6 +4907,28 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
+
+### Le mie attività
+
+**Destinatari:** Proprietario · Amministratore
+
+Gestisce due o più attività e vuole vedere a colpo d'occhio a che punto è ciascuna oggi. L'app si apre su **Le mie attività**.
+
+**Passaggi**
+
+1. Apra l'app: chi gestisce due o più attività arriva su **Le mie attività**, una scheda per attività.
+2. Ogni scheda mostra le prenotazioni del giorno (e le sessioni), le decisioni che la attendono e le fatture da incassare, con quelle scadute e il loro importo nella valuta dell'attività.
+3. Tocchi una scheda per aprire quell'attività; tocchi le decisioni per aprirle, o la riga scaduta per aprirne le fatture.
+
+**Da sapere**
+
+- Gli importi in valute diverse non vengono mai sommati. Le attività con la stessa valuta hanno un totale proprio, che dice quando una di esse non ha dato cifre.
+- Un'attività di cui non può leggere le cifre lo dice, e una che non ha risposto conserva il suo **Riprova**. Le altre schede sono mostrate comunque.
+- Oggi è il giorno di ciascuna attività, nel suo fuso orario.
+- Attivi **Aprire sull'ultima attività usata** per aprire nell'ultima attività usata, come prima. Questa scelta resta su questo dispositivo.
+- Chi ha una sola attività continua ad aprirsi in essa. Il proprietario può disattivare la pagina con la funzione **Riepilogo delle mie attività**.
+
+**Vedi anche:** [Organizzazione](help:user.workspace.settings.organisation)
 
 ### Indirizzo dell'intestazione
 
@@ -3609,7 +5034,8 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 - La parola del prodotto resta mostrata sotto la sua, così vede ciò che sostituisce.
 - **Azzera** rimuove la sua parola invece di copiare quella del prodotto. Il termine segue allora il prodotto quando la sua terminologia cambia.
-- I termini sono raggruppati in base a dove compaiono: **Legenda**, **Lo spazio**, **Navigazione**, **Prenotazione**.
+- I termini sono raggruppati in base a dove compaiono: **Legenda**, **Lo spazio**, **Navigazione**, **Prenotazione**, e **Sessioni** quando la sua attività offre sessioni.
+- **Sessioni** raccoglie ciò che offre e chi lo tiene. Il suo tipo di attività porta le proprie parole: chi tiene le lezioni in uno studio è un insegnante; uno studio professionale dà appuntamenti con terapeuti; un salone dà appuntamenti con stilisti. Una parola che lei digita sostituisce quella del suo tipo di attività. Sotto ogni parola, **Parola del suo tipo di attività** indica quella del suo tipo di attività e **Parola del prodotto** quella del prodotto.
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
@@ -3705,6 +5131,8 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 Vuole che chi è fuori dal suo spazio lo trovi e veda che cosa offre.
 
+Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi confermare. Una casella non selezionata non pubblica informazioni su quel punto; non significa che l’attività sia inaccessibile. Gli **Orari di apertura** seguono giorni, orari di lavoro e fuso configurati per un’attività con posti prenotabili. Usa **Modifica disponibilità** per cambiarli. Finché non sono configurati, la pagina indica **Non pubblicato**. Un’attività senza posti prenotabili può scrivere una nota sugli orari abituali nel proprio fuso. Sono orari regolari, non una promessa di disponibilità in tempo reale né un elenco di chiusure. Salvare un altro campo conserva queste informazioni; deselezionare una voce la rimuove dall’elenco pubblicato.
+
 ![](assets/help/images/user-workspace-settings-public-page.it.b8fa17aa9.jpg)
 
 **Passaggi**
@@ -3727,6 +5155,8 @@ Vuole che chi è fuori dal suo spazio lo trovi e veda che cosa offre.
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole decidere quali permessi ha ciascun ruolo. **Ruoli** mostra una scheda per ruolo con una spunta per ogni permesso che possiede.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-access) · Sam può insegnare senza accedere ai conti del centro. Confronta questo ruolo con lo spazio di lavoro della sua attività autonoma.
 
 ![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
 
@@ -3835,7 +5265,7 @@ Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 - Il gestore dei badge permette anche di emettere un **Nuovo badge**, di ritirarne uno con **Revoca** e di usare **Salva come PDF** per stamparlo. Un badge revocato può essere eliminato definitivamente.
 - **Mi fa accedere** è disattivato per impostazione predefinita: un badge che registra il check-in non fa accedere finché il membro non lo sceglie.
 - Ogni membro può anche creare il proprio badge nelle sue impostazioni personali.
-- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili. Il questionario conserva il limite scelto come risposta da inserire nell’app.
+- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili.
 - Quando si gestiscono i badge di un membro, un avviso chiede di rinnovare il PIN se la lunghezza registrata è inferiore al minimo attuale o sconosciuta perché il PIN precede la registrazione della lunghezza. I vecchi PIN funzionano fino alla modifica da parte del titolare; la gestione non rivela né il PIN né il suo hash.
 
 **Vedi anche:** [Un tablet a muro per il check-in](help:user.kiosk.mode)
@@ -4175,6 +5605,7 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - Ogni riga di impostazione mostra il valore attuale, quindi raramente serve aprirla per conoscere la risposta.
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
+- La pagina indica anche l'insegnante e il fornitore che la persona è inoltre, se può leggere gli insegnanti o i fornitori; quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
 
@@ -4393,9 +5824,9 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 **Passaggi**
 
 1. Apra [Fatturazione](app:/billing) dal menu.
-2. Sotto **Fasce tariffarie**, imposti **Fino a %**, **Canone mensile** ed **Eccedenza** su ogni riga.
-3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia, oppure l'icona meno per eliminarne una.
-4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata appena la sceglie.
+2. Sotto **Fasce tariffarie**, la tabella mostra l'intervallo, il canone mensile e l'eccedenza di ogni fascia. Tocchi una fascia per impostare **Fino a %**, **Canone mensile** ed **Eccedenza** accanto alla tabella, poi tocchi **Applica**.
+3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia. Per eliminare una fascia, la apra e tocchi **Rimuovi fascia**.
+4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina.
 5. Tocchi **Salva** per salvare le fasce.
 
 **Da sapere**
@@ -4429,14 +5860,14 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 **Passaggi**
 
 1. In [Fatturazione](app:/billing), trovi **Livelli di abbonamento**.
-2. Tocchi un valore predefinito (25 %, 50 %, 75 %, 100 %) per attivarlo o disattivarlo.
-3. Per aggiungerne uno Suo, digiti un numero in **Livello (1–100)** e tocchi **Aggiungi livello**.
+2. La tabella elenca i livelli suggeriti (25 %, 50 %, 75 %, 100 %) e i Suoi. Tocchi un livello suggerito per offrirlo o no, poi tocchi **Applica**.
+3. Per aggiungerne uno Suo, tocchi **Aggiungi livello**, digiti un numero in **Livello (1–100)** e tocchi di nuovo **Aggiungi livello**.
 4. Tocchi **Salva**.
 
 **Da sapere**
 
 - I livelli che sceglie sono quelli proposti nell'[Abbonamento](help:user.members.subscription) di un membro.
-- Rimuova un livello che ha aggiunto con la croce sul suo indicatore.
+- Per rimuovere un livello che ha aggiunto, lo apra e tocchi **Rimuovi il livello**.
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)
 
@@ -4458,7 +5889,7 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Passaggi**
 
-1. In [Fatturazione](app:/billing), trovi **Pacchetti di giorni**. Ogni riga mostra i giorni, il prezzo e un interruttore.
+1. In [Fatturazione](app:/billing), trovi **Pacchetti di giorni**. La tabella mostra i giorni, il prezzo e l'aliquota IVA di ogni pacchetto, e un interruttore. Tocchi un pacchetto per correggerlo accanto alla tabella.
 2. Disattivi un pacchetto per smettere di venderlo, o lo riattivi per venderlo di nuovo.
 3. Per creare un pacchetto, segua [Nuovo pacchetto](help:user.money.billing.package-new).
 
@@ -4479,14 +5910,14 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 
 **Passaggi**
 
-1. In [Fatturazione](app:/billing), sotto **Nuovo pacchetto**, digiti il nome, i giorni e il prezzo.
+1. In [Fatturazione](app:/billing), sotto **Pacchetti di giorni**, tocchi **Aggiungi pacchetto**. Digiti il nome, i giorni e il prezzo.
 2. Scelga la sua **Aliquota IVA**.
-3. Tocchi **Aggiungi pacchetto**.
+3. Tocchi **Aggiungi pacchetto** per aggiungerlo.
 
 **Da sapere**
 
 - Il pacchetto è in vendita non appena compare, attivato.
-- Dove la funzione carnet è attiva, sotto compare un editor **Carnet**.
+- Dove la funzione carnet è attiva, sotto compare una tabella **Carnet**. Tocchi un carnet per correggerlo, o ne aggiunga uno allo stesso modo.
 
 **Vedi anche:** [Pacchetti di giorni](help:user.money.billing.packages)
 
@@ -4543,6 +5974,8 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Un servizio non viene mai eliminato, solo disattivato, perché le fatture vi fanno riferimento.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina.
+- **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
+- **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
 **Vedi anche:** [Accessori](help:user.money.accessories) · [La pagina del membro](help:user.members.page)
 
@@ -4561,6 +5994,14 @@ Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore prede
 #### Attivo
 
 Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora essere venduto. Lo disattivi per qualcosa di dismesso; l'elenco lo mostra in grigio e scrive **Inattivo**.
+
+#### Offerto come sessione
+
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+
+#### Promozione
+
+Con la funzione **Prezzi promozionali** attiva, un servizio o un articolo può avere un **Prezzo promozionale**, con un **Primo giorno** e un **Ultimo giorno**, entrambi facoltativi: vuoto, nessun limite da quel lato. Finché la data della sua attività è compresa tra i due, la cassa addebita il prezzo promozionale, una riga di preventivo o di fattura scelta dal catalogo lo prende, e un’etichetta del prezzo lo mostra con il prezzo normale sopra, barrato. Uno sconto alla cassa si calcola sul prezzo promozionale. Il prezzo promozionale è superiore a zero e inferiore al prezzo normale, e l’ultimo giorno è lo stesso del primo o successivo; un prezzo normale abbassato al di sotto viene rifiutato. Uno scontrino o una fattura mantiene il prezzo addebitato: una correzione rimborsa quel prezzo, finita o no la promozione. Svuoti il prezzo promozionale per terminare una promozione.
 
 ### Accessori
 
@@ -4750,11 +6191,13 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 1. Apra [Spazio di coworking](app:/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](app:/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
-3. Tocchi **Salva** in fondo.
+3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
 **Da sapere**
 
-- La schermata mostra solo i campi che il Suo regime IVA richiede. Cambi il regime e il modulo si adegua.
+- La schermata mostra solo i campi che il Suo regime IVA richiede: il motivo per cui non si applica l'IVA è chiesto solo se non la applica. Cambi il regime e il modulo si adegua.
+- La penale di mora, l'indennizzo per il recupero e lo sconto per pagamento anticipato compaiono dove la legge del Suo paese li richiede sulla fattura a un'impresa (la Francia, per esempio).
+- Un campo che il Suo regime o paese non usa resta visibile finché contiene un valore: nulla di salvato viene mai nascosto.
 - Le fatture già emesse conservano l'identità con cui sono state firmate. Una modifica vale per le successive.
 - Solo i proprietari possono aprire questa schermata.
 
@@ -4814,12 +6257,16 @@ Le Sue fatture indicano la forma giuridica della Sua impresa e, se previsto, il 
 **Passaggi**
 
 1. In **Menzioni di fatturazione**, tocchi **Forma giuridica e capitale**.
-2. Digiti la riga così come deve essere stampata, ad esempio «SARL au capital de 7 500 €» (un'associazione potrebbe scrivere «Association loi 1901»).
-3. Tocchi **Salva**.
+2. In **Forma giuridica**, scelga la forma della Sua impresa dall'elenco del Suo Paese, ad esempio S.r.l. o S.p.A.
+3. Se la forma ha un capitale sociale, lo inserisca in **Capitale sociale**. La riga sottostante mostra la menzione come la stampano le fatture, ad esempio «S.r.l. con capitale sociale di 10.000 €».
+4. Tocchi **Salva**.
 
 **Da sapere**
 
-- Il testo viene stampato come lo digita, fino a 300 caratteri. Verifichi con il Suo commercialista la dicitura esatta richiesta per la Sua forma giuridica.
+- Se la Sua forma non è nell'elenco, scelga **Altra: mantenere il mio testo** e digiti la riga così come deve essere stampata, fino a 300 caratteri (un'associazione potrebbe scrivere «Associazione non riconosciuta»).
+- In un Paese senza elenco digita Lei stesso la riga.
+- Se aveva digitato la riga prima che esistesse l'elenco e si legge come una forma dell'elenco, lo schermo propone quella voce; tocchi **Usala** per adottarla, oppure mantenga il Suo testo.
+- Verifichi con il Suo commercialista la dicitura esatta richiesta per la Sua forma giuridica.
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)
 
@@ -5221,7 +6668,7 @@ Un gruppo dice di che tipo di aliquota si tratta, così la fattura la colloca ne
 
 1. Apra [IVA](app:/vat).
 2. Su ogni aliquota, quando la funzione **Gruppi IVA** è attiva, scelga un **Gruppo**: **Ordinaria**, **Intermedia**, **Ridotta**, **Super-ridotta**, **Aliquota zero**, **Esente**, **Non soggetta**, **Cauzione (fuori IVA)** o **Con accise**.
-3. Per un gruppo esente o non soggetto, compili la **Dicitura di esenzione** che compare.
+3. Per un gruppo esente o non soggetto, scelga la **Dicitura di esenzione** che compare: l'articolo della direttiva IVA che lo esenta, oppure **Non soggetto a IVA**. La fattura ne stampa la formula di legge nella lingua dei documenti; una dicitura scritta prima dell'elenco resta visibile finché non se ne sceglie una.
 4. Tocchi **Salva**.
 
 **Da sapere**
@@ -5265,8 +6712,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 1. Apra [IVA](app:/vat) e si assicuri che l'aliquota sia salvata.
 2. Tocchi il pulsante **Modifica per legge** sull'aliquota.
-3. Digiti la **Nuova aliquota %** e la **Data di effetto (AAAA-MM-GG)**.
-4. Tocchi **Salva** nella finestra di dialogo, poi **Salva** sulla schermata.
+3. Digiti la **Nuova aliquota %** e la **Data di effetto**, scritta come scrive le date o scelta dal calendario. Un giorno che non segue l'inizio dell'aliquota attuale è segnalato sotto il campo; nulla di quanto digitato va perso.
+4. Tocchi **Salva** nel pannello (un foglio sul telefono), poi **Salva** sulla schermata.
 
 **Da sapere**
 
@@ -5279,7 +6726,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 **Destinatari:** Proprietario
 
-Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista.
+Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
 ![](assets/help/images/user-money-vat-declaration.it.b8fa17aa9.jpg)
 
@@ -5588,7 +7035,9 @@ I Suoi membri leggono i loro documenti nella propria lingua.
 
 Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture di ogni cliente.
 
-![](assets/help/images/user-invoicing-hub.it.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
+
+*Da fare*
 
 **Passaggi**
 
@@ -5613,7 +7062,9 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una volta.
 
-<!-- image: user-invoicing-month -->
+![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
+
+*Da completare*
 
 **Passaggi**
 
@@ -5657,13 +7108,40 @@ Fattura un mese a un membro.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
+### Raggruppare un progetto in una categoria di servizi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Classificate un progetto cliente in una delle vostre categorie di servizi, così progetti e servizi sono raggruppati allo stesso modo.
+
+**Passaggi**
+
+1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
+2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
+3. Toccare **Salva**.
+
+**Da sapere**
+
+- L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
+- Una categoria ritirata non è proposta per un nuovo progetto.
+- Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
+- Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
+- Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
+- Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+- I progetti stanno in **Vendite e incassi**, accanto ai preventivi e agli ordini. Su uno schermo ampio un progetto si apre accanto all'elenco.
+- Per fatturare un progetto, aprirlo e toccare **Fatturare tempo e vendite**. Il tempo registrato (le ore alla tariffa oraria) e le vendite (un'unità ciascuna al suo prezzo) entrano in una bozza di fattura, ogni riga con il nome del progetto, prima il tempo. La bozza si apre per essere verificata ed emessa come ogni fattura. Ogni voce indica poi quella bozza, così nulla viene fatturato due volte; un evento pianificato non viene fatturato. Il pulsante compare finché il progetto ha tempo o vendite non ancora fatturati.
+
+**Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
+
 ### Seguire una fattura
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare ora.
 
-![](assets/help/images/user-invoicing-open.it.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
+
+*Cosa è successo*
 
 **Passaggi**
 
@@ -5688,7 +7166,9 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
-<!-- image: user-invoicing-reminders -->
+![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
+
+*Solleciti da condividere*
 
 **Passaggi**
 
@@ -5712,7 +7192,13 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
 Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
-<!-- image: user-invoicing-payments -->
+![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
+
+*Pagamenti da abbinare*
+
+![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
+
+*Assegna alle fatture*
 
 **Passaggi**
 
@@ -5736,7 +7222,9 @@ Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
-<!-- image: user-invoicing-refunds -->
+![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+
+*L’attività deve questo rimborso*
 
 **Passaggi**
 
@@ -5757,7 +7245,13 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da inviargli.
 
-<!-- image: user-invoicing-customer -->
+![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
+
+*Deve*
+
+![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
+
+*Storia*
 
 **Passaggi**
 
@@ -5897,7 +7391,7 @@ Tutte le fatture in un unico elenco ordinabile.
 
 1. Apra [Registro fatture](app:/invoice-register).
 2. Scelga l'**Anno** o **Tutti gli anni**.
-3. Ordini per **Data**, **Nome** o **Importo**; il totale è in fondo.
+3. Ordini per **Numero**, **Data**, **Nome** o **Importo**; il totale è in fondo.
 
 **Da sapere**
 
@@ -5972,6 +7466,48 @@ Tiene i Suoi registri IVA in un altro sistema contabile e deve mostrare come vi 
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Dove sono conservate le scritture](help:user.invoicing.records-location)
 
+### Collegare i vostri record al sistema contabile
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sapere quale dei suoi conti, codici IVA e clienti rappresenta ciascuno dei Suoi record.
+
+**Passaggi**
+
+1. Apra [Contabilità e IVA](app:/money/accounting), tocchi **Sistemi contabili** e poi le corrispondenze della connessione.
+2. Tocchi **Aggiungi una corrispondenza** e scelga **Che cosa si associa**: un conto, un codice IVA, un cliente o un articolo.
+3. Scelga il record dalla Sua contabilità: il **Ruolo nella contabilità** del Suo piano dei conti, l'**Aliquota IVA** o il **Membro, sede o fornitore**.
+4. Indichi il **Codice nel sistema** (o il suo identificativo) usato dall'altro sistema e salvi.
+
+**Da sapere**
+
+- Non digita mai una chiave. L'app la ricava dal record scelto: un record rinominato mantiene il suo collegamento.
+- Un'aliquota IVA mantiene il collegamento quando cambia la sua percentuale; un documento viene consegnato con il codice dell'aliquota in vigore alla sua data.
+- Un ruolo viene proposto solo se il Suo piano dei conti ha un conto dietro di esso.
+- Un collegamento il cui record è stato dismesso, eliminato o mai trovato compare con **Dismesso — da collegare di nuovo**, **Non esiste più — da collegare di nuovo** o **Non collegato a un record — scegline uno**. Resta letto durante le consegne; lo apra e scelga un record per collegarlo di nuovo.
+
+**Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
+
+### Il piano dei conti
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
+
+**Passaggi**
+
+1. Apra [Piano dei conti](app:/money/accounting/chart) in **Cassa e contabilità**, oppure dalla sua scheda nella pagina **Dati di base**. Con più sedi, scelga la sede nella barra.
+2. Una sede senza conti propone **Parti dal piano proposto**: legga i conti e il tipo di scrittura proposto per ciascuno, poi tocchi **Aggiungi questi conti**.
+3. Tocchi **Aggiungi un conto**, oppure un conto per modificarlo. Il codice è accanto al tipo; ogni problema è indicato sotto il suo campo.
+4. In **Tipi di scrittura**, tocchi **Modifica** accanto a un tipo, scelga il conto e il giorno da cui vale (oggi, se non lo cambia) e salvi.
+
+**Da sapere**
+
+- Clienti, Ricavi e Banca sono contrassegnati come **Obbligatorio**: un libro locale non può partire senza di essi.
+- Appena un tipo di scrittura registra su un conto, codice, tipo e registrazioni restano come sono. Aggiunga invece un nuovo conto e vi indirizzi il tipo di scrittura. Un conto che nessun tipo di scrittura usa può essere rimosso.
+- Una modifica vale dal suo giorno e non riscrive nulla di quanto registrato prima; le versioni precedenti sono elencate nella modifica.
+- Se l’aggiunta del piano proposto si è fermata a metà, la pagina propone di completarla e aggiunge solo ciò che manca.
+
 ### Dove sono conservate le scritture
 
 **Destinatari:** Proprietario · Amministratore fatturazione · Operatore
@@ -6026,6 +7562,8 @@ Guarda come funziona lo spazio.
 3. Legga le analisi per area, come **Finanze** (**Fatturato**, **Incassato**) e **Spazi e capacità**.
 4. Salvi una vista sotto **Viste**, oppure tocchi **Esporta in PDF**.
 
+**Analisi mostrate** sceglie quali analisi mostra la pagina e in che ordine: spunti quelle che vuole e trascini la maniglia di una riga per spostarla (le frecce accanto fanno lo stesso da tastiera). La Sua scelta viene ricordata per Lei in questo spazio, su qualsiasi dispositivo, e si riapre la volta successiva; un indirizzo che nomina analisi, o una vista che apre, prevale per quella visita. **Torna allo standard** la cancella.
+
 **Da sapere**
 
 - Vede solo le analisi che ha il permesso di leggere.
@@ -6065,8 +7603,8 @@ Ciò che sta attorno al lavoro di ogni giorno: il lato di prova di uno spazio e 
 
 In questo capitolo:
 - [Uno spazio ha due lati](help:user.advanced.environments) · [Entrare in un lato](help:user.advanced.enter-environment) · [Uno spazio di prova](help:user.advanced.test-space) · [Chi può distribuire](help:user.advanced.deploy-permissions) · [Distribuire tra i lati](help:user.advanced.deploy) · [Situazione dello spazio e archivio dell'esercizio](help:user.advanced.status-archive)
-- [Il Suo server](help:user.advanced.own-server)
-- [Assistenti](help:user.advanced.assistants) · [Collegare un assistente](help:user.advanced.assistants-connect) · [Approvazioni](help:user.advanced.assistants-approve) · [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy)
+- [Il Suo server](help:user.advanced.own-server) · [Quando un'installazione richiede un'app più recente](help:user.advanced.app-floor) · [Pubblicare una nuova versione](help:user.advanced.releases)
+- [Assistenti](help:user.advanced.assistants) · [Collegare un assistente](help:user.advanced.assistants-connect) · [Approvazioni](help:user.advanced.assistants-approve) · [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy) · [Segnalazioni di errore](help:user.advanced.error-reports)
 - [Il registratore di attività](help:user.advanced.recorder) · [Registrare un'attività](help:user.advanced.recorder-record) · [Rivedere una registrazione](help:user.advanced.recorder-review) · [Creare una guida](help:user.advanced.guide-make) · [Seguire una guida](help:user.advanced.guide-play) · [Il menu circolare](help:user.advanced.guide-circle) · [Modificare una guida](help:user.advanced.guide-edit) · [Riservatezza delle registrazioni](help:user.advanced.recorder-privacy)
 - [Lo spazio dimostrativo](help:user.advanced.demo) · [Modalità ripresa](help:user.advanced.filming)
 - [Piattaforme](help:user.advanced.platforms) · [Dettagli per l'assistenza](help:user.advanced.support) · [Quando qualcosa non funziona](help:user.advanced.troubleshooting)
@@ -6220,6 +7758,75 @@ Vuole i dati della Sua comunità su un server che controlla, oppure appartiene a
 
 **Vedi anche:** [Il Suo server](help:user.backend.server)
 
+### Quando un'installazione richiede un'app più recente
+
+**Destinatari:** Operatore · Proprietario
+
+Un'installazione può stabilire che con essa si usi solo un'app più recente. Vuole sapere quando è giustificato e che cosa vedranno i Suoi tester e i membri.
+
+**Passaggi**
+
+1. Alzi la soglia solo quando un'app vecchia sarebbe sbagliata e non soltanto incompleta: una correzione di sicurezza o un cambio di significato dei dati salvati. Una funzione mancante non è un motivo.
+2. La alzi in una modifica a sé e solo dopo che l'app più recente è disponibile per tutti i tester e i membri per il periodo di supporto. I tester dell'installazione di riferimento sono bloccati non appena la soglia viene alzata.
+3. Dica prima alle persone quale app installare e dove: lo store da cui l'hanno installata, la pagina delle versioni o ricaricando l'app web.
+4. Poi apra l'app su un dispositivo più vecchio e verifichi che compaia **Questa app deve essere aggiornata**.
+
+**Da sapere**
+
+- Un'app sotto la soglia vede una sola schermata, **Questa app deve essere aggiornata**, con come aggiornare sulla sua piattaforma, **Controlla di nuovo**, **Impostazioni del server** ed **Esci**. Guida, privacy e demo restano aperte.
+- La soglia appartiene a una sola installazione: la stessa app continua a funzionare su tutte le altre installazioni della persona. Quando solo l'installazione di un'azienda rifiuta l'app, solo quell'azienda mostra la schermata, che offre allora anche **Torna a Io**; le Sue altre aziende restano aperte.
+- Se la soglia non si può leggere, l'app non è bloccata. Un rifiuto già letto resta finché una risposta più recente lo toglie, e l'app chiede di nuovo al rientro.
+- La soglia è una cortesia per le app che la conoscono, non un lucchetto: le regole su denaro e permessi le decide il server, qualunque sia l'app.
+
+**Vedi anche:** [Gestire il proprio server](help:user.advanced.own-server) · [Piattaforme](help:user.advanced.platforms)
+
+### Pubblicare una nuova versione: prima il server
+
+**Destinatari:** Operatore
+
+Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il server viene sempre aggiornato prima dell'app, e un'app precedente non viene mai esclusa senza preavviso.
+
+**Passaggi**
+
+1. Aggiorni prima il server: applichi le sue nuove migrazioni, poi le sue funzioni. Per i membri non cambia nulla: un'app già installata continua a funzionare, perché il server aggiunge soltanto.
+2. Pubblichi l'app. Prima di ogni caricamento, il treno di rilascio legge l'installazione a cui consegna e si ferma, indicando le migrazioni mancanti, quando l'installazione è indietro, rifiuta la nuova app o non può essere letta. Una volta pubblicata l'app, la versione del server vi risulta *Aggiornato*, e un'app precedente indica *Il server è più recente di questa app: aggiorni l'app appena possibile*.
+3. Registri il giorno in cui la nuova app è disponibile su ogni canale: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app** → **Aggiungi un'attestazione**, un'attestazione per canale, con la sua prova. I canali contati sono quelli promessi in **Impostazioni della piattaforma (valori predefiniti)** → **Versioni dell'app**.
+4. Legga l'innalzamento più vicino in **Disponibilità delle app**: il giorno in cui l'app è diventata disponibile sull'ultimo canale promesso, più il **Periodo di supporto delle app precedenti**. Finché un canale promesso non ha un'attestazione, il numero indica *Non ancora dovuto* con i canali mancanti.
+5. Da quel giorno alzi l'app più vecchia accettata dall'installazione, in una migrazione a sé che chiama per prima `public.app_floor_raise_check(<numero>)`. Prima di quel giorno, o finché un canale promesso non ha un'attestazione, la migrazione viene rifiutata (DKY01) e nulla di essa viene applicato. Un'app sotto la nuova soglia mostra **Questa app deve essere aggiornata** con il modo di aggiornarla sulla sua piattaforma; nulla di ciò che il membro ha inserito va perso.
+
+**Da sapere**
+
+- Un'app più recente del suo server indica *Serve un aggiornamento: questa app richiede lo schema …*. È il caso che l'ordine «prima il server» evita.
+- Per annullare un innalzamento, riabbassi l'app più vecchia accettata, o tolga il limite, in una nuova migrazione: un'app bloccata torna a funzionare al prossimo avvio o al ritorno in primo piano.
+- Il treno di rilascio legge soltanto l'installazione: non applica alcuna migrazione e non cambia chi può pubblicare.
+- Non alzi mai l'app più vecchia accettata nella migrazione che per prima richiede la nuova app: i tester di quell'installazione resterebbero bloccati appena viene applicata.
+
+**Vedi anche:** [Gestire il proprio server](help:user.advanced.own-server) · [Disponibilità delle app](help:user.advanced.app-availability)
+
+### Disponibilità delle app
+
+**Destinatari:** Operatore
+
+Lei gestisce l'installazione e registra da quando ogni app è disponibile su ogni canale su cui la promette. Il giorno in cui l'app più vecchia accettata può essere alzata si conta da queste attestazioni.
+
+<!-- image: user-advanced-app-availability -->
+
+**Passaggi**
+
+1. Apra [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Disponibilità delle app**. In alto compaiono i canali promessi e il periodo di supporto.
+2. Quando un'app è disponibile su un canale, tocchi **Aggiungi un'attestazione** e inserisca il suo **Numero di compatibilità**, il **Canale**, **Disponibile dal** (al più tardi oggi, contato in UTC) e la **Prova**: una scheda dello store, una pagina di rilascio o un commit servito.
+3. Sotto ogni numero di compatibilità, dal più recente, legga le sue attestazioni e, o *Innalzamento della soglia al più presto* con la sua data, o *Non ancora dovuto* con i canali promessi che non hanno un'attestazione di quel numero o di uno più recente.
+4. Per rettificare un'attestazione, tocchi **Correggi** su di essa: lo stesso modulo, con il suo numero e il suo canale, registra una nuova attestazione che indica quella che corregge.
+
+**Da sapere**
+
+- Solo il proprietario della piattaforma legge e registra le attestazioni.
+- L'innalzamento più vicino è il giorno in cui un'app di quel numero o di uno più recente è diventata disponibile sull'ultimo canale promesso, più il periodo di supporto.
+- Un'attestazione non viene mai modificata né eliminata. Tra le attestazioni di uno stesso numero e canale conta il giorno più tardo, quindi una correzione non anticipa mai l'innalzamento.
+- I canali promessi sono le impostazioni **Versioni dell'app** in **Impostazioni della piattaforma (valori predefiniti)**. Se nessuno è promesso, nessun giorno viene calcolato e una migrazione che alza la soglia viene sempre rifiutata.
+
+**Vedi anche:** [Pubblicare una nuova versione: prima il server](help:user.advanced.releases)
+
 ### Assistenti: che cosa sono
 
 **Destinatari:** Tutti
@@ -6260,6 +7867,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 - Il collegamento richiede la funzione **Interfaccia MCP** nello spazio. Se è disattivata, la schermata Le indica Assistenti.
 - Non funziona? **Prova la connessione** dice che cosa sta ancora aspettando.
 - **Disconnetti** rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.
+- Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.
 
 **Vedi anche:** [Approvazioni](help:user.advanced.assistants-approve)
 
@@ -6282,6 +7890,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - L'approvazione scade; la schermata indica i giorni rimanenti e Lei chiede di nuovo.
 - Una richiesta confermata segue comunque le regole di convalida dello spazio.
 - Senza un altro amministratore del database, l'operatore approva l'accesso, con un motivo, per un massimo di 30 giorni.
+- In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy)
 
@@ -6308,6 +7917,49 @@ Decide quali servizi uno spazio offre agli assistenti.
 - È riservato a chi possiede il permesso sulle integrazioni; i proprietari lo hanno sempre.
 
 **Vedi anche:** [Un interruttore di funzione](help:user.features.switch)
+
+### Segnalazioni di errore
+
+**Destinatari:** Operatore
+
+Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app collegate.
+
+<!-- image: user-advanced-error-reports -->
+
+**Passaggi**
+
+1. Apra [Installazione: assistenti](app:/installation/assistants).
+2. Tocchi **Segnalazioni di errore**. Le più recenti vengono per prime.
+3. Tocchi una segnalazione per leggerne lo stack, oscurato dall'app. **Segnalazioni precedenti** legge le successive.
+
+**Da sapere**
+
+- Una segnalazione indica il punto dell'app e il tipo di errore, il suo codice, la versione dell'app, la piattaforma e l'ora. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, un nome o una chiave.
+- Solo l'operatore dell'installazione le legge; le aziende dell'installazione non le vedono mai.
+- Nelle impostazioni, **Segnalazioni di errore per persona e ora**, **Dimensione massima di una segnalazione di errore** e **Conservare le segnalazioni di errore per** stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.
+
+**Vedi anche:** [Inviare le segnalazioni di errore](help:user.privacy.error-reports)
+
+### Diagnostica
+
+**Destinatari:** Operatore
+
+Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto nelle app e dove va il tempo di ogni modulo.
+
+**Passaggi**
+
+1. Apra **Posti**. Come operatore dell'installazione vede **Diagnostica** accanto a **Crea un'attività**.
+2. **Errori** elenca le segnalazioni di errore, prima le più recenti, come in Segnalazioni di errore.
+3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
+4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
+
+**Da sapere**
+
+- I tempi arrivano solo dalle aziende che hanno attivato **Tempi dei moduli**, e solo dalle persone il cui interruttore Privacy consente le segnalazioni di errore.
+- Un tempo indica il modulo con lo schema del suo indirizzo e ciò che ha atteso con il suo nome, mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli.
+- Nelle impostazioni, **Tempi dei moduli per persona e ora**, **Tempo di modulo più breve conservato**, **Conservare i tempi dei moduli** e **Tempi dei moduli per invio** stabiliscono quanti ne arrivano e per quanto tempo.
+
+**Vedi anche:** [Segnalazioni di errore](help:user.advanced.error-reports)
 
 ### Il registratore di attività e le visite guidate
 
@@ -6495,8 +8147,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, ape
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la breve nota, poi tocchi **Inizia**.
-3. Usi **Vedi come** per vedere lo stesso spazio come **Proprietario**, **Amministratore** o **Membro**.
-4. Tocchi **Reimposta la demo** per riportarla all'inizio, oppure **Esci dalla demo**.
+3. Tocchi **Vedi come** nella barra in alto: si aprono i quattro punti di vista, **Proprietario**, **Amministratore**, **Membro** e **Il tablet del chiosco**, con quello attuale segnato. Ne scelga uno per vedere lo stesso spazio attraverso di esso.
+4. Tocchi **Reimposta la demo** e confermi per riportarla all'inizio (quello che ha fatto lì va perso), oppure tocchi **Esci dalla demo**.
 
 **Da sapere**
 
@@ -6673,7 +8325,7 @@ Vuole che l'app si adatti al Suo modo di lavorare.
 
 # Guida di avvio
 
-**DesKilo — costruisca il suo spazio, passo dopo passo.** Per chi sta per creare uno spazio di coworking, la sala di un’associazione o un ufficio condiviso e vuole sapere che cosa è possibile, che cosa è necessario e in quale ordine.
+**DesKilo — costruisca il suo spazio, passo dopo passo.** Per chi sta per avviare un’attività con posti prenotabili (uno spazio di coworking, la sala di un’associazione, un ufficio condiviso) o senza posti (un ambulatorio, uno studio, un salone, un libero professionista, un’altra impresa di servizi) e vuole sapere che cosa è possibile, che cosa è necessario e in quale ordine.
 
 ## Come usare questa guida
 
@@ -6695,6 +8347,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 | Vuole… | Parta da qui |
 |---|---|
+| Sapere quali passi ha il suo tipo di attività, con o senza posti | [Che tipo di attività è?](help:setup.kind.overview) |
 | Sapere che cosa può fare DesKilo e che cosa preparare | [Prima di iniziare](help:setup.before.overview) |
 | Un luogo che i membri possano prenotare, oggi | [Costruire il luogo](help:setup.place.overview) |
 | Stabilire chi può fare che cosa e chi approva | [La matrice dei ruoli](help:user.roles.matrix) |
@@ -6706,9 +8359,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La pagina della configurazione guidata** (`setup.html`) permette di preparare tutto nel browser prima di toccare l’app: le risposte restano nel browser, nulla viene inviato altrove e può esportare un file che l’app legge. È il posto migliore per ragionare insieme al suo commercialista. Veda [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.it.b8fa17aa9.jpg)
+- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](help:user.advanced.demo).
 
@@ -6717,6 +8368,107 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 - Ogni sezione indica i destinatari nella seconda riga, così può saltare ciò che non la riguarda.
 - Un blocco che comincia con **Attenzione** segnala una decisione difficile da annullare e dice quando.
 - Questa guida non certifica mai nulla sul piano legale o fiscale: dice che cosa fa l’app e che cosa confermare con un commercialista.
+
+## Iniziare dal tipo di attività
+
+La prima domanda della configurazione non riguarda né i piani né le tariffe: è **Che tipo di attività è?** La risposta decide quali passi incontra. Uno spazio di coworking, la sala di un’associazione o un ufficio condiviso ha posti da prenotare e attraversa tutti i passi. Un ambulatorio, uno studio, un salone, un libero professionista o un’altra impresa di servizi non ha posti e non incontra i passi che li riguardano. Questo capitolo mostra la domanda, ciò che un’attività senza posti non riceve e un esempio dal passo del tipo fino alla prima fattura.
+
+In questo capitolo:
+- [Che tipo di attività è?](help:setup.kind.choose)
+- [Ciò che un’attività senza posti non riceve](help:setup.kind.without-places)
+- [Un esempio completo: un ambulatorio senza posti](help:setup.kind.example)
+
+### Che tipo di attività è?
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. Il primo passo della guida nell’app, **Nome, paese e fuso orario**, si apre con questa domanda.
+
+<!-- image: setup-kind-choose -->
+
+*I tipi*
+
+| Tipo | Che cos’è |
+|---|---|
+| **Spazio di coworking** | I membri prenotano posti, scrivanie e sale su una planimetria. |
+| **Studio** | Lezioni e corsi: yoga, danza, musica, arte. |
+| **Ambulatorio** | Appuntamenti: massaggio, terapia, coaching, consulenza. |
+| **Salone** | Estetica, parrucchiere, unghie, tatuaggio. |
+| **Libero professionista** | Una persona che vende e fattura i propri servizi: clienti, preventivi e fatture, senza locali. |
+| **Negozio** | Merce acquistata, tenuta a magazzino e venduta: un alimentari, un panificio, una macelleria, un fiorista o un negozio di quartiere. |
+| **Impresa di servizi** | Qualsiasi altra attività che vende i propri servizi. |
+
+**Passaggi**
+
+1. Apra [Spazio di lavoro](app:/workspace-settings), oppure faccia il primo passo della guida alla configurazione.
+2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
+3. Legga che cosa **Attiva** e **Disattiva**, poi tocchi **Salva**. **Mostra tutto** elenca ogni funzione.
+
+**Da sapere**
+
+- Nulla cambia prima di **Salva**. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.
+- **Spazio di coworking** non propone nulla: lo spazio resta com’era.
+- Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
+- Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
+- Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
+
+**Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
+
+### Ciò che un’attività senza posti non riceve
+
+**Destinatari:** Proprietario · Comproprietario
+
+Gestisce un ambulatorio, uno studio, un salone, un’attività da libero professionista o un’altra impresa di servizi e vuole sapere quali passi non fanno per Lei. Un tipo senza posti disattiva tutto ciò che riguarda i posti: sedute, planimetria, chiosco, sale.
+
+*Passi che non vengono proposti a un’attività senza posti*
+
+| Passo | Perché non c’è |
+|---|---|
+| **Posti sulla pianta** | Non ci sono sale, scrivanie o sedute da disegnare. |
+| **Prezzi e piani** | Fissano il prezzo della presenza in un luogo, quindi servono i posti oltre alla fatturazione. |
+| **Limiti di prenotazione** | Limitano con quanto anticipo, per quanto tempo e quanti posti alla volta i membri prenotano. |
+| **Chiosco e badge** | Un tablet all’ingresso e i badge dei membri appartengono a un luogo. |
+| **Una prima prenotazione** | Non c’è nessun posto da prenotare. |
+| **Una sala corsi condivisa con il coworking** | Fa di una sala corsi uno degli spazi, quindi ne ha bisogno. |
+| **Spazi affittati** | Ciò che si affitta è un ufficio o un piano della pianta. |
+
+*I passi che non riguardano i posti restano, per esempio*
+
+- **Nome, paese e fuso orario**, **Orari di apertura** e **Cosa possono fare i membri**.
+- **Invitare membri**, **Servizi**, **Come pagano i membri** e **Pagamenti online**.
+- I passi della fatturazione: **Identità legale**, **IVA**, **Numerazione delle fatture**, **Aspetto delle fatture**, **Fatturazione elettronica**, **Contabilità** e **Solleciti di pagamento**.
+
+**Da sapere**
+
+- I passi tornano quando l’attività è di un tipo che ha posti, oppure quando i posti vengono riattivati. Nulla viene eliminato: la planimetria e le prenotazioni tornano con loro.
+- Il resto di questa guida è scritto attorno ad *Atelier du Marché*, che ha posti. Dove una sezione tratta della planimetria, delle sedute, del chiosco o delle regole di prenotazione, un’attività senza posti la salta.
+
+**Vedi anche:** [Verificare il suo spazio](help:setup.place.check) · [Attivare o disattivare interi processi](help:user.features.processes)
+
+### Un esempio completo: un ambulatorio senza posti
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole vedere una configurazione intera per un’attività senza posti, dal tipo fino alla prima fattura. L’esempio è l’ambulatorio dello spazio dimostrativo, *Lindner Beratung*, uno studio di consulenza a Berlino. Le sue persone e le sue cifre sono inventate; lo apra in [Lo spazio dimostrativo](help:user.advanced.demo) per seguirlo.
+
+**Passaggi**
+
+1. **Che tipo di attività è?** Scelga **Ambulatorio**. La proposta disattiva i posti e lascia attive la fatturazione, il pagamento online, i messaggi e la pagina pubblica. Tocchi **Salva**.
+2. **Nome, paese e fuso orario.** Lo chiami *Lindner Beratung*, paese Germania, valuta EUR, fuso orario Europe/Berlin (vedi [Paese, valuta, fuso orario e lingua](help:setup.place.where)).
+3. **Orari di apertura** e **Cosa possono fare i membri.** I clienti dell’ambulatorio sono i suoi membri: stabilisca i giorni di apertura e che cosa un cliente vede del proprio conto. Non c’è un passo **Posti sulla pianta**.
+4. **Servizi.** Elenchi ciò che l’ambulatorio vende, ciascuno con nome, prezzo e aliquota IVA (vedi [Un servizio](help:user.money.services.overview)). Non c’è un passo **Prezzi e piani**: un servizio ha il proprio prezzo.
+5. **Identità legale.** Scelga il regime IVA **Soggetto IVA (applica IVA)**, inserisca il numero di registro e l’indirizzo, Kastanienallee 12, 10435 Berlino (vedi [La Sua identità legale e che cosa chiedere al commercialista](help:setup.money.identity)).
+6. **IVA** e **Numerazione delle fatture.** L’ambulatorio applica l’IVA tedesca del 19 % e mantiene la numerazione delle fatture proposta dall’app (vedi [L’IVA in breve](help:setup.money.vat)).
+7. **La prima fattura.** Apra [Fatturazione](app:/invoices), tocchi **Nuova**, scelga il cliente e il mese, poi tocchi **Emetti fattura** (vedi [Emettere una fattura](help:user.invoicing.new-invoice)).
+
+**Da sapere**
+
+- L’ambulatorio dimostrativo mostra il risultato: tre anni di fatture mensili per i propri servizi, in euro con IVA tedesca, e una planimetria vuota.
+- Emettere fatture dentro DesKilo oggi funziona solo per Francia e Germania, e l’ambulatorio è in Germania.
+- Nessun passo di questo elenco aspetta un posto: l’ambulatorio può fatturare dal primo giorno.
+
+**Vedi anche:** [Denaro e imposte](help:setup.money.overview) · [Fatturare a mano o in automatico](help:setup.money.invoicing)
 
 ## Prima di iniziare
 
@@ -6863,7 +8615,7 @@ Vuole avere i dati a portata di mano, così che la configurazione richieda minut
 - Può aprire senza identità legale e senza coordinate bancarie; le servono prima della prima fattura.
 - Faccia prima lo schizzo su carta. L’app disegna piani, sale, scrivanie e posti; è più veloce inserire una pianta a cui ha già pensato.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+**Vedi anche:** [Rispondere alle domande di configurazione nell'app](help:setup.features.profiles)
 
 ### Decisioni difficili da annullare
 
@@ -7070,6 +8822,7 @@ In questo capitolo:
 - [Disattivare non cancella nulla](help:setup.features.off)
 - [Beta, Non valutata e la domanda prima di attivare](help:setup.features.maturity)
 - [Tre punti di partenza](help:setup.features.profiles)
+- [Aggiunte accanto ai livelli](help:setup.features.additions)
 - [L’ordine in cui attivare le cose](help:setup.features.order)
 - [Attivare una funzionalità in sicurezza](help:setup.features.safely)
 - [Evitare funzionalità in contraddizione tra loro](help:setup.features.consistency)
@@ -7238,11 +8991,24 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce. Il questionario offline segue la stessa regola e blocca l’esportazione se una risposta resta incerta.
+Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
 Il primo non richiede alcun modello. Il secondo è il modello già pronto dell’app. Il terzo è costruito a partire dalle funzionalità stesse. Prendono il nome da ciò che offrono, non da una dimensione.
+
+### Aggiunte accanto ai livelli
+
+**Destinatari:** Proprietario · Comproprietario
+
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+
+- **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
+- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
+- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
+- **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
 ### Pochi posti condivisi
 
@@ -7308,6 +9074,30 @@ Poi aggiunga solo ciò che la riguarda:
 - Attivi queste funzionalità una alla volta ed emetta prima una fattura di prova in uno spazio di prova. Veda [L’ordine in cui attivare le cose](help:setup.features.order).
 
 **Vedi anche:** [Denaro e fatturazione](help:setup.money.overview) · [Partire da un modello o da zero](help:setup.before.template)
+
+### Vendere o immagazzinare merce
+
+**Destinatari:** Proprietario
+
+Vende merce o tiene un magazzino e vuole sapere dove trovare articoli, posizioni, consegne e spostamenti. Tutto inizia con un interruttore, poi alcuni altri, in quest’ordine.
+
+| # | Faccia questo | Dove si trova dopo |
+|---|---|---|
+| 1 | Attivi **Magazzino: articoli, posizioni, consegne, spostamenti** (sotto **Servizi**). | Nel menu compare un gruppo **Magazzino**: Magazzino, Movimenti, Trasferimenti e Articoli subito, Posizioni e Impostazioni del magazzino sotto **Configurazione**. |
+| 2 | Aggiunga la sua prima posizione: **Magazzino → Configurazione → Posizioni → Aggiungi una posizione** (per esempio il magazzino principale, poi gli scaffali al suo interno). | **Magazzino → Configurazione → Posizioni** |
+| 3 | Aggiunga il suo primo articolo: **Magazzino → Articoli → Aggiungi un articolo**. Un articolo è un servizio che tiene in magazzino: lo scelga e le sue impostazioni di magazzino si aprono con l’impostazione già attiva (unità, unità di confezione, codici). Aggiunga prima il servizio in **Servizi** se non esiste. | **Magazzino → Articoli** |
+| 4 | Attivi **Acquisti** e **Ordinare ai fornitori** per ordinare merce, poi **Ricezione a magazzino** per sistemare una consegna dal suo ordine. | **Acquisti e fornitori → Ordini**, poi **Registra la consegna** |
+| 5 | Attivi **Uscita di merce** per ciò che esce (venduto, usato, perso), **Lotti e scadenza** per merce con lotti o data di scadenza e **Punti di riordino** per sapere che cosa è basso. | **Magazzino → Movimenti** (uscita), **Magazzino → Riordino** |
+
+Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la pagina Magazzino mostra subito ogni operazione.
+
+**Da sapere**
+
+- Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
+- Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
+- Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](help:setup.features.off).
+
+**Vedi anche:** [L’ordine in cui attivare le funzioni](help:setup.features.order) · [Funzioni che ne richiedono altre](help:setup.features.dependencies)
 
 ### L’ordine in cui attivare le cose
 
@@ -7779,7 +9569,7 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
 | **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
-| **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione** | Il posto resta com’era. |
+| **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze | Il posto resta com’era. |
 | **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
 
 Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un qualsiasi amministratore o proprietario. **Regola predefinita** è la regola che tutte le altre ereditano. Un ambito che apre e salva diventa **Personalizzata**.
@@ -8058,7 +9848,7 @@ Sceglie dove va il denaro di un membro e quanto lavoro DesKilo svolge al Suo pos
 
 **Passaggi**
 
-1. Cominci dalla via gratuita: compili le [istruzioni di pagamento](help:user.money.payments.methods): il Suo IBAN e i dati bancari, e quello tra PayPal.me, Wero, Lydia o Wise che accetta, più un suggerimento per la causale.
+1. Cominci dalla via gratuita: compili le [istruzioni di pagamento](help:user.money.payments.methods): il Suo IBAN e i dati bancari, e quello tra PayPal.me, Wero, Lydia o Wise che accetta, più un suggerimento per la causale. Un IBAN, un BIC, un QR-IBAN o un codice bancario digitato male viene rifiutato sotto il suo campo, con ciò che non va, prima di salvare.
 2. I membri vedono questi dati su un estratto conto non pagato. Quando un pagamento arriva sul Suo conto, Lei o un amministratore di fatturazione lo [registra](help:user.money.payments.record).
 3. Solo se vuole che i membri paghino dentro l'app, colleghi un fornitore in [Pagamenti online](help:user.money.payments.provider): PayPal, Stripe o Mollie. Servono la funzione **Pagamenti online** e un Suo conto presso il fornitore.
 
@@ -8184,6 +9974,7 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Il server calcola ogni dichiarazione dalle Sue fatture, dagli incassi e dall'esigibilità. La presenti Lei stesso all'amministrazione finanziaria, poi la segni come presentata con il riferimento della ricevuta: l'app non trasmette nulla.
 - Scelga la periodicità in **Periodicità della dichiarazione IVA** nell'identità legale. Un periodo presentato è bloccato: ciò che vi cambia in seguito è dichiarato come rettifica nella dichiarazione successiva.
 - Il giornale delle dichiarazioni ha una propria serie di numerazione.
+- Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [Quando l'IVA diventa esigibile](help:user.money.vat.due)
 
@@ -8207,12 +9998,13 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 **Passaggi**
 
-1. Apra [Serie di numerazione](app:/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti). La schermata richiede la funzione **Serie di numerazione**.
+1. Apra [Serie di numerazione](app:/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti e, quando l'azienda li emette, preventivi e ordini clienti). La schermata richiede la funzione **Serie di numerazione**.
 2. Mostri il risultato al commercialista prima della prima fattura.
 3. Scelga paese, valuta e fuso orario nelle [Impostazioni dello spazio](help:user.workspace.settings.country) prima che qualcuno prenoti.
 
 **Da sapere**
 
+- Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
 - I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
 
@@ -8910,8 +10702,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 **Passaggi**
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**, poi **Inizia**. Se ha già effettuato l'accesso, tocchi invece **Provarlo nella demo** in un passaggio di configurazione: la sessione resta aperta e la demo si apre su quel passaggio. Vedi [Lo spazio dimostrativo](help:user.advanced.demo).
-2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**. Svolga i tre esercizi di ciascuna persona qui sotto.
-3. Tocchi **Reimposta la demo** quando la vuole come all'inizio.
+2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**, e guardi una volta attraverso **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. Svolga i tre esercizi di ciascuna persona qui sotto.
+3. Tocchi **Reimposta la demo** e confermi quando la vuole come all'inizio: quello che ha fatto lì va perso.
 4. Se ha aperto la demo dal suo spazio, tocchi **Torna al mio spazio** al termine: torna alla stessa schermata di configurazione, con le scelte non ancora applicate. Le modifiche fatte nella demo non raggiungono mai il suo spazio.
 
 *Come membro*
@@ -8927,7 +10719,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 | Esercizio | Risultato atteso |
 |---|---|
 | Apra l'elenco dei membri e legga la pagina di un membro. | Vede il suo piano, il suo stato e il suo conto. |
-| Risponda a una richiesta di spesa in attesa (per esempio la carta per la stampante). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Altre richieste possono richiedere anche il proprietario e restano aperte. |
+| Risponda alla richiesta in attesa di un altro membro (per esempio le mezze giornate aggiuntive di Bruno). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Una richiesta fatta da Lei, come la carta per la stampante, attende il proprietario; altre possono richiedere anche il proprietario e restano aperte. |
 | Apra il [Registro fatture](app:/invoice-register) e legga una fattura. | Vede le righe, lo stato e un contrassegno di integrità. |
 
 *Come proprietario*
@@ -8936,7 +10728,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 |---|---|
 | Apra [Funzionalità](app:/features) e legga le schede di due processi. Vedi [Funzioni e processi](help:user.features.processes). | Vede quali funzioni sono attive, quali attendono un prerequisito e perché. |
 | Apra [Ruoli](app:/roles) e confronti **Amministratore** con **Proprietario**. | Il proprietario possiede ogni permesso, l'amministratore una parte. |
-| Apra l'editor dei report e guardi l'**Anteprima** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura come la riceverebbe un membro. |
+| Risponda alla richiesta di spesa dell'amministratrice per la carta per la stampante. Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e l'amministratrice la vede convalidata da Lei. |
+| Apra l'editor dei report e apra l'**Anteprima rapida** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura impaginata con il modello che sta modificando. |
 
 *Ha finito quando*
 
@@ -9105,7 +10898,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 **Passaggi**
 
 1. Tocchi il **?** accanto a un campo. La guida si apre su quel campo.
-2. Apra [Aiuto](app:/help) e usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
+2. Apra [Aiuto](app:/help) e cerchi al suo interno, oppure usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
 3. Quando è l'app a non funzionare, apra **Dettagli per l’assistenza** e invii l'anteprima. Vedi [Dettagli per l'assistenza](help:user.advanced.support).
 4. Per una decisione di diritto o di fiscalità, chieda al commercialista. Per la Sua installazione, chieda al suo operatore. Per il modo in cui hanno fatto altri proprietari, chieda alla Sua comunità.
 

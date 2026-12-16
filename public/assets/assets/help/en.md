@@ -2,9 +2,9 @@
 
 **DesKilo — your space, working together.**
 
-## A coworking space run by the people who use it
+## Independent businesses, connected people
 
-Picture a room where freelancers, makers and small teams share tables, a kettle and a Wi-Fi password — and the only things anyone has to ask are *where can I sit today, what do I owe, and who needs to say yes?* DesKilo answers those three questions for communities that run their own space.
+DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
 
 - **Know where you can sit.** A live floor plan, bookings by half-day or by the hour, check-in and check-out, a shared calendar.
 - **Know what you owe.** One honest account per member: subscription, extra days, shared expenses, payments, statements and invoices — the same figures for the member and for the person who runs the space.
@@ -57,7 +57,7 @@ Every section answers one question — *"how do I…?"* — and opens with the p
 
 ## Getting started
 
-DesKilo is where a community that shares a workspace books its places, keeps its memberships and settles what is owed. This chapter takes you from the first launch to a space you can work in.
+DesKilo helps small businesses and independent professionals manage configured workflows: sales, stock, purchases, classes, appointments, rentals, bookings and finances. This chapter introduces your personal account and business workspaces.
 
 In this chapter:
 - [What DesKilo is and who does what](help:user.start.what-is)
@@ -72,15 +72,17 @@ In this chapter:
 - [Profiles: one account, several spaces](help:user.profile.profiles)
 - [Find your way around](help:user.start.navigation)
 - [The Get started card and the tips](help:user.start.get-started)
-- [Prepare a space with the setup questionnaire](help:user.start.questionnaire)
+- [Configure a business with the in-app setup guide](help:user.start.questionnaire)
 
 ### What DesKilo is and who does what
 
 **Audience:** Everyone
 
-You want to know what the app is for and what you may do in it. DesKilo answers three everyday questions of a shared workspace: where can I work, what do I owe, and who needs to approve this. Around the spaces sits **Me**, your own account, which follows you into every space you belong to.
+You want to know what the app is for and what you may do in it. A workspace represents a business, not necessarily a building. A grocery store, freelancer, yoga studio, language school or coworking operator selects the processes it needs. A small organization may have sites in different countries. **Me** connects your personal activities across businesses: for example, an independent teacher may run a business, teach for a studio and rent a coworking desk. Business records and permissions remain separate.
 
-![](assets/help/images/user-start-what-is.en.b8fa17aa9.jpg)
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-overview) · Explore Willow Yoga. Select Sam to see a personal calendar, then Willow Yoga to see the studio’s responsibilities.
+
+![](assets/help/images/user-roles-matrix.en.b8fa17aa9.jpg)
 
 Inside a space, what you may do depends on your role. Roles add up: everyone is a member, and the others come on top.
 
@@ -208,8 +210,8 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Use the strip at the top to choose who you look through: **The owner**, **A member** or **An administrator**. Each tap on the name moves to the next one.
-4. Tap **Reset the demo** to put everything back as it started.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
 ![](assets/help/images/user-start-demo--bar.en.b8fa17aa9.jpg)
@@ -219,7 +221,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 - The strip is marked **Demo** and stays above every screen, so you cannot mistake it for a real space.
 - Seeing the same screen as the owner, an administrator and a member is the quickest way to learn what each role can do.
 - The demo stays on this device. Leaving it does not create an account.
-- **Discover** in Me lists the demo space and two invented neighbours, Le Quai Numérique and La Fabrique des Halles. Read a page and its **Plans and prices**, ask to join or **Write to the hosts**: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
+- **Discover** in Me lists the demo space, its two invented neighbours Le Quai Numérique and La Fabrique des Halles, and the demo's other places. Read a page and its **Plans and prices**, ask to join or **Send a message** to the hosts: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
 
 **See also:** [What DesKilo is and who does what](help:user.start.what-is) · [Create an account or sign in](help:user.start.account)
 
@@ -253,7 +255,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a community and want a space of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once.
 
 ![](assets/help/images/user-start-create.en.b8fa17aa9.jpg)
 
@@ -275,7 +277,7 @@ You run a community and want a space of your own. You become its owner at once.
 - If the answer is lost on the way, the app keeps your entries and offers **Retry as sent**, so you never create the space twice.
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
-**See also:** [Prepare a space with the setup questionnaire](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
+**See also:** [Configure a business with the in-app setup guide](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
 
 ### Find a workspace
 
@@ -290,7 +292,11 @@ You do not have a code but you would like to find a space near you. Spaces that 
 1. Tap **Find a workspace** on the sign-in screen, or open **Discover** on [Me](app:/me).
 2. Type a name or a place into **Search workspaces**.
 3. Switch between the **Map** and the **List** with the button at the top.
-4. Open a result to read its public page. There, **Request a workspace profile** asks to join, and **Enter** opens a space you already belong to.
+4. Choose **View** on a card to read its public page. The available actions depend on what the business supports; **Ask to join** requests membership and **Enter** opens a business you already belong to.
+
+Cards show published facilities, accessibility and regular hours alongside the picture, location and business kind. The page groups the same facts, the overview, additional information and contact options. **Not published** means unknown: it does not mean a facility is absent or the place is inaccessible. Regular hours use the business’s timezone and do not promise live availability. If refreshing fails, a notice identifies the retained information and **Try again** asks the same source again.
+
+**Filters** narrows Discover by what businesses publish: facilities and accessibility, together with the kind of business and the words you typed. Choose the facts you need; a business is shown only if it publishes all of them. A business that publishes nothing about a fact is not shown for it, because what is unpublished is unknown. If a directory cannot filter by these facts, a notice says it was not asked, so its businesses are missing from the result and not absent from it. Your search, filters and selection stay when you open a page and go back, or switch to another tab and return.
 
 **Good to know**
 
@@ -323,6 +329,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
+- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
 
 **See also:** [Keep your spaces in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
 
@@ -352,6 +359,39 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 - **Manage my spaces** at the bottom opens the profiles list.
 
 **See also:** [Profiles: one account, several spaces](help:user.profile.profiles) · [Erase my data](help:user.privacy.erase)
+
+### Your own calendar
+
+**Audience:** Everyone
+
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
+
+**Steps**
+
+1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
+2. Choose the week, the month or the agenda, and move with the arrows or **Today**.
+3. Tap a day to read its dates. Each one names its business, in that business's colour.
+4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
+5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
+
+On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
+
+**Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
+
+**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
+
+**Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
+
+**Good to know**
+
+- An invoice you received shows its number and its amount. Nothing else of that business is shown.
+- Only you read your calendar. An assistant acting for you does not.
+- An assistant acting for you cannot set, change or answer a meeting.
+- If the dates cannot be read, the calendar says so and offers **Try again**.
+
+**See also:** [Keep your spaces in order](help:user.me.organise)
 
 ### Profiles: one account, several spaces
 
@@ -383,28 +423,29 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 You are in a space and want to reach a screen. Everything is in one menu, and a few buttons sit at the top.
 
-![](assets/help/images/user-start-navigation--menu.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--menu.en.bb6f8a2ed.jpg)
 
 **Steps**
 
 1. Tap the ☰ button at the top left. The menu opens with your space's name, **Back to Me** and the daily destinations: **Reserve**, **Calendar**, **Members**, **My finances**.
 2. Tap a destination to open it. A blue number beside it counts what waits there.
-3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows.
-4. At the bottom, **Document library**, **Privacy & data** and **Settings** are always close.
+3. Under **Manage**, open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group lists its daily pages directly under its name; what is read waits under **Reports** and what is configured under **Setup**, one level down. The number beside **Reports** or **Setup** counts its pages. A group shows all its pages, also one of your main activities: **Till** is also in **Sales & collections**, **Timetable** in **Classes and appointments**. Only one of the two rows is highlighted: the group's while the group is open, otherwise the main activity's. One group is open at a time: opening another folds the one you had open, unless the page on screen is in it.
+4. At the bottom, under **This space**, **Task wizard**, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](app:/me).
 
-![](assets/help/images/user-start-navigation--groups.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--groups.en.bb6f8a2ed.jpg)
 
 **Good to know**
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
+- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**: the page has that name and is the group's first page, so its path reads **Classes and appointments › Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
 
-![](assets/help/images/user-start-navigation--header.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--header.en.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.en.b5d6c3db6.jpg)
 
 **See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your home and your spaces](help:user.me.home)
 
@@ -426,6 +467,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 **Good to know**
 
+- A business without places opens on **Your business**: **Invoice a customer**, **Quotes**, **Customers**, **Invoices** and **Me**, each only when its feature is on and your role may use it.
 - You see only the figures your role may read. A figure that could not be read shows **Not available**, never zero.
 - **Active memberships** counts memberships, not people. **Overdue receivables** leaves out invoices with no proven due date or on hold and counts them apart. Both are today's figures: no history is kept.
 - **Customize** needs the right to read the workspace figures and the report designer.
@@ -456,27 +498,25 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **See also:** [Restore the hints](help:user.profile.settings.restore-hints) · [Find your way around](help:user.start.navigation)
 
-### Prepare a space with the setup questionnaire
+### Configure a business with the in-app setup guide
 
 **Audience:** Owner
 
-You are about to open a space and have many decisions to make: what a booking looks like, what a month costs, what an invoice must say. The setup questionnaire lets you make them all at once, before you start, on a big screen and with your accountant or your board if you like.
+Configure your business directly in DesKilo. The setup guide adapts to the business kind, selected features and saved settings.
 
 **Steps**
 
-1. Open the questionnaire in a browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). There is nothing to install and no account.
-2. Answer the steps in order: *Identity*, *Features*, *Availability*, *Floor plan*, *Subscriptions*, *Legal identity and VAT*, *Services and accessories*, *Payment instructions*, *Roles and validations*, *Members and invitations*. Each step only asks what your earlier answers make possible.
-3. Read the *Feature summary* and untick what you do not want: that feature starts switched off in the app and nothing about it is exported.
-4. On *Check and export*, fix the blocking items, then tap **Export XML**.
-5. In the app, open the workspace settings and choose **Import workspace (XML)** to create the settings, accessories and floor plan.
-6. Keep the file. *Load file…* brings your answers back later, and **Reset** starts over.
+1. Create or open your workspace in the app.
+2. Open the setup guide from the workspace menu.
+3. Choose the relevant business goal and review the required tasks.
+4. Follow the recommended action to configure the relevant settings and save them.
+5. Review readiness and resolve blocked or unverified tasks before starting real operations.
 
 **Good to know**
 
-- Your answers are saved in your own browser and sent nowhere. You can close the tab and come back.
-- The file is plain text: leave tokens and keys empty and type them in the app instead.
-- Each question says where the setting lives in the app, so you can finish the rest screen by screen.
-- Skipping it costs nothing: every answer is a setting you can make or change later in the app.
+- Progress reflects saved configuration, not merely visiting a task.
+- Tasks depend on the business kind, enabled processes and permissions.
+- The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](help:user.start.create) · [Import the space (XML)](help:user.workspace.export.space-import)
 
@@ -681,6 +721,8 @@ You want to know which days have room. The **Month** view counts the free places
 **Audience:** Member · Administrator · Owner
 
 You want a place for a given day and time. From the plan it takes a few taps: the day, the time, the place, and a confirmation.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-desk) · Follow the desk booking from the coworking team’s side. North Desk sees Sam’s reservation for desk 14, but cannot see the class list at Willow Yoga.
 
 **Steps**
 
@@ -986,6 +1028,7 @@ You want everything dated in one place: your bookings, check-ins, alerts, messag
 
 - Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
+- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, On another member's Calendar the section shows the work that member recorded, planned or spent. Choose **Projects** in the filters, next to **Classes**, to show or hide it.
 - If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
 
 **See also:** [Agenda, Week and Month in the Calendar](help:user.reserve.calendar-views) · [Save a booking to your own calendar](help:user.reserve.calendar-file)
@@ -1054,6 +1097,7 @@ The list is long and you only look for bookings. The chips under the bar narrow 
 
 - Several chips can be on at once.
 - Which chips are offered depends on what your space has switched on, for example validations.
+- With classes on, the **Classes** chip shows the classes you booked or wait for, with their room and time; whoever runs the classes also sees every scheduled one. A class opens the class list, or the timetable for whoever runs them.
 
 **See also:** [The Calendar tab](help:user.reserve.calendar) · [Agenda, Week and Month in the Calendar](help:user.reserve.calendar-views)
 
@@ -1246,7 +1290,7 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 **Good to know**
 
-- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, role changes, new members, invoices, refunds and subscription changes.
+- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
 - The banner on top applies to every rule: **Nobody validates their own**.
 - You need the permission to configure validation policies; owners always have it.
@@ -1544,6 +1588,27 @@ You want to find workspaces that publish themselves, and write to their hosts.
 
 **See also:** [Start a conversation or a group](help:user.collaborate.messages-new)
 
+### Search for availability
+
+**Audience:** Everyone
+
+You want to know which of the businesses Discover lists has a desk, a meeting room, a parking place or an office free for you, and compare their prices.
+
+**Steps**
+
+1. Search in [Discover](app:/discover) for the businesses you want to ask.
+2. Tap **Search these businesses for availability** at the top.
+3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
+4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
+5. Tap **Open** beside an offer to read that business's page and book there.
+
+**Good to know**
+
+- Each business answers for itself. A search books nothing: the business confirms its opening hours, rules and approval when you book.
+- Prices stand side by side only when they are for the same thing: the same unit, what is offered, for how many, who may take it, the same tax treatment and the fees. **Cheapest** marks the lowest quoted current price; an offer that cannot be compared says why.
+- When a business does not answer, the page says the search is incomplete. That is never the same as no room.
+- The installation decides whether this search is offered.
+
 ### Your public profile
 
 **Audience:** Everyone
@@ -1561,7 +1626,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name, profession and bio. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
@@ -1595,7 +1660,7 @@ In this chapter:
 - Your account: [photo](help:user.profile.settings.photo), [personal information](help:user.profile.settings.personal-info), [address](help:user.profile.settings.address), [VAT number](help:user.profile.settings.vat-id), [payment terms](help:user.profile.settings.payment-terms), [WhatsApp](help:user.profile.settings.whatsapp), [status](help:user.profile.settings.status), [default booking period](help:user.profile.settings.default-period)
 - Your badge: [the badge](help:user.profile.settings.badge) and [its PIN](help:user.profile.settings.badge-pin)
 - How the app looks and reads: [language](help:user.profile.settings.language), [theme](help:user.profile.settings.theme), [navigation](help:user.profile.settings.navigation), [numbers and dates](help:user.profile.settings.regional-formats), [clock](help:user.profile.settings.clock), [time zone](help:user.profile.settings.device-zone), [hints](help:user.profile.settings.restore-hints), [front camera](help:user.profile.settings.front-camera), [linked accounts](help:user.profile.settings.linked-accounts)
-- Privacy & your data: [who can see my data](help:user.privacy.visibility), [who sees me](help:user.privacy.audiences), [public profile](help:user.privacy.public-profile), [export](help:user.privacy.export), [erase](help:user.privacy.erase), [rights requests](help:user.privacy.requests), [push](help:user.privacy.push), [your rights](help:user.privacy.consent)
+- Privacy & your data: [who can see my data](help:user.privacy.visibility), [who sees me](help:user.privacy.audiences), [public profile](help:user.privacy.public-profile), [export](help:user.privacy.export), [erase](help:user.privacy.erase), [rights requests](help:user.privacy.requests), [push](help:user.privacy.push), [error reports](help:user.privacy.error-reports), [your rights](help:user.privacy.consent)
 - [Your own server](help:user.backend.server)
 
 ### How Settings is organised
@@ -1610,7 +1675,7 @@ You want to know where a setting lives before you hunt for it.
 
 1. Open [Settings](app:/settings). If your workspace calls it **My account**, it is the same screen.
 2. Stay on **My settings** for everything about you. Owners and administrators also see **Manage workspace**, which holds the workspace configuration; members who administer nothing see no second tab.
-3. Use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**.
+3. On a phone, use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**. On a computer every section is a card of the page, side by side: its name, a line on where you stand (your name, your role), and its entries.
 4. Open **Back to Me** to return to your Me page.
 
 **Good to know**
@@ -1917,6 +1982,7 @@ You prefer the bottom bar, or the menu you know from the web.
 **Good to know**
 
 - The row is hidden in the web version, which always uses the menu, and appears only when your workspace offers it.
+- When your business lets the order of the main activities be chosen, a space's Settings also show **What opens your menu**: put one of your main activities first on this device, or keep **As your business set it**.
 
 **See also:** [How Settings is organised](help:user.settings.organisation)
 
@@ -2170,7 +2236,7 @@ You want to leave a workspace and have your data erased.
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
 - Accounting records stay for the legal retention period, by identifier and not by name.
-- The row appears together with data export. It is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
+- The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
 **See also:** [Export my data](help:user.privacy.export)
 
@@ -2212,6 +2278,29 @@ You want to stop notifications from being sent to this device, or turn them back
 
 - Off, the app keeps working and nothing is sent to this device.
 - On, this device's address and each notification go to the push service.
+
+**See also:** [Your data, your rights](help:user.privacy.consent)
+
+### Send error reports
+
+**Audience:** Everyone
+
+You want to know what the app sends when something goes wrong, or to stop it.
+
+<!-- image: user-privacy-error-reports -->
+
+**Steps**
+
+1. Open [Privacy & data](app:/privacy).
+2. Switch **Send error reports** off or on. It is on until you switch it off, and the choice is kept on this device.
+
+**Good to know**
+
+- A report goes only to the installation you are signed in to, never to another company. Its operator reads it; the businesses you belong to do not.
+- It says which app version, platform and kind of error, and where in the app it happened. It never carries what you typed, the error's own text, an e-mail address, a name or a key.
+- Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
+- Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
+- Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
 
 **See also:** [Your data, your rights](help:user.privacy.consent)
 
@@ -2411,6 +2500,7 @@ You want to find an invoice, see whether it is paid and get its PDF.
 - Tap the payment icon on an open invoice to go to **Payments**.
 - If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.
 - Invoices cannot be edited. A wrong invoice is marked **Erroneous** and replaced by a new one, and the erroneous one leaves your list. When invoices are regrouped into one, the regrouped invoice replaces them in your list.
+- A line invoiced by the hour, the day or a weight (for example *1.5 h at 90 EUR*, or *0.75 kg at 12.5 EUR per 10 kg*) shows under its label the exact quantity, its unit and the price it was entered at, as the PDF prints them; its amount is the one fixed when the invoice was issued. A line recorded by a newer version of the app is shown as written and says it cannot be used here: update the app to work with it.
 
 **See also:** [Pay what you owe](help:user.money.payments) · [Your finances across spaces](help:user.money.finances)
 
@@ -2628,7 +2718,9 @@ You want everything the space sells and invoices in one place.
 
 A guest who is not a member takes a place for a day or a few hours, pays at the desk and gets an invoice.
 
-<!-- image: user-money-guest-passes -->
+![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
+
+*Passes sold*
 
 **Steps**
 
@@ -2839,6 +2931,171 @@ You want to see the money recorded in and out, and what is still to pay.
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay)
 
+### Bank accounts
+
+**Audience:** Administrator · Owner
+
+A bank account is one record of the business: the account its bank statements are imported into, whatever name the bank's files give it.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Bank accounts**.
+2. Tap **Add a bank account** and give its **Name**, its **IBAN**, any **Other identifiers** and the names it is **Also known as** (one per line), its **Currency** and, when the business keeps its books here, its **Ledger account**.
+3. When you import a statement, pick the account it is of: a file of one account under two names never imports a movement twice.
+
+**Good to know**
+
+- **Statements without an account** lists the names earlier statements were imported under that no account carries yet. Tap **Add to an account** to add a name to its account: its statements are then of that account.
+- A name, an IBAN or an identifier belongs to one account only.
+- An account no longer used is archived: its statements keep it.
+
+### Passes and memberships catalogue
+
+**Audience:** Administrator · Owner
+
+Everything a customer buys to use the business is listed on one page: the memberships, the passes of a number of uses, and the single uses, the coworking's and the studio's alike. Each entry says what one use is (a half day, a session, a day or an hour), how many uses it holds or what share of the month a membership allows, how long the uses stay valid, and the price.
+
+**Steps**
+
+1. Turn on **Passes and memberships catalogue** under **Settings**, then **Features**.
+2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
+3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
+4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
+
+**Good to know**
+
+- With the catalogue on, a pass counted in hours pays for an appointment by its length: a two-hour appointment uses two hours, and cancelling it gives them back.
+- A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
+- A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
+- With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
+- The page is for reading and finding: an entry is still changed on the page that keeps it.
+
+### Expense categories
+
+**Audience:** Administrator · Owner
+
+The categories an expense or a receipt is filed under are the business's own list, in its own words. A business starts with four: Coffee & kitchen, Supplies, Equipment and Other.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Expense categories**.
+2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in the order the expense form offers.
+3. Tap **Retire** on a category that is no longer used: it is no longer offered for a new expense. **Retired categories** lists them, with **Bring back**.
+
+**Good to know**
+
+- An expense keeps the category it was filed under: renaming or retiring a category never changes what was already filed.
+- A built-in category reads in the words of the app until you give it a name of your own; saving an empty name gives the app's words back.
+- Two active categories cannot share a name. A category is never deleted, only retired.
+- The expense form and the receipt form offer only the categories on this list.
+
+### Service categories
+
+**Audience:** Administrator · Owner
+
+The categories the services are listed under, on the services page and on the public page, are the business's own list, in its own words. A business starts with the texts its services already carried.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Service categories**.
+2. Tap **New category**, give its **Name** and save. Tap a category to rename it, or use **Move up** and **Move down** to put them in order.
+3. Tap **Retire** on a category that is no longer used: it is no longer offered to another service. **Retired categories** lists them, with **Bring back**.
+4. In a service's sheet, pick its **Category** from this list, or **No category**.
+
+**Good to know**
+
+- A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
+- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
+- Two active categories cannot share a name. A category is never deleted, only retired.
+- The service sheet offers only the categories on this list.
+
+### Accounting export profiles
+
+**Audience:** Administrator · Owner
+
+The numbers an accountant's file needs are kept once for each issuer instead of typed on every export. For DATEV they are the consultant and client numbers, the account length and the first debtor and creditor account. An export starts from its profile, and the export log names the profile it used.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Accounting export profiles**.
+2. Tap **New profile**, pick the **Issuer** (a site, or the whole business), fill in the numbers and save. Tap a profile to change its numbers.
+3. Tap **Retire** on a profile that is no longer used: no export starts from it. **Retired profiles** lists them, with **Bring back**.
+4. When you export DATEV, pick the **Profile** and the numbers are filled in. Turn on **Keep these numbers** to keep what you typed for the next export.
+
+**Good to know**
+
+- Each issuer has one active DATEV profile.
+- An export that started from a profile shows it in the export log, whatever happens to the profile later.
+- The consultant number is 1 to 7 digits and the client number 1 to 5; the account length is 4 to 8.
+
+### VAT filing profiles
+
+**Audience:** Administrator · Owner
+
+Who files the VAT returns is kept per country, with the day each set of facts applies from: the tax office, the German tax number (Steuernummer), the filing period, the Italian declarant and the Spanish flags. Each return keeps the facts it was prepared with, so a filed return's file never changes when the business or its facts change later.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **VAT filing profiles**.
+2. Tap **Add filing facts**, pick the **Country** and the day the facts apply from, fill in what the country files and save.
+3. To change the facts, tap a row: a new row starts from its facts with a day of its own. The earlier row stays for the returns prepared under it.
+4. Tap **Retire** on a row that no longer applies. **Retired profiles** lists them, with **Bring back**.
+
+**Good to know**
+
+- A return records, when it is prepared, the business as it stands and the row in force on the period's last day. Prepared again, it takes them again; filed, it keeps them.
+- The first time a VAT file asks the country's facts (the Italian declarant, the Spanish flags, the Steuernummer), the answers are kept here from the period's first day: the next file asks nothing.
+- A return filed before this feature existed has no recorded facts: its file asks them again and says so.
+
+### Payment-term profiles
+
+**Audience:** Administrator · Owner
+
+A payment-term profile says when an invoice or a bill falls due: the days after its date, then to the end of that month or not. It also holds an early-payment discount (a percent and its days), the late penalty as a yearly rate and the recovery indemnity. One profile is the business's default; a member or a supplier may have its own.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then **Payment-term profiles**.
+2. Tap **New profile**, give its **Name** and its **Days until due**, switch on **Then to the end of that month** where it applies, and fill in **Early-payment discount (%)** with **Discount within (days)**, **Late penalty (% per year)** and **Recovery indemnity** where the business states them. Switch on **The business's default** for the profile a member or a supplier with none of its own follows.
+3. On a profile, tap the star to make it the default, or **Retire** to stop offering it; a retired profile comes back with **Bring back**.
+4. For a member, open their page: the **Payment conditions** card names the profile their invoices are due after. An administrator who may change payment conditions picks another **Payment-term profile** and taps **Ask for this profile**; the change goes to validation like a change of the conditions' text.
+5. For a supplier, open its **Contacts** and pick its **Payment-term profile** under the terms agreed with it.
+6. On a quote or a standalone invoice, **Payment terms** shows **The customer's terms**; pick another profile where this one document is due otherwise. An invoice then proposes its due date from that profile.
+
+**Good to know**
+
+- An invoice is due after its member's profile, else after the default profile, else after the days of the reminder settings. The date is fixed when the invoice is issued: changing a profile later moves no issued invoice.
+- What is printed follows the profile too: an invoice, a draft or proforma, a member's statement, agreement and payment letter print the payment clauses of the profile in force (the member's, else the default), and the business's own report those of the default. The law behind a late penalty and a recovery indemnity is quoted for the business's country. A clause the business wrote itself in its invoice mentions still wins.
+- A bill proposes its due date from its supplier's profile, else from the supplier's days.
+- The default profile is never retired: make another one the default first. A profile is never deleted.
+- The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
+- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's, and so does the quote itself.
+
+### Supplier contacts and terms
+
+**Audience:** Administrator · Owner
+
+A supplier has contacts, each with a role, and one of them is its preferred purchasing contact. It also carries what was agreed once: the currency of its orders, the days its bills are due and the days its orders take.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-order) · Willow Yoga orders twelve mats. Compare the studio’s purchase with the supplier’s sale and see why the supplier needs no student details.
+
+**Steps**
+
+1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
+2. Tap **New contact**, give its **Name**, **Role**, **E-mail** and **Phone**, and switch on **Preferred purchasing contact** for the person a new order is addressed to. Another contact that was preferred stops being so.
+3. Under **Terms agreed with this supplier** enter the **Currency of its orders**, the **Days a bill is due after its date** and the **Days an order expects its goods after it is sent**, and save.
+4. Open **Settings**, then **Master data**, then **Contact roles** to add, rename, order or retire the roles.
+
+**Good to know**
+
+- The preferred purchasing contact has an e-mail address. A new purchase order to the supplier starts with that address as its recipient and with the lead time as its expected day; what you type over them stays.
+- A retired contact is no longer preferred and can be brought back. A contact is never deleted.
+- A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
+- The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
+- A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.
+- The mapping of a supplier's article to an item (**Stock → Items → Edit supplier items**) also carries what a purchase needs, all optional: a **Purchase description**, the **Net price per purchase unit** with its **Currency of the price**, the **Minimum order quantity** (a multiple of the **Order multiple**) and the **Lead time in days**. When you choose that item on an order to the supplier, an empty line starts from them: the description, the unit, the quantity raised to the minimum and the multiple, the price and, from the lead time, the expected day (the longest of the lines, else the supplier's own). What you typed stays, and the order keeps what it was started with: a later change to the article never rewrites it. A price in another currency than the order's is shown under the field and not applied.
+
 ### Supplier balances
 
 **Audience:** Administrator · Owner
@@ -2846,6 +3103,703 @@ You want to see the money recorded in and out, and what is still to pay.
 Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
+
+A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+
+A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
+
+Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+
+### Billing customers
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
+
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. The VAT number is checked for its shape only, never verified. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+
+### Account access for a billing customer
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Billing customers**, open a customer and choose **Manage** under **Account access**. This is where you let a customer read their own invoices from their own account, without making them a member. You need the right to manage billing customers.
+
+Choose **Create an invitation code**. The code is shown once, with its last day: give it to the customer now, because it cannot be read again. The customer enters it in **Use a billing code** under **My finances**, checks who invites them and accepts. Until then the invitation only waits. A code can be used by one account; one customer can be read by several accounts, each invited on its own, and one account can read several customers, so a person buying personally and for a company keeps two separate debtors.
+
+The list shows each invitation as invited, reading, expired or ended. **End access** stops the reading from then on; nothing is erased, and the invoices and their history stay as they are. The customer is never a member: no booking, directory, community, role or plan follows from the access. If the list cannot be read, retry rather than treating it as empty; if an answer does not arrive, press **Create an invitation code** again: the same request gives the same invitation, never a second one.
+
+**See also:** [Billing customers](help:user.money.customers.billing)
+
+### Link a billing customer to its business
+
+**Audience:** Administrator · Owner
+
+When a customer you invoice is a business that also uses the app, you can ask it to confirm that your customer record is that business. A link tells both sides who is who and grants nothing to either: what the customer reads of your invoices still comes from **Account access**.
+
+**Steps**
+
+1. Ask the customer for a link code. An administrator of that business opens **Workspace**, then **Link codes for suppliers**, chooses **Make a code** and copies it with **Copy the code**. The code is shown only then; it works once, for two weeks.
+2. Open **Sales & collections**, then **Billing customers**, open the customer and choose **Manage** under **Business link**. You need the right to manage billing customers.
+3. Type or paste the code and choose **Ask the business**. Once the business confirms, the customer shows **Verified business**.
+4. In the business asked, the owner is told in the inbox. An administrator opens **Workspace**, then **Customer links asked of this business**, reads who asks and for which customer, and chooses **Confirm** or **Refuse**.
+
+**Good to know**
+
+- A code that is mistyped, used, expired or revoked, and a code of your own business, are refused with the same words: a code never tells whether it existed. Spaces, dashes and the case of the letters do not matter.
+- The business that made a code lists its codes on the same screen, with the day each stops working, and revokes one it no longer wants used with **Revoke**.
+- Pressing **Ask the business** again after a lost answer asks once. After a refusal you can ask again: that is a new request.
+- Either side ends a link with **End the link**. Nothing is erased: the request and its answer stay on record.
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access)
+
+### A customer invoice without a month
+
+**Audience:** Administrator · Owner
+
+You have done a job for a named customer today (a consultation, a lesson, an agreed deliverable) and want to invoice it now, without a booking, a subscription or a month behind it. You need the right to issue invoices and the **Standalone invoices** feature.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-invoice) · Sam invoices Willow Yoga for one lesson. Compare the sales invoice in Sam’s freelance workspace with the supplier bill in the studio’s records.
+
+**Steps**
+
+1. Open **Invoices** and choose **A customer invoice without a month**.
+2. Choose the customer, then the service date and the due date.
+3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
+4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
+5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
+
+**Good to know**
+
+- The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
+- Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
+- Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
+- Changing the catalogue or the customer afterwards never changes an issued invoice.
+- A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Paying invoices without a month](help:user.money.finances.standalone)
+
+### Goods on an invoice
+
+**Audience:** Administrator · Owner
+
+A line marked **Sold from stock** on an invoice without a month (or on an accepted quote you invoice) sells an item you keep in stock. The stock follows the invoice.
+
+**Good to know**
+
+- Issuing takes the goods out. When you choose **Issue the invoice**, the goods leave the place named in **Stock settings** → **Stock rules** → **Place goods sold on an invoice leave from**, in the same step as the invoice is numbered. An item kept by lot leaves from the lot the line names, else from the earliest expiry first; an item kept piece by piece leaves as the pieces the line names.
+- A shortage is told before the issue. **Check the invoice** names the line whose goods are not on hand. Issuing it is refused, and nothing is numbered, unless the business allows **Stock may go below zero**. Even then, an item kept by lot or piece by piece never goes below zero.
+- Marking the invoice erroneous brings the goods back. **Mark erroneous** returns them to the place they left, with their lot and their pieces, recorded as a customer return of that invoice. Goods the customer already returned through the stock are not brought back a second time.
+- A monthly invoice carries no stock items, and its stock is not touched.
+
+**See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Picking a line from your services](help:user.money.lines.service)
+
+### Credit notes
+
+**Audience:** Administrator · Owner
+
+A credit note corrects an invoice without a month that was rightly issued: the customer returns two of three items, or one service turned out smaller. It is a numbered document of its own that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. You need the right to issue invoices and the **Credit notes for invoices** feature.
+
+**Steps**
+
+1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
+2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
+3. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
+
+**Good to know**
+
+- A credit note or marking erroneous. **Mark erroneous** says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and **Cancel this invoice, issued by mistake** is no longer offered.
+- Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
+- Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
+- The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
+- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
+
+**See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Goods on an invoice](help:user.money.invoices.goods)
+
+### Quotes
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Quotes**. This is where you make an offer to a billing customer before you invoice them.
+
+Choose **New quote**, pick the customer, set the dates and add the lines. **Save draft** keeps it; **Send** freezes that revision, takes the next reference from the quote series and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is sent. A sent quote never changes: **Amend** makes another revision, and **Cancel the quote** withdraws it. An offer past its date reads as expired. Nothing is invoiced, booked or paid by a quote; invoicing an accepted one comes next.
+
+Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, whatever happens next to that invoice.
+
+How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **Default validity of a quote** (30 days to begin with) and **Longest validity of a quote** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
+
+**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Line number step of quotes and orders**, in the workspace settings.
+
+On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
+
+### Sales orders
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Sales orders**. This is where you write down what a billing customer ordered (by telephone, by email or at the counter) before you deliver and invoice it. The feature is off until you switch it on in **Features**; it needs the billing customers.
+
+Choose **New order**, pick the customer, set **Ordered on** and, when the customer asked for a day, **Wanted by**, add the **Customer reference** if they gave one, and the lines. **Save draft** keeps it; **Confirm the order** freezes that revision, takes the next number from the order series (ORD- and the year, to begin with) and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is confirmed.
+
+A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted.
+
+An order is no invoice: nothing is owed, booked or paid by it, and it takes no invoice number. Who issues invoices takes and confirms orders; who reads the finances sees them.
+
+**From a quote.** When the customer accepted a quote, open it and choose **Create the order**: the order is written as a draft for the same customer, with the accepted lines, the customer's purchase order as its reference and the quote's notes. Check it and confirm it as any order. The order shows **From quote** and the quote's number, one tap from the quote; the quote now offers **Open the order** instead of **Invoice this quote**, because it is invoiced from its order, never beside it. A quote has one order at most: asking again, or a second person asking, opens the same order. If the order is cancelled, the quote can be invoiced directly again. With sales orders switched off, an accepted quote is invoiced as before.
+
+**Invoiced.** A confirmed order offers **Invoice this order**. Set the service and due dates and choose **Check the invoice**: the invoice is worked out by your own tax settings and set against the total the order froze; when it differs (the date, the customer's details or the tax facts changed), you confirm that you reviewed it. **Issue the invoice** issues it once: asking again, or a second person asking, gives the same invoice, and an answer that did not come back is looked up in the order before anything else is offered. The invoice carries the customer's reference and the **Payment terms** the order names, then the order is invoiced and opens its invoice; it can no longer be amended or cancelled. An order with an open amendment is invoiced once the amendment is confirmed or discarded. When the order came from a quote, the quote is invoiced with it, by the same invoice.
+
+**Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
+
+**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window.
+
+### Picking a line from your services
+
+**Audience:** Administrator · Owner
+
+On a quote and on an invoice without a month, each line can be picked from your service catalogue instead of written from scratch. In the line, open **Service of the catalogue** and choose one. The line is filled in with the service's name (when the description is empty or still the name of the service you chose before), its price as a price that includes VAT, its VAT rate and what it supplies, and it remembers which service it came from. Choose **No service (free line)** to write an ad hoc line in your own words: both kinds can be mixed on one document.
+
+**Good to know**
+
+- Everything the service filled in can still be changed on the line. What stays on the line is what you agreed with the customer.
+- Changing or retiring the service in the catalogue afterwards never changes a quote, a draft or an invoice already written. A retired service stays shown on the line that holds it and is no longer offered for a new line.
+- Items kept in stock are not services: choose them with **Sold from stock** on the line.
+- A service that is not one of your active services is refused when the quote or the draft is saved, and the line is named.
+
+### Deliver goods apart from the invoice
+
+**Audience:** Administrator · Owner
+
+You invoice goods now and hand them over later, all at once or in parts, or you deliver them on an accepted quote before you invoice it.
+
+With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
+
+Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
+
+### Service engagements
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Service engagements**. This is where you follow each service you were ordered, from the order to the work being done.
+
+Open the engagement of an accepted quote's line with **Follow this service** on the quote, or choose **New engagement** to commit one directly, before any quote or invoice: the customer, what is ordered and how much. An engagement is **Ordered**, then **Started**, then **Done**; before it is done you may **Cancel the engagement**, and you give the reason. Every step stays in its history.
+
+The quote, the invoice and the payments stay exactly as they are beside it: the engagement shows the invoices it is billed on, what was paid and any correction, but following the work never invoices, collects or changes anything. One engagement exists for each ordered line, however you reach it: from the quote, or from the invoice that billed it.
+
+An engagement you committed directly is billed from its page. **Invoice it** opens a new invoice with the engagement's customer and line already written: set the price, check it and **Issue the invoice**; the issued line is linked to the engagement, which opens again with the invoice under **Billed on**. If you invoiced it another way, **Link an invoice** lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.
+
+If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
+
+### Stock
+
+**Audience:** Administrator · Owner
+
+Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
+
+- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
+- **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
+- **Transfers** shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.
+- **Items** is the item registry: each item's stock settings, its variants and its supplier articles.
+- **Places** holds the sites, zones, shelves and bins with their addresses.
+- **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
+
+**Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
+
+**Taking goods out.** When the feature *Take out goods* is on and your role may move stock, **Take out goods** records goods used by the business or lost, and they leave the stock for good. A loss says why: choose its cause — past its date, damaged, spoiled, missing or other — and add a note if you wish; a loss without a cause is not recorded. The cause and the note are shown with the movement.
+
+A sale that cannot be confirmed because the main store holds less than it asks for says what the store holds and offers **Open the stock** for that item.
+
+An entry appears only when its feature is on and your role allows its page: someone who may only look sees the pages, not the settings. Purchases keeps what is bought; Sales keeps what is sold.
+
+### Places and addresses
+
+**Audience:** Administrator · Owner
+
+You want to say where things are kept, so that receiving, counting and picking know where to go.
+
+Open **Stock → Setup → Places**. A place has a level: **Site** (a branch or a central depot), **Zone** (a sales floor, a back room, a yard), **Aisle**, **Bay** and **Shelf** or **Bin**. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.
+
+Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-B02-S4` is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf `S4`. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. **Print labels** makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.
+
+**Good to know**
+- A site says whether it **receives from suppliers**; switch it off and goods arrive there only by transfer from another site.
+- A place below a site is **picking** (front of house) or **reserve** (overstock); it is advice, never a quantity.
+- The character between the levels is the business's setting **Separator in a place address** (a dash, a dot, a slash or a colon); only how an address is written changes. It is set in **Stock settings**.
+
+### Reorder: what is low and what to order
+
+**Audience:** Administrator · Owner
+
+You want to see what is about to run out and order it without going through the shelves.
+
+When an item falls to its reorder point, whoever may manage the stock or the purchases gets **one notice** in the inbox (under Money): the item, the site, what is on hand and the point. It is told once while the stock stays low, and says so when the stock rises above the point again. Tapping it opens this page.
+
+Open **Stock → Reorder** (the feature *Reorder points* must be on). The page has two lists.
+
+- **Low stock** lists every item or variant at or below its reorder point, per site, with what is on hand and the point. It is read from the stock ledger, exactly, in the item's unit; an item with no reorder point is never listed. A place that is in transit does not count as stock on hand.
+- **What to order** groups what is low by the supplier whose article is marked **preferred** for it, in that article's purchase unit, rounded up to whole units. An item with no preferred supplier article is listed under **No supplier chosen**: mark one in the item's supplier articles.
+
+**Create draft order** makes a draft purchase order from a group. It is only a draft: nothing is ordered, priced or sent until you confirm it in the purchase orders. It needs the right to manage purchases; asking twice for the same draft makes it once.
+
+**Reorder points** (below the two lists) are what makes an item low. Each shows the item, the site, the level and what to order then: a quantity, *up to* a level, or nothing (it only flags). Whoever may manage the stock adds one with **Add a reorder point** or opens one to change it. The level and the quantity are exact numbers (a decimal comma is fine); a level to order up to must be above the point, a point names a quantity or a level, not both, and an item has one point per site (and variant). The item, variant and site of a point cannot be changed afterwards: make another. A point switched off is kept and flags nothing.
+
+### The item registry
+
+**Audience:** Administrator · Owner
+
+You want one list that says, for every item and variant, what it is, what it costs and sells for, where it belongs and how much there is.
+
+Open **Stock → Items**. Each item shows its name, then its price, what is on hand and its home place, and a badge when the item needs something: *Low stock*, *No price* or *No place*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price** or **On hand**. Open an item to see and change everything about it ([An item's page](help:user.money.stock.item)), or act on it from the list ([Acting on an item from the list](help:user.money.stock.actions)).
+
+- **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what still needs one.
+- **Search** by name, barcode or address. Typing or scanning a barcode into the search and confirming opens that item.
+- Long lists load by pages: choose *Show more*.
+- The last known cost appears on the item's page only if your role may see finances or manage purchases; otherwise it says *cost not shown*. A cost that no delivery has given yet stays *cost unknown*, never zero.
+
+### Acting on an item from the list
+
+**Audience:** Administrator · Owner
+
+You want to change one thing about an item — its price, its place, its group — without opening its page.
+
+- **On a phone**, each card ends with a row of chips, each an icon and a word: **Edit** (name, price and VAT), **Place**, **Group**, **Tags**, **Settings**, **Variants** and **Suppliers**. Swipe the row sideways when it does not fit. A chip opens the same editor as the item's page; tap the card itself to open the page.
+- **On a tablet held sideways or a computer**, click a line to select it: it is highlighted and marked with a tick. The bar above the table then names the item and offers **Edit name, price and VAT**, **Place**, **Group**, **Tags**, **Stock settings**, **Variants**, **Supplier items** and **Open**. The arrow keys move the selection; Enter or a double click opens the item beside the list; **Clear the selection** lets go of it.
+- With nothing selected, the bar says *Select an item to act on it* and offers **Add an item**. The search, the place and *Without a home place* sit at its left.
+
+**Good to know**
+
+- Only what your role allows is offered: on a phone the other chips are not shown, so whoever may only see the stock has none; on a computer they are greyed out. **Edit name, price and VAT** needs the right to manage services, the rest the right to manage the stock.
+- After a save the list reads the item again: the line stays selected and shows its new values.
+- **Group** and **Tags** appear where the business uses item groups and tags.
+
+**See also:** [The item registry](help:user.money.stock.registry) · [An item's page](help:user.money.stock.item)
+
+### An item's page
+
+**Audience:** Administrator · Owner
+
+You want everything about one item in one place, and to change each part where you read it.
+
+Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, double-click its line, press Enter on it or choose **Open**: it opens beside the list, which keeps its search, filters and selection. Each part of the page has its own action, named for what it changes:
+
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit name, price and VAT** opens the service's editor.
+- **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
+- **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
+- **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
+- **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units.
+
+**Good to know**
+
+- **Edit name, price and VAT** needs the right to manage services; every other action needs the right to manage the stock. Whoever may only see the stock reads the overview, the stock and the variants, without any action.
+- **Sale unit** and **Purchase unit** in the item's editor are the units a line starts in. Left empty they follow the item's group, live: the field reads *Group: <unit>*. One you pick is the item's own, and **Use the group's** gives it back. The inventory unit is fixed once the stock has moved in it.
+- The badges at the top of the page name what the item still needs.
+- After a save the page shows the new value at once, and so does the list.
+
+**See also:** [The item registry](help:user.money.stock.registry) · [Item groups](help:user.money.stock.groups)
+
+### Item groups
+
+**Audience:** Administrator · Owner
+
+You want to say once what a family of items has in common — how long it keeps, how it is tracked, how often it is counted — and have every item follow.
+
+Open **Stock → Setup → Item groups** (it needs the *Item groups* feature under stock management). A group has a name, sits at the top or inside another group (one level of sub-groups, no more) and carries the settings you choose: **tracking**, **shelf life**, **tag mode**, **inventory unit**, **count every n days**, **minimum age** and **sold by weight**. A setting you leave *Not set* is not decided at this level.
+
+- **An item follows its group unless it keeps its own value.** The value in force is the item's own if it has one, else its sub-group's, else its group's. Open an item in **Stock → Items** and choose **Change group** to see where each setting comes from (*From Drinks since 3 Dec* or *Own value*), to move it into another group, and to give an own value back with **Use the group's value**. The item's own **Stock settings** (tracking, shelf life, inventory unit) say *Own value* beside a setting where the item keeps a value of its own against its group.
+- **Every change is previewed.** Saving a group first shows what the change reaches: *applies to 1, 1 keep their own value, 0 cannot be reached*. Nothing is applied until you save a second time; editing anything in between asks for a new preview. An item the change cannot reach (for example a unit on an item that already has movements) is listed, and the group's change still saves for the others.
+- **Proposals and prices.** A group can propose to a new item a **default purchase unit** with its factor (a number or a fraction such as 1/3), a **reorder point and quantity** and a **home zone**: they are copied into a new item as a starting point and reach no existing item. **VAT rate**, **supply class**, **price rounding** and **target margin on cost** are shown and set only by someone who may manage services and see the finances; for anyone else they are neither shown nor changed by a save.
+- **Tax and receive unit.** A group also names the **VAT when selling**, the **VAT when buying** (each picked from the business's rates) and the **Unit goods are received in** with its factor. Like the group's units they are followed live: an item with no value of its own reads its group's current one and says so, a change of the group reaches it at once, and an item can take its own and give it back to the group's. A new order line or invoice line for the item starts under that rate, and a goods receipt offers the receive unit besides the units of the line. They are shown and set only by someone who may manage services and see the finances.
+- **History.** The group's sheet lists every change with how many items it reached; an item's source line says since when.
+- A sub-group cannot have sub-groups; per-piece tags need tracking by piece; a group still used by items cannot be deleted (move them first). Facts already recorded — invoices, receipts, movements — never change.
+- Changing groups needs the right to manage the stock; reading them needs the right to see it.
+
+### Shelf labels and price tags
+
+**Audience:** Administrator · Owner
+
+You want the shelves to show each item's name, price and barcode, printed from what DesKilo already knows.
+
+It needs the *Shelf labels and price tags* feature under stock management. An item group, or an item that keeps its own, names a **label format** chosen from a list:
+
+- **Shelf labels, A4, 2 × 7** and **Shelf labels, A4, 3 × 8**: a sheet of labels, made as a PDF and sent to the system print or share.
+- **Price tag, 58 mm roll** and **Price tag, 80 mm roll**: tags printed one after the other on the till's printer of this device.
+
+Choose the format in the group's sheet (**Label format**), or for one item in **Change group** (**Label format of this item**). An item follows its group's format unless it keeps its own.
+
+To print, open **Stock → Items** and choose **Print labels**. Tick the items (or **All shown**), set the copies of each (one by default) and check the **Format of this print**: it starts as the format most of the ticked items have. **Preview** shows the labels as they will print — the A4 pages in the format's grid, or the tags at the roll's width — and **Print** prints them.
+
+- **What a label says.** The item's name; its price as the till sells it, in the business's currency; where it sells by a unit other than its stock unit (a bottle of 0.75 l), the price per stock unit (per l, kg or piece); and its barcode: its GTIN as EAN-13, else its own code as Code 128.
+- **Only what this device can print is offered.** Without a till printer set on this device the price tags are not offered; on a 58 mm printer only the 58 mm tag is.
+- **Items of another format.** Items whose own format differs print in the one chosen for this print, and the dialog says how many.
+- **Format to choose again.** A label format typed as free text before formats were a list keeps its format when its text names one; any other is cleared, and the group or item shows *Format to choose again* with the text it held, until a format is chosen.
+- Printing labels needs the right to see the stock. With the feature off, no format is offered and nothing is printed; a format already set is kept.
+
+### Working with a scanner
+
+**Audience:** Administrator · Owner
+
+You want to receive, move and take out goods by scanning, without touching a field.
+
+A barcode scanner in keyboard mode (it types the code and presses Enter) works in the move and take-out sheets, in the put-away of a delivery, and on **Stock → Items** and **Stock → Setup → Places**. You do not tap a field first. A text field that has the focus keeps its own typing, so what you type is never taken for a scan.
+
+- **Scan the place, then the items.** A place code sets the current place; it stays until you scan another and is shown at the top (*Placing into …*). In a move, the first place is where the goods come from and the second where they go. An item, variant or package code names the item and counts it: a carton code adds the carton's exact quantity (for example 12 pieces), and a lot label sets the lot.
+- **A repeated scan** adds one more, or, when your business chose so in the stock settings (*Repeated scan*), puts you on the quantity field instead.
+- **A code that names nothing** says *Unknown code … — add it to an item?*; whoever may manage the stock can open the items and give it to one. A place that cannot take goods, or an item that is not kept in stock, is refused in words and nothing is filled.
+- **Nothing is sent by a scan.** It only fills the form; the button you press runs the same command, with the same rights, as without a scanner.
+- **The camera.** On a phone or tablet, **Scan with the camera** (in the scan bar of a goods sheet) opens the camera as a scanner: product barcodes (EAN-13, EAN-8, UPC-A/E, Code 128) and the 2D labels of places and GS1 products (DataMatrix, QR). Every code goes through the same path as a scanner that types, and the camera stays open for repeated scans, saying how many codes it read and the last line. A barcode whose check digit is wrong is *not read cleanly*: scan again, nothing is sent. A GS1 label sets the item and, where the item tracks lots or expiry, the lot and expiry date. How a read is confirmed (nothing, a vibration, a click) is a device setting in **Stock → Setup → Stock settings → Scanner**. If the camera cannot start, allow camera access for DesKilo in the device's settings; in a browser or on a desktop, type the code or use a hardware scanner.
+- **Settings.** Whether scanning is used is the business's *Scanner* feature under stock management. The longest gap between two keys of one scan (a person types slower than a scanner) and what ends a code (Enter, Tab or either) belong to the device, in **Stock → Setup → Stock settings → Scanner**.
+
+### Tags with the phone's NFC
+
+**Audience:** Administrator · Owner
+
+You want to bind an NFC chip to an item or a place, and read chips as you work, with the phone you already have.
+
+With the *Tags* feature on and a phone that reads NFC, **Edit tags** on an item's page and the tag button on each line of **Stock → Setup → Places** read a tag, and the scan bar of a goods sheet shows **Read a tag**. The button is absent on a device without NFC (a desktop, most tablets, a phone with NFC switched off): use a scanner or a handheld reader there.
+
+- **Bind a tag.** Open the tags of an item or a place, tap **Read a tag** and hold the chip to the back of the phone. One read binds one tag. Reading the same chip again says it was already bound here and binds nothing new; a chip that is bound to something else is refused and says to what. An owner may carry several tags. The server takes the code in any case and with spaces, colons or dashes.
+- **Retire a tag** that is lost, damaged or replaced: choose the reason. A tag retired lately cannot be bound again at once (the waiting time is a stock setting), and a tag on a piece that is still in stock cannot be retired.
+- **Read in a goods sheet.** A chip is read like a scanned code: a place tag sets the current place, an item tag counts the item. A chip read twice in one sheet is ignored (*already read*); a chip that names nothing says *Unknown tag*.
+- **UHF labels** cannot be read by a phone. An item that only has them says *use the RFID reader*.
+- Binding needs the right to manage the stock; reading needs the right to see it.
+
+### Till
+
+**Audience:** Administrator · Owner
+
+You serve customers at the counter and want each sale made in seconds, numbered, and paid in cash.
+
+Open **Till** in the sales menu (it needs the counter receipts feature and the right to issue invoices). The items are keys: a tap rings one up, a second tap adds one more. Tap a line to type its **Quantity sold** exactly, for example 0.350 for a weighed item (a comma is read as a point; the quantity must be above zero, with at most six decimals). The server prices the basket, with the tax included, and the till shows **Total to pay**; nothing is priced on the phone.
+
+Press **Take cash** and type the **Cash given** (or **Exact amount**). Less than the total is refused before anything is sent. The sale is numbered by the server and the till says the change due; **Next customer** starts a clean basket. Sending the same sale twice never sells twice.
+
+Where your country does not yet allow the counter, the till says which operation is missing and offers nothing: nothing is numbered and nothing is taken. A goods line needs stock management on; a refusal of the server is shown in words.
+
+A traced good names what it was taken from. When you sell an item tracked by lot without choosing a lot, the sale takes it from the lots on hand, the first to expire first and never an expired one; under the sold line the till shows each lot's code as received with the quantity taken from it, for example **Lot SUP-A × 2 · Lot SUP-B × 1**, and each piece by its tag. Where the business uses a scanner, scan a piece's tag to ring up that piece: the sale takes exactly the pieces scanned, and the same piece twice is refused. These track IDs are frozen with the receipt: changing a lot or a tag later never alters a receipt already issued. In the stock, the trace of a lot or a piece names the receipt that sold it. The till takes goods from its selling place and from every place below it — the main store `MAIN` unless you choose another: per till when you edit the till, or for the whole business in the setting *Place the till sells from*. A place beside it, such as a back store, is not sold from.
+
+To choose the lot yourself, press **Choose the lot** on the line: the lots on hand are listed with their date and what is left, the first to expire first. A lot past its date is shown and cannot be chosen. **The first to expire (chosen by the stock)** leaves the choice to the stock again. An item that is not tracked by lot says it has no lot to choose.
+
+**Stock on the keys.** An item whose till setting **Show the stock at the till** is on, on its item group or on the item itself, shows on its key how many are in stock, in its stock unit (**12 in stock**). The number counts the business's places that hold stock, not losses or goods on their way, and is read again after each sale. It is information only: the till still sells an item at 0. It is a feature that is asked for: switch on **Stock on the till keys** on the **Features** screen first.
+
+#### Basket
+
+The **Basket** lists what the customer buys, in the order rung up; empty, it says *Tap an item to start a sale.* Tap a line to change its **Quantity sold**, or take it out with *Take … out of the basket*, as long as it is not paid. The server prices each line again after a change, and the till shows **Total to pay** with the tax included.
+
+**Name the customer** under the lines picks the member the sale is made to, found by name; the receipt is then theirs, and prints their name under the date, as does every copy of it. **Customer** changes it until the sale is paid, and **No customer** takes it away. Where the business names a customer on every sale (the counter setting **Sales without a named customer**), the till says so while none is named, and refuses the payment without one. The next customer starts without one. While the till sells offline, a sale keeps no customer.
+
+**Add a note** under the lines writes the customer's note of the sale: up to 500 characters, printed on the receipt under the payment. Change it with **Note on the receipt** until the sale is paid; save it empty to take it away. The next customer starts without one. While the till sells offline, a sale keeps no note.
+
+#### Quick keys
+
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout.
+
+#### Weighed goods
+
+An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
+
+To sell it **By price**, tap that choice and type the **Amount asked**, for example 5.00 of cheese: the till shows the exact weight it gives at the item's price and rings that weight up, and the line keeps *5.00 asked*. When no weight comes to the amount exactly, the till says the amount the weight comes to. An amount of 0 is refused under its field.
+
+#### Take cash
+
+**Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
+
+### Pay an invoice
+
+**Audience:** Administrator · Owner
+
+A customer pays an invoice you already issued, at the till. It is no new sale: the invoice is settled by what is paid.
+
+**Steps**
+
+1. In **Till**, press **Pay an invoice**.
+2. Choose the **Invoice**: the till lists those still due, of the sale's customer when one is named.
+3. Type the **Amount** paid, at most what is still due, and choose how it is **Paid by**.
+4. Press **Take the payment**: the till says the receipt and what is still due.
+
+**Good to know**
+
+- A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
+- Each partial payment has its own receipt; the invoice is paid once they reach what was due.
+- A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
+- Not yet in France or Germany: the till says so and nothing is taken.
+- To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
+
+### Print the receipt and open the drawer
+
+**Audience:** Administrator · Owner
+
+You sell at a counter with a receipt printer on your network (80 or 58 mm, ESC/POS), perhaps with a cash drawer plugged into it.
+
+Turn on **Receipt printer** (it needs till sessions). Each till's device sets its own printer: after a sale press **Set up the receipt printer**, or open **Receipt printer**, and enter the printer's address on your network (Printer address) and its port (9100 unless the printer says otherwise), the paper width, the code page, whether a cash drawer hangs on it, and whether a sale prints by itself, after asking, or only when asked. **Test print** prints a test page.
+
+After a cash sale the drawer opens. **Print the receipt** prints the receipt; **Print a copy** prints it again marked **COPY 1**, **COPY 2**, and so on: a copy is counted and never takes a new receipt number. The **Open the drawer** key of a till layout opens the drawer outside a sale. When the printer cannot be reached the till says **Receipt not printed — the sale is complete. Print again, or show the receipt to share it.**: the sale is complete either way, and the receipt can be shown and shared. In a browser nothing prints: printing needs the app.
+
+In a browser the till has no printer of its own: **Print the receipt** opens the browser's print dialog with the receipt as a page as wide as the till's roll (80 or 58 mm, from **Receipt printer**), and **Print a copy** prints it again marked as a copy, counted the same way. A receipt opened later, and the day report, offer the same. The drawer does not open from a browser.
+
+Tested so far: the bytes against goldens and a local listener. No printer model has been tried yet.
+
+### Open the till, count and close it
+
+**Audience:** Administrator · Owner
+
+You work a cash drawer and want to know that the money in it is right at the end of the day.
+
+Open **Tills and drawers** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
+
+A new till is set up in the same sheet as an existing one: its **Site**, **Receipt after a sale**, what opens its drawer and **Notes and coins in this drawer**. The whole till is saved at once: when a part is refused, the sheet says which one and nothing of the till changes. A drawer keeps at least one note or coin.
+
+**Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
+
+**Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
+
+**Terminal console**, on the same page, shows what a till terminal is ringing up now: the business's newest open sale, line by line, with the price, the tax and the total Deskilo gives it. It only shows the sale; nothing is sold or paid there. With no sale open on a terminal, it says so.
+
+#### Open the till
+
+Press **Open the till**, type the **Float in the drawer** (or, when your business counts by denomination, how many of each note and coin the till lists; a currency the app has no notes for is counted with the value of each typed) and confirm. A till has one open session at a time, and with till sessions on the till sells only on an open session: with none open it offers **Open the till** instead of selling.
+
+**Paid in or out** records cash put into or taken out of the drawer, with a **Reason** chosen from your business's list: only the reasons used for that kind are offered, by name. A paid-out above the business's limit is recorded by someone who may record outgoing payments.
+
+#### Count and close
+
+**Count and close** asks for the **Cash counted in the drawer** and what is **Taken to the bank**. When the business counts blind, the expected cash is not shown before the count; someone who may see the finances sees it, and the difference as they type.
+
+#### Count difference
+
+A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
+
+**Sales not sent yet**. Cash this device sold offline in the session and has not sent yet is not in the expected cash. The close says how many sales and how much cash wait on this device, and that a difference they explain is that cash; **Send them now** sends them and reads the expected cash again. While they wait, only a manager closes, with **Close anyway: the sales stay on this device for a manager**. The close speaks of this device only: another device of the session keeps its own sales and sends them itself.
+
+**Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
+
+#### Day close
+
+**Day close.** Someone who may see the finances opens **Day close** from the till drawer and presses **Close the day** once every till is closed (a till still open is named and refuses it). The day's closed sessions become one numbered report: each session with what was expected, counted, the difference and its reason, the takings by tender and by tax rate, the cash paid in and out, the refunds and the range of receipt numbers. **Closed days** lists the reports already made; a closed day is never changed. This is the business's own record; the legal content a country asks of a day close comes with its own module.
+
+**Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
+
+#### TSE (Germany)
+
+In Germany a till's sale is final once a TSE (technical security system) signs it. With **TSE at the till (Germany)** on, a German business connects its cloud TSE from fiskaly SIGN DE: the till drawer offers **Signature unit** to whom manages the sites, and only the owner connects it. The owner enters the **TSS ID** fiskaly shows for the TSS, chooses **Test** or **Live**, and enters the **API key**, the **API secret** and the **Admin PIN of the TSS** once: they are kept on the server and never shown again. Opened again, each says it is set; left empty it keeps the one set. Someone else who manages the sites sees whether the TSE is connected, how many tills sign and how many TSE outages are open, and is told that only the owner connects it.
+
+Each sale of a German till then has one TSE transaction from its first line: the first article put in the basket starts it, each change of the basket updates the same transaction, and the payment finishes it and signs the sale. Once the payment is asked, the basket waits for the TSE's answer: to change it, the sale's payment is cancelled first, and once signed the sale is finalized as signed. A sale left before its payment (the basket emptied, or dropped for the next customer) has its transaction cancelled at the TSE, and a sale still open when its till session closes is cancelled then; whatever could not reach the TSE is cancelled there as soon as it answers again. When the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. Money given back for a correction, and cash paid in or out of a drawer, are signed too, each as its own transaction; with the TSE out of reach they are recorded with the outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
+
+**Commissioning.** A till sells only once it is commissioned where it stands. The till's readiness (the check-list button on the till) lists, under **Commissioning**, what the country asks for: in France under the register obligation the **Certificate or attestation of the app release** and the **Installation id of the till**; in Germany the **TSE certification** of the connected TSS, each till's **Client registration of the till at the TSE provider**, and a TSE connected **Live** (a test TSS commissions nothing). The owner records each with **Record evidence**: its reference, the app release it covers where it covers one, and optionally until when it is valid. Evidence recorded for another release, another site or another TSS, or past its date, no longer counts. Without it the owner may **Grant an exemption** with its **Basis** and the day it **Expires on**, both required; the readiness then says **Exempt until** that day, and after it the till is not commissioned again. The commissioning is checked again when a till opens and before each sale is numbered. A cashier sees the state and its dates; the evidence, the exemption's basis and an outage's reason are shown to the owner and to whom manages the sites. In Germany a till whose TSE does not answer keeps selling, each receipt printing **TSE failure** and when the outage started; once the outage is older than the **TSE outage cutoff (hours)** (a counter setting, 48 by default: a product default, not a legal threshold, to be confirmed by a tax adviser), new sales are refused until the TSE answers or the owner presses **Reopen selling** and gives a **Reason**, which reopens selling for one more period. By default the commissioning only warns: a till not commissioned keeps opening and selling under a notice saying what is missing, each session and receipt records it, and the outage cutoff only warns too. The owner turns **Till commissioning** to **Enforce** with **Change the commissioning mode**, accepted only once the evidence or an exemption is in place; the refusals above then apply.
+
+### Keep the till journal (France)
+
+**Audience:** Administrator · Owner
+
+A French business that must use a secure till keeps every till record unalterable, chained and closed by period (art. 286 I 3° bis CGI).
+
+Turn on **Till journal (France)** in Features; it is offered in France only, under till sessions. From then on every sale, correction, reprint (marked duplicata with its number), till opened or closed, cash entry, change to a till or a counter setting and day close is written to the journal once. Each entry is chained to the one before it and signed with the business's key, and nobody can change or delete it, the owner included. The perpetual totals of each till only grow. While a French business declares a fiscal register obligation, its till sells, counts and closes only with the journal on; without it the till says where to turn it on.
+
+Someone who may see the finances opens **Till journal** from the till drawer. The first button closes last month and the second last year: a period is closed once, after it ended, and only when every entry of it is signed (the signatures come within a minute or two). Each closed period is listed; **Save the archive** keeps it as a file the business holds. **Verify an archive** reads a kept archive back and says whether every entry still chains on the one before and every signature holds with the business's public key: a removed, changed or moved entry is found.
+
+A month is closed once each of its till sessions is closed and in a day close, and a year once each of its months is closed. The year runs over twelve months from the **Month the fiscal year starts in** (a counter setting, January by default) and is named by the year it starts in; a year overlapping one already closed is refused. A close freezes what its period holds, till by till: an entry written after the period ended and before its close (a later day close, a changed setting) goes into the archive as proof only, so the chain reaches the close, and never counts in the period's totals. The archive carries every public key the business has used and a notice in French on checking it without the app. **Verify an archive** then says, apart, whether it is fiscal evidence: the close is signed, every entry is signed with a key the business lists, and the entries and the totals are exactly those the close states. A till payment of an invoice is journalled as a payment: chained and signed like every entry, never counted as a sale.
+
+This is what the journal covers: the technical conditions of an unalterable till. It is not a certification: no certificate (NF 525 or equivalent) exists for this software, and the readiness of the counter says so. In the Demo, the reference business closes last month of its front counter and verifies the archive.
+
+### Group the till's keys in categories
+
+**Audience:** Administrator · Owner
+
+You sell many items at a counter and want the till to show them under a few chips — coffee, fresh, gifts — in the order you choose.
+
+The till groups its keys under chips, one per **Till category**, in the order of your business's list; **All** shows every key. A group picks its category in its sheet (**Till category**), and an item without one of its own shows its group's. Only a category from the list can be picked, never a typed word: two spellings of the same word are always one chip.
+
+Turn on **Till categories** (it needs till sessions) and open **Master data** › **Till categories**, where someone who may configure the tills edits them. **Add a category** gives one with its **Name**; another active category of the same name is refused. The arrows move a category up or down, which is the order of the chips at the till. A category marked **Archived** is no longer offered; the groups and items that hold it keep it, and its chip stays while a key carries it. The categories a business typed on its groups and items before became its list once: spellings that differ only in capitals or spaces became one category, named as they were written most often. With the feature off, the till and the group sheet still use the list as it is, and none is edited.
+
+### Lay out your till
+
+**Audience:** Administrator · Owner
+
+You sell at a counter and want the till to fit how you sell: large keys for weighed bread, category pages for a bar, a scan field first for a hardware shop.
+
+Turn on **Till layouts** (it needs till sessions). In **Tills and drawers**, someone who may lay out the tills (owners and administrators by default) presses the layout button of a till. A till without a layout starts from a template: **Retail**, **Bakery and weighed goods**, **Café and bar**, **Studio desk** or **Hardware and catalogue**.
+
+The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
+
+The orientation button beside the sizes switches between the grid held **Wide** and held **Tall**: the phone and the tablet are laid out both ways, the desk only wide. A size not laid out the other way yet starts from its usual grid, turned, and is kept once you change it; until then a till held that way shows the usual grid, as before. A till held tall or wide shows the matching grid where the page has one.
+
+**Save** keeps a draft; **Publish to the till** makes it the layout the till uses. A layout published while a sale is open does not change that sale: once the basket is empty, the till offers **Load the new layout** and shows the new layout when you press it. When someone else changed the layout since you opened it, the save is refused with **Someone changed this layout; reload it.** A layout the server cannot accept is refused with its first problem. A till without a published layout keeps the keys it generates from your items. A layout with no item key and no category key sells nothing: the till and its board keep the keys they make from your items, and the editor says so before you publish it.
+
+A till board draws at most 6 pages of a layout, and 24 keys a page. In the editor of a till with a board, a larger layout says so: the board keeps the layout it had until the published one fits.
+
+At the till, the layout's keys work as you placed them. The **numeric keypad** types a quantity in your language's decimal mark (1,5 in French, 1.5 in English); the next item key you press sells that quantity, and a weighed item takes it as its weight instead of asking. **Quantity ×** puts the typed quantity on the last line instead. The **calculator** counts exactly, and **Onto the selected line** makes its result that line's quantity: the line you touched in the basket, else the last one. For a member with the right to override a price, **Use as price** offers the result as the line's price and asks the reason. The keypad types into the field that has the focus (a barcode in the scan field), and a weight, a price or the cash handed over takes the same pad in its window. A **category key** opens the page it names.
+
+**Copy to another till** saves the layout as another till's draft, to publish there. **Reset to the generated keys** removes this till's layout and draft after you confirm: the till uses the keys it generates from your items again. In the Demo, the **Bakery counter** shows the Bakery template with its keypad and calculator.
+
+**Change a price** changes the price of the last line: type the new price (or type it on the keypad first) and a **Reason**, which the receipt keeps beside the item's own price. It needs the right **Change a price at the till** (owners and administrators by default); without it the till says so, and the line stays at the item's price. **Discount on a line** takes a percentage off the item's price of the last line, at most **Largest discount at the till** (0 by default, which means no discount at the till); a larger discount is refused with the limit named. A line takes a discount or a changed price, not both. A sale the till sends after selling offline keeps the price it held, within the offline price tolerance. The reasons of your business used for a changed price are offered above the **Reason**: tap one and its name becomes the words, which you may still change; the receipt keeps both.
+
+A discount above **Largest discount at the till** needs someone who holds the right **Approve a discount above the limit at the till** (owners and administrators by default). A cashier who holds it gives the discount; any other taps **Ask a supervisor** under the refusal, picks someone who holds it, and that person types their PIN. The discount then applies to this sale, this item and at most this percentage, and the line names who approved it. A wrong PIN is refused and the line keeps its price; after too many wrong PINs that person's approvals wait, as a badge does; a sale that changed meanwhile is asked again.
+
+**Reprint the last receipt** shows the last sale's receipt again, marked **COPY 1**, **COPY 2** and so on. A copy never takes a new receipt number, and every copy printed is counted.
+
+**Deposit return** takes back the deposit of the last item rung up (the bottles of a crate of water, say): type how many on the keypad first, or one is taken. The deposit is taken off the sale and shows as **Deposit returned** on the receipt; it comes back into stock when the sale is made. It needs the right **Change a price at the till**, it is not done offline, a deposit tracked by lot or tag is not taken back at the till, and a sale whose total would not be above zero is not made (pay the deposits out from the drawer instead).
+
+#### The grid
+
+Each widget sits on the grid of the width chosen above it. Long press a widget and drag it to another place (with a mouse, press and drag): an outline shows where it lands, in red where it cannot go, and it goes back if you let go there. The handle at the corner of the selected widget makes it larger or smaller. The buttons under the grid do the same one step at a time, and on a keyboard the arrow keys move the selected widget and Shift with an arrow key resizes it. A widget never leaves the grid, never lies on another and never gets smaller than its tool needs.
+
+#### Widgets you can add
+
+**Add a widget** lists every widget a till can show: item keys, category keys, function keys, the numeric keypad, the calculator, the scan field, the basket, the total and change, the suggested cash notes, and the customer and note. An item key asks which item it sells; a function key asks which function it runs.
+
+At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
+
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+
+#### Preview
+
+The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, **Show the preview** opens it under the grid.
+
+### When the till is offline
+
+**Audience:** Administrator · Owner
+
+You sell at the counter and the connection is lost: you want to go on selling, and to know that nothing is lost or counted twice.
+
+Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
+
+The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
+
+Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
+
+### Receipts and card answers at the till
+
+**Audience:** Administrator · Owner
+
+You take a card at the counter, or a sale needs to be corrected afterwards, and you want to see what the counter has made and what is still waiting.
+
+**Take card** asks the terminal for the total; the terminal's answer decides the sale: **Accepted** makes it, **Declined** leaves the basket to be paid another way, and **No answer** leaves the sale under **Waiting for a card answer** in **Counter receipts** (opened with **Receipts** from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.
+
+**Counter receipts** lists what the till made. **Correct this sale** issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a **Reason**. **Give money back** gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.
+
+### Tagged pieces at the till
+
+**Audience:** Administrator · Owner
+
+You sell goods that carry a tag, one per piece or one per batch, and want the till to ring them up from the tag and take them back the same way.
+
+- **A piece by its tag.** At the till, a piece's tag rings up that piece: one line of its item, naming it. A second piece of the same item joins the line. The same tag read twice is refused, because a piece is sold once. When the sale is paid, the piece leaves stock as sold. A piece that is not in stock, or that another till sold first, is refused and the till says so.
+- **A batch by its tag.** With *Tags at the till* on (Settings → Features, under till sessions), a tag on a batch rings up one of its item from that batch; each further read adds one more to the same line.
+- **The phone's NFC.** With *Tags at the till* on, and where the business uses tags, the phone's NFC reader sits beside the scan field. A tag it reads goes where a scanned code goes.
+- **Taking a piece back.** After a correction, **Take back** lists the tags of the pieces the line sold. Tick the pieces that came back: as many come back as you tick, and each piece comes back once. A piece that was never sold, or that is already back, is refused with its tag. A piece that came back and was sold again belongs to the new sale.
+- Selling and taking back a piece by its tag works with *Tags at the till* on or off: an item tracked piece by piece is sold no other way.
+
+### RFID tags: one per batch or one per piece
+
+**Audience:** Administrator · Owner
+
+You decide whether a tag on an item names one batch or one piece, and what a bulk read counts.
+
+With the *Tags* feature on, an item carries a **tag mode**, set on its group and kept by the item unless it has an own value. Open an item's group settings (**Change group** on its page in **Stock → Items**) and read **Tag on this item**: it says where the value comes from (*From Drinks since 3 Dec* or *Own value*), lets you give the item its own value, and **Use the group's value** gives it back.
+
+- **No tags.** The item carries no tag.
+- **One tag per batch.** One tag names one lot or one package: a crate, a bucket, a carton. Reading it counts one batch, never one piece.
+- **One tag per piece.** One tag names one piece, which needs the item to be tracked by piece. Under **Tags** of the item, **Pieces tagged one by one (n)** lists each piece with its tag.
+
+- A bulk read counts pieces only for per-piece items. For a per-batch item it counts batches and shows the lot's recorded quantity beside the count, never as a counted figure.
+- The mode of an item that already has tags cannot change until its tags are retired or its stock is zero; a group's change then skips the item and lists it as kept. A tag on a place always names one place.
+- A tag code is a UHF label (EPC, an SGTIN-96 is read as its GTIN and serial by the server) or an NFC chip, stored in upper-case hex and unique in the business across items, pieces and places. Binding and retiring need the right to manage the stock; reading needs the right to see it.
+
+### Handling units
+
+**Audience:** Administrator · Owner
+
+You want goods to travel in the pallet or carton they came in, or in boxes of your own, and still know where every lot and piece is.
+
+With the *Handling units* feature on, open **Stock → Setup → Handling units**. A unit has a code of your own (and the supplier's label when it came on a labelled pallet), a kind (pallet, carton, crate, box), a place and a content: items with their lot, quantity and pieces. The list shows the open units, at one place or everywhere.
+
+- **Make a unit.** Press *Make a unit*: its code, its kind, its place and what it holds. A unit claims only stock that is **loose** at that place (what the place holds minus what other units there already hold); asking for more is refused and says how much is loose.
+- **Move.** *Move* takes the whole content to another place in one request: every lot and piece keeps its own trace. If someone moved or unpacked the unit since you read it, the move is refused and you read it again.
+- **Unpack.** *Unpack* leaves the content where it is, loose, and the unit is no longer open.
+- **Repack into boxes.** *Repack into boxes* takes a quantity out of a unit and puts it into boxes of your own (a number of boxes, a quantity in each). What goes in is exactly what came out: the stock total never changes, and a lot followed through the repack is found on both sides. A repack happens at one place; move the new boxes afterwards.
+
+- Stock that is packed in a unit cannot be taken out loose: the server refuses and names the unit. Move or unpack the unit first.
+- How an item is traced is chosen per item (or inherited from its group): not traced, by batch (with an expiry date where set) or by piece (a tag per piece).
+
+### The expiry report
+
+**Audience:** Administrator · Owner
+
+You want to know, at a date you choose, what in stock has expired and what is about to, and to print it.
+
+With the *Expiry report* feature on, open **Stock → Reports → Expiry report**. It lists every lot on hand, and every piece of an item tracked piece by piece, that is **expired** at the reference date (its best-before date is before it) or **expiring** from it, one line each with the item, the lot, the place, the quantity in its unit and how far its date is from the reference date (*6 d past*, *today*, *in 9 d*). The list is sorted by date, then by place; a lot with nothing left on hand is not listed, and a piece shows its tag.
+
+- **Reference date.** Today on the business's calendar until you choose another day.
+- **What to list.** *Expired*, *Expiring* or *Expired and expiring*.
+- **Look ahead.** How many days after the date counts as expiring. Empty takes the business's own setting (30 days unless changed in the settings).
+- **Place and item group.** Keep only what one place holds, or one group's items (its sub-groups included).
+
+- **Print the report** opens the report engine: quick view, save or share. The report is the `stock_expiry` document: edit its layout like every other report in the report designer; the words and the data fields it offers are listed there.
+- A list longer than 2,000 lines is cut and says so: narrow the date, the place or the group. Reading the stock is enough to see and print it.
+
+### Reading many tags
+
+**Audience:** Member
+
+With the *Tags* and *Tag reads* features on, a count task offers **Read many tags**. Point a UHF reader (it types like a keyboard) at the shelf: each tag is kept once, however often it is read, up to the most tags one read keeps (**500** unless your administrator set another number). The sheet shows, as you read, how many pieces of each item were found; tags nobody knows, pieces that are not in stock and tags that name no piece are listed apart.
+
+- Press **Stop reading** to freeze the tally, then **Fill the count**. Nothing changes before that, and a retry answers once.
+- A line of an item tracked by piece is counted by the pieces of its own item read at its own place; other lines stay open. The first read of a line is final: a tag of a line already counted is left out.
+- Someone who may only count sees what was read and never what was expected. Someone who manages stock also sees which expected pieces were not read.
+- The count then waits for its approval like any count; no balance moves.
+
+### Where is it
+
+**Audience:** Member
+
+Open any line of **Stock** to see **Where is it** for that item (or that lot): every place that holds it with the quantity, the variant and the lot. Goods loaded for another site say from which place to which. What left to a customer or a loss, or came back, is shown apart with the movement that moved it. The pieces of an item tracked by piece are listed with their place, their state and their tags.
+
+- **Now** is what the stock holds at this moment; **On a day…** shows what it held when that day was over, replayed from the movements. Nothing is changed by looking.
+- The places on a shelf always add up to the quantity shown on top.
+- At a past day the goods on the road are not shown; the pieces are, from the day they are followed (a piece made before has no history before it).
+- Tap a place that holds a lot to see **Every movement of this lot**, from the delivery it came with to where it went out; the timeline button of a piece shows **Every movement of this piece**. A document you may not see is named by its kind, never left out.
+- **Find a track ID** (the code button at the top of **Stock**) takes a lot code as received, the code on a lot's label or a piece's tag, typed or scanned. It lists the lots and pieces that carry it and the sales that took them. Tap a lot or a piece for every movement of it; tap a sale to see what that receipt line took: each lot with its quantity, each piece by its tag. A receipt you may not see is named by its kind and does not open. Nothing found says so; a refused or failed search says so and can be tried again.
+
+### Stock value and where goods came from
+
+**Audience:** Administrator · Owner
+
+You want to see what the stock on hand is worth, and where a delivery came from and whether it was paid.
+
+Open **Stock → Reports → Stock value** (it needs the right to manage purchases or to read the finances). The page shows the **known cost** of what is on hand, as of a date, with when it was calculated and from how many movements. It is an *operational value*: the recorded movements at the cost recorded for each lot. It is not a posted stock-book balance and it states no cost of goods.
+
+Goods whose cost is **unknown** (a lot received with no cost, or goods with no lot) are listed by quantity and are **not** in the total; the page says *Not complete* while any exist, and a known cost of zero is a priced line, not an unknown one. A movement recorded later with an earlier date changes a later calculation, never the facts recorded before.
+
+Open any movement (**Stock → Movements**) and read **Where this came from**: the receipt, the order, the supplier bills linked to that order, what each bill owes and the payments and reversals that settle it. Only what is recorded is shown; nothing is matched on a name, a date or an amount. A part you may not see says *not shown to you* (that is not the same as unpaid); a part with nothing recorded says *not linked*; a list cut short says so. Linking a bill never changes what the goods cost. Opening it changes nothing.
+
+### Returns, corrections and counts
+
+**Audience:** Administrator · Owner
+
+You want to take goods back, undo a movement, or put right a figure that is wrong on the shelf, without editing history.
+
+Open a movement in **Stock → Movements**. Where the feature *Returns and corrections* is on and your role may move stock, the page says how much of that movement can still be reversed and offers: **Return from the customer** (for a sale), **Return to the supplier** (for a delivery) or **Correct this movement** (for the others). The form shows what moved and what remains before you confirm. A return of goods to the supplier leaves from the place the goods are in now; goods back from a customer return to the place you choose. A correction is a movement back, and a correction can itself be corrected.
+
+**Counts.** Where the feature *Stock counts* is on, **Stock → Stock counts** lists what was counted against what the ledger held. **Count** records an item at a place and moves nothing: the count waits for someone who may approve adjustments, and says so. The approval applies exactly the difference, and only if the stock has not moved since the count; otherwise it says the count must be done again. Whoever counted does not approve their own count while someone else may; the owner of a one-person business does both.
+
+**Good to know**
+
+- A return or a correction never exceeds what the movement it reverses allows, however many times it is sent.
+- No payment, refund or credit is made by it: if money is involved, correct it in the invoice or the supplier payment.
+- Sending the same form again, after a lost answer, records it once.
+
+### Cycle counts
+
+**Audience:** Administrator · Owner
+
+You want to check parts of the stock on a schedule while the shop stays open, without a full stocktake.
+
+Open **Stock → Cycle counts** (the features *Stock counts* and *Cycle counts* must be on). It has up to three tabs.
+
+- **To count** lists the tasks. Anyone with the right to count (or who manages the stock) opens a task and counts it **blind**: each line says what to count and where, and never what the ledger expects, so the figure cannot sway the count. Scan or type a barcode to find the line, then **Count** it and enter what you found, or **Skip** it with a reason. A person who may only count is told the line is counted and nothing more; someone who manages the stock is told the difference. The task is complete when every line is counted or skipped.
+- **Plans** (for who manages the stock) say what to count and when: *Places* (with everything inside them), *Items*, or *High value* (goods worth at least a threshold, yours or the business's), once or every n days from a due day. When a plan is due it makes one task listing its lines; the same day never makes two.
+- **History** says, for each item at each place, when it was last counted and how many counts were exact.
+
+A counted line is a count of *Stock counts*: it waits for someone who may approve adjustments, and only an approved count changes a balance, applying exactly its difference and only if the stock has not moved since. A task still open after the business's overdue days raises one notice in the inbox, which opens this page; it ends when the task is complete.
 
 ### How amounts are shown
 
@@ -2883,13 +3837,82 @@ You belong to several spaces and want all your invoices, payments and reminders 
 
 **See also:** [Your invoices](help:user.money.invoices)
 
+### Invoices a business made out to you as a customer
+
+**Audience:** Member
+
+A business that invoices you can give you a code, so you read what it invoices you from your own account, without joining it.
+
+**Steps**
+
+1. Open [My finances](app:/money) and, under **Outstanding**, choose **Use a billing code**.
+2. Enter the code and choose **Check the code**. You see which business invites you and in whose name its invoices are made out.
+3. Choose **Accept**. The invoices appear under **Billed to you as a customer**.
+
+**Good to know**
+
+- One card per business and per debtor: a person buying personally and for a company has two cards, and two debtors of one business are never added together. Amounts of different currencies are never added either.
+- These invoices are not counted with what you owe as a member, and they are not in your member lists or exports.
+- A code that cannot be used (wrong, expired, withdrawn, or already taken by another account) always gets the same answer: ask the business for a new one.
+- Accepting makes you no member of the business. The business can end the access, and so can you; nothing is erased when it ends.
+- If you have paid, choose **Declare as paid** on the card and confirm: its open invoices are declared paid for that debtor, and the business confirms the payment. If the business refuses, the reason is shown and nothing is recorded; if the answer is lost, declare again.
+- To pay online, choose **Pay** on the card and confirm: the payment opens for that debtor at what its open invoices still owe, with the business's payment provider. If the business does not take online payments, you are told so; a payment interrupted can be continued from the same invoices.
+
+**See also:** [Your finances across spaces](help:user.money.finances)
+
+### Paying invoices without a month
+
+**Audience:** Member
+
+A business issued you invoices that belong to no month. They are paid together, on their own.
+
+**Steps**
+
+1. Open [My finances](app:/money) and tick the invoices without a month you want to pay. They belong to one business and one currency.
+2. A bar shows how many you ticked and their total. Choose **Pay** to pay online, or **I have paid** if you already paid another way.
+3. The confirmation lists the invoices and one total. Confirm: one checkout opens, or one declaration is sent.
+
+**Good to know**
+
+- Invoices without a month and monthly invoices are never paid together: once you tick one kind, the other cannot be ticked, and a line says so. If the business refuses a mix anyway, you are told so and nothing is charged.
+- The amount is what the invoices still owe. If it changed, refresh and try again.
+- If the answer was lost on the way, choose **Pay** again: it is the same payment, found again, never a second one. A payment is shown as paid only once the business has received it.
+- The money is posted in the month it arrives. What an invoice does not take stays your credit with that business until it is allocated.
+- A business whose payment service is too old says so before anything is sent.
+
+**See also:** [Your finances across spaces](help:user.money.finances)
+
+### Your businesses at a glance
+
+**Audience:** Administrator · Owner
+
+You run or manage one or more businesses and want to see, from Me, what each is still owed and what each has to pay.
+
+**Steps**
+
+1. Open [My finances](app:/money). If you may read the finances of a business, a switch at the top offers **Personal** and **My businesses**.
+2. Choose **My businesses**. Each business has a card with one block per currency: **To collect**, **Declared, awaiting confirmation**, **Received, not yet matched** and **Awaiting approval**.
+3. Tap a figure to see the invoices behind it, **Show more** when there are more, and tap an invoice to open it in its business.
+4. Under **To pay**, **Suppliers** and **Expenses owed to members** are listed apart; tap either to see the obligations behind it.
+
+**Good to know**
+
+- Currencies are never added together, and nothing is set against what the business owes. A refund due to customers (**Refunds due to customers**) is a line of its own.
+- A held payable is part of what remains, not an addition to it.
+- A business that could not be read says so, with **Try again**; that is not the same as nothing being owed. A business whose finances you may not read does not appear.
+- Being a customer of a business gives you no access to its figures. Opening a row only takes you to the business: what you may do there is decided by your role in it.
+
+**See also:** [Your finances across spaces](help:user.money.finances)
+
 ### Invoicing at a glance
 
 **Audience:** Billing administrator · Owner
 
 You issue and chase the invoices of the whole workspace and want to know where to start.
 
-![](assets/help/images/user-money-invoicing.en.b8fa17aa9.jpg)
+![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
+
+*Owed to you*
 
 **Steps**
 
@@ -3017,6 +4040,26 @@ You want a room or a desk to carry its own name, and to be bookable in one piece
 - A room that is bookable as a whole can only be reserved while nothing inside it is booked.
 
 **See also:** [Book a whole floor](help:user.space.editor.level-booking) · [Seat properties](help:user.space.editor.seat)
+
+### Renting out a place
+
+**Audience:** Owner · Billing administrator
+
+You rent a level, an office, a table or a seat of your business to a company that is not a member, for a number of hours, half days, days, weeks, months or years, or for any time, and want it booked and charged in one step.
+
+**Steps**
+
+1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
+2. Open [Rental prices](app:/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the plan, tap the place, then **Rent out**. Pick the start, the billing customer and the **Length**: **As picked**, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap **Rent out**.
+
+**Good to know**
+
+- A table, an office or a seat without prices of its own is not priced by its parent unless you switch on **Use the prices of …** on its rate card.
+- A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
+- The bands of one unit must not overlap; the rate card says so before it is saved.
+- The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
+- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.
 
 ### Set up a seat
 
@@ -3305,11 +4348,12 @@ You want to say how far ahead people may book, how short or long a booking may b
 **Steps**
 
 1. In [Availability](app:/availability), find **Simultaneous reservations per member** and use the minus and plus buttons.
-2. Under **Booking limits**, set **Advance booking horizon**, **Minimum duration** and **Maximum duration**.
+2. Under **Booking limits**, set **Advance booking horizon**, **Longest series**, **Minimum duration** and **Maximum duration**.
 
 **Good to know**
 
 - **Simultaneous reservations per member** is how many overlapping bookings one member may hold. 1 keeps one place at a time.
+- **Longest series** is how many days after its first booking a repeating booking may run (180 days unless you change it). A later end is refused.
 - A booking ends on the day it starts, so a full day is the longest it can be.
 - The minimum cannot exceed the maximum, otherwise no booking would be accepted. The screen warns you.
 - Every refusal names the limit and its value.
@@ -3379,11 +4423,16 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.
+- Today you get: your services with prices, invoices, online payment, messages and your public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
 - Coworking proposes nothing, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
+
+- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page. It is its own kind: **Service** stays as it was.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The counter sale is proposed when it exists; RFID tags are offered, never proposed.
+- Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)
 
@@ -3476,6 +4525,360 @@ You want your invoices and letters printed on the paper your country uses.
 
 **See also:** [Country](help:user.workspace.settings.country)
 
+### Master data
+
+**Audience:** Owner · Administrator with the permission
+
+Master data is the lists your business is set up with and that its pickers read: the units, the VAT rates, the items, the suppliers and the rest. **Master data** shows every kind in one place, grouped. Each card names the kind, says in one line what it is and how many records it holds, and opens the screen that edits it.
+
+**Steps**
+
+1. In [Workspace](app:/workspace-settings), open **Master data**, or choose **Master data** under **Workspace setup** in the menu.
+2. Type in **Search** to keep only the cards whose name matches.
+3. Tap a card and edit its records on the screen it opens.
+
+**Good to know**
+
+- You see a card only when you may open its screen: its feature is on and you hold its permission.
+- A count that cannot be read says so, with **Try again**; it is never shown as 0.
+
+#### Measures and taxes
+
+**Units of measure** with their conversions, and **VAT rates**. The units are always here, whether or not the **Units of measure** feature is on.
+
+#### Catalogue
+
+**Items**, **Item groups** and **Services**: what the business stocks and sells.
+
+#### Places and stock
+
+**Places**, where the goods are kept, and **Tills**: the tills at the counter, each with its key layout, and **Devices**: the till boards, each connected by its QR code or its code (see [Devices](help:user.workspace.settings.devices)).
+
+**Session rooms**: see [Session rooms](help:user.sessions.rooms).
+
+#### Partners
+
+**Suppliers** and **Billing customers**.
+
+#### Organisation
+
+**Sites**: the business's addresses and the levels at each.
+
+**Practitioners**: see [Practitioners](help:user.sessions.practitioners).
+
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
+
+**Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
+
+### Session rooms
+
+**Audience:** Administrator · Owner
+
+You keep the rooms your sessions are given in: their kind and how many people each holds.
+
+**Steps**
+
+1. Open **Master data** and tap **Session rooms**.
+2. Tap **Add a room**, give the room a name, its **Kind of room** and its **Capacity**, and save.
+
+**Good to know**
+
+- The card shows when the **Classes and appointments** feature is on and you may manage the services.
+- Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+
+**See also:** [Practitioners](help:user.sessions.practitioners)
+
+### Practitioners
+
+**Audience:** Administrator · Owner
+
+You keep who gives your sessions, the services each one gives, and when they work.
+
+**Steps**
+
+1. Open **Master data** and tap **Practitioners**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+3. Add their hours and exceptions (below), and save.
+
+**Good to know**
+
+- Only services offered as a session can be chosen: with none, the sheet says so.
+- The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
+- A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](help:user.money.customers.link) for the code).
+
+#### Hours and exceptions
+
+**Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
+
+#### Engagements
+
+How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone.
+
+**See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
+
+### Timetable
+
+**Audience:** Administrator · Owner
+
+You put your classes on the week once; their sessions are made for the coming weeks.
+
+**Steps**
+
+1. Open **Master data** and tap **Timetable**.
+2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
+
+**Good to know**
+
+- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends, or on an empty day when the business's working day starts (its working hours). The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
+- A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
+- Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
+- A practitioner or a room already busy at that time is refused, and the message names the day.
+- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
+- In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
+- When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
+- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
+- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+
+**See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+### Passes and memberships
+
+**Audience:** Administrator · Owner
+
+You keep what your business sells to pay for its sessions: a pass of a number of sessions, a trial, a single session, or a membership.
+
+**Steps**
+
+1. Open **Master data** and tap **Passes and memberships**.
+2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month).
+4. Fill in its **Price**, choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
+
+**Good to know**
+
+- The card shows when the **Session passes** feature is on and you may manage the services.
+- With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
+- A change applies to the next sale. What a person already holds keeps the terms it was sold with.
+- Two active products are never sold as the same till item.
+- If someone changed the product since you opened it, your change is refused and the list is read again.
+- A product is never deleted: tap **Retire** to stop selling it, and **Bring back** from the **Retired** list.
+
+**See also:** [Session rooms](help:user.sessions.rooms)
+
+### Classes
+
+**Audience:** Member · Administrator · Owner
+
+You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
+
+**Steps**
+
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.
+2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
+3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
+
+**Good to know**
+
+- When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
+- A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
+- If the answer does not arrive, **Send again** is safe: nothing is booked twice.
+- **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
+- With a screen reader, each button names its class: its day, time, room and practitioner.
+- A course is booked whole: every one of its sessions, or none.
+
+### What I hold
+
+**Audience:** Member · Administrator · Owner
+
+Your passes, trials, single sessions and memberships in the business you are in: what is left and until when, and your monthly subscriptions.
+
+**Steps**
+
+1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
+3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
+
+**Good to know**
+
+- What you hold keeps the terms it was sold with: a later change of the product changes nothing here.
+- A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
+- Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
+- To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+### Notices I get
+
+**Audience:** Member · Administrator · Owner
+
+When the business sends session notices, you are told in your account and by push about the classes you book: the booking confirmed, a reminder before the start, a place held for you from the waiting list, a class called off.
+
+**Steps**
+
+1. Open **Classes** and tap **Notices I get**.
+2. Turn **When a booking is confirmed** or **A reminder before the session starts** off or on. Each switch is saved at once.
+3. Tap an entry in your account to open the class it speaks about.
+
+**Good to know**
+
+- A place held for you and a class called off are always told: they change what you have to do or what you paid.
+- A push never says which class, when or where; the entry in your account does.
+- A reminder is checked again just before it goes out: a class that moved, was called off or that you cancelled sends none, and neither does a reminder you turned off after booking.
+- The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
+- If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
+
+### Book an appointment
+
+**Audience:** Member · Administrator · Owner
+
+When the business gives appointments (a massage, a private class), you book one in a practitioner's free time: a service, a practitioner or anyone, a day and one of the free times.
+
+**Steps**
+
+1. Open **Classes** and tap **Book an appointment**.
+2. Under **What**, pick the service; under **With whom**, a practitioner or **Anyone**.
+3. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under **Appointment times**.
+- Where a service asks a deposit (a share of its price, set by the business or on the service's sheet under **Appointment times**), booking holds the time and issues the deposit invoice. The time is held for the business's hold time (30 minutes unless it sets another), and it ends before the free cancellation does. Pay the invoice from your finances: **Pay** on the confirmation opens them. Paid in full in time, the appointment is confirmed.
+- Unpaid when the hold ends, the time is free again and the deposit invoice is cancelled by a credit note: you owe nothing. Money that still arrives stays your credit with the business, which notes whether it was refunded or is kept as credit; the appointment does not come back.
+- A deposit is asked only where the business's country invoices one (France and the United Kingdom today); elsewhere a service that asks one cannot be booked, and its sheet says why. A time too close to the end of its free cancellation is not held for a deposit, and you hold at most as many unpaid deposits as the business allows (Appointments: unpaid deposits a person may hold, one unless it sets another).
+- For the business: a deposit paid after its hold ended is listed at the top of **Payments to match**, where whoever manages the billing marks it **Refunded** or **Kept as credit**.
+- When a room is also a place members book (an office, a desk), a time is offered in it only while nobody has booked that place, the level it is on or a seat inside it, for that time. Another free room of the same kind still offers the time.
+- **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
+- If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.
+- If the connection drops while you book, tap **Send again**: you are never booked twice.
+- Your appointment then appears in **Classes** like a class of one person; you cancel it there under the business's rules.
+
+### Roster
+
+**Audience:** Administrator · Owner
+
+The people booked into a class, who came and who did not: check them in as they arrive.
+
+**Steps**
+
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
+3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+
+**Good to know**
+
+- You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
+- The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
+
+### Privacy records
+
+**Audience:** Owner · Administrator with the permission
+
+A business may keep its privacy records: its **Retention policies**, how long it keeps what each covers and on what basis, and its **Data stores**, where it keeps personal data, for what purpose and under which policy. A privacy notice and a retention hold then name a policy instead of describing it in words. A business that keeps none writes its retention in words, as before. The **Privacy records** feature turns this on.
+
+**Steps**
+
+1. Open **Master data**, then **Retention policies**, and tap **Add a policy**. Fill in a name, the **Period in months** (empty when the basis sets the term, such as a contract's duration) and the **Legal basis or reason**, then save.
+2. Open **Data stores** and tap **Add a data store**. Fill in a name and the **Purpose of the processing**, pick its **Retention policy**, and save.
+3. Tap **Retire** on a record no longer in use; **Retired records** lists it, with **Bring back**.
+4. When you place a retention hold, pick the **Retention policy** it follows beside its reason.
+
+**Good to know**
+
+- A privacy notice that names a policy shows its period and basis from the record. A policy retired later stays on the notices, stores and holds that name it; a new one names an active policy only.
+- Two active records of one kind cannot share a name. A record is never deleted, only retired.
+- A period is a whole number of months from 1 to 1200.
+
+### Units of measure
+
+**Audience:** Owner · Administrator with the permission
+
+Your items, quotes and invoices are measured in units, and some units convert into others: 1 km is 1000 m. Every business starts with the usual ones (piece, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); you add your own, such as a cable drum of 50 m.
+
+<!-- image: user-workspace-settings--units -->
+
+**Steps**
+
+1. In [Units of measure](app:/settings/units), reached from **Master data**, tap **New unit**.
+2. Fill in **Unit code** (it cannot change later), **Your name for the unit**, **It measures** and **One unit equals** in the base unit of what it measures: 1000 for a km counted in m, 0.001 for a mm.
+3. Optionally fill in **UN/ECE code (for e-invoices)**, which e-invoices carry (KMT for a km).
+4. Tap **Save**.
+
+**Good to know**
+
+- A built-in unit keeps its dimension and its factor; you can give it your own name.
+- A unit that is in use (an item counted in it, a stock movement, a quote or an invoice line) keeps its dimension and its factor for good: a correction is a new unit. A unit nobody uses can be archived (**Archive**) and shown again (**Show again**).
+- A conversion is exact: 2.5 km is 2500 m. Two kinds of unit never convert, and an answer that six decimals cannot hold is refused, never rounded.
+- Only the owner and the administrators allowed to change the workspace settings maintain the units.
+- The units are always here. The **Units of measure** feature under **Features** decides whether quotes and invoices offer your own units and whether the pickers of an item offer every unit; while it is off they offer the usual units only.
+
+**See also:** [Paper of the documents](help:user.workspace.settings.paper)
+
+### Devices
+
+**Audience:** Owner · Administrator with the permission
+
+A till board is the small screen at the counter that takes payments. You connect it to your business from **Devices**: the app reads the board's QR code, shows which board it is, and gives you the code that connects it to one till. The board then waits until you approve it.
+
+**Steps**
+
+1. Turn on **Till boards** under **Features** (it needs **Till sessions and day close** and is off until you ask for it).
+2. On the board, hold the **BOOT** button for 3 seconds: it shows its QR code and its code, such as 3DNGP-UN9CG. A board not yet set up shows them by itself.
+3. In [Devices](app:/settings/devices), hold the QR code in front of the camera. Compare the board and its **Fingerprint** with the board's screen.
+4. Choose the **Till** the board serves and tap **Get a connection code**. The code is valid once, for this board only, for the minutes your settings give (5 by default).
+5. When the board has used the code, it appears in the list as **Waiting for your approval**. Tap **Approve**, check that the board's screen shows the fingerprint the app names, and confirm: the board is **Connected**.
+
+**Good to know**
+
+- Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
+- **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
+- Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
+- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, there, press **Connect through this device** under **Boards on this device**; then connect it with its QR code as any board, while that computer stays on.
+- A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
+- A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
+- **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
+- A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
+- **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
+- **Price tag**. On a connected board's card, **What it is for** makes it a **Till** or a **Price tag**. A price tag shows one item, chosen under **Item shown** among the items the business sells: its name and its price, read again every minute. It sells nothing and asks for no cashier. A board that keeps a payment stays a till until that payment is settled. An item no longer sold leaves the tag empty; when the board cannot reach the server, it keeps the last price and says since when.
+- **Seat display**. **What it is for** can also make a connected board a **Seat display** of one place on your plan, chosen under **Place shown**: a seat, a desk, a room or a level. The board shows the place's name, **Free** or **Taken** with the booking's time, and the next booking of the day; a booking of the desk, room or level that holds the place counts too. It never shows who booked. It shows the place's code: whoever scans it with the Deskilo app checks in or books there, as themselves. When the board cannot reach the server, it keeps what it last showed and says for how long; it never shows **Free** for a place it could not read.
+- **Kiosk**. **What it is for** can make a connected board the **Kiosk** of one level, chosen under **Level shown**: a wall screen at the entrance that shows each place of that level (the rooms and desks booked as a whole, then the seats) **Free** or **Taken** with the booking's time, and the next booking of the day. It never shows who booked. A tap on a place opens its code: whoever scans it with the Deskilo app checks in or books there, as themselves; the card closes by itself after a minute. A level with more places than the board shows says so. When the board cannot reach the server, it keeps what it last showed and says for how long; it never shows **Free** for a place it could not read. A board set up to follow the app (the 10.1 in board) changes between **Till** and **Kiosk** from here, without a new installation.
+- **A board without a touchscreen** (the small board) connects itself. Set up for its network once, it shows its QR code by itself: scan it, choose the till and tap **Connect**. Within a few seconds it appears as **Waiting for your approval**: approve it, then choose under **What it is for** whether it is a **Price tag** or a **Seat display**, and the board shows it. Its QR code changes each time it is shown and every few minutes while it is: only the QR code on its screen now connects it.
+- A board that keeps a payment it could not prove says so on its card: the amount, the receipt and since when. **Remove** still removes it, once you confirm after reading which receipt to check at the till; a code that would connect it to another till waits until that payment is settled.
+- Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
+- A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
+
+### Install on a board
+
+**Audience:** Owner · Administrator with the permission
+
+A new board, or one to start again, is installed from the computer it is plugged into: the app writes the firmware and the board's settings over the USB cable, with no other program.
+
+**Steps**
+
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](app:/settings/devices).
+2. Tap **Install on a board** beside its port.
+3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
+4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.
+5. Type up to three Wi-Fi networks and their passwords, in the order the board tries them.
+6. Tap **Install**. The app shows each step: the board in its download mode, the package checked, the writing, the restart.
+
+**Good to know**
+
+- The board will reach the installation this app is signed in to, with its public key: nothing else is typed.
+- A package built for another board model or chip is refused before anything is written. So is an image that is not what the package says.
+- Each image is read back by the board after it is written. When one does not read back, the board is not restarted on it: try again.
+- What the board held is replaced, its Wi-Fi networks included. Then connect it with its QR code, as above.
+
 ### Organisation
 
 **Audience:** Owner
@@ -3504,6 +4907,28 @@ Your business has sites abroad, in another country or another currency. Each of 
 - Only an owner of the business and of the head may change the organisation.
 
 **See also:** [Country](help:user.workspace.settings.country)
+
+### My businesses
+
+**Audience:** Owner · Administrator
+
+You run two businesses or more and want to see at a glance where each stands today. The app opens on **My businesses**.
+
+**Steps**
+
+1. Open the app: a person who runs two businesses or more lands on **My businesses**, one card per business.
+2. Each card shows today's bookings (and sessions), the decisions waiting for you, and the invoices still to collect, with those overdue and their amount in that business's own currency.
+3. Tap a card to open that business; tap the decisions to open them, or the overdue line to open its invoices.
+
+**Good to know**
+
+- Amounts in different currencies are never added up. Businesses that share a currency get a total of their own, and it says when one of them gave no figure.
+- A business whose figures you may not read says so, and one that did not answer keeps its **Try again**. The other cards are shown all the same.
+- Today is each business's own day, in its time zone.
+- Switch on **Open on the last business I used** to open in the business you last used, as before. This choice is kept on this device.
+- A person with one business keeps opening in it. The owner can switch the page off with the **Summary of my businesses** feature.
+
+**See also:** [Organisation](help:user.workspace.settings.organisation)
 
 ### Letterhead address
 
@@ -3609,7 +5034,8 @@ You want the app to use your words: another name for a seat, for a status on the
 
 - The product's word stays shown beneath yours, so you see what you replace.
 - **Reset** removes your word instead of copying the product's. The term then follows the product when its wording changes.
-- Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**.
+- Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**, and **Sessions** while your business gives sessions.
+- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word. Under each word, **Word of your kind of business** marks your kind's word and **Product default** the product's.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 
@@ -3705,6 +5131,8 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 You want people outside your space to find it and see what it offers.
 
+Choose **Facilities** and **Accessibility** only for facts you can confirm. Leaving a choice unchecked publishes no information about that fact; it does not mean the business is inaccessible. **Opening hours** follow the configured weekdays, working hours and timezone for a business with bookable places. Use **Edit availability** to change them. Until those hours are configured, the page says **Not published**. A business without bookable places can write a regular-hours note in its own timezone. These are regular hours, not a promise of live availability or a list of closures. Saving another field keeps these facts; clearing a choice removes it from the published list.
+
 ![](assets/help/images/user-workspace-settings-public-page.en.b8fa17aa9.jpg)
 
 **Steps**
@@ -3727,6 +5155,8 @@ You want people outside your space to find it and see what it offers.
 **Audience:** Owner · Co-owner
 
 You want to decide which permissions each role holds. **Roles** shows one card per role with a tick for every permission it holds.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
 ![](assets/help/images/user-roles-matrix.en.b8fa17aa9.jpg)
 
@@ -3835,7 +5265,7 @@ You want members to check in by tapping a card, with no phone.
 - The badge manager also lets you issue a **New badge**, **Revoke** one, and **Save as PDF** for printing. A revoked badge can be deleted for good.
 - **Signs me in** is off by default: a badge that checks you in does not log you in until the member chooses to.
 - Each member can also make their own badge in their personal settings.
-- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working. The setup questionnaire records the chosen ceiling as an answer to enter in the app.
+- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working.
 - When you manage a member’s badges, a notice asks for a PIN refresh if its recorded length is below the current minimum or its length is unknown because it was set before length tracking. Older PINs keep working until their owner changes them; the badge manager never reveals the PIN or its hash.
 
 **See also:** [A wall tablet for check-in](help:user.kiosk.mode)
@@ -4175,6 +5605,7 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
+- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
 
@@ -4393,9 +5824,9 @@ You want to price your plans: what a month costs for each share of the days, and
 **Steps**
 
 1. Open [Billing](app:/billing) from the menu.
-2. Under **Fee bands**, set **To %**, **Monthly fee** and **Overage** on each row.
-3. Tap **Add band** to split the last band, or the minus icon to remove one.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved as soon as you pick it.
+2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
+3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
+4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -4429,14 +5860,14 @@ You want to choose which percentages you offer when you give someone a plan.
 **Steps**
 
 1. In [Billing](app:/billing), find **Subscription levels**.
-2. Tap a preset (25%, 50%, 75%, 100%) to switch it on or off.
-3. To add your own, type a number in **Level (1–100)** and tap **Add level**.
+2. The table lists the suggested levels (25%, 50%, 75%, 100%) and your own. Tap a suggested level to offer it or not, then tap **Apply**.
+3. To add your own, tap **Add level**, type a number in **Level (1–100)** and tap **Add level** again.
 4. Tap **Save**.
 
 **Good to know**
 
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
-- Remove a level you added with the cross on its chip.
+- To remove a level you added, open it and tap **Remove level**.
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands)
 
@@ -4458,7 +5889,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Steps**
 
-1. In [Billing](app:/billing), find **Day packages**. Each row shows the days, the price and a switch.
+1. In [Billing](app:/billing), find **Day packages**. The table shows each package's days, price and VAT rate, and a switch. Tap a package to correct it beside the table.
 2. Switch a package off to stop selling it, or on to sell it again.
 3. To create a package, follow [New package](help:user.money.billing.package-new).
 
@@ -4479,14 +5910,14 @@ You want to add a block of days to your price list.
 
 **Steps**
 
-1. In [Billing](app:/billing), under **New package**, type the name, the days and the price.
+1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
 2. Choose its **VAT rate**.
-3. Tap **Add package**.
+3. Tap **Add package** to add it.
 
 **Good to know**
 
 - The package is for sale as soon as it appears, switched on.
-- Where the carnets feature is on, a **Carnets** editor sits below.
+- Where the carnets feature is on, a **Carnets** table sits below. Tap a carnet to correct it, or add one in the same way.
 
 **See also:** [Day packages](help:user.money.billing.packages)
 
@@ -4543,6 +5974,8 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 - A service is never deleted, only deactivated, because invoices refer to it.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page.
+- **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
+- **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
 **See also:** [Accessories](help:user.money.accessories) · [The member page](help:user.members.page)
 
@@ -4561,6 +5994,14 @@ Where the VAT on this service is due. **Connected with the premises**, the defau
 #### Active
 
 When editing a service, the **Active** switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes **Inactive**.
+
+#### Offered as a session
+
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+
+#### Promotion
+
+With the **Promotional prices** feature on, a service or an item may carry a **Promotional price**, with a **First day** and a **Last day**, both optional: an empty one is no limit on that side. While your business's own date is within them, the till charges the promotional price, a quote or an invoice line picked from the catalogue takes it, and a price tag shows it with the regular price above it, struck through. A discount at the till is taken off the promotional price. The promotional price is above zero and below the regular price, and the last day is on or after the first; a regular price lowered below it is refused. A receipt or an invoice keeps the price it charged: a correction refunds that price, the promotion over or not. Empty the promotional price to end a promotion.
 
 ### Accessories
 
@@ -4750,11 +6191,13 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 1. Open [Workspace](app:/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](app:/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
-3. Tap **Save** at the bottom.
+3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 
 **Good to know**
 
-- The screen shows only the fields your VAT regime needs. Change the regime and the form follows.
+- The screen shows only the fields your VAT regime needs: the reason why no VAT is charged is asked only when you charge none. Change the regime and the form follows.
+- The late-payment penalty, the recovery indemnity and the early-payment discount are shown where your country's law asks for them on a business customer's invoice (France, for example).
+- A field your regime or country does not use stays visible while it holds a value, so nothing stored is ever hidden.
 - Invoices already issued keep the identity they were signed with. A change applies to the next ones.
 - Only owners can open this screen.
 
@@ -4814,12 +6257,16 @@ Your invoices state the legal form of your business and, where it applies, its s
 **Steps**
 
 1. In **Invoice mentions**, tap **Legal form & capital**.
-2. Type the line as it should print, for example "SARL au capital de 7 500 €" (an association might write "Association loi 1901").
-3. Tap **Save**.
+2. Under **Legal form**, pick your business's form from your country's list, for example SARL or GmbH.
+3. If the form has a share capital, enter it under **Share capital**. The line below shows the mention as invoices print it, in your invoice language, for example "SARL au capital de 7 500 €" on French invoices.
+4. Tap **Save**.
 
 **Good to know**
 
-- The text is printed as you type it, up to 300 characters. Check the exact wording required for your legal form with your accountant.
+- If your form is not in the list, pick **Other: keep my own text** and type the line as it should print, up to 300 characters (an association might write "Association loi 1901").
+- In a country without a list, you type the line yourself.
+- If you typed the line before the list existed and it reads as a form from the list, the screen offers that entry; tap **Use it** to take it, or keep your text.
+- Check the exact wording required for your legal form with your accountant.
 
 **See also:** [Trade register](help:user.money.legal.registration)
 
@@ -5221,7 +6668,7 @@ A group says what kind of rate this is, so the invoice puts it in the right cate
 
 1. Open [VAT](app:/vat).
 2. On each rate, when the **VAT groups** feature is on, choose a **Group**: **Standard**, **Intermediate**, **Reduced**, **Super-reduced**, **Zero rate**, **Exempt**, **Not subject**, **Deposit (outside VAT)** or **Excise-bearing**.
-3. For an exempt or not-subject group, fill the **Exemption reason** that appears.
+3. For an exempt or not-subject group, pick the **Exemption reason** that appears: the article of the EU VAT Directive that exempts it, or **Not subject to VAT**. The invoice prints its legal wording in the language of your documents; a reason written before the list stays shown until you pick one.
 4. Tap **Save**.
 
 **Good to know**
@@ -5265,8 +6712,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 1. Open [VAT](app:/vat) and make sure the rate is saved.
 2. Tap the **Change by law** button on the rate.
-3. Type **New rate %** and the **Effective date (YYYY-MM-DD)**.
-4. Tap **Save** in the dialog, then **Save** on the screen.
+3. Type **New rate %** and the **Effective date**, typed as you write dates or picked from the calendar. A day that is not after the current rate's start is said under the field; nothing you typed is lost.
+4. Tap **Save** in the panel (a sheet on a phone), then **Save** on the screen.
 
 **Good to know**
 
@@ -5279,7 +6726,7 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 **Audience:** Owner
 
-You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant.
+You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
 ![](assets/help/images/user-money-vat-declaration.en.b8fa17aa9.jpg)
 
@@ -5588,7 +7035,9 @@ Your members read their documents in their own language.
 
 You open Invoicing and see what you are owed, what to do next and every customer's invoices.
 
-![](assets/help/images/user-invoicing-hub.en.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
+
+*To do*
 
 **Steps**
 
@@ -5613,7 +7062,9 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 The month just ended has customers still to invoice, and you issue them in one go.
 
-<!-- image: user-invoicing-month -->
+![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
+
+*Needs a fix*
 
 **Steps**
 
@@ -5657,13 +7108,40 @@ You invoice a member for a month.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
 
+### Group a project under a service category
+
+**Audience:** Owner · Billing administrator
+
+You file a customer project under one of your service categories, so projects and services are grouped the same way.
+
+**Steps**
+
+1. In **Sales & collections**, open [Projects](app:/money/projects) and tap **New project**.
+2. Pick the **Category** among your service categories, then the customer and the dates.
+3. Tap **Save**.
+
+**Good to know**
+
+- The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
+- A retired category is not offered for a new project.
+- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
+- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
+- If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
+- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
+- To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
+
+**See also:** [Issue an invoice](help:user.invoicing.new-invoice)
+
 ### Follow one invoice
 
 **Audience:** Owner · Billing administrator
 
 You open an invoice and see where it stands, what happened and the one thing to do now.
 
-![](assets/help/images/user-invoicing-open.en.b8fa17aa9.jpg)
+![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
+
+*What happened*
 
 **Steps**
 
@@ -5688,7 +7166,9 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 Reminders are shared by hand in your space, and some are due.
 
-<!-- image: user-invoicing-reminders -->
+![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
+
+*Reminders to share*
 
 **Steps**
 
@@ -5712,7 +7192,13 @@ Reminders are shared by hand in your space, and some are due.
 
 A payment arrived on the account and you say which invoices it pays.
 
-<!-- image: user-invoicing-payments -->
+![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
+
+*Payments to match*
+
+![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
+
+*Assign to invoices*
 
 **Steps**
 
@@ -5736,7 +7222,9 @@ A payment arrived on the account and you say which invoices it pays.
 
 The business owes a customer money back on a credit note, and you record that it was paid out.
 
-<!-- image: user-invoicing-refunds -->
+![](assets/help/images/user-invoicing-refunds--refund.en.b37e2c0fb.jpg)
+
+*The business owes this refund*
 
 **Steps**
 
@@ -5757,7 +7245,13 @@ The business owes a customer money back on a credit note, and you record that it
 
 You want everything about one customer: what they owe, their invoices and a statement to send them.
 
-<!-- image: user-invoicing-customer -->
+![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
+
+*Owes*
+
+![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
+
+*Story*
 
 **Steps**
 
@@ -5897,7 +7391,7 @@ All invoices in one sortable list.
 
 1. Open [Invoice register](app:/invoice-register).
 2. Pick the **Year** or **All years**.
-3. Sort by **Date**, **Name** or **Amount**; the total is at the bottom.
+3. Sort by **Number**, **Date**, **Name** or **Amount**; the total is at the bottom.
 
 **Good to know**
 
@@ -5972,6 +7466,48 @@ You keep your VAT records in another accounting system, and you need to show how
 
 **See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Where the records are kept](help:user.invoicing.records-location)
 
+### Mapping your records to the accounting system
+
+**Audience:** Owner · Billing administrator
+
+You deliver documents to Pennylane or Business Central, and the other system needs to know which of its accounts, tax codes and customers stands for each of your records.
+
+**Steps**
+
+1. Open [Accounting & VAT](app:/money/accounting), tap **Accounting systems**, then the mappings of the connection.
+2. Tap **Add a mapping** and choose **What is mapped**: an account, a tax code, a customer or an item.
+3. Pick the record from your own books: the **Role in the books** of your chart of accounts, the **VAT rate**, or the **Member, site or supplier**.
+4. Give the **Code in the system** (or its identifier) the other system uses, then save.
+
+**Good to know**
+
+- You never type a key. The app derives it from the record you picked, so a renamed record keeps its mapping.
+- A VAT rate keeps its mapping when its percentage changes; a document is delivered with the code of the rate in force on its date.
+- A role is offered only if your chart of accounts has an account behind it.
+- A mapping whose record was switched off, deleted or never matched is listed with **Retired — map it again**, **No longer there — map it again** or **Not linked to a record — pick one**. It is still read when documents are delivered; open it and pick a record to map it again.
+
+**See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
+
+### The chart of accounts
+
+**Audience:** Owner · Billing administrator
+
+You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+
+**Steps**
+
+1. Open [Chart of accounts](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
+2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
+3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
+4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+
+**Good to know**
+
+- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
+- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
+- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+
 ### Where the records are kept
 
 **Audience:** Owner · Billing administrator · Operator
@@ -6026,6 +7562,8 @@ You look at how the workspace performs.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
+**Analyses shown** chooses which analyses the page shows and in what order: tick the ones you want and drag the handle of a row to move it (the arrows beside it do the same from the keyboard). Your choice is remembered for you in this workspace, on any device, and opens again next time; an address that names analyses, or a view you open, wins for that visit. **Back to the standard** clears it.
+
 **Good to know**
 
 - You only see analyses you are allowed to read.
@@ -6065,8 +7603,8 @@ The things around the everyday work: the test side of a space and the real one, 
 
 In this chapter:
 - [A space has two sides](help:user.advanced.environments) · [Enter a side](help:user.advanced.enter-environment) · [A test space](help:user.advanced.test-space) · [Who may deploy](help:user.advanced.deploy-permissions) · [Deploy between the sides](help:user.advanced.deploy) · [Workspace status and the year archive](help:user.advanced.status-archive)
-- [Your own server](help:user.advanced.own-server)
-- [Assistants](help:user.advanced.assistants) · [Connect an assistant](help:user.advanced.assistants-connect) · [Approvals](help:user.advanced.assistants-approve) · [What assistants may do](help:user.advanced.assistants-policy)
+- [Your own server](help:user.advanced.own-server) · [When an installation requires a newer app](help:user.advanced.app-floor) · [Release a new version](help:user.advanced.releases)
+- [Assistants](help:user.advanced.assistants) · [Connect an assistant](help:user.advanced.assistants-connect) · [Approvals](help:user.advanced.assistants-approve) · [What assistants may do](help:user.advanced.assistants-policy) · [Error reports](help:user.advanced.error-reports)
 - [The task recorder](help:user.advanced.recorder) · [Record a task](help:user.advanced.recorder-record) · [Review a recording](help:user.advanced.recorder-review) · [Make a guide](help:user.advanced.guide-make) · [Follow a guide](help:user.advanced.guide-play) · [The circle menu](help:user.advanced.guide-circle) · [Edit a guide](help:user.advanced.guide-edit) · [Privacy of recordings](help:user.advanced.recorder-privacy)
 - [The demo workspace](help:user.advanced.demo) · [Filming mode](help:user.advanced.filming)
 - [Platforms](help:user.advanced.platforms) · [Support details](help:user.advanced.support) · [When something does not work](help:user.advanced.troubleshooting)
@@ -6220,6 +7758,75 @@ You want your community's data on a server you control, or you belong to an orga
 
 **See also:** [Your own server](help:user.backend.server)
 
+### When an installation requires a newer app
+
+**Audience:** Operator · Owner
+
+An installation can say that only a newer app may be used with it. You want to know when that is justified and what your testers and members will see.
+
+**Steps**
+
+1. Raise the floor only when an old app would be wrong, not merely incomplete: a security fix, or a change in what stored data means. Missing features are not a reason.
+2. Raise it in a change of its own, and only after the newer app has been available to every tester and member for the support period. Testers on the reference installation are blocked the moment the floor is raised.
+3. Tell people first which app to install, and where: the store they installed from, the releases page, or reloading the web app.
+4. Afterwards, open the app on an older device and check that **This app needs an update** appears.
+
+**Good to know**
+
+- An app below the floor sees one screen, **This app needs an update**, with how to update on its platform, **Check again**, **Server settings** and **Sign out**. Help, privacy and the demo stay open.
+- The floor belongs to one installation: the same app keeps working on every other installation the person uses. When only the installation of one business refuses the app, only that business shows the screen, which then also offers **Back to Me**; your other businesses stay open.
+- If the floor cannot be read, the app is not blocked. A refusal that was already read stays until a newer answer lifts it, and the app asks again when you return to it.
+- The floor is a courtesy to apps that know it, not a lock: money and permission rules are decided by the server whatever the app.
+
+**See also:** [Run your own server](help:user.advanced.own-server) · [Platforms](help:user.advanced.platforms)
+
+### Release a new version: the server first
+
+**Audience:** Operator
+
+You run an installation and a new version of the app is coming. The server is always updated before the app, and an older app is never shut out without warning.
+
+**Steps**
+
+1. Update the server first: apply its new migrations, then its functions. Nothing changes for members: an app already installed keeps working, because the server only adds.
+2. Publish the app. Before any upload, the release train reads the installation it ships to and stops, naming the missing migrations, when the installation is behind, refuses the new app or cannot be read. Once the app is out, the server's version reads *Up to date* in it, and an older app reads *The server is newer than this app — update the app when you can*.
+3. Record the day the new app is available on each channel: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability** → **Add a receipt**, one receipt per channel, with its evidence. The channels counted are the ones promised under **Platform settings (defaults)** → **App versions**.
+4. Read the earliest raise in **App availability**: the day the app became available on the last promised channel, plus the **Support window for older apps**. Until every promised channel has a receipt, the number shows *Not yet due* with the channels still missing.
+5. From that day, raise the oldest app the installation accepts, in a migration of its own that first calls `public.app_floor_raise_check(<number>)`. Before that day, or while a promised channel has no receipt, the migration is refused (DKY01) and nothing of it is applied. An app below the new floor shows **This app needs an update** with how to update on its platform; nothing the member entered is lost.
+
+**Good to know**
+
+- An app newer than its server reads *Needs an update: this app needs schema …*. That is the case the server-first order prevents.
+- To undo a raise, lower the oldest accepted app again, or remove it, in a new migration: a blocked app works again the next time it starts or comes back to the foreground.
+- The release train only reads the installation: it applies no migration and does not change who may publish.
+- Never raise the oldest accepted app in the migration that first needs the new app: testers on that installation would be blocked the moment it is applied.
+
+**See also:** [Run your own server](help:user.advanced.own-server) · [App availability](help:user.advanced.app-availability)
+
+### App availability
+
+**Audience:** Operator
+
+You run the installation and record since when each app is available on each channel you promise it on. The day the oldest app accepted may be raised is counted from these receipts.
+
+<!-- image: user-advanced-app-availability -->
+
+**Steps**
+
+1. Open [Profiles](app:/profiles) → **Every workspace (platform owner)** → **App availability**. The top names the promised channels and the support window.
+2. When an app is available on a channel, tap **Add a receipt** and enter its **Compatibility number**, the **Channel**, **Available since** (today at the latest, counted in UTC) and the **Evidence**: a store listing, a release page or a served commit.
+3. Under each compatibility number, newest first, read its receipts and either *Earliest floor raise* with its date, or *Not yet due* with the promised channels that have no receipt of that number or a newer one.
+4. To put a receipt right, tap **Correct** on it: the same form, with its number and channel, records a new receipt that names the one it corrects.
+
+**Good to know**
+
+- Only the platform owner reads and records the receipts.
+- The earliest raise is the day an app of that number or a newer one became available on the last promised channel, plus the support window.
+- A receipt is never changed or deleted. Of the receipts of one number and channel the latest day counts, so a correction never brings the raise forward.
+- The promised channels are the **App versions** settings under **Platform settings (defaults)**. With none promised, no day is computed and a floor-raising migration is always refused.
+
+**See also:** [Release a new version: the server first](help:user.advanced.releases)
+
 ### Assistants: what they are
 
 **Audience:** Everyone
@@ -6260,6 +7867,7 @@ You want your assistant to work with your own bookings and account.
 - Connecting needs the **MCP interface** feature in the workspace. If it is off, the screen sends you to Assistants.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
+- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
@@ -6282,6 +7890,7 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Approval expires; the screen tells you the days left and you ask again.
 - A confirmed request still follows the workspace's validation rules.
 - With no other database administrator, the operator approves access, with a reason, for up to 30 days.
+- Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](help:user.advanced.assistants-policy)
 
@@ -6308,6 +7917,49 @@ You decide which services a workspace offers to assistants.
 - It is for people who hold the integrations permission; owners always do.
 
 **See also:** [A feature switch](help:user.features.switch)
+
+### Error reports
+
+**Audience:** Operator
+
+You run the installation and want to see what went wrong in the apps signed in to it.
+
+<!-- image: user-advanced-error-reports -->
+
+**Steps**
+
+1. Open [Installation: assistants](app:/installation/assistants).
+2. Tap **Error reports**. The newest reports come first.
+3. Tap a report to read its stack, redacted by the app. **Older reports** reads the next ones.
+
+**Good to know**
+
+- A report says where in the app and what kind of error, its code, the app version, the platform and the time. It never carries what a person typed, an e-mail address, a name or a key.
+- Only the installation's operator reads them; the businesses on the installation never see them.
+- In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
+
+**See also:** [Send error reports](help:user.privacy.error-reports)
+
+### Diagnostics
+
+**Audience:** Operator
+
+You run the installation and want to see, in one place, what went wrong in the apps and where each form's time goes.
+
+**Steps**
+
+1. Open **Places**. As the installation's operator you see **Diagnostics** beside **Create a business**.
+2. **Errors** lists the error reports, the newest first, as under Error reports.
+3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
+4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
+
+**Good to know**
+
+- Timings arrive only from the businesses that turned on **Form timings**, and only from the people whose Privacy switch allows error reports.
+- A timing names the form by its address pattern and what it waited for by its name, never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them.
+- In the settings, **Form timings per person and hour**, **Shortest form timing kept**, **Keep form timings** and **Form timings in one sending** set how many arrive and for how long.
+
+**See also:** [Error reports](help:user.advanced.error-reports)
 
 ### The task recorder and guided tours
 
@@ -6495,8 +8147,8 @@ You want to look around before you commit. The demo is an invented space, open t
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the short note, then tap **Start exploring**.
-3. Use **View as** to see the same space as **The owner**, **An administrator** or **A member**.
-4. Tap **Reset the demo** to bring it back as it started, or **Leave the demo**.
+3. Tap **View as** in the strip at the top: the four viewpoints unfold, **The owner**, **An administrator**, **A member** and **The kiosk tablet**, the current one marked. Pick one to see the same space through it.
+4. Tap **Reset the demo** and confirm to bring it back as it started (what you did there is lost), or tap **Leave the demo**.
 
 **Good to know**
 
@@ -6673,7 +8325,7 @@ You are stuck on one field or one screen.
 
 # Setup Guide
 
-**DesKilo — build your space, step by step.** For the person who is about to create a coworking space, an association's room or a shared office, and wants to know what is possible, what is necessary and in which order.
+**DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order.
 
 ## How to use this guide
 
@@ -6685,8 +8337,8 @@ This guide explains the *why*, the *order* and the *consequences* of setting a s
 
 | Level | What you do | How long |
 |---|---|---|
-| **Open** | A place, opening times, the people who approve, an invitation. At the end members can book. | about 20 minutes |
-| **Run** | Roles, tariffs, payments, notifications. At the end the space can live from day to day. | an afternoon, spread over days |
+| **Open** | Choose the business kind, essential processes, roles and sites or resources where needed. Test the first relevant workflow. | about 20 minutes |
+| **Run** | Roles, tariffs, payments, notifications and relevant purchasing, inventory, sales or service processes. | an afternoon, spread over days |
 | **Grow** | Invoicing and tax, reports, a kiosk at the door, analytics, assistants. Only when you need them. | when the time comes |
 
 Only **Open** is required to start. Stop after any level: nothing forces you on.
@@ -6695,6 +8347,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 | You want… | Start here |
 |---|---|
+| To know which steps your kind of business gets, with or without places | [What kind of business is it?](help:setup.kind.overview) |
 | To know what DesKilo can do and what to prepare | [Before you start](help:setup.before.overview) |
 | A place members can book, today | [Build the place](help:setup.place.overview) |
 | To say who may do what, and who approves | [The role matrix](help:user.roles.matrix) |
@@ -6706,9 +8359,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 *Two companions*
 
-- **The setup wizard page** (`setup.html`) lets you prepare everything in your browser before you touch the app: answers are saved in the browser, nothing is sent anywhere, and you can export a file the app reads. It is the best place to think with your accountant. See [Prepare a space with the setup questionnaire](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.en.b8fa17aa9.jpg)
+- **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](help:user.start.questionnaire).
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](help:user.advanced.demo).
 
@@ -6717,6 +8368,107 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 - Every section names its audience in the second line, so you can skip what is not yours.
 - A block that starts with **Careful** marks a decision that becomes hard to undo, and says when.
 - This guide never certifies anything legal or fiscal: it says what the app does and what to confirm with an accountant.
+
+## Start with the kind of business
+
+The first question of the setup is not about floors or tariffs: it is **What kind of business is it?** The answer decides which steps you meet. A coworking space, an association's room or a shared office has places to book and goes through every step. A practice, a studio, a salon, a freelancer or another service business has no places and does not meet the steps about them. This chapter shows the question, what a business without places does not get, and one example from the kind step to the first invoice.
+
+In this chapter:
+- [What kind of business is it?](help:setup.kind.choose)
+- [What a business without places does not get](help:setup.kind.without-places)
+- [A worked example: a practice without places](help:setup.kind.example)
+
+### What kind of business is it?
+
+**Audience:** Owner · Co-owner
+
+You want the app to match your business before you set anything up. The first step of the in-app guide, **Name, country and time zone**, opens with this question.
+
+<!-- image: setup-kind-choose -->
+
+*The kinds*
+
+| Kind | What it is |
+|---|---|
+| **Coworking space** | Members book seats, desks and rooms on a floor plan. |
+| **Studio** | Classes and courses: yoga, dance, music, art. |
+| **Practice** | Appointments: massage, therapy, coaching, consulting. |
+| **Salon** | Beauty, hair, nails, tattoo. |
+| **Freelancer** | One person selling and invoicing their own services: customers, quotes and invoices, no premises. |
+| **Shop** | Goods bought, kept in stock and sold: an épicerie, a bakery, a butcher, a florist or a corner shop. |
+| **Service business** | Any other business that sells its services. |
+
+**Steps**
+
+1. Open [Workspace](app:/workspace-settings), or take the first step of the setup guide.
+2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
+3. Read what it **Switches on** and **Switches off**, then tap **Save**. **Show all** lists every feature.
+
+**Good to know**
+
+- Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
+- **Coworking space** proposes nothing: the space keeps everything as it was.
+- A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
+- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
+
+**See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
+
+### What a business without places does not get
+
+**Audience:** Owner · Co-owner
+
+You run a practice, a studio, a salon, a freelancer's business or another service business, and want to know which steps are not for you. A kind without places switches off everything about places: seats, floor plan, kiosk, rooms.
+
+*Steps a business without places is not offered*
+
+| Step | Why it is not there |
+|---|---|
+| **Places on the plan** | There are no rooms, desks or seats to draw. |
+| **Prices and plans** | They price presence in a place, so they need the places as well as billing. |
+| **Booking limits** | They bound how far ahead, how long and how many places at once members book. |
+| **Kiosk and badges** | A tablet at the door and member badges belong to a place. |
+| **A first booking** | There is no place to book. |
+| **A class room shared with coworking** | It makes a class room one of the places, so it needs them. |
+| **Spaces rented out** | What is rented is an office or a level of the plan. |
+
+*Steps that are not about places stay, for instance*
+
+- **Name, country and time zone**, **Opening hours** and **What members may do**.
+- **Invite members**, **Services**, **How members pay** and **Online payments**.
+- The invoicing steps: **Legal identity**, **VAT**, **Invoice numbering**, **Invoice look**, **E-invoicing**, **Accounting** and **Payment reminders**.
+
+**Good to know**
+
+- The steps come back when the business is of a kind that has places, or when places are switched on again. Nothing is deleted: the floor plan and the bookings are back with them.
+- The rest of this guide is written around *Atelier du Marché*, which has places. Where a section is about the floor plan, seats, the kiosk or booking rules, a business without places skips it.
+
+**See also:** [Check your space](help:setup.place.check) · [Switch features on and off](help:user.features.processes)
+
+### A worked example: a practice without places
+
+**Audience:** Owner · Co-owner
+
+You want to see a whole setup for a business without places, from the kind to the first invoice. The example is the practice of the demo workspace, *Lindner Beratung*, a consulting practice in Berlin. Its people and figures are invented; open it in [The demo workspace](help:user.advanced.demo) to follow along.
+
+**Steps**
+
+1. **What kind of business is it?** Choose **Practice**. The proposal switches places off and keeps invoicing, online payment, messages and the public page on. Tap **Save**.
+2. **Name, country and time zone.** Name it *Lindner Beratung*, country Germany, currency EUR, time zone Europe/Berlin (see [Country, currency, time zone and language](help:setup.place.where)).
+3. **Opening hours** and **What members may do.** The practice's clients are its members: set the days it is open and what a client may see of their own account. There is no **Places on the plan** step.
+4. **Services.** List what the practice sells, each with a name, a price and the VAT rate (see [A service](help:user.money.services.overview)). There is no **Prices and plans** step: a service has its own price.
+5. **Legal identity.** Choose the VAT regime **VAT-registered (charges VAT)**, enter the registration number and the address, Kastanienallee 12, 10435 Berlin (see [Your legal identity, and what to ask your accountant](help:setup.money.identity)).
+6. **VAT** and **Invoice numbering.** The practice charges German VAT of 19 % and keeps the invoice numbers the app proposes (see [VAT in outline](help:setup.money.vat)).
+7. **The first invoice.** Open [Invoicing](app:/invoices), tap **New**, pick the client and the month, then tap **Issue invoice** (see [Issue an invoice](help:user.invoicing.new-invoice)).
+
+**Good to know**
+
+- The demo practice shows the result: three years of monthly invoices for its own services, in euros with German VAT, and an empty floor plan.
+- Issuing invoices inside DesKilo works for France and Germany only today, and the practice is in Germany.
+- No step of this list waits for a place: the practice can invoice on its first day.
+
+**See also:** [Money and tax](help:setup.money.overview) · [Invoice by hand or automatically](help:setup.money.invoicing)
 
 ## Before you start
 
@@ -6863,7 +8615,7 @@ You want the facts at hand so that setting up takes minutes, not days. Gather th
 - You can open without the legal identity and the bank details; you need them before the first invoice.
 - Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.
 
-**See also:** [Prepare a space with the setup questionnaire](help:user.start.questionnaire)
+**See also:** [Answer the setup questions in the app](help:setup.features.profiles)
 
 ### Decisions that are hard to undo
 
@@ -7070,6 +8822,7 @@ In this chapter:
 - [Switching off deletes nothing](help:setup.features.off)
 - [Beta, Unreviewed and the question before you switch on](help:setup.features.maturity)
 - [Three starting points](help:setup.features.profiles)
+- [Additions beside the levels](help:setup.features.additions)
 - [The order to switch things on](help:setup.features.order)
 - [Switch a feature on safely](help:setup.features.safely)
 - [Avoid features that contradict each other](help:setup.features.consistency)
@@ -7238,11 +8991,24 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it. The offline questionnaire uses the same rule and blocks export while an answer is unresolved.
+To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
 The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.
+
+### Additions beside the levels
+
+**Audience:** Owner · Co-owner
+
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+
+- **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
+- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
+- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
+- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
+- **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
 ### A few shared places
 
@@ -7308,6 +9074,30 @@ Then add only what applies to you:
 - Switch these on one at a time and issue a test invoice in a test space first. See [The order to switch things on](help:setup.features.order).
 
 **See also:** [Money and invoicing](help:setup.money.overview) · [Start from a template or from nothing](help:setup.before.template)
+
+### Selling or storing goods
+
+**Audience:** Owner
+
+You sell goods or keep stock, and want to find where to put items, places, deliveries and moves. Everything starts with one switch, then a few more, in this order.
+
+| # | Do this | Where it is afterwards |
+|---|---|---|
+| 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock, Movements, Transfers and Items at once, Places and Stock settings under **Setup**. |
+| 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
+| 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
+| 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
+| 5 | Switch on **Taking goods out** for what leaves (sold, used, lost), **Lots and expiry** for goods with lots or a best-before date, and **Reorder points** to be told what is low. | **Stock → Movements** (take out), **Stock → Reorder** |
+
+Then receive a delivery, move goods to a shelf, and take one out: the Stock page shows each one at once.
+
+**Good to know**
+
+- A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
+- Switching a function off deletes nothing: what was recorded stays and can be read again.
+- Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](help:setup.features.off).
+
+**See also:** [The order to switch things on](help:setup.features.order) · [Features that need other features](help:setup.features.dependencies)
 
 ### The order to switch things on
 
@@ -7779,7 +9569,7 @@ You want to choose, act by act, whether a second person must agree. A validation
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
 | **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed | The amount does not count on anybody's statement. |
-| **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion** | The seat stays as it was. |
+| **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion**, a **Late check-in to a class** after its attendance closed | The seat stays as it was. |
 | **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix | The person keeps the access they have now. |
 
 Every domain starts with **Inherits default**: one validation by any administrator or owner. **Default policy** is the rule all the others inherit. A domain you open and save becomes **Customized**.
@@ -8058,7 +9848,7 @@ You choose where a member's money goes, and how much of the work DesKilo does fo
 
 **Steps**
 
-1. Start with the free route: fill the [payment instructions](help:user.money.payments.methods): your IBAN and bank details, and any of PayPal.me, Wero, Lydia or Wise you accept, plus a reference hint.
+1. Start with the free route: fill the [payment instructions](help:user.money.payments.methods): your IBAN and bank details, and any of PayPal.me, Wero, Lydia or Wise you accept, plus a reference hint. An IBAN, a BIC, a QR-IBAN or a bank code that is mistyped is refused under its field, with what is wrong, before anything is saved.
 2. Members see these details on an unpaid statement. When a payment reaches your account, you or a billing administrator [record it](help:user.money.payments.record).
 3. Only if you want members to pay inside the app, connect a provider in [Online payments](help:user.money.payments.provider): PayPal, Stripe or Mollie. It needs the **Online payments** feature and your own account at the provider.
 
@@ -8184,6 +9974,7 @@ You want to know what VAT will ask of you before you switch it on.
 - The server computes each return from your invoices, payments and tax points. File it yourself with the tax authority, then mark it filed with the receipt reference it gave you: the app transmits nothing.
 - Choose how often you file under **VAT return period** on the legal identity. A filed period is locked: what changes in it later is declared as a correction in the next return.
 - The declaration journal has its own number series.
+- On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
 
@@ -8207,12 +9998,13 @@ You want to know, before the first invoice, what you will not be able to change 
 
 **Steps**
 
-1. Open [Number sequences](app:/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments). The screen needs the **Number sequences** feature.
+1. Open [Number sequences](app:/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments, and, while the business makes them, quotations and sales orders). The screen needs the **Number sequences** feature.
 2. Show the result to your accountant before the first invoice.
 3. Choose the country, currency and time zone in [Workspace settings](help:user.workspace.settings.country) before anybody books.
 
 **Good to know**
 
+- A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
 
@@ -8910,8 +10702,8 @@ You want to see the finished product before you make decisions. The demo workspa
 **Steps**
 
 1. On the sign-in screen, tap **Explore the demo workspace**, then **Start exploring**. When you are already signed in, tap **Try it in the demo** on a setup step instead: you stay signed in and the demo opens at that step. See [The demo workspace](help:user.advanced.demo).
-2. Use **View as** to move between **The owner**, **An administrator** and **A member**. Do the three exercises of each person below.
-3. Tap **Reset the demo** when you want it back as it started.
+2. Use **View as** to move between **The owner**, **An administrator** and **A member**, and look once through **The kiosk tablet**, the wall tablet members check in at. Do the three exercises of each person below.
+3. Tap **Reset the demo** and confirm when you want it back as it started: what you did there is lost.
 4. If you opened the demo from your workspace, tap **Return to my workspace** when you finish: you come back to the same setup screen with the choices you had not applied yet. Changes made in the demo never reach your workspace.
 
 *As a member*
@@ -8927,7 +10719,7 @@ You want to see the finished product before you make decisions. The demo workspa
 | Exercise | Expected result |
 |---|---|
 | Open the members list and read one member's page. | You see their plan, their status and their account. |
-| Answer a pending expense request (for example the printer paper). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. Other requests may need the owner as well and stay open. |
+| Answer another member's pending request (for example Bruno's extra half-days). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. A request you made yourself, such as the printer paper, waits for the owner; others may need the owner as well and stay open. |
 | Open [Invoice register](app:/invoice-register) and read one invoice. | You see the lines, the status and an integrity mark. |
 
 *As the owner*
@@ -8936,7 +10728,8 @@ You want to see the finished product before you make decisions. The demo workspa
 |---|---|
 | Open [Features](app:/features) and read the cards of two processes. See [Features and processes](help:user.features.processes). | You see which capabilities are on, which are waiting for a prerequisite and why. |
 | Open [Roles](app:/roles) and compare **Administrator** with **Owner**. | The owner holds every permission, the administrator a part of them. |
-| Open the report editor and look at **Preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice as a member would receive it. |
+| Answer the administrator's expense request for the printer paper. See [Validation rules](help:user.validation.overview). | The request leaves your list, and the administrator sees it validated by you. |
+| Open the report editor and open **Quick preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice laid out by the template you are editing. |
 
 *You are done when*
 
@@ -9105,7 +10898,7 @@ You are stuck on one field or one decision.
 **Steps**
 
 1. Tap the **?** next to a field. The guide opens at that field.
-2. Open [Help](app:/help) and use **Contents** to jump. Tips on screens can be paged with **Next tip**.
+2. Open [Help](app:/help) and search it, or use **Contents** to jump. Tips on screens can be paged with **Next tip**.
 3. When it is the app that fails, open **Support details** and send the preview. See [Support details](help:user.advanced.support).
 4. For a decision about law or tax, ask your accountant. For your installation, ask its operator. For the way other owners did it, ask your community.
 
