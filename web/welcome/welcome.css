@@ -706,6 +706,8 @@ section[id] { scroll-margin-top: 84px; }
   max-width: 17.5em; margin: 0 auto; text-wrap: balance;
 }
 .say-me { color: var(--teal); white-space: nowrap; }
+/* A word, its picture and the comma after it stay on one line. */
+.nb { white-space: nowrap; }
 .ip {
   display: inline-block; position: relative; width: 1.75em; height: .96em; margin: 0 .06em; vertical-align: -.13em;
   border-radius: 999px; background: var(--tone); transform: rotate(-5deg); box-shadow: 0 .2em .45em -.2em rgba(11, 18, 32, .55);
