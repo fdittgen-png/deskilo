@@ -3,6 +3,7 @@
    so the folder can be copied to any static host as it is. */
 
 :root {
+  --forest: #153f39;
   --bg: #fcf9f2;
   --bg-2: #f1f3eb;
   --surface: #ffffff;
@@ -140,11 +141,7 @@ p { margin: 0; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; padding: 56px 0 40px; isolation: isolate; }
-@keyframes drift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(4vw, 3vw) scale(1.08); }
-  100% { transform: translate(-3vw, 5vw) scale(.96); }
-}
+
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 143, 88, .55); } 80%, 100% { box-shadow: 0 0 0 10px rgba(47, 143, 88, 0); } }
 .hero h1 { font-size: clamp(38px, 5.6vw, 68px); font-weight: 850; letter-spacing: -.045em; margin: 22px 0 20px; line-height: 1.02; }
 .grad {
@@ -351,16 +348,13 @@ p { margin: 0; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- final + footer ---------- */
-.final { padding: 30px 0 110px; }
-.final-in {
-  position: relative; overflow: hidden; text-align: center; padding: 72px 32px; border-radius: 36px; color: #fff;
-  background: radial-gradient(120% 140% at 0% 0%, #14b8a6 0%, #0f766e 40%, #0b3b37 100%);
-  box-shadow: var(--shadow-lg);
-}
-.final-in::before, .final-in::after { content: ""; position: absolute; border-radius: 50%; filter: blur(40px); opacity: .5; animation: drift 18s ease-in-out infinite alternate; }
-.final-in::before { width: 360px; height: 360px; right: -90px; top: -150px; background: #5eead4; opacity: .35; }
-.final-in::after { width: 280px; height: 280px; left: -80px; bottom: -150px; background: #f2b257; opacity: .3; animation-delay: -8s; }
-.final-in > * { position: relative; z-index: 1; }
+.final { background: var(--forest); color: #fcf9f2; text-align: center; }
+.final-in { padding: clamp(64px, 8vw, 104px) 32px; }
+.final .cta-row { gap: 0; margin: -7px; }
+.final .btn { border-radius: 9px; margin: 7px; }
+.final .btn-light { background: #fcf9f2; color: var(--forest); box-shadow: none; }
+.final .btn-outline-light { background: transparent; color: inherit; }
+.final .btn-outline-light:hover { background: rgba(255,255,255,.1); }
 .final h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 850; letter-spacing: -.04em; max-width: 18em; margin: 0 auto 16px; }
 .final p { opacity: .88; font-size: 18px; margin-bottom: 32px; }
 .foot { border-top: 1px solid var(--line); padding: 56px 0 28px; background: var(--bg-2); }
@@ -447,7 +441,7 @@ p { margin: 0; }
   .d6 { grid-template-columns: repeat(3, 1fr); }
   .seat { min-height: 50px; }
   .vcard, .tile { padding: 24px; }
-  .final-in { padding: 56px 20px; border-radius: 28px; }
+  .final-in { padding: 56px 20px; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
   .net-label { font-size: 11.5px; padding: 4px 8px; }
 }
@@ -934,7 +928,7 @@ html.still { scroll-behavior: auto; }
 .night .sec-head::before, .say-text::before, .final h2::before { color: #ffc696; }
 .sec-head.left::before, .try-copy::before { margin-left: 0; }
 .step h3, .x-body h3 { font-family: var(--paper-type); font-weight: 400; line-height: 1.16; }
-.say, .me-sec { margin: 0; border-radius: 0; background: #153f39; }
+.say, .me-sec { margin: 0; border-radius: 0; background: var(--forest); }
 .say { padding: 0 0 16px; }
 .say-text { font-size: clamp(27px,3.3vw,46px); line-height: 1.25; max-width: 21em; }
 .say-me { font-style: italic; }
