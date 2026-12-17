@@ -87,6 +87,18 @@ another. The seven tiles of the orbit take their tone from the three families an
 reserved place is the one exception: it is the colour the app gives it, and `try.sub` names it. The
 neighbourhood drawing of the first screen carries its colours as attributes, taken from the same families.
 
+## The countdown to the public beta
+
+The block under the buttons of the first screen (`#launch`) counts the days to
+the date in its `data-launch` attribute (`2027-03-29`). Nobody updates it:
+`welcome.js` reads the day from the server's clock (the `Date` header of a
+`HEAD` request to the page, which is why the page's policy says
+`connect-src 'self'`), counts in Paris time, falls back to the visitor's clock
+when the server cannot be asked, and re-counts every minute so a page left open
+over midnight moves on. From the date on it says the public beta is open. To
+move the date, change the attribute; to retire the block, remove it with its
+`launch.*` keys in all five languages.
+
 ## Changing the screenshots
 
 The screenshots are the user and setup guides' captures of the demo
