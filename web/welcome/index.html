@@ -120,12 +120,20 @@
     <!-- Countdown to the public beta: welcome.js counts the days from the server's date. -->
     <div class="launch" id="launch" data-launch="2027-03-29">
       <p class="launch-now"><span class="launch-dot" aria-hidden="true"></span><span id="launch-state" data-i18n="launch.now">Internal tests · sneak preview on the web</span></p>
-      <p class="launch-count"><b id="launch-n" hidden></b><span class="launch-label"><span id="launch-label">Public beta on 29 March 2027</span><small id="launch-date"></small></span></p>
       <p class="launch-note" data-i18n="launch.note">Early days, but you can already look at where the app stands today.</p>
     </div>
   </div>
 
   <div class="district">
+    <!-- The countdown hangs on a price tag at the drawing's top-left edge. -->
+    <div class="launch-tag">
+      <svg class="tag-shape" viewBox="0 0 360 128" aria-hidden="true" focusable="false">
+        <path class="tag-body" d="M16 0H250L318 46Q326 64 318 82L250 128H16Q0 128 0 112V16Q0 0 16 0Z"/>
+        <circle class="tag-hole" cx="288" cy="64" r="9"/>
+        <path class="tag-loop" d="M284 57C300 26 352 34 354 66C356 96 314 108 296 84"/>
+      </svg>
+      <p class="launch-count"><b id="launch-n" hidden></b><span class="launch-label"><span id="launch-label">Public beta on 29 March 2027</span><small id="launch-date"></small></span></p>
+    </div>
     <svg class="street" viewBox="0 0 540 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <pattern id="arches" width="54" height="82" patternUnits="userSpaceOnUse">
