@@ -990,3 +990,35 @@ html.still { scroll-behavior: auto; }
   .moment .ic { display: none; }
   .moment { max-width: 67%; }
 }
+
+/* Countdown to the public beta: the status, the days left, the date.
+   welcome.js fills in the number; the dot pulses unless the page is still. */
+.launch { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 30em; }
+.launch-now {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
+  color: var(--ink-2); font: 600 11px/1.5 var(--font); letter-spacing: .12em; text-transform: uppercase;
+}
+.launch-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--amber-fill); animation: launch-pulse 2.4s ease-out infinite; }
+@keyframes launch-pulse {
+  0% { box-shadow: 0 0 0 0 var(--amber-fill); }
+  70%, 100% { box-shadow: 0 0 0 9px transparent; }
+}
+.launch.is-open .launch-dot { background: var(--green-fill); animation: none; }
+.launch.is-open .launch-note { display: none; }
+.launch-count { display: flex; align-items: center; gap: 16px; margin: 0; }
+.launch-count b {
+  font: 400 clamp(46px,4.8vw,68px)/.9 var(--paper-type); letter-spacing: -.04em;
+  color: var(--red); font-variant-numeric: tabular-nums;
+}
+.launch-label { display: flex; flex-direction: column; gap: 3px; font: 400 clamp(19px,1.6vw,23px)/1.2 var(--paper-type); color: var(--ink); text-align: left; }
+.launch-label small { font: 500 13px/1.4 var(--font); color: var(--muted); letter-spacing: .01em; }
+.launch-label small:empty { display: none; }
+.launch-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (min-width: 801px) and (max-height: 700px) {
+  .launch { margin-top: 18px; padding-top: 12px; }
+  .launch-note { display: none; }
+}
+@media (max-width: 800px) {
+  .launch { margin: 22px auto 0; padding-top: 16px; }
+  .launch-now, .launch-count { justify-content: center; }
+}

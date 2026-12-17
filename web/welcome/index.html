@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <title>DesKilo — independent businesses, connected people</title>
 <meta name="description" content="Free, open-source app for coworking spaces, studios, practices, shops and associations. “Me” gives every person their own place across every business they belong to; an organisation runs its houses abroad, each in its own currency. On the shared server or on your own.">
 <meta name="theme-color" content="#fcf9f2" media="(prefers-color-scheme: light)">
@@ -116,6 +116,12 @@
     <div class="cta-row">
       <a class="btn btn-primary" href="https://fdittgen-png.github.io/deskilo/#/demo"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.demo">Try the demo</span></a>
       <a class="btn btn-ghost" href="#start"><span data-i18n="hero.start">Start your space</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <!-- Countdown to the public beta: welcome.js counts the days from the server's date. -->
+    <div class="launch" id="launch" data-launch="2027-03-29">
+      <p class="launch-now"><span class="launch-dot" aria-hidden="true"></span><span id="launch-state" data-i18n="launch.now">Internal tests · sneak preview on the web</span></p>
+      <p class="launch-count"><b id="launch-n" hidden></b><span class="launch-label"><span id="launch-label">Public beta on 29 March 2027</span><small id="launch-date"></small></span></p>
+      <p class="launch-note" data-i18n="launch.note">Early days, but you can already look at where the app stands today.</p>
     </div>
   </div>
 
@@ -683,7 +689,7 @@
     <div class="get">
       <a class="gcard g-main reveal" href="https://fdittgen-png.github.io/deskilo/">
         <svg class="ic"><use href="#i-globe"/></svg>
-        <span><b data-i18n="g1.t">Web app</b><small data-i18n="g1.p">Any browser, nothing to install</small></span>
+        <span><b data-i18n="g1.t">Web app</b><small data-i18n="g1.p">Sneak preview · any browser, nothing to install</small></span>
       </a>
       <a class="gcard reveal" href="https://play.google.com/apps/testing/de.deskilo.app">
         <svg class="ic"><use href="#i-android"/></svg>
@@ -691,7 +697,7 @@
       </a>
       <a class="gcard reveal" href="https://testflight.apple.com/join/RgFX9zBe">
         <svg class="ic"><use href="#i-apple"/></svg>
-        <span><b data-i18n="g3.t">iPhone &amp; iPad</b><small data-i18n="g3.p">Public beta on TestFlight</small></span>
+        <span><b data-i18n="g3.t">iPhone &amp; iPad</b><small data-i18n="g3.p">Internal tests on TestFlight</small></span>
       </a>
       <a class="gcard reveal" href="https://github.com/fdittgen-png/deskilo/releases">
         <svg class="ic"><use href="#i-desktop"/></svg>
