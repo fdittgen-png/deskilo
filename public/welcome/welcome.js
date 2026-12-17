@@ -78,6 +78,7 @@
     if (select) select.value = lang;
     renderPlanStatus();
     renderMotion();
+    renderLaunch();
     // The note beside Me repeats the tile at the front, in the new language.
     replaceOrbit();
   }
@@ -99,6 +100,71 @@
     });
   }
   function moving() { return !still && !document.hidden; }
+
+  // ---------- countdown to the public beta ----------
+  // Nobody updates this by hand. The day is taken from the server's clock
+  // (the Date header of a request to the page itself) and counted in Paris
+  // time, so a visitor whose computer is set wrong still sees the right
+  // number; the visitor's clock is only the fallback when the server cannot
+  // be asked (a file opened from disk). On and after the date the block
+  // says the public beta is open, again without anyone touching the page.
+  var clockOffset = 0; // server time minus this computer's time, in ms
+  var DAY = 86400000;
+  function dayNumber(when) {
+    // Calendar day in Paris, as a number of days since 1970-01-01.
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric' })
+        .formatToParts(when).forEach(function (p) { parts[p.type] = p.value; });
+      return Date.UTC(+parts.year, +parts.month - 1, +parts.day) / DAY;
+    } catch (e) {
+      return Date.UTC(when.getFullYear(), when.getMonth(), when.getDate()) / DAY;
+    }
+  }
+  function renderLaunch() {
+    var box = document.getElementById('launch');
+    if (!box) return;
+    var ymd = (box.getAttribute('data-launch') || '').split('-');
+    var target = Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2]);
+    if (isNaN(target)) return;
+    var left = target / DAY - dayNumber(new Date(Date.now() + clockOffset));
+    var dateText;
+    try {
+      dateText = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(target));
+    } catch (e) { dateText = ymd.join('-'); }
+    var n = document.getElementById('launch-n');
+    var label = document.getElementById('launch-label');
+    var date = document.getElementById('launch-date');
+    var state = document.getElementById('launch-state');
+    box.classList.toggle('is-open', left <= 0);
+    if (left > 0) {
+      n.hidden = false;
+      n.textContent = new Intl.NumberFormat(lang).format(left);
+      label.textContent = t(left === 1 ? 'launch.day' : 'launch.days');
+      date.textContent = dateText;
+    } else {
+      n.hidden = true;
+      label.textContent = t(left === 0 ? 'launch.today' : 'launch.open');
+      date.textContent = left === 0 ? '' : t('launch.date', { d: dateText });
+      state.textContent = t('launch.open');
+    }
+  }
+  function startLaunchClock() {
+    if (!document.getElementById('launch')) return;
+    renderLaunch();
+    if (window.fetch && /^https?:$/.test(window.location.protocol)) {
+      var asked = Date.now();
+      window.fetch(window.location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        var server = Date.parse(r.headers.get('Date') || '');
+        if (!isNaN(server)) {
+          clockOffset = server - (asked + Date.now()) / 2;
+          renderLaunch();
+        }
+      }).catch(function () { /* the visitor's clock stays the fallback */ });
+    }
+    // A page left open over midnight moves on to the next day by itself.
+    window.setInterval(renderLaunch, 60000);
+  }
 
   // ---------- theme ----------
   var savedTheme = store('deskilo.welcome.theme');
@@ -487,6 +553,7 @@
     examples();
     meParts();
     applyLanguage(pickLanguage());
+    startLaunchClock();
     reveals();
     nav();
     storyTelling();
