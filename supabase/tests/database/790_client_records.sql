@@ -7,7 +7,7 @@
 -- consent is versioned and withdrawn by a new version; a request id answers once. No table is read or written directly.
 -- Rolled back.
 begin;
-select plan(65);
+select plan(67);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041820' || lpad(n::text, 4, '0'))::uuid;
@@ -256,17 +256,18 @@ select alike(pg_temp.run_as(1, pg_temp.hold_sql(964, pg_temp.u(801), 'Again')), 
              'a second hold of the same reach is refused while the first is in place');
 select is((select count(*)::int from public.retention_holds where workspace_id = pg_temp.u(101)), 0,
           'nothing reaches the books'' holds');
-select ok(pg_temp.f(pg_temp.run_as(1, pg_temp.release_sql(965, (select id from public.client_record_holds
-                                                                 where record_id = pg_temp.u(801)))), 'id') is not null
-          and not public.client_record_held(pg_temp.u(101), pg_temp.u(801)),
-          'the administrator releases it, and the record is held no more');
+-- (each command is its own statement: a stable reader in the same statement still sees the rows from before it)
+select alike(pg_temp.run_as(1, pg_temp.release_sql(965, (select id from public.client_record_holds
+                                                          where record_id = pg_temp.u(801)))), '{%',
+             'the administrator releases it');
+select ok(not public.client_record_held(pg_temp.u(101), pg_temp.u(801)), 'and the record is held no more');
 select alike(pg_temp.run_as(1, pg_temp.release_sql(966, (select id from public.client_record_holds
                                                           where record_id = pg_temp.u(801)))), 'ERR DKX07%',
              'a hold is released once');
-select ok(pg_temp.f(pg_temp.run_as(1, pg_temp.hold_sql(967, null, 'An inspection')), 'id') is not null
-          and public.client_record_held(pg_temp.u(101), pg_temp.u(802))
-          and public.client_record_held(pg_temp.u(101), pg_temp.u(805)),
-          'a hold on every record of the business holds each of them');
+select alike(pg_temp.run_as(1, pg_temp.hold_sql(967, null, 'An inspection')), '{%',
+             'the administrator holds every record of the business');
+select ok(public.client_record_held(pg_temp.u(101), pg_temp.u(802)) and public.client_record_held(pg_temp.u(101), pg_temp.u(805)),
+          'which holds each of them');
 select is(pg_temp.listed_held(1, 801), 'true', 'and the administrator''s list says so');
 select alike(pg_temp.run_as(1, format($q$update public.client_record_holds set released_at = now() where workspace_id = %L
               returning id::text$q$, pg_temp.u(101))), 'ERR 42501%', 'nobody releases a hold directly');

@@ -19,9 +19,9 @@ begin
   if char_length(btrim(coalesce(p_reason, ''))) not between 1 and 500 then
     raise exception 'a hold is released with its reason' using errcode = 'DKX07', detail = 'hold_reason';
   end if;
-  update public.retention_holds
-     set released_at = now(), released_by = auth.uid(), release_reason = btrim(p_reason)
-   where id = p_hold_id and workspace_id = p_workspace_id and doc_class = 'client_record' and released_at is null;
+  update public.client_record_holds
+     set released_at = now(), released_by_member_id = v_me, release_reason = btrim(p_reason)
+   where id = p_hold_id and workspace_id = p_workspace_id and released_at is null;
   if not found then
     raise exception 'no such hold in place' using errcode = 'DKX07', detail = 'hold_unknown';
   end if;

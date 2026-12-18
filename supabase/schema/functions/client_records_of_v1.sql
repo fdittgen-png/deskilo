@@ -13,9 +13,14 @@ begin
   if v_path is null then
     perform public.client_record_closed();
   end if;
+  -- the administrator, who keeps the records and their holds, also sees which are held
   select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'purpose', r.purpose, 'category', r.category, 'state', r.state,
                                                'revision', r.revision, 'review_needed', r.retention_policy_id is null,
-                                               'created_at', r.created_at) order by r.created_at, r.id), '[]'::jsonb)
+                                               'created_at', r.created_at)
+                            || case when v_path = 'administrator'
+                                    then jsonb_build_object('held', public.client_record_held(p_workspace_id, r.id))
+                                    else '{}'::jsonb end
+                            order by r.created_at, r.id), '[]'::jsonb)
     into v_list
     from public.client_records r
    where r.workspace_id = p_workspace_id and r.member_id = p_member_id

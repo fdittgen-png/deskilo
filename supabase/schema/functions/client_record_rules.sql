@@ -27,6 +27,12 @@ begin
            is not distinct from (to_jsonb(old) - 'ended_at' - 'ended_by_member_id' - v_kept) then
       return new;
     end if;
+  elsif tg_table_name = 'client_record_holds' then
+    if (to_jsonb(old) ->> 'released_at') is null
+       and (to_jsonb(new) - 'released_at' - 'released_by_member_id' - 'release_reason' - v_kept)
+           is not distinct from (to_jsonb(old) - 'released_at' - 'released_by_member_id' - 'release_reason' - v_kept) then
+      return new;
+    end if;
   end if;
   raise exception 'a client record keeps its history' using errcode = 'DKO01', detail = 'history_kept';
 end;
