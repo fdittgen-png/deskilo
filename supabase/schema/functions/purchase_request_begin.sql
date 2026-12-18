@@ -11,13 +11,9 @@ declare
 begin
   perform pg_advisory_xact_lock(
     hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
+  -- the sender first (request_stored): another person learns nothing of the request, not even whether it differs
+  v := public.request_stored(p_workspace_id, p_request_id);
   if v.id is null then return null; end if;
-  -- the sender first: another person learns nothing of the request, not even whether it differs
-  if auth.uid() is not null and v.created_by_user is distinct from auth.uid() then
-    perform public.refuse('DKG31', '{"reason": "request_owner"}'::jsonb, 'this request id was sent by someone else');
-  end if;
   if v.operation <> p_operation or v.digest <> p_digest then
     perform public.refuse('DKG30', '{"reason": "request_changed"}'::jsonb, 'this request id was already used for a different request');
   end if;
