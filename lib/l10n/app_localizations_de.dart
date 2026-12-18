@@ -44626,15 +44626,43 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Ihr Guthaben deckt die offenen Rechnungen';
+
+  @override
+  String get statementDeskAccountInFavour => 'Dieser Betrag steht Ihnen zu';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sie schulden noch diesen Betrag: $count offene Rechnungen',
+      one: 'Sie schulden noch diesen Betrag: $count offene Rechnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'Nichts ist offen';
+
+  @override
+  String get statementDeskAccountTitle => 'Über alle Monate';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'Guthaben: dieser Betrag steht Ihnen zu';
+      'Dieser Monat: dieser Betrag steht Ihnen zu';
 
   @override
   String get statementDeskBalanceOwed =>
-      'Geschuldet: Sie schulden diesen Betrag';
+      'Dieser Monat: Sie schulden diesen Betrag';
 
   @override
-  String get statementDeskBalanceSettled => 'Ausgeglichen: nichts ist offen';
+  String get statementDeskBalanceSettled => 'Dieser Monat: nichts ist offen';
 
   @override
   String get statementDeskColLine => 'Posten';

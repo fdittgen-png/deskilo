@@ -1,0 +1,9 @@
+{
+  "@@locale": "it",
+  "statementDeskAccountTitle": "Tutti i mesi",
+  "statementDeskAccountOwes": "{count, plural, one{Deve ancora questo importo: {count} fattura aperta} other{Deve ancora questo importo: {count} fatture aperte}}",
+  "statementDeskAccountCovered": "Il suo credito copre le fatture aperte",
+  "statementDeskAccountInFavour": "Questo importo è a suo favore",
+  "statementDeskAccountSettled": "Non c'è nulla di aperto",
+  "statementDeskAccountUnknown": "Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti"
+}

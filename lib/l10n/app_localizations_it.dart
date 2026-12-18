@@ -44550,14 +44550,42 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Il suo credito copre le fatture aperte';
+
+  @override
+  String get statementDeskAccountInFavour => 'Questo importo è a suo favore';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deve ancora questo importo: $count fatture aperte',
+      one: 'Deve ancora questo importo: $count fattura aperta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'Non c\'è nulla di aperto';
+
+  @override
+  String get statementDeskAccountTitle => 'Tutti i mesi';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'Credito: questo importo è a suo favore';
+      'Questo mese: questo importo è a suo favore';
 
   @override
-  String get statementDeskBalanceOwed => 'Dovuto: lei deve questo importo';
+  String get statementDeskBalanceOwed => 'Questo mese: lei deve questo importo';
 
   @override
-  String get statementDeskBalanceSettled => 'Saldato: non è dovuto nulla';
+  String get statementDeskBalanceSettled => 'Questo mese: non è dovuto nulla';
 
   @override
   String get statementDeskColLine => 'Voce';

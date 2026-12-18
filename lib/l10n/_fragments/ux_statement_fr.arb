@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "statementDeskAccountTitle": "Tous mois confondus",
+  "statementDeskAccountOwes": "{count, plural, one{Vous devez encore ce montant : {count} facture ouverte} other{Vous devez encore ce montant : {count} factures ouvertes}}",
+  "statementDeskAccountCovered": "Votre avoir couvre les factures ouvertes",
+  "statementDeskAccountInFavour": "Ce montant est en votre faveur",
+  "statementDeskAccountSettled": "Rien n'est ouvert",
+  "statementDeskAccountUnknown": "Pas encore lu : ce mois seul ne dit rien des factures antérieures"
+}

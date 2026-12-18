@@ -44143,14 +44143,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Your credit covers the open invoices';
+
+  @override
+  String get statementDeskAccountInFavour => 'This amount is in your favour';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You still owe this: $count open invoices',
+      one: 'You still owe this: $count open invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'Nothing is open';
+
+  @override
+  String get statementDeskAccountTitle => 'Across months';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Not read yet: this month alone says nothing about earlier invoices';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'Credit: this amount is in your favour';
+      'This month: this amount is in your favour';
 
   @override
-  String get statementDeskBalanceOwed => 'Owed: you owe this amount';
+  String get statementDeskBalanceOwed => 'This month: you owe this amount';
 
   @override
-  String get statementDeskBalanceSettled => 'Settled: nothing is owed';
+  String get statementDeskBalanceSettled => 'This month: nothing is owed';
 
   @override
   String get statementDeskColLine => 'Line';

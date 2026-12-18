@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "statementDeskAccountTitle": "Über alle Monate",
+  "statementDeskAccountOwes": "{count, plural, one{Sie schulden noch diesen Betrag: {count} offene Rechnung} other{Sie schulden noch diesen Betrag: {count} offene Rechnungen}}",
+  "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",
+  "statementDeskAccountInFavour": "Dieser Betrag steht Ihnen zu",
+  "statementDeskAccountSettled": "Nichts ist offen",
+  "statementDeskAccountUnknown": "Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen"
+}
