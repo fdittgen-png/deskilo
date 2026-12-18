@@ -71,4 +71,4 @@ $fn$;
 revoke execute on function public.request_begin(uuid, uuid, text, text) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1194);
+select public.set_deskilo_schema_version(1192);

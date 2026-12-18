@@ -14,7 +14,9 @@ import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
 import 'data/fake_customer_orders.dart';
 import 'data/money/demo_goods_delivery.dart';
+import 'data/quotes/demo_quotes_domain.dart' show StandaloneLine;
 import 'demo_fixture.dart';
+import 'demo_names.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 
@@ -25,7 +27,9 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final now = fixture.seededAt;
       final quotes = fixture.stores.at(key).customerQuotes;
-      final orders = FakeCustomerOrderRepository(clock: () => now)
+      final money = fixture.space(key).money;
+      // #4996 -- numbered from the space's own order series, as its series page previews it
+      final orders = FakeCustomerOrderRepository(clock: () => now, drawNumber: (j) => demoDrawNumber(money, j))
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
@@ -34,7 +38,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       if (key != DemoSpaceKey.home) return orders;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
-      orders.seedTelephoneOrders(key.id, monday: _mondayOf(now), today: today);
+      _seedTelephoneOrders(orders, key.id, monday: _mondayOf(now), today: today);
       return orders
         ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
     });
@@ -66,4 +70,44 @@ Future<void> seedDemoOrderDelivery(
         requestId: 'demo-seed-order-delivery-${order.id}', at: thursday.isAfter(now) ? now : thursday);
     orders.markDelivered(order.id); // all of its goods left
   }
+}
+
+/// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
+/// [monday], confirmed, wanted three days later -- aprons, and six mugs from
+/// the store (#4623: delivered on the Thursday); and the draft of another
+/// for Hanna Weiss, taken [today].
+void _seedTelephoneOrders(
+FakeCustomerOrderRepository orders,
+String workspaceId, {
+required DateTime monday,
+required DateTime today,
+}) {
+  const aprons = StandaloneLine(description: 'Linen apron', quantity: '12', unitCode: 'piece', unitLabel: 'pc',
+      unEceCode: 'C62', unitPrice: '24');
+  const workshop = StandaloneLine(
+    description: 'Workshop day',
+    quantity: '1',
+    unitCode: 'day',
+    unitLabel: 'd',
+    unEceCode: 'DAY',
+    unitPrice: '650',
+  );
+  final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '6', unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
+  orders
+    ..seedConfirmed(
+      workspaceId,
+      subjectId: 'demo-customer-lumi',
+      lines: [aprons, mugs],
+      orderedOn: monday,
+      extras: (
+        requestedOn: addCalendarDays(monday, 3),
+        buyerReference: 'By telephone',
+        notes: 'Delivered to the shop, rue du Port.',
+      ),
+    )
+    ..seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today)
+    ..seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday)
+    ..seedCancelLast(workspaceId, 'Customer cancelled before delivery');
 }

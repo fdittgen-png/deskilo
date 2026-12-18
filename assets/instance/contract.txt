@@ -252,7 +252,7 @@ constraint bank_statements.bank_statements_bank_account FOREIGN KEY (workspace_i
 constraint bank_statements.bank_statements_check CHECK ((period_to >= period_from))
 constraint bank_statements.bank_statements_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint bank_statements.bank_statements_file_name_check CHECK ((char_length(file_name) <= 255))
-constraint bank_statements.bank_statements_format_check CHECK ((format = ANY (ARRAY['camt053'::text, 'camt054'::text, 'mt940'::text, 'coda'::text, 'ofx'::text, 'csv'::text])))
+constraint bank_statements.bank_statements_format_check CHECK ((format = ANY (ARRAY['camt053'::text, 'camt054'::text, 'camt052'::text, 'cfonb120'::text, 'mt940'::text, 'coda'::text, 'ofx'::text, 'qif'::text, 'csv'::text])))
 constraint bank_statements.bank_statements_imported_by_member_id_fkey FOREIGN KEY (imported_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint bank_statements.bank_statements_pkey PRIMARY KEY (id)
 constraint bank_statements.bank_statements_source UNIQUE (workspace_id, source_sha256)
@@ -6002,7 +6002,7 @@ routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:53fb41e6c43a
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
-routine public.setup_numbering_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c64909ab9fba
+routine public.setup_numbering_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:50f23ff71d5a
 routine public.setup_sources_valid(p jsonb, p_allowed text[]) -> boolean | function | invoker | immutable | exec:service_role | body:a8346da5166e
 routine public.setup_step_acknowledge(p_workspace_id uuid, p_step text) -> readiness_acknowledgements | function | definer | volatile | exec:service_role | body:54d48a072d2e
 routine public.setup_step_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:dcc7c818d449
