@@ -11312,6 +11312,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Die Preise enthalten die MwSt.",
+  "invoiceDetailTotalGross": "Rechnungsbetrag inkl. MwSt.",
+  "invoiceDetailVatIncluded": "darin MwSt. {rate}",
   "invoiceDetailedToggle": "Detaillierten Anhang aufnehmen (Check-ins, Services, Zahlungen)",
   "invoiceDownload": "PDF herunterladen",
   "invoiceEInvoiceAction": "E-Rechnung (XML)",
@@ -21089,6 +21092,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "An die Breite anpassen",
+  "reportPreviewOfInvoice": "Schnellvorschau — {number}, {period}",
+  "reportPreviewOfPeriod": "Schnellvorschau — {period}",
   "reportPreviewSimulated": "Schnellvorschau — Beispieldaten",
   "reportPreviewTitle": "Schnellvorschau — Ihre neueste Rechnung",
   "reportPreviewZoomIn": "Vergrößern",
@@ -25359,9 +25364,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
-  "statementDeskBalanceCredit": "Guthaben: dieser Betrag steht Ihnen zu",
-  "statementDeskBalanceOwed": "Geschuldet: Sie schulden diesen Betrag",
-  "statementDeskBalanceSettled": "Ausgeglichen: nichts ist offen",
+  "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",
+  "statementDeskAccountInFavour": "Dieser Betrag steht Ihnen zu",
+  "statementDeskAccountOwes": "{count, plural, one{Sie schulden noch diesen Betrag: {count} offene Rechnung} other{Sie schulden noch diesen Betrag: {count} offene Rechnungen}}",
+  "statementDeskAccountSettled": "Nichts ist offen",
+  "statementDeskAccountTitle": "Über alle Monate",
+  "statementDeskAccountUnknown": "Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen",
+  "statementDeskBalanceCredit": "Dieser Monat: dieser Betrag steht Ihnen zu",
+  "statementDeskBalanceOwed": "Dieser Monat: Sie schulden diesen Betrag",
+  "statementDeskBalanceSettled": "Dieser Monat: nichts ist offen",
   "statementDeskColLine": "Posten",
   "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung.",
   "statementDeskUsed": "{used} von {allowance, plural, one{1 Halbtag} other{{allowance} Halbtagen}}",

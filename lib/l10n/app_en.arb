@@ -26412,6 +26412,23 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Prices include VAT",
+  "@invoiceDetailPricesIncludeVat": {
+    "description": "#5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross."
+  },
+  "invoiceDetailTotalGross": "Invoice total, VAT included",
+  "@invoiceDetailTotalGross": {
+    "description": "#5221 Label of the invoice total when its prices include VAT."
+  },
+  "invoiceDetailVatIncluded": "VAT {rate} included",
+  "@invoiceDetailVatIncluded": {
+    "description": "#5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceDetailedToggle": "Include the detailed annex (check-ins, services, payments)",
   "@invoiceDetailedToggle": {
     "description": "Issue form switch (0064): snapshot the annex into the invoice"
@@ -48251,6 +48268,27 @@
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"
   },
+  "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
+  "@reportPreviewOfInvoice": {
+    "description": "#5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPreviewOfPeriod": "Quick preview — {period}",
+  "@reportPreviewOfPeriod": {
+    "description": "#5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "reportPreviewSimulated": "Quick preview — sample data",
   "@reportPreviewSimulated": {
     "description": "Report UX: presets, quick preview, download (#474)"
@@ -57724,17 +57762,46 @@
       }
     }
   },
-  "statementDeskBalanceCredit": "Credit: this amount is in your favour",
+  "statementDeskAccountCovered": "Your credit covers the open invoices",
+  "@statementDeskAccountCovered": {
+    "description": "#5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly."
+  },
+  "statementDeskAccountInFavour": "This amount is in your favour",
+  "@statementDeskAccountInFavour": {
+    "description": "#5222 Note under the across-months tile when the workspace owes the member."
+  },
+  "statementDeskAccountOwes": "{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}",
+  "@statementDeskAccountOwes": {
+    "description": "#5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementDeskAccountSettled": "Nothing is open",
+  "@statementDeskAccountSettled": {
+    "description": "#5222 Note under the across-months tile when nothing is open either way."
+  },
+  "statementDeskAccountTitle": "Across months",
+  "@statementDeskAccountTitle": {
+    "description": "#5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance."
+  },
+  "statementDeskAccountUnknown": "Not read yet: this month alone says nothing about earlier invoices",
+  "@statementDeskAccountUnknown": {
+    "description": "#5222 Note under the across-months tile while the account has not been read: never read as settled."
+  },
+  "statementDeskBalanceCredit": "This month: this amount is in your favour",
   "@statementDeskBalanceCredit": {
-    "description": "#4068 Note under the balance tile when the balance is positive (a credit)."
+    "description": "#4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceOwed": "Owed: you owe this amount",
+  "statementDeskBalanceOwed": "This month: you owe this amount",
   "@statementDeskBalanceOwed": {
-    "description": "#4068 Note under the balance tile when the balance is negative (owed)."
+    "description": "#4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceSettled": "Settled: nothing is owed",
+  "statementDeskBalanceSettled": "This month: nothing is owed",
   "@statementDeskBalanceSettled": {
-    "description": "#4068 Note under the balance tile when the balance is zero."
+    "description": "#4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it."
   },
   "statementDeskColLine": "Line",
   "@statementDeskColLine": {

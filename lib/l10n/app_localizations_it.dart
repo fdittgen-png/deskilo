@@ -20235,6 +20235,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'I prezzi includono l\'IVA';
+
+  @override
+  String get invoiceDetailTotalGross => 'Totale fattura, IVA inclusa';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'di cui IVA $rate';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Includi l\'allegato dettagliato (presenze, servizi, pagamenti)';
 
@@ -37149,6 +37160,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportPreviewFit => 'Adatta alla larghezza';
 
   @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Anteprima rapida — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Anteprima rapida — $period';
+  }
+
+  @override
   String get reportPreviewSimulated => 'Anteprima rapida — dati di esempio';
 
   @override
@@ -44831,14 +44852,42 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Il suo credito copre le fatture aperte';
+
+  @override
+  String get statementDeskAccountInFavour => 'Questo importo è a suo favore';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deve ancora questo importo: $count fatture aperte',
+      one: 'Deve ancora questo importo: $count fattura aperta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'Non c\'è nulla di aperto';
+
+  @override
+  String get statementDeskAccountTitle => 'Tutti i mesi';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'Credito: questo importo è a suo favore';
+      'Questo mese: questo importo è a suo favore';
 
   @override
-  String get statementDeskBalanceOwed => 'Dovuto: lei deve questo importo';
+  String get statementDeskBalanceOwed => 'Questo mese: lei deve questo importo';
 
   @override
-  String get statementDeskBalanceSettled => 'Saldato: non è dovuto nulla';
+  String get statementDeskBalanceSettled => 'Questo mese: non è dovuto nulla';
 
   @override
   String get statementDeskColLine => 'Voce';

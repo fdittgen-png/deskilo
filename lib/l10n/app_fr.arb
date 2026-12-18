@@ -11312,6 +11312,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Les prix incluent la TVA",
+  "invoiceDetailTotalGross": "Total de la facture, TVA comprise",
+  "invoiceDetailVatIncluded": "dont TVA {rate}",
   "invoiceDetailedToggle": "Inclure l'annexe détaillée (présences, services, paiements)",
   "invoiceDownload": "Télécharger le PDF",
   "invoiceEInvoiceAction": "Facture électronique (XML)",
@@ -21089,6 +21092,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajuster à la largeur",
+  "reportPreviewOfInvoice": "Aperçu rapide — {number}, {period}",
+  "reportPreviewOfPeriod": "Aperçu rapide — {period}",
   "reportPreviewSimulated": "Aperçu rapide — données d'exemple",
   "reportPreviewTitle": "Aperçu rapide — votre facture la plus récente",
   "reportPreviewZoomIn": "Agrandir",
@@ -25359,9 +25364,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
-  "statementDeskBalanceCredit": "Avoir : ce montant est en votre faveur",
-  "statementDeskBalanceOwed": "Dû : vous devez ce montant",
-  "statementDeskBalanceSettled": "Soldé : rien n'est dû",
+  "statementDeskAccountCovered": "Votre avoir couvre les factures ouvertes",
+  "statementDeskAccountInFavour": "Ce montant est en votre faveur",
+  "statementDeskAccountOwes": "{count, plural, one{Vous devez encore ce montant : {count} facture ouverte} other{Vous devez encore ce montant : {count} factures ouvertes}}",
+  "statementDeskAccountSettled": "Rien n'est ouvert",
+  "statementDeskAccountTitle": "Tous mois confondus",
+  "statementDeskAccountUnknown": "Pas encore lu : ce mois seul ne dit rien des factures antérieures",
+  "statementDeskBalanceCredit": "Ce mois-ci : ce montant est en votre faveur",
+  "statementDeskBalanceOwed": "Ce mois-ci : vous devez ce montant",
+  "statementDeskBalanceSettled": "Ce mois-ci : rien n'est dû",
   "statementDeskColLine": "Ligne",
   "statementDeskNoMovements": "Aucun autre mouvement ce mois-ci : les chiffres ci-dessus forment tout le relevé.",
   "statementDeskUsed": "{used} sur {allowance, plural, one{{allowance} demi-journée} other{{allowance} demi-journées}}",

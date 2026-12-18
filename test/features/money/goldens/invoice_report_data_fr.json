@@ -196,7 +196,7 @@
   "client_legal_id": "",
   "client_member_number": "",
   "payment_terms_source": "workspace",
-  "payment_terms": "Règlement à réception.",
+  "payment_terms": "Paiement à 30 jours de la date de facture.",
   "late_penalty": "Pénalités de retard : trois fois le taux d'intérêt légal.",
   "recovery_indemnity": "Indemnité forfaitaire pour frais de recouvrement : 40 €.",
   "escompte": "Aucun escompte pour paiement anticipé.",
