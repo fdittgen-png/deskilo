@@ -17,6 +17,7 @@
 // `purchase.supplier_lookup_per_minute`), read with the same token.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
+import { readBoundedText } from "../_shared/body.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { CORS, preflight } from "../_shared/cors.ts";
@@ -136,11 +137,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
 
   const authorization = req.headers.get("Authorization") ?? "";
   if (!authorization) return refuse("not signed in", 401);
-  if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) {
-    return refuse("body too large", 400);
-  }
-  const text = await req.text();
-  if (text.length > MAX_BODY_BYTES) return refuse("body too large", 400);
+  // #5160 — read no further than the limit, in UTF-8 bytes.
+  const text = await readBoundedText(req, MAX_BODY_BYTES);
+  if (text === null) return refuse("body too large", 400);
   let payload: unknown;
   try {
     payload = JSON.parse(text);

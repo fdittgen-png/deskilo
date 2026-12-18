@@ -6,8 +6,9 @@
 // Vault and never into an answer, and that a refused refresh expires the
 // connection.
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { type Deps, handle } from "./index.ts";
+import { type Deps, handle, MAX_BODY_BYTES } from "./index.ts";
 import { guard } from "../_shared/serve.ts";
+import { bodyLimitCases } from "../_shared/testing/body_limit_cases.ts";
 
 const WS = "11111111-1111-4111-8111-111111111111";
 const SITE = "22222222-2222-4222-8222-222222222222";
@@ -954,4 +955,18 @@ Deno.test("#4412 accounting-connect: a thrown error answers the envelope and no 
   } finally {
     console.error = saved;
   }
+});
+
+// #5160 — the body is read no further than its limit, in bytes; a body
+// that goes on reaches the authorization (and its database calls).
+bodyLimitCases({
+  name: "accounting-connect",
+  maxBytes: MAX_BODY_BYTES,
+  body: start,
+  field: "note",
+  run: async (req) => {
+    const w = world();
+    const res = await handle(req, w.deps);
+    return { status: res.status, calls: w.calls.length };
+  },
 });
