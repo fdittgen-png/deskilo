@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 (studio S6) and #4356 (studio S19) -- the practitioner's clients (1198): a client found by name, with the name
+// #3635 (studio S6) and #4356 (studio S19) -- the practitioner's clients: a client found by name, with the name
 // only and when the caller last had them in a session; a new client with a name only (an accountless customer record:
 // no sign-in, no subscription, no membership); and the port an appointment for a client is booked through. The server
 // decides who may book for whom (a holder of bookOwnAppointments books only with their own practitioner): nothing here
@@ -10,7 +10,7 @@ import 'package:meta/meta.dart';
 
 import 'appointments.dart';
 
-/// The fewest letters a search for a client sends: fewer answer nobody (1198).
+/// The fewest letters a search for a client sends: fewer answer nobody.
 const int clientSearchMinLength = 2;
 
 /// A client found by name: the name and, for a practitioner, when they last had them in a session. No balance, no record.

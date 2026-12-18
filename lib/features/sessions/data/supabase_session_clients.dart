@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 and #4356 -- the practitioner's clients on the server (1198): `session_clients_v1`,
+// #3635 and #4356 -- the practitioner's clients on the server: `session_clients_v1`,
 // `session_book_for_client_options_v1` and `appointment_book_for_client_v1`. A read is retried on a dropped connection;
 // the booking never is here -- the commands resend it with the same request id.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;

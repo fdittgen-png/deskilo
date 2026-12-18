@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 (studio S6) -- someone walks in: staff find the person by name, or name a new client, and the person is booked
-// into the session and checked in in one step (`session_walk_in_v1`, 1198). Online only: the server takes the place and
+// into the session and checked in in one step (`session_walk_in_v1`). Online only: the server takes the place and
 // what pays for it under the booking's own rules (a priced class takes what the person holds; nothing is sold here). An
 // answer that never came is sent again with the same request: the person is never booked twice.
 import 'package:flutter/material.dart';

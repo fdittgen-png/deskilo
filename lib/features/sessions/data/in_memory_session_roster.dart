@@ -4,7 +4,7 @@
 // held or no-show; mark not come; bring a no-show back to booked; nothing once the session is completed; nobody is marked
 // absent before the start; the same request answering the same), without the server's windows, which are settings; and
 // 1178's late check-in (only a no-show of a completed session; one open request per place, which stays a no-show here:
-// nobody decides in memory). #3635 (1198) -- a walk-in: booked into a session that has a place and checked in at once, a
+// nobody decides in memory). #3635 -- a walk-in: booked into a session that has a place and checked in at once, a
 // person already booked checked in on their own place.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 

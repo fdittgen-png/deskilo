@@ -24,7 +24,7 @@ enum SessionBookingRefusal {
   // #3637 (1196) -- a move refused: not an appointment still to come; its free cancellation has ended
   notMovable('not_movable'),
   tooLate('too_late'),
-  // #4356 (1198) -- a holder of bookOwnAppointments booking with another practitioner; #3635 and #4356 -- a new client
+  // #4356 -- a holder of bookOwnAppointments booking with another practitioner; #3635 and #4356 -- a new client
   // without a name
   ownOnly('own_only'),
   clientName('client_name'),

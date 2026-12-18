@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 (a walk-in) and #4356 (an appointment for a client) -- finding the client by name, or naming a new one. The
-// search sends at least two letters and lists the names the server answers (1198: the name only, and when the caller
+// search sends at least two letters and lists the names the server answers (the name only, and when the caller
 // last had them), never a balance or a record. A new client is a name only; the server makes the accountless customer
 // record when the command runs, never here, so a refused or abandoned command leaves nobody behind.
 import 'dart:async';

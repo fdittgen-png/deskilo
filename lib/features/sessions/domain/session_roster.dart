@@ -287,7 +287,7 @@ abstract interface class SessionRosterPort {
     required String bookingId,
   });
 
-  /// #3635 -- [client], who walks in, booked into [sessionId] and checked in in one step (`session_walk_in_v1`, 1198):
+  /// #3635 -- [client], who walks in, booked into [sessionId] and checked in in one step (`session_walk_in_v1`):
   /// a client found, or a new one with a name only. A person already booked is checked in on their own place.
   Future<RosterAnswer> walkIn(
     String workspaceId, {
