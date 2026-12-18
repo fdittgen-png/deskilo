@@ -1462,11 +1462,11 @@ Con le funzioni *Etichette* e *Lettura di etichette* attive, un'attività di con
 
 **Destinatari:** Membro
 
-Apra una riga di **Magazzino** per vedere **Dov'è** quell'articolo (o quel lotto): ogni luogo che lo tiene, con quantità, variante e lotto. La merce caricata per un altro sito dice da quale luogo a quale. Ciò che è uscito verso un cliente o una perdita, o è tornato, è mostrato a parte con il movimento che l'ha spostato. I pezzi di un articolo seguito a pezzi sono elencati con luogo, stato ed etichette.
+Apra una riga di **Magazzino** per vedere **Dov'è** quell'articolo (o quel lotto): ogni luogo che lo tiene, con quantità, variante e lotto. La merce caricata per un altro sito dice da quale luogo a quale. Ciò che è uscito verso un cliente o una perdita, o è tornato, è mostrato a parte con il movimento che l'ha spostato: ogni luogo esterno dice quanto vi è uscito o ne è entrato. I pezzi di un articolo seguito a pezzi sono elencati con luogo, stato ed etichette.
 
 - **Adesso** è ciò che il magazzino tiene in questo momento; **In un giorno…** mostra ciò che teneva a fine giornata, ricostruito dai movimenti. Guardare non cambia nulla.
-- I luoghi su uno scaffale sommano sempre la quantità mostrata in alto.
-- In un giorno passato la merce in viaggio non è mostrata; i pezzi sì, dal giorno in cui sono seguiti (un pezzo fatto prima non ha storico prima).
+- La quantità in alto è ciò che è in sede: i luoghi dell'attività la sommano. La merce caricata per un altro sito si conta a parte, in viaggio, e una sola volta.
+- In un giorno passato la merce in viaggio è mostrata come una sola quantità, senza i trasferimenti con cui viaggia; i pezzi sì, dal giorno in cui sono seguiti (un pezzo fatto prima non ha storico prima).
 - Tocchi un luogo che tiene un lotto per vedere **Tutti i movimenti** di quel lotto, dalla consegna con cui è arrivato fino alla sua uscita; il pulsante cronologia di un pezzo mostra **Tutti i movimenti di questo pezzo**. Un documento che non può vedere è indicato con il suo tipo, mai omesso.
 - **Cercare un codice di tracciabilità** (il pulsante codice in alto in **Magazzino**) accetta un codice di lotto come ricevuto, il codice sull'etichetta di un lotto o l'etichetta di un pezzo, digitato o scansionato. Elenca i lotti e i pezzi che lo portano e le vendite che li hanno presi. Un tocco su un lotto o un pezzo mostra tutti i suoi movimenti; un tocco su una vendita mostra ciò che quella riga dello scontrino ha preso: ogni lotto con la sua quantità, ogni pezzo con la sua etichetta. Uno scontrino non visibile è indicato dal suo tipo e non si apre. Se non si trova nulla, viene detto; una ricerca rifiutata o non riuscita lo dice e si può ripetere.
 

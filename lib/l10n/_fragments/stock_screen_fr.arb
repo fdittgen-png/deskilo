@@ -17,6 +17,7 @@
   "stockReadFailed": "Le stock n’a pas pu être lu. Rien n’est affiché comme vide : réessayez.",
   "stockMovementNotFound": "Ce mouvement n’existe pas, ou vous n’avez pas le droit de le voir.",
   "stockQuantityWithUnit": "{quantity} {unit}",
+  "stockQuantityPieces": "{count, plural, =1{{quantity} pièce} other{{quantity} pièces}}",
   "stockLotTitle": "Lot",
   "stockPlaceLoss": "Perte",
   "stockPlaceInTransit": "En transit"

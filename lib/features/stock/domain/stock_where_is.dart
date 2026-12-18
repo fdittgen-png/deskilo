@@ -48,6 +48,12 @@ class WhereIsPlace {
 
   /// A virtual place is where goods are that left the business or came from outside; it is not a shelf.
   final bool isVirtual;
+
+  /// #5225 -- the road between two sites: neither on site nor outside, whatever the ledger calls it.
+  bool get onTheRoad => locationKind == 'in_transit';
+
+  /// #5225 -- a place outside holds what went out to it (positive) or what came in from it (negative).
+  bool get cameIn => quantity.isNegative;
   final ExactQuantity quantity;
   final String? variantId;
   final String? variantLabel;
@@ -206,12 +212,26 @@ class WhereIsAnswer {
   Iterable<WhereIsPlace> get real => places.where((p) => !p.isVirtual);
 
   /// The answer balances when the real places add up to [onHand].
-  bool get balances {
+  bool get balances => _sum(real) == onHand;
+
+  /// #5225 -- the places of the business that hold the item on site: not the road, not a place outside.
+  Iterable<WhereIsPlace> get onSitePlaces => places.where((p) => !p.isVirtual && !p.onTheRoad);
+
+  /// #5225 -- what the business holds on site, the road left out (the server counts the road in [onHand]).
+  ExactQuantity get onSite => _sum(onSitePlaces);
+
+  /// #5225 -- what is loaded and not yet received: the ledger's road balance, at any date (the transfers only now).
+  ExactQuantity get onTheRoad => _sum(places.where((p) => p.onTheRoad));
+
+  /// #5225 -- the places outside the business (a supplier, a customer, a loss): the road is shown once, as the road.
+  Iterable<WhereIsPlace> get outside => places.where((p) => p.isVirtual && !p.onTheRoad);
+
+  static ExactQuantity _sum(Iterable<WhereIsPlace> places) {
     var sum = ExactQuantity.zero;
-    for (final p in real) {
+    for (final p in places) {
       sum = sum + p.quantity;
     }
-    return sum == onHand;
+    return sum;
   }
 }
 

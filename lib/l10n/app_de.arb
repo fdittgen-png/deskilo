@@ -12898,7 +12898,7 @@
   "itemGroupCountEvery": "Zählen alle (Tage)",
   "itemGroupDelete": "Gruppe löschen",
   "itemGroupDeleted": "Gruppe gelöscht.",
-  "itemGroupDepositAmount": "Pfandbetrag (kleinste Einheit)",
+  "itemGroupDepositAmount": "Pfandbetrag",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -14584,6 +14584,7 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Die Sätze, die Ihre Belege berechnen",
+  "masterDataVatUndecided": "Noch nicht gewählt",
   "masterListInUse": "In Gebrauch",
   "masterListPlace": "Platz",
   "masterListState": "Status",
@@ -18321,11 +18322,13 @@
     }
   },
   "purchaseOrderPrint": "Drucken",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Wareneingang erfassen",
   "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
   "purchaseOrderReceiveRejected": "{description}: abgelehnt",
+  "purchaseOrderReceiveRejectedIn": "{description}: abgelehnt, in {unit}",
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
@@ -18367,6 +18370,7 @@
   "purchaseOrderUnit": "Einheit (z. B. Karton)",
   "purchaseOrderUnitPrice": "Stückpreis netto",
   "purchaseOrderVatRate": "USt-Satz (%)",
+  "purchaseOrderVatUndecided": "Wählen Sie einen MwSt.-Satz oder Keine MwSt.",
   "purchaseOrdersEmpty": "Noch keine Bestellung. Eine neue Bestellung beginnt als Entwurf, den Sie bearbeiten, drucken und senden können.",
   "purchaseOrdersTitle": "Bestellungen",
   "purchaseQualified": "Buchhaltung qualifiziert",
@@ -25925,7 +25929,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Gesamtkosten (Nebeneinheit)",
+  "stockPutAwayCostTotal": "Gesamtkosten ohne MwSt.",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -26010,6 +26014,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, =1{{quantity} Stück} other{{quantity} Stück}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",
   "stockReasonCodeDuplicate": "Dieser Code wird schon verwendet.",
@@ -26036,7 +26041,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe in Nebeneinheiten und ein Kurs nur für eine andere Währung.",
+  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe ist ein Betrag der Währung, und ein Kurs nur für eine andere Währung.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -26694,7 +26699,7 @@
   "stockValueUncostedNoCost": "die Charge hat keine Kosten",
   "stockValueUncostedNoLot": "keine Charge",
   "stockValueUncostedTitle": "Kosten unbekannt",
-  "stockVariantPrice": "Eigener Preis (Nebeneinheit, optional)",
+  "stockVariantPrice": "Eigener Preis (optional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -26721,9 +26726,11 @@
   },
   "stockWhenLabel": "Wann",
   "stockWhereIsAway": "Abgegangen oder von außen gekommen",
+  "stockWhereIsCameIn": "{quantity} hereingekommen",
   "stockWhereIsNow": "Jetzt",
   "stockWhereIsNowhere": "An diesem Datum liegt nichts davon an einem Platz.",
-  "stockWhereIsOnHand": "{quantity} insgesamt",
+  "stockWhereIsOnRoad": "{quantity} unterwegs",
+  "stockWhereIsOnSite": "{quantity} vor Ort",
   "stockWhereIsOpen": "Wo ist es",
   "stockWhereIsPickDate": "An einem Tag…",
   "stockWhereIsPieces": "Stücke",
@@ -26732,6 +26739,7 @@
   "stockWhereIsTitle": "Wo ist es",
   "stockWhereIsTransit": "Unterwegs",
   "stockWhereIsTransitLine": "Von {from} nach {to}",
+  "stockWhereIsWentOut": "{quantity} hinausgegangen",
   "subprocessAttendance": "Anwesenheit und Nutzung",
   "subprocessAttendanceDesc": "Anwesenheit erfassen und Check-ins am Tagesende abschließen.",
   "subprocessAvailability": "Öffnungstage und Zeiten",

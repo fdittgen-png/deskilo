@@ -3937,11 +3937,11 @@ Avec les fonctions *Étiquettes* et *Lecture d'étiquettes* activées, une tâch
 
 **Public:** Membre
 
-Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce lot) : tous les emplacements qui le tiennent, avec la quantité, la variante et le lot. Les marchandises chargées pour un autre site disent de quel emplacement à quel emplacement. Ce qui est parti chez un client ou en perte, ou revenu, est montré à part avec le mouvement qui l'a déplacé. Les pièces d'un article suivi à la pièce sont listées avec leur emplacement, leur état et leurs étiquettes.
+Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce lot) : tous les emplacements qui le tiennent, avec la quantité, la variante et le lot. Les marchandises chargées pour un autre site disent de quel emplacement à quel emplacement. Ce qui est parti chez un client ou en perte, ou revenu, est montré à part avec le mouvement qui l'a déplacé : chaque emplacement extérieur dit combien y est sorti ou en est entré. Les pièces d'un article suivi à la pièce sont listées avec leur emplacement, leur état et leurs étiquettes.
 
 - **Maintenant** est ce que le stock tient à cet instant ; **À une date…** montre ce qu'il tenait à la fin de ce jour, rejoué depuis les mouvements. Regarder ne change rien.
-- Les emplacements sur une étagère s'additionnent toujours à la quantité affichée en haut.
-- À un jour passé, les marchandises en route ne sont pas montrées ; les pièces le sont, depuis le jour où elles sont suivies (une pièce faite avant n'a pas d'historique avant).
+- La quantité en haut est ce qui est sur place : les emplacements de l'entreprise s'y additionnent. Les marchandises chargées pour un autre site comptent à part, en route, et une seule fois.
+- À un jour passé, les marchandises en route sont montrées en une seule quantité, sans les transferts qui les portent ; les pièces le sont, depuis le jour où elles sont suivies (une pièce faite avant n'a pas d'historique avant).
 - Touchez un emplacement qui tient un lot pour voir **Tous les mouvements** de ce lot, de la livraison par laquelle il est arrivé jusqu'à sa sortie ; le bouton chronologie d'une pièce montre **Tous les mouvements de cette pièce**. Un document que vous ne pouvez pas voir est nommé par son type, jamais omis.
 - **Retrouver un code de traçabilité** (le bouton code en haut du **Stock**) prend un code de lot tel que reçu, le code de l'étiquette d'un lot ou l'étiquette d'une pièce, saisi ou scanné. Il liste les lots et les pièces qui le portent et les ventes qui les ont pris. Touchez un lot ou une pièce pour tous ses mouvements ; touchez une vente pour voir ce que cette ligne de ticket a pris : chaque lot avec sa quantité, chaque pièce par son étiquette. Un ticket que vous ne pouvez pas voir est nommé par son type et ne s'ouvre pas. Si rien n'est trouvé, c'est dit ; une recherche refusée ou en échec le dit et peut être relancée.
 

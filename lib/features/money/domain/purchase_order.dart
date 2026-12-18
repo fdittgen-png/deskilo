@@ -212,6 +212,7 @@ class PurchaseOrderLineDraft {
     this.unit = '',
     this.vatRatePercent,
     this.vatRateId,
+    this.vatDecided = true,
   });
 
   final String? serviceId;
@@ -223,6 +224,10 @@ class PurchaseOrderLineDraft {
 
   /// The rate the person picked: the server reads the percent from it (#4479).
   final String? vatRateId;
+
+  /// #5226 -- whether the line's VAT was decided: a rate, or "No VAT" picked on purpose. A new line that names no rate yet is
+  /// undecided, never read as no VAT; a line already stored is decided. The form sends nothing of it.
+  final bool vatDecided;
 
   /// The line before VAT, rounded to the minor unit; 0 while its quantity
   /// or price is not a valid entry (the form says so under the field).
@@ -262,6 +267,9 @@ enum PurchaseOrderProblem {
   lineQuantity,
   linePrice,
   lineVatRate,
+
+  /// #5226 -- the line's VAT is neither a rate nor "No VAT" chosen on purpose.
+  lineVatUndecided,
   recipientEmail,
 }
 
@@ -306,6 +314,8 @@ class PurchaseOrderDraft {
       if (l.unitPriceCents < 0) PurchaseOrderProblem.linePrice,
       if (l.vatRatePercent case final r? when r < 0 || r >= 100)
         PurchaseOrderProblem.lineVatRate,
+      if (!l.vatDecided && l.vatRateId == null && l.vatRatePercent == null)
+        PurchaseOrderProblem.lineVatUndecided,
     },
     if (recipientEmail.trim().isNotEmpty && !isOrderEmail(recipientEmail))
       PurchaseOrderProblem.recipientEmail,

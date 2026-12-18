@@ -34929,7 +34929,7 @@ abstract class AppLocalizations {
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
-  /// **'Deposit amount (minor units)'**
+  /// **'Deposit amount'**
   String get itemGroupDepositAmount;
 
   /// #4366 item groups: the till parameters
@@ -38840,6 +38840,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The rates your documents charge'**
   String get masterDataVatDesc;
+
+  /// #5226 a VAT rate field no rate and no "No VAT" was chosen in yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get masterDataVatUndecided;
 
   /// #4795 master-data lists: the chip keeping the names still in use (not retired)
   ///
@@ -52416,6 +52422,12 @@ abstract class AppLocalizations {
   /// **'Print'**
   String get purchaseOrderPrint;
 
+  /// #5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit}'**
+  String purchaseOrderQuantityInUnit(String quantity, String unit);
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -52445,6 +52457,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{description}: rejected'**
   String purchaseOrderReceiveRejected(String description);
+
+  /// #5226 the field of what a delivery line rejects, with the line's unit
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: rejected, in {unit}'**
+  String purchaseOrderReceiveRejectedIn(String description, String unit);
 
   /// #4968 purchase controls
   ///
@@ -52625,6 +52643,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT rate (%)'**
   String get purchaseOrderVatRate;
+
+  /// #5226 an order line whose VAT was not decided: a rate, or No VAT on purpose
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or No VAT.'**
+  String get purchaseOrderVatUndecided;
 
   /// #3307 purchase orders
   ///
@@ -72251,7 +72275,7 @@ abstract class AppLocalizations {
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Total cost (minor units)'**
+  /// **'Total cost before VAT'**
   String get stockPutAwayCostTotal;
 
   /// #4171 receiving into stock: a label or message
@@ -72368,6 +72392,12 @@ abstract class AppLocalizations {
   /// **'Variant'**
   String get stockPutAwayVariant;
 
+  /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{quantity} piece} other{{quantity} pieces}}'**
+  String stockQuantityPieces(int count, String quantity);
+
   /// #4161 an exact quantity and its inventory unit
   ///
   /// In en, this message translates to:
@@ -72419,7 +72449,7 @@ abstract class AppLocalizations {
   /// #4171 receiving into stock: a text under a field the server refused
   ///
   /// In en, this message translates to:
-  /// **'This cost is not valid: a total in minor units, and a rate only for another currency.'**
+  /// **'This cost is not valid: a total is an amount of the currency, and a rate only for another currency.'**
   String get stockReasonCostInvalid;
 
   /// #4171 receiving into stock: a text under a field the server refused
@@ -74314,7 +74344,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Own price (minor units, optional)'**
+  /// **'Own price (optional)'**
   String get stockVariantPrice;
 
   /// #4169 the stock editors: a label or message
@@ -74353,6 +74383,12 @@ abstract class AppLocalizations {
   /// **'Left or came from outside'**
   String get stockWhereIsAway;
 
+  /// #5225 where is it: what came in from a place outside (a supplier); quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} came in'**
+  String stockWhereIsCameIn(String quantity);
+
   /// #4434 where is it
   ///
   /// In en, this message translates to:
@@ -74365,11 +74401,17 @@ abstract class AppLocalizations {
   /// **'None of it is held at a place at this date.'**
   String get stockWhereIsNowhere;
 
-  /// #4434 where is it
+  /// #5225 where is it: what is loaded and not yet received; quantity arrives formatted with its unit
   ///
   /// In en, this message translates to:
-  /// **'{quantity} in all'**
-  String stockWhereIsOnHand(String quantity);
+  /// **'{quantity} on the road'**
+  String stockWhereIsOnRoad(String quantity);
+
+  /// #5225 where is it: what the business holds on site; quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} on site'**
+  String stockWhereIsOnSite(String quantity);
 
   /// #4434 where is it
   ///
@@ -74418,6 +74460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {from} to {to}'**
   String stockWhereIsTransitLine(String from, String to);
+
+  /// #5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} went out'**
+  String stockWhereIsWentOut(String quantity);
 
   /// Shown as the title in process names (workspace).
   ///

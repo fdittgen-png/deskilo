@@ -22297,7 +22297,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupDeleted => 'Gruppe gelöscht.';
 
   @override
-  String get itemGroupDepositAmount => 'Pfandbetrag (kleinste Einheit)';
+  String get itemGroupDepositAmount => 'Pfandbetrag';
 
   @override
   String get itemGroupDepositItem => 'Pfandartikel';
@@ -24781,6 +24781,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataVatDesc => 'Die Sätze, die Ihre Belege berechnen';
+
+  @override
+  String get masterDataVatUndecided => 'Noch nicht gewählt';
 
   @override
   String get masterListInUse => 'In Gebrauch';
@@ -33344,6 +33347,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderPrint => 'Drucken';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Wareneingang erfassen';
 
   @override
@@ -33361,6 +33369,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description: abgelehnt';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description: abgelehnt, in $unit';
   }
 
   @override
@@ -33478,6 +33491,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseOrderVatRate => 'USt-Satz (%)';
+
+  @override
+  String get purchaseOrderVatUndecided =>
+      'Wählen Sie einen MwSt.-Satz oder Keine MwSt.';
 
   @override
   String get purchaseOrdersEmpty =>
@@ -45961,7 +45978,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Gesamtkosten (Nebeneinheit)';
+  String get stockPutAwayCostTotal => 'Gesamtkosten ohne MwSt.';
 
   @override
   String get stockPutAwayCostUnknown => 'Unbekannt';
@@ -46069,6 +46086,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPutAwayVariant => 'Variante';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity Stück',
+      one: '$quantity Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46101,7 +46129,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'Diese Kosten sind ungültig: eine Summe in Nebeneinheiten und ein Kurs nur für eine andere Währung.';
+      'Diese Kosten sind ungültig: eine Summe ist ein Betrag der Währung, und ein Kurs nur für eine andere Währung.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47302,7 +47330,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockValueUncostedTitle => 'Kosten unbekannt';
 
   @override
-  String get stockVariantPrice => 'Eigener Preis (Nebeneinheit, optional)';
+  String get stockVariantPrice => 'Eigener Preis (optional)';
 
   @override
   String get stockVariantsAdd => 'Variante hinzufügen';
@@ -47327,6 +47355,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockWhereIsAway => 'Abgegangen oder von außen gekommen';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity hereingekommen';
+  }
+
+  @override
   String get stockWhereIsNow => 'Jetzt';
 
   @override
@@ -47334,8 +47367,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'An diesem Datum liegt nichts davon an einem Platz.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity insgesamt';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity unterwegs';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity vor Ort';
   }
 
   @override
@@ -47365,6 +47403,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'Von $from nach $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity hinausgegangen';
   }
 
   @override

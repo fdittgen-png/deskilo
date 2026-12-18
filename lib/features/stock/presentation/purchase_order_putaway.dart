@@ -1,19 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4171 (B) -- putting a delivery away into stock, on the order's own pane:
-// for each delivered line that is a stock item, how much goes into which
-// place (as which variant, in which lot, with which expiry), and what the
-// goods cost: not known, a total entered, or the order price asserted on
-// purpose. A line that is not a stock item is named, not dropped. The same
-// form serves "put away what remains" and "also put away" while recording a
-// delivery; the server decides, and its refusal is said in the sheet.
+// #4171 (B) -- putting a delivery away into stock, on the order's own pane: for each delivered line that is a stock item,
+// how much goes into which place (as which variant, in which lot, with which expiry), and what the goods cost: not known,
+// a total entered (#5227: an amount of the valuation currency, never minor units), or the order price asserted on purpose.
+// A line that is not a stock item is named, not dropped. The same form serves "put away what remains" and "also put away"
+// while recording a delivery; the server decides, and its refusal is said in the sheet.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/format/amount_input.dart';
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -75,7 +72,6 @@ class _Part {
   String? variant;
   DateRead expiry = (date: null, problem: null);
 
-  /// `unknown`, `entered` or `order`.
   PutAwayCostChoice cost = PutAwayCostChoice.unknown;
 
   void dispose() {
@@ -268,6 +264,9 @@ class PutAwayDraft {
   /// A typed quantity, read exactly in the member's own format (the format the remaining quantity is shown in).
   ExactQuantity? _typed(String text) => stockQuantityOrNull(text, locale: format.locale);
 
+  /// #5227 -- the total typed, an amount of the valuation currency in the member's format: minor units here, once.
+  AmountRead _total(_Part p) => format.readAmount(p.total.text, currency: context.currency, allowNegative: false);
+
   /// [delivered]: the delivery being recorded, by line number.
   List<PutAwayAllocation> toAllocations({Map<int, ExactQuantity>? delivered}) => [
     for (final p in _parts)
@@ -282,9 +281,7 @@ class PutAwayDraft {
           expiresOn: p.expiry.date == null ? null : isoDay(p.expiry.date!),
           tags: context.perUnit.contains(p.line.lineNo) ? List.unmodifiable(p.tags.codes) : const [],
           cost: switch (p.cost) {
-            PutAwayCostChoice.entered => PutAwayCost.known(
-              totalMinor: readAmountInput(p.total.text, locale: format.locale, currency: context.currency, allowNegative: false).minor ?? -1,
-            ),
+            PutAwayCostChoice.entered => PutAwayCost.known(totalMinor: _total(p).minor ?? -1),
             PutAwayCostChoice.order => PutAwayCost.orderPrice(
               sourceRate: order.currency != context.currency && p.rate.text.trim().isNotEmpty
                 ? decimalTextFromInput(p.rate.text, grouping: false) ?? p.rate.text.trim()
@@ -298,6 +295,9 @@ class PutAwayDraft {
   FieldErrors validate(AppLocalizations l10n) {
     final errors = <String, String>{};
     for (final p in _parts) {
+      if (_total(p) case (minor: null, :final problem) when p.cost == PutAwayCostChoice.entered) { // #5227 -- unknown is its own choice
+        errors['putaway-${p.line.lineNo}-total'] = problem == null ? l10n.amountFieldRequired : amountInputProblemText(l10n, problem, currency: context.currency);
+      }
       if (followsDelivery && p.qty.text.trim().isEmpty) continue;
       final q = _typed(p.qty.text);
       if (q == null || q.isNegative || (p.unit == null && q > p.line.remaining)) {

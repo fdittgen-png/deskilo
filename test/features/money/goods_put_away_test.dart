@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/presentation/purchase_order_stock_seam.da
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/stock/domain/stock_receiving.dart';
 import 'package:deskilo/features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -83,7 +84,7 @@ Future<_World> _world() async {
   return _World(repo, suppliers, config, DemoStockReceivingCommands('ws-1', repo, config, ledger), ledger);
 }
 
-Widget _app(_World w, Set<WorkspacePermission> rights) => purchaseOrdersApp([
+Widget _app(_World w, Set<WorkspacePermission> rights, {StockReceivingCommands? receiving}) => purchaseOrdersApp([
   currentWorkspaceProvider.overrideWith((ref) async => _workspace),
   myMemberProvider.overrideWith((ref) async => null),
   myPermissionsProvider.overrideWithValue(rights),
@@ -99,7 +100,7 @@ Widget _app(_World w, Set<WorkspacePermission> rights) => purchaseOrdersApp([
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
   stockQueriesProvider.overrideWithValue(DemoStockQueries(w.ledger)),
   stockConfigCommandsProvider.overrideWithValue(w.config),
-  stockReceivingCommandsProvider.overrideWithValue(w.receiving),
+  stockReceivingCommandsProvider.overrideWithValue(receiving ?? w.receiving),
   servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
   clockProvider.overrideWithValue(FixedClock(_today)),
 ]);
@@ -129,6 +130,29 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
+/// #5227 -- what the form sends to the stock, kept to be read.
+class _Spy extends DemoStockReceivingCommands {
+  _Spy(_World w) : super('ws-1', w.repo, w.config, w.ledger);
+
+  final sent = <PutAwayAllocation>[];
+
+  @override
+  Future<PutAwayResult> recordAndPutAway(String workspaceId, DeliveryDraft delivery, List<PutAwayAllocation> allocations, String requestId) {
+    sent.addAll(allocations);
+    return super.recordAndPutAway(workspaceId, delivery, allocations, requestId);
+  }
+}
+
+Future<void> _openWith(WidgetTester tester, _World w, Size size, StockReceivingCommands receiving) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(_app(w, _buyer, receiving: receiving));
+  await _settle(tester);
+  await openOrder(tester, '2026-0001');
+  await _settle(tester);
+}
+
 void main() {
   for (final (name, size) in [('phone', const Size(390, 2400)), ('desk', const Size(1440, 2400))]) {
     group('on a $name', () {
@@ -146,7 +170,7 @@ void main() {
         final rows = await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id);
         expect(rows.map((a) => (a.lineNo, a.enteredQuantity.text, a.enteredUnit)), [(1, '20', 'kg')]);
         expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
-        expect(find.textContaining('Coffee beans: 20 of 40 received'), findsOneWidget, reason: 'received and put away read side by side');
+        expect(find.textContaining('Coffee beans: 20 kg of 40 kg received'), findsOneWidget, reason: 'received and put away read side by side');
       });
 
       testWidgets('what remains is put away later, in parts, and never more than arrived', (tester) async {
@@ -177,6 +201,46 @@ void main() {
         expect(find.byKey(ValueKey('purchase-order-putaway-2026-0001-$id')), findsNothing, reason: 'nothing is left to put away');
         final rows = await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id);
         expect(rows.length, 2, reason: 'each part is its own allocation');
+      });
+
+      // #5226 -- every quantity of the delivery says its unit: what is to come, what is rejected, what arrived.
+      testWidgets('#5226 the delivery names the line\'s unit on what is to come, rejected and received', (tester) async {
+        final w = await _world();
+        await _open(tester, w, size, _buyer);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        expect(find.text(_en.purchaseOrderReceiveLine('Coffee beans', '40 kg')), findsOneWidget);
+        expect(find.text(_en.purchaseOrderReceiveLine('Paper towels', '12 roll')), findsOneWidget);
+        expect(find.text(_en.purchaseOrderReceiveRejectedIn('Coffee beans', 'kg')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-1')), '36');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-rejected-1')), '4');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.textContaining('Coffee beans: 36 kg of 40 kg received · ${_en.purchaseOrderLineRejected('4 kg')}'), findsOneWidget);
+      });
+
+      // #5227 -- a total cost is an amount of the valuation currency in the member's format, made minor units once: never
+      // typed in minor units; blank is refused (not known is its own choice) and so is a third decimal of a euro.
+      testWidgets('#5227 a total cost is typed as euros and sent as cents; blank and too many decimals are refused', (tester) async {
+        final w = await _world();
+        final spy = _Spy(w);
+        await _openWith(tester, w, size, spy);
+        await _tap(tester, 'purchase-order-receive-2026-0001');
+        await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
+        await _tap(tester, 'purchase-order-receive-also');
+        await tester.tap(find.text(_en.stockPutAwayCostEntered));
+        await _settle(tester);
+        expect(find.text(_en.stockPutAwayCostTotal), findsOneWidget);
+        expect(find.textContaining('minor units'), findsNothing);
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.text(_en.amountFieldRequired), findsOneWidget, reason: 'blank is not zero and not unknown');
+        await tester.enterText(find.byKey(const ValueKey('putaway-1-total')), '104.456');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(find.text(_en.amountFieldTooManyDecimals(2, 'EUR')), findsOneWidget);
+        expect(spy.sent, isEmpty, reason: 'nothing is sent while a field is refused');
+        await tester.enterText(find.byKey(const ValueKey('putaway-1-total')), '104.45');
+        await _tap(tester, 'purchase-order-receive-confirm');
+        expect(spy.sent.single.cost, isA<KnownCost>().having((c) => c.totalMinor, 'totalMinor', 10445));
       });
 
       testWidgets('a buyer who does not manage the stock is offered no put-away', (tester) async {
