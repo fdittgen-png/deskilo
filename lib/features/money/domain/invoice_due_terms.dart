@@ -5,11 +5,14 @@
 // was frozen at issue a reminder delay later: two deadlines on one page. The default wording now states the delay
 // the invoice was issued with; terms of its own are printed as written.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:meta/meta.dart';
 
 import '../../../core/time/calendar_days.dart';
+import 'report_placeholder.dart';
 
 /// The payment terms [terms] an invoice issued on [issuedAt] and due on [dueAt] prints: its own text as written; the
 /// default wording, when the invoice is due later than its issue, as that delay in calendar days.
+@visibleForTesting
 String coherentPaymentTerms(
   ReportStrings strings,
   String terms, {
@@ -27,7 +30,10 @@ Map<String, Object?> withDueTerms(
   Map<String, Object?> legal,
   DateTime issuedAt,
   DateTime? dueAt,
-) => {
-  ...legal,
-  'payment_terms': coherentPaymentTerms(strings, '${legal['payment_terms'] ?? ''}', issuedAt: issuedAt, dueAt: dueAt),
-};
+) {
+  final key = ReportPlaceholder.paymentTerms.key;
+  return {
+    ...legal,
+    key: coherentPaymentTerms(strings, '${legal[key] ?? ''}', issuedAt: issuedAt, dueAt: dueAt),
+  };
+}
