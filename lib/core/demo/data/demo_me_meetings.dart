@@ -64,17 +64,28 @@ class DemoMeMeetings implements MeMeetingRepository {
 
   /// The people the persona shares a house with, each once, by name.
   List<MeMeetingPerson> _people() {
-    final out = <String, MeMeetingPerson>{};
+    final names = <String, String>{};
+    // #5223 -- as the server: each person once, by account, with the businesses the persona shares with them
+    final shared = <String, Set<String>>{};
     for (final key in DemoSpaceKey.values) {
       final space = fixture.space(key).workspaces;
       if (space.myMember.userId != _me || space.myMember.status.name != 'active') continue;
+      final business = space.workspaces.where((w) => w.id == space.myMember.workspaceId).firstOrNull?.name ?? '';
       for (final m in space.otherMembers) {
         final name = _name(m.userId);
         if (m.isManaged || m.userId == _me || name.isEmpty) continue;
-        out[m.userId] = MeMeetingPerson(id: m.userId, name: name);
+        names[m.userId] = name;
+        (shared[m.userId] ??= <String>{}).add(business);
       }
     }
-    return out.values.toList()..sort((a, b) => compareNames(a.name, b.name));
+    return [
+      for (final MapEntry(key: id, value: name) in names.entries)
+        MeMeetingPerson(
+          id: id,
+          name: name,
+          spaces: ([...shared[id]!.where((b) => b.isNotEmpty)]..sort()).take(3).toList(),
+        ),
+    ]..sort((a, b) => compareNames(a.name, b.name));
   }
 
   _Meeting _seen(String id) => _meetings.firstWhere(
