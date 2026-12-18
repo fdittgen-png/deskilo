@@ -94,15 +94,16 @@ class _RecordTile extends StatelessWidget {
       ].join(' · ')),
       onTap: () => showAppDialog<void>(
         context: context,
-        builder: (_) => Dialog(child: _RecordNotes(workspaceId: workspaceId, recordId: summary.id, canWrite: canWrite)),
+        builder: (_) => Dialog(child: ClientRecordNotes(workspaceId: workspaceId, recordId: summary.id, canWrite: canWrite)),
       ),
     );
   }
 }
 
 /// One record opened on its notes, with the way to add or correct one.
-class _RecordNotes extends ConsumerWidget {
-  const _RecordNotes({required this.workspaceId, required this.recordId, required this.canWrite});
+/// One record's notes, opened from its row; a writer adds a note from here.
+class ClientRecordNotes extends ConsumerWidget {
+  const ClientRecordNotes({super.key, required this.workspaceId, required this.recordId, required this.canWrite});
 
   final String workspaceId;
   final String recordId;

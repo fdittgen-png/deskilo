@@ -980,7 +980,7 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 -- the assistant may mark the client records step as anyone may (dart run tool/build_mcp_contract.dart)
--- restates 1141
+-- restates 1196
 create or replace function public.mcp_operation_catalogue()
 returns jsonb
 language sql

@@ -46,6 +46,7 @@ void main() {
     expect(find.byKey(const ValueKey('client-record-record-1')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('client-record-record-1')));
     await tester.pumpAndSettle();
+    expect(find.byType(ClientRecordNotes), findsOneWidget, reason: 'the row opens the record on its notes');
     expect(find.text(_en.clientRecordNotesNone), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('client-note-add')));
     await tester.pumpAndSettle();
@@ -57,6 +58,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.notes.values.single, ['Prefers mornings']);
     expect(find.text('Prefers mornings'), findsOneWidget);
+  });
+
+  testWidgets('a writer opens a new record (showClientRecordCreate): a purpose is required, then the record is listed',
+      (tester) async {
+    final repo = await _pump(tester);
+    final before = repo.records.length;
+    await tester.tap(find.byKey(const ValueKey('client-records-new')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.clientRecordPurposeRequired), findsOneWidget, reason: 'nothing is sent without a purpose');
+    expect(repo.records.length, before);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('client-record-purpose')), matching: find.byType(EditableText)),
+      'Treatment follow-up',
+    );
+    await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
+    await tester.pumpAndSettle();
+    expect(repo.records.length, before + 1);
   });
 
   testWidgets('a page closed to the reader says only that', (tester) async {
