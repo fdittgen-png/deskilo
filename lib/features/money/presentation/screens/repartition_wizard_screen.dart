@@ -23,6 +23,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -46,6 +47,13 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
   bool _remember = true;
   bool _busy = false;
   final _weights = <String, TextEditingController>{};
+
+  /// #5148 — set once the cost is booked: nothing is left to lose.
+  bool _booked = false;
+
+  /// #5148 — a cost typed or a rule changed and not booked yet: leaving asks.
+  bool get _dirty =>
+      !_booked && (_title.text.trim().isNotEmpty || _amount.text.trim().isNotEmpty || _rule != null || _step > 0);
 
   @override
   void initState() {
@@ -144,6 +152,7 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       return;
     }
     if (ok) {
+      _booked = true;
       ref.invalidate(repartitionRuleProvider);
       AppSnack.success(context, l10n.repartitionBooked);
       unawaited(Navigator.of(context).maybePop());
@@ -188,7 +197,9 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       1 => _ruleStep(l10n, theme, rule: rule, shares: shares, currency: currency, total: total),
       _ => _bookStep(l10n, theme, summary: summary, shares: shares, currency: currency),
     };
-    return WizardScaffold(
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      child: WizardScaffold(
       title: l10n.repartitionWizardTitle,
       steps: steps,
       index: _step,
@@ -199,6 +210,7 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       onFinish: _step == 2 && !_busy && shares.isNotEmpty ? _book : null,
       finishKey: const ValueKey('wizard-book'),
       finishEnabled: !_busy && shares.isNotEmpty,
+      ),
     );
   }
 

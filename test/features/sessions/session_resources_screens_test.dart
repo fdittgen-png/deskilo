@@ -27,7 +27,8 @@ const _phone = Size(390, 844);
 Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String route,
     {Size size = const Size(800, 1400),
     List<Override> extra = const [],
-    List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes}) async {
+    List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes,
+    bool retry = true}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -39,6 +40,8 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
   );
   await tester.pumpWidget(
     ProviderScope(
+      // A read that fails stays failed until Try again, when a test asks so.
+      retry: retry ? null : (_, _) => null,
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
@@ -165,6 +168,35 @@ void main() {
     await _tap(tester, _key('session-room-save'));
     final room = (await resources.rooms('ws-1')).single;
     expect(room.place, (kind: 'office', id: 'of-1'));
+  });
+
+  // #5150 -- a failed read of the places is said in the sheet with Try again, never shown as "no places"; the room
+  // keeps its place, and Try again brings the choice back.
+  testWidgets('a failed read of the places is shown with Try again, and the room keeps its place', (tester) async {
+    var fail = true;
+    final (_, resources) = await _pump(tester, '/sessions/rooms', retry: false, extra: [
+      sessionRoomPlacesProvider.overrideWith((ref) async {
+        if (fail) throw StateError('places unreachable');
+        return const [TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière')];
+      }),
+    ]);
+    final held = await resources.saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 8, place: (kind: 'office', id: 'of-1')));
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(sessionRoomsProvider('ws-1'));
+    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-room-open-${held.id}'));
+    expect(_key('read-failure'), findsOneWidget);
+    expect(_key('session-room-places-retry'), findsOneWidget);
+    expect(_key('session-room-place'), findsNothing);
+    await _tap(tester, _key('session-room-save'));
+    final kept = (await resources.rooms('ws-1')).single;
+    expect(kept.place, (kind: 'office', id: 'of-1'), reason: 'a read that failed changes nothing of the room');
+
+    fail = false;
+    await _tap(tester, _key('session-room-open-${held.id}'));
+    await _tap(tester, _key('session-room-places-retry'));
+    expect(_key('read-failure'), findsNothing);
+    expect(_key('session-room-place'), findsOneWidget);
+    expect(_key('session-room-place-notice'), findsOneWidget);
   });
 
   testWidgets('#4719 a room is given an office booked during its classes: it is saved, and the booking is listed under it',

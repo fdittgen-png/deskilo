@@ -77,12 +77,9 @@ abstract final class _Editor {
       'roomCapacity': '${room?.capacity ?? SessionResourceLimits.minCapacity}',
     });
     int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
-    // #4690 -- the offices, tables and levels of the floor plan this room may be, by level; none read (or none wired)
-    // hides the choice
+    // #4690 -- the offices, tables and levels of the floor plan this room may be, by level; none wired hides the choice.
+    // #5150 -- read inside the sheet: a read that failed is said there with Try again, and the room keeps its place.
     var place = room?.place;
-    final plan = await ref.read(sessionRoomPlacesProvider.future).catchError((Object _) => const <TillBoardPlace>[]);
-    final places = [for (final p in plan) if (roomPlaceKinds.contains(p.kind)) p];
-    if (!context.mounted) return;
     String wire(RoomPlace? p) => p == null ? '' : '${p.kind}:${p.id}';
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
@@ -138,25 +135,36 @@ abstract final class _Editor {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             ),
           ),
-          if (places.isNotEmpty) ...[
-            AppDropdownField<String>(
-              key: const ValueKey('session-room-place'),
-              label: l10n.sessionRoomPlace,
-              value: wire(place),
-              items: [
-                ('', l10n.sessionRoomPlaceNone),
-                for (final p in places) ('${p.kind}:${p.id}', p.label),
-              ],
-              onChanged: (v) {
-                final chosen = places.where((p) => '${p.kind}:${p.id}' == v).firstOrNull;
-                place = chosen == null ? null : (kind: chosen.kind, id: chosen.id);
-                refresh();
+          Consumer(
+            builder: (context, ref, _) => AsyncReadBody<List<TillBoardPlace>>.part(
+              value: ref.watch(sessionRoomPlacesProvider),
+              onRetry: () => ref.invalidate(sessionRoomPlacesProvider),
+              retryKey: const ValueKey('session-room-places-retry'),
+              data: (plan) {
+                final places = [for (final p in plan) if (roomPlaceKinds.contains(p.kind)) p];
+                if (places.isEmpty) return const SizedBox.shrink();
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  AppDropdownField<String>(
+                    key: const ValueKey('session-room-place'),
+                    label: l10n.sessionRoomPlace,
+                    value: wire(place),
+                    items: [
+                      ('', l10n.sessionRoomPlaceNone),
+                      for (final p in places) ('${p.kind}:${p.id}', p.label),
+                    ],
+                    onChanged: (v) {
+                      final chosen = places.where((p) => '${p.kind}:${p.id}' == v).firstOrNull;
+                      place = chosen == null ? null : (kind: chosen.kind, id: chosen.id);
+                      refresh();
+                    },
+                  ),
+                  if (place != null)
+                    Text(l10n.sessionRoomPlaceNotice, key: const ValueKey('session-room-place-notice'),
+                        style: Theme.of(context).textTheme.bodySmall),
+                ]);
               },
             ),
-            if (place != null)
-              Text(l10n.sessionRoomPlaceNotice, key: const ValueKey('session-room-place-notice'),
-                  style: Theme.of(context).textTheme.bodySmall),
-          ],
+          ),
         ],
       ),
     );

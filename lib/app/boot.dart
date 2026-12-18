@@ -65,8 +65,11 @@ Future<void> _warm(Ref ref) async {
   await tolerant(ref.read(authStateProvider.future));
   // The active workspace decides what home shows; null (signed out or
   // onboarding) means there is nothing more to warm.
-  final workspace =
-      await ref.read(currentWorkspaceProvider.future).catchError((_) => null);
+  final workspace = await ref.read(currentWorkspaceProvider.future).catchError((Object e, StackTrace st) {
+    // #5150 -- a warm-up only: home reads the workspace itself and says a failure.
+    TraceLogger.instance.warn('boot', 'warm-up: workspace not read', error: e, stackTrace: st);
+    return null;
+  });
   if (workspace == null) return;
 
   // The Reserve hub's data, in parallel: levels then the plan of the first
@@ -74,9 +77,11 @@ Future<void> _warm(Ref ref) async {
   // granularity (window chips and gates). #3102 — only the plan waits for
   // the levels; the rest no longer waits behind them.
   Future<void> levelsThenPlan() async {
-    final levels = await ref.read(levelsProvider.future).catchError(
-          (_) => const <Level>[],
-        );
+    final levels = await ref.read(levelsProvider.future).catchError((Object e, StackTrace st) {
+      // #5150 -- the Reserve hub reads the levels itself and says a failure; here the plan is just not warmed.
+      TraceLogger.instance.warn('boot', 'warm-up: levels not read', error: e, stackTrace: st);
+      return const <Level>[]; // empty-ok: a warm-up only, never shown; the Reserve hub reads the levels again
+    });
     if (levels.isNotEmpty) {
       await tolerant(ref.read(floorPlanProvider(levels.first.id).future));
     }

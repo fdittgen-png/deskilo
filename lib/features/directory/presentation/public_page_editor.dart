@@ -13,6 +13,7 @@ import '../../../core/ui/kit/form_scroll.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/unsaved_changes_guard.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/providers/business_kind_providers.dart';
@@ -43,6 +44,10 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
   bool _loading = false;
   String _host = 'association';
   bool _published = false, _loaded = false, _busy = false, _failed = false;
+
+  /// #5148 — what the server holds of the switch and the inherited fields, so Back asks only over an unsaved edit.
+  bool _savedPublished = false;
+  Set<String> _savedFollowing = {};
 
   /// #2086 — the inherited fields that still follow the workspace
   /// information; editing one makes it the owner's override.
@@ -95,8 +100,8 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
           _draft = draft;
           _host = draft.hostType ?? 'association';
           _place.value = draft.place;
-          _published = page.published;
-          _following = page.following;
+          _published = _savedPublished = page.published;
+          _following = _savedFollowing = page.following;
           _offer = page.offer;
           _facetChanges.value = draft;
           _hoursNote.text = _offer?.openingHours?.note ?? '';
@@ -129,17 +134,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
       action: () async {
         preview = await ref.read(publicationActionsProvider).savePage(
           workspace,
-          _draft!.diff(
-            _facetChanges.value
-                .copyWith(
-                  hostType: _host,
-                  texts: {
-                    for (final entry in _controllers.entries)
-                      entry.key: entry.value.text.trim(),
-                  },
-                )
-                .withPlace(_place.value),
-          ),
+          _draft!.diff(_edited()),
           following: _following,
           published: _published,
         );
@@ -150,6 +145,8 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
     final saved = preview;
     if (ok && saved != null) {
       _draft = PublicationDraft.fromDocument(saved.document);
+      _savedPublished = _published;
+      _savedFollowing = _following;
       _offer = saved;
       _facetChanges.value = _draft!;
       ref.invalidate(discoveryListingProvider);
@@ -203,7 +200,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
           _controllers[field]?.text = draft.text(field) ?? '';
         }
       }
-      _following = answer.following;
+      _following = _savedFollowing = answer.following;
       _draft = draft;
     });
     if (page != null) ref.invalidate(discoveryListingProvider);
@@ -235,6 +232,37 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
       ),
     );
     return ok ?? false;
+  }
+
+  /// The page as edited, in the shape [_save] sends.
+  PublicationDraft _edited() => _facetChanges.value
+      .copyWith(
+        hostType: _host,
+        texts: {
+          for (final entry in _controllers.entries)
+            entry.key: entry.value.text.trim(),
+        },
+      )
+      .withPlace(_place.value);
+
+  /// #5148 — an edit not yet saved: a field, the kind of host, a fact, the hours note, the place, the switch or an
+  /// inherited field taken over. An absent stored text reads as empty, as the fields show it.
+  bool get _dirty {
+    final stored = _draft;
+    if (!_loaded || stored == null) return false;
+    final edited = _edited();
+    bool sameText(String? a, String? b) => (a ?? '').trim() == (b ?? '').trim();
+    bool sameFacet(List<String>? a, List<String>? b) => (a ?? const []).join(',') == (b ?? const []).join(',');
+    return !sameText(stored.hostType ?? 'association', edited.hostType) ||
+        _fields.any((f) => !sameText(stored.text(f), edited.text(f))) ||
+        !sameFacet(stored.amenities, edited.amenities) ||
+        !sameFacet(stored.accessibility, edited.accessibility) ||
+        !sameText(stored.hoursNote, edited.hoursNote) ||
+        stored.place?.latitude != edited.place?.latitude ||
+        stored.place?.longitude != edited.place?.longitude ||
+        _published != _savedPublished ||
+        _following.length != _savedFollowing.length ||
+        !_following.containsAll(_savedFollowing);
   }
 
   void _override(String field) {
@@ -326,7 +354,10 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
       'plan_url': l.portalPublicPlan,
       'plans': l.portalPlans,
     };
-    return Scaffold(
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      refreshOn: Listenable.merge([..._controllers.values, _facetChanges, _place, _hoursNote]),
+      child: Scaffold(
       appBar: pageBar(context,
         title: l.portalPublication,
       ),
@@ -403,6 +434,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
                 ),
               ],
             ),
+      ),
     );
   }
 }

@@ -91,7 +91,10 @@ class TillSession {
     _queued++;
     _set(_now.copyWith(busy: true));
     final done = _tail.then((_) => work());
-    _tail = done.catchError((Object _) {});
+    // #5150 -- the caller of [work] is answered by `done`; the tail only keeps the queue moving, and says what broke it.
+    _tail = done.catchError((Object e, StackTrace st) {
+      TraceLogger.instance.warn('till', 'queued till step failed', error: e, stackTrace: st);
+    });
     return done.whenComplete(() {
       if (--_queued == 0) _set(_now.copyWith(busy: false));
     });
