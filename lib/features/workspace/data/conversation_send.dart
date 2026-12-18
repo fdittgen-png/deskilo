@@ -22,8 +22,8 @@ Future<void> sendConversationOnce(
   if (requestId == null) return rpc('send_conversation_message', released);
   try {
     await rpc('send_conversation_message_v2', {...released, 'p_request_id': requestId});
-  } on PostgrestException catch (e, st) {
-    if (!isMissingFunction(e)) rethrow;
+  } on Object catch (e, st) {
+    if (e is! PostgrestException || !isMissingFunction(e)) rethrow;
     TraceLogger.instance.log(TraceLevel.info, 'messaging', 'server before 1196: message sent without its request id',
         stackTrace: st);
     await rpc('send_conversation_message', released);

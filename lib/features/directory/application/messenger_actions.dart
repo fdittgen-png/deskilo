@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/data/server_error.dart';
+import '../../../core/ids/pending_send_ids.dart';
 import '../domain/account_group.dart';
 import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
 import '../domain/messenger.dart';
 import '../domain/messenger_repository.dart';
-import '../domain/pending_send_ids.dart';
 
 /// #1824 — what a person asks the messenger to do, decided once.
 ///

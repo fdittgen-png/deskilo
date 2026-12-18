@@ -40,9 +40,9 @@ select is((select id from answers where label='again'),(select id from answers w
 select is((select count(*) from public.member_notes where conversation_id='00000000-0000-4000-8000-0000005153d1' and body='See you at nine'),2::bigint,'the same request is one message, another id with the same words is another');
 select is((select to_member_id from public.member_notes where id=(select id from answers where label='first')),'00000000-0000-4000-8000-0000005153c2'::uuid,'a direct message keeps its recipient');
 select throws_ok($$select public.send_conversation_message_v2('00000000-0000-4000-8000-0000005153d2','Hello team','00000000-0000-4000-8000-0000005153e1')$$,
-  'request id already used for another conversation','an id already used in another conversation is refused');
+  'DKG07','request id already used for another conversation','an id already used in another conversation is refused');
 select throws_ok($$select public.send_conversation_message_v2('00000000-0000-4000-8000-0000005153d2','Hello team',null)$$,
-  'request id required','a send without its request id is refused');
+  'DKN02','request id required','a send without its request id is refused');
 
 -- The other member, with the same request id: their own message.
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000005153a2","role":"authenticated"}',true);
@@ -60,3 +60,4 @@ reset role;
 select ok(not has_function_privilege('anon','public.send_conversation_message_v2(uuid,text,uuid)','execute'),'anonymous callers cannot send');
 
 select * from finish();
+rollback;

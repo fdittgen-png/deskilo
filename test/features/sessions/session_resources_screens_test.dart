@@ -10,6 +10,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/devices/device_board.dart' show TillBoardPlace;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/presentation/session_rooms_screen.dart' show SessionRoomPlaceField;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -184,6 +185,7 @@ void main() {
     ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(sessionRoomsProvider('ws-1'));
     await _frames(tester);
     await _tap(tester, _key('session-room-open-${held.id}'));
+    expect(find.byType(SessionRoomPlaceField), findsOneWidget, reason: 'the place of the room is asked inside its sheet');
     expect(_key('read-failure'), findsOneWidget);
     expect(_key('session-room-places-retry'), findsOneWidget);
     expect(_key('session-room-place'), findsNothing);

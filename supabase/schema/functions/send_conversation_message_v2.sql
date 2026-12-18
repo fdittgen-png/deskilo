@@ -13,12 +13,12 @@ declare
   v_id uuid;
   v_sent public.member_notes;
 begin
-  if p_request_id is null then raise exception 'request id required'; end if;
+  if p_request_id is null then raise exception 'request id required' using errcode = 'DKN02', detail = 'request_id'; end if;
   select * into v_conversation from public.conversations
    where id = p_conversation_id;
-  if v_conversation.id is null then raise exception 'no such conversation'; end if;
+  if v_conversation.id is null then raise exception 'no such conversation' using errcode = 'DKN01', detail = 'conversation'; end if;
   if length(btrim(coalesce(p_body, ''))) = 0 then
-    raise exception 'empty message';
+    raise exception 'empty message' using errcode = 'DKN02', detail = 'body';
   end if;
 
   select p.member_id into v_me
@@ -28,7 +28,7 @@ begin
      and m.user_id = auth.uid()
      and m.status = 'active'
      and p.left_at is null;
-  if v_me is null then raise exception 'not in this conversation'; end if;
+  if v_me is null then raise exception 'not in this conversation' using errcode = 'DKN01', detail = 'conversation'; end if;
 
   -- The same request from the same sender, twice at once or once again later: one message, the same answer.
   perform pg_advisory_xact_lock(hashtextextended('conversation_message:' || v_me::text || p_request_id::text, 0));
@@ -36,7 +36,7 @@ begin
    where from_member_id = v_me and request_id = p_request_id;
   if v_sent.id is not null then
     if v_sent.conversation_id is distinct from p_conversation_id then
-      raise exception 'request id already used for another conversation';
+      raise exception 'request id already used for another conversation' using errcode = 'DKG07';
     end if;
     return v_sent.id;
   end if;

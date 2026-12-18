@@ -134,7 +134,7 @@ abstract final class _Editor {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             ),
           ),
-          _RoomPlaceField(
+          SessionRoomPlaceField(
             place: () => place,
             onChanged: (chosen) {
               place = chosen;
@@ -149,8 +149,8 @@ abstract final class _Editor {
 
 /// #4690 -- the floor-plan place a room may be; none wired hides the choice. #5150 -- a read that failed is said
 /// with Try again, and the room keeps its place.
-class _RoomPlaceField extends ConsumerWidget {
-  const _RoomPlaceField({required this.place, required this.onChanged});
+class SessionRoomPlaceField extends ConsumerWidget {
+  const SessionRoomPlaceField({super.key, required this.place, required this.onChanged});
 
   final RoomPlace? Function() place;
   final ValueChanged<RoomPlace?> onChanged;
