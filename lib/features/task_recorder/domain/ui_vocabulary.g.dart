@@ -1109,6 +1109,7 @@ const Set<String> uiKeys = {
   'day-count',
   'day-deposits-returned',
   'day-differences',
+  'day-impossible',
   'day-last',
   'day-none',
   'day-problem',
