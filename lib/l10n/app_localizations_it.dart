@@ -26146,6 +26146,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarOpenReceived => 'Apri come ricevuto';
 
   @override
+  String meCalendarSiteTime(String times, String place) {
+    return '$times a $place';
+  }
+
+  @override
   String get meCalendarSubscribe => 'Si abboni da un altro calendario';
 
   @override
@@ -26159,6 +26164,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCommandNewMessage => 'Nuovo messaggio';
+
+  @override
+  String meCommandNoSuchDay(String text) {
+    return '«$text» non è un giorno del calendario: controlli il giorno e il mese';
+  }
 
   @override
   String meCommandNone(String query) {

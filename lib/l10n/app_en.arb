@@ -34169,6 +34169,20 @@
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
   },
+  "meCalendarSiteTime": "{times} in {place}",
+  "@meCalendarSiteTime": {
+    "description": "#5224 a date of a business on another clock: its time there, e.g. \"1:00 PM – 9:00 PM in New York\"",
+    "placeholders": {
+      "times": {
+        "type": "String",
+        "example": "1:00 PM – 9:00 PM"
+      },
+      "place": {
+        "type": "String",
+        "example": "New York"
+      }
+    }
+  },
   "meCalendarSubscribe": "Subscribe from another calendar",
   "@meCalendarSubscribe": {
     "description": "#4735 M2 the person's calendar: open the subscription address sheet"
@@ -34188,6 +34202,16 @@
   "meCommandNewMessage": "New message",
   "@meCommandNewMessage": {
     "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNoSuchDay": "“{text}” is not a day of the calendar: check the day and the month",
+  "@meCommandNoSuchDay": {
+    "description": "#5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "2026-02-31"
+      }
+    }
   },
   "meCommandNone": "Nothing matches “{query}”",
   "@meCommandNone": {
