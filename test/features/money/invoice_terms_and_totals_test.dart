@@ -53,6 +53,10 @@ Invoice _march({DateTime? dueOn}) => Invoice(
     InvoiceLine(kind: 'service', label: 'Monthly advisory retainer', amountCents: 36000, vatPercent: 19),
   ],
   totalCents: 186000,
+  // frozen at issue: 186000 gross at 19 %
+  vatTotals: const [
+    InvoiceVatTotal(percent: 19, category: 'S', grossCents: 186000, netCents: 156303, vatCents: 29697),
+  ],
   currency: 'EUR',
   memberName: 'Bruno Kessler',
   memberAddress: '',
