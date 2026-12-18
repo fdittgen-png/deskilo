@@ -1,0 +1,32 @@
+{
+  "@@locale": "fr",
+  "leaseMatchBillsLoading": "Lecture des factures du bailleur…",
+  "@leaseMatchBillsLoading": {
+    "description": "#5235 While the lessor’s bills are read in the match dialog."
+  },
+  "leaseMatchBillsFailed": "Les factures n’ont pas pu être lues.",
+  "@leaseMatchBillsFailed": {
+    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
+  },
+  "leaseMatchBillGone": "Cette facture ne peut plus être rapprochée : choisissez-en une autre.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
+  "leaseMatchDetailFailed": "Cette facture n’a pas pu être lue.",
+  "@leaseMatchDetailFailed": {
+    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
+  },
+  "leaseMatchLineChoose": "Choisissez la ligne de la facture qui paie ce mois.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
+  },
+  "leaseMatchFrom": "De {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  }
+}

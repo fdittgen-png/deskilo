@@ -161,6 +161,7 @@ class RentedRoomsView extends ConsumerWidget {
                     rental.id,
                     currencyCode: rental.currency,
                     canMatch: canMatch,
+                    lessorSupplierId: rental.supplierId,
                   ),
                 ),
             ],

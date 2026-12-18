@@ -37066,11 +37066,41 @@ abstract class AppLocalizations {
   /// **'Bill'**
   String get leaseMatchBill;
 
+  /// #5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed).
+  ///
+  /// In en, this message translates to:
+  /// **'This bill can no longer be matched: choose another.'**
+  String get leaseMatchBillGone;
+
+  /// #5235 The bills of the match dialog could not be read; a Try again button follows.
+  ///
+  /// In en, this message translates to:
+  /// **'The bills could not be read.'**
+  String get leaseMatchBillsFailed;
+
+  /// #5235 While the lessor’s bills are read in the match dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the lessor’s bills…'**
+  String get leaseMatchBillsLoading;
+
+  /// #5235 The chosen bill’s lines could not be read; a Try again button follows.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill could not be read.'**
+  String get leaseMatchDetailFailed;
+
   /// #2575 commitment matching
   ///
   /// In en, this message translates to:
   /// **'Matched'**
   String get leaseMatchDone;
+
+  /// #5235 The supplier of the chosen bill. supplier: its name
+  ///
+  /// In en, this message translates to:
+  /// **'From {supplier}'**
+  String leaseMatchFrom(String supplier);
 
   /// #2575 commitment matching
   ///
@@ -37089,6 +37119,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Line of the bill'**
   String get leaseMatchLine;
+
+  /// #5235 Helper under the line picker of a bill with several lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the line of the bill that pays this month.'**
+  String get leaseMatchLineChoose;
 
   /// #2575 commitment matching
   ///
@@ -60174,6 +60210,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{every month} other{every {count} months}}'**
   String scheduleEveryMonths(int count);
 
+  /// #5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}.'**
+  String scheduleEveryProblem(int max);
+
   /// #3485 Schedule interval or repetition count (ICU plural).
   ///
   /// In en, this message translates to:
@@ -60197,6 +60239,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule a recurring expense'**
   String get scheduleNew;
+
+  /// #5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Next due dates: {dates}'**
+  String scheduleNextDates(String dates);
 
   /// Shown as a text in expense schedule sheet (money).
   ///
@@ -60228,6 +60276,12 @@ abstract class AppLocalizations {
   /// **'Scheduled — waiting for the validators to confirm it.'**
   String get schedulePending;
 
+  /// #5217 When a recurring expense stops: never by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats until it is ended'**
+  String get scheduleRunsUntilEnded;
+
   /// Shown as a title in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60258,6 +60312,18 @@ abstract class AppLocalizations {
   /// **'Rejected'**
   String get scheduleStatusRejected;
 
+  /// #5217 When a recurring expense stops: after a number of repetitions (ICU plural).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Stops after {count} time} other{Stops after {count} times}}'**
+  String scheduleStopsAfter(int count);
+
+  /// #5217 When a recurring expense stops: its end date. date: a formatted date
+  ///
+  /// In en, this message translates to:
+  /// **'Last due date on or before {date}'**
+  String scheduleStopsOn(String date);
+
   /// Shown as a text in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60281,6 +60347,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repetitions (empty = until the end date)'**
   String get scheduleTimesLabel;
+
+  /// #5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}, or empty to repeat until the end date.'**
+  String scheduleTimesProblem(int max);
 
   /// Shown as the label of a field in expense schedule sheet (money).
   ///

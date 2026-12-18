@@ -13756,9 +13756,34 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "Esta factura ya no se puede conciliar: elija otra.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
+  "leaseMatchBillsFailed": "No se pudieron leer las facturas.",
+  "@leaseMatchBillsFailed": {
+    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
+  },
+  "leaseMatchBillsLoading": "Leyendo las facturas del arrendador…",
+  "@leaseMatchBillsLoading": {
+    "description": "#5235 While the lessor’s bills are read in the match dialog."
+  },
+  "leaseMatchDetailFailed": "No se pudo leer esta factura.",
+  "@leaseMatchDetailFailed": {
+    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
+  },
   "leaseMatchDone": "Conciliado",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "De {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "Este mes aún espera {remaining}. Elija la factura del arrendador que lo cubre.",
   "@leaseMatchHint": {
@@ -13781,6 +13806,10 @@
   "leaseMatchLine": "Línea de la factura",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Elija la línea de la factura que paga este mes.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Factura {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -21894,24 +21923,73 @@
   "scheduleEveryDays": "{count, plural, one{cada día} other{cada {count} días}}",
   "scheduleEveryLabel": "Cada",
   "scheduleEveryMonths": "{count, plural, one{cada mes} other{cada {count} meses}}",
+  "scheduleEveryProblem": "Un número entero de 1 a {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{cada semana} other{cada {count} semanas}}",
   "scheduleMissingFields": "Se necesitan el nombre y el importe.",
   "scheduleMonthly": "mensual",
   "scheduleNew": "Programar un gasto recurrente",
+  "scheduleNextDates": "Próximos vencimientos: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "próxima: {date}",
   "scheduleNoEnd": "Sin fecha de fin",
   "scheduleNoSupplier": "Ningún proveedor",
   "schedulePaysSupplier": "paga a {supplier}",
   "schedulePending": "Programado — a la espera de la confirmación de los validadores.",
+  "scheduleRunsUntilEnded": "Se repite hasta que se finalice",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  },
   "scheduleStartsOn": "Primer vencimiento",
   "scheduleStatusActive": "Activa",
   "scheduleStatusEnded": "Terminada",
   "scheduleStatusPending": "Pendiente de validación",
   "scheduleStatusRejected": "Rechazada",
+  "scheduleStopsAfter": "{count, plural, one{Termina tras {count} vez} other{Termina tras {count} veces}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Último vencimiento como muy tarde el {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Programar",
   "scheduleSupplierLabel": "Proveedor al que paga (opcional)",
   "scheduleTimes": "{count, plural, one{1 vez} other{{count} veces}}",
   "scheduleTimesLabel": "Repeticiones (vacío = hasta la fecha de fin)",
+  "scheduleTimesProblem": "Un número entero de 1 a {max}, o vacío para repetir hasta la fecha de fin.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleTitleLabel": "Qué (p. ej. Internet)",
   "scheduleUnitDays": "días",
   "scheduleUnitLabel": "Unidad",

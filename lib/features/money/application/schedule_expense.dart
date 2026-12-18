@@ -18,6 +18,7 @@
 // reason whatever a future caller forgets.
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
+import '../domain/schedule_cadence.dart';
 
 /// What answering an occurrence at a given amount means.
 enum OccurrenceAnswer {
@@ -111,6 +112,8 @@ class ExpenseSchedules {
     ScheduleDetails details = const ScheduleDetails(),
   }) async {
     if (!isSchedulable(title: title, amountCents: amountCents)) return false;
+    // #5217 -- an interval or a count outside the server's bounds is refused here, before anything is written
+    if (!isScheduleCadence(every: every, repeatCount: repeatCount)) return false;
     final id = await _money.createExpenseSchedule(
       workspaceId: workspaceId,
       title: title.trim(),

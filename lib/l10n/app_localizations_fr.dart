@@ -23712,7 +23712,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaseMatchBill => 'Facture';
 
   @override
+  String get leaseMatchBillGone =>
+      'Cette facture ne peut plus être rapprochée : choisissez-en une autre.';
+
+  @override
+  String get leaseMatchBillsFailed => 'Les factures n’ont pas pu être lues.';
+
+  @override
+  String get leaseMatchBillsLoading => 'Lecture des factures du bailleur…';
+
+  @override
+  String get leaseMatchDetailFailed => 'Cette facture n’a pas pu être lue.';
+
+  @override
   String get leaseMatchDone => 'Rapproché';
+
+  @override
+  String leaseMatchFrom(String supplier) {
+    return 'De $supplier';
+  }
 
   @override
   String leaseMatchHint(String remaining) {
@@ -23726,6 +23744,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaseMatchLine => 'Ligne de la facture';
+
+  @override
+  String get leaseMatchLineChoose =>
+      'Choisissez la ligne de la facture qui paie ce mois.';
 
   @override
   String leaseMatchLineText(String reference, String amount) {
@@ -38243,6 +38265,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String scheduleEveryProblem(int max) {
+    return 'Un nombre entier de 1 à $max.';
+  }
+
+  @override
   String scheduleEveryWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38262,6 +38289,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduleNew => 'Programmer une dépense récurrente';
+
+  @override
+  String scheduleNextDates(String dates) {
+    return 'Prochaines échéances : $dates';
+  }
 
   @override
   String scheduleNextDue(Object date) {
@@ -38284,6 +38316,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Programmé — en attente de la confirmation des validateurs.';
 
   @override
+  String get scheduleRunsUntilEnded => 'Se répète jusqu’à ce qu’on y mette fin';
+
+  @override
   String get scheduleStartsOn => 'Première échéance';
 
   @override
@@ -38297,6 +38332,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduleStatusRejected => 'Rejetée';
+
+  @override
+  String scheduleStopsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'S’arrête après $count fois',
+      one: 'S’arrête après $count fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleStopsOn(String date) {
+    return 'Dernière échéance au plus tard le $date';
+  }
 
   @override
   String get scheduleSubmit => 'Programmer';
@@ -38318,6 +38369,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scheduleTimesLabel =>
       'Répétitions (vide = jusqu\'à la date de fin)';
+
+  @override
+  String scheduleTimesProblem(int max) {
+    return 'Un nombre entier de 1 à $max, ou vide pour répéter jusqu’à la date de fin.';
+  }
 
   @override
   String get scheduleTitleLabel => 'Quoi (ex. Internet)';
