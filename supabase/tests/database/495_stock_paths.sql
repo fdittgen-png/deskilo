@@ -280,8 +280,8 @@ select is(pg_temp.run_as(pg_temp.u(1), format('select public.stock_move_v1(%L, %
 select is(pg_temp.run_as(pg_temp.u(1), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(900))), 'none',
   'a generic move''s request is not this family''s outcome');
 update public.workspaces set role_permissions = '{"member": ["viewStock", "manageStock"]}' where id = pg_temp.u(101);
-select is(pg_temp.run_as(pg_temp.u(2), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(960))), 'none',
-  'and a request somebody else made is not read, though the reader may move stock too');
+select is(pg_temp.run_as(pg_temp.u(2), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(960))), 'ERR DKG31 {"reason": "request_owner"}',
+  'and a request somebody else made is not read, though the reader may move stock too: it is refused');
 update public.workspaces set role_permissions = '{"member": ["viewStock", "manageServices"]}' where id = pg_temp.u(101);
 
 -- 7. The bridge never takes a lot past its date, and says which refusal it is.
