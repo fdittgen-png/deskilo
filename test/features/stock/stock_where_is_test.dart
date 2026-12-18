@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_stock_where_is.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/stock/domain/stock_trace_chain.dart';
 import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo/features/stock/presentation/stock_where_is_screen.dart';
@@ -19,6 +20,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -90,10 +92,18 @@ DemoStockWhereIs _demo() {
   return DemoStockWhereIs(DemoStockLedger('ws-1', config), DemoStockTags());
 }
 
-Future<void> _open(WidgetTester tester, StockWhereIs port, String itemId, Size size, {_Chain? chain}) async {
+Future<void> _open(WidgetTester tester, StockWhereIs port, String itemId, Size size, {_Chain? chain, bool routed = false}) async {
+  // #5225 -- routed: the screen under a router that also knows Transfers, so a tap on the road can be followed.
+  final router = routed
+      ? GoRouter(routes: [
+          GoRoute(path: '/', builder: (_, _) => StockWhereIsScreen(itemId: itemId)),
+          GoRoute(path: Routes.stockTransfers, builder: (_, _) => const Text('transfers-page')),
+        ])
+      : null;
   await pumpApp(
     tester,
-    StockWhereIsScreen(itemId: itemId),
+    router == null ? StockWhereIsScreen(itemId: itemId) : null,
+    router: router,
     size: size,
     overrides: [
       ...standardTestOverrides(),
@@ -155,6 +165,26 @@ void main() {
         expect(find.byKey(const ValueKey('stock-where-transit-total')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-where-away-b-')), findsNothing);
         expect(find.text(_en.stockWhereIsWentOut('1 piece')), findsOneWidget, reason: 'one piece, in the singular');
+      });
+
+      testWidgets('#5225 a load on the road opens Transfers, where it is received', (tester) async {
+        await _open(tester, _demo(), 'demo-item-mugs', size, routed: true);
+        final t = (await _demo().whereIs('ws-1', 'demo-item-mugs')).transit!.first;
+        final row = find.byKey(ValueKey('stock-where-transit-${t.transferId}-${t.lotId ?? ''}'));
+        await tester.ensureVisible(row);
+        await tester.tap(row);
+        await _frames(tester);
+        expect(find.text('transfers-page'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#5225 at a past day the road\'s one line opens Transfers as it is', (tester) async {
+        await _open(tester, _Fixed(_pastAnswer()), 'i1', size, routed: true);
+        final row = find.byKey(const ValueKey('stock-where-transit-total'));
+        await tester.ensureVisible(row);
+        await tester.tap(row);
+        await _frames(tester);
+        expect(find.text('transfers-page'), findsOneWidget);
       });
 
       testWidgets('the gift basket: its pieces are listed with their tag', (tester) async {

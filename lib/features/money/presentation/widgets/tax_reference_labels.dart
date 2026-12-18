@@ -5,20 +5,23 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/country/postal_geography.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/rate_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'tax_reference_component_fields.dart';
 
-/// A one-line reading of a value, for lists.
-String taxValueSummary(AppLocalizations l10n, TaxValue v, String? locale) => switch (v) {
+/// A one-line reading of a value, for lists, in the reader's [format] (#5227: a threshold as money of its currency).
+String taxValueSummary(AppLocalizations l10n, TaxValue v, AppFormat format) => _summary(l10n, v, format, format.locale);
+
+String _summary(AppLocalizations l10n, TaxValue v, AppFormat format, String locale) => switch (v) {
   RateValue() => '${v.label} (${ratePercentText(v.percent, locale: locale)})',
   EuMemberValue() => v.aliasOf,
   ExemptionTextValue() => v.text,
   VatIdPatternValue() => v.pattern,
   CatalogueNoteValue() => v.text,
   GroupExampleValue() => l10n.labelWithValue(v.group, v.text),
-  ThresholdValue() => '${v.cents} ${v.currency} (${v.effect})',
+  ThresholdValue() => '${format.money(v.cents, currency: v.currency)} (${v.effect})',
   TaxPointValue() => v.standard,
   MandateValue() => l10n.labelWithValue(v.duty, v.from),
   IssuingGateValue() => v.issues ? v.currency : '-',

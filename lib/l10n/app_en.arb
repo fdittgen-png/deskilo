@@ -63871,15 +63871,15 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Amount (minor units)",
+  "taxRefCents": "Amount",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group's sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file's VAT table.",
   "@taxRefChKmuKeys": {
     "description": "#2377 Tax reference editor: the keys of the Swiss journal's MWST code rows."
   },
-  "taxRefChargeCents": "Charged once passed (minor units, stamp duty)",
+  "taxRefChargeCents": "Charged once passed (stamp duty)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

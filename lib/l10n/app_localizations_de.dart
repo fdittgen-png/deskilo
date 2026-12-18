@@ -49688,15 +49688,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefCategory => 'EN-16931-Kategorie';
 
   @override
-  String get taxRefCents => 'Betrag (kleinste Einheit)';
+  String get taxRefCents => 'Betrag';
 
   @override
   String get taxRefChKmuKeys =>
       'Schweizer Journal (Format ch_kmu): Schlüssel ch_kmu/tax:<Gruppe> gibt den MWST-Code der Umsätze einer Satzgruppe, ch_kmu/input:<Gruppe> den ihrer Vorsteuer auf Material und Dienstleistungen (Ziffer 400), ch_kmu/asset:<Gruppe> den der Vorsteuer auf Investitionen (Ziffer 405) als Steuercode; der Code muss in der MWST-Tabelle der Banana-Datei stehen.';
 
   @override
-  String get taxRefChargeCents =>
-      'Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)';
+  String get taxRefChargeCents => 'Darüber fälliger Betrag (Stempelsteuer)';
 
   @override
   String get taxRefColumnKey => 'Schlüssel';

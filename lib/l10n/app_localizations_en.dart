@@ -49125,15 +49125,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefCategory => 'EN 16931 category';
 
   @override
-  String get taxRefCents => 'Amount (minor units)';
+  String get taxRefCents => 'Amount';
 
   @override
   String get taxRefChKmuKeys =>
       'Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group\'s sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file\'s VAT table.';
 
   @override
-  String get taxRefChargeCents =>
-      'Charged once passed (minor units, stamp duty)';
+  String get taxRefChargeCents => 'Charged once passed (stamp duty)';
 
   @override
   String get taxRefColumnKey => 'Key';
