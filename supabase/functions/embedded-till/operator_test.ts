@@ -258,7 +258,9 @@ Deno.test("a payment whose answer was lost is sent again as the same request, an
   const rest: RestCall = (_fn, body, _bearer) => {
     const id = JSON.parse(body).p_request_id as string;
     const kept = taken.get(id);
-    if (kept && kept.body !== body) return Promise.resolve({ status: 400, bytes: new TextEncoder().encode('{"code":"P0001"}') });
+    if (kept && kept.body !== body) {
+      return Promise.resolve({ status: 400, bytes: new TextEncoder().encode('{"code":"DKG30","details":"{\\"reason\\": \\"request_changed\\"}"}') });
+    }
     if (!kept) {
       effects++;
       taken.set(id, { body, answer: '{"receipt_id":"r","number":"T-7","replayed":false}' });
@@ -281,4 +283,18 @@ Deno.test("a payment whose answer was lost is sent again as the same request, an
   const changed = command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [{ kind: "cash", amount_minor: "2000" }] });
   assertEquals((await (await handle(post(changed), { ...renewed.deps, rest })).json()).reason, "uncertain");
   assertEquals(effects, 1, "and still one sale");
+});
+
+Deno.test("a request id held by another cashier's request, or by other values, leaves the payment uncertain (#4456)", async () => {
+  for (const code of ["DKG31", "DKG30"]) {
+    const d = deps(await lease(), { status: 400, text: `{"code":"${code}","details":null,"message":"x"}` });
+    const fin = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
+    assertEquals([fin.status, (await fin.json()).reason], [502, "uncertain"], code);
+    const draft = await handle(post(command("draft", { request_id: REQUEST, lines: [] })), d.deps);
+    assertEquals((await draft.json()).reason, "uncertain", `${code}: a draft's answer is not known either`);
+  }
+  // another code keeps its refusal
+  const d = deps(await lease(), { status: 400, text: '{"code":"DKL04","details":null,"message":"x"}' });
+  const res = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
+  assertEquals(await res.json(), { ok: false, reason: "refused", code: "DKL04", detail: null });
 });

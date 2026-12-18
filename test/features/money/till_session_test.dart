@@ -225,6 +225,18 @@ void main() {
     expect(s.state.value.sold, isNull);
   });
 
+  test('a request id that already holds a request it cannot see the answer of leaves the sale unconfirmed (#4456)', () async {
+    for (final code in [DkCode.dkg31, DkCode.dkg30]) {
+      final port = _Port();
+      final s = _session(port);
+      await _ring(s, 'milk');
+      port.refuseNextFinalize = PostgrestException(message: 'held', code: code);
+      await s.payCash(100);
+      expect(s.state.value.unconfirmed, isTrue, reason: code);
+      expect(s.state.value.sold, isNull, reason: code);
+    }
+  });
+
   test('paying while a sale waits confirms it as it was sent, with the cash typed before', () async {
     final port = _Port()..failNextFinalize = Exception('connection lost');
     final s = _session(port);

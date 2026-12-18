@@ -8731,6 +8731,7 @@ Map<String, _Getter> _part16() => {
   'refusalCounterTenders': (l) => l.refusalCounterTenders,
   'refusalPayableRelease': (l) => l.refusalPayableRelease,
   'refusalPermission': (l) => l.refusalPermission,
+  'refusalRequestOfAnother': (l) => l.refusalRequestOfAnother,
   'refusalSessionNothingToTake': (l) => l.refusalSessionNothingToTake,
   'refusalSessionPractitionerTaken': (l) => l.refusalSessionPractitionerTaken,
   'refusalSessionSaleHolder': (l) => l.refusalSessionSaleHolder,

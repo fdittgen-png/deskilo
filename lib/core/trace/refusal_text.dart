@@ -102,6 +102,9 @@ enum KnownRefusal {
 
   /// #4498 (0986) -- DKW01: a choice an answer holds is retired, never removed or renamed.
   choiceInUse,
+
+  /// #4456 -- DKG31: a request id sent again by someone other than the person who sent it first; nothing happened.
+  requestOfAnother,
 }
 
 /// Substrings of server refusals that mean "you may not".
@@ -175,6 +178,8 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
   DkCode.dkw01: KnownRefusal.choiceInUse,
+  // #4456 — a request id answers only the person who sent it.
+  DkCode.dkg31: KnownRefusal.requestOfAnother,
 };
 
 /// #3811 — the server's refusal code and its DETAIL, for a screen that reads
@@ -185,6 +190,14 @@ const Map<String, KnownRefusal> _codedRefusals = {
 /// Whether the server ANSWERED with [error] (a refusal, even one with no sentence of its own), as against no answer
 /// at all (a timeout, a lost connection): what an act that may have been made needs to know.
 bool serverAnswered(Object error) => serverErrorCode(error) != null || serverErrorMessage(error) != null;
+
+/// #4456 -- whether [error] says the request id already holds a request this call cannot see the answer of: sent first
+/// by someone else (DKG31), or with other values (DKG30). The first request may have acted, so an act that may have been
+/// made stays unconfirmed rather than taken as refused.
+bool requestHeldElsewhere(Object error) {
+  final code = serverErrorCode(error);
+  return code == DkCode.dkg31 || code == DkCode.dkg30;
+}
 
 /// Which family [error] belongs to, or null when it is none of them.
 KnownRefusal? knownRefusalOf(Object error) {
@@ -256,6 +269,7 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
+      KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,
       _ => _tillInvoiceRefusalText(l10n, refusal),
     };
 

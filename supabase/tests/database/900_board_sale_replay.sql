@@ -4,9 +4,11 @@
 -- twice with the same request id, as the board does after a dropped reply or a restart; the second answer is the first
 -- one, marked as a replay, and the database is read back: one receipt, one number, one tender of the sale total. The
 -- same request id with another payment, or a new request id for the finalized receipt, adds nothing. A cashier whose
--- sale right was removed, or a business that turned its till boards off, sells nothing more through the board. Rolled back.
+-- sale right was removed, or a business that turned its till boards off, sells nothing more through the board. A request
+-- id answers only the person who sent it: another cashier sending the same id is refused (DKG31) and learns nothing of
+-- the sale; the same id with another payment is refused with its own code (DKG30). Rolled back.
 begin;
-select plan(15);
+select plan(19);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -41,8 +43,8 @@ create or replace function pg_temp.bdraft(p_till uuid, p_req int, p_receipt uuid
   select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_board_receipt_draft_v1(%L, %L, %L, %L, %L, %L::jsonb)::text', pg_temp.u(101), p_till, pg_temp.u(p_req), p_receipt, p_rev,
     format('[{"description": "Item", "quantity": "1", "unit_price": "%s", "supply": "general", "unit": {"code": "unit", "label": "unit", "un_ece_code": "C62"}}]', p_price)))
 $f$;
-create or replace function pg_temp.bfin(p_till uuid, p_req int, p_receipt uuid, p_rev int, p_cents bigint) returns text language sql as $f$
-  select pg_temp.run_as(pg_temp.u(1), format('select public.counter_board_receipt_finalize_v1(%L, %L, %L, %L, %L, %L::jsonb)::text', pg_temp.u(101), p_till, pg_temp.u(p_req), p_receipt, p_rev,
+create or replace function pg_temp.bfin(p_till uuid, p_req int, p_receipt uuid, p_rev int, p_cents bigint, p_user int default 1) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_board_receipt_finalize_v1(%L, %L, %L, %L, %L, %L::jsonb)::text', pg_temp.u(101), p_till, pg_temp.u(p_req), p_receipt, p_rev,
     format('[{"kind": "cash", "amount_minor": %s}]', p_cents)))
 $f$;
 create or replace function pg_temp.tenders() returns bigint language sql as $f$
@@ -93,11 +95,20 @@ select is((select sum(amount_minor) from public.counter_tenders where receipt_id
 select is((select count(*) from public.counter_receipts where workspace_id = pg_temp.u(101) and state = 'finalized' and number is not null),
   1::bigint, 'and one finalized, numbered receipt');
 -- the same request with another payment, and a new request for the finalized receipt
-select is(left(pg_temp.bfin(current_setting('t.a')::uuid, 90020, current_setting('t.r')::uuid, 1, 600), 3), 'ERR',
-  'the same request id with another payment is refused');
+select is(pg_temp.bfin(current_setting('t.a')::uuid, 90020, current_setting('t.r')::uuid, 1, 600), 'ERR DKG30 {"reason": "request_changed"}',
+  'the same request id with another payment is refused with its own code');
 select is(left(pg_temp.bfin(current_setting('t.a')::uuid, 90021, current_setting('t.r')::uuid, 1, 500), 9), 'ERR DKL04',
   'a new request to pay the finalized receipt is refused');
-select is(pg_temp.tenders(), 1::bigint, 'neither adds a tender');
+-- another cashier of the business sends the same request ids
+select is(pg_temp.bfin(current_setting('t.a')::uuid, 90020, current_setting('t.r')::uuid, 1, 500, 2), 'ERR DKG31 {"reason": "request_owner"}',
+  'the payment''s request id sent by another cashier is refused');
+select is(pg_temp.bfin(current_setting('t.a')::uuid, 90020, current_setting('t.r')::uuid, 1, 600, 2), 'ERR DKG31 {"reason": "request_owner"}',
+  'with other values too: another cashier learns nothing of the request');
+select is(pg_temp.bdraft(current_setting('t.a')::uuid, 90010, null, null, '5.00', 2), 'ERR DKG31 {"reason": "request_owner"}',
+  'and gets no stored draft either');
+select is(pg_temp.f(pg_temp.bfin(current_setting('t.a')::uuid, 90020, current_setting('t.r')::uuid, 1, 500), 'number'), pg_temp.f(current_setting('t.f1'), 'number'),
+  'the cashier who sent it is still answered');
+select is(pg_temp.tenders(), 1::bigint, 'none of these adds a tender');
 select is((select number from public.counter_receipts where id = current_setting('t.r')::uuid), pg_temp.f(current_setting('t.f1'), 'number'),
   'and the receipt keeps its number');
 -- what the database checks again on every command of the board: the cashier's right and the business's switch

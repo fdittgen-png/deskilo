@@ -35065,6 +35065,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalRequestOfAnother =>
+      'Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.';
+
+  @override
   String get refusalRetentionHold =>
       'Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.';
 
