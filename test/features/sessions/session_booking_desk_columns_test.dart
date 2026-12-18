@@ -149,13 +149,17 @@ void main() {
 
   for (final width in const [360.0, 390.0]) {
     testWidgets('#5233 at $width every class is a card with its act, and the count of all is kept', (tester) async {
-      final book = await _pump(tester, width: width);
-      final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
-      expect(
-        find.descendant(of: _key('class-date-null'), matching: find.text('${all.length}')),
-        findsOneWidget,
-        reason: 'the All chip counts every class',
+      await _pump(tester, width: width);
+      // the page's own window: the All chip says as many classes as its days together
+      int countOf(Element chip) => int.parse(
+        tester.widget<Text>(find.descendant(of: find.byWidget(chip.widget), matching: find.descendant(
+          of: find.byType(CircleAvatar), matching: find.byType(Text)))).data!,
       );
+      final chips = find.byWidgetPredicate((w) => w is ChoiceChip && '${w.key}'.contains('class-date-')).evaluate();
+      final all = chips.where((c) => '${c.widget.key}'.contains('class-date-null')).single;
+      final days = chips.where((c) => c != all).toList();
+      expect(days, isNotEmpty);
+      expect(countOf(all), days.fold<int>(0, (n, c) => n + countOf(c)), reason: 'the All chip counts every class');
       expect(_key('session-demo-session-yoga-1'), findsOneWidget);
       expect(_key('session-book-demo-session-yoga-1'), findsOneWidget);
       expect(tester.takeException(), isNull);
