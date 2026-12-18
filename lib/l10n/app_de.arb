@@ -14994,6 +14994,7 @@
   "meCalendarUndo": "Rückgängig",
   "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
   "meCommandNewMessage": "Neue Nachricht",
+  "meCommandNoSuchDay": "„{text}“ ist kein Kalendertag: Prüfen Sie Tag und Monat",
   "meCommandNone": "Nichts passt zu „{query}“",
   "meCommandOpenDay": "Der Kalender am {date}",
   "meCommitmentBooked": "Gebucht",

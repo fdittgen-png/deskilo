@@ -1,0 +1,4 @@
+{
+  "@@locale": "fr",
+  "meCommandNoSuchDay": "« {text} » n’est pas un jour du calendrier : vérifiez le jour et le mois"
+}

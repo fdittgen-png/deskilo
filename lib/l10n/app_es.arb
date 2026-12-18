@@ -14994,6 +14994,7 @@
   "meCalendarUndo": "Deshacer",
   "meCommandHint": "Lugares, personas, un día, una acción",
   "meCommandNewMessage": "Nuevo mensaje",
+  "meCommandNoSuchDay": "«{text}» no es un día del calendario: compruebe el día y el mes",
   "meCommandNone": "Nada coincide con «{query}»",
   "meCommandOpenDay": "El calendario el {date}",
   "meCommitmentBooked": "Reservada",

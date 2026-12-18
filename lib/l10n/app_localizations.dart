@@ -40965,6 +40965,12 @@ abstract class AppLocalizations {
   /// **'New message'**
   String get meCommandNewMessage;
 
+  /// #5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}” is not a day of the calendar: check the day and the month'**
+  String meCommandNoSuchDay(String text);
+
   /// #4921 the command bar: nothing matches what the person typed
   ///
   /// In en, this message translates to:

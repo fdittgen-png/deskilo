@@ -26053,6 +26053,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCommandNewMessage => 'Neue Nachricht';
 
   @override
+  String meCommandNoSuchDay(String text) {
+    return '„$text“ ist kein Kalendertag: Prüfen Sie Tag und Monat';
+  }
+
+  @override
   String meCommandNone(String query) {
     return 'Nichts passt zu „$query“';
   }

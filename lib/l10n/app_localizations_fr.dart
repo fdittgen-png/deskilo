@@ -26099,6 +26099,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCommandNewMessage => 'Nouveau message';
 
   @override
+  String meCommandNoSuchDay(String text) {
+    return '« $text » n’est pas un jour du calendrier : vérifiez le jour et le mois';
+  }
+
+  @override
   String meCommandNone(String query) {
     return 'Rien ne correspond à « $query »';
   }

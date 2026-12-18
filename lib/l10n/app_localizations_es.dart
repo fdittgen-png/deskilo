@@ -25972,6 +25972,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCommandNewMessage => 'Nuevo mensaje';
 
   @override
+  String meCommandNoSuchDay(String text) {
+    return '«$text» no es un día del calendario: compruebe el día y el mes';
+  }
+
+  @override
   String meCommandNone(String query) {
     return 'Nada coincide con «$query»';
   }
