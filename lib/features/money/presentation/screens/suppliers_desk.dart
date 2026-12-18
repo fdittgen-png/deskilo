@@ -163,7 +163,7 @@ class SuppliersDesk extends ConsumerWidget {
           flex: 2,
           sortKey: (s) => standings[s.id]?.lastBillOn ?? DateTime(0),
           cell: (_, s) => Text(switch (standings[s.id]?.lastBillOn) {
-            final on? => format.dates(DateShape.numeric).format(on),
+            final on? => format.dates(DateShape.date).format(on),
             null => '',
           }),
         ),

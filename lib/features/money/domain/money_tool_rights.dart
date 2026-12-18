@@ -19,4 +19,7 @@ abstract final class MoneyToolRights {
     'manageBilling',
     'managePurchases',
   };
+
+  /// #5002 -- who may open a purchase itself, with its evidence: told where it is from an approval view.
+  static const Set<String> purchaseEvidence = {'managePurchases'};
 }

@@ -18,6 +18,7 @@ import '../../domain/purchase_approval_reads.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../purchase_order_stock_seam.dart';
+import 'purchase_approval_evidence.dart';
 import 'purchase_claims.dart';
 import 'purchase_decision_bar.dart';
 import 'purchase_dialogs.dart';
@@ -404,10 +405,7 @@ class _PurchaseDetailView extends ConsumerWidget {
           Text(l10n.purchasesDraftNote),
         if (s.legacy) Text(l10n.purchasesLegacyTag),
         if (approval case final scoped?) ...[
-          Text(
-            l10n.purchaseApprovalEvidenceUnavailable,
-            key: const ValueKey('purchase-approval-evidence-unavailable'),
-          ),
+          const PurchaseApprovalEvidenceNote(), // #5002
           ApprovalExchangeRateTile(fx: scoped.fx),
         ],
         _decisionBar(detail),

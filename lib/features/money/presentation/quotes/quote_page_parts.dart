@@ -76,9 +76,10 @@ class QuoteSummaryCard extends StatelessWidget {
           // What the issuer recorded, never a customer's signature.
           if (quote.decision case final decision?)
             Text(
+              // #5002 -- the generated order is (date, source): named here so it cannot swap again
               l10n.quoteDecisionByIssuer(
-                quoteSourceLabel(l10n, decision.source),
                 quoteDate(context, decision.decidedOn),
+                quoteSourceLabel(l10n, decision.source),
               ),
               key: const ValueKey('quote-decision'),
               style: quiet,

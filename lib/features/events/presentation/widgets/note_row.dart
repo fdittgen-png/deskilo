@@ -4,11 +4,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../workspace/domain/member_note.dart';
 import '../../../workspace/domain/member_note_refs.dart';
@@ -96,7 +96,7 @@ class NoteRow extends ConsumerWidget {
             ? (l10n.memberNoteToAllAdmins)
             : (l10n.memberNoteTo(names[note.toMemberId] ?? '')))
         : (l10n.memberNoteReceived(names[note.fromMemberId] ?? ''));
-    final when = appFormatOf(context).datesAndTime(DateShape.monthDay, note.createdAt);
+    final when = appFormatOf(context).stamp(note.createdAt, now: ref.read(clockProvider).now());
     final canDelete = sentByMe || !note.isBroadcast;
     final canReply = !sentByMe;
     final tile = ListTile(

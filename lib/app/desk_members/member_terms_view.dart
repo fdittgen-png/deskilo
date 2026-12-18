@@ -31,7 +31,7 @@ String _what(
   MemberTermEntry e,
   Set<DateTime> invoiced,
 ) {
-  final day = format.dates(DateShape.numeric).format;
+  final day = format.dates(DateShape.date).format;
   final c = e.change;
   if (!e.isPause) {
     return memberShareText(l, format, c.toPct ?? 0, c.dueOn, invoiced);
@@ -52,7 +52,7 @@ String memberShareText(
   Set<DateTime> invoiced,
 ) => l.memberTermShare(
   subscriptionText(l, format, pct),
-  format.dates(DateShape.numeric).format(on),
+  format.dates(DateShape.date).format(on),
   format
       .dates(DateShape.monthYear)
       .format(firstPeriodOf(on, invoiced: invoiced)),
@@ -152,7 +152,7 @@ int? _bookingsIn(WidgetRef ref, String memberId, List<DateTime> months) {
 
 /// How [c] stands, in words.
 String _state(AppLocalizations l, AppFormat format, MemberTermChange c) {
-  final day = format.dates(DateShape.numeric).format;
+  final day = format.dates(DateShape.date).format;
   return switch (c.state) {
     MemberTermState.pending => l.memberTermPending,
     MemberTermState.scheduled => l.memberTermScheduled,
@@ -164,7 +164,7 @@ String _state(AppLocalizations l, AppFormat format, MemberTermChange c) {
 
 /// The short line the members' table shows for [e]'s next step.
 String memberTermNext(AppLocalizations l, AppFormat format, MemberTermEntry e) {
-  final day = format.dates(DateShape.numeric).format;
+  final day = format.dates(DateShape.date).format;
   final c = e.change;
   if (!e.isPause) {
     return l.memberTermNextShare(

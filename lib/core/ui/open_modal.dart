@@ -18,6 +18,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../i18n/format_controller.dart' show appFormatOf;
+
 /// What kind of modal is asked for: part of its default identity.
 enum ModalKind { dialog, sheet, picker }
 
@@ -72,7 +74,16 @@ Future<TimeOfDay?> showAppTimePicker({
   Object? id,
 }) => openModal<TimeOfDay>(
   context,
-  () => showTimePicker(context: context, initialTime: initialTime, helpText: helpText),
+  () => showTimePicker(
+    context: context,
+    initialTime: initialTime,
+    helpText: helpText,
+    // #5002 -- the dial follows the person's clock (their choice, or the business's convention), not the device's
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: !appFormatOf(context).twelveHourClock),
+      child: child!,
+    ),
+  ),
   kind: ModalKind.picker,
   id: id,
 );

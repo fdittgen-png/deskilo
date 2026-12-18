@@ -53,7 +53,7 @@ class CapacityEvidence extends StatelessWidget {
         : l10n.biCurrentBasis;
     final quality = biQualityLabel(kpi.quality, l10n);
     final computedWall = WorkspaceTime.wall(kpi.computedAt);
-    final asOf = '${DateFormat.yMd(locale).format(computedWall)} '
+    final asOf = '${DateFormat.yMMMd(locale).format(computedWall)} '
         '${appFormatOf(context).wallTime(computedWall)}';
     final hours = NumberFormat.decimalPatternDigits(
       locale: locale,

@@ -10,10 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// Taps the header time chip [chipKey] ('reserve-from-chip'/'reserve-to-chip'),
 /// switches the Material time picker to keyboard input mode (the reliable
 /// widget-test path — dragging the clock dial is not) and enters the time.
-/// [hour] is 24-hour; the dialog runs in 12-hour AM/PM mode under
-/// flutter_test (the pumped tree's View resolves the real platform
-/// dispatcher, so `alwaysUse24HourFormatTestValue` never reaches it) —
-/// the helper converts and taps the meridiem button.
+/// [hour] is 24-hour. Since #5002 the dialog follows the person's clock (their choice, else the business's
+/// convention): on a 12-hour dial the helper converts and taps the meridiem button, on a 24-hour one it types
+/// the hour as given.
 Future<void> pickChipTime(
   WidgetTester tester,
   String chipKey, {
@@ -26,13 +25,17 @@ Future<void> pickChipTime(
   await tester.pumpAndSettle();
   final h24 = int.parse(hour);
   final isPm = h24 >= 12;
+  final meridiem = find.text(isPm ? 'PM' : 'AM');
+  final twelveHour = meridiem.evaluate().isNotEmpty;
   var h12 = h24 % 12;
   if (h12 == 0) h12 = 12;
   final fields = find.byType(TextFormField);
-  await tester.enterText(fields.first, '$h12');
+  await tester.enterText(fields.first, twelveHour ? '$h12' : '$h24');
   await tester.enterText(fields.last, minute);
-  await tester.tap(find.text(isPm ? 'PM' : 'AM'));
-  await tester.pump();
+  if (twelveHour) {
+    await tester.tap(meridiem);
+    await tester.pump();
+  }
   await tester.tap(find.text('OK'));
   await tester.pumpAndSettle();
 }
