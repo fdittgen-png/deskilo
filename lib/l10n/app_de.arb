@@ -27303,6 +27303,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Bankverbindung entfernen",
+  "suppliersBankClearPreview": "Beim Speichern wird eine neue Revision ohne Bankkonto erfasst: Zahlungen an diesen Lieferanten haben dann kein Konto, bis neue Daten erfasst werden. Frühere Revisionen bleiben im Verlauf.",
   "suppliersBankCleared": "gelöscht",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27311,6 +27313,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "Der Bankverlauf konnte nicht gelesen werden. Ihre Eingaben bleiben erhalten; versuchen Sie es erneut.",
   "suppliersBankHolder": "Kontoinhaber",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27319,6 +27322,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Geben Sie die IBAN ein. Um die Bankverbindung zu entfernen, schalten Sie „Bankverbindung entfernen“ ein.",
   "suppliersBankInvalid": "ungültig",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27327,6 +27331,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Die Bankverbindung wurde nicht gespeichert. Ihre Eingaben bleiben erhalten: Prüfen Sie die Verbindung und ob Sie Lieferanten verwalten dürfen, und speichern Sie erneut.",
   "suppliersBankRevision": "Revision {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",

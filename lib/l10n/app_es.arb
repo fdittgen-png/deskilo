@@ -27303,6 +27303,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Quitar los datos bancarios",
+  "suppliersBankClearPreview": "Al guardar se registra una nueva revisión sin cuenta bancaria: los pagos a este proveedor no tendrán cuenta hasta que se introduzcan nuevos datos. Las revisiones anteriores siguen en el historial.",
   "suppliersBankCleared": "borrado",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27311,6 +27313,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "No se pudo leer el historial bancario. Lo que escribió se conserva; vuelva a intentarlo.",
   "suppliersBankHolder": "Titular de la cuenta",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27319,6 +27322,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Escriba el IBAN. Para quitar los datos bancarios, active «Quitar los datos bancarios».",
   "suppliersBankInvalid": "no válido",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27327,6 +27331,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Los datos bancarios no se guardaron. Lo que escribió se conserva: compruebe la conexión y que puede gestionar proveedores, y vuelva a guardar.",
   "suppliersBankRevision": "Revisión {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",

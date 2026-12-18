@@ -48115,10 +48115,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Bankverbindung entfernen';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Beim Speichern wird eine neue Revision ohne Bankkonto erfasst: Zahlungen an diesen Lieferanten haben dann kein Konto, bis neue Daten erfasst werden. Frühere Revisionen bleiben im Verlauf.';
+
+  @override
   String get suppliersBankCleared => 'gelöscht';
 
   @override
   String get suppliersBankHistory => 'Revisionen';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'Der Bankverlauf konnte nicht gelesen werden. Ihre Eingaben bleiben erhalten; versuchen Sie es erneut.';
 
   @override
   String get suppliersBankHolder => 'Kontoinhaber';
@@ -48127,10 +48138,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Geben Sie die IBAN ein. Um die Bankverbindung zu entfernen, schalten Sie „Bankverbindung entfernen“ ein.';
+
+  @override
   String get suppliersBankInvalid => 'ungültig';
 
   @override
   String get suppliersBankNone => 'Keine Bankverbindung hinterlegt.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Die Bankverbindung wurde nicht gespeichert. Ihre Eingaben bleiben erhalten: Prüfen Sie die Verbindung und ob Sie Lieferanten verwalten dürfen, und speichern Sie erneut.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {

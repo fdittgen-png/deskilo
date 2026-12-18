@@ -27303,6 +27303,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Rimuovere le coordinate bancarie",
+  "suppliersBankClearPreview": "Il salvataggio registra una nuova revisione senza conto bancario: i pagamenti a questo fornitore non hanno più un conto finché non si inseriscono nuove coordinate. Le revisioni precedenti restano nello storico.",
   "suppliersBankCleared": "cancellato",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27311,6 +27313,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "Non è stato possibile leggere lo storico bancario. Quanto inserito resta qui; riprovi.",
   "suppliersBankHolder": "Intestatario",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27319,6 +27322,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Inserisca l'IBAN. Per rimuovere le coordinate bancarie, attivi «Rimuovere le coordinate bancarie».",
   "suppliersBankInvalid": "non valido",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27327,6 +27331,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Le coordinate bancarie non sono state salvate. Quanto inserito resta: verifichi la connessione e di poter gestire i fornitori, poi salvi di nuovo.",
   "suppliersBankRevision": "Revisione {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",

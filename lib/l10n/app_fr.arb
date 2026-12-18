@@ -27303,6 +27303,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Supprimer les coordonnées bancaires",
+  "suppliersBankClearPreview": "L'enregistrement crée une nouvelle révision sans compte bancaire : les paiements à ce fournisseur n'ont alors plus de compte jusqu'à la saisie de nouvelles coordonnées. Les révisions précédentes restent dans l'historique.",
   "suppliersBankCleared": "effacé",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27311,6 +27313,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "L'historique bancaire n'a pas pu être lu. Votre saisie reste ici ; réessayez.",
   "suppliersBankHolder": "Titulaire du compte",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27319,6 +27322,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Saisissez l'IBAN. Pour supprimer les coordonnées bancaires, activez « Supprimer les coordonnées bancaires ».",
   "suppliersBankInvalid": "invalide",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27327,6 +27331,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Les coordonnées bancaires n'ont pas été enregistrées. Votre saisie est conservée : vérifiez la connexion et votre droit de gérer les fournisseurs, puis enregistrez à nouveau.",
   "suppliersBankRevision": "Révision {revision} : {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",
