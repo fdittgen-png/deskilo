@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4162 -- the invoice sheet states an issued commercial line's exact quantity
-// and unit at its entered price (1.5 h at 90 EUR, 0.75 kg at 12.5 EUR per 10
+// and unit at its entered price (1.5 h at 90.00 EUR, 0.75 kg at 12.50 EUR per 10
 // kg), never the legacy integer; a legacy line shows only its label and amount;
 // a line recorded by a newer version is shown and said to be unusable here. On
 // a phone and on a desk.
@@ -169,7 +169,7 @@ Future<void> _expectMeasures(WidgetTester tester) async {
   }
 
   expect(await measureOf(0), '1.5 h at 90.00 EUR');
-  expect(await measureOf(1), '0.75 kg at 12.5 EUR per 10 kg');
+  expect(await measureOf(1), '0.75 kg at 12.50 EUR per 10 kg');
   expect(await measureOf(2), contains('2.25 · Recorded by a newer version'));
   expect(await measureOf(3), isNull, reason: 'a legacy line shows no measure');
   expect(tester.takeException(), isNull);
@@ -183,7 +183,7 @@ void main() {
     expect(invoiceLineMeasureText(l10n, _hours, _format), '1.5 h at 90.00 EUR');
     expect(
       invoiceLineMeasureText(l10n, _kilos, _format),
-      '0.75 kg at 12.5 EUR per 10 kg',
+      '0.75 kg at 12.50 EUR per 10 kg',
     );
     expect(
       invoiceLineMeasureText(l10n, _future, _format),

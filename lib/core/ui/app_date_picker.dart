@@ -94,8 +94,9 @@ class _WeekStartLocalizationsDelegate
       _WeekStartDateFormat(DateFormat.yMMMMEEEEd(interface), firstWeekday),
       DateFormat.yMMMM(name),
       DateFormat.MMMd(name),
-      NumberFormat.decimalPattern(name),
-      NumberFormat('00', name),
+      // the day numbers of the grid stay the interface's digits, as the app's own calendars write them
+      NumberFormat.decimalPattern(interface),
+      NumberFormat('00', interface),
     );
     return translation ?? base;
   }
