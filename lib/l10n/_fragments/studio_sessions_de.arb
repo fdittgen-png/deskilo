@@ -124,6 +124,8 @@
   "sessionTimetableTitle": "Stundenplan",
   "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
+  "sessionTimetableOpenCalendar": "Kurskalender öffnen",
+  "sessionBookingTeacherNotNamed": "Nicht genannt",
   "sessionTimetableNew": "Neuer Eintrag im Stundenplan",
   "sessionTimetableEdit": "Eintrag im Stundenplan bearbeiten",
   "sessionTimetableEmpty": "Noch kein Kurs im Stundenplan.",
