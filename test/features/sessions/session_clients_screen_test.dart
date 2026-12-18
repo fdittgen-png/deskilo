@@ -14,6 +14,7 @@ import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
+import 'package:deskilo/features/sessions/presentation/session_client_picker.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -116,6 +117,7 @@ void main() {
   testWidgets('a new client walks in: added and checked in at once, on the roster', (tester) async {
     final roster = await _pump(tester, _Clients(), Routes.sessionRosterOf(_yoga));
     await _tap(tester, _key('roster-walk-in'));
+    expect(find.byType(SessionClientPicker), findsOneWidget);
     await _tap(tester, _key('client-new'));
     await tester.enterText(find.widgetWithText(TextField, 'First name'), 'Anna');
     await tester.enterText(find.widgetWithText(TextField, 'Last name'), 'Weber');

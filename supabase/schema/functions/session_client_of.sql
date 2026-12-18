@@ -9,7 +9,10 @@ AS $function$
 begin
   if p_member_id is not null then
     if not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member_id
-                                                    and m.status = 'active') then
+                                                    and m.status = 'active')
+       or not (public.session_books_for_anyone(p_workspace_id)
+               or public.session_may_act_for(p_workspace_id, p_member_id)
+               or public.session_client_is_mine(p_workspace_id, p_member_id)) then
       perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
     end if;
     return p_member_id;

@@ -7,9 +7,11 @@
 -- A client is found by name with the name only and when the caller's own practitioner last had them. The options name
 -- the caller's own practitioner, or every one for whoever books for anyone. A walk-in is booked past the booking
 -- window and checked in from the roster in one step; a person already booked is checked in on their own place; too
--- early nothing is written. Without the right, from no business or with the feature off, nothing is done. Rolled back.
+-- early nothing is written. Who books for anyone books and finds anyone; everyone else only their own clients (a record
+-- they made, or a person booked with their practitioner) or a new one. Without the right, from no business or with the
+-- feature off, nothing is done. Rolled back.
 begin;
-select plan(35);
+select plan(41);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00043560' || lpad(n::text, 4, '0'))::uuid;
@@ -135,6 +137,14 @@ select is(pg_temp.book(2, 906, 501, '11:00', null, '{"first_name": " ", "last_na
           'a new client needs a name');
 select is(pg_temp.book(2, 907, 501, '11:00', 206), 'ERR DKO08 not_allowed', 'a person who left is booked by nobody');
 select is(pg_temp.book(6, 908, 501, '11:00', 203), 'ERR DKN01', 'someone of no business books nothing');
+select is(pg_temp.book(2, 909, 501, '11:00', 205), 'ERR DKO08 not_allowed',
+          'Ana books nobody who is not her client: Eva was never booked with her');
+select is(pg_temp.f(pg_temp.book(2, 910, 501, '11:00', null, null), 'state'), 'ERR DKO08 client_name',
+          'nor nobody at all');
+select is(pg_temp.f(pg_temp.run_as(2, format('select public.appointment_book_for_client_v1(%L, %L, %L, %L, %L, %L)::text',
+          pg_temp.u(101), pg_temp.u(917), pg_temp.u(301), pg_temp.u(501), pg_temp.at('11:00'),
+          current_setting('t.new')::jsonb ->> 'member_id')), 'state'), 'booked',
+          'the client Ana made is hers: she books Zoé again');
 
 -- ── the options and finding a client ──
 select is(pg_temp.run_as(2, format($q$select string_agg(p ->> 'name', ',') from jsonb_array_elements(
@@ -150,8 +160,10 @@ select is(jsonb_array_length(current_setting('t.c')::jsonb), 1, 'Ana finds Clara
 select ok((current_setting('t.c')::jsonb -> 0 ->> 'last_with_me') is not null, 'with when Ana last had her');
 select is((select string_agg(k, ',' order by k) from jsonb_object_keys(current_setting('t.c')::jsonb -> 0) k),
           'last_with_me,member_id,name', 'and nothing else of her: no balance, no record');
-select is(pg_temp.run_as(5, format($q$select public.session_clients_v1(%L, 'clara') -> 0 ->> 'last_with_me'$q$,
-          pg_temp.u(101))), 'null', 'Eva never had Clara: no last time with her');
+select is(pg_temp.clients(5, 'clara'), '[]', 'Eva never had Clara: she does not find her');
+select is(pg_temp.run_as(1, format($q$select public.session_clients_v1(%L, 'clara') -> 0 ->> 'last_with_me'$q$,
+          pg_temp.u(101))), 'null', 'the owner finds her, never having had her');
+select is(pg_temp.clients(2, 'zo')::jsonb -> 0 ->> 'name', 'Zoé NEUVE', 'Ana finds the client she made');
 select is(pg_temp.clients(2, 'c'), '[]', 'one letter finds nobody');
 
 -- ── a walk-in ──
@@ -168,6 +180,10 @@ select is(pg_temp.walk_in(1, 914, 701, null, '{"first_name": "Yann"}'), 'ERR DKO
 select is((select count(*)::int from public.members where workspace_id = pg_temp.u(101) and managed_name = 'Yann'), 0,
           'and no client record was made for them');
 select is(pg_temp.walk_in(1, 915, 702, 203), 'ERR DKO14 too_early', 'three hours before the start is too early');
+update public.workspaces set role_permissions = '{"member": ["makeReservations", "bookOwnAppointments", "checkInSessions"]}'
+ where id = pg_temp.u(101);
+select is(pg_temp.walk_in(2, 918, 701, 205), 'ERR DKO08 not_allowed',
+          'checking in at the door, Ana books nobody who is not her client into the class');
 update public.workspaces set feature_flags = feature_flags || '{"sessions": false}' where id = pg_temp.u(101);
 select is(pg_temp.walk_in(1, 916, 701, 205), 'ERR DKN01', 'the sessions off, nobody walks in');
 

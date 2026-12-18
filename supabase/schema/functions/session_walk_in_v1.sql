@@ -26,8 +26,16 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  v_member := public.session_client_of(p_workspace_id, p_member_id, p_client);
-  -- a person already in the session is checked in on their own place, never booked twice
+  -- a person already in the session is checked in on their own place, never booked twice; anyone else is a client
+  -- the caller may book for, or a new one
+  if p_member_id is not null and exists (
+       select 1 from public.session_bookings b
+        where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = p_member_id
+          and b.state in ('booked', 'held', 'attended', 'no_show')) then
+    v_member := p_member_id;
+  else
+    v_member := public.session_client_of(p_workspace_id, p_member_id, p_client);
+  end if;
   select * into v_b from public.session_bookings b
    where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = v_member
      and b.state in ('booked', 'held', 'attended', 'no_show');

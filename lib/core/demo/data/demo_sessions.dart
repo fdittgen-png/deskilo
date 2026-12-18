@@ -58,10 +58,8 @@ List<Override> demoSessionOverrides(
   appointmentPortProvider.overrideWith(
       (ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
-  sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider), returning: [
-    for (final c in demoReturningClients(money(ref).clock()))
-      SessionClient(memberId: c.id, name: c.name, lastWithMe: c.lastWithMe),
-  ])),
+  sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
+      returning: demoReturningClients(money(ref).clock(), SessionClient.new))),
   // #3635 -- today's rosters: a class under way with each state once
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;

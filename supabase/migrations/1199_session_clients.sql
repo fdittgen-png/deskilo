@@ -117,13 +117,34 @@ end;
 $fn$;
 revoke execute on function public.session_client_create(uuid, jsonb) from public, anon, authenticated;
 
--- The client a command acts for: [p_member_id], an active person of the business, or a new one named by [p_client].
+-- The caller's own client: an accountless record the caller made, or a person booked with the caller's practitioner.
+-- Who may book for anyone needs none of it; everyone else books and finds only their own clients. Booking rights only:
+-- the client records keep their own rule (#4182).
+create or replace function public.session_client_is_mine(p_workspace_id uuid, p_member_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.members m
+                  where m.workspace_id = p_workspace_id and m.id = p_member_id and m.user_id is null
+                    and m.managed_by = auth.uid())
+      or exists (select 1 from public.session_bookings b
+                   join public.sessions s on s.id = b.session_id
+                   join public.session_practitioners p on p.id = s.practitioner_id
+                  where b.workspace_id = p_workspace_id and b.member_id = p_member_id
+                    and p.member_id = public.session_caller_member(p_workspace_id)
+                    and b.state in ('booked', 'held', 'attended', 'no_show'))
+$fn$;
+revoke execute on function public.session_client_is_mine(uuid, uuid) from public, anon, authenticated;
+
+-- The client a command acts for: [p_member_id], an active person of the business the caller may book for (anyone's
+-- for who books for anyone, the caller's own clients for everyone else), or a new one named by [p_client].
 create or replace function public.session_client_of(p_workspace_id uuid, p_member_id uuid, p_client jsonb)
 returns uuid language plpgsql security definer set search_path = public as $fn$
 begin
   if p_member_id is not null then
     if not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member_id
-                                                    and m.status = 'active') then
+                                                    and m.status = 'active')
+       or not (public.session_books_for_anyone(p_workspace_id)
+               or public.session_may_act_for(p_workspace_id, p_member_id)
+               or public.session_client_is_mine(p_workspace_id, p_member_id)) then
       perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
     end if;
     return p_member_id;
@@ -142,6 +163,7 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_query text := btrim(coalesce(p_query, ''));
   v_me uuid;
+  v_all boolean;
 begin
   if not public.feature_effective(p_workspace_id, 'sessions') or public.mcp_is_delegated()
      or not (public.has_permission(p_workspace_id, 'checkInSessions')
@@ -153,6 +175,8 @@ begin
     return '[]'::jsonb;
   end if;
   v_me := public.session_caller_member(p_workspace_id);
+  -- who neither books for anyone nor sees the directory finds their own clients only
+  v_all := public.session_books_for_anyone(p_workspace_id) or public.has_permission(p_workspace_id, 'viewDirectory');
   v_query := replace(replace(replace(v_query, '\', '\\'), '%', '\%'), '_', '\_');
   return coalesce((
     select jsonb_agg(jsonb_build_object('member_id', c.id, 'name', c.name, 'last_with_me', c.last_with_me)
@@ -168,6 +192,7 @@ begin
               cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
                                            as name) n
              where m.workspace_id = p_workspace_id and m.status = 'active' and n.name ilike '%' || v_query || '%'
+               and (v_all or public.session_client_is_mine(p_workspace_id, m.id))
              order by lower(n.name), m.id
              limit 20) c), '[]'::jsonb);
 end;
@@ -379,8 +404,16 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  v_member := public.session_client_of(p_workspace_id, p_member_id, p_client);
-  -- a person already in the session is checked in on their own place, never booked twice
+  -- a person already in the session is checked in on their own place, never booked twice; anyone else is a client
+  -- the caller may book for, or a new one
+  if p_member_id is not null and exists (
+       select 1 from public.session_bookings b
+        where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = p_member_id
+          and b.state in ('booked', 'held', 'attended', 'no_show')) then
+    v_member := p_member_id;
+  else
+    v_member := public.session_client_of(p_workspace_id, p_member_id, p_client);
+  end if;
   select * into v_b from public.session_bookings b
    where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.member_id = v_member
      and b.state in ('booked', 'held', 'attended', 'no_show');

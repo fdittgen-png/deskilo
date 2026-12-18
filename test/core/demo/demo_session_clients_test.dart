@@ -29,9 +29,7 @@ void main() {
     final fixture = DemoFixture.build();
     final money = DemoMoney(clock: () => now)..services.add(demoStudioMassage);
     money.standaloneInvoiceCommands.business = fixture.space(DemoSpaceKey.home).workspaces;
-    clients = InMemorySessionClients(DemoAppointments(money, DemoSessionBooking(() => now)), returning: [
-      for (final c in demoReturningClients(now)) SessionClient(memberId: c.id, name: c.name, lastWithMe: c.lastWithMe),
-    ]);
+    clients = InMemorySessionClients(DemoAppointments(money, DemoSessionBooking(() => now)), returning: demoReturningClients(now, SessionClient.new));
   });
 
   Future<ClientAppointmentAnswer> book(String request, ClientChoice client, {DateTime? at}) => clients.bookForClient(
