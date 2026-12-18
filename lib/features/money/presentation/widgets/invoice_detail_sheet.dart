@@ -374,6 +374,12 @@ class _InvoiceDetailBody extends ConsumerWidget {
         if (invoice.issuerName.isNotEmpty)
           l10n.invoicePdfIssuedByName(invoice.issuerName),
       ].join(' · ')),
+      // #5220 -- the day it falls due, frozen at issue (#1913): the date the document prints and the list counts from
+      if (invoice.dueOn case final due? when !invoice.isCreditNote && invoice.number.isNotEmpty)
+        KeyedSubtree(
+          key: const ValueKey('invoice-detail-due'),
+          child: _line(context, l10n.financesDueOn(dateFormat.format(due))),
+        ),
       // #1913 — why reminders stop, and a due date nobody agreed
       // to, said where the issuer decides.
       if (facts.heldReason case final reason?)

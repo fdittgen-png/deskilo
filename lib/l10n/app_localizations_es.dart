@@ -1342,6 +1342,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get appointmentMove => 'Mover';
+
+  @override
+  String get appointmentMoveTitle => 'Mover una cita';
+
+  @override
+  String appointmentMoveTo(String when) {
+    return 'Mover al $when';
+  }
+
+  @override
+  String get appointmentMoved =>
+      'Su cita se ha movido. Su anticipo y su precio la siguen.';
+
+  @override
   String get appointmentNextTimes => 'Siguientes horas libres';
 
   @override
@@ -10215,6 +10230,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo abrir la demo. Su espacio no ha cambiado.';
 
   @override
+  String get demoEntryPreparing => 'Abriendo la demo…';
+
+  @override
   String get demoEntrySignIn => 'Iniciar sesión';
 
   @override
@@ -17533,6 +17551,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guestPassDays => 'Días';
 
   @override
+  String get guestPassDaysLess => 'Un día menos';
+
+  @override
+  String get guestPassDaysMore => 'Un día más';
+
+  @override
   String get guestPassEdit => 'Editar el pase';
 
   @override
@@ -17555,6 +17579,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get guestPassMethod => 'Método de pago';
+
+  @override
   String get guestPassName => 'Nombre';
 
   @override
@@ -17565,6 +17592,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guestPassPaid => 'Pagado en recepción';
+
+  @override
+  String get guestPassPaymentOpen =>
+      'No se registra ningún pago: la factura queda pendiente.';
+
+  @override
+  String get guestPassPaymentRecorded => 'El pago se registra con la venta.';
 
   @override
   String guestPassPerDay(String price) {
@@ -17583,11 +17617,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guestPassPriceInvalid => 'Introduzca un precio.';
 
   @override
+  String get guestPassProblemBeforeToday =>
+      'El pase empieza antes de hoy. Elija otro primer día.';
+
+  @override
   String get guestPassProblemDays => 'Un pase dura de 1 a 31 días.';
 
   @override
   String get guestPassProblemEndBeforeStart =>
       'El final es anterior al inicio.';
+
+  @override
+  String guestPassProblemHorizon(String last) {
+    return 'Las reservas están abiertas hasta el $last: el pase debe terminar antes.';
+  }
 
   @override
   String get guestPassProblemHourlyOneDay =>
@@ -17598,6 +17641,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guestPassProblemNoSeat => 'Elija un puesto.';
+
+  @override
+  String get guestPassProblemOfferUnavailable =>
+      'Este pase ya no está a la venta. Elija otro pase.';
+
+  @override
+  String get guestPassProblemSeatUnavailable =>
+      'Esta plaza ya no se puede reservar. Elija otra plaza.';
 
   @override
   String guestPassRevokeCancelled(int count) {
@@ -17692,11 +17743,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guestPassState => 'Estado';
 
   @override
+  String guestPassSummary(
+    int days,
+    String first,
+    String last,
+    String from,
+    String to,
+    String zone,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días: del $first al $last, $from–$to cada día ($zone)',
+      one: '$days día: el $first, $from–$to ($zone)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guestPassTo => 'Hasta';
 
   @override
   String guestPassTotal(String units, String price, String total) {
     return '$units × $price = $total';
+  }
+
+  @override
+  String guestPassUnavailable(String name) {
+    return '$name (no disponible)';
   }
 
   @override
@@ -20338,6 +20412,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La respuesta no llegó, así que no se sabe si la rectificativa se emitió. Búsquela primero. Enviar de nuevo las mismas líneas nunca abona dos veces.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Los precios incluyen el IVA';
+
+  @override
+  String get invoiceDetailTotalGross => 'Total de la factura, IVA incluido';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'IVA $rate incluido';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Incluir el anexo detallado (asistencias, servicios, pagos)';
 
@@ -22480,7 +22565,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupDeleted => 'Grupo eliminado.';
 
   @override
-  String get itemGroupDepositAmount => 'Importe del depósito (céntimos)';
+  String get itemGroupDepositAmount => 'Importe del depósito';
 
   @override
   String get itemGroupDepositItem => 'Artículo de depósito';
@@ -23359,6 +23444,43 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get keptDepositAccountant =>
+      'Confirme este tratamiento con su asesor contable antes de elegirlo.';
+
+  @override
+  String get keptDepositBody =>
+      'Cuando una persona cancela una cita después de la cancelación gratuita, o no acude, las reglas del servicio pueden retener el anticipo pagado. Elija cómo se trata un anticipo retenido. Mientras no confirme una elección, todo anticipo se devuelve.';
+
+  @override
+  String keptDepositChosen(String choice) {
+    return 'Elegido: $choice. El historial de ajustes guarda quién lo eligió y cuándo.';
+  }
+
+  @override
+  String get keptDepositConfirm => 'Confirmar esta elección';
+
+  @override
+  String get keptDepositFailed =>
+      'El tratamiento de los anticipos retenidos no se guardó.';
+
+  @override
+  String get keptDepositNotChosen =>
+      'Aún sin elegir: un anticipo retenido se devuelve.';
+
+  @override
+  String get keptDepositNote =>
+      'Elegido en la página de servicios tras consultarlo con el asesor contable';
+
+  @override
+  String keptDepositSuggested(String choice) {
+    return '$choice (sugerido para su país)';
+  }
+
+  @override
+  String get keptDepositTitle =>
+      'Anticipos retenidos en una cancelación tardía';
+
+  @override
   String get kioskBadgeConfirm => 'Confirmar';
 
   @override
@@ -23856,7 +23978,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaseMatchBill => 'Factura';
 
   @override
+  String get leaseMatchBillGone =>
+      'Esta factura ya no se puede conciliar: elija otra.';
+
+  @override
   String get leaseMatchDone => 'Conciliado';
+
+  @override
+  String leaseMatchFrom(String supplier) {
+    return 'De $supplier';
+  }
 
   @override
   String leaseMatchHint(String remaining) {
@@ -23870,6 +24001,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaseMatchLine => 'Línea de la factura';
+
+  @override
+  String get leaseMatchLineChoose =>
+      'Elija la línea de la factura que paga este mes.';
 
   @override
   String leaseMatchLineText(String reference, String amount) {
@@ -24967,6 +25102,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get masterDataVatDesc => 'Los tipos que aplican sus documentos';
 
   @override
+  String get masterDataVatUndecided => 'Aún no elegido';
+
+  @override
   String get masterListInUse => 'En uso';
 
   @override
@@ -25636,6 +25774,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcpOpAvailability => 'Ver plazas libres';
 
   @override
+  String get mcpOpBookAppointment => 'Pedir una cita para usted';
+
+  @override
   String get mcpOpBookSession => 'Reservar una clase o una cita para usted';
 
   @override
@@ -26215,6 +26356,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarOpenReceived => 'Abrir tal como se recibió';
 
   @override
+  String meCalendarSiteTime(String times, String place) {
+    return '$times en $place';
+  }
+
+  @override
   String get meCalendarSubscribe => 'Suscribirse desde otro calendario';
 
   @override
@@ -26228,6 +26374,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCommandNewMessage => 'Nuevo mensaje';
+
+  @override
+  String meCommandNoSuchDay(String text) {
+    return '«$text» no es un día del calendario: compruebe el día y el mes';
+  }
 
   @override
   String meCommandNone(String query) {
@@ -26246,6 +26397,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String meCommitmentCancelBy(String time) {
     return 'Cancelación gratuita hasta las $time';
   }
+
+  @override
+  String get meCommitmentKindAppointment => 'Cita';
 
   @override
   String get meCommitmentKindSession => 'Clase';
@@ -33548,6 +33702,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderQuantityDecimals => 'Seis decimales como máximo';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Registrar una entrega';
 
   @override
@@ -33565,6 +33724,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description: rechazados';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description: rechazado, en $unit';
   }
 
   @override
@@ -33681,6 +33845,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseOrderVatRate => 'Tipo de IVA (%)';
+
+  @override
+  String get purchaseOrderVatUndecided => 'Elija un tipo de IVA, o Sin IVA.';
 
   @override
   String get purchaseOrdersEmpty =>
@@ -35417,12 +35584,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una cita es para una sola persona.';
 
   @override
+  String get refusalSessionAppointmentNotMovable =>
+      'Solo se puede mover una cita que aún no ha pasado.';
+
+  @override
   String get refusalSessionAppointmentNotTimetabled =>
       'Una cita no va en el horario: se toma en el tiempo libre del profesional.';
 
   @override
   String get refusalSessionAppointmentTaken =>
       'Esta hora ya no está libre. Elija una de las siguientes horas libres.';
+
+  @override
+  String get refusalSessionAppointmentTooLate =>
+      'La cancelación gratuita ha terminado: esta cita ya no se puede mover.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -37238,6 +37413,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportPreviewFit => 'Ajustar al ancho';
 
   @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Vista rápida — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Vista rápida — $period';
+  }
+
+  @override
   String get reportPreviewSimulated => 'Vista rápida — datos de ejemplo';
 
   @override
@@ -38403,6 +38588,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String scheduleEveryProblem(int max) {
+    return 'Un número entero de 1 a $max.';
+  }
+
+  @override
   String scheduleEveryWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38421,6 +38611,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleNew => 'Programar un gasto recurrente';
+
+  @override
+  String scheduleNextDates(String dates) {
+    return 'Próximos vencimientos: $dates';
+  }
 
   @override
   String scheduleNextDue(Object date) {
@@ -38443,6 +38638,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Programado — a la espera de la confirmación de los validadores.';
 
   @override
+  String get scheduleRunsUntilEnded => 'Se repite hasta que se finalice';
+
+  @override
   String get scheduleStartsOn => 'Primer vencimiento';
 
   @override
@@ -38456,6 +38654,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleStatusRejected => 'Rechazada';
+
+  @override
+  String scheduleStopsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Termina tras $count veces',
+      one: 'Termina tras $count vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleStopsOn(String date) {
+    return 'Último vencimiento como muy tarde el $date';
+  }
 
   @override
   String get scheduleSubmit => 'Programar';
@@ -38477,6 +38691,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scheduleTimesLabel =>
       'Repeticiones (vacío = hasta la fecha de fin)';
+
+  @override
+  String scheduleTimesProblem(int max) {
+    return 'Un número entero de 1 a $max, o vacío para repetir hasta la fecha de fin.';
+  }
 
   @override
   String get scheduleTitleLabel => 'Qué (p. ej. Internet)';
@@ -40296,6 +40515,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Solo avisar';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'Ninguna obligación de caja fiscal';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Caja fiscal obligatoria';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
+      'Anulado con una rectificativa, con una indemnización por cancelación no sujeta al IVA';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced =>
+      'Retenido tal como se facturó';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentNone =>
+      'Aún sin elegir (devuelto)';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentReturned =>
+      'Devuelto con una factura rectificativa';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Añadir uno más';
 
   @override
@@ -40312,6 +40555,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingEdit => 'Cambiar';
+
+  @override
+  String settingEditOf(String setting) {
+    return 'Cambiar $setting';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40867,6 +41115,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.';
 
   @override
+  String get settingHintSessionsKeptDepositTreatment =>
+      'Cómo se trata un anticipo pagado cuando la cita se cancela después de la cancelación gratuita o la persona no acude: retenido tal como se facturó, anulado con una factura rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una factura rectificativa. Mientras no elija, se devuelve. Confirme la elección con su asesor contable.';
+
+  @override
   String get settingHintSessionsLateCancelCost =>
       'credit: la sesión usada queda gastada; nothing: se devuelve.';
 
@@ -41000,6 +41252,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Ninguna versión guardada: se aplica el valor por defecto.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'Historial de $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Prometida en F-Droid';
@@ -41482,6 +41739,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Clases: apertura del registro (minutos antes)';
+
+  @override
+  String get settingLabelSessionsKeptDepositTreatment =>
+      'Citas: anticipo retenido';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -44884,14 +45145,42 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Su saldo a favor cubre las facturas abiertas';
+
+  @override
+  String get statementDeskAccountInFavour => 'Este importe es a su favor';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aún debe este importe: $count facturas abiertas',
+      one: 'Aún debe este importe: $count factura abierta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'No hay nada abierto';
+
+  @override
+  String get statementDeskAccountTitle => 'Todos los meses';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Aún no leído: este mes por sí solo no dice nada de las facturas anteriores';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'A favor: este importe es a su favor';
+      'Este mes: este importe es a su favor';
 
   @override
-  String get statementDeskBalanceOwed => 'Debido: usted debe este importe';
+  String get statementDeskBalanceOwed => 'Este mes: usted debe este importe';
 
   @override
-  String get statementDeskBalanceSettled => 'Saldado: no se debe nada';
+  String get statementDeskBalanceSettled => 'Este mes: no se debe nada';
 
   @override
   String get statementDeskColLine => 'Línea';
@@ -46215,7 +46504,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Coste total (unidades menores)';
+  String get stockPutAwayCostTotal => 'Coste total sin IVA';
 
   @override
   String get stockPutAwayCostUnknown => 'Desconocido';
@@ -46323,6 +46612,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockPutAwayVariant => 'Variante';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity piezas',
+      one: '$quantity pieza',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46356,7 +46656,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'Este coste no es válido: un total en unidades menores y un tipo solo para otra moneda.';
+      'Este coste no es válido: un total es un importe de la moneda y un tipo solo para otra moneda.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47545,7 +47845,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockValueUncostedTitle => 'Coste desconocido';
 
   @override
-  String get stockVariantPrice => 'Precio propio (unidades menores, opcional)';
+  String get stockVariantPrice => 'Precio propio (opcional)';
 
   @override
   String get stockVariantsAdd => 'Añadir una variante';
@@ -47570,6 +47870,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockWhereIsAway => 'Salido o venido de fuera';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity de entrada';
+  }
+
+  @override
   String get stockWhereIsNow => 'Ahora';
 
   @override
@@ -47577,8 +47882,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Nada de esto está en un lugar en esa fecha.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity en total';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity en camino';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity en el local';
   }
 
   @override
@@ -47608,6 +47918,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'De $from a $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity de salida';
   }
 
   @override
@@ -48119,10 +48434,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Quitar los datos bancarios';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Al guardar se registra una nueva revisión sin cuenta bancaria: los pagos a este proveedor no tendrán cuenta hasta que se introduzcan nuevos datos. Las revisiones anteriores siguen en el historial.';
+
+  @override
   String get suppliersBankCleared => 'borrado';
 
   @override
   String get suppliersBankHistory => 'Revisiones';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'No se pudo leer el historial bancario. Lo que escribió se conserva; vuelva a intentarlo.';
 
   @override
   String get suppliersBankHolder => 'Titular de la cuenta';
@@ -48131,10 +48457,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Escriba el IBAN. Para quitar los datos bancarios, active «Quitar los datos bancarios».';
+
+  @override
   String get suppliersBankInvalid => 'no válido';
 
   @override
   String get suppliersBankNone => 'Sin datos bancarios registrados.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Los datos bancarios no se guardaron. Lo que escribió se conserva: compruebe la conexión y que puede gestionar proveedores, y vuelva a guardar.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {
@@ -49863,7 +50197,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxRefCategory => 'Categoría EN 16931';
 
   @override
-  String get taxRefCents => 'Importe (unidad menor)';
+  String get taxRefCents => 'Importe';
 
   @override
   String get taxRefChKmuKeys =>
@@ -49871,7 +50205,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get taxRefChargeCents =>
-      'Importe debido al superarlo (unidad menor, impuesto de timbre)';
+      'Importe debido al superarlo (impuesto de timbre)';
 
   @override
   String get taxRefColumnKey => 'Clave';
@@ -50759,6 +51093,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDeclarationRegister => 'se exige una caja fiscal';
+
+  @override
+  String tillDeclarationUnknown(String value) {
+    return 'una declaración que esta aplicación no conoce ($value): no se afirma nada para ella';
+  }
 
   @override
   String get tillDepositLine => 'depósito';
@@ -52226,6 +52565,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El registro la permite, pero nada en la aplicación la lleva todavía.';
 
   @override
+  String get tillReadinessBlocked =>
+      'No lista: la caja no vende hasta que se cumplan las comprobaciones de abajo.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'País $country, caso declarado: $declaration';
   }
@@ -52239,6 +52582,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Base legal y prueba';
+
+  @override
   String get tillReadinessNotCertified =>
       'Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.';
 
@@ -52250,7 +52596,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillReadinessOpen => 'Disponibilidad y ajustes de la caja';
 
   @override
+  String get tillReadinessSells => 'Lista: la caja puede vender.';
+
+  @override
   String get tillReadinessSettings => 'Ajustes de la caja';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'Estos ajustes valen para todo el negocio: cada caja y cada sede.';
 
   @override
   String tillReadinessSpecification(

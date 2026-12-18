@@ -584,5 +584,18 @@
     },
     "input": "09338a5eebae270a",
     "output": "67367205b8e22e09"
+  },
+  "book_appointment": {
+    "name": "deskilo_book_appointment",
+    "title": "Book an appointment",
+    "annotations": {
+      "title": "Book an appointment",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "e133f792d9ad64aa",
+    "output": "7554e30483f6be5a"
   }
 }

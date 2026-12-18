@@ -51,6 +51,18 @@
       }
     }
   },
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
+  "@purchaseOrderQuantityInUnit": {
+    "description": "#5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceiveNote": "Note (optional)",
   "@purchaseOrderReceiveNote": {
     "description": "#3307 goods receipts"

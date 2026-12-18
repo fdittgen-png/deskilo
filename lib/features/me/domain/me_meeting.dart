@@ -25,12 +25,21 @@ enum MeMeetingAnswer {
 
 /// Someone who can be invited, or a guest of a meeting.
 class MeMeetingPerson {
-  const MeMeetingPerson({required this.id, required this.name, this.answer = MeMeetingAnswer.pending});
+  const MeMeetingPerson({
+    required this.id,
+    required this.name,
+    this.answer = MeMeetingAnswer.pending,
+    this.spaces = const [],
+  });
 
   /// Empty for a guest seen by another guest: only the organiser handles guests.
   final String id;
   final String name;
   final MeMeetingAnswer answer;
+
+  /// #5223 -- the businesses the organiser shares with this person (at most three), what tells two namesakes apart;
+  /// empty where it is not known (a guest of a meeting read back).
+  final List<String> spaces;
 }
 
 /// A meeting as its reader may see it.

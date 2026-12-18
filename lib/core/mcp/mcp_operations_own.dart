@@ -282,3 +282,17 @@ const McpOperationSpec mcpOpListMySessionHoldings = McpOperationSpec(
   },
   output: ['items', 'holding_id', 'kind', 'product', 'sessions_left', 'valid_from', 'valid_until', 'state'], group: 'own',
 );
+
+const McpOperationSpec mcpOpBookAppointment = McpOperationSpec(
+  id: 'book_appointment', rpc: null, handler: true, dispatch: true,
+  authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessionAppointments'],
+  scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: false,
+  fields: {
+    'request_id': McpField(McpFieldType.uuid, required: true, param: 'p_client_request_id'),
+    'workspace_id': McpField(McpFieldType.uuid, required: true),
+    'service_id': McpField(McpFieldType.uuid, required: true),
+    'practitioner_id': McpField(McpFieldType.uuid),
+    'starts_at': McpField(McpFieldType.datetime, required: true),
+  },
+  output: ['booking_id', 'state', 'held_until', 'starts_at', 'ends_at', 'cancel_deadline', 'replayed', 'next', 'services', 'practitioner_id', 'service_id', 'service', 'duration_minutes'], group: 'own',
+);

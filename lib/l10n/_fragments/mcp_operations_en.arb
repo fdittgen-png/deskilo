@@ -190,5 +190,9 @@
   "mcpOpMySessionHoldings": "See your passes and memberships",
   "@mcpOpMySessionHoldings": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_holdings)"
+  },
+  "mcpOpBookAppointment": "Book an appointment for you",
+  "@mcpOpBookAppointment": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_appointment)"
   }
 }

@@ -3757,11 +3757,11 @@ Con las funciones *Etiquetas* y *Lectura de etiquetas* activadas, una tarea de r
 
 **Público:** Miembro
 
-Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote): todos los lugares que lo tienen, con la cantidad, la variante y el lote. La mercancía cargada para otro sitio dice de qué lugar a qué lugar. Lo que salió a un cliente o a una pérdida, o volvió, se muestra aparte con el movimiento que lo movió. Las piezas de un artículo seguido por pieza se listan con su lugar, su estado y sus etiquetas.
+Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote): todos los lugares que lo tienen, con la cantidad, la variante y el lote. La mercancía cargada para otro sitio dice de qué lugar a qué lugar. Lo que salió a un cliente o a una pérdida, o volvió, se muestra aparte con el movimiento que lo movió: cada lugar exterior dice cuánto ha salido hacia él o ha entrado desde él. Las piezas de un artículo seguido por pieza se listan con su lugar, su estado y sus etiquetas.
 
 - **Ahora** es lo que el stock tiene en este momento; **En un día…** muestra lo que tenía al acabar ese día, reconstruido desde los movimientos. Mirar no cambia nada.
-- Los lugares en un estante suman siempre la cantidad mostrada arriba.
-- En un día pasado no se muestra la mercancía en camino; las piezas sí, desde el día en que se siguen (una pieza hecha antes no tiene historial anterior).
+- La cantidad de arriba es lo que hay en el local: los lugares del negocio suman esa cantidad. La mercancía cargada para otro sitio se cuenta aparte, en camino, y una sola vez.
+- En un día pasado la mercancía en camino se muestra como una sola cantidad, sin los traslados con los que viaja; las piezas sí, desde el día en que se siguen (una pieza hecha antes no tiene historial anterior).
 - Toque un lugar que tiene un lote para ver **Todos los movimientos** de ese lote, desde la entrega con la que llegó hasta su salida; el botón de cronología de una pieza muestra **Todos los movimientos de esta pieza**. Un documento que no puede ver se nombra por su tipo, nunca se omite.
 - **Buscar un código de trazabilidad** (el botón de código arriba en **Existencias**) acepta un código de lote tal como se recibió, el código de la etiqueta de un lote o la etiqueta de una pieza, escrito o escaneado. Lista los lotes y las piezas que lo llevan y las ventas que los tomaron. Toque un lote o una pieza para ver todos sus movimientos; toque una venta para ver lo que tomó esa línea del ticket: cada lote con su cantidad, cada pieza por su etiqueta. Un ticket que no puede ver se nombra por su tipo y no se abre. Si no se encuentra nada, se indica; una búsqueda rechazada o fallida lo indica y puede repetirse.
 
@@ -4763,7 +4763,11 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - **Cualquiera** da la hora al primer profesional que la tiene libre, en un orden fijo. Solo se nombra a los profesionales que aceptaron mostrarse.
 - Si otra persona reservó la misma hora justo antes que usted, se le avisa y se le ofrecen las **Siguientes horas libres**: toque una para elegirla.
 - Si la conexión se corta mientras reserva, toque **Enviar de nuevo**: nunca se reserva dos veces.
-- Su cita aparece después en **Clases** como una clase de una persona; allí la cancela según las reglas del negocio.
+- Su cita aparece después en **Clases** como una clase de una persona. Mientras dura la cancelación gratuita, **Mover** a su lado abre las horas libres del mismo servicio: elija una y toque **Mover al**. Un anticipo, pagado o aún retenido, y el precio siguen a la cita, y la hora anterior queda libre.
+- **Cancelar** libera la hora. Cancelada a tiempo, un anticipo pagado se devuelve con una factura rectificativa; uno sin pagar se anula con una rectificativa, como al terminar su retención. Cancelada después de la cancelación gratuita, o si no acude, las reglas del servicio pueden retener el anticipo: el negocio lo trata como su titular eligió.
+- Cuando la cita ha tenido lugar, se le factura el resto del precio (el precio menos el anticipo), citando la factura de anticipo; ambas suman el precio.
+- Para el negocio: en la página **Servicios**, **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
+- En **Yo**, una cita aparece como tal, junto a sus clases y sus plazas. Un asistente que haya conectado puede pedir una cita por usted, con las mismas reglas.
 
 ### Llevar el expediente de un cliente
 

@@ -1778,6 +1778,27 @@
       }
     }
   },
+  "appointmentMove": "Move",
+  "@appointmentMove": {
+    "description": "#3637 the button that moves an appointment"
+  },
+  "appointmentMoveTitle": "Move an appointment",
+  "@appointmentMoveTitle": {
+    "description": "#3637 the page title while moving"
+  },
+  "appointmentMoveTo": "Move to {when}",
+  "@appointmentMoveTo": {
+    "description": "#3637 the confirm button while moving",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentMoved": "Your appointment has moved. Its deposit and its price follow it.",
+  "@appointmentMoved": {
+    "description": "#3637 the message after a person moved their appointment to another free time"
+  },
   "appointmentNextTimes": "Next free times",
   "@appointmentNextTimes": {
     "description": "#3637 the next free times a refusal names"
@@ -13478,6 +13499,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Opening the demo…",
+  "@demoEntryPreparing": {
+    "description": "#5218 said while the demo is being opened, after the visitor chose to start it"
+  },
   "demoEntrySignIn": "Sign in",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -23024,6 +23049,14 @@
   "@guestPassDays": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassDaysLess": "One day fewer",
+  "@guestPassDaysLess": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassDaysMore": "One day more",
+  "@guestPassDaysMore": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassEdit": "Edit the pass",
   "@guestPassEdit": {
     "description": "#3308 guest passes sold at the desk"
@@ -23058,6 +23091,10 @@
       }
     }
   },
+  "guestPassMethod": "Payment method",
+  "@guestPassMethod": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassName": "Name",
   "@guestPassName": {
     "description": "#3308 guest passes sold at the desk"
@@ -23073,6 +23110,14 @@
   "guestPassPaid": "Paid at the desk",
   "@guestPassPaid": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassPaymentOpen": "No payment is recorded: the invoice stays open.",
+  "@guestPassPaymentOpen": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassPaymentRecorded": "The payment is recorded with the sale.",
+  "@guestPassPaymentRecorded": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassPerDay": "{price} per day",
   "@guestPassPerDay": {
@@ -23100,6 +23145,10 @@
   "@guestPassPriceInvalid": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassProblemBeforeToday": "The pass starts before today. Choose another first day.",
+  "@guestPassProblemBeforeToday": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassProblemDays": "A pass lasts 1 to 31 days.",
   "@guestPassProblemDays": {
     "description": "#3308 guest passes sold at the desk"
@@ -23107,6 +23156,15 @@
   "guestPassProblemEndBeforeStart": "The end is before the start.",
   "@guestPassProblemEndBeforeStart": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemHorizon": "Bookings are open until {last}: the pass must end by then.",
+  "@guestPassProblemHorizon": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
   },
   "guestPassProblemHourlyOneDay": "An hourly pass is for one day.",
   "@guestPassProblemHourlyOneDay": {
@@ -23119,6 +23177,14 @@
   "guestPassProblemNoSeat": "Choose a place.",
   "@guestPassProblemNoSeat": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemOfferUnavailable": "This pass is no longer on sale. Choose another pass.",
+  "@guestPassProblemOfferUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassProblemSeatUnavailable": "This place can no longer be booked. Choose another place.",
+  "@guestPassProblemSeatUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassRevokeCancelled": "{count, plural, =0{No booking cancelled} one{{count} booking cancelled} other{{count} bookings cancelled}}",
   "@guestPassRevokeCancelled": {
@@ -23216,6 +23282,30 @@
   "@guestPassState": {
     "description": "the records table's state column (#3829)"
   },
+  "guestPassSummary": "{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}",
+  "@guestPassSummary": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "guestPassTo": "To",
   "@guestPassTo": {
     "description": "#3308 guest passes sold at the desk"
@@ -23231,6 +23321,15 @@
         "type": "String"
       },
       "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPassUnavailable": "{name} (unavailable)",
+  "@guestPassUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
@@ -26568,6 +26667,23 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Prices include VAT",
+  "@invoiceDetailPricesIncludeVat": {
+    "description": "#5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross."
+  },
+  "invoiceDetailTotalGross": "Invoice total, VAT included",
+  "@invoiceDetailTotalGross": {
+    "description": "#5221 Label of the invoice total when its prices include VAT."
+  },
+  "invoiceDetailVatIncluded": "VAT {rate} included",
+  "@invoiceDetailVatIncluded": {
+    "description": "#5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceDetailedToggle": "Include the detailed annex (check-ins, services, payments)",
   "@invoiceDetailedToggle": {
     "description": "Issue form switch (0064): snapshot the annex into the invoice"
@@ -29311,7 +29427,7 @@
   "@itemGroupDeleted": {
     "description": "#4361 G12 item groups: itemGroupDeleted"
   },
-  "itemGroupDepositAmount": "Deposit amount (minor units)",
+  "itemGroupDepositAmount": "Deposit amount",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -30566,6 +30682,52 @@
       }
     }
   },
+  "keptDepositAccountant": "Confirm this treatment with your accountant before you choose it.",
+  "@keptDepositAccountant": {
+    "description": "#3637 the notice to check with the accountant"
+  },
+  "keptDepositBody": "When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.",
+  "@keptDepositBody": {
+    "description": "#3637 the card's text"
+  },
+  "keptDepositChosen": "Chosen: {choice}. The settings' history keeps who chose it and when.",
+  "@keptDepositChosen": {
+    "description": "#3637 status: the treatment chosen",
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "keptDepositConfirm": "Confirm this choice",
+  "@keptDepositConfirm": {
+    "description": "#3637 the button that saves the choice"
+  },
+  "keptDepositFailed": "The treatment of kept deposits was not saved.",
+  "@keptDepositFailed": {
+    "description": "#3637 saving the choice failed"
+  },
+  "keptDepositNotChosen": "Not chosen yet: a kept deposit is returned.",
+  "@keptDepositNotChosen": {
+    "description": "#3637 status: nothing chosen"
+  },
+  "keptDepositNote": "Chosen on the services page after checking with the accountant",
+  "@keptDepositNote": {
+    "description": "#3637 the note stored with the choice"
+  },
+  "keptDepositSuggested": "{choice} (suggested for your country)",
+  "@keptDepositSuggested": {
+    "description": "#3637 the choice the business's country suggests",
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "keptDepositTitle": "Deposits kept on a late cancellation",
+  "@keptDepositTitle": {
+    "description": "#3637 the card's title on the services page"
+  },
   "kioskBadgeConfirm": "Confirm",
   "@kioskBadgeConfirm": {
     "description": "Submit button of the badge prompt"
@@ -31275,9 +31437,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "This bill can no longer be matched: choose another.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Matched",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "From {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "This month still expects {remaining}. Pick the lessor’s bill that covers it.",
   "@leaseMatchHint": {
@@ -31300,6 +31475,10 @@
   "leaseMatchLine": "Line of the bill",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Choose the line of the bill that pays this month.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Bill {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -32716,6 +32895,10 @@
   "@masterDataVatDesc": {
     "description": "#4485 one line under the VAT rates card"
   },
+  "masterDataVatUndecided": "Not chosen yet",
+  "@masterDataVatUndecided": {
+    "description": "#5226 a VAT rate field no rate and no \"No VAT\" was chosen in yet"
+  },
   "masterListInUse": "In use",
   "@masterListInUse": {
     "description": "#4795 master-data lists: the chip keeping the names still in use (not retired)"
@@ -33566,6 +33749,10 @@
   "@mcpOpAvailability": {
     "description": "#2394 generated from contracts/mcp/operations.json (get_availability)"
   },
+  "mcpOpBookAppointment": "Book an appointment for you",
+  "@mcpOpBookAppointment": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_appointment)"
+  },
   "mcpOpBookSession": "Book a class or an appointment for you",
   "@mcpOpBookSession": {
     "description": "#2394 generated from contracts/mcp/operations.json (book_session)"
@@ -34308,6 +34495,20 @@
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
   },
+  "meCalendarSiteTime": "{times} in {place}",
+  "@meCalendarSiteTime": {
+    "description": "#5224 a date of a business on another clock: its time there, e.g. \"1:00 PM – 9:00 PM in New York\"",
+    "placeholders": {
+      "times": {
+        "type": "String",
+        "example": "1:00 PM – 9:00 PM"
+      },
+      "place": {
+        "type": "String",
+        "example": "New York"
+      }
+    }
+  },
   "meCalendarSubscribe": "Subscribe from another calendar",
   "@meCalendarSubscribe": {
     "description": "#4735 M2 the person's calendar: open the subscription address sheet"
@@ -34327,6 +34528,16 @@
   "meCommandNewMessage": "New message",
   "@meCommandNewMessage": {
     "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNoSuchDay": "“{text}” is not a day of the calendar: check the day and the month",
+  "@meCommandNoSuchDay": {
+    "description": "#5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "2026-02-31"
+      }
+    }
   },
   "meCommandNone": "Nothing matches “{query}”",
   "@meCommandNone": {
@@ -34358,6 +34569,10 @@
         "type": "String"
       }
     }
+  },
+  "meCommitmentKindAppointment": "Appointment",
+  "@meCommitmentKindAppointment": {
+    "description": "#3637 Me: what an appointment commitment is"
   },
   "meCommitmentKindSession": "Class",
   "@meCommitmentKindSession": {
@@ -43854,6 +44069,18 @@
   "@purchaseOrderQuantityDecimals": {
     "description": "#4973 purchase order form: the error under a line's quantity typed with more than six decimals"
   },
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
+  "@purchaseOrderQuantityInUnit": {
+    "description": "#5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceive": "Record a delivery",
   "@purchaseOrderReceive": {
     "description": "#3307 goods receipts"
@@ -43883,6 +44110,18 @@
     "description": "#4968 purchase controls",
     "placeholders": {
       "description": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectedIn": "{description}: rejected, in {unit}",
+  "@purchaseOrderReceiveRejectedIn": {
+    "description": "#5226 the field of what a delivery line rejects, with the line's unit",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "unit": {
         "type": "String"
       }
     }
@@ -44044,6 +44283,10 @@
   "purchaseOrderVatRate": "VAT rate (%)",
   "@purchaseOrderVatRate": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderVatUndecided": "Choose a VAT rate, or No VAT.",
+  "@purchaseOrderVatUndecided": {
+    "description": "#5226 an order line whose VAT was not decided: a rate, or No VAT on purpose"
   },
   "purchaseOrdersEmpty": "No purchase order yet. A new order starts as a draft you can edit, print and send.",
   "@purchaseOrdersEmpty": {
@@ -46289,6 +46532,10 @@
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
   },
+  "refusalSessionAppointmentNotMovable": "Only an appointment still to come can be moved.",
+  "@refusalSessionAppointmentNotMovable": {
+    "description": "#3637 a move refused: not an appointment to come"
+  },
   "refusalSessionAppointmentNotTimetabled": "An appointment is not put on the timetable: it is taken in the practitioner's free time.",
   "@refusalSessionAppointmentNotTimetabled": {
     "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
@@ -46296,6 +46543,10 @@
   "refusalSessionAppointmentTaken": "This time is not free any more. Pick one of the next free times.",
   "@refusalSessionAppointmentTaken": {
     "description": "#3637 an appointment's time taken meanwhile"
+  },
+  "refusalSessionAppointmentTooLate": "Its free cancellation has ended: this appointment can no longer be moved.",
+  "@refusalSessionAppointmentTooLate": {
+    "description": "#3637 a move refused: too late"
   },
   "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
   "@refusalSessionBookedChangeWaits": {
@@ -48426,6 +48677,27 @@
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"
   },
+  "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
+  "@reportPreviewOfInvoice": {
+    "description": "#5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPreviewOfPeriod": "Quick preview — {period}",
+  "@reportPreviewOfPeriod": {
+    "description": "#5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "reportPreviewSimulated": "Quick preview — sample data",
   "@reportPreviewSimulated": {
     "description": "Report UX: presets, quick preview, download (#474)"
@@ -49874,6 +50146,15 @@
       }
     }
   },
+  "scheduleEveryProblem": "A whole number from 1 to {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{every week} other{every {count} weeks}}",
   "@scheduleEveryWeeks": {
     "description": "#3485 Schedule interval or repetition count (ICU plural).",
@@ -49895,6 +50176,15 @@
   "@scheduleNew": {
     "description": "Shown as a button or chip label in expense schedule sheet (money), and 1 other place."
   },
+  "scheduleNextDates": "Next due dates: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "next: {date}",
   "@scheduleNextDue": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49914,6 +50204,10 @@
   "schedulePending": "Scheduled — waiting for the validators to confirm it.",
   "@schedulePending": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "scheduleRunsUntilEnded": "Repeats until it is ended",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
   },
   "scheduleStartsOn": "First occurrence",
   "@scheduleStartsOn": {
@@ -49935,6 +50229,24 @@
   "@scheduleStatusRejected": {
     "description": "Shown as a text in expense schedule sheet (money)."
   },
+  "scheduleStopsAfter": "{count, plural, one{Stops after {count} time} other{Stops after {count} times}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Last due date on or before {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Schedule it",
   "@scheduleSubmit": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49955,6 +50267,15 @@
   "scheduleTimesLabel": "Repetitions (empty = until the end date)",
   "@scheduleTimesLabel": {
     "description": "Shown as the label of a field in expense schedule sheet (money)."
+  },
+  "scheduleTimesProblem": "A whole number from 1 to {max}, or empty to repeat until the end date.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "scheduleTitleLabel": "What (e.g. Internet)",
   "@scheduleTitleLabel": {
@@ -52300,6 +52621,30 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
+  "@settingChoiceCounterFiscalObligationNone": {
+    "description": "#5230 the counter.fiscal_obligation choice none"
+  },
+  "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
+  "@settingChoiceCounterFiscalObligationRegister": {
+    "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Credited, with a cancellation indemnity outside the scope of VAT",
+  "@settingChoiceSessionsKeptDepositTreatmentIndemnity": {
+    "description": "#3637 choice: credit note and indemnity"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Kept as invoiced",
+  "@settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": {
+    "description": "#3637 choice: kept as invoiced"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentNone": "Not chosen yet (returned)",
+  "@settingChoiceSessionsKeptDepositTreatmentNone": {
+    "description": "#3637 choice: nothing chosen"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentReturned": "Returned by a credit note",
+  "@settingChoiceSessionsKeptDepositTreatmentReturned": {
+    "description": "#3637 choice: returned"
+  },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
     "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
@@ -52327,6 +52672,15 @@
   "settingEdit": "Change",
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
+  },
+  "settingEditOf": "Change {setting}",
+  "@settingEditOf": {
+    "description": "#5229 settings: the accessible name of a setting's Change button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -52909,6 +53263,10 @@
   "@settingHintSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: hint of sessions.check_in_opens_minutes"
   },
+  "settingHintSessionsKeptDepositTreatment": "How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.",
+  "@settingHintSessionsKeptDepositTreatment": {
+    "description": "#3637 the setting's hint"
+  },
   "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -53044,6 +53402,15 @@
   "settingHistoryEmpty": "No stored version: the default applies.",
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
+  },
+  "settingHistoryOf": "History of {setting}",
+  "@settingHistoryOf": {
+    "description": "#5229 settings: the accessible name of a setting's History button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
@@ -53552,6 +53919,10 @@
   "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
+  },
+  "settingLabelSessionsKeptDepositTreatment": "Appointments: a deposit kept",
+  "@settingLabelSessionsKeptDepositTreatment": {
+    "description": "#3637 the setting: how a kept deposit is treated"
   },
   "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
   "@settingLabelSessionsLateCancelCost": {
@@ -57840,17 +58211,46 @@
       }
     }
   },
-  "statementDeskBalanceCredit": "Credit: this amount is in your favour",
+  "statementDeskAccountCovered": "Your credit covers the open invoices",
+  "@statementDeskAccountCovered": {
+    "description": "#5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly."
+  },
+  "statementDeskAccountInFavour": "This amount is in your favour",
+  "@statementDeskAccountInFavour": {
+    "description": "#5222 Note under the across-months tile when the workspace owes the member."
+  },
+  "statementDeskAccountOwes": "{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}",
+  "@statementDeskAccountOwes": {
+    "description": "#5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementDeskAccountSettled": "Nothing is open",
+  "@statementDeskAccountSettled": {
+    "description": "#5222 Note under the across-months tile when nothing is open either way."
+  },
+  "statementDeskAccountTitle": "Across months",
+  "@statementDeskAccountTitle": {
+    "description": "#5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance."
+  },
+  "statementDeskAccountUnknown": "Not read yet: this month alone says nothing about earlier invoices",
+  "@statementDeskAccountUnknown": {
+    "description": "#5222 Note under the across-months tile while the account has not been read: never read as settled."
+  },
+  "statementDeskBalanceCredit": "This month: this amount is in your favour",
   "@statementDeskBalanceCredit": {
-    "description": "#4068 Note under the balance tile when the balance is positive (a credit)."
+    "description": "#4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceOwed": "Owed: you owe this amount",
+  "statementDeskBalanceOwed": "This month: you owe this amount",
   "@statementDeskBalanceOwed": {
-    "description": "#4068 Note under the balance tile when the balance is negative (owed)."
+    "description": "#4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceSettled": "Settled: nothing is owed",
+  "statementDeskBalanceSettled": "This month: nothing is owed",
   "@statementDeskBalanceSettled": {
-    "description": "#4068 Note under the balance tile when the balance is zero."
+    "description": "#4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it."
   },
   "statementDeskColLine": "Line",
   "@statementDeskColLine": {
@@ -59588,7 +59988,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Total cost (minor units)",
+  "stockPutAwayCostTotal": "Total cost before VAT",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -59728,6 +60128,18 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
+  "@stockQuantityPieces": {
+    "description": "#5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockQuantityWithUnit": "{quantity} {unit}",
   "@stockQuantityWithUnit": {
     "description": "#4161 an exact quantity and its inventory unit",
@@ -59768,7 +60180,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "This cost is not valid: a total in minor units, and a rate only for another currency.",
+  "stockReasonCostInvalid": "This cost is not valid: a total is an amount of the currency, and a rate only for another currency.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -61379,7 +61791,7 @@
   "@stockValueUncostedTitle": {
     "description": "#4173 the goods trace and the stock value"
   },
-  "stockVariantPrice": "Own price (minor units, optional)",
+  "stockVariantPrice": "Own price (optional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -61412,6 +61824,15 @@
   "@stockWhereIsAway": {
     "description": "#4434 where is it"
   },
+  "stockWhereIsCameIn": "{quantity} came in",
+  "@stockWhereIsCameIn": {
+    "description": "#5225 where is it: what came in from a place outside (a supplier); quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockWhereIsNow": "Now",
   "@stockWhereIsNow": {
     "description": "#4434 where is it"
@@ -61420,9 +61841,18 @@
   "@stockWhereIsNowhere": {
     "description": "#4434 where is it"
   },
-  "stockWhereIsOnHand": "{quantity} in all",
-  "@stockWhereIsOnHand": {
-    "description": "#4434 where is it",
+  "stockWhereIsOnRoad": "{quantity} on the road",
+  "@stockWhereIsOnRoad": {
+    "description": "#5225 where is it: what is loaded and not yet received; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsOnSite": "{quantity} on site",
+  "@stockWhereIsOnSite": {
+    "description": "#5225 where is it: what the business holds on site; quantity arrives formatted with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -61470,6 +61900,15 @@
         "type": "String"
       },
       "to": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsWentOut": "{quantity} went out",
+  "@stockWhereIsWentOut": {
+    "description": "#5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
         "type": "String"
       }
     }
@@ -62095,6 +62534,14 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Remove the bank details",
+  "@suppliersBankClear": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankClearPreview": "Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.",
+  "@suppliersBankClearPreview": {
+    "description": "#5234 supplier bank editor"
+  },
   "suppliersBankCleared": "cleared",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -62102,6 +62549,10 @@
   "suppliersBankHistory": "Revisions",
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
+  },
+  "suppliersBankHistoryUnavailable": "The bank history could not be read. What you typed stays here; try again.",
+  "@suppliersBankHistoryUnavailable": {
+    "description": "#5234 supplier bank editor"
   },
   "suppliersBankHolder": "Account holder",
   "@suppliersBankHolder": {
@@ -62111,6 +62562,10 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Type the IBAN. To remove the bank details, turn on “Remove the bank details”.",
+  "@suppliersBankIbanNeeded": {
+    "description": "#5234 supplier bank editor"
+  },
   "suppliersBankInvalid": "invalid",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -62118,6 +62573,10 @@
   "suppliersBankNone": "No bank details recorded.",
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
+  },
+  "suppliersBankRefused": "The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.",
+  "@suppliersBankRefused": {
+    "description": "#5234 supplier bank editor"
   },
   "suppliersBankRevision": "Revision {revision}: {outcome}",
   "@suppliersBankRevision": {
@@ -64322,15 +64781,15 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Amount (minor units)",
+  "taxRefCents": "Amount",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group's sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file's VAT table.",
   "@taxRefChKmuKeys": {
     "description": "#2377 Tax reference editor: the keys of the Swiss journal's MWST code rows."
   },
-  "taxRefChargeCents": "Charged once passed (minor units, stamp duty)",
+  "taxRefChargeCents": "Charged once passed (stamp duty)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
@@ -65555,6 +66014,15 @@
   "tillDeclarationRegister": "a fiscal register is required",
   "@tillDeclarationRegister": {
     "description": "#4184 the counter readiness"
+  },
+  "tillDeclarationUnknown": "a declaration this app does not know ({value}): nothing is claimed for it",
+  "@tillDeclarationUnknown": {
+    "description": "#5230 the counter readiness: a declaration value this app does not read, shown as stored",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
   "tillDepositLine": "deposit",
   "@tillDepositLine": {
@@ -67457,6 +67925,10 @@
   "@tillReadinessAdapterMissing": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessBlocked": "Not ready: the till does not sell until the checks below are met.",
+  "@tillReadinessBlocked": {
+    "description": "#5229 the counter readiness: the summary when the till may not sell"
+  },
   "tillReadinessCase": "Country {country}, declared case: {declaration}",
   "@tillReadinessCase": {
     "description": "#4184 the counter readiness",
@@ -67482,6 +67954,10 @@
       }
     }
   },
+  "tillReadinessEvidenceTitle": "Legal basis and proof",
+  "@tillReadinessEvidenceTitle": {
+    "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
+  },
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
@@ -67494,9 +67970,17 @@
   "@tillReadinessOpen": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessSells": "Ready: the till may sell.",
+  "@tillReadinessSells": {
+    "description": "#5229 the counter readiness: the summary when the till may sell"
+  },
   "tillReadinessSettings": "Counter settings",
   "@tillReadinessSettings": {
     "description": "#4184 the counter readiness"
+  },
+  "tillReadinessSettingsScope": "These settings apply to the whole business: every till and every site.",
+  "@tillReadinessSettingsScope": {
+    "description": "#5229 the counter readiness: the scope of the counter settings"
   },
   "tillReadinessSpecification": "Rests on: {specification} ({version}), in force since {date}",
   "@tillReadinessSpecification": {

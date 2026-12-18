@@ -35,6 +35,7 @@ class MySessionItem implements HostRow {
     this.waitingPosition,
     this.offeredUntil,
     this.cancelDeadline,
+    this.appointment = false,
   });
 
   factory MySessionItem.fromJson(Object? raw, {required String context}) {
@@ -61,6 +62,8 @@ class MySessionItem implements HostRow {
       waitingPosition: r.intOrNull('waiting_position'),
       offeredUntil: r.dateTimeOrNull('offered_until')?.toUtc(),
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
+      // 1196: the session's origin; a host before it names none, and its sessions read as classes.
+      appointment: r.stringOrNull('origin') == 'appointment',
     );
   }
 
@@ -102,6 +105,9 @@ class MySessionItem implements HostRow {
 
   /// Until when the booking may be cancelled without losing what paid it.
   final DateTime? cancelDeadline;
+
+  /// #3637 -- the session was made for this person's appointment.
+  final bool appointment;
 }
 
 /// One page of `my_sessions_page_v1`.

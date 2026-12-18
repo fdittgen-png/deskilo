@@ -127,6 +127,7 @@ class PremisesLeaseView extends ConsumerWidget {
                           lease.id,
                           currencyCode: currencyCode,
                           canMatch: canMatch,
+                          lessorSupplierId: lease.supplierId,
                         ),
                         onTerm: !canManage || lease.terminated
                             ? null

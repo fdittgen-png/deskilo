@@ -29,6 +29,7 @@ Future<void> showLeaseCommitmentsSheet(
   String leaseId, {
   required String currencyCode,
   required bool canMatch,
+  String? lessorSupplierId,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
@@ -37,6 +38,7 @@ Future<void> showLeaseCommitmentsSheet(
     leaseId: leaseId,
     currencyCode: currencyCode,
     canMatch: canMatch,
+    lessorSupplierId: lessorSupplierId,
   ),
 );
 
@@ -53,6 +55,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
     required this.leaseId,
     required this.currencyCode,
     required this.canMatch,
+    this.lessorSupplierId,
     super.key,
   });
 
@@ -60,6 +63,9 @@ class LeaseCommitmentsView extends ConsumerWidget {
   final String leaseId;
   final String currencyCode;
   final bool canMatch;
+
+  /// #5235 -- the contract's lessor: only its bills are offered to a month.
+  final String? lessorSupplierId;
 
   ({String workspaceId, String leaseId}) get _key =>
       (workspaceId: workspaceId, leaseId: leaseId);
@@ -74,6 +80,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
       workspaceId,
       occurrence,
       currencyCode,
+      lessorSupplierId: lessorSupplierId,
     );
     if (saved != true) return;
     ref.invalidate(leaseCommitmentsProvider(_key));

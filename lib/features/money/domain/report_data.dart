@@ -19,9 +19,10 @@ import 'package:meta/meta.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
-import '../../profile/domain/personal_info.dart';
 import '../../workspace/domain/payment_instructions.dart';
 import '../../workspace/domain/workspace.dart';
+import 'invoice_client_block.dart';
+import 'invoice_due_terms.dart';
 import 'invoice_line_text.dart';
 import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
@@ -147,39 +148,6 @@ Map<String, Object?> legalMentionData(
   };
 }
 
-/// The client's postal block as the document prints it — one line per
-/// element, the same renderer as the profile form and the SQL twin
-/// (#886) — from the frozen buyer party (0069) or the flat snapshot on
-/// legacy invoices.
-String clientAddressOf(
-    Invoice invoice, Workspace? workspace, ReportStrings strings) {
-  final buyer = invoice.buyerParty;
-  if (buyer == null) return invoice.memberAddress;
-  final person = buyer.person.trim();
-  return PersonalInfo(
-    company: buyer.company,
-    // #912 — the person inside the organisation, rebuilt into the two
-    // halves the block renders from. Only the rendering cares which is
-    // which, and the frozen party keeps the name whole.
-    firstName: person,
-    street: buyer.street,
-    postalCode: buyer.postalCode,
-    city: buyer.city,
-    subdivision: buyer.subdivision,
-    countryCode: buyer.country,
-  ).postalBlock(
-    workspaceCountry: workspace?.countryCode ?? '',
-    // #910 — the name the document prints above this block. When the
-    // client IS the company, the block drops it rather than saying it
-    // twice; when a person is named, the company stays where it belongs.
-    nameAbove: clientNameOf(invoice),
-    // #912 — in the reader's language, from the code the party froze.
-    courtesyWord: strings.courtesyWord(Courtesy.fromWire(buyer.courtesy)),
-    // #3649 -- a client abroad is named in the reader's language.
-    countryName: strings.countryName,
-  );
-}
-
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
 /// statutory texts in force on the day it was issued (#2478), so a text
 /// changed later never reaches a document issued before.
@@ -213,7 +181,7 @@ Map<String, Object?> _invoiceLegalMentionData(
       reference: reference,
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace, strings),
+      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,
@@ -231,10 +199,6 @@ Map<String, Object?> _invoiceLegalMentionData(
           .join('\n'),
   };
 }
-
-/// The client's full name: the frozen buyer party, else the snapshot,
-/// else the frozen company (#910).
-String clientNameOf(Invoice invoice) => invoice.clientName;
 
 String _rateText(ReportStrings strings, double percent) =>
     ratePercentText(percent, locale: strings.formatLocale);
@@ -385,7 +349,7 @@ Map<String, Object?> invoiceReportData(
               'amount': currency.formatMinor(c.taxCents),
             },
     ],
-    ...legalData,
+    ...withDueTerms(strings, legalData, invoice.issuedAt, dueAt), // #5220
     if (national.isNotEmpty)
       'special_mentions': [
         '${legalData['special_mentions'] ?? ''}'.trim(),

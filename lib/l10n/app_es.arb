@@ -634,6 +634,10 @@
   "appointmentConfirmAt": "Reservar {service} el {when}",
   "appointmentDay": "Día",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
+  "appointmentMove": "Mover",
+  "appointmentMoveTitle": "Mover una cita",
+  "appointmentMoveTo": "Mover al {when}",
+  "appointmentMoved": "Su cita se ha movido. Su anticipo y su precio la siguen.",
   "appointmentNextTimes": "Siguientes horas libres",
   "appointmentNoServices": "Aquí todavía no se reserva nada como cita.",
   "appointmentNoTimes": "Ninguna hora libre ese día. Pruebe otro día o cualquiera.",
@@ -5589,6 +5593,7 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Abriendo la demo…",
   "demoEntrySignIn": "Iniciar sesión",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -10261,25 +10266,34 @@
   "guestPassAdd": "Añadir un pase",
   "guestPassChoose": "Pase",
   "guestPassDays": "Días",
+  "guestPassDaysLess": "Un día menos",
+  "guestPassDaysMore": "Un día más",
   "guestPassEdit": "Editar el pase",
   "guestPassFilterUncorrected": "Revocados, factura sin corregir",
   "guestPassFrom": "Desde",
   "guestPassHolder": "Invitado",
   "guestPassInvoiceCorrected": "Factura {number} corregida",
   "guestPassInvoiceNotCorrected": "Factura {number} aún sin corregir",
+  "guestPassMethod": "Método de pago",
   "guestPassName": "Nombre",
   "guestPassNameRequired": "Introduzca un nombre.",
   "guestPassOpenInvoice": "Abrir la factura",
   "guestPassPaid": "Pagado en recepción",
+  "guestPassPaymentOpen": "No se registra ningún pago: la factura queda pendiente.",
+  "guestPassPaymentRecorded": "El pago se registra con la venta.",
   "guestPassPerDay": "{price} por día",
   "guestPassPerHour": "{price} por hora",
   "guestPassPrice": "Precio por unidad",
   "guestPassPriceInvalid": "Introduzca un precio.",
+  "guestPassProblemBeforeToday": "El pase empieza antes de hoy. Elija otro primer día.",
   "guestPassProblemDays": "Un pase dura de 1 a 31 días.",
   "guestPassProblemEndBeforeStart": "El final es anterior al inicio.",
+  "guestPassProblemHorizon": "Las reservas están abiertas hasta el {last}: el pase debe terminar antes.",
   "guestPassProblemHourlyOneDay": "Un pase por horas es para un solo día.",
   "guestPassProblemNoOffer": "Elija un pase.",
   "guestPassProblemNoSeat": "Elija un puesto.",
+  "guestPassProblemOfferUnavailable": "Este pase ya no está a la venta. Elija otro pase.",
+  "guestPassProblemSeatUnavailable": "Esta plaza ya no se puede reservar. Elija otra plaza.",
   "guestPassRevokeCancelled": "{count, plural, =0{Ninguna reserva cancelada} one{{count} reserva cancelada} other{{count} reservas canceladas}}",
   "guestPassRevokeConfirmBody": "Se cancelan sus reservas aún no empezadas; los días ya empezados se mantienen. No se mueve dinero: corrija la factura en su página, con una nota de abono o una anulación.",
   "guestPassRevokeConfirmTitle": "{count, plural, one{¿Revocar {count} pase?} other{¿Revocar estos {count} pases?}}",
@@ -10297,8 +10311,10 @@
   "guestPassSell": "Vender un pase",
   "guestPassSold": "Pase vendido: {total}, facturado a {name}.",
   "guestPassState": "Estado",
+  "guestPassSummary": "{days, plural, one{{days} día: el {first}, {from}–{to} ({zone})} other{{days} días: del {first} al {last}, {from}–{to} cada día ({zone})}}",
   "guestPassTo": "Hasta",
   "guestPassTotal": "{units} × {price} = {total}",
+  "guestPassUnavailable": "{name} (no disponible)",
   "guestPassUnitDay": "Por día",
   "guestPassUnitHour": "Por hora",
   "guestPassUsed": "Usado",
@@ -11347,6 +11363,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Los precios incluyen el IVA",
+  "invoiceDetailTotalGross": "Total de la factura, IVA incluido",
+  "invoiceDetailVatIncluded": "IVA {rate} incluido",
   "invoiceDetailedToggle": "Incluir el anexo detallado (asistencias, servicios, pagos)",
   "invoiceDownload": "Descargar PDF",
   "invoiceEInvoiceAction": "Factura electrónica (XML)",
@@ -13074,7 +13093,7 @@
   "itemGroupCountEvery": "Contar cada (días)",
   "itemGroupDelete": "Eliminar el grupo",
   "itemGroupDeleted": "Grupo eliminado.",
-  "itemGroupDepositAmount": "Importe del depósito (céntimos)",
+  "itemGroupDepositAmount": "Importe del depósito",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -13553,6 +13572,15 @@
   "jpkKrPdGapTurnoverPrecision": "el movimiento de la cuenta{subject} supera la precisión del esquema",
   "jpkKrPdGapUnbalanced": "el asiento{subject} no está equilibrado",
   "jpkKrPdGapUnreferencedCounterparty": "la contraparte{subject} no la usa ningún asiento",
+  "keptDepositAccountant": "Confirme este tratamiento con su asesor contable antes de elegirlo.",
+  "keptDepositBody": "Cuando una persona cancela una cita después de la cancelación gratuita, o no acude, las reglas del servicio pueden retener el anticipo pagado. Elija cómo se trata un anticipo retenido. Mientras no confirme una elección, todo anticipo se devuelve.",
+  "keptDepositChosen": "Elegido: {choice}. El historial de ajustes guarda quién lo eligió y cuándo.",
+  "keptDepositConfirm": "Confirmar esta elección",
+  "keptDepositFailed": "El tratamiento de los anticipos retenidos no se guardó.",
+  "keptDepositNotChosen": "Aún sin elegir: un anticipo retenido se devuelve.",
+  "keptDepositNote": "Elegido en la página de servicios tras consultarlo con el asesor contable",
+  "keptDepositSuggested": "{choice} (sugerido para su país)",
+  "keptDepositTitle": "Anticipos retenidos en una cancelación tardía",
   "kioskBadgeConfirm": "Confirmar",
   "kioskBadgeFieldLabel": "Código de credencial",
   "kioskBadgeHint": "Escanee el QR de su credencial o escriba su código.",
@@ -13932,9 +13960,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "Esta factura ya no se puede conciliar: elija otra.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Conciliado",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "De {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "Este mes aún espera {remaining}. Elija la factura del arrendador que lo cubre.",
   "@leaseMatchHint": {
@@ -13957,6 +13998,10 @@
   "leaseMatchLine": "Línea de la factura",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Elija la línea de la factura que paga este mes.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Factura {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -14762,6 +14807,7 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Los tipos que aplican sus documentos",
+  "masterDataVatUndecided": "Aún no elegido",
   "masterListInUse": "En uso",
   "masterListPlace": "Posición",
   "masterListState": "Estado",
@@ -14938,6 +14984,7 @@
   "mcpNextSignInGoogle": "Los asistentes usan su inicio de sesión con Google. Inicie sesión con Google para continuar.",
   "mcpNextUnavailable": "El servidor no pudo responder. No se supone nada; inténtelo más tarde.",
   "mcpOpAvailability": "Ver plazas libres",
+  "mcpOpBookAppointment": "Pedir una cita para usted",
   "mcpOpBookSession": "Reservar una clase o una cita para usted",
   "mcpOpCancelReservation": "Cancelar sus reservas que aún no han empezado",
   "mcpOpCancelSessionBooking": "Cancelar su reserva de una clase o una cita",
@@ -15164,6 +15211,7 @@
   "meCalendarNewOn": "Nueva reunión el {day}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
+  "meCalendarSiteTime": "{times} en {place}",
   "meCalendarSubscribe": "Suscribirse desde otro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
@@ -15172,10 +15220,12 @@
   "meCalendarUndo": "Deshacer",
   "meCommandHint": "Lugares, personas, un día, una acción",
   "meCommandNewMessage": "Nuevo mensaje",
+  "meCommandNoSuchDay": "«{text}» no es un día del calendario: compruebe el día y el mes",
   "meCommandNone": "Nada coincide con «{query}»",
   "meCommandOpenDay": "El calendario el {date}",
   "meCommitmentBooked": "Reservada",
   "meCommitmentCancelBy": "Cancelación gratuita hasta las {time}",
+  "meCommitmentKindAppointment": "Cita",
   "meCommitmentKindSession": "Clase",
   "meContextPersonal": "Personal",
   "meCreateSpace": "Crear un negocio",
@@ -18513,11 +18563,13 @@
   },
   "purchaseOrderPrint": "Imprimir",
   "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registrar una entrega",
   "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
   "purchaseOrderReceiveNote": "Nota (opcional)",
   "purchaseOrderReceiveNothing": "Indique lo que llegó de al menos una línea",
   "purchaseOrderReceiveRejected": "{description}: rechazados",
+  "purchaseOrderReceiveRejectedIn": "{description}: rechazado, en {unit}",
   "purchaseOrderReceiveRejectionReason": "Motivo del rechazo",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indique por qué se rechazan estas mercancías",
   "purchaseOrderReceiveTitle": "Entrega de {reference}",
@@ -18559,6 +18611,7 @@
   "purchaseOrderUnit": "Unidad (p. ej. caja)",
   "purchaseOrderUnitPrice": "Precio unitario sin IVA",
   "purchaseOrderVatRate": "Tipo de IVA (%)",
+  "purchaseOrderVatUndecided": "Elija un tipo de IVA, o Sin IVA.",
   "purchaseOrdersEmpty": "Aún no hay pedidos. Un pedido nuevo empieza como borrador que puede editar, imprimir y enviar.",
   "purchaseOrdersTitle": "Pedidos de compra",
   "purchaseQualified": "Contabilidad cualificada",
@@ -19679,8 +19732,10 @@
   "refusalSession": "Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.",
   "refusalSessionAlreadyCopied": "Esta clase ya se copió en ese día.",
   "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
+  "refusalSessionAppointmentNotMovable": "Solo se puede mover una cita que aún no ha pasado.",
   "refusalSessionAppointmentNotTimetabled": "Una cita no va en el horario: se toma en el tiempo libre del profesional.",
   "refusalSessionAppointmentTaken": "Esta hora ya no está libre. Elija una de las siguientes horas libres.",
+  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta cita ya no se puede mover.",
   "refusalSessionBookedChangeWaits": "Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.",
   "refusalSessionBookedMoveRemoved": "Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.",
   "refusalSessionBookedUnknown": "Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.",
@@ -21116,6 +21171,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajustar al ancho",
+  "reportPreviewOfInvoice": "Vista rápida — {number}, {period}",
+  "reportPreviewOfPeriod": "Vista rápida — {period}",
   "reportPreviewSimulated": "Vista rápida — datos de ejemplo",
   "reportPreviewTitle": "Vista rápida — su factura más reciente",
   "reportPreviewZoomIn": "Acercar",
@@ -22089,24 +22146,73 @@
   "scheduleEveryDays": "{count, plural, one{cada día} other{cada {count} días}}",
   "scheduleEveryLabel": "Cada",
   "scheduleEveryMonths": "{count, plural, one{cada mes} other{cada {count} meses}}",
+  "scheduleEveryProblem": "Un número entero de 1 a {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{cada semana} other{cada {count} semanas}}",
   "scheduleMissingFields": "Se necesitan el nombre y el importe.",
   "scheduleMonthly": "mensual",
   "scheduleNew": "Programar un gasto recurrente",
+  "scheduleNextDates": "Próximos vencimientos: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "próxima: {date}",
   "scheduleNoEnd": "Sin fecha de fin",
   "scheduleNoSupplier": "Ningún proveedor",
   "schedulePaysSupplier": "paga a {supplier}",
   "schedulePending": "Programado — a la espera de la confirmación de los validadores.",
+  "scheduleRunsUntilEnded": "Se repite hasta que se finalice",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  },
   "scheduleStartsOn": "Primer vencimiento",
   "scheduleStatusActive": "Activa",
   "scheduleStatusEnded": "Terminada",
   "scheduleStatusPending": "Pendiente de validación",
   "scheduleStatusRejected": "Rechazada",
+  "scheduleStopsAfter": "{count, plural, one{Termina tras {count} vez} other{Termina tras {count} veces}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Último vencimiento como muy tarde el {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Programar",
   "scheduleSupplierLabel": "Proveedor al que paga (opcional)",
   "scheduleTimes": "{count, plural, one{1 vez} other{{count} veces}}",
   "scheduleTimesLabel": "Repeticiones (vacío = hasta la fecha de fin)",
+  "scheduleTimesProblem": "Un número entero de 1 a {max}, o vacío para repetir hasta la fecha de fin.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleTitleLabel": "Qué (p. ej. Internet)",
   "scheduleUnitDays": "días",
   "scheduleUnitLabel": "Unidad",
@@ -22979,6 +23085,12 @@
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
   "settingChoiceCounterCommissioningModeEnforce": "Exigir",
   "settingChoiceCounterCommissioningModeWarn": "Solo avisar",
+  "settingChoiceCounterFiscalObligationNone": "Ninguna obligación de caja fiscal",
+  "settingChoiceCounterFiscalObligationRegister": "Caja fiscal obligatoria",
+  "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Anulado con una rectificativa, con una indemnización por cancelación no sujeta al IVA",
+  "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Retenido tal como se facturó",
+  "settingChoiceSessionsKeptDepositTreatmentNone": "Aún sin elegir (devuelto)",
+  "settingChoiceSessionsKeptDepositTreatmentReturned": "Devuelto con una factura rectificativa",
   "settingChoiceStockRepeatedScanAddOne": "Añadir uno más",
   "settingChoiceStockRepeatedScanAskQuantity": "Preguntar la cantidad",
   "settingCouldNotSave": "No se pudo guardar el ajuste",
@@ -23001,6 +23113,7 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditOf": "Cambiar {setting}",
   "settingEditWithheld": "Lo cambia quien tiene el derecho: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -23342,6 +23455,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingHintSessionsCheckInOpensMinutes": "Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.",
+  "settingHintSessionsKeptDepositTreatment": "Cómo se trata un anticipo pagado cuando la cita se cancela después de la cancelación gratuita o la persona no acude: retenido tal como se facturó, anulado con una factura rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una factura rectificativa. Mientras no elija, se devuelve. Confirme la elección con su asesor contable.",
   "settingHintSessionsLateCancelCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -23415,6 +23529,7 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
+  "settingHistoryOf": "Historial de {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Prometida en F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Prometida en Google Play",
   "settingLabelAppsPromisesIos": "Prometida en el App Store",
@@ -23686,6 +23801,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingLabelSessionsCheckInOpensMinutes": "Clases: apertura del registro (minutos antes)",
+  "settingLabelSessionsKeptDepositTreatment": "Citas: anticipo retenido",
   "settingLabelSessionsLateCancelCost": "Clases: coste de una cancelación tardía",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -25337,9 +25453,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
-  "statementDeskBalanceCredit": "A favor: este importe es a su favor",
-  "statementDeskBalanceOwed": "Debido: usted debe este importe",
-  "statementDeskBalanceSettled": "Saldado: no se debe nada",
+  "statementDeskAccountCovered": "Su saldo a favor cubre las facturas abiertas",
+  "statementDeskAccountInFavour": "Este importe es a su favor",
+  "statementDeskAccountOwes": "{count, plural, one{Aún debe este importe: {count} factura abierta} other{Aún debe este importe: {count} facturas abiertas}}",
+  "statementDeskAccountSettled": "No hay nada abierto",
+  "statementDeskAccountTitle": "Todos los meses",
+  "statementDeskAccountUnknown": "Aún no leído: este mes por sí solo no dice nada de las facturas anteriores",
+  "statementDeskBalanceCredit": "Este mes: este importe es a su favor",
+  "statementDeskBalanceOwed": "Este mes: usted debe este importe",
+  "statementDeskBalanceSettled": "Este mes: no se debe nada",
   "statementDeskColLine": "Línea",
   "statementDeskNoMovements": "Ningún otro movimiento este mes: las cifras de arriba son todo el extracto.",
   "statementDeskUsed": "{used} de {allowance, plural, one{1 media jornada} other{{allowance} medias jornadas}}",
@@ -26131,7 +26253,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Coste total (unidades menores)",
+  "stockPutAwayCostTotal": "Coste total sin IVA",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -26216,6 +26338,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} pieza} other{{quantity} piezas}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "No se pudieron leer las existencias. Nada se muestra como vacío: inténtelo de nuevo.",
   "stockReasonCodeDuplicate": "Este código ya se usa.",
@@ -26242,7 +26365,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Este coste no es válido: un total en unidades menores y un tipo solo para otra moneda.",
+  "stockReasonCostInvalid": "Este coste no es válido: un total es un importe de la moneda y un tipo solo para otra moneda.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -26900,7 +27023,7 @@
   "stockValueUncostedNoCost": "el lote no tiene coste",
   "stockValueUncostedNoLot": "sin lote",
   "stockValueUncostedTitle": "Coste desconocido",
-  "stockVariantPrice": "Precio propio (unidades menores, opcional)",
+  "stockVariantPrice": "Precio propio (opcional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -26927,9 +27050,11 @@
   },
   "stockWhenLabel": "Cuándo",
   "stockWhereIsAway": "Salido o venido de fuera",
+  "stockWhereIsCameIn": "{quantity} de entrada",
   "stockWhereIsNow": "Ahora",
   "stockWhereIsNowhere": "Nada de esto está en un lugar en esa fecha.",
-  "stockWhereIsOnHand": "{quantity} en total",
+  "stockWhereIsOnRoad": "{quantity} en camino",
+  "stockWhereIsOnSite": "{quantity} en el local",
   "stockWhereIsOpen": "Dónde está",
   "stockWhereIsPickDate": "En un día…",
   "stockWhereIsPieces": "Piezas",
@@ -26938,6 +27063,7 @@
   "stockWhereIsTitle": "Dónde está",
   "stockWhereIsTransit": "En camino",
   "stockWhereIsTransitLine": "De {from} a {to}",
+  "stockWhereIsWentOut": "{quantity} de salida",
   "subprocessAttendance": "Asistencia y uso",
   "subprocessAttendanceDesc": "Registrar asistencia y cerrar entradas al final del día.",
   "subprocessAvailability": "Días y horarios de apertura",
@@ -27347,6 +27473,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Quitar los datos bancarios",
+  "suppliersBankClearPreview": "Al guardar se registra una nueva revisión sin cuenta bancaria: los pagos a este proveedor no tendrán cuenta hasta que se introduzcan nuevos datos. Las revisiones anteriores siguen en el historial.",
   "suppliersBankCleared": "borrado",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27355,6 +27483,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "No se pudo leer el historial bancario. Lo que escribió se conserva; vuelva a intentarlo.",
   "suppliersBankHolder": "Titular de la cuenta",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27363,6 +27492,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Escriba el IBAN. Para quitar los datos bancarios, active «Quitar los datos bancarios».",
   "suppliersBankInvalid": "no válido",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27371,6 +27501,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Los datos bancarios no se guardaron. Lo que escribió se conserva: compruebe la conexión y que puede gestionar proveedores, y vuelva a guardar.",
   "suppliersBankRevision": "Revisión {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",
@@ -28219,12 +28350,12 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Importe (unidad menor)",
+  "taxRefCents": "Importe",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Diario suizo (formato ch_kmu): la clave ch_kmu/tax:<grupo> da el código de IVA de las ventas de un grupo de tipos, ch_kmu/input:<grupo> el de su IVA soportado en material y servicios (cifra 400), ch_kmu/asset:<grupo> el del IVA soportado en inversiones (cifra 405), como código fiscal; el código debe existir en la tabla de IVA del archivo Banana.",
-  "taxRefChargeCents": "Importe debido al superarlo (unidad menor, impuesto de timbre)",
+  "taxRefChargeCents": "Importe debido al superarlo (impuesto de timbre)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
@@ -28726,6 +28857,7 @@
   "tillDayToday": "Día a cerrar: {date}",
   "tillDeclarationNone": "ninguna obligación de caja fiscal",
   "tillDeclarationRegister": "se exige una caja fiscal",
+  "tillDeclarationUnknown": "una declaración que esta aplicación no conoce ({value}): no se afirma nada para ella",
   "tillDepositLine": "depósito",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -29564,16 +29696,20 @@
   "tillQuantityRefused": "Introduzca una cantidad superior a cero con un máximo de seis decimales.",
   "tillQuantityTitle": "Cantidad vendida",
   "tillReadinessAdapterMissing": "El registro la permite, pero nada en la aplicación la lleva todavía.",
+  "tillReadinessBlocked": "No lista: la caja no vende hasta que se cumplan las comprobaciones de abajo.",
   "tillReadinessCase": "País {country}, caso declarado: {declaration}",
   "tillReadinessConfirmed": "Confirmada por un profesional fiscal.",
   "tillReadinessEvidence": "Prueba: {evidence}",
+  "tillReadinessEvidenceTitle": "Base legal y prueba",
   "tillReadinessNotCertified": "Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Una venta necesita conexión: la caja no vende sin conexión, y una venta cuya respuesta se perdió espera a ser confirmada.",
   "tillReadinessOpen": "Disponibilidad y ajustes de la caja",
+  "tillReadinessSells": "Lista: la caja puede vender.",
   "tillReadinessSettings": "Ajustes de la caja",
+  "tillReadinessSettingsScope": "Estos ajustes valen para todo el negocio: cada caja y cada sede.",
   "tillReadinessSpecification": "Se basa en: {specification} ({version}), vigente desde el {date}",
   "tillReadinessSupported": "Admitida",
   "tillReadinessTitle": "Disponibilidad de la caja",

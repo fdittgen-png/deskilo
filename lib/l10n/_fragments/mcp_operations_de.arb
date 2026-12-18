@@ -46,5 +46,6 @@
   "mcpOpBookSession": "Einen Kurs oder Termin für Sie buchen",
   "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
   "mcpOpMySessionBookings": "Ihre Buchungen von Kursen und Terminen sehen",
-  "mcpOpMySessionHoldings": "Ihre Karten und Mitgliedschaften sehen"
+  "mcpOpMySessionHoldings": "Ihre Karten und Mitgliedschaften sehen",
+  "mcpOpBookAppointment": "Einen Termin für Sie buchen"
 }

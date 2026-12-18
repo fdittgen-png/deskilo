@@ -9,6 +9,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -26,13 +28,14 @@ import 'tax_reference_language_fields.dart';
 import 'tax_reference_paper_fields.dart';
 import 'tax_reference_postal_fields.dart';
 import 'tax_reference_sales_fields.dart';
+import 'tax_reference_threshold_fields.dart';
 import 'vat_exemption_field.dart';
 
 export 'tax_reference_labels.dart';
 
 /// The state of one version form: its text fields and its three choices.
 class _VersionForm {
-  _VersionForm(this.domain, this.from, String today)
+  _VersionForm(this.domain, this.from, String today, this.format)
       : fields = FormControllers({
           'country': from?.country ?? '',
           'key': from?.key ?? '',
@@ -81,10 +84,7 @@ class _VersionForm {
           'text': from?.value is ExemptionTextValue ? (from!.value as ExemptionTextValue).text : '',
           'pattern': from?.value is VatIdPatternValue ? (from!.value as VatIdPatternValue).pattern : '',
           'years': from?.value is RetentionValue ? '${(from!.value as RetentionValue).years}' : '',
-          'cents': switch (from?.value) {
-            ThresholdValue(:final cents) => '$cents',
-            _ => '',
-          },
+          ...thresholdTexts(from?.value, format), // #5227 -- amounts of the row's currency
           'currency': switch (from?.value) {
             ThresholdValue(:final currency) => currency,
             IssuingGateValue(:final currency) => currency,
@@ -115,6 +115,7 @@ class _VersionForm {
 
   final TaxDomain domain;
   final TaxReferenceRow? from;
+  final AppFormat format;
   final FormControllers fields;
   String group;
   String category;
@@ -173,12 +174,7 @@ class _VersionForm {
             exemptionReason: fields.text('reason'),
             position: int.tryParse(fields.text('position')) ?? 0,
           ),
-        TaxDomain.threshold => ThresholdValue(
-            cents: int.tryParse(fields.text('cents')) ?? 0,
-            effect: choice['effect']!,
-            currency: fields.text('currency').toUpperCase(),
-            chargeCents: int.tryParse(fields.text('charge_cents')) ?? 0,
-          ),
+        TaxDomain.threshold => thresholdValueOf(fields, choice['effect']!, format),
         TaxDomain.taxPoint => TaxPointValue(
             standard: choice['standard']!,
             invoiceOption: flag['invoice_option']!,
@@ -260,11 +256,7 @@ class _VersionForm {
       if (domain == TaxDomain.vatIdPattern) 'pattern': ?need('pattern'),
       if (domain == TaxDomain.catalogueNote || domain == TaxDomain.groupExample)
         'note': ?need('note'),
-      if (domain == TaxDomain.threshold) ...{
-        if ((int.tryParse(fields.text('cents')) ?? 0) <= 0)
-          'cents': l10n.taxRefInvalidNumber,
-        if (fields.text('currency').length != 3) 'currency': l10n.taxRefRequired,
-      },
+      if (domain == TaxDomain.threshold) ...thresholdFieldErrors(l10n, fields, format),
       if (domain == TaxDomain.retention && (int.tryParse(fields.text('years')) ?? 0) < 1)
         'years': l10n.taxRefInvalidNumber,
       if (domain == TaxDomain.country) ...countryFieldErrors(l10n, fields),
@@ -344,10 +336,10 @@ class _VersionForm {
   List<Widget> _domainFields(AppLocalizations l10n, VoidCallback refresh) =>
       switch (domain) {
         TaxDomain.threshold => [
-            _codeOrText('cents', l10n.taxRefCents, type: TextInputType.number),
-            _pick('effect', l10n.taxRefEffect, thresholdEffects),
             _codeOrText('currency', l10n.taxRefCurrency),
-            _codeOrText('charge_cents', l10n.taxRefChargeCents, type: TextInputType.number),
+            thresholdAmountField(fields, 'cents', l10n.taxRefCents, format, isRequired: true),
+            _pick('effect', l10n.taxRefEffect, thresholdEffects),
+            thresholdAmountField(fields, 'charge_cents', l10n.taxRefChargeCents, format, isRequired: false),
           ],
         TaxDomain.taxPoint => [
             _pick('standard', l10n.taxRefStandardRule,
@@ -473,7 +465,7 @@ Future<bool> showTaxReferenceVersionSheet(
   TaxReferenceRow? from,
 }) {
   final l10n = context.l10n;
-  final form = _VersionForm(domain, from, today);
+  final form = _VersionForm(domain, from, today, appFormatOf(context));
   return showAppFormSheet(
     context,
     AppFormSheet(

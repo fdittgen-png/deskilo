@@ -3944,11 +3944,11 @@ With the *Tags* and *Tag reads* features on, a count task offers **Read many tag
 
 **Audience:** Member
 
-Open any line of **Stock** to see **Where is it** for that item (or that lot): every place that holds it with the quantity, the variant and the lot. Goods loaded for another site say from which place to which. What left to a customer or a loss, or came back, is shown apart with the movement that moved it. The pieces of an item tracked by piece are listed with their place, their state and their tags.
+Open any line of **Stock** to see **Where is it** for that item (or that lot): every place that holds it with the quantity, the variant and the lot. Goods loaded for another site say from which place to which. What left to a customer or a loss, or came back, is shown apart with the movement that moved it: each place outside says how much went out to it or came in from it. The pieces of an item tracked by piece are listed with their place, their state and their tags.
 
 - **Now** is what the stock holds at this moment; **On a day…** shows what it held when that day was over, replayed from the movements. Nothing is changed by looking.
-- The places on a shelf always add up to the quantity shown on top.
-- At a past day the goods on the road are not shown; the pieces are, from the day they are followed (a piece made before has no history before it).
+- The quantity on top is what is on site: the places of the business add up to it. Goods loaded for another site are counted apart, on the road, and once only.
+- At a past day the goods on the road are shown as one quantity, without the transfers they travel with; the pieces are, from the day they are followed (a piece made before has no history before it).
 - Tap a place that holds a lot to see **Every movement of this lot**, from the delivery it came with to where it went out; the timeline button of a piece shows **Every movement of this piece**. A document you may not see is named by its kind, never left out.
 - **Find a track ID** (the code button at the top of **Stock**) takes a lot code as received, the code on a lot's label or a piece's tag, typed or scanned. It lists the lots and pieces that carry it and the sales that took them. Tap a lot or a piece for every movement of it; tap a sale to see what that receipt line took: each lot with its quantity, each piece by its tag. A receipt you may not see is named by its kind and does not open. Nothing found says so; a refused or failed search says so and can be tried again.
 
@@ -5009,7 +5009,11 @@ When the business gives appointments (a massage, a private class), you book one 
 - **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
 - If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.
 - If the connection drops while you book, tap **Send again**: you are never booked twice.
-- Your appointment then appears in **Classes** like a class of one person; you cancel it there under the business's rules.
+- Your appointment then appears in **Classes** like a class of one person. While its free cancellation lasts, **Move** beside it opens the free times of the same service: pick one and tap **Move to**. A deposit, paid or still held, and the price follow it to the new time, and the old time is free again.
+- **Cancel** frees the time. Cancelled in time, a paid deposit is returned by a credit note; an unpaid one is cancelled by a credit note, as when its hold ends. Cancelled after the free cancellation, or when you do not come, the service's rules may keep the deposit: the business treats it as its owner chose.
+- When the appointment took place, the rest of the price (the price less the deposit) is invoiced to you, naming the deposit invoice; the two add up to the price.
+- For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
+- In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
 <!-- anchor: user.members.client-records -->
 ### Keep a customer's client record

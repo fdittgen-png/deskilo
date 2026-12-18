@@ -24,7 +24,7 @@ import 'supplier_order_defaults.dart';
 
 /// What a line was started from.
 class LineStart {
-  const LineStart({this.price, this.lead, this.elsewhere});
+  const LineStart({this.price, this.lead, this.elsewhere, this.description, this.vatDecided = false});
 
   static const none = LineStart();
 
@@ -36,11 +36,24 @@ class LineStart {
 
   /// The article's price in another currency than the order's: shown, not applied.
   final ElsewherePrice? elsewhere;
+
+  /// #5226 -- the description the line was given from its item, while it is still what the field holds: another item replaces
+  /// it; a description typed by the person is kept.
+  final String? description;
+
+  /// #5226 -- whether the line's VAT was decided: a rate, or "No VAT" picked on purpose (a stored line's is).
+  final bool vatDecided;
+
+  LineStart decided({String? description}) =>
+      LineStart(price: price, lead: lead, elsewhere: elsewhere, description: description ?? this.description, vatDecided: true);
+
+  LineStart described(String? text) => LineStart(price: price, lead: lead, elsewhere: elsewhere, description: text, vatDecided: vatDecided);
 }
 
 /// What each line of a form was started from, parallel to its items; and the expected day, while it is still the one proposed.
 class PurchaseOrderStarts {
-  PurchaseOrderStarts(int lines) : _lines = List.generate(lines, (_) => LineStart.none);
+  /// [stored]: the lines of an order already saved, whose VAT is decided.
+  PurchaseOrderStarts(int lines, {bool stored = false}) : _lines = List.generate(lines, (_) => stored ? const LineStart(vatDecided: true) : LineStart.none);
 
   final List<LineStart> _lines;
   DateTime? expectedProposed;
@@ -145,7 +158,7 @@ void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, Supplier
   final text = cents == null ? null : amountInputText(cents, currency: currency, locale: locale);
   if (text != null) price.text = text;
   final kept = starts[i].price == price.text ? starts[i].price : null;
-  starts[i] = LineStart(price: text ?? kept, lead: proposal.leadDays, elsewhere: proposal.elsewhere);
+  starts[i] = LineStart(price: text ?? kept, lead: proposal.leadDays, elsewhere: proposal.elsewhere, description: starts[i].description, vatDecided: starts[i].vatDecided);
 }
 
 /// What a line that names an item starts with besides the supplier's article (#4479): the unit the supplier sells it in, else its default
