@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// ISO 20022 cash-management messages: camt.053 (BankToCustomerStatement)
-// and camt.054 (BankToCustomerDebitCreditNotification), of any version —
+// ISO 20022 cash-management messages: camt.053 (BankToCustomerStatement),
+// camt.054 (BankToCustomerDebitCreditNotification) and camt.052 (BankToCustomerAccountReport, #5067), of any version —
 // the message is recognised by its element names, never by the namespace's
 // version. One line per transaction detail: a batch entry of three
 // payments is three lines, each with its own reference. Only booked entries
@@ -18,6 +18,8 @@ import 'structured_reference.dart';
 const Map<BankFileFormat, (String, String)> _roots = {
   BankFileFormat.camt053: ('BkToCstmrStmt', 'Stmt'),
   BankFileFormat.camt054: ('BkToCstmrDbtCdtNtfctn', 'Ntfctn'),
+  // #5067
+  BankFileFormat.camt052: ('BkToCstmrAcctRpt', 'Rpt'),
 };
 
 /// The statement [doc] carries as [format].

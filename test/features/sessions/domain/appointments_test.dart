@@ -38,4 +38,21 @@ void main() {
     expect(a.booking.replayed, isTrue);
     expect(a.sessionId, 's-1');
   });
+
+  test('the answer of an appointment held for its deposit names the invoice and until when it is held', () {
+    final a = AppointmentAnswer.fromJson(const {
+      'booking_id': 'b-2', 'state': 'held', 'held_until': '2026-12-15T08:30:00Z', 'session_id': 's-2',
+      'practitioner_id': 'p-1', 'starts_at': '2026-12-15T09:00:00Z', 'ends_at': '2026-12-15T10:00:00Z',
+      'deposit': {'deposit_id': 'd-1', 'invoice_id': 'i-1', 'number': 'F-1', 'amount_minor': 1500, 'currency': 'EUR'},
+    });
+    expect(a.booking.state, SessionBookingState.held);
+    expect(a.booking.heldUntil, DateTime.utc(2026, 12, 15, 8, 30));
+    expect((a.booking.deposit!.invoiceId, a.booking.deposit!.number, a.booking.deposit!.amountMinor), ('i-1', 'F-1', 1500));
+  });
+
+  test('an appointment without a deposit holds nothing', () {
+    final a = SessionBookingAnswer.fromJson(const {'booking_id': 'b-3', 'state': 'booked'});
+    expect(a.heldUntil, isNull);
+    expect(a.deposit, isNull);
+  });
 }

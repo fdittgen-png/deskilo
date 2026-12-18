@@ -209,10 +209,11 @@ FakeBillingCustomerRepository seedFreelancerBillingCustomers() {
 /// real invoice through [invoicing], into the business's own money.
 FakeCustomerQuoteRepository seedFreelancerQuotes(
   DateTime today,
-  StandaloneInvoiceCommands invoicing,
-) {
+  StandaloneInvoiceCommands invoicing, {
+  String Function(String journal)? drawNumber, // #4996 the space's quotation series
+}) {
   final issued = addCalendarDays(today, -12);
-  return FakeCustomerQuoteRepository(clock: () => today)
+  return FakeCustomerQuoteRepository(clock: () => today, drawNumber: drawNumber)
     ..invoicing = invoicing
     ..seedSent(
       demoFreelancerSpaceId,

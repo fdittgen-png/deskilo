@@ -633,9 +633,11 @@
   "appointmentConfirm": "Buchen",
   "appointmentConfirmAt": "{service} am {when} buchen",
   "appointmentDay": "Tag",
+  "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentNextTimes": "Nächste freie Zeiten",
   "appointmentNoServices": "Hier wird noch nichts als Termin gebucht.",
   "appointmentNoTimes": "An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.",
+  "appointmentPayDeposit": "Bezahlen",
   "appointmentPractitioner": "Mit wem",
   "appointmentService": "Was",
   "appointmentTime": "Freie Zeiten",
@@ -1167,12 +1169,15 @@
   "bankCsvTransactionId": "Spalte Bank-Transaktionskennung",
   "bankCsvValueDate": "Spalte Valutadatum",
   "bankFileTypeLabel": "Kontoauszug",
+  "bankFormatCamt052": "ISO-20022-Kontobericht (camt.052)",
   "bankFormatCamt053": "ISO-20022-Kontoauszug (camt.053)",
   "bankFormatCamt054": "ISO-20022-Avis (camt.054)",
+  "bankFormatCfonb120": "Französischer Kontoauszug (CFONB 120)",
   "bankFormatCoda": "CODA (Belgien)",
   "bankFormatCsv": "Tabelle (CSV)",
   "bankFormatMt940": "SWIFT MT940",
   "bankFormatOfx": "OFX / QFX",
+  "bankFormatQif": "Quicken (QIF)",
   "bankFormatRead": "Lesen",
   "bankFormatTitle": "Welche Datei ist das?",
   "bankImportAccountPick": "In dieses Konto einlesen",
@@ -13555,6 +13560,14 @@
   },
   "languageSystemDefault": "Systemstandard",
   "languageTitle": "Sprache",
+  "lateDepositAmounts": "{late} erhalten für die Anzahlung {number} über {deposit}",
+  "lateDepositKeptAsCredit": "Als Guthaben behalten",
+  "lateDepositLine": "{name} · {service} · {date}",
+  "lateDepositNotSettled": "Das konnte nicht vermerkt werden. Versuchen Sie es erneut.",
+  "lateDepositRefunded": "Erstattet",
+  "lateDepositSettled": "Vermerkt",
+  "lateDepositsIntro": "Diese Termine wurden nicht gehalten: Das Geld bleibt ein Guthaben der Kundin oder des Kunden, bis Sie angeben, ob es erstattet wurde oder als Guthaben bleibt.",
+  "lateDepositsTitle": "Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden",
   "leaseAdd": "Mietvertrag hinzufügen",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -19389,6 +19402,7 @@
   "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
   "refusalCounterInvoiceNothingDue": "Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.",
   "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
+  "refusalCounterKept": "Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.",
   "refusalCounterNotOpen": "Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.",
   "refusalCounterOfflineConflict": "Ein von der Kasse unter dieser Nummer gesendeter Verkauf wurde bereits mit anderem Inhalt empfangen. Es wurde nichts erneut erfasst; sehen Sie in der Liste der Offline-Verkäufe nach.",
   "@refusalCounterOfflineConflict": {
@@ -19514,6 +19528,9 @@
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
   "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
+  "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
+  "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
+  "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
   "refusalSessionEngagementDates": "Ein Tätigkeitsverhältnis endet nach seinem Beginn",
   "refusalSessionEngagementLink": "Angestellte sind mit einem Mitglied verknüpft, Freiberufliche und Gestellte mit einem Lieferanten",
   "refusalSessionEngagementOverlap": "Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art",
@@ -22146,6 +22163,10 @@
       }
     }
   },
+  "servicesDepositHelp": "Leer: die Einstellung des Unternehmens; 0 verlangt keine",
+  "servicesDepositPercent": "Anzahlung (% des Preises)",
+  "servicesDepositRange": "Eine Anzahlung beträgt höchstens {max} des Preises",
+  "servicesDepositUnavailable": "In {country} werden noch keine Anzahlungen in Rechnung gestellt: ein Termin verlangt hier keine.",
   "servicesDescription": "Beschreibung",
   "servicesDuration": "Dauer (Minuten)",
   "servicesDurationHint": "Leer lassen, wenn sie nicht zeitbasiert ist.",
@@ -22924,6 +22945,10 @@
   "settingHintCounterCustomerlessSales": "Erlaubt: Ein Verkauf kann ohne Kundennamen erfolgen. Abgelehnt: Jeder Verkauf nennt einen Kunden. Ein Verkauf ohne Kunden legt nie ein Konto, ein Mitglied oder ein Abonnement an.",
   "settingHintCounterDocumentChannel": "Geteilt (Nachricht oder Mail), gedruckt oder beides. Der Beleg ist in jedem Fall dasselbe unveränderliche Dokument.",
   "settingHintCounterFiscalObligation": "Was Sie zu den steuerlichen Vorgaben für einen Verkauf an der Kasse erklären: keine bedeutet, dass für Ihren Betrieb keine Kassenpflicht gilt (Ihre eigene Erklärung, auf jedem Beleg festgehalten); Kasse erforderlich bedeutet, dass eine gilt. Ein Beleg wird nur ausgestellt, wo der Vorgang Ihres Landes für den erklärten Fall unterstützt wird.",
+  "settingHintCounterFiscalYearStartMonth": "Das Kassenjournal schließt ein Geschäftsjahr über zwölf Monate ab dem Ersten dieses Monats (1 = Januar), benannt nach dem Jahr, in dem es beginnt. Eine Änderung gilt ab dem nächsten noch nicht abgeschlossenen Jahr: Ein Jahr, das sich mit einem abgeschlossenen überschneidet, wird abgelehnt.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "Ein Kassierer darf die Tasten einer Kasse auf seinem eigenen Gerät umordnen, ohne das veröffentlichte Layout zu ändern.",
   "settingHintCounterLayoutMaxCells": "Die meisten Zellen, die ein Kassenlayout über alle Seiten und Größen haben darf. Ein größeres Layout wird beim Speichern abgelehnt.",
   "settingHintCounterMaxDiscount": "Der größte Rabatt in Prozent, den eine Kassiererin oder ein Kassierer auf eine Kassenzeile geben darf. 0 heißt: kein Rabatt an der Kasse.",
@@ -23096,6 +23121,9 @@
   },
   "settingHintSessionsAppointmentBufferAfterMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum nach dem Ende freihält, zum Aufräumen. Eine Leistung kann einen eigenen Wert festlegen.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum vor dem Beginn freihält, zur Vorbereitung. Eine Leistung kann einen eigenen Wert festlegen.",
+  "settingHintSessionsAppointmentDepositPercent": "Der Anteil des Preises eines Termins, der bei der Buchung als Anzahlung bezahlt wird; 0 verlangt keine. Eine Anzahlung wird nur verlangt, wo das Land des Unternehmens sie in Rechnung stellt (derzeit Frankreich und das Vereinigte Königreich); anderswo kann eine Leistung, die eine verlangt, nicht gebucht werden. Eine Leistung kann ihren eigenen festlegen.",
+  "settingHintSessionsAppointmentHoldMinutes": "Wie viele Minuten ein Termin mit Anzahlung reserviert bleibt, während die Person sie bezahlt. Ist sie bis dahin nicht bezahlt, wird die Zeit wieder frei und die Anzahlungsrechnung gutgeschrieben. Die Reservierung endet vor dem Ende der kostenlosen Stornierung.",
+  "settingHintSessionsAppointmentMaxUnpaidDeposits": "Wie viele Termine mit unbezahlter Anzahlung eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung endet.",
   "settingHintSessionsAppointmentStepMinutes": "Die Minuten zwischen zwei angebotenen freien Zeiten: 15 bietet 9:00, 9:15, 9:30. Eine Leistung kann einen eigenen Wert festlegen.",
   "settingHintSessionsAttendanceCloseMinutes": "Wie viele Minuten nach einer Sitzung ihre Anwesenheit schließt: Wer nicht gekommen ist, gilt dann als nicht erschienen.",
   "settingHintSessionsBookingClosesMinutes": "Wie viele Minuten vor einem Kurs die Buchung schließt. 0 lässt sie bis zum Beginn offen.",
@@ -23260,6 +23288,10 @@
   "settingLabelCounterCustomerlessSales": "Verkäufe ohne genannten Kunden",
   "settingLabelCounterDocumentChannel": "Wie ein Kassenbeleg die Kasse verlässt",
   "settingLabelCounterFiscalObligation": "Steuerliche Vorgaben für Kassenverkäufe",
+  "settingLabelCounterFiscalYearStartMonth": "Monat, in dem das Geschäftsjahr beginnt",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingLabelCounterLayoutCashierReorder": "Kassierer ordnen die Tasten",
   "settingLabelCounterLayoutMaxCells": "Größe des Kassenlayouts",
   "settingLabelCounterMaxDiscount": "Größter Rabatt an der Kasse",
@@ -23432,6 +23464,9 @@
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Termine: freigehaltene Zeit danach",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Termine: freigehaltene Zeit davor",
+  "settingLabelSessionsAppointmentDepositPercent": "Termine: Anzahlung (% des Preises)",
+  "settingLabelSessionsAppointmentHoldMinutes": "Termine: Reservierung, solange die Anzahlung bezahlt wird",
+  "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Termine: unbezahlte Anzahlungen pro Person",
   "settingLabelSessionsAppointmentStepMinutes": "Termine: Abstand zwischen freien Zeiten",
   "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit schließt (Minuten danach)",
   "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt (Minuten vorher)",
@@ -28754,9 +28789,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{Eine Kassensitzung dieses Monats ist noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihren Tag zuerst.} other{{sessions} Kassensitzungen dieses Monats sind noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihre Tage zuerst.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Kein steuerlicher Nachweis: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Steuerlicher Nachweis: vollständig. Der Abschluss ist signiert und nennt genau diesen Zeitraum, seine Einträge und seine Summen, und jeder Eintrag ist mit einem Schlüssel signiert, den das Unternehmen führt.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "eine Signatur hält mit den Schlüsseln des Unternehmens nicht.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "die Einträge oder die Summen sind nicht der Zeitraum, den der signierte Abschluss nennt.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "der Abschluss nennt die Grenzen seines Zeitraums nicht (ein Abschluss von vor ihrer Angabe).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "das Archiv selbst hält nicht zusammen.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "ein Eintrag oder der Abschluss wartet noch auf seine Signatur.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{Ein Monat dieses Geschäftsjahres ist noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.} other{{months} Monate dieses Geschäftsjahres sind noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "Noch kein Monat und kein Jahr ist abgeschlossen.",
   "@tillJournalNoClose": {
@@ -28794,6 +28880,10 @@
   "tillJournalWaitsSignature": "Wartet auf die Signatur",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "Dieses Geschäftsjahr würde sich mit einem bereits abgeschlossenen überschneiden. Ein geänderter Beginn des Geschäftsjahres gilt ab dem nächsten noch nicht abgeschlossenen Jahr.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeyPrice": "{amount} pro {unit}",

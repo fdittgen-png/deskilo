@@ -27,7 +27,6 @@ import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
-
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
   DemoMoney Function(Ref ref) money,
@@ -122,19 +121,6 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// The room a Demo class is held in and the teacher who gives it.
-typedef _Where = ({String room, String practitionerId});
-
-const _Where _lumiere = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
-const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
-
-/// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
-const _cancelHours = 12;
-
-/// #3634 -- minutes before a class a person may check in from the app (the default of
-/// `sessions.self_check_in_minutes`, 1097).
-const _selfCheckInMinutes = 15;
-
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
     // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
@@ -147,7 +133,7 @@ class DemoSessionBooking implements SessionBookingPort {
         'Yoga flow',
         at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
-        at: _lumiere,
+        at: demoLumiereClass,
         level: 'All levels',
       );
       _session(
@@ -155,7 +141,7 @@ class DemoSessionBooking implements SessionBookingPort {
         'Pilates',
         at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
-        at: _cabine,
+        at: demoCabineClass,
         level: 'Intermediate',
       );
       if (d.isEven) {
@@ -164,7 +150,7 @@ class DemoSessionBooking implements SessionBookingPort {
           'Barre',
           at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
-          at: _lumiere,
+          at: demoLumiereClass,
           level: 'Beginner',
         );
       }
@@ -183,7 +169,7 @@ class DemoSessionBooking implements SessionBookingPort {
     String name,
     DateTime start,
     ({int capacity, int taken, int waiting}) seats, {
-    _Where at = (room: '', practitionerId: ''),
+    DemoClassWhere at = (room: '', practitionerId: ''),
     String level = '',
   }) {
     put(
@@ -210,6 +196,14 @@ class DemoSessionBooking implements SessionBookingPort {
   /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
   void put(BookableSession s) => _sessions.upsert(s);
 
+  /// #3637 -- an appointment's booking held for its deposit, then booked once it is paid or cancelled once its hold ends.
+  void restate(String bookingId, SessionBookingState state) {
+    final i = _bookings.indexOfId(bookingId);
+    final (:booking, :memberId) = _bookings[i];
+    _bookings[i] = (memberId: memberId, booking: MySessionBooking(id: booking.id, sessionId: booking.sessionId,
+        state: state, cancelDeadline: booking.cancelDeadline));
+  }
+
   /// Each state once for [memberId], the first time their bookings are read.
   void _seed(String memberId) {
     if (!_seeded.add(memberId)) return;
@@ -229,7 +223,7 @@ class DemoSessionBooking implements SessionBookingPort {
         cancelDeadline:
             deadline ??
             _of('demo-session-$session').startsAt
-                .subtract(const Duration(hours: _cancelHours)),
+                .subtract(const Duration(hours: demoSessionCancelHours)),
         cancelledLate: late,
       ),
     ));
@@ -287,7 +281,7 @@ class DemoSessionBooking implements SessionBookingPort {
               memberId: memberId,
               canCheckIn:
                   (b.booking.state == SessionBookingState.booked || b.booking.state == SessionBookingState.held) &&
-                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes))) &&
+                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: demoSelfCheckInMinutes))) &&
                   now.isBefore(s.endsAt),
               waitingPosition: b.booking.waitingPosition,
               offeredUntil: b.booking.offeredUntil,
@@ -334,7 +328,7 @@ class DemoSessionBooking implements SessionBookingPort {
     required String sessionId,
     required String memberId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     _seed(memberId);
     final s = _of(sessionId);
     final mine = _bookings
@@ -353,7 +347,7 @@ class DemoSessionBooking implements SessionBookingPort {
       sessionId: sessionId,
       state: full ? SessionBookingState.waiting : SessionBookingState.booked,
       waitingPosition: full ? s.waiting + 1 : null,
-      cancelDeadline: s.startsAt.subtract(const Duration(hours: _cancelHours)),
+      cancelDeadline: s.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
     );
     _bookings.add((memberId: memberId, booking: booking));
     put(
@@ -374,7 +368,7 @@ class DemoSessionBooking implements SessionBookingPort {
     required String requestId,
     required String bookingId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko09, 'unknown');
     final (:booking, :memberId) = _bookings[i];
@@ -419,13 +413,13 @@ class DemoSessionBooking implements SessionBookingPort {
     required String requestId,
     required String bookingId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
     final (:booking, :memberId) = _bookings[i];
     final s = _of(booking.sessionId);
     final now = _now();
-    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes)))) {
+    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: demoSelfCheckInMinutes)))) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.tooEarly.wire);
     }
     if (!now.isBefore(s.endsAt)) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
@@ -446,8 +440,10 @@ class DemoSessionBooking implements SessionBookingPort {
     return _answers[requestId] = SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.attended);
   }
 
-  static SessionBookingAnswer _replay(SessionBookingAnswer a) => SessionBookingAnswer(
-      bookingId: a.bookingId, state: a.state, waitingPosition: a.waitingPosition, late: a.late, replayed: true);
+  /// The same request's answer again, marked replayed: a class's booking, or an appointment's with its hold.
+  static SessionBookingAnswer replayed(SessionBookingAnswer a) => SessionBookingAnswer(bookingId: a.bookingId,
+      state: a.state, waitingPosition: a.waitingPosition, late: a.late, heldUntil: a.heldUntil, deposit: a.deposit,
+      replayed: true);
 
   static PostgrestException _refused(String code, String reason) =>
       PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');

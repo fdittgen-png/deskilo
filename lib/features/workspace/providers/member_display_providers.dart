@@ -94,6 +94,11 @@ Future<String> accountMemberName(Ref ref, String userId) async {
 bool mayIssueInvoices(Ref ref) =>
     ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
 
+/// #3637 -- whether the person manages the billing in the active workspace (late deposits are settled by them).
+final mayManageBillingProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling),
+);
+
 /// #4643 -- whether the person may manage the billing customers in the active workspace.
 final mayManageBillingCustomersProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBillingCustomers),

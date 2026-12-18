@@ -52,9 +52,11 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
   required DateTime now,
   // #4855 -- the category each line takes from its buyer; none taxes every line at the rate
   String Function(String workspaceId, String subjectId, String supply)? vatCategoryOf,
+  // #4996 -- the space's quotation series; unset, the repository counts its own
+  String Function(String journal)? drawNumber,
 }) {
   final today = DateTime(now.year, now.month, now.day);
-  final quotes = FakeCustomerQuoteRepository(clock: () => now);
+  final quotes = FakeCustomerQuoteRepository(clock: () => now, drawNumber: drawNumber);
   if (vatCategoryOf != null) quotes.vatCategoryOf = vatCategoryOf;
   return quotes
     ..seedSent(

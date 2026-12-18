@@ -15,11 +15,6 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
-  'DKL03':
-      'the server\'s guard that a finalized counter receipt, its lines and a tender\'s amount are never edited: '
-      'no screen edits them, and a correction is a new receipt (0893); the same guard code for what only the server\'s '
-      'own role could reach on the other posted rows: the site of a posted row, a recorded original, a posted table '
-      'emptied in one statement (0977)',
   'DKL09':
       'the versioned reader of a frozen counter receipt refusing a version it does not know: a reader\'s guard, '
       'never a user action (0893)',
@@ -61,7 +56,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 12; // #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
+const _notForTheAppCeiling = 11; // #4931: DKL03 is read by the till; #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

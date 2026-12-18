@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/money/providers/money_queries_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,10 +53,11 @@ void main() {
     final quotes = await container.read(customerQuotesProvider(id).future);
     final sent = quotes.singleWhere((q) => q.status == QuoteStatus.sent);
     final draft = quotes.singleWhere((q) => q.status == QuoteStatus.draft);
-    expect(sent.reference, 'QUO-0001');
+    // #4996 -- numbered from the head's own quotation series, as its series page shows it
+    expect(sent.reference, matches(RegExp(r'^QUO-\d{4}-\d{4}$')));
     // 1.5 h at 80.00 net with the Demo seller's 20 % VAT
     expect(sent.current!.totals!.totalCents, 14400);
-    expect(draft.reference, matches(RegExp(r'^QUO-\d{4}$')));
+    expect(draft.reference, matches(RegExp(r'^QUO-\d{4}-\d{4}$')));
     expect(quotes.where((q) => q.reference == draft.reference), hasLength(1));
     expect(draft.draft!.totals, isNull);
 
@@ -197,6 +199,22 @@ void main() {
     await quotes.send(id, saved.quoteId, revision: saved.revision, version: saved.version);
     return quotes.quote(id, saved.quoteId);
   }
+
+  test('#4996 a new quote and a new order take the number their series page previewed, and the series moves on',
+      () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final numbering = container.read(documentNumberingProvider);
+    final quoteNumber = await numbering.previewDocumentNumber(id, 'quote');
+    final quotes = container.read(customerQuoteRepositoryProvider);
+    final saved = await quotes.saveDraft(id, input: const QuoteDraftInput(subjectId: _nordlicht, lines: [_workshop]));
+    expect((await quotes.quote(id, saved.quoteId)).reference, quoteNumber);
+    expect(await numbering.previewDocumentNumber(id, 'quote'), isNot(quoteNumber));
+
+    final orderNumber = await numbering.previewDocumentNumber(id, 'order');
+    final orders = container.read(customerOrderRepositoryProvider);
+    final order = await orders.saveDraft(id, input: const OrderDraftInput(subjectId: _nordlicht, lines: [_workshop]));
+    expect((await orders.orderById(id, order.orderId)).reference, orderNumber);
+  });
 
   test('switch on: a quote sent to a business in another member state charges no tax and is reverse-charged',
       () async {
