@@ -43,4 +43,16 @@ void main() {
     expect(r.exitCode, 0, reason: out);
     expect(out, contains('api docs: 4 cases passed'));
   });
+
+  test('#5218 the app page says it is opening until the first frame', () {
+    final node = Process.runSync('node', ['--version']);
+    if (node.exitCode != 0) {
+      markTestSkipped('node is not on PATH');
+      return;
+    }
+    final r = Process.runSync('node', ['tool/web/boot_status_test.mjs']);
+    final out = '${r.stdout}${r.stderr}'.trim();
+    expect(r.exitCode, 0, reason: out);
+    expect(out, contains('boot status: 10 cases passed'));
+  });
 }

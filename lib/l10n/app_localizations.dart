@@ -15855,6 +15855,12 @@ abstract class AppLocalizations {
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
 
+  /// #5218 said while the demo is being opened, after the visitor chose to start it
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the demo…'**
+  String get demoEntryPreparing;
+
   /// #3235 demo visit: demoEntrySignIn
   ///
   /// In en, this message translates to:
@@ -27769,6 +27775,18 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get guestPassDays;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day fewer'**
+  String get guestPassDaysLess;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get guestPassDaysMore;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27805,6 +27823,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number} not corrected yet'**
   String guestPassInvoiceNotCorrected(String number);
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get guestPassMethod;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27828,6 +27852,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid at the desk'**
   String get guestPassPaid;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'No payment is recorded: the invoice stays open.'**
+  String get guestPassPaymentOpen;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is recorded with the sale.'**
+  String get guestPassPaymentRecorded;
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27853,6 +27889,12 @@ abstract class AppLocalizations {
   /// **'Enter a price.'**
   String get guestPassPriceInvalid;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The pass starts before today. Choose another first day.'**
+  String get guestPassProblemBeforeToday;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27864,6 +27906,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The end is before the start.'**
   String get guestPassProblemEndBeforeStart;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings are open until {last}: the pass must end by then.'**
+  String guestPassProblemHorizon(String last);
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27882,6 +27930,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a place.'**
   String get guestPassProblemNoSeat;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This pass is no longer on sale. Choose another pass.'**
+  String get guestPassProblemOfferUnavailable;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This place can no longer be booked. Choose another place.'**
+  String get guestPassProblemSeatUnavailable;
 
   /// what a revoked pass cancelled (#3829)
   ///
@@ -27985,6 +28045,19 @@ abstract class AppLocalizations {
   /// **'State'**
   String get guestPassState;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}'**
+  String guestPassSummary(
+    int days,
+    String first,
+    String last,
+    String from,
+    String to,
+    String zone,
+  );
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27996,6 +28069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{units} × {price} = {total}'**
   String guestPassTotal(String units, String price, String total);
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (unavailable)'**
+  String guestPassUnavailable(String name);
 
   /// #3308 guest passes sold at the desk
   ///

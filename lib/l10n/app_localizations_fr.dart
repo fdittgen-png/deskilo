@@ -10155,6 +10155,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'La démo n\'a pas pu s\'ouvrir. Votre espace n\'a pas changé.';
 
   @override
+  String get demoEntryPreparing => 'Ouverture de la démo…';
+
+  @override
   String get demoEntrySignIn => 'Se connecter';
 
   @override
@@ -17504,6 +17507,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guestPassDays => 'Jours';
 
   @override
+  String get guestPassDaysLess => 'Un jour de moins';
+
+  @override
+  String get guestPassDaysMore => 'Un jour de plus';
+
+  @override
   String get guestPassEdit => 'Modifier le pass';
 
   @override
@@ -17526,6 +17535,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get guestPassMethod => 'Moyen de paiement';
+
+  @override
   String get guestPassName => 'Nom';
 
   @override
@@ -17536,6 +17548,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guestPassPaid => 'Payé à l\'accueil';
+
+  @override
+  String get guestPassPaymentOpen =>
+      'Aucun paiement n\'est enregistré : la facture reste ouverte.';
+
+  @override
+  String get guestPassPaymentRecorded =>
+      'Le paiement est enregistré avec la vente.';
 
   @override
   String guestPassPerDay(String price) {
@@ -17554,10 +17574,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guestPassPriceInvalid => 'Saisissez un prix.';
 
   @override
+  String get guestPassProblemBeforeToday =>
+      'Le pass commence avant aujourd\'hui. Choisissez un autre premier jour.';
+
+  @override
   String get guestPassProblemDays => 'Un pass dure de 1 à 31 jours.';
 
   @override
   String get guestPassProblemEndBeforeStart => 'La fin est avant le début.';
+
+  @override
+  String guestPassProblemHorizon(String last) {
+    return 'Les réservations sont ouvertes jusqu\'au $last : le pass doit se terminer d\'ici là.';
+  }
 
   @override
   String get guestPassProblemHourlyOneDay =>
@@ -17568,6 +17597,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guestPassProblemNoSeat => 'Choisissez une place.';
+
+  @override
+  String get guestPassProblemOfferUnavailable =>
+      'Ce pass n\'est plus en vente. Choisissez un autre pass.';
+
+  @override
+  String get guestPassProblemSeatUnavailable =>
+      'Cette place ne peut plus être réservée. Choisissez une autre place.';
 
   @override
   String guestPassRevokeCancelled(int count) {
@@ -17662,11 +17699,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guestPassState => 'État';
 
   @override
+  String guestPassSummary(
+    int days,
+    String first,
+    String last,
+    String from,
+    String to,
+    String zone,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours : du $first au $last, $from–$to chaque jour ($zone)',
+      one: '$days jour : le $first, $from–$to ($zone)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guestPassTo => 'À';
 
   @override
   String guestPassTotal(String units, String price, String total) {
     return '$units × $price = $total';
+  }
+
+  @override
+  String guestPassUnavailable(String name) {
+    return '$name (indisponible)';
   }
 
   @override
