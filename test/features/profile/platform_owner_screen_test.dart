@@ -75,6 +75,9 @@ void main() {
     await tester.tap(_section);
     await tester.pumpAndSettle();
     expect(_foreign, findsOneWidget);
+    // the platform's section stands under the person's own workspaces
+    await tester.ensureVisible(_foreign);
+    await tester.pumpAndSettle();
     await tester.tap(_foreign);
     await tester.pumpAndSettle();
     expect(find.text('Owners of Foreign Hub'), findsOneWidget);
@@ -94,6 +97,9 @@ void main() {
   testWidgets('tapping a greyed-out workspace names its owners with their '
       'e-mail, and the read is logged', (tester) async {
     final workspace = await pumpProfiles(tester, platformOwner: true);
+    // the platform's section stands under the person's own workspaces
+    await tester.ensureVisible(_foreign);
+    await tester.pumpAndSettle();
     await tester.tap(_foreign);
     await tester.pumpAndSettle();
     expect(find.text('Owners of Foreign Hub'), findsOneWidget);

@@ -7,6 +7,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/providers/settings_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -133,17 +134,12 @@ class DunningRulesFields extends StatelessWidget {
           context.l10n.helpHintMoneyInvoicesTip2Topic,
           anchor: HelpAnchor.remindersRules,
         ),
-        DropdownButton<int>(
+        AppCompactDropdown<int>(
           key: ValueKey(key),
           value: options.contains(value) ? value : options.first,
-          underline: const SizedBox.shrink(),
-          items: [
-            for (final v in options)
-              DropdownMenuItem(value: v, child: Text(v.toString())),
-          ],
-          onChanged: (v) {
-            if (v != null) onChanged(v);
-          },
+          semanticLabel: label,
+          items: [for (final v in options) (v, v.toString())],
+          onChanged: onChanged,
         ),
       ]);
 

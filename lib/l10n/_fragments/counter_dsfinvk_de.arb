@@ -1,0 +1,133 @@
+{
+  "tillDrawerFiscalExport": "Steuerexport",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
+  },
+  "dsfinvkTitle": "Kassendaten für das Finanzamt (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkIntro": "Die Kassendaten eines Zeitraums im Format der Finanzverwaltung, jeder Datensatz in der DSFinV-K-Version des Tages seiner Aufzeichnung. Die Übermittlung nehmen Sie selbst vor.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkFrom": "Von",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkTo": "Bis",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkAttach": "Export des TSE-Anbieters beifügen",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Unverändert beigefügt: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkExported": "Exportiert in DSFinV-K {versions}: {files} Dateien, Prüfsumme {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRepeated": "Dieselben Bytes wie ein früherer Export dieses Zeitraums.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{Ein Datensatz eines Tages ohne Tagesabschluss.} other{{count} Datensätze von Tagen ohne Tagesabschluss.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Schließen Sie zuerst jede Kasse: Eine Kassensitzung dieses Zeitraums ist noch offen.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkNotExported": "Der Export wurde nicht erstellt.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Wählen Sie einen Zeitraum von höchstens einem Jahr, der nicht vor seinem Beginn endet.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegistration": "Mitteilungsbogen",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "Was das Unternehmen dem Finanzamt für jede Kasse und jede TSE mitteilt (§ 146a Abs. 4 AO). Teilen Sie es selbst über ELSTER mit: Es gibt keine Datei zum Übermitteln, kopieren Sie diese Übersicht.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRegTill": "Kasse {name}: in Gebrauch von {start} bis {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): in Gebrauch von {start} bis {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegInUse": "heute, noch in Gebrauch",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegCertification": "TSE-Zertifizierung: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Kopieren",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  }
+}

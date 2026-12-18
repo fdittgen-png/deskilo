@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_field.dart';
@@ -220,22 +221,13 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
         );
 
       case WorkspaceFieldType.singleChoice:
-        return DropdownButtonFormField<String>(
+        return AppDropdownField<String>(
           key: WorkspaceFieldsSection.keyOf(field.key),
-          initialValue: widget.controller.answers[field.key] as String?,
-          decoration: InputDecoration(
-            labelText: title,
-            helperText: help,
-            errorText: error,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final option in field.liveOptions)
-              DropdownMenuItem(
-                value: option.key,
-                child: Text(option.labelIn(widget.locale)),
-              ),
-          ],
+          label: title,
+          helper: help,
+          error: error,
+          value: widget.controller.answers[field.key] as String?,
+          items: [for (final option in field.liveOptions) (option.key, option.labelIn(widget.locale))],
           onChanged: widget.enabled
               ? (value) => widget.controller.set(field.key, value)
               : null,

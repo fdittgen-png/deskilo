@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
@@ -286,21 +287,13 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
                 child: field.options != null
-                    ? DropdownButtonFormField<String>(
+                    ? AppDropdownField<String>(
                         key: ValueKey('payment-config-dropdown-button-form-field-${field.key}'),
-                        initialValue: _controllers[field.key]!.text.isEmpty
+                        label: _fieldLabel(l10n, field.name),
+                        value: _controllers[field.key]!.text.isEmpty
                             ? field.options!.first
                             : _controllers[field.key]!.text,
-                        decoration: InputDecoration(
-                          labelText: _fieldLabel(l10n, field.name),
-                        ),
-                        items: [
-                          for (final option in field.options!)
-                            DropdownMenuItem(
-                              value: option,
-                              child: Text(option),
-                            ),
-                        ],
+                        items: [for (final option in field.options!) (option, option)],
                         onChanged: (v) =>
                             _controllers[field.key]!.text = v ?? '',
                       )

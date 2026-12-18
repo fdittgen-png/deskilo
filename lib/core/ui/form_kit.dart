@@ -28,6 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../theme/app_spacing.dart';
+import '../trace/guarded.dart' show guardSubmit;
 import 'adaptive/long_task_page.dart' show LongTaskLayout;
 import 'adaptive/task_surface.dart';
 import 'form_error_summary.dart';
@@ -207,7 +208,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
       _saving = true;
       _problem = null;
     });
-    final problem = await widget.onSubmit();
+    final problem = await guardSubmit(context, widget.onSubmit, form: widget.title);
     if (!mounted) return;
     if (problem == null) {
       TaskSession.maybeOf(context)?.completed();

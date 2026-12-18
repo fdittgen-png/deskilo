@@ -103,6 +103,22 @@ for (let quiet = 0; quiet < 3000;) { // settle: 3 s without a new request
   quiet = log.length === last ? quiet + 250 : 0;
   last = log.length;
 }
+// #5136 -- a file a person picks reaches the app as a blob address, which
+// the app reads with a request: the policy must let the page read its own
+// blob, or no import, attachment or picture can be opened in a browser.
+const pickedFileRead = await page.evaluate(() => new Promise((resolve) => {
+  const request = new XMLHttpRequest();
+  request.open('GET', URL.createObjectURL(new Blob(['picked'])));
+  request.onload = () => resolve(request.responseText);
+  request.onerror = () => resolve(null);
+  request.send();
+}));
+if (pickedFileRead !== 'picked') {
+  console.error('FAIL: the page cannot read a file a person picks (a blob address, under connect-src)');
+  await browser.close();
+  server.close();
+  process.exit(1);
+}
 await failOnRefusal('after the first frame');
 await browser.close();
 server.close();

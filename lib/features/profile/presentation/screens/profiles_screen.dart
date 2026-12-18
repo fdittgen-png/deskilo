@@ -16,6 +16,7 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../../workspace/domain/member.dart';
@@ -209,9 +210,10 @@ class ProfilesScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: ListView(
-        padding: AppSpacing.lgAll,
-        children: [
+      // #4795 -- the person's workspaces a section, the platform owner's tools another, each name beside it at the desk.
+      body: SectionedPage(
+        id: 'profiles',
+        header: [
           if (failure != null)
             ReadFailureBanner(
               key: const ValueKey('profiles-unavailable'),
@@ -225,33 +227,47 @@ class ProfilesScreen extends ConsumerWidget {
             ),
           if (workspacesAsync.isLoading && !workspacesAsync.hasValue)
             const LinearProgressIndicator(),
-          // #987 — a paired workspace renders once, as the couple, at
-          // the dev's place; the prod row steps aside.
-          for (final workspace in workspaces)
-            if (_pairedTwin(workspaces, workspace) case final twin?)
-              if (workspace.isDevelopment)
-                WorkspacePairCard(
-                  dev: workspace,
-                  prod: twin,
-                  activeId: active?.id,
-                  roleLabel: memberships
-                      .where((m) =>
-                          m.workspaceId == (active?.id == twin.id ? twin.id : workspace.id))
-                      .map((m) => memberRoleLabel(l10n, m))
-                      .firstOrNull,
-                  onSelect: (id) => ref
-                      .read(activeWorkspaceIdProvider.notifier)
-                      .select(id),
-                )
-              else
-                const SizedBox.shrink()
-            else
-              _workspaceCard(context, ref, workspace, memberships, active?.id, defaultId),
+        ],
+        sections: [
+          PageSection(
+            id: 'mine',
+            title: l10n.profilesSectionMine,
+            card: false,
+            children: [
+              // #987 — a paired workspace renders once, as the couple, at
+              // the dev's place; the prod row steps aside.
+              for (final workspace in workspaces)
+                if (_pairedTwin(workspaces, workspace) case final twin?)
+                  if (workspace.isDevelopment)
+                    WorkspacePairCard(
+                      dev: workspace,
+                      prod: twin,
+                      activeId: active?.id,
+                      roleLabel: memberships
+                          .where((m) =>
+                              m.workspaceId == (active?.id == twin.id ? twin.id : workspace.id))
+                          .map((m) => memberRoleLabel(l10n, m))
+                          .firstOrNull,
+                      onSelect: (id) => ref
+                          .read(activeWorkspaceIdProvider.notifier)
+                          .select(id),
+                    )
+                  else
+                    const SizedBox.shrink()
+                else
+                  _workspaceCard(context, ref, workspace, memberships, active?.id, defaultId),
+            ],
+          ),
           // #937 — the platform owner sees every other workspace in the
           // database, greyed out: not theirs to enter, but theirs to
           // know about. Tapping one names its owners.
           if (ref.watch(isPlatformOwnerProvider).value ?? false)
-            _platformSection(context, ref),
+            PageSection(
+              id: 'platform',
+              title: l10n.profilesSectionPlatform,
+              card: false,
+              children: [_platformSection(context, ref)],
+            ),
         ],
       ),
     );

@@ -1,0 +1,9 @@
+Z_KASSE_ID,Z_ERSTELLUNG,Z_NR,BON_ID,ZAHLART_TYP,ZAHLART_NAME,ZAHLWAEH_CODE,ZAHLWAEH_BETRAG,BASISWAEH_BETRAG
+"kasse-1",2026-12-01T20:00:00,1,"c1","Bar","Bar","EUR",50.00,50.00
+"kasse-1",2026-12-01T20:00:00,1,"r1","Bar","Bar","EUR",5.38,5.38
+"kasse-1",2026-12-02T20:00:00,2,"r2","Bar","Bar","EUR",1.90,1.90
+"kasse-1",2026-12-02T20:00:00,2,"r2","Unbar","Unbar","EUR",10.00,10.00
+"kasse-1",2026-12-02T20:00:00,2,"f1","Bar","Bar","EUR",-1.90,-1.90
+"kasse-1",2026-12-04T20:00:00,4,"r4","Bar","Bar","EUR",30.00,30.00
+"kasse-1",2026-12-04T20:00:00,4,"c2","Bar","Bar","EUR",-12.00,-12.00
+"kasse-1",2026-12-05T20:00:00,5,"r5","Bar","Bar","EUR",1.19,1.19

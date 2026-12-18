@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -202,21 +203,12 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
     required String key,
     required int value,
     required ValueChanged<int> onChanged,
-  }) => DropdownButton<int>(
+  }) => AppCompactDropdown<int>(
     key: ValueKey(key),
-    isExpanded: true,
+    expanded: true,
     value: value,
-    items: [
-      for (var i = 0; i < widget.templates.length; i++)
-        DropdownMenuItem(
-          value: i,
-          child: Text(
-            widget.templates[i].name,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-    ],
-    onChanged: (v) => v == null ? null : onChanged(v),
+    items: [for (var i = 0; i < widget.templates.length; i++) (i, widget.templates[i].name)],
+    onChanged: onChanged,
   );
 
   Widget _header(BuildContext context, List<int> columns) => Padding(

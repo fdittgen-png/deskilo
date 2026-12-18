@@ -115,7 +115,8 @@ void main() {
     await tester.pump();
     expect(_key('session-class-demo-session-yoga-3'), findsOneWidget);
     expect(find.descendant(of: _key('session-teacher-demo-session-yoga-3'), matching: find.text('Inès Morel'), matchRoot: true), findsOneWidget);
-    expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, '', reason: 'Tom did not agree to be shown');
+    // #5233 -- Tom did not agree to be shown: said so, never a blank
+    expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, 'Not named', reason: 'Tom did not agree to be shown');
     expect(find.text('Cabine 2'), findsWidgets, reason: 'the room of the Pilates class');
     final row = tester.getSize(_key('session-class-demo-session-yoga-3').hitTestable());
     expect(row.width, lessThan(400), reason: 'a column of a table, not a stretched phone column');

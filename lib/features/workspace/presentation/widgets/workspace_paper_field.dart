@@ -10,6 +10,7 @@ import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/jurisdiction/installed_payment_slips.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The name of [paper] as the settings show it.
@@ -50,27 +51,18 @@ class WorkspacePaperField extends StatelessWidget {
     final only = _paperOnlyReason(l10n, country);
     return ValueListenableBuilder<Paper?>(
       valueListenable: paper,
-      builder: (context, chosen, _) => DropdownButtonFormField<Paper?>(
+      builder: (context, chosen, _) => AppDropdownField<Paper?>(
         key: const Key('workspaceSettingsPaper'),
-        isExpanded: true,
-        initialValue: country.papers.contains(chosen) ? chosen : null,
-        decoration: InputDecoration(
-          labelText: l10n.workspacePaperLabel,
-          helperMaxLines: 3,
-          helperText: only ?? l10n.workspacePaperHelper,
-        ),
+        label: l10n.workspacePaperLabel,
+        helper: only ?? l10n.workspacePaperHelper,
+        value: country.papers.contains(chosen) ? chosen : null,
         items: [
-          DropdownMenuItem(
-            child: Text(
-              l10n.workspacePaperFollows(
-                _paperName(l10n, country.paper),
-                localizedCountryName(l10n, country.code),
-              ),
-            ),
+          (
+            null,
+            l10n.workspacePaperFollows(_paperName(l10n, country.paper), localizedCountryName(l10n, country.code)),
           ),
           if (only == null)
-            for (final p in country.papers)
-              DropdownMenuItem(value: p, child: Text(_paperName(l10n, p))),
+            for (final p in country.papers) (p, _paperName(l10n, p)),
         ],
         onChanged: enabled && only == null ? (p) => paper.value = p : null,
       ),

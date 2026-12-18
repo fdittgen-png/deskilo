@@ -2837,7 +2837,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankCsvValueDate => 'Colonna della data valuta';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Estratto conto';
+
+  @override
+  String get bankFileUnreadable =>
+      'Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.';
 
   @override
   String get bankFormatCamt052 => 'Rendiconto di conto ISO 20022 (camt.052)';
@@ -2883,11 +2892,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'Non è stato possibile importare l\'estratto. Non è stato aggiunto nulla.';
+      'Il file è stato letto, ma non è stato possibile salvare l\'estratto. Non è stato aggiunto nulla. Importi di nuovo lo stesso file: nessun movimento viene importato due volte.';
 
   @override
   String get bankImportNeedsAccount =>
       'Aggiunga prima il conto bancario, in Impostazioni › Dati anagrafici › Conti bancari.';
+
+  @override
+  String get bankImportReadFailed =>
+      'Il file è stato letto, ma non è stato possibile caricare i conti bancari e le fatture aperte dell\'azienda per confrontarlo. Non è stato importato nulla. Controlli la connessione, poi importi di nuovo il file.';
 
   @override
   String get bankImportRepeated =>
@@ -2908,6 +2921,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '1 già nota',
     );
     return 'Importato: $_temp0, $_temp1, $review da verificare.';
+  }
+
+  @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.';
   }
 
   @override
@@ -2986,11 +3004,38 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Assegnare i suoi movimenti';
+
+  @override
   String get bankOutNone =>
       'Nessun pagamento di questo importo risulta registrato come effettuato.';
 
   @override
   String get bankOutTitle => 'Il pagamento registrato come effettuato';
+
+  @override
+  String get bankPageBack => 'Torna agli estratti';
+
+  @override
+  String get bankPageChoose =>
+      'Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Caricare il file';
+
+  @override
+  String get bankPageMapHint =>
+      'Un\'entrata salda una fattura. Un\'uscita viene riconciliata con un pagamento registrato come eseguito. Nulla viene scritto finché Lei non conferma.';
+
+  @override
+  String get bankPageMapTitle => '2 · Assegnare i movimenti';
+
+  @override
+  String get bankPageStatements => 'Estratti importati';
 
   @override
   String get bankPreviewAccount => 'Conto bancario';
@@ -3183,6 +3228,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'Il file non indica alcun conto. Non è stato importato nulla.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'Il file contiene più conti. Esporti un file per conto presso la banca. Non è stato importato nulla.';
 
   @override
   String get bankRefusedTooLarge =>
@@ -11482,6 +11531,87 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach =>
+      'Allegare l\'esportazione del fornitore della TSE';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Allegato senza modifiche: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Chiudere prima ogni cassa: una sessione di cassa di questo periodo è ancora aperta.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Esportato in DSFinV-K $versions: $files file, impronta $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Dal';
+
+  @override
+  String get dsfinvkIntro =>
+      'I dati di cassa di un periodo nel formato dell\'amministrazione fiscale, ogni registrazione nella versione DSFinV-K del giorno in cui è stata registrata. L\'invio spetta a lei.';
+
+  @override
+  String get dsfinvkNotExported => 'L\'esportazione non è stata eseguita.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Scegliere un periodo di al massimo un anno che non termini prima di iniziare.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'Certificazione della TSE: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copia';
+
+  @override
+  String get dsfinvkRegInUse => 'oggi, ancora in uso';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Cassa $name: in uso dal $start al $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): in uso dal $start al $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Scheda di comunicazione';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Ciò che l\'impresa comunica al fisco per ogni cassa e ogni TSE (§ 146a(4) AO). Lo comunichi lei tramite ELSTER: non c\'è un file da inviare, copi questo riepilogo.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Gli stessi byte di un\'esportazione precedente di questo periodo.';
+
+  @override
+  String get dsfinvkTitle => 'Dati di cassa per il fisco (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Al';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registrazioni di giorni senza chiusura giornaliera.',
+      one: 'Una registrazione di un giorno senza chiusura giornaliera.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Solleciti automatici';
 
   @override
@@ -14393,6 +14523,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa parte non può essere mostrata. Torni indietro e la apra di nuovo.';
 
   @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what L\'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su $url o scriva a $email.';
+  }
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Salvato solo su questo dispositivo: il Suo account non può salvare questo posto.';
 
@@ -17041,7 +17176,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gettingStartedReadyToBook =>
-      'Lo spazio è aperto in questo giorno. Scelga un orario e un posto sulla pianta — nulla viene prenotato finché non conferma.';
+      'Lo spazio è aperto in questo giorno. Scelga un orario e un posto — nulla viene prenotato finché non conferma.';
 
   @override
   String get gettingStartedReopen => 'Primi passi';
@@ -24437,6 +24572,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedAccountsLinked => 'Collegato';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Collega un altro accesso';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Accessi collegati';
+
+  @override
   String get linkedAccountsTitle => 'Account collegati';
 
   @override
@@ -30948,6 +31089,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'La fine deve essere successiva all\'inizio.';
 
   @override
+  String planFreeStretch(String from, String to) {
+    return 'Libero dalle $from alle $to';
+  }
+
+  @override
   String get planFromLabel => 'Dalle';
 
   @override
@@ -31033,6 +31179,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get planReserveButton => 'Prenota';
+
+  @override
+  String planReserveFreeStretch(String from, String to) {
+    return 'Prenotare il tempo libero, dalle $from alle $to';
+  }
 
   @override
   String planReservedBy(String name) {
@@ -32516,6 +32667,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'I suoi spazi di lavoro';
+
+  @override
+  String get profilesSectionPlatform => 'Piattaforma';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Sede: $site';
   }
@@ -33288,6 +33445,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Stampa';
+
+  @override
+  String get purchaseOrderQuantityDecimals => 'Al massimo sei decimali';
 
   @override
   String purchaseOrderQuantityInUnit(String quantity, String unit) {
@@ -35124,6 +35284,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato salvato nulla: la politica di conservazione o l\'archivio di dati non è un registro attivo di questa attività, oppure uno dei suoi valori è stato rifiutato.';
 
   @override
+  String refusalQuantityDecimals(String line) {
+    return 'Riga $line: una quantità ha al massimo sei decimali.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'La riga $line compare due volte in questa consegna: inseritela una sola volta.';
+  }
+
+  @override
   String refusalReceiptQuantities(String line) {
     return 'Riga $line: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.';
   }
@@ -35132,6 +35302,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indicate perché la merce della riga $line è respinta.';
   }
+
+  @override
+  String get refusalRequestOfAnother =>
+      'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
 
   @override
   String get refusalRetentionHold =>
@@ -38379,6 +38553,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get seriesPreviewAllowanceBasis =>
+      'Ogni data viene scalata dal pacchetto del proprio mese.';
+
+  @override
   String seriesPreviewBookOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38390,12 +38568,44 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String seriesPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saranno prenotate $count date',
+      one: 'Sarà prenotata 1 data',
+      zero: 'Nessuna data sarà prenotata',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get seriesPreviewFailing =>
       'Queste date non possono essere prenotate:';
 
   @override
+  String get seriesPreviewLoading =>
+      'Verifica delle date che possono essere prenotate…';
+
+  @override
+  String seriesPreviewMonthAllowance(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mezze giornate rimaste nel suo pacchetto',
+      one: '1 mezza giornata rimasta nel suo pacchetto',
+      zero: 'nessuna mezza giornata rimasta nel suo pacchetto',
+    );
+    return '$month: $_temp0';
+  }
+
+  @override
   String get seriesPreviewNone =>
       'Nessuna di queste date può essere prenotata.';
+
+  @override
+  String get seriesPreviewUnavailable =>
+      'Non è stato possibile verificare le date in questo momento. Saranno verificate di nuovo al momento della prenotazione.';
 
   @override
   String get seriesSkippedTitle => 'Saltate (già occupate):';
@@ -38923,6 +39133,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionBookingTakePlace => 'Prendere il posto';
+
+  @override
+  String get sessionBookingTeacherNotNamed => 'Non indicato';
 
   @override
   String get sessionBookingTitle => 'Lezioni';
@@ -39898,6 +40111,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun operatore tiene ancora questa lezione: aggiungila prima ai servizi di un operatore.';
 
   @override
+  String get sessionTimetableOpenCalendar => 'Apri il calendario dei corsi';
+
+  @override
   String sessionTimetableOutsideHours(String name) {
     return 'Quest\'orario è fuori dagli orari settimanali di $name.';
   }
@@ -40000,6 +40216,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Solo avvisare';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'Nessun obbligo di registratore fiscale';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Registratore fiscale obbligatorio';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Aggiungere uno';
 
   @override
@@ -40016,6 +40240,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingEdit => 'Modifica';
+
+  @override
+  String settingEditOf(String setting) {
+    return 'Modifica $setting';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40700,6 +40929,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Nessuna versione salvata: vale il predefinito.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'Cronologia di $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Promessa su F-Droid';
@@ -47828,10 +48062,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Rimuovere le coordinate bancarie';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Il salvataggio registra una nuova revisione senza conto bancario: i pagamenti a questo fornitore non hanno più un conto finché non si inseriscono nuove coordinate. Le revisioni precedenti restano nello storico.';
+
+  @override
   String get suppliersBankCleared => 'cancellato';
 
   @override
   String get suppliersBankHistory => 'Revisioni';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'Non è stato possibile leggere lo storico bancario. Quanto inserito resta qui; riprovi.';
 
   @override
   String get suppliersBankHolder => 'Intestatario';
@@ -47840,10 +48085,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Inserisca l\'IBAN. Per rimuovere le coordinate bancarie, attivi «Rimuovere le coordinate bancarie».';
+
+  @override
   String get suppliersBankInvalid => 'non valido';
 
   @override
   String get suppliersBankNone => 'Nessuna coordinata bancaria registrata.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Le coordinate bancarie non sono state salvate. Quanto inserito resta: verifichi la connessione e di poter gestire i fornitori, poi salvi di nuovo.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {
@@ -50487,6 +50740,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDeclarationRegister => 'è richiesto un registratore fiscale';
 
   @override
+  String tillDeclarationUnknown(String value) {
+    return 'una dichiarazione che questa app non conosce ($value): non si afferma nulla per essa';
+  }
+
+  @override
   String get tillDepositLine => 'cauzione';
 
   @override
@@ -50747,6 +51005,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'La cassa non è riuscita. Riprovare.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Esportazione fiscale';
 
   @override
   String get tillDrawerFloat => 'Fondo cassa nel cassetto';
@@ -51954,6 +52215,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il registro la consente, ma nell\'app nulla la gestisce ancora.';
 
   @override
+  String get tillReadinessBlocked =>
+      'Non pronta: la cassa non vende finché i controlli qui sotto non sono soddisfatti.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'Paese $country, caso dichiarato: $declaration';
   }
@@ -51968,6 +52233,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Base giuridica e prova';
+
+  @override
   String get tillReadinessNotCertified =>
       'Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).';
 
@@ -51979,7 +52247,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillReadinessOpen => 'Disponibilità e impostazioni della cassa';
 
   @override
+  String get tillReadinessSells => 'Pronta: la cassa può vendere.';
+
+  @override
   String get tillReadinessSettings => 'Impostazioni della cassa';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'Queste impostazioni valgono per tutta l\'attività: ogni cassa e ogni sede.';
 
   @override
   String tillReadinessSpecification(
@@ -53122,6 +53397,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get uxBookingFor => 'Prenotazione per';
+
+  @override
+  String get uxBookingModeDropsRepeat =>
+      'Registrarsi ora prenota solo l’intervallo attuale; la ripetizione non viene mantenuta.';
 
   @override
   String get uxBookingModesHelp =>

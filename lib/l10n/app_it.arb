@@ -1168,7 +1168,9 @@
   "bankCsvTitle": "Leggere il foglio di calcolo",
   "bankCsvTransactionId": "Colonna dell'identificativo bancario",
   "bankCsvValueDate": "Colonna della data valuta",
+  "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Estratto conto",
+  "bankFileUnreadable": "Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.",
   "bankFormatCamt052": "Rendiconto di conto ISO 20022 (camt.052)",
   "bankFormatCamt053": "Estratto ISO 20022 (camt.053)",
   "bankFormatCamt054": "Avviso ISO 20022 (camt.054)",
@@ -1183,10 +1185,12 @@
   "bankImportAccountPick": "Importarlo in questo conto",
   "bankImportAccountTitle": "Di quale conto è questo file?",
   "bankImportAction": "Importa un estratto",
-  "bankImportFailed": "Non è stato possibile importare l'estratto. Non è stato aggiunto nulla.",
+  "bankImportFailed": "Il file è stato letto, ma non è stato possibile salvare l'estratto. Non è stato aggiunto nulla. Importi di nuovo lo stesso file: nessun movimento viene importato due volte.",
   "bankImportNeedsAccount": "Aggiunga prima il conto bancario, in Impostazioni › Dati anagrafici › Conti bancari.",
+  "bankImportReadFailed": "Il file è stato letto, ma non è stato possibile caricare i conti bancari e le fatture aperte dell'azienda per confrontarlo. Non è stato importato nulla. Controlli la connessione, poi importi di nuovo il file.",
   "bankImportRepeated": "Questo file è già stato importato. Non è stato aggiunto nulla.",
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
+  "bankImportedOriginalLost": "{imported} Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.",
   "bankLineDuplicate": "Duplicato",
   "bankLineKindCard": "Pagamento con carta",
   "bankLineKindCashWithdrawal": "Prelievo di contanti",
@@ -1209,8 +1213,16 @@
   "bankMatchNoInvoice": "Nessuna fattura aperta in questa valuta.",
   "bankMatchPick": "La fattura che questo pagamento salda",
   "bankMatchTitle": "Abbinare {amount}",
+  "bankNoticeMap": "Assegnare i suoi movimenti",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutTitle": "Il pagamento registrato come effettuato",
+  "bankPageBack": "Torna agli estratti",
+  "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
+  "bankPageLoadHint": "Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.",
+  "bankPageLoadTitle": "1 · Caricare il file",
+  "bankPageMapHint": "Un'entrata salda una fattura. Un'uscita viene riconciliata con un pagamento registrato come eseguito. Nulla viene scritto finché Lei non conferma.",
+  "bankPageMapTitle": "2 · Assegnare i movimenti",
+  "bankPageStatements": "Estratti importati",
   "bankPreviewAccount": "Conto bancario",
   "bankPreviewAccountAddNew": "Aggiunga {account} come nuovo conto",
   "bankPreviewAccountFailed": "Non è stato possibile salvare il conto bancario. Non è stato importato nulla.",
@@ -1331,6 +1343,7 @@
   "bankRefusedEmpty": "Il file non contiene alcun movimento. Non è stato importato nulla.",
   "bankRefusedMalformed": "Il file non può essere letto come {format}. Non è stato importato nulla.",
   "bankRefusedMissingAccount": "Il file non indica alcun conto. Non è stato importato nulla.",
+  "bankRefusedSeveralAccounts": "Il file contiene più conti. Esporti un file per conto presso la banca. Non è stato importato nulla.",
   "bankRefusedTooLarge": "Il file supera la dimensione che questo server importa. Non è stato importato nulla.",
   "bankRefusedTooLong": "Un conto o un identificativo bancario del file è più lungo di quanto un estratto conserva. Non è stato importato nulla.",
   "bankRefusedTooManyLines": "{max, plural, one{Il file contiene più di {max} movimento. Lo suddivida per periodo presso la banca. Non è stato importato nulla.} other{Il file contiene più di {max} movimenti. Lo suddivida per periodo presso la banca. Non è stato importato nulla.}}",
@@ -6328,6 +6341,133 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "dsfinvkAttach": "Allegare l'esportazione del fornitore della TSE",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Allegato senza modifiche: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Chiudere prima ogni cassa: una sessione di cassa di questo periodo è ancora aperta.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkExported": "Esportato in DSFinV-K {versions}: {files} file, impronta {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkFrom": "Dal",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkIntro": "I dati di cassa di un periodo nel formato dell'amministrazione fiscale, ogni registrazione nella versione DSFinV-K del giorno in cui è stata registrata. L'invio spetta a lei.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkNotExported": "L'esportazione non è stata eseguita.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Scegliere un periodo di al massimo un anno che non termini prima di iniziare.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegCertification": "Certificazione della TSE: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Copia",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  },
+  "dsfinvkRegInUse": "oggi, ancora in uso",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegTill": "Cassa {name}: in uso dal {start} al {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): in uso dal {start} al {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegistration": "Scheda di comunicazione",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "Ciò che l'impresa comunica al fisco per ogni cassa e ogni TSE (§ 146a(4) AO). Lo comunichi lei tramite ELSTER: non c'è un file da inviare, copi questo riepilogo.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRepeated": "Gli stessi byte di un'esportazione precedente di questo periodo.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkTitle": "Dati di cassa per il fisco (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkTo": "Al",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{Una registrazione di un giorno senza chiusura giornaliera.} other{{count} registrazioni di giorni senza chiusura giornaliera.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dunningAutomatic": "Solleciti automatici",
   "dunningAutomaticHint": "Una volta al giorno, le fatture oltre la scadenza registrata passano da sole al livello di sollecito successivo — per l'importo ancora dovuto, mai mentre un pagamento è in attesa o la fattura è sospesa. Le fatture senza scadenza registrata restano a Lei. Disattivato: invia Lei ogni sollecito.",
   "dunningBetweenDays": "Giorni tra i solleciti",
@@ -8270,6 +8410,7 @@
   "exportValueNameW": "Ovest",
   "exportValueNameWorkspace": "Area di lavoro",
   "failedPartNotShown": "Questa parte non può essere mostrata. Torni indietro e la apra di nuovo.",
+  "failureCauseUnknown": "{what} L'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su {url} o scriva a {email}.",
   "favoriteKeptOnDeviceRefused": "Salvato solo su questo dispositivo: il Suo account non può salvare questo posto.",
   "favoriteKeptOnDeviceUnreachable": "Salvato solo su questo dispositivo: non è stato possibile raggiungere il Suo account. Riprovi più tardi.",
   "featureAccessorySupplements": "Supplementi accessori",
@@ -9903,7 +10044,7 @@
   "gettingStartedMembershipUnknown": "Impossibile caricare la sua iscrizione al momento. L’aiuto spiega come funziona questo spazio.",
   "gettingStartedNoSpaces": "Qui non si può ancora prenotare nulla. La sua iscrizione mostra cosa comprende il suo accesso.",
   "gettingStartedNotNow": "Non ora",
-  "gettingStartedReadyToBook": "Lo spazio è aperto in questo giorno. Scelga un orario e un posto sulla pianta — nulla viene prenotato finché non conferma.",
+  "gettingStartedReadyToBook": "Lo spazio è aperto in questo giorno. Scelga un orario e un posto — nulla viene prenotato finché non conferma.",
   "gettingStartedReopen": "Primi passi",
   "gettingStartedSemantics": "Primi passi: un passo successivo suggerito",
   "gettingStartedSetupIncomplete": "Prima che qualcuno possa prenotare qui: {step}.",
@@ -14390,6 +14531,8 @@
   "linkedAccountsLink": "Collega",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",
   "linkedAccountsLinked": "Collegato",
+  "linkedAccountsSectionAvailable": "Collega un altro accesso",
+  "linkedAccountsSectionLinked": "Accessi collegati",
   "linkedAccountsTitle": "Account collegati",
   "linkedAccountsUnlink": "Scollega",
   "listCoversSeats": "{count, plural, one{1 posto} other{{count} posti}}",
@@ -17340,6 +17483,7 @@
     "description": "Booking sheet: grid duration slider label (#574)"
   },
   "planEndBeforeStart": "La fine deve essere successiva all'inizio.",
+  "planFreeStretch": "Libero dalle {from} alle {to}",
   "planFromLabel": "Dalle",
   "planFromTermTime": "{term} {time}",
   "planFullDayChip": "Giornata",
@@ -17366,6 +17510,7 @@
   "planRepeatLabel": "Ripeti",
   "planReservationsEmpty": "Nessuna prenotazione per questo giorno.",
   "planReserveButton": "Prenota",
+  "planReserveFreeStretch": "Prenotare il tempo libero, dalle {from} alle {to}",
   "planReservedBy": "Prenotato da {name}",
   "planSeatBlocked": "Questo posto è bloccato per manutenzione.",
   "planSendForConfirmation": "Invia per conferma",
@@ -18037,6 +18182,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "I suoi spazi di lavoro",
+  "profilesSectionPlatform": "Piattaforma",
   "profilesSiteLine": "Sede: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -18322,6 +18469,7 @@
     }
   },
   "purchaseOrderPrint": "Stampa",
+  "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registra una consegna",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
@@ -19475,8 +19623,11 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Riga {line}: una quantità ha al massimo sei decimali.",
+  "refusalReceiptLineTwice": "La riga {line} compare due volte in questa consegna: inseritela una sola volta.",
   "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
   "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",
+  "refusalRequestOfAnother": "Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.",
   "refusalRetentionHold": "Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -22005,9 +22156,14 @@
     }
   },
   "seriesBookedCount": "{count, plural, one{1 prenotazione creata} other{{count} prenotazioni create}}",
+  "seriesPreviewAllowanceBasis": "Ogni data viene scalata dal pacchetto del proprio mese.",
   "seriesPreviewBookOthers": "{count, plural, one{Prenota l'altra data} other{Prenota le altre {count} date}}",
+  "seriesPreviewCount": "{count, plural, =0{Nessuna data sarà prenotata} one{Sarà prenotata 1 data} other{Saranno prenotate {count} date}}",
   "seriesPreviewFailing": "Queste date non possono essere prenotate:",
+  "seriesPreviewLoading": "Verifica delle date che possono essere prenotate…",
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{nessuna mezza giornata rimasta nel suo pacchetto} one{1 mezza giornata rimasta nel suo pacchetto} other{{count} mezze giornate rimaste nel suo pacchetto}}",
   "seriesPreviewNone": "Nessuna di queste date può essere prenotata.",
+  "seriesPreviewUnavailable": "Non è stato possibile verificare le date in questo momento. Saranno verificate di nuovo al momento della prenotazione.",
   "seriesSkippedTitle": "Saltate (già occupate):",
   "serverChoiceExistingTitle": "Un server già esistente",
   "serverChoiceIntro": "Questa versione di DesKilo è priva di server. Scelga dove si trovano i suoi spazi. Potrà cambiarlo in seguito in Impostazioni → Avanzate → Server.",
@@ -22360,6 +22516,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingTeacherNotNamed": "Non indicato",
   "sessionBookingTitle": "Lezioni",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -22751,6 +22908,7 @@
   "sessionTimetableNew": "Nuova voce dell'orario",
   "sessionTimetableNoClasses": "Nessun servizio è ancora offerto come lezione: sceglilo nella sua scheda.",
   "sessionTimetableNoPractitionerGives": "Nessun operatore tiene ancora questa lezione: aggiungila prima ai servizi di un operatore.",
+  "sessionTimetableOpenCalendar": "Apri il calendario dei corsi",
   "sessionTimetableOutsideHours": "Quest'orario è fuori dagli orari settimanali di {name}.",
   "sessionTimetablePlaces": "{count, plural, one{1 posto} other{{count} posti}}",
   "sessionTimetablePractitioner": "Professionista",
@@ -22781,6 +22939,8 @@
   "sessionTimetableWeeksRange": "Da {min} a {max} settimane.",
   "settingChoiceCounterCommissioningModeEnforce": "Imporre",
   "settingChoiceCounterCommissioningModeWarn": "Solo avvisare",
+  "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
+  "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
   "settingChoiceStockRepeatedScanAddOne": "Aggiungere uno",
   "settingChoiceStockRepeatedScanAskQuantity": "Chiedere la quantità",
   "settingCouldNotSave": "Impossibile salvare l'impostazione",
@@ -22803,6 +22963,7 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditOf": "Modifica {setting}",
   "settingEditWithheld": "Lo modifica chi ha il diritto: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -23216,6 +23377,7 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
+  "settingHistoryOf": "Cronologia di {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Promessa su F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Promessa su Google Play",
   "settingLabelAppsPromisesIos": "Promessa sull'App Store",
@@ -27149,6 +27311,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Rimuovere le coordinate bancarie",
+  "suppliersBankClearPreview": "Il salvataggio registra una nuova revisione senza conto bancario: i pagamenti a questo fornitore non hanno più un conto finché non si inseriscono nuove coordinate. Le revisioni precedenti restano nello storico.",
   "suppliersBankCleared": "cancellato",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27157,6 +27321,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "Non è stato possibile leggere lo storico bancario. Quanto inserito resta qui; riprovi.",
   "suppliersBankHolder": "Intestatario",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27165,6 +27330,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Inserisca l'IBAN. Per rimuovere le coordinate bancarie, attivi «Rimuovere le coordinate bancarie».",
   "suppliersBankInvalid": "non valido",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27173,6 +27339,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Le coordinate bancarie non sono state salvate. Quanto inserito resta: verifichi la connessione e di poter gestire i fornitori, poi salvi di nuovo.",
   "suppliersBankRevision": "Revisione {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",
@@ -28528,6 +28695,7 @@
   "tillDayToday": "Giornata da chiudere: {date}",
   "tillDeclarationNone": "nessun obbligo di registratore fiscale",
   "tillDeclarationRegister": "è richiesto un registratore fiscale",
+  "tillDeclarationUnknown": "una dichiarazione che questa app non conosce ({value}): non si afferma nulla per essa",
   "tillDepositLine": "cauzione",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -28611,6 +28779,10 @@
   "tillDrawerExpected": "Contanti attesi: {amount}",
   "tillDrawerExpectedHidden": "I contanti attesi vengono mostrati dopo il conteggio del cassetto.",
   "tillDrawerFailed": "La cassa non è riuscita. Riprovare.",
+  "tillDrawerFiscalExport": "Esportazione fiscale",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
+  },
   "tillDrawerFloat": "Fondo cassa nel cassetto",
   "tillDrawerFloatHelp": "I contanti con cui inizia il cassetto, contati ora.",
   "tillDrawerJournal": "Giornale di cassa",
@@ -29362,16 +29534,20 @@
   "tillQuantityRefused": "Inserisca una quantità superiore a zero con al massimo sei decimali.",
   "tillQuantityTitle": "Quantità venduta",
   "tillReadinessAdapterMissing": "Il registro la consente, ma nell'app nulla la gestisce ancora.",
+  "tillReadinessBlocked": "Non pronta: la cassa non vende finché i controlli qui sotto non sono soddisfatti.",
   "tillReadinessCase": "Paese {country}, caso dichiarato: {declaration}",
   "tillReadinessConfirmed": "Confermata da un professionista fiscale.",
   "tillReadinessEvidence": "Prova: {evidence}",
+  "tillReadinessEvidenceTitle": "Base giuridica e prova",
   "tillReadinessNotCertified": "Condizioni tecniche di un giornale di cassa inalterabile (Francia): le registrazioni sono concatenate, firmate e chiuse per periodo. Non certificato: per questo software non esiste alcun certificato (NF 525 o equivalente).",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Una vendita richiede una connessione: la cassa non vende offline, e una vendita la cui risposta è andata persa attende di essere confermata.",
   "tillReadinessOpen": "Disponibilità e impostazioni della cassa",
+  "tillReadinessSells": "Pronta: la cassa può vendere.",
   "tillReadinessSettings": "Impostazioni della cassa",
+  "tillReadinessSettingsScope": "Queste impostazioni valgono per tutta l'attività: ogni cassa e ogni sede.",
   "tillReadinessSpecification": "Si basa su: {specification} ({version}), in vigore dal {date}",
   "tillReadinessSupported": "Supportata",
   "tillReadinessTitle": "Disponibilità della cassa",
@@ -29837,6 +30013,7 @@
   "uxBookingChargePending": "L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.",
   "uxBookingCheckInHelp": "Indicare anche la mia presenza alla conferma di questa prenotazione.",
   "uxBookingFor": "Prenotazione per",
+  "uxBookingModeDropsRepeat": "Registrarsi ora prenota solo l’intervallo attuale; la ripetizione non viene mantenuta.",
   "uxBookingModesHelp": "Prenotare mantiene l’intervallo scelto. Registrarsi ora passa all’intervallo attuale e indica la sua presenza.",
   "uxBookingResourceUnavailable": "Risorsa non disponibile",
   "uxDeviceTime": "La sua ora",

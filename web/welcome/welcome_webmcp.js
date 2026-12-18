@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The welcome page's WebMCP tools (W3 of epic #2500). Local only: the page's
-// CSP says connect-src 'none' and nothing here fetches. The entry points are
+// CSP lets the page reach only its own server (the countdown's date) and
+// nothing here fetches. The entry points are
 // the links the page itself marks with data-entry (label and address are
 // read from the DOM when asked, so they follow the page language); go_to
 // follows an id from that list and nothing else.

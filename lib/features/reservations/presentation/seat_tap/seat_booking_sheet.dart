@@ -12,7 +12,9 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/seat_state_logic.dart';
+import '../../domain/series_preview.dart';
 import '../../providers/default_period_controller.dart';
+import '../../providers/reservation_providers.dart';
 import '../booking_error_text.dart';
 import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
@@ -122,6 +124,7 @@ Future<void> openSeatBookingSheet(
           .read(enabledFeaturesSyncProvider)
           .contains(WorkspaceFeature.seriesBooking),
       maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
+      previewSeries: _seriesPreviewOf(scope, workspace.id, seat.id),
       // #687 — blocking a free seat for maintenance (#161) came with the Plan
       // tab's job.
       allowBlocking: scope.managesSeatBlocks,
@@ -166,6 +169,23 @@ Future<void> openSeatBookingSheet(
     bound: bound,
   ));
 }
+
+/// #5232 — a repeat's dates on [seatId], from the same run the submission
+/// makes, rolled back.
+SeriesPreviewOf _seriesPreviewOf(
+  SeatActionScope scope,
+  String workspaceId,
+  String seatId,
+) => (draft) => scope.ref.read(seriesPreviewerProvider).preview(
+  SeriesAsk(
+    workspaceId: workspaceId,
+    seatId: seatId,
+    firstStart: draft.start,
+    firstEnd: draft.end,
+    pattern: draft.pattern,
+    until: draft.until,
+  ),
+);
 
 /// Where the seat is: the workspace, its level and its desk, those known.
 List<String> _resourceContext(

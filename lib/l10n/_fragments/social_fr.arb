@@ -6,6 +6,8 @@
   "linkedAccountsLink": "Lier",
   "linkedAccountsUnlink": "Délier",
   "linkedAccountsLinked": "Lié",
+  "linkedAccountsSectionLinked": "Connexions liées",
+  "linkedAccountsSectionAvailable": "Lier une autre connexion",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",
   "authLinkManualDisabled": "L'association de comptes est désactivée sur ce serveur. Son administrateur doit activer « Autoriser l'association manuelle » dans les paramètres d'authentification.",
   "@authLinkManualDisabled": {

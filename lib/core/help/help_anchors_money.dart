@@ -82,6 +82,8 @@ abstract final class MoneyHelpAnchor {
   static const moneyTillDrawerDayClose = 'user.money.till-drawer.day-close';
   static const moneyTillDrawerTse =
       'user.money.till-drawer.tse'; // #4369 the German TSE
+  static const moneyTillDrawerDsfinvk =
+      'user.money.till-drawer.dsfinvk'; // #4370 the DSFinV-K export and the registration sheet
   static const moneyTillJournal =
       'user.money.till-journal'; // #4371 the French till journal
   static const moneyTillLayout = 'user.money.till-layout';

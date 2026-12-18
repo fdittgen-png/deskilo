@@ -43,6 +43,14 @@ String bankMatchBasisLabel(AppLocalizations l10n, BankMatchBasis b) =>
       BankMatchBasis.amount => l10n.bankBasisAmount,
     };
 
+/// What an import did. #5136 -- [originalLost]: the statement is imported and its file could not be kept.
+String bankImportedText(AppLocalizations l10n, BankImportResult result, {required bool originalLost}) {
+  final said = result.repeated
+      ? l10n.bankImportRepeated
+      : l10n.bankImported(result.created, result.known, result.review);
+  return originalLost ? l10n.bankImportedOriginalLost(said) : said;
+}
+
 /// Why a file was refused; nothing of it was imported.
 String bankFileRefusal(
   AppLocalizations l10n,
@@ -61,6 +69,7 @@ String bankFileRefusal(
     BankFileProblem.badCurrency => l10n.bankRefusedBadCurrency,
     BankFileProblem.empty => l10n.bankRefusedEmpty,
     BankFileProblem.tooLong => l10n.bankRefusedTooLong,
+    BankFileProblem.severalAccounts => l10n.bankRefusedSeveralAccounts,
   };
   final line = e.line;
   return line == null ? reason : l10n.bankRefusedAtLine(reason, line);

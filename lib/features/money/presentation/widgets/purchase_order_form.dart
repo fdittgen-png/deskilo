@@ -19,6 +19,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
@@ -205,9 +206,17 @@ class PurchaseOrderForm {
     if (d.problems.contains(PurchaseOrderProblem.recipientEmail)) out['email'] = l10n.purchaseOrderBadEmail;
     for (final (i, l) in d.lines.indexed) {
       final one = PurchaseOrderDraft(supplierId: 'x', lines: [l]).problems;
-      if (one.contains(PurchaseOrderProblem.lineDescription)) out['desc-$i'] = l10n.purchaseOrderNeedsDescription;
-      if (one.contains(PurchaseOrderProblem.lineQuantity)) out['qty-$i'] = l10n.purchaseOrderNeedsQuantity;
-      if (one.contains(PurchaseOrderProblem.linePrice)) out['price-$i'] = l10n.purchaseOrderNeedsPrice;
+      if (one.contains(PurchaseOrderProblem.lineDescription)) {
+        out['desc-$i'] = l10n.purchaseOrderNeedsDescription;
+      }
+      if (one.contains(PurchaseOrderProblem.lineQuantity)) {
+        out['qty-$i'] = l10n.purchaseOrderNeedsQuantity;
+      } else if (one.contains(PurchaseOrderProblem.lineQuantityDecimals)) {
+        out['qty-$i'] = l10n.purchaseOrderQuantityDecimals;
+      }
+      if (one.contains(PurchaseOrderProblem.linePrice)) {
+        out['price-$i'] = l10n.purchaseOrderNeedsPrice;
+      }
       if (one.contains(PurchaseOrderProblem.lineVatRate)) {
         out['vat-$i'] = l10n.purchaseOrderBadVatRate;
       } else if (one.contains(PurchaseOrderProblem.lineVatUndecided)) {
@@ -284,21 +293,12 @@ class PurchaseOrderForm {
       _ => null,
     };
     return [
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: const ValueKey('purchase-order-supplier'),
-        initialValue: supplierId,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: l10n.purchaseOrderSupplier,
-          errorText: supplierId == null ? shown['supplier'] : null,
-        ),
-        items: [
-          for (final s in suppliers)
-            DropdownMenuItem<String?>(
-              value: s.id,
-              child: Text('${s.number} · ${s.name}'),
-            ),
-        ],
+        label: l10n.purchaseOrderSupplier,
+        error: supplierId == null ? shown['supplier'] : null,
+        value: supplierId,
+        items: [for (final s in suppliers) (s.id, '${s.number} · ${s.name}')],
         onChanged: (v) {
           supplierId = v;
           refresh();
@@ -424,16 +424,11 @@ class PurchaseOrderForm {
     ),
     // #4078 — the label stands above its field, never against it.
     const FormGap.small(),
-    DropdownButtonFormField<String?>(
+    AppDropdownField<String?>(
       key: ValueKey('purchase-order-item-$i'),
-      initialValue: itemIds[i],
-      isExpanded: true,
-      decoration: InputDecoration(labelText: l10n.purchaseOrderItem),
-      items: [
-        DropdownMenuItem<String?>(child: Text(l10n.purchaseOrderFreeText)),
-        for (final item in items)
-          DropdownMenuItem<String?>(value: item.id, child: Text(item.name)),
-      ],
+      label: l10n.purchaseOrderItem,
+      value: itemIds[i],
+      items: [(null, l10n.purchaseOrderFreeText), for (final item in items) (item.id, item.name)],
       onChanged: (v) {
         itemIds[i] = v;
         refresh();

@@ -61,6 +61,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyTillDrawerDifference,
   MoneyHelpAnchor.moneyTillDrawerDayClose,
   MoneyHelpAnchor.moneyTillDrawerTse,
+  MoneyHelpAnchor.moneyTillDrawerDsfinvk,
   MoneyHelpAnchor.moneyTillJournal,
   MoneyHelpAnchor.moneyTillLayout,
   MoneyHelpAnchor.moneyTillLayoutCanvas,

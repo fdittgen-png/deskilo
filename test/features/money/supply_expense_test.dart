@@ -4,6 +4,7 @@
 // it is, how many and what a consumption will cost, and sends it with
 // the expense; the shelf shows its stock; an empty shelf cannot be
 // consumed.
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -103,7 +104,7 @@ void main() {
     expect(submit.onPressed, isNull);
 
     // The empty shelf is offered greyed, not hidden.
-    await tester.tap(find.byType(DropdownButtonFormField<ServiceItem>));
+    await tester.tap(find.byType(AppDropdownField<ServiceItem>));
     await tester.pumpAndSettle();
     expect(find.textContaining('Out of stock'), findsWidgets);
   });

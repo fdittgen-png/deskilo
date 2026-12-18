@@ -333,11 +333,16 @@ void main() {
       format: BankFileFormat.camt054,
       settings: _settings,
     );
-    await expectLater(once(), throwsStateError);
+    // #5136 -- the statement is imported: the outcome says so, and that its file was not kept
+    final first = await once();
+    expect(first.result!.repeated, isFalse);
+    expect(first.originalLost, isTrue);
     expect(await flaky.fetchStatements('ws-1'), hasLength(1));
     expect(flaky.originals, isEmpty);
     flaky.failing = false;
-    expect((await once()).result!.repeated, isTrue);
+    final second = await once();
+    expect(second.result!.repeated, isTrue);
+    expect(second.originalLost, isFalse);
     expect(flaky.originals, hasLength(1));
   });
 

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/l10n/context_l10n.dart';
+import '../../../../../core/ui/dropdown_field.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../domain/booking_gate.dart';
 import '../../../domain/reservation_repository.dart';
@@ -44,18 +45,16 @@ class BookingRepeatOptions extends StatelessWidget {
     return ExpansionTile(
       key: const ValueKey('booking-more-options'),
       tilePadding: EdgeInsets.zero,
-      childrenPadding: EdgeInsets.zero,
+      // #5232 — room for the Repeat field's floating label under the header.
+      childrenPadding: bookingSectionPadding,
       initiallyExpanded: pattern != null,
       title: Text(l10n.bookingMoreOptions),
       children: [
-        DropdownButtonFormField<SeriesPattern?>(
+        AppDropdownField<SeriesPattern?>(
           key: const ValueKey('booking-repeat'),
-          initialValue: pattern,
-          decoration: InputDecoration(labelText: l10n.planRepeatLabel),
-          items: [
-            for (final p in [null, ...SeriesPattern.values])
-              DropdownMenuItem(value: p, child: Text(seriesPatternLabel(l10n, p))),
-          ],
+          label: l10n.planRepeatLabel,
+          value: pattern,
+          items: [for (final p in [null, ...SeriesPattern.values]) (p, seriesPatternLabel(l10n, p))],
           onChanged: (p) => onChanged((pattern: p, until: until)),
         ),
         if (pattern != null)

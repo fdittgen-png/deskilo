@@ -11,6 +11,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -139,18 +140,15 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
               Expanded(
                 child: Text(l10n.billingAdvanceDays),
               ),
-              DropdownButton<int>(
+              AppCompactDropdown<int>(
                 key: const ValueKey('billing-advance-days'),
                 value: _rules.subscriptionAdvanceDays,
-                underline: const SizedBox.shrink(),
+                semanticLabel: l10n.billingAdvanceDays,
                 items: [
-                  for (final v in const [0, 1, 2, 3, 5, 7, 10, 14, 21, 28])
-                    DropdownMenuItem(value: v, child: Text(v.toString())),
+                  for (final v in const [0, 1, 2, 3, 5, 7, 10, 14, 21, 28]) (v, v.toString()),
                 ],
-                onChanged: (v) => v == null
-                    ? null
-                    : setState(() => _rules =
-                        _rules.copyWith(subscriptionAdvanceDays: v)),
+                onChanged: (v) => setState(() => _rules =
+                    _rules.copyWith(subscriptionAdvanceDays: v)),
               ),
             ]),
             Text(

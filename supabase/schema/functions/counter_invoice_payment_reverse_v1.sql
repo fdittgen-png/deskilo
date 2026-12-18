@@ -51,6 +51,11 @@ begin
     perform public.refuse('DKL01', jsonb_build_object('reason', 'journal', 'operation', 'settle_invoice'),
       'a journalled till reverses no payment of an invoice yet');
   end if;
+  -- #5016 -- the TSE signs the payment; its reversal is not signed yet, so none is made under the register obligation
+  if public.counter_tse_required(p_workspace_id) then
+    perform public.refuse('DKL01', jsonb_build_object('reason', 'tse', 'operation', 'settle_invoice'),
+      'a German till reverses no payment of an invoice yet');
+  end if;
   v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
 
   -- the payment receipt, then its invoice, its match and its part: the lock order of 0660

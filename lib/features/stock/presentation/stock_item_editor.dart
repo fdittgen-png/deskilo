@@ -17,6 +17,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -464,15 +465,11 @@ class _ItemDraft {
         },
       ),
       const FormGap.small(),
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: ValueKey('stock-code-$i-unit'),
-        initialValue: unitNames.contains(c.unit) ? c.unit : null,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockEditCodeUnit),
-        items: [
-          DropdownMenuItem<String?>(child: Text(config.inventoryUnit)),
-          for (final n in unitNames) DropdownMenuItem<String?>(value: n, child: Text(n)),
-        ],
+        label: l10n.stockEditCodeUnit,
+        value: unitNames.contains(c.unit) ? c.unit : null,
+        items: [(null, config.inventoryUnit), for (final n in unitNames) (n, n)],
         onChanged: (v) => c.unit = v,
       ),
       const FormGap(),
