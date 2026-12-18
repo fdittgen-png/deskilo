@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -81,18 +82,14 @@ class _PurchaseCurrencyFieldsState
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<String?>(
+        AppDropdownField<String?>(
           key: const ValueKey('purchase-currency'),
-          initialValue: _currency,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.purchasesFxCurrency),
+          value: _currency,
+          label: l10n.purchasesFxCurrency,
           items: [
-            DropdownMenuItem<String?>(
-              child: Text(l10n.purchasesFxSpaceCurrency(space)),
-            ),
+            (null, l10n.purchasesFxSpaceCurrency(space)),
             for (final c in Currencies.selectable)
-              if (c != space)
-                DropdownMenuItem<String?>(value: c, child: Text(c)),
+              if (c != space) (c, c),
           ],
           onChanged: (v) {
             setState(() => _currency = v);
@@ -186,15 +183,11 @@ class _ExchangeRateFieldsState extends ConsumerState<_ExchangeRateFields> {
         // Rebuilt when the sources arrive, so a held source is shown.
         KeyedSubtree(
           key: ValueKey(sources.length),
-          child: DropdownButtonFormField<String>(
+          child: AppDropdownField<String>(
             key: const ValueKey('purchase-fx-source'),
-            initialValue: sources.contains(_source) ? _source : null,
-            isExpanded: true,
-            decoration: InputDecoration(labelText: l10n.purchasesFxSource),
-            items: [
-              for (final s in sources)
-                DropdownMenuItem(value: s, child: Text(_sourceLabel(l10n, s))),
-            ],
+            value: sources.contains(_source) ? _source : null,
+            label: l10n.purchasesFxSource,
+            items: [for (final s in sources) (s, _sourceLabel(l10n, s))],
             onChanged: (v) {
               setState(() => _source = v);
               _emit();

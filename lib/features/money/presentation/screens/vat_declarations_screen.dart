@@ -22,6 +22,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -241,19 +242,12 @@ class _VatDeclarationsScreenState
     return Row(
     children: [
       Expanded(
-        child: DropdownButtonFormField<int>(
+        child: AppDropdownField<int>(
           key: const ValueKey('vat-decl-period'),
-          initialValue: _periodIndex,
-          decoration: InputDecoration(
-            labelText: l10n.vatDeclPeriod,
-            border: const OutlineInputBorder(),
-          ),
+          label: l10n.vatDeclPeriod,
+          value: _periodIndex,
           items: [
-            for (final (index, p) in periods.indexed)
-              DropdownMenuItem(
-                value: index,
-                child: Text(vatFilingPeriodLabel(l10n, p, appFormatOf(context))),
-              ),
+            for (final (index, p) in periods.indexed) (index, vatFilingPeriodLabel(l10n, p, appFormatOf(context))),
           ],
           onChanged: (value) => setState(
               () => _periodIndex = value ?? 0),

@@ -7,6 +7,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/lease_commitment.dart';
@@ -156,39 +157,21 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
                 key: const ValueKey('match-no-bills'),
               )
             else
-              DropdownButtonFormField<String>(
+              AppDropdownField<String>(
                 key: const ValueKey('match-bill'),
-                initialValue: _purchaseId,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.leaseMatchBill),
-                items: [
-                  for (final b in bills)
-                    DropdownMenuItem(
-                      value: b.id,
-                      child: Text(
-                        '${b.reference} · ${money.formatMinor(b.grossCents)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
+                value: _purchaseId,
+                label: l10n.leaseMatchBill,
+                items: [for (final b in bills) (b.id, '${b.reference} · ${money.formatMinor(b.grossCents)}')],
                 onChanged: _pick,
               ),
             if (detail != null && detail.lines.length > 1)
-              DropdownButtonFormField<int>(
+              AppDropdownField<int>(
                 key: const ValueKey('match-line'),
-                initialValue: _lineNo,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.leaseMatchLine),
+                value: _lineNo,
+                label: l10n.leaseMatchLine,
                 items: [
                   for (final line in detail.lines)
-                    DropdownMenuItem(
-                      value: line.lineNo,
-                      child: Text(
-                        '${line.lineNo} · ${line.description} · '
-                        '${money.formatMinor(line.grossCents)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
+                    (line.lineNo, '${line.lineNo} · ${line.description} · ${money.formatMinor(line.grossCents)}'),
                 ],
                 onChanged: (v) => setState(() => _lineNo = v ?? _lineNo),
               ),

@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
@@ -278,41 +279,30 @@ class FinancesPeriodTypeFilter extends StatelessWidget {
         spacing: AppSpacing.lg,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          fit(DropdownButton<int?>(
-            isExpanded: true,
+          fit(AppCompactDropdown<int?>(
+            expanded: true,
             key: const ValueKey('finances-period'),
             value: filter.year,
-            hint: Text(l10n.financesPeriodAll),
             onChanged: (year) => onChanged(filter.copyWith(year: () => year)),
+            itemKey: (year) => ValueKey(year == null ? 'finances-period-all' : 'finances-period-$year'),
             items: [
-              DropdownMenuItem<int?>(
-                key: const ValueKey('finances-period-all'),
-                child: Text(l10n.financesPeriodAll, overflow: TextOverflow.ellipsis),
-              ),
-              for (final year in years)
-                DropdownMenuItem<int?>(
-                  key: ValueKey('finances-period-$year'),
-                  value: year,
-                  child: Text('$year'),
-                ),
+              (null, l10n.financesPeriodAll),
+              for (final year in years) (year, '$year'),
             ],
           )),
-          fit(DropdownButton<FinanceDocType>(
-            isExpanded: true,
+          fit(AppCompactDropdown<FinanceDocType>(
+            expanded: true,
             key: const ValueKey('finances-type'),
             value: filter.type,
             onChanged: (type) => onChanged(filter.copyWith(type: type)),
+            itemKey: (type) => ValueKey('finances-type-${type.name}'),
             items: [
               for (final type in FinanceDocType.values)
-                DropdownMenuItem(
-                  key: ValueKey('finances-type-${type.name}'),
-                  value: type,
-                  child: Text(switch (type) {
-                    FinanceDocType.all => l10n.financesTypeAll,
-                    FinanceDocType.invoice => l10n.invoicePdfTitle,
-                    FinanceDocType.creditNote => l10n.financesTypeCreditNote,
-                  }, overflow: TextOverflow.ellipsis),
-                ),
+                (type, switch (type) {
+                  FinanceDocType.all => l10n.financesTypeAll,
+                  FinanceDocType.invoice => l10n.invoicePdfTitle,
+                  FinanceDocType.creditNote => l10n.financesTypeCreditNote,
+                }),
             ],
           )),
         ],

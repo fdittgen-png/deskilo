@@ -13,6 +13,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/business_kind_commands.dart';
@@ -173,12 +174,11 @@ List<Widget> _fields(
     ],
   ),
   if (choice.isShop)
-    DropdownButtonFormField<String>(
+    AppDropdownField<String>(
       key: const ValueKey('business-kind-shop-type'),
-      initialValue: choice.shopType,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: l10n.settingLabelBusinessShopType),
-      items: [for (final t in shopTypes) DropdownMenuItem(value: t, child: Text(shopTypeLabel(l10n, t)))],
+      label: l10n.settingLabelBusinessShopType,
+      value: choice.shopType,
+      items: [for (final t in shopTypes) (t, shopTypeLabel(l10n, t))],
       onChanged: (v) {
         choice.shopType = v ?? choice.shopType;
         refresh();

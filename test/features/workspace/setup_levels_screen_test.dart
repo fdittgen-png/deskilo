@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -70,7 +71,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     final before = tester
-        .widget<DropdownButton<String>>(
+        .widget<AppCompactDropdown<String>>(
           find.byKey(const ValueKey('setup-level-bookings')),
         )
         .value;
@@ -81,7 +82,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(
       tester
-          .widget<DropdownButton<String>>(
+          .widget<AppCompactDropdown<String>>(
             find.byKey(const ValueKey('setup-level-bookings')),
           )
           .value,

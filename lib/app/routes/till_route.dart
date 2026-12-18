@@ -117,6 +117,8 @@ class _TillDrawerRoute extends ConsumerWidget {
       // #4369 -- the German TSE, where the business offers it, to whom manages the sites; only the owner connects it
       showTse: manages && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTseDe),
       ownsTse: ref.watch(myMemberProvider).value?.isOwner ?? false,
+      // #4370 -- the DSFinV-K export and the registration sheet, to whom may export the data where the German TSE is on
+      showFiscalExport: held.contains(WorkspacePermission.exportData) && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTseDe),
       // #4371 -- the French till journal's closes and archives, to whoever sees the finances where it is on
       showJournal: held.contains(WorkspacePermission.viewFinances) &&
           ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterIscaFr),

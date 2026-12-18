@@ -1168,7 +1168,9 @@
   "bankCsvTitle": "Leer la hoja de cálculo",
   "bankCsvTransactionId": "Columna del identificador bancario",
   "bankCsvValueDate": "Columna de la fecha valor",
+  "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Extracto bancario",
+  "bankFileUnreadable": "No se ha podido abrir el archivo: este navegador o dispositivo no lo ha entregado. No se ha importado nada. Elija el archivo de nuevo; si vuelve a ocurrir, guárdelo en este dispositivo y elíjalo desde allí.",
   "bankFormatCamt052": "Informe de cuenta ISO 20022 (camt.052)",
   "bankFormatCamt053": "Extracto ISO 20022 (camt.053)",
   "bankFormatCamt054": "Aviso ISO 20022 (camt.054)",
@@ -1183,10 +1185,12 @@
   "bankImportAccountPick": "Importar en esta cuenta",
   "bankImportAccountTitle": "¿De qué cuenta es este archivo?",
   "bankImportAction": "Importar un extracto",
-  "bankImportFailed": "No se ha podido importar el extracto. No se ha añadido nada.",
+  "bankImportFailed": "El archivo se ha leído, pero no se ha podido guardar el extracto. No se ha añadido nada. Importe de nuevo el mismo archivo: ningún movimiento se importa dos veces.",
   "bankImportNeedsAccount": "Añada primero la cuenta bancaria, en Ajustes › Datos maestros › Cuentas bancarias.",
+  "bankImportReadFailed": "El archivo se ha leído, pero no se han podido cargar las cuentas bancarias y las facturas abiertas de la empresa para compararlo. No se ha importado nada. Compruebe la conexión e importe el archivo de nuevo.",
   "bankImportRepeated": "Este archivo ya se había importado. No se ha añadido nada.",
   "bankImported": "Importado: {created, plural, one{1 entrada nueva} other{{created} entradas nuevas}}, {known, plural, one{1 ya conocida} other{{known} ya conocidas}}, {review} por revisar.",
+  "bankImportedOriginalLost": "{imported} El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.",
   "bankLineDuplicate": "Duplicado",
   "bankLineKindCard": "Pago con tarjeta",
   "bankLineKindCashWithdrawal": "Retirada de efectivo",
@@ -1209,8 +1213,16 @@
   "bankMatchNoInvoice": "No hay ninguna factura abierta en esta moneda.",
   "bankMatchPick": "La factura que liquida este pago",
   "bankMatchTitle": "Conciliar {amount}",
+  "bankNoticeMap": "Asignar sus movimientos",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
   "bankOutTitle": "El pago registrado como realizado",
+  "bankPageBack": "Volver a los extractos",
+  "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
+  "bankPageLoadHint": "Elija el archivo que genera su banco (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) o suéltelo en esta página. Verá lo que se ha leído antes de que se importe nada.",
+  "bankPageLoadTitle": "1 · Cargar el archivo",
+  "bankPageMapHint": "Una entrada de dinero liquida una factura. Una salida se concilia con un pago registrado como efectuado. No se escribe nada hasta que usted confirma.",
+  "bankPageMapTitle": "2 · Asignar los movimientos",
+  "bankPageStatements": "Extractos importados",
   "bankPreviewAccount": "Cuenta bancaria",
   "bankPreviewAccountAddNew": "Añadir {account} como cuenta nueva",
   "bankPreviewAccountFailed": "No se pudo guardar la cuenta bancaria. No se importó nada.",
@@ -1331,6 +1343,7 @@
   "bankRefusedEmpty": "El archivo no contiene ningún movimiento. No se ha importado nada.",
   "bankRefusedMalformed": "El archivo no puede leerse como {format}. No se ha importado nada.",
   "bankRefusedMissingAccount": "El archivo no indica ninguna cuenta. No se ha importado nada.",
+  "bankRefusedSeveralAccounts": "El archivo contiene varias cuentas. Exporte un archivo por cuenta en el banco. No se ha importado nada.",
   "bankRefusedTooLarge": "El archivo supera el tamaño que importa este servidor. No se ha importado nada.",
   "bankRefusedTooLong": "Una cuenta o un identificador bancario del archivo es más largo de lo que guarda un extracto. No se ha importado nada.",
   "bankRefusedTooManyLines": "{max, plural, one{El archivo tiene más de {max} movimiento. Divídalo por periodo en el banco. No se ha importado nada.} other{El archivo tiene más de {max} movimientos. Divídalo por periodo en el banco. No se ha importado nada.}}",
@@ -6328,6 +6341,133 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "dsfinvkAttach": "Adjuntar la exportación del proveedor de la TSE",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Adjuntado sin cambios: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Cierre primero todas las cajas: una sesión de caja de este periodo sigue abierta.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkExported": "Exportado en DSFinV-K {versions}: {files} archivos, huella {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkFrom": "Desde",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkIntro": "Los datos de caja de un periodo en el formato de la administración tributaria, cada registro en la versión DSFinV-K del día en que se registró. El envío le corresponde a usted.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkNotExported": "No se realizó la exportación.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Elija un periodo de un año como máximo que no termine antes de empezar.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegCertification": "Certificación de la TSE: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Copiar",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  },
+  "dsfinvkRegInUse": "hoy, aún en uso",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegTill": "Caja {name}: en uso desde {start} hasta {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): en uso desde {start} hasta {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegistration": "Hoja de comunicación",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "Lo que la empresa comunica a Hacienda por cada caja y cada TSE (§ 146a(4) AO). Comuníquelo usted mismo por ELSTER: no hay archivo que enviar, copie este resumen.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRepeated": "Los mismos bytes que una exportación anterior de este periodo.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkTitle": "Datos de caja para Hacienda (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkTo": "Hasta",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{Un registro de un día sin cierre diario.} other{{count} registros de días sin cierre diario.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dunningAutomatic": "Recordatorios automáticos",
   "dunningAutomaticHint": "Una vez al día, las facturas que superan su plazo de pago registrado pasan solas al siguiente nivel de recordatorio — por el importe aún pendiente, nunca mientras un pago está pendiente o la factura está en suspenso. Las facturas sin plazo registrado quedan en sus manos. Desactivado: usted envía cada recordatorio.",
   "dunningBetweenDays": "Días entre recordatorios",
@@ -8270,6 +8410,7 @@
   "exportValueNameW": "Oeste",
   "exportValueNameWorkspace": "Espacio de trabajo",
   "failedPartNotShown": "Esta parte no se ha podido mostrar. Vuelva atrás y ábrala de nuevo.",
+  "failureCauseUnknown": "{what} La aplicación no ha podido determinar la causa. Si vuelve a ocurrir, notifíquelo en {url} o escriba a {email}.",
   "favoriteKeptOnDeviceRefused": "Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.",
   "favoriteKeptOnDeviceUnreachable": "Guardado solo en este dispositivo: no se pudo contactar con su cuenta. Inténtelo de nuevo más tarde.",
   "featureAccessorySupplements": "Suplementos de accesorios",
@@ -14390,6 +14531,8 @@
   "linkedAccountsLink": "Vincular",
   "linkedAccountsLinkStarted": "Continúe en el navegador para terminar la vinculación.",
   "linkedAccountsLinked": "Vinculada",
+  "linkedAccountsSectionAvailable": "Vincular otro inicio de sesión",
+  "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
   "linkedAccountsTitle": "Cuentas vinculadas",
   "linkedAccountsUnlink": "Desvincular",
   "listCoversSeats": "{count, plural, one{1 puesto} other{{count} puestos}}",
@@ -18038,6 +18181,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Sus espacios de trabajo",
+  "profilesSectionPlatform": "Plataforma",
   "profilesSiteLine": "Sede: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -28605,6 +28750,10 @@
   "tillDrawerExpected": "Efectivo esperado: {amount}",
   "tillDrawerExpectedHidden": "El efectivo esperado se muestra después de contar el cajón.",
   "tillDrawerFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
+  "tillDrawerFiscalExport": "Exportación fiscal",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
+  },
   "tillDrawerFloat": "Fondo del cajón",
   "tillDrawerFloatHelp": "El efectivo con el que empieza el cajón, contado ahora.",
   "tillDrawerJournal": "Diario de caja",

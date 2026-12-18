@@ -93,7 +93,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bank-preview-import')));
     await tester.pumpAndSettle();
     expect(
-      find.text('Imported: 3 new entries, 0 already known, 0 to review.'),
+      // #5136 -- what an import came to is said of its file
+      find.text('notification.xml: Imported: 3 new entries, 0 already known, 0 to review.'),
       findsOneWidget,
     );
     expect(await bank.fetchStatements('ws-1'), hasLength(1));
@@ -118,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'The file is larger than this server imports. Nothing was imported.',
+        'notification.xml: The file is larger than this server imports. Nothing was imported.',
       ),
       findsOneWidget,
     );

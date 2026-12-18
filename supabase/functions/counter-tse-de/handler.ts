@@ -4,7 +4,8 @@
 //
 //   POST { workspace_id, receipt_id, revision, tenders }   + the cashier's bearer
 //   POST { workspace_id, correction: { request_id, original_id, body } }   (#4611: a correction, signed like a sale)
-//   POST { workspace_id, transfer: { request_id, call } }   (#4614: a refund, or cash paid in or out)
+//   POST { workspace_id, transfer: { request_id, call } }   (#4614: a refund, or cash paid in or out; #5016: a till
+//                                                          payment of an invoice)
 //   POST { workspace_id, lifecycle: { receipt_id, action } }   (#4931: sync, cancel or emptied -- lifecycle.ts)
 //   POST { workspace_id, sweep: {} }   (#4931: the transactions marked for their cancellation, closed at the TSE)
 //
@@ -42,6 +43,8 @@ export type { AsCashier, Deps, Rpc } from "./steps.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIFECYCLE_ACTIONS = ["sync", "cancel", "emptied"];
+/** #4614 a refund, cash paid in or out; #5016 a till payment of an invoice (a receivable settled, no VAT split). */
+const TRANSFER_KINDS = ["refund", "paid_in", "paid_out", "invoice_payment"];
 
 type Body = {
   workspace_id?: unknown;
@@ -63,7 +66,7 @@ function transferCall(ws: string, t: unknown): { fn: string; args: Record<string
   if (typeof t !== "object" || t === null) return null;
   const { request_id, call } = t as Record<string, unknown>;
   if (typeof request_id !== "string" || !UUID.test(request_id) || typeof call !== "object" || call === null ||
-      Array.isArray(call) || !["refund", "paid_in", "paid_out"].includes((call as Record<string, unknown>).kind as string)) {
+      Array.isArray(call) || !TRANSFER_KINDS.includes((call as Record<string, unknown>).kind as string)) {
     return null;
   }
   return { fn: "counter_tse_transfer_begin_v1", args: { p_workspace_id: ws, p_request_id: request_id, p_call: call } };
