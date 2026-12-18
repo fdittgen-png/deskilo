@@ -18,6 +18,10 @@ begin
   if v_done.id is null then
     return null;
   end if;
+  -- the sender first: another person learns nothing of the request, not even whether it differs
+  if auth.uid() is not null and v_done.created_by_user is distinct from auth.uid() then
+    perform public.refuse('DKG31', '{"reason": "request_owner"}'::jsonb, 'this request id was sent by someone else');
+  end if;
   if v_done.operation <> p_operation or v_done.digest <> p_digest then
     raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
   end if;

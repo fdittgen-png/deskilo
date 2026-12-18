@@ -34965,6 +34965,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalRequestOfAnother =>
+      'This request was sent by someone else. Nothing was changed; start it again yourself.';
+
+  @override
   String get refusalRetentionHold =>
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
 

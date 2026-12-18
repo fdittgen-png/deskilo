@@ -35370,6 +35370,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalRequestOfAnother =>
+      'Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.';
+
+  @override
   String get refusalRetentionHold =>
       'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
 

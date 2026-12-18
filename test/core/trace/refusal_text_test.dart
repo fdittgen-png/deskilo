@@ -175,6 +175,16 @@ void main() {
       expect(knownRefusalOf(_pg('invoice is voided')), isNull);
     });
 
+    test('a request id sent again by someone else has words of its own, and leaves an act unconfirmed (#4456)', () {
+      final other = _pg('this request id was sent by someone else', code: DkCode.dkg31);
+      expect(knownRefusalOf(other), KnownRefusal.requestOfAnother);
+      expect(knownRefusalText(englishL10n, other), contains('sent by someone else'));
+      expect(requestHeldElsewhere(other), isTrue);
+      expect(requestHeldElsewhere(_pg('this request id was already used for a different request', code: DkCode.dkg30)), isTrue);
+      expect(requestHeldElsewhere(_pg('moved', code: DkCode.dkl10)), isFalse);
+      expect(requestHeldElsewhere(StateError('boom')), isFalse);
+    });
+
     test('anything else is not a known refusal', () {
       expect(knownRefusalOf(_pg('duplicate key value')), isNull);
       expect(knownRefusalOf(StateError('boom')), isNull);

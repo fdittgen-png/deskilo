@@ -35264,6 +35264,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalRequestOfAnother =>
+      'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
+
+  @override
   String get refusalRetentionHold =>
       'Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.';
 

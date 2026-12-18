@@ -19618,6 +19618,7 @@
   },
   "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
   "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",
+  "refusalRequestOfAnother": "Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.",
   "refusalRetentionHold": "Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
