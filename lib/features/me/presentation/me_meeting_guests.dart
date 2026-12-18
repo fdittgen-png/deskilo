@@ -38,7 +38,9 @@ class MeMeetingGuests extends ConsumerWidget {
             for (final g in guests)
               InputChip(
                 key: ValueKey('me-meeting-guest-${g.id}'),
-                label: Text(g.name),
+                // #5223 -- two guests of one name keep what tells them apart on their chips
+                label: Text(meMeetingPersonLabel(g, among: guests)),
+                tooltip: g.spaces.isEmpty ? null : g.spaces.join(', '),
                 onDeleted: () => onChanged([for (final o in guests) if (o.id != g.id) o]),
               ),
           ],
@@ -107,7 +109,8 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
               autofocus: true,
               onChanged: (_) {
                 _wait.run(() {
-                  if (mounted) setState(() => _people = _read());
+                  // #5223 -- a block, not an arrow: the arrow returned the read's future to setState, refused
+                  if (mounted) setState(() { _people = _read(); });
                 });
               },
             ),
@@ -117,7 +120,7 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
                 future: _people,
                 builder: (context, read) {
                   if (read.error case final error?) {
-                    return ReadFailureBanner(error: error, onRetry: () => setState(() => _people = _read()));
+                    return ReadFailureBanner(error: error, onRetry: () => setState(() { _people = _read(); }));
                   }
                   final people = [for (final p in read.data ?? const <MeMeetingPerson>[]) if (!widget.chosen.contains(p.id)) p];
                   if (read.connectionState != ConnectionState.done) return const LinearProgressIndicator();
@@ -129,6 +132,8 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
                         ListTile(
                           key: ValueKey('me-meeting-invite-${p.id}'),
                           title: Text(p.name),
+                          // #5223 -- the businesses shared with them: two namesakes are told apart, seen and read out
+                          subtitle: p.spaces.isEmpty ? null : Text(p.spaces.join(', ')),
                           onTap: () => Navigator.of(context).pop(p),
                         ),
                     ],
@@ -148,4 +153,11 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
       ],
     );
   }
+}
+
+/// #5223 -- a guest's name, with the first business shared with them when another of [among] bears the same name.
+@visibleForTesting
+String meMeetingPersonLabel(MeMeetingPerson person, {required List<MeMeetingPerson> among}) {
+  final namesake = among.any((o) => o.id != person.id && o.name == person.name);
+  return namesake && person.spaces.isNotEmpty ? '${person.name} · ${person.spaces.first}' : person.name;
 }

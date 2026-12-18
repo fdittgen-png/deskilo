@@ -14986,6 +14986,7 @@
   "meCalendarNewOn": "Nuova riunione il {day}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
+  "meCalendarSiteTime": "{times} a {place}",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {

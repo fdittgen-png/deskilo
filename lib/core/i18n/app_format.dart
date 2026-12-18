@@ -7,6 +7,7 @@ import '../format/amount_input.dart';
 import '../format/cents.dart';
 import '../format/decimal_input.dart';
 import '../settings/setting_defaults.g.dart';
+import '../time/personal_day.dart';
 import '../time/workspace_time.dart';
 import 'format_prefs.dart';
 import 'money_format.dart';
@@ -273,7 +274,7 @@ class AppFormat {
   /// device's with a zone label wherever the two differ.
   DateTime _wall(DateTime instant) => switch (timeZoneMode) {
         TimeZoneMode.workspace => WorkspaceTime.wall(instant),
-        TimeZoneMode.device => instant.toLocal(),
+        TimeZoneMode.device => deviceWall(instant), // #5224 -- a TZDateTime too
       };
 
   /// `28 Aug 2026` / `28 août 2026` / `28.08.2026`.
@@ -337,7 +338,7 @@ class AppFormat {
   /// the two clocks agree, `CET` / `UTC+1` otherwise.
   String zoneSuffix(DateTime instant) {
     if (timeZoneMode == TimeZoneMode.workspace) return '';
-    final device = instant.toLocal();
+    final device = deviceWall(instant);
     final workspace = WorkspaceTime.wall(instant);
     if (device.hour == workspace.hour && device.minute == workspace.minute) {
       return '';

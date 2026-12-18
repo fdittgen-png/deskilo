@@ -26038,6 +26038,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarOpenReceived => 'Wie erhalten öffnen';
 
   @override
+  String meCalendarSiteTime(String times, String place) {
+    return '$times Ortszeit $place';
+  }
+
+  @override
   String get meCalendarSubscribe => 'Aus einem anderen Kalender abonnieren';
 
   @override

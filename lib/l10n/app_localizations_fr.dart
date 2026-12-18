@@ -26084,6 +26084,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarOpenReceived => 'Ouvrir tel que reçu';
 
   @override
+  String meCalendarSiteTime(String times, String place) {
+    return '$times à $place';
+  }
+
+  @override
   String get meCalendarSubscribe => 'S\'abonner depuis un autre agenda';
 
   @override

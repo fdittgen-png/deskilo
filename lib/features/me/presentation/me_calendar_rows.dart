@@ -3,18 +3,20 @@
 // #4735 M1, #4921 -- the phone calendar's rows and its business chips: a date as a Me card in its business's hue, and
 // the businesses as chips in those hues.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../domain/me_calendar.dart';
+import '../providers/me_calendar_providers.dart';
 import 'kit/me_source_chip.dart';
 import 'kit/me_tokens.dart';
 import 'me_calendar_style.dart';
 
 /// One date: its kind in its business's colour, what it is, when and where, and for a document received its number
 /// and amount.
-class MeCalendarRow extends StatelessWidget {
+class MeCalendarRow extends ConsumerWidget {
   const MeCalendarRow({super.key, required this.item, required this.color, required this.onOpen});
 
   final MeCalendarItem item;
@@ -22,10 +24,12 @@ class MeCalendarRow extends StatelessWidget {
   final ValueChanged<MeCalendarItem> onOpen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
     final kind = meCalendarKindLabel(l10n, item.kind);
+    // #5224 -- a business on another clock: its time there too, seen and read out
+    final site = meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider));
     final amount = item.amountMinor;
     final number = item.number;
     final money = amount == null ? null : format.moneyNamed(item.currency ?? '').formatMinor(amount);
@@ -40,11 +44,18 @@ class MeCalendarRow extends StatelessWidget {
         foregroundColor: color,
         child: Icon(meDateIcon(item.kind)),
       ),
-      title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: Text(
+        item.title.isEmpty ? kind : item.title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        // #5224 -- read out whole: day, hours, what, where, and its own clock's time
+        semanticsLabel: meCalendarSpokenLabel(l10n, format, item, site),
+      ),
       // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
       subtitle: Text(
         [
           [format.time(item.at), if (item.business.isNotEmpty) item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
+          ?site,
           if (money != null && number != null) l10n.meCalendarInvoiceLine(number, money),
         ].join('\n'),
       ),

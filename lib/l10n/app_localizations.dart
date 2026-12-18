@@ -40935,6 +40935,12 @@ abstract class AppLocalizations {
   /// **'Open as received'**
   String get meCalendarOpenReceived;
 
+  /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
+  ///
+  /// In en, this message translates to:
+  /// **'{times} in {place}'**
+  String meCalendarSiteTime(String times, String place);
+
   /// #4735 M2 the person's calendar: open the subscription address sheet
   ///
   /// In en, this message translates to:
