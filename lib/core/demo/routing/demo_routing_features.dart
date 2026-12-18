@@ -34,7 +34,7 @@ export 'package:deskilo/features/workspace/domain/member.dart';
 export 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 export 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 export 'package:deskilo/features/workspace/providers/settings_providers.dart'
-    show activeSettingsFromWorkspace, currentSettingsProvider;
+    show activeSettingsFromWorkspace, currentSettingsProvider, settingsSourceProvider;
 export 'package:deskilo/features/workspace/providers/workspace_fields_providers.dart';
 export 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 export 'package:deskilo/features/workspace/providers/workspace_roles_providers.dart';

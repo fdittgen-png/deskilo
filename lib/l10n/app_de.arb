@@ -5556,6 +5556,7 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Die Demo wird geöffnet …",
   "demoEntrySignIn": "Anmelden",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -10044,7 +10045,7 @@
   "gettingStartedMembershipUnknown": "Ihre Mitgliedschaft konnte gerade nicht geladen werden. Die Hilfe erklärt, wie dieser Workspace funktioniert.",
   "gettingStartedNoSpaces": "Hier kann noch nichts gebucht werden. Ihre Mitgliedschaft zeigt, was Ihr Zugang umfasst.",
   "gettingStartedNotNow": "Jetzt nicht",
-  "gettingStartedReadyToBook": "Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz auf dem Plan — gebucht wird erst, wenn Sie bestätigen.",
+  "gettingStartedReadyToBook": "Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz — gebucht wird erst, wenn Sie bestätigen.",
   "gettingStartedReopen": "Erste Schritte",
   "gettingStartedSemantics": "Erste Schritte: ein vorgeschlagener nächster Schritt",
   "gettingStartedSetupIncomplete": "Bevor hier jemand buchen kann: {step}.",
@@ -10226,25 +10227,34 @@
   "guestPassAdd": "Pass hinzufügen",
   "guestPassChoose": "Pass",
   "guestPassDays": "Tage",
+  "guestPassDaysLess": "Einen Tag weniger",
+  "guestPassDaysMore": "Einen Tag mehr",
   "guestPassEdit": "Pass bearbeiten",
   "guestPassFilterUncorrected": "Widerrufen, Rechnung nicht korrigiert",
   "guestPassFrom": "Von",
   "guestPassHolder": "Gast",
   "guestPassInvoiceCorrected": "Rechnung {number} korrigiert",
   "guestPassInvoiceNotCorrected": "Rechnung {number} noch nicht korrigiert",
+  "guestPassMethod": "Zahlungsart",
   "guestPassName": "Name",
   "guestPassNameRequired": "Geben Sie einen Namen ein.",
   "guestPassOpenInvoice": "Rechnung öffnen",
   "guestPassPaid": "Am Empfang bezahlt",
+  "guestPassPaymentOpen": "Es wird keine Zahlung erfasst: Die Rechnung bleibt offen.",
+  "guestPassPaymentRecorded": "Die Zahlung wird mit dem Verkauf erfasst.",
   "guestPassPerDay": "{price} pro Tag",
   "guestPassPerHour": "{price} pro Stunde",
   "guestPassPrice": "Preis pro Einheit",
   "guestPassPriceInvalid": "Geben Sie einen Preis ein.",
+  "guestPassProblemBeforeToday": "Der Pass beginnt vor heute. Wählen Sie einen anderen ersten Tag.",
   "guestPassProblemDays": "Ein Pass dauert 1 bis 31 Tage.",
   "guestPassProblemEndBeforeStart": "Das Ende liegt vor dem Beginn.",
+  "guestPassProblemHorizon": "Buchungen sind bis {last} möglich: Der Pass muss bis dahin enden.",
   "guestPassProblemHourlyOneDay": "Ein Stundenpass gilt für einen Tag.",
   "guestPassProblemNoOffer": "Wählen Sie einen Pass.",
   "guestPassProblemNoSeat": "Wählen Sie einen Platz.",
+  "guestPassProblemOfferUnavailable": "Dieser Pass wird nicht mehr verkauft. Wählen Sie einen anderen Pass.",
+  "guestPassProblemSeatUnavailable": "Dieser Platz kann nicht mehr gebucht werden. Wählen Sie einen anderen Platz.",
   "guestPassRevokeCancelled": "{count, plural, =0{Keine Buchung storniert} one{{count} Buchung storniert} other{{count} Buchungen storniert}}",
   "guestPassRevokeConfirmBody": "Ihre noch nicht begonnenen Buchungen werden storniert; bereits begonnene Tage bleiben. Es fließt kein Geld: Korrigieren Sie die Rechnung auf ihrer Seite, per Gutschrift oder Storno.",
   "guestPassRevokeConfirmTitle": "{count, plural, one{{count} Pass widerrufen?} other{Diese {count} Pässe widerrufen?}}",
@@ -10262,8 +10272,10 @@
   "guestPassSell": "Pass verkaufen",
   "guestPassSold": "Pass verkauft: {total}, in Rechnung gestellt an {name}.",
   "guestPassState": "Status",
+  "guestPassSummary": "{days, plural, one{{days} Tag: am {first}, {from}–{to} ({zone})} other{{days} Tage: {first} bis {last}, täglich {from}–{to} ({zone})}}",
   "guestPassTo": "Bis",
   "guestPassTotal": "{units} × {price} = {total}",
+  "guestPassUnavailable": "{name} (nicht verfügbar)",
   "guestPassUnitDay": "Pro Tag",
   "guestPassUnitHour": "Pro Stunde",
   "guestPassUsed": "Genutzt",
@@ -11312,6 +11324,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Die Preise enthalten die MwSt.",
+  "invoiceDetailTotalGross": "Rechnungsbetrag inkl. MwSt.",
+  "invoiceDetailVatIncluded": "darin MwSt. {rate}",
   "invoiceDetailedToggle": "Detaillierten Anhang aufnehmen (Check-ins, Services, Zahlungen)",
   "invoiceDownload": "PDF herunterladen",
   "invoiceEInvoiceAction": "E-Rechnung (XML)",
@@ -13897,9 +13912,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "Diese Rechnung kann nicht mehr zugeordnet werden: Wählen Sie eine andere.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Zugeordnet",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "Von {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "Dieser Monat erwartet noch {remaining}. Wählen Sie die Rechnung des Vermieters, die ihn deckt.",
   "@leaseMatchHint": {
@@ -13922,6 +13950,10 @@
   "leaseMatchLine": "Zeile der Rechnung",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Wählen Sie die Rechnungszeile, die diesen Monat bezahlt.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Rechnung {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -15129,6 +15161,7 @@
   "meCalendarNewOn": "Neuer Termin am {day}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarSiteTime": "{times} Ortszeit {place}",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",
   "@meCalendarTitle": {
@@ -15137,6 +15170,7 @@
   "meCalendarUndo": "Rückgängig",
   "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
   "meCommandNewMessage": "Neue Nachricht",
+  "meCommandNoSuchDay": "„{text}“ ist kein Kalendertag: Prüfen Sie Tag und Monat",
   "meCommandNone": "Nichts passt zu „{query}“",
   "meCommandOpenDay": "Der Kalender am {date}",
   "meCommitmentBooked": "Gebucht",
@@ -17482,6 +17516,7 @@
     "description": "Booking sheet: grid duration slider label (#574)"
   },
   "planEndBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+  "planFreeStretch": "Frei {from}–{to}",
   "planFromLabel": "Von",
   "planFromTermTime": "{term} {time}",
   "planFullDayChip": "Ganzer Tag",
@@ -17508,6 +17543,7 @@
   "planRepeatLabel": "Wiederholen",
   "planReservationsEmpty": "Keine Reservierungen für diesen Tag.",
   "planReserveButton": "Reservieren",
+  "planReserveFreeStretch": "Die freie Zeit reservieren, {from}–{to}",
   "planReservedBy": "Reserviert von {name}",
   "planSeatBlocked": "Dieser Platz ist wegen Wartung gesperrt.",
   "planSendForConfirmation": "Zur Bestätigung senden",
@@ -21070,6 +21106,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "An die Breite anpassen",
+  "reportPreviewOfInvoice": "Schnellvorschau — {number}, {period}",
+  "reportPreviewOfPeriod": "Schnellvorschau — {period}",
   "reportPreviewSimulated": "Schnellvorschau — Beispieldaten",
   "reportPreviewTitle": "Schnellvorschau — Ihre neueste Rechnung",
   "reportPreviewZoomIn": "Vergrößern",
@@ -22043,24 +22081,73 @@
   "scheduleEveryDays": "{count, plural, one{jeden Tag} other{alle {count} Tage}}",
   "scheduleEveryLabel": "Alle",
   "scheduleEveryMonths": "{count, plural, one{jeden Monat} other{alle {count} Monate}}",
+  "scheduleEveryProblem": "Eine ganze Zahl von 1 bis {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{jede Woche} other{alle {count} Wochen}}",
   "scheduleMissingFields": "Name und Betrag sind nötig.",
   "scheduleMonthly": "monatlich",
   "scheduleNew": "Wiederkehrende Ausgabe planen",
+  "scheduleNextDates": "Nächste Fälligkeiten: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "nächste: {date}",
   "scheduleNoEnd": "Kein Enddatum",
   "scheduleNoSupplier": "Kein Lieferant",
   "schedulePaysSupplier": "zahlt an {supplier}",
   "schedulePending": "Geplant — wartet auf die Bestätigung der Validierer.",
+  "scheduleRunsUntilEnded": "Wiederholt sich, bis sie beendet wird",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  },
   "scheduleStartsOn": "Erste Fälligkeit",
   "scheduleStatusActive": "Aktiv",
   "scheduleStatusEnded": "Beendet",
   "scheduleStatusPending": "Wartet auf Validierung",
   "scheduleStatusRejected": "Abgelehnt",
+  "scheduleStopsAfter": "{count, plural, one{Endet nach {count} Mal} other{Endet nach {count} Malen}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Letzte Fälligkeit spätestens am {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Planen",
   "scheduleSupplierLabel": "Bezahlter Lieferant (optional)",
   "scheduleTimes": "{count, plural, one{1 Mal} other{{count} Mal}}",
   "scheduleTimesLabel": "Wiederholungen (leer = bis zum Enddatum)",
+  "scheduleTimesProblem": "Eine ganze Zahl von 1 bis {max} oder leer, um bis zum Enddatum zu wiederholen.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleTitleLabel": "Was (z. B. Internet)",
   "scheduleUnitDays": "Tage",
   "scheduleUnitLabel": "Einheit",
@@ -22150,9 +22237,14 @@
     }
   },
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
+  "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
+  "seriesPreviewCount": "{count, plural, =0{Kein Termin wird gebucht} one{1 Termin wird gebucht} other{{count} Termine werden gebucht}}",
   "seriesPreviewFailing": "Diese Termine können nicht gebucht werden:",
+  "seriesPreviewLoading": "Es wird geprüft, welche Termine gebucht werden können…",
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{kein halber Tag mehr in Ihrem Kontingent} one{1 halber Tag übrig in Ihrem Kontingent} other{{count} halbe Tage übrig in Ihrem Kontingent}}",
   "seriesPreviewNone": "Keiner dieser Termine kann gebucht werden.",
+  "seriesPreviewUnavailable": "Die Termine konnten gerade nicht geprüft werden. Sie werden beim Reservieren erneut geprüft.",
   "seriesSkippedTitle": "Übersprungen (bereits belegt):",
   "serverChoiceExistingTitle": "Ein bestehender Server",
   "serverChoiceIntro": "Diese Version von DesKilo kommt ohne Server. Wählen Sie, wo Ihre Spaces liegen. Sie können das später unter Einstellungen → Erweitert → Server ändern.",
@@ -22928,6 +23020,8 @@
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
+  "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
+  "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
   "settingChoiceStockRepeatedScanAddOne": "Eins mehr hinzufügen",
   "settingChoiceStockRepeatedScanAskQuantity": "Die Menge erfragen",
   "settingCouldNotSave": "Die Einstellung konnte nicht gespeichert werden",
@@ -22950,6 +23044,7 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditOf": "{setting} ändern",
   "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -23363,6 +23458,7 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
+  "settingHistoryOf": "Verlauf von {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Zugesagt auf F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Zugesagt auf Google Play",
   "settingLabelAppsPromisesIos": "Zugesagt im App Store",
@@ -25282,9 +25378,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
-  "statementDeskBalanceCredit": "Guthaben: dieser Betrag steht Ihnen zu",
-  "statementDeskBalanceOwed": "Geschuldet: Sie schulden diesen Betrag",
-  "statementDeskBalanceSettled": "Ausgeglichen: nichts ist offen",
+  "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",
+  "statementDeskAccountInFavour": "Dieser Betrag steht Ihnen zu",
+  "statementDeskAccountOwes": "{count, plural, one{Sie schulden noch diesen Betrag: {count} offene Rechnung} other{Sie schulden noch diesen Betrag: {count} offene Rechnungen}}",
+  "statementDeskAccountSettled": "Nichts ist offen",
+  "statementDeskAccountTitle": "Über alle Monate",
+  "statementDeskAccountUnknown": "Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen",
+  "statementDeskBalanceCredit": "Dieser Monat: dieser Betrag steht Ihnen zu",
+  "statementDeskBalanceOwed": "Dieser Monat: Sie schulden diesen Betrag",
+  "statementDeskBalanceSettled": "Dieser Monat: nichts ist offen",
   "statementDeskColLine": "Posten",
   "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung.",
   "statementDeskUsed": "{used} von {allowance, plural, one{1 Halbtag} other{{allowance} Halbtagen}}",
@@ -27292,6 +27394,8 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Bankverbindung entfernen",
+  "suppliersBankClearPreview": "Beim Speichern wird eine neue Revision ohne Bankkonto erfasst: Zahlungen an diesen Lieferanten haben dann kein Konto, bis neue Daten erfasst werden. Frühere Revisionen bleiben im Verlauf.",
   "suppliersBankCleared": "gelöscht",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -27300,6 +27404,7 @@
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankHistoryUnavailable": "Der Bankverlauf konnte nicht gelesen werden. Ihre Eingaben bleiben erhalten; versuchen Sie es erneut.",
   "suppliersBankHolder": "Kontoinhaber",
   "@suppliersBankHolder": {
     "description": "#2567 suppliers"
@@ -27308,6 +27413,7 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Geben Sie die IBAN ein. Um die Bankverbindung zu entfernen, schalten Sie „Bankverbindung entfernen“ ein.",
   "suppliersBankInvalid": "ungültig",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -27316,6 +27422,7 @@
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankRefused": "Die Bankverbindung wurde nicht gespeichert. Ihre Eingaben bleiben erhalten: Prüfen Sie die Verbindung und ob Sie Lieferanten verwalten dürfen, und speichern Sie erneut.",
   "suppliersBankRevision": "Revision {revision}: {outcome}",
   "@suppliersBankRevision": {
     "description": "#2567 suppliers",
@@ -28671,6 +28778,7 @@
   "tillDayToday": "Abzuschließender Tag: {date}",
   "tillDeclarationNone": "keine Pflicht zu einer Fiskalkasse",
   "tillDeclarationRegister": "eine Fiskalkasse ist vorgeschrieben",
+  "tillDeclarationUnknown": "eine Erklärung, die diese App nicht kennt ({value}): Dafür wird nichts behauptet",
   "tillDepositLine": "Pfand",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -29509,16 +29617,20 @@
   "tillQuantityRefused": "Geben Sie eine Menge über null mit höchstens sechs Dezimalstellen ein.",
   "tillQuantityTitle": "Verkaufte Menge",
   "tillReadinessAdapterMissing": "Das Register erlaubt es, aber noch trägt nichts in der App es.",
+  "tillReadinessBlocked": "Nicht bereit: Die Kasse verkauft erst, wenn die Prüfungen unten erfüllt sind.",
   "tillReadinessCase": "Land {country}, erklärter Fall: {declaration}",
   "tillReadinessConfirmed": "Von einer Steuerberatung bestätigt.",
   "tillReadinessEvidence": "Nachweis: {evidence}",
+  "tillReadinessEvidenceTitle": "Rechtsgrundlage und Nachweis",
   "tillReadinessNotCertified": "Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Ein Verkauf braucht eine Verbindung: Die Kasse verkauft nicht offline, und ein Verkauf, dessen Antwort verloren ging, wartet auf seine Bestätigung.",
   "tillReadinessOpen": "Kassenbereitschaft und Einstellungen",
+  "tillReadinessSells": "Bereit: Die Kasse darf verkaufen.",
   "tillReadinessSettings": "Kasseneinstellungen",
+  "tillReadinessSettingsScope": "Diese Einstellungen gelten für den ganzen Betrieb: jede Kasse und jeden Standort.",
   "tillReadinessSpecification": "Grundlage: {specification} ({version}), gültig seit {date}",
   "tillReadinessSupported": "Unterstützt",
   "tillReadinessTitle": "Kassenbereitschaft",
@@ -29984,6 +30096,7 @@
   "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxBookingFor": "Buchung für",
+  "uxBookingModeDropsRepeat": "Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen.",
   "uxBookingModesHelp": "Reservieren behält den gewählten Zeitraum. Jetzt einchecken wechselt zum aktuellen Zeitraum und meldet Sie als anwesend.",
   "uxBookingResourceUnavailable": "Ressource nicht verfügbar",
   "uxDeviceTime": "Ihre Ortszeit",

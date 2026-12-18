@@ -111,21 +111,31 @@ class MessageReserverButton extends ConsumerWidget {
   }
 }
 
+/// A space held by someone else: the sheet's title and line, the booking
+/// that holds it, its holder's name and the space's name.
+typedef BlockedSpace = ({
+  String title,
+  String infoLine,
+  Reservation blocking,
+  String name,
+  String spaceName,
+});
+
 /// Regular-member sheet on a seat/space held by someone else (Plan tab,
-/// #622): who holds it and until when — plus the message affordance.
-/// The caller gates on [canMessageReserver]; without it the old
-/// info-snack stays.
-Future<void> showBlockedSpaceSheet(
+/// #622): who holds it and until when — plus the message affordance where
+/// [offerMessage] (the caller gates on [canMessageReserver]) and, #5231, the
+/// free part of the window where [freeLabel] names it. True when the member
+/// chose that free part; the caller then opens its booking sheet.
+Future<bool> showBlockedSpaceSheet(
   BuildContext context,
-  WidgetRef ref, {
-  required String title,
-  required String infoLine,
-  required Reservation blocking,
-  required String name,
-  required String spaceName,
+  WidgetRef ref,
+  BlockedSpace space, {
+  bool offerMessage = true,
+  String? freeLabel,
 }) async {
+  final (:title, :infoLine, :blocking, :name, :spaceName) = space;
   final l10n = context.l10n;
-  final message = await showAppSheet<bool>(
+  final pick = await showAppSheet<_BlockedPick>(
     context: context,
     builder: (sheetContext) => SafeArea(
       child: Column(
@@ -135,18 +145,27 @@ Future<void> showBlockedSpaceSheet(
             title: Text(title.isEmpty ? infoLine : title),
             subtitle: title.isEmpty ? null : Text(infoLine),
           ),
-          ListTile(
-            key: const ValueKey('blocked-message-reserver'),
-            leading: const Icon(Icons.chat_outlined),
-            title: Text(l10n.spaceMessageReserver(name)),
-            onTap: () => Navigator.of(sheetContext).pop(true),
-          ),
+          if (freeLabel != null)
+            ListTile(
+              key: const ValueKey('blocked-reserve-free'),
+              leading: const Icon(Icons.event_available_outlined),
+              title: Text(freeLabel),
+              onTap: () => Navigator.of(sheetContext).pop(_BlockedPick.free),
+            ),
+          if (offerMessage)
+            ListTile(
+              key: const ValueKey('blocked-message-reserver'),
+              leading: const Icon(Icons.chat_outlined),
+              title: Text(l10n.spaceMessageReserver(name)),
+              onTap: () => Navigator.of(sheetContext).pop(_BlockedPick.message),
+            ),
           const SizedBox(height: AppSpacing.sm),
         ],
       ),
     ),
   );
-  if (message != true || !context.mounted) return;
+  if (pick == _BlockedPick.free) return true;
+  if (pick != _BlockedPick.message || !context.mounted) return false;
   await messageReserver(
     context,
     ref,
@@ -154,4 +173,7 @@ Future<void> showBlockedSpaceSheet(
     name: name,
     spaceName: spaceName,
   );
+  return false;
 }
+
+enum _BlockedPick { free, message }

@@ -24,5 +24,12 @@
   "tillReceiptIssuedUnder": "Emitido según: {specification} ({version})",
   "tillReceiptDisagrees": "Los importes de este ticket no concuerdan entre sí. Se muestra tal como se fijó; avise a su administración.",
   "tillReceiptUnreadable": "Este ticket lo escribió una versión más reciente de DesKilo: actualice la aplicación para leerlo.",
-  "tillReceiptAgeChecked": "Edad {age}+ comprobada"
+  "tillReceiptAgeChecked": "Edad {age}+ comprobada",
+  "tillDeclarationUnknown": "una declaración que esta aplicación no conoce ({value}): no se afirma nada para ella",
+  "tillReadinessSells": "Lista: la caja puede vender.",
+  "tillReadinessBlocked": "No lista: la caja no vende hasta que se cumplan las comprobaciones de abajo.",
+  "tillReadinessEvidenceTitle": "Base legal y prueba",
+  "tillReadinessSettingsScope": "Estos ajustes valen para todo el negocio: cada caja y cada sede.",
+  "settingChoiceCounterFiscalObligationNone": "Ninguna obligación de caja fiscal",
+  "settingChoiceCounterFiscalObligationRegister": "Caja fiscal obligatoria"
 }

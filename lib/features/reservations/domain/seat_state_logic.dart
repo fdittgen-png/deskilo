@@ -8,6 +8,7 @@ import '../../../core/theme/seat_legend_profile.dart';
 import '../../../core/theme/seat_state_colors.dart';
 import '../../plan/domain/floor_plan.dart';
 import '../../plan/domain/seat.dart';
+import 'booking_gate.dart';
 import 'reservation.dart';
 
 export '../../../core/theme/seat_state_colors.dart'
@@ -375,3 +376,61 @@ Reservation? reservationCovering({
         from: from,
         to: to,
       );
+
+/// #5231 — a seat judged across a browsed window `[from, to)`.
+typedef SeatInWindow = ({
+  FloorPlan plan,
+  Seat seat,
+  List<Reservation> reservations,
+  DateTime from,
+  DateTime to,
+});
+
+/// The free stretches of the window on the seat, in time order: the gaps
+/// between every active booking covering it, read from the same taken
+/// segments the plan divides the seat symbol with.
+List<({DateTime start, DateTime end})> _freeStretches(SeatInWindow at) {
+  final (:plan, :seat, :reservations, :from, :to) = at;
+  if (!from.isBefore(to)) return const [];
+  final taken = seatDaySegments(plan: plan, seat: seat,
+      reservations: reservations, myMemberId: null, dayStart: from, dayEnd: to);
+  final free = <({DateTime start, DateTime end})>[];
+  var cursor = from;
+  for (final segment in taken) {
+    if (segment.start.isAfter(cursor)) {
+      free.add((start: cursor, end: segment.start));
+    }
+    if (segment.end.isAfter(cursor)) cursor = segment.end;
+  }
+  if (cursor.isBefore(to)) free.add((start: cursor, end: to));
+  return free;
+}
+
+/// #5231 — the part of a partly taken window still to reserve: the first
+/// free stretch that [gate] would book (null gate: the server judges). Null
+/// when the seat is free for the whole window (nothing partial to offer) or
+/// taken for all of it. Under a day-based grid [slots] are the only windows
+/// the sheet can book (the morning, the afternoon): the answer is then the
+/// first of them lying wholly inside a free stretch.
+({DateTime start, DateTime end})? firstBookableStretch(
+  SeatInWindow at, {
+  BookingGate? gate,
+  List<({DateTime start, DateTime end})>? slots,
+}) {
+  final stretches = _freeStretches(at);
+  if (stretches.any((s) => s.start == at.from && s.end == at.to)) return null;
+  final candidates = slots == null
+      ? stretches
+      : [
+          for (final w in slots)
+            if (stretches.any(
+                (s) => !w.start.isBefore(s.start) && !w.end.isAfter(s.end)))
+              w,
+        ];
+  for (final w in candidates) {
+    final refusal = gate?.refusalFor(
+        start: w.start, end: w.end, walkUp: false, seat: at.seat);
+    if (refusal == null && !at.seat.isBlockedAt(w.start)) return w;
+  }
+  return null;
+}

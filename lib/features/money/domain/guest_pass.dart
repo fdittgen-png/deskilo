@@ -94,20 +94,74 @@ class GuestPassDraft {
   DateTime get startsAt =>
       DateTime(day.year, day.month, day.day, 0, startMinutes);
   DateTime get endsAt => DateTime(day.year, day.month, day.day, 0, endMinutes);
+
+  /// The last calendar day the pass covers.
+  DateTime get lastDay => DateTime(day.year, day.month, day.day + days - 1);
 }
 
+/// #5237 -- the days a pass may cover: from the space's own today to the
+/// last day its booking horizon opens ([last] null while the policy is not
+/// read: the server holds the sale to it). It comes from the space's clock
+/// and policy, never from the draft, so picking a date again cannot move it.
+typedef GuestPassWindow = ({DateTime first, DateTime? last});
+
+/// The window of a space whose own calendar date is [businessDay] and whose
+/// bookings open [horizonDays] ahead (the server refuses a later start, 0122).
+GuestPassWindow guestPassWindow(DateTime businessDay, int? horizonDays) => (
+  first: DateTime(businessDay.year, businessDay.month, businessDay.day),
+  last: horizonDays == null
+      ? null
+      : DateTime(businessDay.year, businessDay.month, businessDay.day + horizonDays),
+);
+
 /// Why a draft cannot be sold.
-enum GuestPassProblem { noOffer, noSeat, endBeforeStart, daysOutOfRange, hourlyOneDay }
+enum GuestPassProblem {
+  noOffer,
+  offerUnavailable,
+  noSeat,
+  seatUnavailable,
+  beforeToday,
+  beyondHorizon,
+  endBeforeStart,
+  daysOutOfRange,
+  hourlyOneDay,
+}
 
 /// The draft's problems, in the order the form shows them; empty = sellable.
-List<GuestPassProblem> guestPassProblems(GuestPassDraft d) => [
+/// #5237 -- with the space's [window], every day of the pass must lie in it;
+/// with the [offers] and [places] as read now, the chosen ones must still be
+/// there (an offer still on sale): a refresh never silently swaps them.
+List<GuestPassProblem> guestPassProblems(
+  GuestPassDraft d, {
+  GuestPassWindow? window,
+  List<GuestPassOffer>? offers,
+  List<GuestPassPlace>? places,
+}) => [
   if (d.offer == null) GuestPassProblem.noOffer,
+  if (d.offer != null &&
+      offers != null &&
+      !offers.any((o) => o.id == d.offer!.id && o.active))
+    GuestPassProblem.offerUnavailable,
   if (d.seatId == null) GuestPassProblem.noSeat,
+  if (d.seatId != null &&
+      places != null &&
+      !places.any((p) => p.seatId == d.seatId))
+    GuestPassProblem.seatUnavailable,
+  if (window != null && _ordinal(d.day) < _ordinal(window.first))
+    GuestPassProblem.beforeToday,
+  if (window?.last case final last? when _ordinal(d.lastDay) > _ordinal(last))
+    GuestPassProblem.beyondHorizon,
   if (d.endMinutes <= d.startMinutes) GuestPassProblem.endBeforeStart,
   if (d.days < 1 || d.days > guestPassMaxDays) GuestPassProblem.daysOutOfRange,
   if (d.offer?.unit == GuestPassUnit.hour && d.days != 1)
     GuestPassProblem.hourlyOneDay,
 ];
+
+/// A calendar day as a day count: compared as dates, so a summer-time
+/// change at midnight never makes a day look later than itself.
+int _ordinal(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/
+    Duration.millisecondsPerDay;
 
 /// The units a draft is charged for — as the server counts them: the
 /// window's started hours for an hourly pass, the number of days for a

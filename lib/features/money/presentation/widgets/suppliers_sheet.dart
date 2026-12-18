@@ -147,32 +147,13 @@ class SuppliersView extends ConsumerWidget {
   /// Opens [s]'s contacts and the terms agreed with it.
   Future<void> contacts(BuildContext context, Supplier s) => showSupplierContactsDialog(context, workspaceId, s);
 
-  /// Changes [s]'s bank account.
+  /// Changes [s]'s bank account: #5234 -- the save runs inside the editor,
+  /// which stays open with what was typed when it is refused.
   Future<void> bank(BuildContext context, WidgetRef ref, Supplier s) async {
-    final result = await showSupplierBankDialog(context, workspaceId, s);
-    if (result == null || !context.mounted) return;
-    final l10n = context.l10n;
-    var revision = 0;
-    final ok = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'supplier bank change failed',
-      errorText: l10n.suppliersRefused,
-      action: () async => revision = await ref
-          .read(supplierCommandProvider)
-          .changeBank(
-            s.id,
-            accountHolder: result.accountHolder,
-            iban: result.iban,
-            bic: result.bic,
-          ),
-    );
-    if (!ok || !context.mounted) return;
+    final revision = await showSupplierBankDialog(context, workspaceId, s);
+    if (revision == null || !context.mounted) return;
     _refresh(ref);
-    ref.invalidate(
-      supplierBankHistoryProvider((workspaceId: workspaceId, supplierId: s.id)),
-    );
-    AppSnack.success(context, l10n.suppliersBankSaved(revision.toString()));
+    AppSnack.success(context, context.l10n.suppliersBankSaved(revision.toString()));
   }
 
   Future<void> _resolve(

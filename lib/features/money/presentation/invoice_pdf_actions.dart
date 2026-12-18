@@ -30,6 +30,7 @@ import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxRef
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
+import 'period_label.dart';
 import 'report_defaults.dart';
 import 'report_layout_actions.dart';
 import 'widgets/report_preview.dart';
@@ -211,6 +212,8 @@ Future<void> quickViewInvoice(
         copy: rendersCopy(ref),
         workspace: ref.read(currentWorkspaceProvider).value,
         reference: reference,
+        // #5220 -- the due date the PDF prints, so the preview states the same deadline
+        dueAt: invoiceDueAt(ref, invoice),
       ),
       // #4892 — what is still owed, as the PDF prints it; a proforma owes its total.
       if (!proforma)
@@ -247,6 +250,7 @@ Future<void> quickViewInvoice(
             copy: rendersCopy(ref),
             workspace: ref.read(currentWorkspaceProvider).value,
             reference: reference,
+            dueAt: invoiceDueAt(ref, source),
           ),
           template.texts,
         ),
@@ -261,10 +265,28 @@ Future<void> quickViewInvoice(
     final keeps = invoice.keepsOriginal && !proforma;
     await showReportQuickPreview(context, annexes: annexReports, report: report,
       simulated: false, images: images,
-      ofOriginal: keeps ? (title: l10n.invoiceQuickViewIsPreview,
-          download: () => downloadInvoicePdf(context, ref, invoice)) : null);
+      named: _quickViewNamed(context, ref, invoice, keeps: keeps));
     }, refresh: () => ref.invalidate(invoicesProvider));
 
+
+/// #5221 -- the quick view names the invoice chosen, by its number and its period: never "your newest". #3853 -- an
+/// invoice that keeps its original says the view is a preview and offers the original.
+({String title, VoidCallback? download}) _quickViewNamed(
+  BuildContext context,
+  WidgetRef ref,
+  Invoice invoice, {
+  required bool keeps,
+}) {
+  final l10n = context.l10n;
+  if (keeps) return (title: l10n.invoiceQuickViewIsPreview, download: () => downloadInvoicePdf(context, ref, invoice));
+  final period = invoicePeriodLabel(context, invoice);
+  return (
+    title: invoice.number.isEmpty
+        ? l10n.reportPreviewOfPeriod(period)
+        : l10n.reportPreviewOfInvoice(invoice.number, period),
+    download: null,
+  );
+}
 
 Future<void> shareInvoicePdf(
   BuildContext context,

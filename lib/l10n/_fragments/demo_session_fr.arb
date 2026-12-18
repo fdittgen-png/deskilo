@@ -184,5 +184,6 @@
   "demoExampleConsultancyWho": "En tant que membre d'un cabinet de conseil",
   "demoExamplePersonal": "Vos réservations et factures, dans chaque espace",
   "demoExamplePersonalWho": "En tant que membre de plusieurs entreprises",
-  "demoSessionResetAsk": "Remettre la démo comme au départ ? Ce que vous avez fait ici sera perdu."
+  "demoSessionResetAsk": "Remettre la démo comme au départ ? Ce que vous avez fait ici sera perdu.",
+  "demoEntryPreparing": "Ouverture de la démo…"
 }

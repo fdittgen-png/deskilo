@@ -261,5 +261,10 @@
   "supplierPartyChanged": "Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.",
   "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.",
   "memberRoleTeacher": "Auch Lehrkraft: {name}",
-  "memberRoleSupplier": "Auch Lieferant: {name}"
+  "memberRoleSupplier": "Auch Lieferant: {name}",
+  "suppliersBankHistoryUnavailable": "Der Bankverlauf konnte nicht gelesen werden. Ihre Eingaben bleiben erhalten; versuchen Sie es erneut.",
+  "suppliersBankClear": "Bankverbindung entfernen",
+  "suppliersBankClearPreview": "Beim Speichern wird eine neue Revision ohne Bankkonto erfasst: Zahlungen an diesen Lieferanten haben dann kein Konto, bis neue Daten erfasst werden. Frühere Revisionen bleiben im Verlauf.",
+  "suppliersBankIbanNeeded": "Geben Sie die IBAN ein. Um die Bankverbindung zu entfernen, schalten Sie „Bankverbindung entfernen“ ein.",
+  "suppliersBankRefused": "Die Bankverbindung wurde nicht gespeichert. Ihre Eingaben bleiben erhalten: Prüfen Sie die Verbindung und ob Sie Lieferanten verwalten dürfen, und speichern Sie erneut."
 }

@@ -45,7 +45,8 @@ class BookingRepeatOptions extends StatelessWidget {
     return ExpansionTile(
       key: const ValueKey('booking-more-options'),
       tilePadding: EdgeInsets.zero,
-      childrenPadding: EdgeInsets.zero,
+      // #5232 — room for the Repeat field's floating label under the header.
+      childrenPadding: bookingSectionPadding,
       initiallyExpanded: pattern != null,
       title: Text(l10n.bookingMoreOptions),
       children: [

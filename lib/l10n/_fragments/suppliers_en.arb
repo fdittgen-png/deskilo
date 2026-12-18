@@ -326,5 +326,25 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "suppliersBankHistoryUnavailable": "The bank history could not be read. What you typed stays here; try again.",
+  "@suppliersBankHistoryUnavailable": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankClear": "Remove the bank details",
+  "@suppliersBankClear": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankClearPreview": "Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.",
+  "@suppliersBankClearPreview": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankIbanNeeded": "Type the IBAN. To remove the bank details, turn on “Remove the bank details”.",
+  "@suppliersBankIbanNeeded": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankRefused": "The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.",
+  "@suppliersBankRefused": {
+    "description": "#5234 supplier bank editor"
   }
 }

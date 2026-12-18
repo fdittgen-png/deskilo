@@ -215,5 +215,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingHistoryOf": "Historial de {setting}",
+  "settingEditOf": "Cambiar {setting}"
 }
