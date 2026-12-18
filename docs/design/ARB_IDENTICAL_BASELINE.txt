@@ -20,6 +20,7 @@ de appTitle
 de backendServerTitle
 de badgeDefaultLabel
 de bankFormatMt940
+de bankFormatQif
 de biPrintColStatus
 de biPrintMarginNormal
 de biPrintPaperLetter
@@ -198,6 +199,7 @@ es appChannelAndroidPlay
 es appChannelIos
 es appTitle
 es bankFormatMt940
+es bankFormatQif
 es biTotal
 es bookReportTotal
 es calendarViewAgenda
@@ -294,6 +296,7 @@ fr appTitle
 fr availabilitySearchDates
 fr badgeDefaultLabel
 fr bankFormatMt940
+fr bankFormatQif
 fr biEditorPages
 fr biEditorVisualDescription
 fr biPrintOrientation
@@ -531,6 +534,7 @@ it authPasswordLabel
 it backendServerTitle
 it badgeDefaultLabel
 it bankFormatMt940
+it bankFormatQif
 it biPrintReport
 it biReportCopyName
 it biViewDashboard

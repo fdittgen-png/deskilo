@@ -382,4 +382,4 @@ revoke execute on function public.counter_tse_registration_v1(uuid) from public,
 grant execute on function public.counter_tse_registration_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1192);
+select public.set_deskilo_schema_version(1191);

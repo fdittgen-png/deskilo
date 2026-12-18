@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4370, #4934 (1192): the till data of a German business leaves in the tax authority's format. One period is read as
+-- #4370, #4934 (1191): the till data of a German business leaves in the tax authority's format. One period is read as
 -- the export writes it -- the master data, the receipts, the cash moved with its TSE transaction, the day closes, the
 -- TSEs by serial (a replaced TSE ends when its successor begins) -- with the export right only, the German TSE flag on,
 -- and every till of the period closed ("close every till first"); another business's data is absent. Each export is

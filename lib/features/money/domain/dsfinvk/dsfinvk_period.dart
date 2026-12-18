@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4370 -- one period of one business as the server reads it for the DSFinV-K export (`counter_dsfinvk_period_v1`,
-// 1192): the master data, the receipts with their lines, tenders and TSE blocks, the cash moved in and out and the
+// 1191): the master data, the receipts with their lines, tenders and TSE blocks, the cash moved in and out and the
 // refunds with their TSE transactions, the day closes, and the TSEs by serial. Every time is an instant; the writer
 // reads it on the business's own clock. Amounts are minor units, as frozen: nothing is priced here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;

@@ -69,7 +69,7 @@ void main() {
         fileName: 'f',
         format: format,
         settings: _settings,
-        into: (bankAccountId: null, csv: csv),
+        into: (bankAccountId: null, csv: csv, qif: null),
       );
 
   test('camt.054: the QR and the RF payment settle their two invoices in one '

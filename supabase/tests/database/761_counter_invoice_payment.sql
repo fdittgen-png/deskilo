@@ -2,7 +2,7 @@
 -- #4970 (1171): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
--- business, a cancelled one, another currency, a closed till, tenders that do not add up; France (1187) and Germany (1192)
+-- business, a cancelled one, another currency, a closed till, tenders that do not add up; France (1187) and Germany (1191)
 -- take it as they issue their receipts. The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
 -- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
 -- them. Rolled back.
