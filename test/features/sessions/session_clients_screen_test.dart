@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 and #4356 on a phone (390 wide) -- a walk-in from a session's roster: a new client named, added and checked in at
+// #3635 and #4356 on a phone (390 wide), and the page for a client at the desk -- a walk-in from a session's roster: a new client named, added and checked in at
 // once, the row on the roster; a returning client found by name. And Roster's way to an appointment booked for a client:
 // the client found, the practitioner always named (no "anyone"), a free time, Book; the booking goes to the clients
 // port with the client chosen; nothing is booked while no client is named.
@@ -73,8 +73,8 @@ class _Times implements AppointmentPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Future<InMemorySessionRoster> _pump(WidgetTester tester, _Clients clients, String route) async {
-  tester.view.physicalSize = const Size(390, 844);
+Future<InMemorySessionRoster> _pump(WidgetTester tester, _Clients clients, String route, {Size size = const Size(390, 844)}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final seed = demoSessionRosters(kTestNow);
@@ -163,5 +163,13 @@ void main() {
     await _tap(tester, _key('appointment-confirm'));
     expect(clients.booked, isEmpty);
     expect(find.text('Choose a client, or enter a new client\'s name.'), findsOneWidget);
+  });
+
+  testWidgets('at the desk the page for a client fits: the client, the service and the practitioner in one column',
+      (tester) async {
+    await _pump(tester, _Clients(), Routes.sessionAppointmentForClient, size: const Size(1440, 900));
+    expect(tester.takeException(), isNull);
+    expect(find.widgetWithText(TextField, 'Client\'s name'), findsOneWidget);
+    expect(_key('appointment-practitioner-p-emil'), findsOneWidget);
   });
 }
