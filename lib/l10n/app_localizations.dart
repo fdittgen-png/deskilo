@@ -31932,6 +31932,24 @@ abstract class AppLocalizations {
   /// **'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.'**
   String get invoiceCreditNoteUnknown;
 
+  /// #5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include VAT'**
+  String get invoiceDetailPricesIncludeVat;
+
+  /// #5221 Label of the invoice total when its prices include VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice total, VAT included'**
+  String get invoiceDetailTotalGross;
+
+  /// #5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} included'**
+  String invoiceDetailVatIncluded(String rate);
+
   /// Issue form switch (0064): snapshot the annex into the invoice
   ///
   /// In en, this message translates to:
@@ -58650,6 +58668,18 @@ abstract class AppLocalizations {
   /// **'Fit the width'**
   String get reportPreviewFit;
 
+  /// #5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {number}, {period}'**
+  String reportPreviewOfInvoice(String number, String period);
+
+  /// #5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {period}'**
+  String reportPreviewOfPeriod(String period);
+
   /// Report UX: presets, quick preview, download (#474)
   ///
   /// In en, this message translates to:
@@ -70280,22 +70310,58 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
 
-  /// #4068 Note under the balance tile when the balance is positive (a credit).
+  /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
   /// In en, this message translates to:
-  /// **'Credit: this amount is in your favour'**
+  /// **'Your credit covers the open invoices'**
+  String get statementDeskAccountCovered;
+
+  /// #5222 Note under the across-months tile when the workspace owes the member.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount is in your favour'**
+  String get statementDeskAccountInFavour;
+
+  /// #5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}'**
+  String statementDeskAccountOwes(int count);
+
+  /// #5222 Note under the across-months tile when nothing is open either way.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is open'**
+  String get statementDeskAccountSettled;
+
+  /// #5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Across months'**
+  String get statementDeskAccountTitle;
+
+  /// #5222 Note under the across-months tile while the account has not been read: never read as settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet: this month alone says nothing about earlier invoices'**
+  String get statementDeskAccountUnknown;
+
+  /// #4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: this amount is in your favour'**
   String get statementDeskBalanceCredit;
 
-  /// #4068 Note under the balance tile when the balance is negative (owed).
+  /// #4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Owed: you owe this amount'**
+  /// **'This month: you owe this amount'**
   String get statementDeskBalanceOwed;
 
-  /// #4068 Note under the balance tile when the balance is zero.
+  /// #4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Settled: nothing is owed'**
+  /// **'This month: nothing is owed'**
   String get statementDeskBalanceSettled;
 
   /// #3627 Column header of the month's statement lines at the desk.

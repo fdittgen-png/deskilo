@@ -9,6 +9,9 @@
 // #4851 — once an invoice covers the month, the invoice decides the balance,
 // as on the phone (one rule, [monthBalanceCents]), and its card is shown.
 // #4863 — a tile is a button only where choosing it changes the table.
+// #5222 — the balance note speaks of the month; the account across months
+// stands beside it in words, with a way to its open invoices; a quota or a
+// subscription the member does not have is no tile.
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -16,12 +19,24 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/account_standing.dart';
+import '../../domain/member_account.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
 import 'bill_view_cards.dart';
 
-/// The one line under the balance: owed, a credit, or settled — by the
-/// statement's own sign rule (negative is owed), the figure itself unchanged.
+/// #5222 -- the note under the account across months, by its standing.
+String _accountNote(AppLocalizations l, MemberAccount? account) => switch (accountStandingOf(account)) {
+  AccountStanding.unknown => l.statementDeskAccountUnknown,
+  AccountStanding.owes => l.statementDeskAccountOwes(account!.openInvoices.length),
+  AccountStanding.coveredByCredit => l.statementDeskAccountCovered,
+  AccountStanding.inFavour => l.statementDeskAccountInFavour,
+  AccountStanding.settled => l.statementDeskAccountSettled,
+};
+
+/// The one line under the month's balance: owed, a credit, or settled — by
+/// the statement's own sign rule (negative is owed), the figure itself
+/// unchanged; said of the month only (#5222).
 String _balanceNote(AppLocalizations l, int balanceCents) => balanceCents < 0
     ? l.statementDeskBalanceOwed
     : balanceCents > 0
@@ -50,12 +65,14 @@ typedef StatementLine = ({
 /// The month's lines, from the statement alone: their sum is its balance.
 @visibleForTesting
 List<StatementLine> statementLines(AppLocalizations l, Statement s) => [
-  (
-    id: 'fee',
-    kind: StatementLineKind.subscription,
-    label: l.ledgerCategorySubscription,
-    cents: -s.feeCents,
-  ),
+  // #5222 -- no subscription, no line: a fee of zero is not a figure of the month
+  if (s.feeCents != 0)
+    (
+      id: 'fee',
+      kind: StatementLineKind.subscription,
+      label: l.ledgerCategorySubscription,
+      cents: -s.feeCents,
+    ),
   if (s.overageCents != 0)
     (
       id: 'overage',
@@ -86,6 +103,9 @@ class StatementDesk extends StatefulWidget {
     required this.currencyCode,
     this.settlement,
     this.cards = const [],
+    this.account,
+    this.showAccount = false,
+    this.onOpenInvoices,
   });
 
   final Statement statement;
@@ -98,6 +118,15 @@ class StatementDesk extends StatefulWidget {
   /// The month's other cards, as the phone shows them above or below the
   /// bill: the online attempts and the account across months.
   final List<Widget> cards;
+
+  /// #5222 -- the member's account across months (#512), in [currencyCode]; null while it is not read.
+  final MemberAccount? account;
+
+  /// Whether the account tile is drawn: the member's own statement. Off, the month stands alone, as before.
+  final bool showAccount;
+
+  /// Opens the member's open invoices; null where they have no page of their own here.
+  final VoidCallback? onOpenInvoices;
 
   @override
   State<StatementDesk> createState() => _StatementDeskState();
@@ -127,6 +156,11 @@ class _StatementDeskState extends State<StatementDesk> {
     VoidCallback? choose(StatementLineKind kind) =>
         drawn && lines.any((line) => line.kind == kind) ? () => _choose(kind) : null;
     final settlement = widget.settlement;
+    final account = widget.account;
+    // #5222 -- no included days and none used: the member has no quota to show; no fee: no subscription
+    final hasQuota = allowance != 0 || s.usedHalfDays != 0;
+    final hasSubscription = s.feeCents != 0;
+    final openInvoices = account?.openInvoices.isNotEmpty ?? false;
     final top = <Widget>[
         DashboardGrid(
           minTileWidth: kpiTileMinWidth,
@@ -138,6 +172,17 @@ class _StatementDeskState extends State<StatementDesk> {
               note: monthCoverageIncomplete(widget.settlement) ? l.billBalanceIncomplete : _balanceNote(l, balance),
               figureKey: const ValueKey('statement-desk-balance'),
             ),
+            if (widget.showAccount)
+              KpiTile(
+                label: l.statementDeskAccountTitle,
+                // the account's own currency is the space's, as the month's: never netted with another
+                figure: account == null ? '—' : money.formatMinor(account.netPositionCents),
+                note: _accountNote(l, account),
+                figureKey: const ValueKey('statement-desk-account'),
+                tapKey: const ValueKey('statement-desk-tile-account'),
+                onTap: openInvoices ? widget.onOpenInvoices : null,
+              ),
+            if (hasQuota)
             KpiTile(
               label: l.entitlementTitle,
               figure: l.statementDeskUsed(s.usedHalfDays, allowance),
@@ -145,6 +190,7 @@ class _StatementDeskState extends State<StatementDesk> {
               tapKey: const ValueKey('statement-desk-tile-overage'),
               onTap: choose(StatementLineKind.overage),
             ),
+            if (hasSubscription)
             KpiTile(
               label: l.ledgerCategorySubscription,
               figure: money.formatMinor(-s.feeCents),

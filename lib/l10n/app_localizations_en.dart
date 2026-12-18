@@ -20073,6 +20073,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Prices include VAT';
+
+  @override
+  String get invoiceDetailTotalGross => 'Invoice total, VAT included';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'VAT $rate included';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Include the detailed annex (check-ins, services, payments)';
 
@@ -36808,6 +36819,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportPreviewFit => 'Fit the width';
 
   @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Quick preview — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Quick preview — $period';
+  }
+
+  @override
   String get reportPreviewSimulated => 'Quick preview — sample data';
 
   @override
@@ -44306,14 +44327,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statementDeskAccountCovered =>
+      'Your credit covers the open invoices';
+
+  @override
+  String get statementDeskAccountInFavour => 'This amount is in your favour';
+
+  @override
+  String statementDeskAccountOwes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You still owe this: $count open invoices',
+      one: 'You still owe this: $count open invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDeskAccountSettled => 'Nothing is open';
+
+  @override
+  String get statementDeskAccountTitle => 'Across months';
+
+  @override
+  String get statementDeskAccountUnknown =>
+      'Not read yet: this month alone says nothing about earlier invoices';
+
+  @override
   String get statementDeskBalanceCredit =>
-      'Credit: this amount is in your favour';
+      'This month: this amount is in your favour';
 
   @override
-  String get statementDeskBalanceOwed => 'Owed: you owe this amount';
+  String get statementDeskBalanceOwed => 'This month: you owe this amount';
 
   @override
-  String get statementDeskBalanceSettled => 'Settled: nothing is owed';
+  String get statementDeskBalanceSettled => 'This month: nothing is owed';
 
   @override
   String get statementDeskColLine => 'Line';

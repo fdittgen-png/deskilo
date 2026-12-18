@@ -11312,6 +11312,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "I prezzi includono l'IVA",
+  "invoiceDetailTotalGross": "Totale fattura, IVA inclusa",
+  "invoiceDetailVatIncluded": "di cui IVA {rate}",
   "invoiceDetailedToggle": "Includi l'allegato dettagliato (presenze, servizi, pagamenti)",
   "invoiceDownload": "Scarica PDF",
   "invoiceEInvoiceAction": "Fattura elettronica (XML)",
@@ -21070,6 +21073,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Adatta alla larghezza",
+  "reportPreviewOfInvoice": "Anteprima rapida — {number}, {period}",
+  "reportPreviewOfPeriod": "Anteprima rapida — {period}",
   "reportPreviewSimulated": "Anteprima rapida — dati di esempio",
   "reportPreviewTitle": "Anteprima rapida — la sua fattura più recente",
   "reportPreviewZoomIn": "Ingrandisci",
@@ -25280,9 +25285,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pezzo} other{{count} pezzi}}",
-  "statementDeskBalanceCredit": "Credito: questo importo è a suo favore",
-  "statementDeskBalanceOwed": "Dovuto: lei deve questo importo",
-  "statementDeskBalanceSettled": "Saldato: non è dovuto nulla",
+  "statementDeskAccountCovered": "Il suo credito copre le fatture aperte",
+  "statementDeskAccountInFavour": "Questo importo è a suo favore",
+  "statementDeskAccountOwes": "{count, plural, one{Deve ancora questo importo: {count} fattura aperta} other{Deve ancora questo importo: {count} fatture aperte}}",
+  "statementDeskAccountSettled": "Non c'è nulla di aperto",
+  "statementDeskAccountTitle": "Tutti i mesi",
+  "statementDeskAccountUnknown": "Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti",
+  "statementDeskBalanceCredit": "Questo mese: questo importo è a suo favore",
+  "statementDeskBalanceOwed": "Questo mese: lei deve questo importo",
+  "statementDeskBalanceSettled": "Questo mese: non è dovuto nulla",
   "statementDeskColLine": "Voce",
   "statementDeskNoMovements": "Nessun altro movimento questo mese: le cifre sopra sono tutto l'estratto.",
   "statementDeskUsed": "{used} su {allowance, plural, one{1 mezza giornata} other{{allowance} mezze giornate}}",

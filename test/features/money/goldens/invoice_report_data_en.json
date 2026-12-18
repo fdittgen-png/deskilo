@@ -196,7 +196,7 @@
   "client_legal_id": "",
   "client_member_number": "",
   "payment_terms_source": "workspace",
-  "payment_terms": "Payment on receipt.",
+  "payment_terms": "Payment due 30 days after the invoice date.",
   "late_penalty": "Late-payment penalty: three times the statutory interest rate.",
   "recovery_indemnity": "Fixed recovery indemnity for collection costs: €40.",
   "escompte": "No discount for early payment.",
