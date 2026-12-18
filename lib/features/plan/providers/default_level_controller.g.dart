@@ -93,7 +93,7 @@ final class SelectedLevelIdProvider
   SelectedLevelId create() => SelectedLevelId();
 }
 
-String _$selectedLevelIdHash() => r'b13f0e94289bfac5fdc647123d6c89a972c2c1de';
+String _$selectedLevelIdHash() => r'8f635c80d82be57a809f9ee33f6f6d0923463cec';
 
 /// The level shown on the Plan tab (#159): initially the stored default
 /// of the active workspace when that level still exists, else the first
