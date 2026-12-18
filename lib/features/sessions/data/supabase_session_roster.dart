@@ -6,6 +6,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
+import '../domain/session_clients.dart';
 import '../domain/session_roster.dart';
 
 class SupabaseSessionRoster implements SessionRosterPort {
@@ -93,6 +94,31 @@ class SupabaseSessionRoster implements SessionRosterPort {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
         'p_booking_id': bookingId,
+      },
+    ),
+  );
+
+  @override
+  Future<RosterAnswer> walkIn(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required ClientChoice client,
+  }) async => RosterAnswer.fromJson(
+    await _client.rpc<Object?>(
+      'session_walk_in_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_request_id': requestId,
+        'p_session_id': sessionId,
+        'p_member_id': switch (client) {
+          ExistingClient(:final client) => client.memberId,
+          NewClient() => null,
+        },
+        'p_client': switch (client) {
+          NewClient(:final name) => name.toJson(),
+          ExistingClient() => null,
+        },
       },
     ),
   );

@@ -7,6 +7,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/application/session_roster_commands.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
+import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -293,6 +294,22 @@ class _Dropping implements SessionRosterPort {
   }) async {
     requestIds.add(requestId);
     final answer = await inner.reportLateCheckIn(w, requestId: requestId, bookingId: bookingId);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return answer;
+  }
+
+  @override
+  Future<RosterAnswer> walkIn(
+    String w, {
+    required String requestId,
+    required String sessionId,
+    required ClientChoice client,
+  }) async {
+    requestIds.add(requestId);
+    final answer = await inner.walkIn(w, requestId: requestId, sessionId: sessionId, client: client);
     if (drops > 0) {
       drops--;
       throw const _Lost();

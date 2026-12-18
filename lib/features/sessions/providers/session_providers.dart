@@ -37,6 +37,7 @@ export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
 export '../domain/session_change_set.dart' show DateChange, DateMoved;
+export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answer the same port
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_roster.dart';
@@ -44,7 +45,7 @@ export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #36
 export '../domain/session_timetable.dart' show TimetableEntry;
 export 'class_directory_provider.dart';
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
-export 'session_booking_providers.dart' show appointmentPortProvider, sessionBookingPortProvider;
+export 'session_booking_providers.dart' show appointmentPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 // #3639 -- the notices a person chooses, and where the Demo keeps them
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;

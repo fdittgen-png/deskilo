@@ -4,7 +4,8 @@
 // mark them as not come (after the start), bring a no-show back. Every rule is the server's (1097); a refusal is worded by
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
 // Once the attendance is closed the page says so, and a person left as not come can only be reported as checked in late:
-// a request validators decide (1178), the place unchanged until they do.
+// a request validators decide (1178), the place unchanged until they do. #3635 (1198) -- and someone who walks in is added
+// from here: booked and checked in in one step.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,6 +31,7 @@ import '../application/session_roster_commands.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'session_roster_words.dart';
+import 'session_walk_in_sheet.dart';
 
 class SessionRosterScreen extends ConsumerWidget {
   const SessionRosterScreen({required this.sessionId, super.key});
@@ -138,6 +140,17 @@ class _Places extends ConsumerWidget {
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.sm),
+        // #3635 -- someone who walks in: booked and checked in in one step, while the attendance is open
+        if (mayCheckIn && !roster.closed)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('roster-walk-in'),
+              icon: const Icon(Icons.person_add_alt_outlined),
+              label: Text(l10n.sessionWalkInAction),
+              onPressed: () => showWalkInSheet(context, workspaceId: workspaceId, sessionId: roster.sessionId),
+            ),
+          ),
         if (roster.places.isEmpty)
           Text(
             l10n.sessionRosterPeopleNone,

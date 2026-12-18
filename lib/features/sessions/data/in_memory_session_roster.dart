@@ -4,10 +4,13 @@
 // held or no-show; mark not come; bring a no-show back to booked; nothing once the session is completed; nobody is marked
 // absent before the start; the same request answering the same), without the server's windows, which are settings; and
 // 1178's late check-in (only a no-show of a completed session; one open request per place, which stays a no-show here:
-// nobody decides in memory).
+// nobody decides in memory). #3635 (1198) -- a walk-in: booked into a session that has a place and checked in at once, a
+// person already booked checked in on their own place.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../domain/session_booking_refusal.dart';
+import '../domain/session_clients.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_roster_refusal.dart';
 
@@ -173,6 +176,43 @@ class InMemorySessionRoster implements SessionRosterPort {
     }
     // asked again, the open request answers: the place stays a no-show until validators decide
     return _answers[requestId] = RosterAnswer(bookingId: bookingId, state: place.state, pending: true);
+  }
+
+  @override
+  Future<RosterAnswer> walkIn(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required ClientChoice client,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final session = await roster(workspaceId, sessionId);
+    if (session.closed) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    final memberId = switch (client) {
+      ExistingClient(:final client) => client.memberId,
+      NewClient() => 'walk-in-${_answers.length + 1}',
+    };
+    if (client case NewClient(:final name) when name.isEmpty) {
+      throw _refused(DkCode.dko08, SessionBookingRefusal.clientName.wire);
+    }
+    final own = session.places.where((p) => p.memberId == memberId).firstOrNull;
+    if (own == null && session.places.length >= session.capacity) {
+      throw _refused(DkCode.dko08, SessionBookingRefusal.full.wire);
+    }
+    final place = own ??
+        RosterPlace(
+          bookingId: 'walk-in-booking-${_answers.length + 1}',
+          memberId: memberId,
+          person: client.display,
+          state: RosterPlaceState.booked,
+        );
+    if (own == null) _sessions[sessionId] = session.withPlaces([...session.places, place]);
+    final answer = await checkIn(workspaceId, requestId: '$requestId:in', bookingId: place.bookingId);
+    return _answers[requestId] = RosterAnswer(
+      bookingId: answer.bookingId,
+      state: answer.state,
+      checkedInAt: answer.checkedInAt,
+    );
   }
 
   (SessionRoster, RosterPlace) _find(String bookingId) {

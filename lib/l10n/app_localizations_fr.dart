@@ -1342,6 +1342,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentDay => 'Jour';
 
   @override
+  String get appointmentForClientAction => 'Réserver pour un client';
+
+  @override
+  String appointmentForClientBooked(String name) {
+    return 'Le rendez-vous de $name est réservé.';
+  }
+
+  @override
+  String get appointmentForClientNoServices =>
+      'Aucune prestation ne peut être réservée par vous pour un client.';
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Réservé jusqu’à $time : payez l’acompte de $amount (facture $number) pour le confirmer.';
   }
@@ -30736,6 +30748,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
+  String get permAllowsBookOwnAppointments =>
+      'Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n\'est affiché.';
+
+  @override
   String get permAllowsCheckInSessions =>
       'Pointer une personne à une séance et marquer qui n\'est pas venu, jusqu\'à la clôture des présences.';
 
@@ -30907,6 +30923,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
+
+  @override
+  String get permBookOwnAppointments =>
+      'Réserver des rendez-vous pour mes clients';
 
   @override
   String get permCheckInSessions => 'Pointer les présences aux cours';
@@ -35633,6 +35653,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réservation ne peut pas être annulée ici.';
 
   @override
+  String get refusalSessionClientName => 'Un nouveau client doit avoir un nom.';
+
+  @override
   String get refusalSessionClosedDay => 'L\'entreprise est fermée ce jour-là.';
 
   @override
@@ -35709,6 +35732,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionOfferExpired =>
       'La place qui vous était réservée est passée à la personne suivante.';
+
+  @override
+  String get refusalSessionOwnOnly =>
+      'Vous ne pouvez réserver que vos propres rendez-vous.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -39463,6 +39490,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Vous avez une place';
 
   @override
+  String get sessionClientChange => 'Changer';
+
+  @override
+  String sessionClientChosen(String name) {
+    return 'Client : $name';
+  }
+
+  @override
+  String get sessionClientFirstName => 'Prénom';
+
+  @override
+  String get sessionClientLastName => 'Nom';
+
+  @override
+  String sessionClientLastWithMe(String date) {
+    return 'Dernière séance avec vous : $date';
+  }
+
+  @override
+  String get sessionClientNameNeeded =>
+      'Choisissez un client ou saisissez le nom d\'un nouveau client.';
+
+  @override
+  String get sessionClientNew => 'Nouveau client';
+
+  @override
+  String get sessionClientNewNote =>
+      'Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.';
+
+  @override
+  String get sessionClientNone => 'Aucun client de ce nom.';
+
+  @override
+  String get sessionClientSearch => 'Nom du client';
+
+  @override
+  String get sessionClientSearchHint => 'Saisissez au moins deux lettres.';
+
+  @override
   String get sessionEngagementAdd => 'Ajouter un engagement';
 
   @override
@@ -40520,6 +40586,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min à $max semaines.';
   }
+
+  @override
+  String get sessionWalkInAction => 'Ajouter une personne sur place';
+
+  @override
+  String sessionWalkInDone(String name) {
+    return '$name est ajouté(e) et pointé(e).';
+  }
+
+  @override
+  String get sessionWalkInSubmit => 'Ajouter et pointer';
 
   @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Imposer';
