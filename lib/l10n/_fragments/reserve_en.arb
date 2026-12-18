@@ -322,5 +322,29 @@
   "reservationContextChanged": "The workspace or account changed while this was open. Nothing was sent: open it again.",
   "@reservationContextChanged": {
     "description": "#4157: shown when a confirmation (a booking, a check-in, a cancellation, a time change, a deletion request) is dropped because the installation, workspace or account changed while it was open; nothing was sent."
+  },
+  "planFreeStretch": "Free {from}–{to}",
+  "@planFreeStretch": {
+    "description": "#5231 Reserve list: the part of the browsed window a partly taken seat still has free, after who holds it. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "planReserveFreeStretch": "Reserve the free time, {from}–{to}",
+  "@planReserveFreeStretch": {
+    "description": "#5231 sheet on a seat another member holds for part of the window: opens the booking sheet for the free part. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

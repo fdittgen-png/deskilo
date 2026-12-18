@@ -12,6 +12,10 @@ import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/open_modal.dart';
 
+/// #5232 — the gap between an expanded section's header and its first
+/// field, so a floating label is not pressed against the header.
+const bookingSectionPadding = EdgeInsets.only(top: AppSpacing.sm);
+
 /// #2016 — Reserve (the default) or Check in now in the booking sheet: an
 /// explicit choice, never inferred from how the sheet was opened.
 class BookingModeSelector extends StatelessWidget {
