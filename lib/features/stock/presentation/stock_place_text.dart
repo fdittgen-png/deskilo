@@ -4,10 +4,12 @@
 // route, the places a goods move offers): its ADDRESS (`MAG1-SALES-A03-B02-S4`, the codes of its
 // parents with the business's separator), never the bare code of its last level, which repeats
 // from bay to bay. A place the lists do not know falls back to the code the answer carries.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/standalone_invoice.dart' show lineUnitPiece;
 import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
 
 import '../domain/stock_config.dart';
@@ -42,6 +44,14 @@ Map<String, String> stockPlaceWords(WidgetRef ref, AppLocalizations l10n, String
   return {if (places != null) for (final p in places) p.id: stockPlaceShown(l10n, p, separator)};
 }
 
+/// #5225 -- [stockPlaceShown] by the place's code, for an answer that names a place by its code alone (a transfer's from
+/// and to); empty while the places load.
+Map<String, String> stockPlaceWordsByCode(WidgetRef ref, AppLocalizations l10n, String workspaceId) {
+  final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value; // empty-ok: a fallback to the code
+  final separator = ref.watch(stockAddressSeparatorProvider);
+  return {if (places != null) for (final p in places) p.code: stockPlaceShown(l10n, p, separator)};
+}
+
 /// #5061 -- where a movement went, as the lists show it: goods the business used itself say so, not the loss place the
 /// ledger books them to, so a take-out for use never reads as a loss; any other movement names its place.
 String stockMovementTo(AppLocalizations l10n, StockMovementRow m, Map<String, String> words) =>
@@ -49,6 +59,12 @@ String stockMovementTo(AppLocalizations l10n, StockMovementRow m, Map<String, St
 
 /// #4812 -- a stock unit in the reader's language: a piece by the app's word, a symbol as it is.
 String stockUnitWord(AppLocalizations l10n, String code) => lineUnitName(l10n, code: code);
+
+/// #5225 -- a quantity with its unit as a sentence says it: pieces in the reader's plural ("1 piece", "6 pieces"), any
+/// other unit by its word after the number ("2.5 kg"). [shown] is the quantity already formatted for the reader.
+String stockQuantityText(AppLocalizations l10n, ExactQuantity quantity, String shown, String unit) => unit == lineUnitPiece
+    ? l10n.stockQuantityPieces(quantity == ExactQuantity.parse('1') ? 1 : 2, shown)
+    : l10n.stockQuantityWithUnit(shown, stockUnitWord(l10n, unit));
 
 /// The address of each place of [workspaceId] by its id, with the business's separator; empty while
 /// the places load or when they could not be read (the screens then show the code they were given).

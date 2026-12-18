@@ -163,6 +163,7 @@ abstract final class Routes {
   static const stockPlaces = '/stock/places';
   static const stockPlacesAdd = '/stock/places?add=1';
   static const stockSettings = '/stock/settings';
+  static const stockTransfers = '/stock/transfers'; // #5225 -- the loads on the road, from "Where is it"
   static const tillReceipts = '/till/receipts';
   static const tillDrawer = '/till/drawer';
 

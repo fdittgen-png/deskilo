@@ -1,0 +1,11 @@
+{
+  "debt": {
+    "lib/features/editor/presentation/screens/editor_screen.dart::showAppDialog>inline": 2,
+    "lib/features/editor/presentation/screens/editor_screen.dart::showTask>_LevelBookingDialog": 1,
+    "lib/features/editor/presentation/widgets/erase_confirm_dialog.dart::showAppDialog>inline": 1,
+    "lib/features/editor/presentation/widgets/seat_properties_sheet.dart::showTask>ResourceFields": 1,
+    "lib/features/editor/presentation/widgets/space_properties_sheet.dart::showTask>inline": 1,
+    "lib/features/editor/presentation/widgets/text_prompt_dialog.dart::showAppDialog>inline": 1
+  },
+  "excluded": {}
+}

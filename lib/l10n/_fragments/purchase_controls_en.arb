@@ -17,6 +17,18 @@
       }
     }
   },
+  "purchaseOrderReceiveRejectedIn": "{description}: rejected, in {unit}",
+  "@purchaseOrderReceiveRejectedIn": {
+    "description": "#5226 the field of what a delivery line rejects, with the line's unit",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceiveRejectionReason": "Why rejected",
   "@purchaseOrderReceiveRejectionReason": {
     "description": "#4968 purchase controls"

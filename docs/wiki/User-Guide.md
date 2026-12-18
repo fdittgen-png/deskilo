@@ -3944,11 +3944,11 @@ With the *Tags* and *Tag reads* features on, a count task offers **Read many tag
 
 **Audience:** Member
 
-Open any line of **Stock** to see **Where is it** for that item (or that lot): every place that holds it with the quantity, the variant and the lot. Goods loaded for another site say from which place to which. What left to a customer or a loss, or came back, is shown apart with the movement that moved it. The pieces of an item tracked by piece are listed with their place, their state and their tags.
+Open any line of **Stock** to see **Where is it** for that item (or that lot): every place that holds it with the quantity, the variant and the lot. Goods loaded for another site say from which place to which. What left to a customer or a loss, or came back, is shown apart with the movement that moved it: each place outside says how much went out to it or came in from it. The pieces of an item tracked by piece are listed with their place, their state and their tags.
 
 - **Now** is what the stock holds at this moment; **On a day…** shows what it held when that day was over, replayed from the movements. Nothing is changed by looking.
-- The places on a shelf always add up to the quantity shown on top.
-- At a past day the goods on the road are not shown; the pieces are, from the day they are followed (a piece made before has no history before it).
+- The quantity on top is what is on site: the places of the business add up to it. Goods loaded for another site are counted apart, on the road, and once only.
+- At a past day the goods on the road are shown as one quantity, without the transfers they travel with; the pieces are, from the day they are followed (a piece made before has no history before it).
 - Tap a place that holds a lot to see **Every movement of this lot**, from the delivery it came with to where it went out; the timeline button of a piece shows **Every movement of this piece**. A document you may not see is named by its kind, never left out.
 - **Find a track ID** (the code button at the top of **Stock**) takes a lot code as received, the code on a lot's label or a piece's tag, typed or scanned. It lists the lots and pieces that carry it and the sales that took them. Tap a lot or a piece for every movement of it; tap a sale to see what that receipt line took: each lot with its quantity, each piece by its tag. A receipt you may not see is named by its kind and does not open. Nothing found says so; a refused or failed search says so and can be tried again.
 

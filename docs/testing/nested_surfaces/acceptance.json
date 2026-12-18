@@ -1,0 +1,26 @@
+[
+  {
+    "issue": 5234,
+    "rules": ["UX-02", "UX-03", "UX-05"],
+    "source": "lib/features/money/presentation/widgets/supplier_bank_dialog.dart",
+    "proof": "a widget test of showSupplierBankDialog: loading, failed and empty history kept apart; a refused save keeps the draft; one request for a double activation; a clear only by its own action"
+  },
+  {
+    "issue": 5235,
+    "rules": ["UX-02", "UX-03", "UX-05", "UX-07"],
+    "source": "lib/features/money/presentation/widgets/lease_match_dialog.dart",
+    "proof": "a widget test of showLeaseMatchDialog: a failed bill read is not 'no bills'; the line chosen by its identity, never line 1; two clicks or Enter allocate once; nothing written on a stale selection"
+  },
+  {
+    "issue": 5236,
+    "rules": ["UX-04"],
+    "source": "lib/features/me/domain/me_typed_day.dart",
+    "proof": "a unit test of the typed day: 2026-02-31 and a year-less 29 Feb outside a leap year are refused, never moved to another day; a valid ISO day still navigates"
+  },
+  {
+    "issue": 5237,
+    "rules": ["UX-06", "UX-08"],
+    "source": "lib/features/money/presentation/widgets/guest_pass_sale_section.dart",
+    "proof": "a widget test of the guest pass sale: the date picker's window comes from the policy and the site's civil date, unchanged after a pick; the day steppers and the payment method carry their own labels"
+  }
+]

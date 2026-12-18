@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The tax reference editor's closed-list choices, and the two fields a
-// threshold's charge (the Italian stamp duty) and an issuing gate's
-// outside-VAT postal codes (the Canary Islands, Ceuta, Melilla) are typed in.
+// The tax reference editor's closed-list choices, and the field an issuing
+// gate's outside-VAT postal codes (the Canary Islands, Ceuta, Melilla) are
+// typed in. A threshold's charge is in tax_reference_threshold_fields.dart.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../../core/i18n/time_zones.dart';
@@ -27,11 +27,8 @@ Map<String, String> taxReferenceChoicesOf(TaxValue? v) => {
   'paper': v is DocumentPaperValue ? (v.paper ?? 'A4') : 'A4',
 };
 
-/// The text of the charge and postal-code fields, from the version copied.
+/// The text of the postal-code and wallet fields, from the version copied.
 Map<String, String> taxReferenceExtraTexts(TaxValue? v) => {
-  'charge_cents': v is ThresholdValue && v.chargeCents != 0
-      ? '${v.chargeCents}'
-      : '',
   'outside_vat_postal_codes': v is IssuingGateValue
       ? v.outsideVatPostalCodes.join(', ')
       : '',

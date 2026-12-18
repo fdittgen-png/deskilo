@@ -22300,7 +22300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupDeleted => 'Group deleted.';
 
   @override
-  String get itemGroupDepositAmount => 'Deposit amount (minor units)';
+  String get itemGroupDepositAmount => 'Deposit amount';
 
   @override
   String get itemGroupDepositItem => 'Deposit item';
@@ -24817,6 +24817,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get masterDataVatDesc => 'The rates your documents charge';
+
+  @override
+  String get masterDataVatUndecided => 'Not chosen yet';
 
   @override
   String get masterListInUse => 'In use';
@@ -33331,6 +33334,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderQuantityDecimals => 'At most six decimals';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Record a delivery';
 
   @override
@@ -33348,6 +33356,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description: rejected';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description: rejected, in $unit';
   }
 
   @override
@@ -33465,6 +33478,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderVatRate => 'VAT rate (%)';
+
+  @override
+  String get purchaseOrderVatUndecided => 'Choose a VAT rate, or No VAT.';
 
   @override
   String get purchaseOrdersEmpty =>
@@ -46028,7 +46044,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Total cost (minor units)';
+  String get stockPutAwayCostTotal => 'Total cost before VAT';
 
   @override
   String get stockPutAwayCostUnknown => 'Not known';
@@ -46136,6 +46152,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPutAwayVariant => 'Variant';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity pieces',
+      one: '$quantity piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46167,7 +46194,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'This cost is not valid: a total in minor units, and a rate only for another currency.';
+      'This cost is not valid: a total is an amount of the currency, and a rate only for another currency.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47345,7 +47372,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockValueUncostedTitle => 'Cost unknown';
 
   @override
-  String get stockVariantPrice => 'Own price (minor units, optional)';
+  String get stockVariantPrice => 'Own price (optional)';
 
   @override
   String get stockVariantsAdd => 'Add a variant';
@@ -47370,6 +47397,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockWhereIsAway => 'Left or came from outside';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity came in';
+  }
+
+  @override
   String get stockWhereIsNow => 'Now';
 
   @override
@@ -47377,8 +47409,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'None of it is held at a place at this date.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity in all';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity on the road';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity on site';
   }
 
   @override
@@ -47407,6 +47444,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'From $from to $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity went out';
   }
 
   @override
@@ -49665,15 +49707,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefCategory => 'EN 16931 category';
 
   @override
-  String get taxRefCents => 'Amount (minor units)';
+  String get taxRefCents => 'Amount';
 
   @override
   String get taxRefChKmuKeys =>
       'Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group\'s sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file\'s VAT table.';
 
   @override
-  String get taxRefChargeCents =>
-      'Charged once passed (minor units, stamp duty)';
+  String get taxRefChargeCents => 'Charged once passed (stamp duty)';
 
   @override
   String get taxRefColumnKey => 'Key';

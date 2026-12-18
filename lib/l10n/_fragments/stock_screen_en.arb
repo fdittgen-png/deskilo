@@ -81,6 +81,18 @@
       }
     }
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
+  "@stockQuantityPieces": {
+    "description": "#5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockLotTitle": "Lot",
   "@stockLotTitle": {
     "description": "#4161 the label of a movement's lot row"
