@@ -8,6 +8,7 @@ import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/scan/scan_camera_box.dart';
 import '../../../../core/scan/scan_no_camera.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/space_code.dart';
@@ -154,16 +155,12 @@ class _SpaceScanSheetState extends State<SpaceScanSheet> {
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('space-scan-field'),
           controller: _controller,
           autofocus: widget.scanBuilder == null,
-          decoration: InputDecoration(
-            labelText: l10n.spaceScanField,
-            errorText: _invalid
-                ? (l10n.spaceScanInvalid)
-                : null,
-          ),
+          label: l10n.spaceScanField,
+          error: _invalid ? l10n.spaceScanInvalid : null,
           onSubmitted: _submit,
         ),
         const SizedBox(height: AppSpacing.lg),

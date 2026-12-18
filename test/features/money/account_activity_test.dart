@@ -124,7 +124,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<AccountActivityKind>));
+    await tester.tap(find.byType(DropdownButton<AccountActivityKind>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Payments').last);
     await tester.pumpAndSettle();

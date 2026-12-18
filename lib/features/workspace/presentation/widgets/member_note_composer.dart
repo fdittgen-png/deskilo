@@ -6,7 +6,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/composer_send_keys.dart';
+import '../../../../core/ui/kit/composer_field.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_note.dart';
@@ -187,29 +187,25 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
     final oneRow =
         widget.referencesAllowed &&
         WindowClass.of(context).atLeast(WindowClass.expanded);
-    final field = ComposerSendKeys(controller: _body, onSend: _send, child: TextField(
+    final field = AppComposerField(
           key: const ValueKey('member-note-body'),
           controller: _body,
+          onSend: _send,
           autofocus: widget.autofocus,
-          minLines: 1,
-          maxLines: 5,
           maxLength: MemberNoteRules.maxLength,
           onChanged: (text) {
             widget.onChanged?.call(text);
             if (widget.compact) setState(() {});
           },
-          decoration: InputDecoration(
-            labelText: l10n.memberNoteHint,
-            border: const OutlineInputBorder(),
-            // #821 — silent until the limit is near, then it says how
-            // much room is left instead of just stopping the keys.
-            counterText: counterShown(compact: widget.compact,
-                    left: MemberNoteRules.maxLength - _body.text.length, from: _counterFrom)
-                ? (l10n.composerCharsLeft(
-                        MemberNoteRules.maxLength - _body.text.length))
-                : '',
-          ),
-        ));
+          label: l10n.memberNoteHint,
+          // #821 — silent until the limit is near, then it says how
+          // much room is left instead of just stopping the keys.
+          counter: counterShown(compact: widget.compact,
+                  left: MemberNoteRules.maxLength - _body.text.length, from: _counterFrom)
+              ? (l10n.composerCharsLeft(
+                      MemberNoteRules.maxLength - _body.text.length))
+              : '',
+        );
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,

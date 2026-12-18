@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import 'instance_done_step.dart';
 
 /// #1829 — the new instance's owner: the e-mail the creator will sign up
@@ -30,16 +31,13 @@ class InstanceOwnerClaimField extends StatelessWidget {
           WizardText(
             l10n.instanceOwnerClaimIntro,
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('instance-owner-email'),
             controller: controller,
             enabled: enabled,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
-            decoration: InputDecoration(
-              labelText: l10n.instanceOwnerClaimLabel,
-              border: const OutlineInputBorder(),
-            ),
+            label: l10n.instanceOwnerClaimLabel,
           ),
         ],
       ),

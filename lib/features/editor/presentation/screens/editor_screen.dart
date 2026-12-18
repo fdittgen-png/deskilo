@@ -35,12 +35,10 @@ Future<String?> _promptName(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),
-      content: TextField(
+      content: AppTextField(
         controller: controller,
+        label: l10n.editorLevelNameLabel,
         autofocus: true,
-        decoration: InputDecoration(
-          labelText: l10n.editorLevelNameLabel,
-        ),
       ),
       actions: [
         TextButton(

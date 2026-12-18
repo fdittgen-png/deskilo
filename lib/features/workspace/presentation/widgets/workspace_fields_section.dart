@@ -15,8 +15,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_field.dart';
 import '../../domain/workspace_field_answer.dart';
@@ -127,6 +128,12 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
     }
   }
 
+  /// The text of [key]'s field; a field the form gained after it was opened gets its controller when first drawn.
+  TextEditingController _controllerOf(String key) => _controllers.putIfAbsent(key, () {
+    final value = widget.controller.answers[key];
+    return TextEditingController(text: value == null ? '' : '$value');
+  });
+
   @override
   void dispose() {
     for (final c in _controllers.values) {
@@ -214,22 +221,13 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
         );
 
       case WorkspaceFieldType.singleChoice:
-        return DropdownButtonFormField<String>(
+        return AppDropdownField<String>(
           key: WorkspaceFieldsSection.keyOf(field.key),
-          initialValue: widget.controller.answers[field.key] as String?,
-          decoration: InputDecoration(
-            labelText: title,
-            helperText: help,
-            errorText: error,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final option in field.liveOptions)
-              DropdownMenuItem(
-                value: option.key,
-                child: Text(option.labelIn(widget.locale)),
-              ),
-          ],
+          label: title,
+          helper: help,
+          error: error,
+          value: widget.controller.answers[field.key] as String?,
+          items: [for (final option in field.liveOptions) (option.key, option.labelIn(widget.locale))],
           onChanged: widget.enabled
               ? (value) => widget.controller.set(field.key, value)
               : null,
@@ -288,9 +286,9 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
       case WorkspaceFieldType.integer:
       case WorkspaceFieldType.decimal:
       case WorkspaceFieldType.date:
-        return TextField(
+        return AppTextField(
           key: WorkspaceFieldsSection.keyOf(field.key),
-          controller: _controllers[field.key],
+          controller: _controllerOf(field.key),
           enabled: widget.enabled,
           maxLines: field.type == WorkspaceFieldType.longText ? 4 : 1,
           keyboardType: switch (field.type) {
@@ -299,12 +297,9 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
               const TextInputType.numberWithOptions(decimal: true),
             _ => TextInputType.text,
           },
-          decoration: InputDecoration(
-            labelText: title,
-            helperText: help,
-            errorText: error,
-            border: const OutlineInputBorder(borderRadius: AppRadius.mdAll),
-          ),
+          label: title,
+          helper: help,
+          error: error,
           onChanged: (text) =>
               widget.controller.set(field.key, _parsed(field, text)),
         );

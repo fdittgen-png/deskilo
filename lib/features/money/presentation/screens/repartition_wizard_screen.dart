@@ -21,6 +21,8 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -204,19 +206,19 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     return ListView(
       padding: AppSpacing.lgAll,
       children: [
-        TextField(
+        AppTextField(
           key: const ValueKey('wizard-title'),
           controller: _title,
+          label: l10n.repartitionTitleLabel,
           onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(labelText: l10n.repartitionTitleLabel),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('wizard-amount'),
           controller: _amount,
+          label: l10n.repartitionAmountLabel,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(labelText: l10n.repartitionAmountLabel),
         ),
         const SizedBox(height: AppSpacing.md),
         Row(
@@ -253,12 +255,14 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       children: [
         Text(l10n.repartitionRuleHint),
         const SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<RepartitionMethod>(
+        AppCompactDropdown<RepartitionMethod>(
           key: const ValueKey('wizard-method'),
-          initialValue: rule.method,
+          expanded: true,
+          semanticLabel: l10n.repartitionRuleHint,
+          value: rule.method,
           items: [
             for (final m in const [RepartitionMethod.subscription, RepartitionMethod.equal, RepartitionMethod.custom])
-              DropdownMenuItem(value: m, child: Text(m.name)),
+              (m, m.name),
           ],
           onChanged: (m) => setState(() => _rule = rule.copyWith(method: m)),
         ),
@@ -315,13 +319,14 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
             const SizedBox(width: AppSpacing.md),
             SizedBox(
               width: 72,
-              child: TextField(
+              child: AppTextField(
                 key: ValueKey('wizard-weight-${m.id}'),
                 controller: weight,
+                label: l10n.repartitionWizardWeight,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.repartitionWizardWeight, isDense: true),
                 onChanged: (v) => setState(() => _rule = rule.copyWith(
                     weights: {...rule.weights, m.id: parseDecimalInput(v, grouping: false) ?? 0})),
+                dense: true,
               ),
             ),
           ],

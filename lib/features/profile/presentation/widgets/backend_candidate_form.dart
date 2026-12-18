@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -338,34 +339,26 @@ class _BackendCandidateFormState extends ConsumerState<BackendCandidateForm> {
     String? errorText,
   }) {
     final l10n = context.l10n;
-    return TextField(
+    return AppTextField(
       key: key,
       controller: controller,
       keyboardType: keyboard,
       autocorrect: false,
-      enableSuggestions: false,
       onChanged: onChanged,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        errorText: errorText,
-        suffixIcon: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              key: ValueKey('backend-candidate-form-paste-$hint'),
-              tooltip: l10n.backendPaste,
-              icon: const Icon(Icons.content_paste, size: 20),
-              onPressed: () async {
-                final data = await Clipboard.getData(Clipboard.kTextPlain);
-                final pasted = data?.text?.trim();
-                if (pasted == null || pasted.isEmpty) return;
-                controller.text = pasted;
-                onChanged(pasted);
-              },
-            ),
-          ],
-        ),
+      label: label,
+      hint: hint,
+      error: errorText,
+      action: IconButton(
+        key: ValueKey('backend-candidate-form-paste-$hint'),
+        tooltip: l10n.backendPaste,
+        icon: const Icon(Icons.content_paste, size: 20),
+        onPressed: () async {
+          final data = await Clipboard.getData(Clipboard.kTextPlain);
+          final pasted = data?.text?.trim();
+          if (pasted == null || pasted.isEmpty) return;
+          controller.text = pasted;
+          onChanged(pasted);
+        },
       ),
     );
   }

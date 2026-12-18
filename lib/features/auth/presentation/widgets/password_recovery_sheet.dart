@@ -8,6 +8,7 @@ import '../../../../core/instance/instance_builder.dart' show InstanceAuthConfig
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../application/password_recovery.dart';
@@ -129,47 +130,41 @@ class _PasswordRecoverySheetState extends ConsumerState<_PasswordRecoverySheet> 
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('reset-email'),
           controller: _email,
+          label: l10n.authEmailLabel,
           enabled: atRequest && !_busy,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.username],
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _primary(),
-          decoration: InputDecoration(
-            labelText: l10n.authEmailLabel,
-          ),
         ),
         if (step == RecoveryStep.verify) ...[
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('reset-code'),
             controller: _code,
+            label: l10n.authResetCodeLabel,
             enabled: !_busy,
             keyboardType: TextInputType.number,
             // One plain field: a manager or the mail app can paste the
             // code whole.
             autofillHints: const [AutofillHints.oneTimeCode],
             textInputAction: TextInputAction.next,
-            decoration: InputDecoration(
-              labelText: l10n.authResetCodeLabel,
-            ),
           ),
         ],
         if (!atRequest) ...[
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('reset-password'),
             controller: _newPassword,
+            label: l10n.authResetNewPasswordLabel,
             enabled: !_busy,
             obscureText: true,
             autofillHints: const [AutofillHints.newPassword],
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _primary(),
-            decoration: InputDecoration(
-              labelText: l10n.authResetNewPasswordLabel,
-            ),
           ),
         ],
         if (_error case final error?) ...[

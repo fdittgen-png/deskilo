@@ -112,7 +112,7 @@ void main() {
     expect(tester.getRect(whatsapp).top, greaterThanOrEqualTo(0));
     expect(tester.getRect(whatsapp).bottom, lessThan(1100));
     expect(workspace.settingsSaves, isEmpty);
-    expect(tester.widget<TextFormField>(invitation).controller!.text, 'Hello {firstname}');
+    expect(tester.widget<TextField>(find.descendant(of: invitation, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Hello {firstname}');
     await tester.enterText(whatsapp, '');
     await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
     await tester.pumpAndSettle();

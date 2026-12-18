@@ -68,7 +68,7 @@ Future<(DemoReceiptPrinter, TillSession)> _sold(WidgetTester tester, {required S
   final s = session.state.value;
   panel.value = offline != null
       ? TillPrintPanel.offline(sold: s.sold!, offline: offline, offer: offer, drawer: drawer)
-      : TillPrintPanel(sold: s.sold!, draft: s.draft!, lines: s.lines, changeMinor: s.change ?? 0, cash: s.soldCash, offer: offer, drawer: drawer);
+      : TillPrintPanel(sold: s.sold!, cash: s.soldCash, offer: offer, drawer: drawer);
   await _settle(tester);
   return (printer, session);
 }

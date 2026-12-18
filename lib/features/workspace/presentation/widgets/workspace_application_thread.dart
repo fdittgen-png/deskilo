@@ -11,6 +11,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/composer_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/workspace_application.dart';
@@ -202,16 +203,14 @@ class _ThreadState extends ConsumerState<WorkspaceApplicationThread> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Expanded(
-                    child: TextField(
+                    child: AppComposerField(
                       controller: _body,
                       enabled: !_sending,
                       maxLength: TextLimits.applicationMessage,
-                      minLines: 1,
                       maxLines: 3,
                       key: const ValueKey('application-reply'),
-                      decoration: InputDecoration(
-                        labelText: l10n.memberNoteHint,
-                      ),
+                      label: l10n.memberNoteHint,
+                      onSend: _send,
                     ),
                   ),
                   IconButton(

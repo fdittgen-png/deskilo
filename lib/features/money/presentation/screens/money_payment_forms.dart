@@ -119,11 +119,9 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
         _dateTile(context, l10n),
         _periodTile(context, l10n),
         const SizedBox(height: AppSpacing.xs),
-        TextField(
+        AppTextField(
           controller: _draft.note,
-          decoration: InputDecoration(
-            labelText: l10n.moneyNoteLabel,
-          ),
+          label: l10n.moneyNoteLabel,
         ),
         const SizedBox(height: AppSpacing.lg),
         FilledButton(
@@ -232,12 +230,10 @@ class QuotaRequestSheet extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('quota-request-count'),
           controller: count,
-          decoration: InputDecoration(
-            labelText: l10n.quotaRequestCountLabel,
-          ),
+          label: l10n.quotaRequestCountLabel,
           keyboardType: TextInputType.number,
           autofocus: true,
         ),

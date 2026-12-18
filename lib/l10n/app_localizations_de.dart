@@ -11561,6 +11561,86 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Export des TSE-Anbieters beifügen';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Unverändert beigefügt: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Schließen Sie zuerst jede Kasse: Eine Kassensitzung dieses Zeitraums ist noch offen.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exportiert in DSFinV-K $versions: $files Dateien, Prüfsumme $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Von';
+
+  @override
+  String get dsfinvkIntro =>
+      'Die Kassendaten eines Zeitraums im Format der Finanzverwaltung, jeder Datensatz in der DSFinV-K-Version des Tages seiner Aufzeichnung. Die Übermittlung nehmen Sie selbst vor.';
+
+  @override
+  String get dsfinvkNotExported => 'Der Export wurde nicht erstellt.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Wählen Sie einen Zeitraum von höchstens einem Jahr, der nicht vor seinem Beginn endet.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'TSE-Zertifizierung: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Kopieren';
+
+  @override
+  String get dsfinvkRegInUse => 'heute, noch in Gebrauch';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Kasse $name: in Gebrauch von $start bis $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): in Gebrauch von $start bis $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Mitteilungsbogen';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Was das Unternehmen dem Finanzamt für jede Kasse und jede TSE mitteilt (§ 146a Abs. 4 AO). Teilen Sie es selbst über ELSTER mit: Es gibt keine Datei zum Übermitteln, kopieren Sie diese Übersicht.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Dieselben Bytes wie ein früherer Export dieses Zeitraums.';
+
+  @override
+  String get dsfinvkTitle => 'Kassendaten für das Finanzamt (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Bis';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Datensätze von Tagen ohne Tagesabschluss.',
+      one: 'Ein Datensatz eines Tages ohne Tagesabschluss.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Automatische Mahnungen';
 
   @override
@@ -50865,6 +50945,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillDrawerFailed =>
       'Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Steuerexport';
 
   @override
   String get tillDrawerFloat => 'Wechselgeld in der Schublade';

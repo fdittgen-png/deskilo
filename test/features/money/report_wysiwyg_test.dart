@@ -110,8 +110,7 @@ void main() {
     await tester.tap(find.text('Markup'));
     await tester.pumpAndSettle();
     final headerText = tester
-        .widget<TextField>(
-            find.byKey(const ValueKey('invoice-template-header')))
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('invoice-template-header')), matching: find.byType(TextField), matchRoot: true))
         .controller!
         .text;
     expect(headerText, contains('# MY COMPANY'));
@@ -144,8 +143,7 @@ void main() {
         .tap(find.byKey(const ValueKey('visual-header-token-member')));
     await tester.pumpAndSettle();
     final text = tester
-        .widget<TextField>(
-            find.byKey(const ValueKey('visual-header-field-1')))
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-1')), matching: find.byType(TextField), matchRoot: true))
         .controller!
         .text;
     expect(text, contains('{{ member }}'));
@@ -172,8 +170,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final headerText = tester
-        .widget<TextField>(
-            find.byKey(const ValueKey('invoice-template-header')))
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('invoice-template-header')), matching: find.byType(TextField), matchRoot: true))
         .controller!
         .text;
     expect(headerText, contains('![logo.png]'));

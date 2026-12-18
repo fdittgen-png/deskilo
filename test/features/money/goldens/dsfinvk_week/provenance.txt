@@ -1,0 +1,11 @@
+DSFinV-K export of Bäckerei Sonnenschein, 2026-12-01 to 2026-12-07 (Europe/Berlin)
+Each record is written in the version of its recording date: up to 2028-12-31 2.4, after it 3.0.
+
+dsfinvk_2.4: 8 records
+  publication: BMF, Digitale Schnittstelle der Finanzverwaltung für Kassensysteme (DSFinV-K), Version 2.4 (the version in force before 3.0 (its date is not pinned here))
+  structure: the DSFinV-K 2.4 description of the export (Stammdatenmodul, Kassenabschlussmodul, Einzelaufzeichnungsmodul) and its index.xml conventions (UTF-8, comma, CRLF, text in double quotes, decimal point)
+  schema check: NOT RUN: the official index.xml and test data were not checked against the written files
+
+Records of a day without a day close (filed under close 0): 0
+The TSE provider's export is not attached.
+Submitting this export to the tax authority is the operator's act.

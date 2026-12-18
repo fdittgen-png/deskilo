@@ -22,7 +22,7 @@ void main() {
       await tester.ensureVisible(back);
       await tester.tap(back);
       await tester.pump();
-      expect(tester.widget<TextFormField>(name).controller!.text,
+      expect(tester.widget<TextField>(find.descendant(of: name, matching: find.byType(TextField), matchRoot: true)).controller!.text,
         'Independent expected name');
       expect(tester.takeException(), isNull);
     });

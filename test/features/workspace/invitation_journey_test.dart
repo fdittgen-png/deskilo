@@ -113,7 +113,7 @@ Future<void> _review(WidgetTester tester, String text) async {
 }
 
 String _field(WidgetTester tester) => tester
-    .widget<TextFormField>(find.byKey(const ValueKey('invitation-input')))
+    .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('invitation-input')), matching: find.byType(TextField), matchRoot: true))
     .controller!
     .text;
 

@@ -227,7 +227,7 @@ void main() {
         repo.kioskName = 'Ben';
         await _openSheet(tester);
         expect(
-          tester.widget<TextField>(find.byKey(_field)).controller?.text ?? '',
+          tester.widget<TextField>(find.descendant(of: find.byKey(_field), matching: find.byType(TextField), matchRoot: true)).controller?.text ?? '',
           isEmpty,
           reason: 'no badge text is kept for the next person',
         );
@@ -323,7 +323,7 @@ void main() {
         repo.kioskName = 'Ben';
         await _openSheet(tester);
         expect(
-          tester.widget<TextField>(find.byKey(_field)).controller?.text ?? '',
+          tester.widget<TextField>(find.descendant(of: find.byKey(_field), matching: find.byType(TextField), matchRoot: true)).controller?.text ?? '',
           isEmpty,
         );
         await _scan(tester, 'badge-ben');

@@ -6,6 +6,7 @@ import '../../../../core/instance/instance_bundle_asset.dart';
 import '../../../../core/instance/management_api.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import 'instance_doctor_panel.dart';
 
 /// #1309 S2 — a full security check of this device's Supabase project, on
@@ -50,19 +51,15 @@ class _ServerFullCheckState extends ConsumerState<ServerFullCheck> {
       children: [
         Text(l10n.backendFullCheckHint),
         const SizedBox(height: AppSpacing.sm),
-        TextField(
+        AppTextField(
           key: const ValueKey('backend-full-check-token'),
           controller: _token,
           obscureText: true,
           autocorrect: false,
-          enableSuggestions: false,
           onChanged: (_) {
             if (_api != null) setState(() => _api = null);
           },
-          decoration: InputDecoration(
-            labelText: l10n.instanceTokenLabel,
-            border: const OutlineInputBorder(),
-          ),
+          label: l10n.instanceTokenLabel,
         ),
         const SizedBox(height: AppSpacing.sm),
         if (api == null)

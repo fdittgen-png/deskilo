@@ -23,6 +23,7 @@ import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/purchase_order.dart';
@@ -356,14 +357,11 @@ class PutAwayDraft {
       KeyedSubtree(
         // a scan sets the place from outside: the field starts again from it
         key: ValueKey('putaway-$n-place-${p.place}'),
-        child: DropdownButtonFormField<String?>(
+        child: AppDropdownField<String?>(
           key: ValueKey('putaway-$n-place'),
-          initialValue: p.place,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.stockPutAwayPlace),
-          items: [
-            for (final pl in this.context.places) DropdownMenuItem<String?>(value: pl.id, child: Text(pl.label)),
-          ],
+          label: l10n.stockPutAwayPlace,
+          value: p.place,
+          items: [for (final pl in this.context.places) (pl.id, pl.label)],
           onChanged: (v) {
             p.place = v;
             refresh();
@@ -371,14 +369,11 @@ class PutAwayDraft {
         ),
       ),
       if (variants.isNotEmpty)
-        DropdownButtonFormField<String?>(
+        AppDropdownField<String?>(
           key: ValueKey('putaway-$n-variant'),
-          initialValue: p.variant,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.stockPutAwayVariant),
-          items: [
-            for (final v in variants) DropdownMenuItem<String?>(value: v.id, child: Text(v.label)),
-          ],
+          label: l10n.stockPutAwayVariant,
+          value: p.variant,
+          items: [for (final v in variants) (v.id, v.label)],
           onChanged: (v) {
             p.variant = v;
             refresh();

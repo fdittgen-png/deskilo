@@ -1,0 +1,4 @@
+Z_KASSE_ID,Z_ERSTELLUNG,Z_NR,TSE_ID,TSE_SERIAL,TSE_SIG_ALGO,TSE_ZEITFORMAT,TSE_PD_ENCODING,TSE_PUBLIC_KEY,TSE_ZERTIFIKAT_I,TSE_ZERTIFIKAT_II
+"kasse-1",2026-12-01T20:00:00,1,1,"tss-a","ecdsa-plain-SHA256","unixTime","UTF-8","cHViLWE=",,
+"kasse-1",2026-12-02T20:00:00,2,1,"tss-a","ecdsa-plain-SHA256","unixTime","UTF-8","cHViLWE=",,
+"kasse-1",2026-12-04T20:00:00,4,2,"tss-b","ecdsa-plain-SHA256","unixTime","UTF-8","cHViLWI=",,

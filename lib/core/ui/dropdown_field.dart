@@ -27,7 +27,11 @@ class AppDropdownField<T> extends StatelessWidget {
     this.itemKey,
     this.help,
     this.isEnabled,
+    this.validator,
   });
+
+  /// #4795 -- the problem of the chosen value for an enclosing `Form`'s validation, null when it is fine.
+  final FormFieldValidator<T>? validator;
 
   /// #4795 -- whether a choice can be chosen now; one that cannot is offered greyed, not hidden.
   final bool Function(T value)? isEnabled;
@@ -75,6 +79,7 @@ class AppDropdownField<T> extends StatelessWidget {
         suffixIcon: help,
       ),
       hint: hint == null ? null : Text(hint!),
+      validator: validator,
       selectedItemBuilder: describe == null
           ? null
           : (context) => [for (final (_, text) in items) Text(text, overflow: TextOverflow.ellipsis)],
@@ -104,5 +109,61 @@ class AppDropdownField<T> extends StatelessWidget {
               change(v);
             },
     );
+  }
+}
+
+/// #4795 -- a short choice without a field around it: the picker of a bar, a
+/// toolbar or the end of a row, where the line it stands on names it. No
+/// label, no underline; [semanticLabel] names it for a screen reader. A
+/// choice that equals the current [value] is not answered again.
+class AppCompactDropdown<T> extends StatelessWidget {
+  const AppCompactDropdown({
+    super.key,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+    this.itemKey,
+    this.semanticLabel,
+    this.expanded = false,
+  });
+
+  final T value;
+
+  /// The choices, each as its value and the text shown for it.
+  final List<(T, String)> items;
+
+  /// Null shows the picker disabled.
+  final ValueChanged<T>? onChanged;
+
+  /// The key of a choice's menu item, for a test or a recording.
+  final Key? Function(T value)? itemKey;
+  final String? semanticLabel;
+
+  /// Fills the width it is given (a column), the text cut short at its end.
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    final picker = DropdownButtonHideUnderline(
+      child: DropdownButton<T>(
+        value: value,
+        isExpanded: expanded,
+        items: [
+          for (final (v, text) in items)
+            DropdownMenuItem<T>(
+              value: v,
+              child: Text(text, key: itemKey?.call(v), overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: change == null
+            ? null
+            : (v) {
+                if (v is T && v != value) change(v);
+              },
+      ),
+    );
+    final label = semanticLabel;
+    return label == null ? picker : Semantics(label: label, child: picker);
   }
 }

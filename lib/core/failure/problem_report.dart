@@ -6,11 +6,12 @@
 // the two places a report goes to: the project's issues and its author. The
 // About section shows the same two; they are named once, here.
 import '../../l10n/app_localizations.dart';
+import '../links/external_hosts.dart';
 
 /// Where a problem with the app is reported.
 abstract final class ProblemReport {
   /// The project's issues: a new report.
-  static const String issuesUrl = 'https://github.com/fdittgen-png/deskilo/issues/new';
+  static const String issuesUrl = '${ExternalHosts.repository}/issues/new';
 
   /// The author's address, for a report written by e-mail.
   static const String contact = 'fdittgen@gmail.com';

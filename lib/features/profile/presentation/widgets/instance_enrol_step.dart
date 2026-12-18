@@ -6,6 +6,7 @@ import '../../../../core/instance/management_api.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'instance_done_step.dart';
 
@@ -114,22 +115,12 @@ class _InstanceEnrolStepState extends State<InstanceEnrolStep> {
         if (homes.isEmpty)
           WizardText(l10n.instanceEnrolNoHome)
         else ...[
-          DropdownButtonFormField<String>(
+          AppDropdownField<String>(
             key: const ValueKey('instance-enrol-home'),
-            isExpanded: true,
-            initialValue: _home,
-            decoration: InputDecoration(
-              labelText: l10n.instanceEnrolHomeLabel,
-              border: const OutlineInputBorder(),
-            ),
-            items: [
-              for (final p in homes)
-                DropdownMenuItem(
-                  key: ValueKey('instance-enrol-home-${p.ref}'),
-                  value: p.ref,
-                  child: Text(p.name),
-                ),
-            ],
+            label: l10n.instanceEnrolHomeLabel,
+            value: _home,
+            items: [for (final p in homes) (p.ref, p.name)],
+            itemKey: (ref) => ValueKey('instance-enrol-home-$ref'),
             onChanged: _busy || _done != null
                 ? null
                 : (v) => setState(() {
