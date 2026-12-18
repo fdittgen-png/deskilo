@@ -23,11 +23,11 @@ class InMemorySessionClients implements SessionClientsPort {
 
   @override
   Future<List<SessionClient>> find(String workspaceId, String query) async {
-    final q = query.trim().toLowerCase();
+    final q = foldForSearch(query.trim());
     if (q.length < clientSearchMinLength) return const [];
     return ([
       for (final c in _clients)
-        if (c.name.toLowerCase().contains(q)) c,
+        if (foldForSearch(c.name).contains(q)) c,
     ]..sort((a, b) => compareNames(a.name, b.name)))
         .take(_found)
         .toList();
