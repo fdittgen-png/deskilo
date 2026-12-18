@@ -380,6 +380,8 @@ void main() {
       await pumpHub(tester, flags: const {'bookingGate': false});
       expect(find.byKey(const ValueKey('reserve-legend')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('reserve-view-switch')));
+      // The desk's menu opens on the frame after the press.
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const ValueKey('reserve-view-day')), findsWidgets,
           reason: 'the menu is open');

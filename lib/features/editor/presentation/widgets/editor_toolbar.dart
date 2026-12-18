@@ -138,7 +138,7 @@ class _ToolButton extends StatelessWidget {
                   size: 22,
                   color: armed ? scheme.onPrimary : scheme.onSurfaceVariant,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   label,
                   maxLines: 1,

@@ -44,7 +44,7 @@ class AccountCard extends StatelessWidget {
         fontWeight: bold ? FontWeight.bold : null,
       );
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

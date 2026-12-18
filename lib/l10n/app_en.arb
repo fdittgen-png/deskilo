@@ -1757,6 +1757,27 @@
   "@appointmentDay": {
     "description": "#3637 the day picked"
   },
+  "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
+  "@appointmentHeldForDeposit": {
+    "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
+      },
+      "time": {
+        "type": "String",
+        "example": "10:45",
+        "description": "the time, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
+      }
+    }
+  },
   "appointmentNextTimes": "Next free times",
   "@appointmentNextTimes": {
     "description": "#3637 the next free times a refusal names"
@@ -1768,6 +1789,10 @@
   "appointmentNoTimes": "No free time that day. Try another day or anyone.",
   "@appointmentNoTimes": {
     "description": "#3637 no free time on the day"
+  },
+  "appointmentPayDeposit": "Pay",
+  "@appointmentPayDeposit": {
+    "description": "#3637 the action that opens the person's finances to pay a deposit"
   },
   "appointmentPractitioner": "With whom",
   "@appointmentPractitioner": {
@@ -3626,6 +3651,10 @@
   "@bankFileTypeLabel": {
     "description": "#2380 File picker: the kind of file asked for."
   },
+  "bankFormatCamt052": "ISO 20022 account report (camt.052)",
+  "@bankFormatCamt052": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
+  },
   "bankFormatCamt053": "ISO 20022 statement (camt.053)",
   "@bankFormatCamt053": {
     "description": "#2380 Format: ISO 20022 end-of-day statement."
@@ -3633,6 +3662,10 @@
   "bankFormatCamt054": "ISO 20022 notification (camt.054)",
   "@bankFormatCamt054": {
     "description": "#2380 Format: ISO 20022 debit/credit notification."
+  },
+  "bankFormatCfonb120": "French bank statement (CFONB 120)",
+  "@bankFormatCfonb120": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
   },
   "bankFormatCoda": "CODA (Belgium)",
   "@bankFormatCoda": {
@@ -3649,6 +3682,10 @@
   "bankFormatOfx": "OFX / QFX",
   "@bankFormatOfx": {
     "description": "#2380 Format: OFX or QFX."
+  },
+  "bankFormatQif": "Quicken (QIF)",
+  "@bankFormatQif": {
+    "description": "#5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language."
   },
   "bankFormatRead": "Read",
   "@bankFormatRead": {
@@ -30780,6 +30817,69 @@
   "@languageTitle": {
     "description": "Settings entry and dialog title for the in-app language selection"
   },
+  "lateDepositAmounts": "{late} received for the deposit {number} of {deposit}",
+  "@lateDepositAmounts": {
+    "description": "#3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference",
+    "placeholders": {
+      "late": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the amount received, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
+      },
+      "deposit": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
+      }
+    }
+  },
+  "lateDepositKeptAsCredit": "Kept as credit",
+  "@lateDepositKeptAsCredit": {
+    "description": "#3637 settle: the money is kept as the customer's credit"
+  },
+  "lateDepositLine": "{name} · {service} · {date}",
+  "@lateDepositLine": {
+    "description": "#3637 one late deposit: who, what and when",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Clara Dubois"
+      },
+      "service": {
+        "type": "String",
+        "example": "Massage"
+      },
+      "date": {
+        "type": "String",
+        "example": "16/12/2026"
+      }
+    }
+  },
+  "lateDepositNotSettled": "This could not be noted. Try again.",
+  "@lateDepositNotSettled": {
+    "description": "#3637 settling a late deposit failed"
+  },
+  "lateDepositRefunded": "Refunded",
+  "@lateDepositRefunded": {
+    "description": "#3637 settle: the money was refunded"
+  },
+  "lateDepositSettled": "Noted",
+  "@lateDepositSettled": {
+    "description": "#3637 after settling a late deposit"
+  },
+  "lateDepositsIntro": "These appointments were not kept: the money stays the customer's credit until you say whether it was refunded or is kept as credit.",
+  "@lateDepositsIntro": {
+    "description": "#3637 what the card says"
+  },
+  "lateDepositsTitle": "Deposits paid after their hold ended",
+  "@lateDepositsTitle": {
+    "description": "#3637 the card of deposits paid after their hold ended"
+  },
   "leaseAdd": "Add a lease",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -45770,6 +45870,10 @@
   "@refusalCounterInvoiceOther": {
     "description": "#4970 refusal of a payment of an invoice at the till"
   },
+  "refusalCounterKept": "This is kept as it was recorded and cannot be changed now.",
+  "@refusalCounterKept": {
+    "description": "#4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)"
+  },
   "refusalCounterNotOpen": "This receipt is no longer an open draft, or a receipt was already issued for the same sale.",
   "@refusalCounterNotOpen": {
     "description": "#4185 refusal"
@@ -45979,6 +46083,24 @@
   "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
   "@refusalSessionCourseSeriesRequired": {
     "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
+  },
+  "refusalSessionDepositPending": "You already hold {n, plural, one{1 appointment} other{{n} appointments}} with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.",
+  "@refusalSessionDepositPending": {
+    "description": "#3637 a booking refused: the person holds as many unpaid deposits as the business allows",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "refusalSessionDepositTooLate": "This time is too close to pay its deposit before the free cancellation ends. Pick a later time.",
+  "@refusalSessionDepositTooLate": {
+    "description": "#3637 a booking refused: the free cancellation ends before the deposit's hold would"
+  },
+  "refusalSessionDepositUnsupported": "This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.",
+  "@refusalSessionDepositUnsupported": {
+    "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
   },
   "refusalSessionEngagementDates": "An engagement ends after it starts",
   "@refusalSessionEngagementDates": {
@@ -50123,6 +50245,35 @@
       }
     }
   },
+  "servicesDepositHelp": "Empty follows the business's setting; 0 asks none",
+  "@servicesDepositHelp": {
+    "description": "#3637 the helper under the deposit field"
+  },
+  "servicesDepositPercent": "Deposit (% of the price)",
+  "@servicesDepositPercent": {
+    "description": "#3637 the service sheet: the share of the price asked as a deposit for an appointment"
+  },
+  "servicesDepositRange": "A deposit is at most {max} of the price",
+  "@servicesDepositRange": {
+    "description": "#3637 the deposit field when its share is above the bound",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "100 %",
+        "description": "the share, arrives formatted as a percent"
+      }
+    }
+  },
+  "servicesDepositUnavailable": "No deposit is invoiced in {country} yet: an appointment here asks none.",
+  "@servicesDepositUnavailable": {
+    "description": "#3637 the deposit field where the country invoices no deposit",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "example": "Germany"
+      }
+    }
+  },
   "servicesDescription": "Description",
   "@servicesDescription": {
     "description": "#3552 the service editor: what a stranger reads about the service"
@@ -52088,6 +52239,10 @@
   "@settingHintCounterFiscalObligation": {
     "description": "#4184 setting label/hint"
   },
+  "settingHintCounterFiscalYearStartMonth": "The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "A cashier may reorder a till's keys on their own device without changing the published layout.",
   "@settingHintCounterLayoutCashierReorder": {
     "description": "#4448 a till layout setting"
@@ -52404,6 +52559,18 @@
   "@settingHintSessionsAppointmentBufferBeforeMinutes": {
     "description": "#3637 the setting's hint"
   },
+  "settingHintSessionsAppointmentDepositPercent": "The share of an appointment's price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business's country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.",
+  "@settingHintSessionsAppointmentDepositPercent": {
+    "description": "#3637 the hint of the deposit share"
+  },
+  "settingHintSessionsAppointmentHoldMinutes": "How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.",
+  "@settingHintSessionsAppointmentHoldMinutes": {
+    "description": "#3637 the hint of the hold length"
+  },
+  "settingHintSessionsAppointmentMaxUnpaidDeposits": "How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.",
+  "@settingHintSessionsAppointmentMaxUnpaidDeposits": {
+    "description": "#3637 the hint of the unpaid deposit limit"
+  },
   "settingHintSessionsAppointmentStepMinutes": "The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.",
   "@settingHintSessionsAppointmentStepMinutes": {
     "description": "#3637 the setting's hint"
@@ -52715,6 +52882,10 @@
   "settingLabelCounterFiscalObligation": "Fiscal rules for counter sales",
   "@settingLabelCounterFiscalObligation": {
     "description": "#4184 setting label/hint"
+  },
+  "settingLabelCounterFiscalYearStartMonth": "Month the fiscal year starts in",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
   },
   "settingLabelCounterLayoutCashierReorder": "Cashiers reorder the keys",
   "@settingLabelCounterLayoutCashierReorder": {
@@ -53031,6 +53202,18 @@
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appointments: time kept free before",
   "@settingLabelSessionsAppointmentBufferBeforeMinutes": {
     "description": "#3637 the setting: the buffer before an appointment"
+  },
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "@settingLabelSessionsAppointmentDepositPercent": {
+    "description": "#3637 the setting: the share of the price asked as a deposit"
+  },
+  "settingLabelSessionsAppointmentHoldMinutes": "Appointments: time held while the deposit is paid",
+  "@settingLabelSessionsAppointmentHoldMinutes": {
+    "description": "#3637 the setting: how long a time is held while its deposit is paid"
+  },
+  "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Appointments: unpaid deposits a person may hold",
+  "@settingLabelSessionsAppointmentMaxUnpaidDeposits": {
+    "description": "#3637 the setting: how many unpaid deposits a person may hold at once"
   },
   "settingLabelSessionsAppointmentStepMinutes": "Appointments: step between free times",
   "@settingLabelSessionsAppointmentStepMinutes": {
@@ -65837,9 +66020,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{A till session of this month is still open or not yet in a day close. Close it and its day first.} other{{sessions} till sessions of this month are still open or not yet in a day close. Close them and their days first.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Not fiscal evidence: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "a signature does not hold with the keys the business lists.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "the entries or the totals are not the period the signed close states.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "the close does not state the bounds of its period (a close made before they were stated).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "the archive itself does not hold together.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "an entry or the close still waits for its signature.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "The till journal is kept as it was written: nothing in it is changed or deleted.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{One month of this fiscal year is not closed yet. Close each month first.} other{{months} months of this fiscal year are not closed yet. Close each month first.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "No month or year is closed yet.",
   "@tillJournalNoClose": {
@@ -65877,6 +66111,10 @@
   "tillJournalWaitsSignature": "Waits for its signature",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} in stock",
   "@tillKeyInStock": {

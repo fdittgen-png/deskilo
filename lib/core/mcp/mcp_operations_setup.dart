@@ -176,7 +176,7 @@ const McpOperationSpec mcpOpSetNumberSequence = McpOperationSpec(
   fields: {
     'request_id': McpField(McpFieldType.uuid, required: true),
     'workspace_id': McpField(McpFieldType.uuid, required: true),
-    'journal': McpField(McpFieldType.enum_, required: true, values: ['invoice', 'credit_note', 'vat_declaration', 'member', 'payment']),
+    'journal': McpField(McpFieldType.enum_, required: true, values: ['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order']),
     'prefix': McpField(McpFieldType.text, maxLength: 16),
     'suffix': McpField(McpFieldType.text, maxLength: 16),
     'date_part': McpField(McpFieldType.enum_, values: ['none', 'year', 'year_month']),

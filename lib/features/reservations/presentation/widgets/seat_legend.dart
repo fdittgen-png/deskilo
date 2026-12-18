@@ -85,8 +85,9 @@ class SeatLegend extends StatelessWidget {
       children: [
         for (final (index, (label, color, icon)) in entries.indexed)
           Padding(
-            padding: EdgeInsets.only(
-                right: index == entries.length - 1 ? 0 : AppSpacing.sm),
+            padding: index == entries.length - 1
+                ? EdgeInsets.zero
+                : const EdgeInsets.only(right: AppSpacing.sm),
             child: _entry(context, label, color, icon),
           ),
       ],

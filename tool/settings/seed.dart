@@ -2988,6 +2988,82 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_hold_minutes',
+      type: 'int',
+      defaultValue: 30,
+      min: 5,
+      max: 1440,
+      unit: 'minutes',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'How long an appointment that asks a deposit is held while the person pays it: unpaid by then, the time is free again and the deposit invoice is credited. At most until the appointment starts.',
+    ),
+  ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_deposit_percent',
+      type: 'int',
+      defaultValue: 0,
+      min: 0,
+      max: 100,
+      unit: 'percent',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. Asked only where the country of the business supports a deposit invoice. A service may set its own.',
+    ),
+  ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_max_unpaid_deposits',
+      type: 'int',
+      defaultValue: 1,
+      min: 1,
+      max: 20,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.',
+    ),
+  ),
+  (
+    since: 'counter_journal_periods',
+    row: (
+      key: 'counter.fiscal_year_start_month',
+      type: 'int',
+      defaultValue: 1,
+      min: 1,
+      max: 12,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'till journal periods (#4929)',
+      note: 'The month the fiscal year starts in, on its first day (1 = January). The French till journal closes a year over twelve months from it, named by the year it starts in. A year that would overlap a year already closed is refused, so a change applies to the next year not yet closed.',
+    ),
+  ),
+  (
     since: 'client_records',
     row: (
       key: 'client_records.access_window_months',
@@ -3053,7 +3129,8 @@ const seedEnd = '-- END GENERATED SEED';
 /// [migration] with its seed block replaced by the rows [since] created.
 String withSettingSeed(String migration, String since) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) {
     throw StateError('the migration has no seed block');
   }
@@ -3064,7 +3141,8 @@ String withSettingSeed(String migration, String since) {
 /// The seed block of [migration], as written.
 String? settingSeedBlockOf(String migration) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) return null;
   return migration.substring(start + seedBegin.length + 1, end - 1);
 }

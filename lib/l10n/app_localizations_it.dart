@@ -1338,6 +1338,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentDay => 'Giorno';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Riservato fino alle $time: paghi l’acconto di $amount (fattura $number) per confermarlo.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Orari liberi successivi';
 
   @override
@@ -1347,6 +1352,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
+
+  @override
+  String get appointmentPayDeposit => 'Paga';
 
   @override
   String get appointmentPractitioner => 'Con chi';
@@ -2832,10 +2840,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankFileTypeLabel => 'Estratto conto';
 
   @override
+  String get bankFormatCamt052 => 'Rendiconto di conto ISO 20022 (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'Estratto ISO 20022 (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'Avviso ISO 20022 (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Estratto conto francese (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Belgio)';
@@ -2848,6 +2862,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Leggi';
@@ -23571,6 +23588,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get languageTitle => 'Lingua';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late ricevuti per l’acconto $number di $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Tenuto come credito';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled =>
+      'Non è stato possibile annotarlo. Riprovi.';
+
+  @override
+  String get lateDepositRefunded => 'Rimborsato';
+
+  @override
+  String get lateDepositSettled => 'Annotato';
+
+  @override
+  String get lateDepositsIntro =>
+      'Questi appuntamenti non sono stati mantenuti: il denaro resta un credito del cliente finché non indica se è stato rimborsato o resta come credito.';
+
+  @override
+  String get lateDepositsTitle =>
+      'Acconti pagati dopo la fine della prenotazione';
+
+  @override
   String get leaseAdd => 'Aggiungi un contratto';
 
   @override
@@ -35116,6 +35164,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa fattura non è di questa attività. Non è stato incassato nulla.';
 
   @override
+  String get refusalCounterKept =>
+      'Questo resta come è stato registrato e ora non può essere modificato.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.';
 
@@ -35300,6 +35352,25 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionCourseSeriesRequired =>
       'Un corso va nell\'orario con la sua serie.';
+
+  @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n appuntamenti',
+      one: '1 appuntamento',
+    );
+    return 'Ha già $_temp0 con l’acconto non pagato. Paghi un acconto, o attenda la fine della sua prenotazione, per prenotarne un altro.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'Questo orario è troppo vicino per pagare l’acconto prima della fine della cancellazione gratuita. Scelga un orario più tardi.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'Questo appuntamento chiede un acconto e qui non se ne può fatturare. Prenoti un servizio senza acconto o si rivolga all’azienda.';
 
   @override
   String get refusalSessionEngagementDates =>
@@ -38711,6 +38782,23 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Vuoto: l’impostazione dell’azienda; 0 non ne chiede';
+
+  @override
+  String get servicesDepositPercent => 'Acconto (% del prezzo)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'Un acconto è al massimo il $max del prezzo';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'In $country non si fattura ancora nessun acconto: qui un appuntamento non ne chiede.';
+  }
+
+  @override
   String get servicesDescription => 'Descrizione';
 
   @override
@@ -40260,6 +40348,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ciò che dichiara sulle regole fiscali di una vendita al banco: nessuna significa che al Suo esercizio non si applica alcun obbligo fiscale di registratore (una Sua dichiarazione, annotata su ogni scontrino); registratore richiesto significa che si applica. Lo scontrino è emesso solo dove l\'operazione del Suo paese è supportata nel caso dichiarato.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l\'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Un cassiere può riordinare i tasti di una cassa sul proprio dispositivo senza cambiare il layout pubblicato.';
 
@@ -40576,6 +40668,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'La parte del prezzo di un appuntamento pagata come acconto alla prenotazione; 0 non ne chiede. Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare. Un servizio può fissare il proprio.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'Per quanti minuti un appuntamento che chiede un acconto resta riservato mentre la persona lo paga. Se non è pagato entro allora, l’orario torna libero e la fattura d’acconto viene stornata con una nota di credito. La prenotazione finisce prima della fine della cancellazione gratuita.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'Quanti appuntamenti con acconto non pagato una persona può avere insieme. Un altro è rifiutato finché uno non è pagato o la sua prenotazione non finisce.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'I minuti tra due orari liberi offerti: 15 offre 9:00, 9:15, 9:30. Un servizio può fissare il proprio.';
 
@@ -40865,6 +40969,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Regole fiscali delle vendite al banco';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Mese di inizio dell\'esercizio';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -41174,6 +41282,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Appuntamenti: tempo tenuto libero prima';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Appuntamenti: acconto (% del prezzo)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Appuntamenti: tempo riservato mentre si paga l’acconto';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Appuntamenti: acconti non pagati per persona';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>
@@ -51092,8 +51212,60 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillJournalClosesTitle => 'Periodi chiusi';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions sessioni di cassa di questo mese sono ancora aperte o non ancora in una chiusura giornaliera. Chiudetele, poi le loro giornate.',
+      one: 'Una sessione di cassa di questo mese è ancora aperta o non ancora in una chiusura giornaliera. Chiudetela, poi la sua giornata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Non è una prova fiscale: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Prova fiscale: completa. La chiusura è firmata e dichiara esattamente questo periodo, le sue registrazioni e i suoi totali, e ogni registrazione è firmata con una chiave che l\'azienda pubblica.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'una firma non regge con le chiavi che l\'azienda pubblica.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'le registrazioni o i totali non sono il periodo che dichiara la chiusura firmata.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'la chiusura non dichiara i limiti del suo periodo (una chiusura fatta prima che fossero dichiarati).';
+
+  @override
+  String get tillJournalEvidenceStructure => 'l\'archivio stesso non regge.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'una registrazione o la chiusura attende ancora la sua firma.';
+
+  @override
   String get tillJournalKept =>
       'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months mesi di questo esercizio non sono ancora chiusi. Chiudete prima ogni mese.',
+      one: 'Un mese di questo esercizio non è ancora chiuso. Chiudete prima ogni mese.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'Nessun mese né anno è ancora chiuso.';
@@ -51129,6 +51301,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Attende la firma';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Questo esercizio si sovrapporrebbe a uno già chiuso. Un nuovo inizio dell\'esercizio vale dal prossimo esercizio non ancora chiuso.';
 
   @override
   String tillKeyInStock(String quantity) {

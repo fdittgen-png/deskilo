@@ -633,9 +633,11 @@
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
+  "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentNextTimes": "Créneaux libres suivants",
   "appointmentNoServices": "Rien ne se réserve encore en rendez-vous ici.",
   "appointmentNoTimes": "Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.",
+  "appointmentPayDeposit": "Payer",
   "appointmentPractitioner": "Avec qui",
   "appointmentService": "Quoi",
   "appointmentTime": "Créneaux libres",
@@ -1167,12 +1169,15 @@
   "bankCsvTransactionId": "Colonne de l'identifiant bancaire",
   "bankCsvValueDate": "Colonne de la date de valeur",
   "bankFileTypeLabel": "Relevé bancaire",
+  "bankFormatCamt052": "Rapport de compte ISO 20022 (camt.052)",
   "bankFormatCamt053": "Relevé ISO 20022 (camt.053)",
   "bankFormatCamt054": "Avis ISO 20022 (camt.054)",
+  "bankFormatCfonb120": "Relevé bancaire CFONB 120",
   "bankFormatCoda": "CODA (Belgique)",
   "bankFormatCsv": "Tableur (CSV)",
   "bankFormatMt940": "SWIFT MT940",
   "bankFormatOfx": "OFX / QFX",
+  "bankFormatQif": "Quicken (QIF)",
   "bankFormatRead": "Lire",
   "bankFormatTitle": "De quel fichier s'agit-il ?",
   "bankImportAccountPick": "L'importer dans ce compte",
@@ -13590,6 +13595,14 @@
   },
   "languageSystemDefault": "Par défaut du système",
   "languageTitle": "Langue",
+  "lateDepositAmounts": "{late} reçus pour l’acompte {number} de {deposit}",
+  "lateDepositKeptAsCredit": "Gardé en crédit",
+  "lateDepositLine": "{name} · {service} · {date}",
+  "lateDepositNotSettled": "Impossible de l’enregistrer. Réessayez.",
+  "lateDepositRefunded": "Remboursé",
+  "lateDepositSettled": "Noté",
+  "lateDepositsIntro": "Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.",
+  "lateDepositsTitle": "Acomptes payés après la fin de leur réservation",
   "leaseAdd": "Ajouter un bail",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -19433,6 +19446,7 @@
   "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
   "refusalCounterInvoiceNothingDue": "Plus rien n'est dû sur cette facture. Rien n'a été encaissé.",
   "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
+  "refusalCounterKept": "Ceci reste tel qu'il a été enregistré et ne peut pas être modifié maintenant.",
   "refusalCounterNotOpen": "Ce ticket n'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.",
   "refusalCounterOfflineConflict": "Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.",
   "@refusalCounterOfflineConflict": {
@@ -19558,6 +19572,9 @@
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
+  "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
+  "refusalSessionDepositTooLate": "Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.",
+  "refusalSessionDepositUnsupported": "Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.",
   "refusalSessionEngagementDates": "Un engagement se termine après son début",
   "refusalSessionEngagementLink": "Un salarié est lié à un membre, un indépendant ou une personne mise à disposition à un fournisseur",
   "refusalSessionEngagementOverlap": "Cette personne a déjà un engagement de ce type à ces dates",
@@ -22190,6 +22207,10 @@
       }
     }
   },
+  "servicesDepositHelp": "Vide : le réglage de l’entreprise ; 0 n’en demande aucun",
+  "servicesDepositPercent": "Acompte (% du prix)",
+  "servicesDepositRange": "Un acompte est d’au plus {max} du prix",
+  "servicesDepositUnavailable": "Aucun acompte n’est encore facturé en {country} : un rendez-vous n’en demande donc pas ici.",
   "servicesDescription": "Description",
   "servicesDuration": "Durée (minutes)",
   "servicesDurationHint": "Laissez vide si elle ne se compte pas en temps.",
@@ -22969,6 +22990,10 @@
   "settingHintCounterCustomerlessSales": "Autorisées : une vente peut se faire sans nommer de client. Refusées : chaque vente en nomme un. Une vente sans client ne crée jamais de compte, de membre ni d'abonnement.",
   "settingHintCounterDocumentChannel": "Partagé (message ou courriel), imprimé, ou les deux. Le ticket est le même document immuable dans tous les cas.",
   "settingHintCounterFiscalObligation": "Ce que vous déclarez sur les règles fiscales d'une vente au comptoir : aucune signifie qu'aucune obligation fiscale de caisse ne s'applique à votre entreprise (votre propre déclaration, inscrite sur chaque ticket) ; caisse requise signifie qu'une obligation s'applique. Un ticket n'est émis que là où l'opération de votre pays est prise en charge dans le cas que vous déclarez.",
+  "settingHintCounterFiscalYearStartMonth": "Le journal de caisse ferme un exercice sur douze mois à partir du premier jour de ce mois (1 = janvier), nommé par l'année où il commence. Un changement s'applique à partir du prochain exercice non clôturé : un exercice qui en chevauche un déjà clôturé est refusé.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "Un caissier peut réordonner les touches d'une caisse sur son propre appareil sans changer la disposition publiée.",
   "settingHintCounterLayoutMaxCells": "Le nombre maximal de cases d'une disposition de caisse, toutes pages et tailles confondues. Une disposition plus grande est refusée à l'enregistrement.",
   "settingHintCounterMaxDiscount": "La remise maximale, en pourcentage, qu'un caissier peut accorder sur une ligne de caisse. 0 signifie aucune remise à la caisse.",
@@ -23141,6 +23166,9 @@
   },
   "settingHintSessionsAppointmentBufferAfterMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.",
+  "settingHintSessionsAppointmentDepositPercent": "La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.",
+  "settingHintSessionsAppointmentHoldMinutes": "Le nombre de minutes pendant lesquelles un rendez-vous qui demande un acompte reste réservé le temps que la personne le paie. S’il n’est pas payé d’ici là, le créneau redevient libre et la facture d’acompte est annulée par un avoir. La réservation se termine avant la fin de l’annulation gratuite.",
+  "settingHintSessionsAppointmentMaxUnpaidDeposits": "Le nombre de rendez-vous dont l’acompte n’est pas encore payé qu’une même personne peut avoir en même temps. Un autre est refusé tant que l’un n’est pas payé ou que sa réservation n’est pas terminée.",
   "settingHintSessionsAppointmentStepMinutes": "Les minutes entre deux créneaux proposés : 15 propose 9:00, 9:15, 9:30. Une prestation peut fixer le sien.",
   "settingHintSessionsAttendanceCloseMinutes": "Combien de minutes après une séance ses présences sont closes : qui n'est pas venu est alors absent.",
   "settingHintSessionsBookingClosesMinutes": "Combien de minutes avant un cours les réservations ferment. 0 les laisse ouvertes jusqu'au début.",
@@ -23306,6 +23334,10 @@
   "settingLabelCounterCustomerlessSales": "Ventes sans client nommé",
   "settingLabelCounterDocumentChannel": "Comment le ticket quitte le comptoir",
   "settingLabelCounterFiscalObligation": "Règles fiscales des ventes au comptoir",
+  "settingLabelCounterFiscalYearStartMonth": "Mois de début de l'exercice",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingLabelCounterLayoutCashierReorder": "Les caissiers réordonnent les touches",
   "settingLabelCounterLayoutMaxCells": "Taille d'une disposition de caisse",
   "settingLabelCounterMaxDiscount": "Remise maximale à la caisse",
@@ -23478,6 +23510,9 @@
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Rendez-vous : temps gardé libre après",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Rendez-vous : temps gardé libre avant",
+  "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte (% du prix)",
+  "settingLabelSessionsAppointmentHoldMinutes": "Rendez-vous : durée de réservation le temps de payer l’acompte",
+  "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Rendez-vous : acomptes impayés qu’une personne peut avoir",
   "settingLabelSessionsAppointmentStepMinutes": "Rendez-vous : intervalle entre les créneaux",
   "settingLabelSessionsAttendanceCloseMinutes": "Cours : clôture des présences (minutes après)",
   "settingLabelSessionsBookingClosesMinutes": "Cours : clôture des réservations (minutes avant)",
@@ -28802,9 +28837,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{{sessions} session de caisse de ce mois est encore ouverte ou pas encore dans une clôture journalière. Clôturez-la, puis sa journée.} other{{sessions} sessions de caisse de ce mois sont encore ouvertes ou pas encore dans une clôture journalière. Clôturez-les, puis leurs journées.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Pas une preuve fiscale : {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Preuve fiscale : complète. La clôture est signée et déclare exactement cette période, ses écritures et ses totaux, et chaque écriture est signée par une clé que l'entreprise publie.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "une signature ne tient pas avec les clés que l'entreprise publie.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "les écritures ou les totaux ne sont pas la période que déclare la clôture signée.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "la clôture ne déclare pas les bornes de sa période (une clôture faite avant qu'elles ne soient déclarées).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "l'archive elle-même ne tient pas.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "une écriture ou la clôture attend encore sa signature.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "Le journal de caisse est conservé tel qu'il a été écrit : rien n'y est modifié ni supprimé.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{{months} mois de cet exercice n'est pas encore clôturé. Clôturez d'abord chaque mois.} other{{months} mois de cet exercice ne sont pas encore clôturés. Clôturez d'abord chaque mois.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "Aucun mois ni aucune année n'est encore clôturé.",
   "@tillJournalNoClose": {
@@ -28842,6 +28928,10 @@
   "tillJournalWaitsSignature": "Attend sa signature",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "Cet exercice chevaucherait un exercice déjà clôturé. Un nouveau début d'exercice s'applique à partir du prochain exercice non clôturé.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} en stock",
   "tillKeyPrice": "{amount} par {unit}",

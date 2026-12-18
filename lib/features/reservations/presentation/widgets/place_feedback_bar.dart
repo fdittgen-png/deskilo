@@ -13,6 +13,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../application/place_feedback_commands.dart';
 import '../../domain/place_feedback.dart';
 import '../../providers/place_feedback_providers.dart';
@@ -205,7 +206,7 @@ class PlaceFeedbackChip extends ConsumerWidget {
           ),
         ),
         child: ExcludeSemantics(child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(horizontal: KitMetrics.chipInset, vertical: AppSpacing.sm),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(
               (feedback.mine ?? 0) > 0 ? Icons.star : Icons.star_border,

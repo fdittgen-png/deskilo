@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../reservations/domain/space_code.dart';
 import '../../../reservations/presentation/widgets/reference_open.dart';
@@ -78,7 +79,7 @@ class MemberNoteBody extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(right: 2),
+                  padding: const EdgeInsets.only(right: AppSpacing.xxs),
                   child: Icon(icon,
                       size: 15, color: theme.colorScheme.primary),
                 ),

@@ -6,6 +6,7 @@ import '../core/l10n/context_l10n.dart';
 import '../core/theme/app_radius.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
+import '../core/ui/kit/kit_metrics.dart';
 import '../core/ui/motion.dart';
 import 'boot.dart';
 
@@ -69,7 +70,7 @@ class _SplashScreen extends StatelessWidget {
               // The theme's titleLarge is already the w700 page title.
               style: Theme.of(context).textTheme.pageTitle,
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: KitMetrics.splashGap),
             SizedBox(
               width: 96,
               child: LinearProgressIndicator(

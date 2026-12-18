@@ -83,7 +83,7 @@ class MemberContactCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 2),
+          padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xxs),
           child: Text(
             l10n.memberContactHeading.toUpperCase(),
             style: theme.textTheme.labelSmall?.copyWith(
@@ -94,7 +94,7 @@ class MemberContactCard extends ConsumerWidget {
         ),
         for (final (icon, text) in rows)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
             child: Row(children: [
               Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(width: AppSpacing.sm),

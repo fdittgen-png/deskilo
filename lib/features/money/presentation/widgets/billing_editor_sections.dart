@@ -34,7 +34,7 @@ class BillingVatHint extends StatelessWidget {
     );
     if (rate == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 2, bottom: AppSpacing.xs),
+      padding: const EdgeInsets.only(top: AppSpacing.xxs, bottom: AppSpacing.xs),
       child: Text(
         tariffRateId.isEmpty
             ? (l10n.billingPricesVatHint(rate))

@@ -130,7 +130,7 @@ class _ProcessStrip extends StatelessWidget {
           ),
         );
     Widget arrow() => Padding(
-          padding: const EdgeInsets.only(top: 2),
+          padding: const EdgeInsets.only(top: AppSpacing.xxs),
           child: Icon(
             Icons.chevron_right,
             size: 16,

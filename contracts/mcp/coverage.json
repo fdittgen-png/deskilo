@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "9a2f265d35bd81286952c43a81819663f8c608da1167064081a4d449c2945b99",
+ "contract_sha256": "41338a712121f74b6bbc34de70703a34176ee27e7a14dcdecf46bd3ad3414b5a",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",
@@ -411,13 +411,16 @@
   },
   "set_number_sequence": {
    "positive": [
-    "supabase/tests/database/288_mcp_setup_steps_writes.sql"
+    "supabase/tests/database/288_mcp_setup_steps_writes.sql",
+    "supabase/tests/database/779_mcp_quote_order_series.sql"
    ],
    "denial": [
-    "supabase/tests/database/288_mcp_setup_steps_writes.sql"
+    "supabase/tests/database/288_mcp_setup_steps_writes.sql",
+    "supabase/tests/database/779_mcp_quote_order_series.sql"
    ],
    "state": [
-    "supabase/tests/database/288_mcp_setup_steps_writes.sql"
+    "supabase/tests/database/288_mcp_setup_steps_writes.sql",
+    "supabase/tests/database/779_mcp_quote_order_series.sql"
    ]
   },
   "set_member_permissions_preset": {

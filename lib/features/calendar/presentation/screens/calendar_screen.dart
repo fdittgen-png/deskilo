@@ -18,6 +18,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/motion.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
@@ -218,7 +219,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: 48),
+                          padding: const EdgeInsets.only(top: KitMetrics.emptyStateTop),
                           // #1848 — a failed read is not an empty day.
                           child: read.hasError && !read.hasValue
                               ? ReadFailureBanner(key: const ValueKey('reserve-availability-unavailable'),
@@ -422,7 +423,7 @@ class _ReservationCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppSpacing.xxs),
                       Text(
                         location,
                         maxLines: 1,

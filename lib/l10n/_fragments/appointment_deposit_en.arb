@@ -1,0 +1,161 @@
+{
+  "settingLabelSessionsAppointmentHoldMinutes": "Appointments: time held while the deposit is paid",
+  "@settingLabelSessionsAppointmentHoldMinutes": {
+    "description": "#3637 the setting: how long a time is held while its deposit is paid"
+  },
+  "settingHintSessionsAppointmentHoldMinutes": "How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.",
+  "@settingHintSessionsAppointmentHoldMinutes": {
+    "description": "#3637 the hint of the hold length"
+  },
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "@settingLabelSessionsAppointmentDepositPercent": {
+    "description": "#3637 the setting: the share of the price asked as a deposit"
+  },
+  "settingHintSessionsAppointmentDepositPercent": "The share of an appointment's price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business's country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.",
+  "@settingHintSessionsAppointmentDepositPercent": {
+    "description": "#3637 the hint of the deposit share"
+  },
+  "settingLabelSessionsAppointmentMaxUnpaidDeposits": "Appointments: unpaid deposits a person may hold",
+  "@settingLabelSessionsAppointmentMaxUnpaidDeposits": {
+    "description": "#3637 the setting: how many unpaid deposits a person may hold at once"
+  },
+  "settingHintSessionsAppointmentMaxUnpaidDeposits": "How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.",
+  "@settingHintSessionsAppointmentMaxUnpaidDeposits": {
+    "description": "#3637 the hint of the unpaid deposit limit"
+  },
+  "servicesDepositPercent": "Deposit (% of the price)",
+  "@servicesDepositPercent": {
+    "description": "#3637 the service sheet: the share of the price asked as a deposit for an appointment"
+  },
+  "servicesDepositHelp": "Empty follows the business's setting; 0 asks none",
+  "@servicesDepositHelp": {
+    "description": "#3637 the helper under the deposit field"
+  },
+  "servicesDepositUnavailable": "No deposit is invoiced in {country} yet: an appointment here asks none.",
+  "@servicesDepositUnavailable": {
+    "description": "#3637 the deposit field where the country invoices no deposit",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "example": "Germany"
+      }
+    }
+  },
+  "servicesDepositRange": "A deposit is at most {max} of the price",
+  "@servicesDepositRange": {
+    "description": "#3637 the deposit field when its share is above the bound",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "100 %",
+        "description": "the share, arrives formatted as a percent"
+      }
+    }
+  },
+  "refusalSessionDepositUnsupported": "This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.",
+  "@refusalSessionDepositUnsupported": {
+    "description": "#3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)"
+  },
+  "refusalSessionDepositTooLate": "This time is too close to pay its deposit before the free cancellation ends. Pick a later time.",
+  "@refusalSessionDepositTooLate": {
+    "description": "#3637 a booking refused: the free cancellation ends before the deposit's hold would"
+  },
+  "refusalSessionDepositPending": "You already hold {n, plural, one{1 appointment} other{{n} appointments}} with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.",
+  "@refusalSessionDepositPending": {
+    "description": "#3637 a booking refused: the person holds as many unpaid deposits as the business allows",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
+  "@appointmentHeldForDeposit": {
+    "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
+      },
+      "time": {
+        "type": "String",
+        "example": "10:45",
+        "description": "the time, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
+      }
+    }
+  },
+  "appointmentPayDeposit": "Pay",
+  "@appointmentPayDeposit": {
+    "description": "#3637 the action that opens the person's finances to pay a deposit"
+  },
+  "lateDepositsTitle": "Deposits paid after their hold ended",
+  "@lateDepositsTitle": {
+    "description": "#3637 the card of deposits paid after their hold ended"
+  },
+  "lateDepositsIntro": "These appointments were not kept: the money stays the customer's credit until you say whether it was refunded or is kept as credit.",
+  "@lateDepositsIntro": {
+    "description": "#3637 what the card says"
+  },
+  "lateDepositLine": "{name} · {service} · {date}",
+  "@lateDepositLine": {
+    "description": "#3637 one late deposit: who, what and when",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Clara Dubois"
+      },
+      "service": {
+        "type": "String",
+        "example": "Massage"
+      },
+      "date": {
+        "type": "String",
+        "example": "16/12/2026"
+      }
+    }
+  },
+  "lateDepositAmounts": "{late} received for the deposit {number} of {deposit}",
+  "@lateDepositAmounts": {
+    "description": "#3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference",
+    "placeholders": {
+      "late": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the amount received, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
+      },
+      "deposit": {
+        "type": "String",
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
+      }
+    }
+  },
+  "lateDepositRefunded": "Refunded",
+  "@lateDepositRefunded": {
+    "description": "#3637 settle: the money was refunded"
+  },
+  "lateDepositKeptAsCredit": "Kept as credit",
+  "@lateDepositKeptAsCredit": {
+    "description": "#3637 settle: the money is kept as the customer's credit"
+  },
+  "lateDepositSettled": "Noted",
+  "@lateDepositSettled": {
+    "description": "#3637 after settling a late deposit"
+  },
+  "lateDepositNotSettled": "This could not be noted. Try again.",
+  "@lateDepositNotSettled": {
+    "description": "#3637 settling a late deposit failed"
+  }
+}

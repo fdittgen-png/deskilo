@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4371 C3 -- the French till journal screen: it says what the journal is and that it is not certified; last month is
-// closed from it and listed, signed; a kept archive is verified here and said to hold; a file that is no archive is
-// said to be none. At 390 and 1440.
+// closed from it and listed, signed; a kept archive is verified here and said to hold, and said apart to be fiscal
+// evidence; a file that is no archive is said to be none. At 390 and 1440.
 import 'dart:typed_data';
 
 import 'package:deskilo/core/demo/data/demo_till_journal.dart';
@@ -83,6 +83,8 @@ void main() {
             find.text(_en.tillJournalArchiveHolds('2026-11')),
             findsOneWidget,
           );
+          // #4930 -- the fiscal evidence is said apart, with the business's listed keys trusted
+          expect(find.text(_en.tillJournalEvidenceHolds), findsOneWidget);
 
           picked = Uint8List.fromList('not a zip'.codeUnits);
           await _verify(tester);
