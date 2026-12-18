@@ -124,6 +124,8 @@
   "sessionTimetableTitle": "Orario",
   "sessionTimetableSubtitle": "Le lezioni della settimana e le sessioni che creano per le prossime settimane.",
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
+  "sessionTimetableOpenCalendar": "Apri il calendario dei corsi",
+  "sessionBookingTeacherNotNamed": "Non indicato",
   "sessionTimetableNew": "Nuova voce dell'orario",
   "sessionTimetableEdit": "Modifica la voce dell'orario",
   "sessionTimetableEmpty": "Ancora nessuna lezione nell'orario.",

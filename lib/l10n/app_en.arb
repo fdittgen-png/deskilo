@@ -50645,6 +50645,10 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingTeacherNotNamed": "Not named",
+  "@sessionBookingTeacherNotNamed": {
+    "description": "#5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)"
+  },
   "sessionBookingTitle": "Classes",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -51917,6 +51921,10 @@
   "sessionTimetableNoPractitionerGives": "No practitioner gives this class yet: add it to a practitioner's services first.",
   "@sessionTimetableNoPractitionerGives": {
     "description": "#4804 the timetable: no practitioner gives the chosen class"
+  },
+  "sessionTimetableOpenCalendar": "Open the classes calendar",
+  "@sessionTimetableOpenCalendar": {
+    "description": "#5216 the timetable: the tooltip of the button that opens the calendar on its classes board"
   },
   "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
   "@sessionTimetableOutsideHours": {
