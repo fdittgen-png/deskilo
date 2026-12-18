@@ -9,6 +9,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/work_hours.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/closure_day.dart';
 import '../widgets/availability_tiles.dart';
@@ -131,11 +132,12 @@ class AvailabilityGranularity extends StatelessWidget {
             AppSpacing.lg,
             AppSpacing.md,
           ),
-          child: DropdownButtonFormField<BookingGranularity>(
+          // The section title above names it; no second label.
+          child: AppCompactDropdown<BookingGranularity>(
             key: const ValueKey('availability-granularity'),
-            isExpanded: true,
-            initialValue: granularity,
-            // The section title above names it; no second label.
+            expanded: true,
+            semanticLabel: l10n.availabilityGranularityTitle,
+            value: granularity,
             items: [
               for (final (value, label) in [
                 (
@@ -157,7 +159,7 @@ class AvailabilityGranularity extends StatelessWidget {
                 if (workingHoursOn)
                   (BookingGranularity.hours, l10n.availabilityGranularityHours),
               ])
-                DropdownMenuItem(value: value, child: Text(label)),
+                (value, label),
             ],
             onChanged: actions.setGranularity,
           ),
