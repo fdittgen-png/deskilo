@@ -10,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/customer_order.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
+import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
 String _statusLabel(AppLocalizations l10n, OrderStatus s) => switch (s) {
   OrderStatus.draft => l10n.invoicingStatusDraft,
@@ -38,7 +39,8 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
-  OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : refusal.missing.join(', ')),
+  OrderRefusalKind.incomplete =>
+    l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : salesDocumentMissingList(l10n, refusal.missing)),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
 };

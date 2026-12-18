@@ -108,3 +108,20 @@ StandaloneLineMissing? standaloneLineMissing(String key) {
   final raw = m.group(2)!;
   return (position: m.group(1)!, fact: StandaloneLineFact.fromWire(raw), raw: raw);
 }
+
+/// #5002 -- what a quote or an order names as missing of its own, beside the facts an invoice draft names.
+enum SalesDocumentFact {
+  validUntil('valid_until'),
+  requestedOn('requested_on'),
+  decidedOn('decided_on'),
+  unknown('');
+
+  const SalesDocumentFact(this.wire);
+
+  final String wire;
+
+  static SalesDocumentFact fromWire(String key) => values.firstWhere((f) => f.wire == key, orElse: () => unknown);
+}
+
+/// #5002 -- the position of a whole line a refusal names as incomplete (`line_2`); null for any other key.
+String? wholeLineMissing(String key) => RegExp(r'^line_(\d+)$').firstMatch(key)?.group(1);

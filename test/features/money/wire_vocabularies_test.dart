@@ -458,15 +458,14 @@ void main() {
   });
 
   group('accounting export format (named by its writer family)', () {
-    test('every offered format is worded; only a book report reads as its id', () {
+    test('every offered format is worded, a book report too (#5002)', () {
       final formats = {
         for (final c in ['FR', 'DE', 'PT', 'NO', 'LU', 'AT', 'DK', 'RO', 'CH', 'GB', 'US', 'CA', 'IT', 'ES', 'PL'])
           for (final f in formatsFor(c, reference: ActiveTaxReference.current)) f.id: f,
       };
       expect(formats.keys, containsAll(['fec', 'datev', 'saft_no', 'faia_lu', 'saft_pt', 'audit_trail', 'bundle']));
       for (final f in formats.values) {
-        final asId = f.kind == ExportKind.bookReport;
-        expect(accountingFormatName(_en, f), asId ? f.id : isNot(f.id), reason: f.id);
+        expect(accountingFormatName(_en, f), isNot(f.id), reason: f.id);
       }
       expect(accountingFormatName(_en, formats['saft_no']!), _en.invoiceExportSafTNo);
       expect(accountingFormatName(_en, formats['faia_lu']!), _en.invoiceExportFaiaLu);

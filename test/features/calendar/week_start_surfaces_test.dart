@@ -16,6 +16,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
 /// 2026-11-01 is a Sunday: the day whose column tells the first day.
 final _firstOfNovember = DateTime(2026, 11);
@@ -182,13 +183,14 @@ void main() {
           WeekStartPref.monday => 1,
           _ => 6,
         });
-        // ... and the language, the date syntax and the words are untouched.
+        // ... the words stay the interface's (#4818's two-format rule) ...
         expect(picker.narrowWeekdays, app.narrowWeekdays);
         expect(picker.okButtonLabel, app.okButtonLabel);
         expect(picker.cancelButtonLabel, app.cancelButtonLabel);
         expect(picker.dateInputLabel, app.dateInputLabel);
-        expect(picker.formatMediumDate(_thursday), app.formatMediumDate(_thursday));
-        expect(picker.formatMonthYear(_thursday), app.formatMonthYear(_thursday));
+        // ... and the dates it writes follow the page's format locale (#5002), here en_US.
+        expect(picker.formatMediumDate(_thursday), DateFormat.MMMEd('en_US').format(_thursday));
+        expect(picker.formatMonthYear(_thursday), DateFormat.yMMMM('en_US').format(_thursday));
         await tester.tap(find.text(app.cancelButtonLabel));
         await tester.pumpAndSettle();
       }

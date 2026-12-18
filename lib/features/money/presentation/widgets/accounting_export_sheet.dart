@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -11,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_capability.dart';
 import '../../domain/accounting_format.dart';
 import '../../domain/accounting_targets_saft.dart';
+import '../../domain/book_report.dart';
 
 /// Picks the accounting export (#669).
 ///
@@ -199,7 +199,13 @@ String accountingFormatName(AppLocalizations l10n, AccountingFormat format) => s
   ExportKind.frEReporting => l10n.invoiceExportFrEReporting,
   ExportKind.archiveBundle => l10n.invoiceExportBundle,
   ExportKind.gobd => l10n.invoiceExportGobd,
-  ExportKind.bookReport => format.id,
+  // #5002 -- a book report is named as the reports name it, never by its identifier
+  ExportKind.bookReport => switch (BookReport.of(format.id)) {
+    BookReport.generalLedger => l10n.reportDocGeneralLedger,
+    BookReport.trialBalance => l10n.reportDocTrialBalance,
+    BookReport.journals => l10n.reportDocJournals,
+    null => format.id,
+  },
 };
 
 String _saftFinancialName(AppLocalizations l10n, String id) => switch (SaftFinancialFile.of(id)) {

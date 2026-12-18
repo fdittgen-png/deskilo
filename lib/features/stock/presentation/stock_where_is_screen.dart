@@ -7,14 +7,18 @@
 // #4432: a place row with a lot, and a piece, open "Every movement" of that lot or piece.
 // #5225: on site and on the road are told apart, each said once; a place outside says which way the goods went; places
 // and units read as the stock's lists read them.
+import 'dart:async';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/date_field.dart';
 import '../../../core/ui/kit/page_bar.dart';
@@ -188,7 +192,8 @@ List<Widget> _places(BuildContext context, WhereIsAnswer answer, String workspac
 }
 
 /// #5225 -- the road once: each transfer with its from and to now; at a past day (a transfer keeps no past states) the
-/// ledger's road balance alone.
+/// ledger's road balance alone. Each row opens Transfers, where the loads on the road are received; that page lists the
+/// open loads and takes no filter, so a past day's row opens it as it is.
 List<Widget> _transit(BuildContext context, WhereIsAnswer answer, _Words words) {
   final l10n = context.l10n;
   final transit = answer.transit ?? const <WhereIsTransit>[];
@@ -202,15 +207,19 @@ List<Widget> _transit(BuildContext context, WhereIsAnswer answer, _Words words) 
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockWhereIsTransitLine(words.code(t.fromCode), words.code(t.toCode))),
         trailing: Text(_quantity(context, t.quantity, answer.unit), style: Theme.of(context).textTheme.titleMedium),
+        onTap: () => _openTransfers(context),
       ),
     if (transit.isEmpty)
       ListTile(
         key: const ValueKey('stock-where-transit-total'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockWhereIsOnRoad(_quantity(context, road, answer.unit))),
+        onTap: () => _openTransfers(context),
       ),
   ];
 }
+
+void _openTransfers(BuildContext context) => unawaited(context.push(Routes.stockTransfers));
 
 /// #5225 -- a place outside says which way the goods went, never a signed balance: "54 pieces came in", "2 pieces went out".
 List<Widget> _away(BuildContext context, WhereIsAnswer answer, _Words words) {

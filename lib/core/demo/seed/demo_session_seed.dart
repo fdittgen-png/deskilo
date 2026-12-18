@@ -126,18 +126,10 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
 Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
   final from = DateTime(today.year, today.month);
   final tuesday = DateTime(today.year, today.month, today.day - today.weekday + DateTime.tuesday);
-  TimetableEntry yoga(String id, int weekday, int startMinute, int minutes, {DateTime? only}) => TimetableEntry(
-    id: id,
-    serviceId: demoStudioClassId,
-    practitionerId: 'demo-practitioner-ines',
-    roomId: 'demo-room-studio',
-    weekday: weekday,
-    startMinute: startMinute,
-    durationMinutes: minutes,
-    capacity: 12,
-    validFrom: only ?? from,
-    validUntil: only,
-  );
+  TimetableEntry yoga(String id, int weekday, int startMinute, int minutes, {DateTime? only}) => TimetableEntry(id: id,
+      serviceId: demoStudioClassId, practitionerId: 'demo-practitioner-ines', roomId: 'demo-room-studio',
+      weekday: weekday, startMinute: startMinute, durationMinutes: minutes, capacity: 12, validFrom: only ?? from,
+      validUntil: only);
   return {
     'ws-1': [
       yoga('demo-timetable-yoga-tuesday', 2, 9 * 60 + 30, 60),
@@ -155,17 +147,9 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
 
 /// A class of Studio Brighton's week: Dalia gives it in Studio A.
 TimetableEntry _studioClass(String service, int weekday, int startMinute, int minutes, int places, DateTime from) =>
-    TimetableEntry(
-      id: 'demo-studio-$service-$weekday',
-      serviceId: service,
-      practitionerId: 'demo-studio-dalia',
-      roomId: 'demo-studio-room-a',
-      weekday: weekday,
-      startMinute: startMinute,
-      durationMinutes: minutes,
-      capacity: places,
-      validFrom: from,
-    );
+    TimetableEntry(id: 'demo-studio-$service-$weekday', serviceId: service, practitionerId: 'demo-studio-dalia',
+        roomId: 'demo-studio-room-a', weekday: weekday, startMinute: startMinute, durationMinutes: minutes,
+        capacity: places, validFrom: from);
 
 /// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
 Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) => {
@@ -341,13 +325,11 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
-/// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults filled in.
-typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step,
-    DepositAsked deposit});
 /// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
-typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to});
+typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to, String bookingId,
+    String serviceId, String memberId});
 
 /// #3637 -- the Demo's appointments, as 1176 and 1186 keep them: a service's free times are the hours of each practitioner
 /// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
@@ -364,25 +346,16 @@ class DemoAppointments implements AppointmentPort {
       paid: (b) => _book.restate(b, SessionBookingState.booked),
       lapsed: (b, s) => [_book.restate(b, SessionBookingState.cancelled), _held.removeWhere((h) => h.sessionId == s)]);
 
-  Future<List<_Appt>> _services(String ws) async => [
-    for (final s in await deposits.follow().then((_) => _money.commercialTerms.fetchServices(ws)))
-      if (s.active && s.session.offeredAs?.wire == 'appointment' && (s.durationMinutes ?? 0) > 0)
-        (id: s.id, name: s.name, minutes: s.durationMinutes!, roomKind: s.session.roomKind.trim().toLowerCase(),
-         online: s.session.delivery?.wire == 'online',
-         before: s.session.appointment.bufferBefore ?? SettingDefaults.sessionsAppointmentBufferBeforeMinutes,
-         after: s.session.appointment.bufferAfter ?? SettingDefaults.sessionsAppointmentBufferAfterMinutes,
-         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, deposit: (id: s.id,
-         name: s.name, price: s.priceCents, percent: s.session.appointment.depositPercent, vatRateId: s.vatRateId)),
-  ];
+  Future<List<DemoAppt>> _services(String ws) => deposits.follow().then((_) => demoAppointmentServices(_money, ws));
 
-  Future<_Appt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
+  Future<DemoAppt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
 
   List<SessionPractitioner> _givers(String ws, String serviceId, String? practitionerId) => [
     for (final p in demoSessionPractitioners[ws] ?? const <SessionPractitioner>[])
       if (!p.retired && p.serviceIds.contains(serviceId) && (practitionerId == null || p.id == practitionerId)) p,
   ]..sort((a, b) => switch (compareNames(a.displayName, b.displayName)) { 0 => a.id.compareTo(b.id), final c => c });
 
-  List<String?> _rooms(String ws, _Appt s) => s.online
+  List<String?> _rooms(String ws, DemoAppt s) => s.online
       ? const [null]
       : [
           for (final r in (demoSessionRooms[ws] ?? const <SessionRoom>[]).toList()
@@ -394,7 +367,7 @@ class DemoAppointments implements AppointmentPort {
       !_held.any((h) => whose(h) && h.from.isBefore(to) && from.isBefore(h.to));
 
   /// The starts on the step inside [p]'s hours of [day], within the booking window.
-  Iterable<DateTime> _starts(SessionPractitioner p, _Appt s, DateTime day) sync* {
+  Iterable<DateTime> _starts(SessionPractitioner p, DemoAppt s, DateTime day) sync* {
     final now = _money.clock();
     final latest = now.add(const Duration(days: SettingDefaults.sessionsBookingOpensDays));
     for (final h in p.hours.where((h) => h.weekday == day.weekday)) {
@@ -406,7 +379,7 @@ class DemoAppointments implements AppointmentPort {
   }
 
   /// Every free time of [s] on [day] for [practitionerId] or anyone, by start then the fixed order.
-  List<_Free> _free(String ws, _Appt s, String? practitionerId, DateTime day) {
+  List<_Free> _free(String ws, DemoAppt s, String? practitionerId, DateTime day) {
     final rooms = _rooms(ws, s);
     final givers = _givers(ws, s.id, practitionerId);
     final out = <_Free>[];
@@ -453,44 +426,66 @@ class DemoAppointments implements AppointmentPort {
     final s = await _service(workspaceId, serviceId);
     if (s == null) throw _refused({'reason': SessionBookingRefusal.notBookable.wire});
     final deposit = deposits.depositFor(workspaceId, s.deposit, memberId: memberId, startsAt: startsAt);
-    final pick = _free(workspaceId, s, practitionerId, demoDateOf(startsAt))
-        .where((f) => f.time.startsAt == startsAt)
-        .firstOrNull;
-    if (pick == null) {
-      final next = _next(workspaceId, s, practitionerId, startsAt);
-      throw _refused({'reason': SessionBookingRefusal.taken.wire, 'next': next});
-    }
-    final t = pick.time;
-    final session = BookableSession(
-        id: 'demo-appointment-${_held.length + 1}', serviceName: s.name, startsAt: t.startsAt, endsAt: t.endsAt,
-        capacity: 1, roomName: pick.rooms.first ?? '', practitionerId: t.practitionerId, serviceId: s.id);
-    _book.put(session);
-    final booked = await _book.book(workspaceId, requestId: requestId, sessionId: session.id, memberId: memberId);
-    final held = deposit == 0 ? null : await deposits.hold(workspaceId, sessionId: session.id,
+    final (session: session, booking: booked, time: t) = await _place(workspaceId, requestId, s,
+        (practitionerId: practitionerId, startsAt: startsAt, memberId: memberId));
+    final held = deposit == 0 ? null : await deposits.hold(workspaceId, sessionId: session,
         bookingId: booked.bookingId, memberId: memberId, service: s.deposit, amount: deposit);
     final booking = held == null ? booked : SessionBookingAnswer(bookingId: booked.bookingId, heldUntil: held.until,
         state: SessionBookingState.held, deposit: DepositDue(invoiceId: held.invoiceId, number: held.number,
             amountMinor: held.amount, currency: held.currency));
-    _held.add((sessionId: session.id, practitionerId: t.practitionerId, room: pick.rooms.first,
-        from: t.startsAt.subtract(Duration(minutes: s.before)), to: t.endsAt.add(Duration(minutes: s.after))));
-    return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: session.id,
+    return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: session,
         practitionerId: t.practitionerId, startsAt: t.startsAt, endsAt: t.endsAt);
   }
 
-  /// The next free times after [after], from its day on over the booking window, as a refusal names them.
-  List<Map<String, String>> _next(String ws, _Appt s, String? practitionerId, DateTime after) {
-    final out = <FreeTime>[];
-    final first = demoDateOf(after);
-    for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < demoNextFreeCount; d++) {
-      final day = DateTime(first.year, first.month, first.day + d);
-      out.addAll(_onePerStart(_free(ws, s, practitionerId, day)).where((f) => f.startsAt.isAfter(after)));
-    }
-    return [
-      for (final f in out.take(demoNextFreeCount))
-        {'practitioner_id': f.practitionerId, 'starts_at': f.startsAt.toUtc().toIso8601String(),
-         'ends_at': f.endsAt.toUtc().toIso8601String()},
-    ];
+  /// #3637 (1196) -- [bookingId] moved to [startsAt]: its old time given up first (given back when the new one is not
+  /// free), a new session and booking, the deposit following it, held until the same moment while unpaid.
+  @override
+  Future<AppointmentAnswer> reschedule(String workspaceId, {required String requestId, required String bookingId,
+      String? practitionerId, required DateTime startsAt}) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final given = _held.where((h) => h.bookingId == bookingId).toList();
+    final s = given.isEmpty ? null : await _service(workspaceId, given.first.serviceId);
+    if (s == null) throw demoSessionRefusal(DkCode.dko09, jsonEncode({'reason': 'unknown'}));
+    _held.removeWhere((h) => h.bookingId == bookingId);
+    final p = await _place(workspaceId, requestId, s,
+        (practitionerId: practitionerId, startsAt: startsAt, memberId: given.first.memberId),
+        giveBack: () => _held.addAll(given));
+    _book.restate(bookingId, SessionBookingState.cancelled);
+    final until = deposits.moved(bookingId, sessionId: p.session, newBookingId: p.booking.bookingId);
+    final booking = until == null ? p.booking
+        : SessionBookingAnswer(bookingId: p.booking.bookingId, state: SessionBookingState.held, heldUntil: until);
+    return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: p.session,
+        practitionerId: p.time.practitionerId, startsAt: p.time.startsAt, endsAt: p.time.endsAt);
   }
+
+  /// The session of one for [s] at [at]'s start and its member's booking in it; refused with the next free times, after
+  /// [giveBack].
+  Future<({String session, SessionBookingAnswer booking, FreeTime time})> _place(String ws, String requestId,
+      DemoAppt s, ({String? practitionerId, DateTime startsAt, String memberId}) at,
+      {void Function()? giveBack}) async {
+    final (:practitionerId, :startsAt, :memberId) = at;
+    final pick =
+        _free(ws, s, practitionerId, demoDateOf(startsAt)).where((f) => f.time.startsAt == startsAt).firstOrNull;
+    if (pick == null) {
+      giveBack?.call();
+      throw _refused({'reason': SessionBookingRefusal.taken.wire, 'next': _next(ws, s, practitionerId, startsAt)});
+    }
+    final t = pick.time;
+    final session = BookableSession(id: 'demo-appointment-$requestId', serviceName: s.name, startsAt: t.startsAt,
+        endsAt: t.endsAt, capacity: 1, roomName: pick.rooms.first ?? '', practitionerId: t.practitionerId,
+        serviceId: s.id, appointment: true);
+    _book.put(session);
+    final booked = await _book.book(ws, requestId: requestId, sessionId: session.id, memberId: memberId);
+    _held.add((sessionId: session.id, practitionerId: t.practitionerId, room: pick.rooms.first,
+        from: t.startsAt.subtract(Duration(minutes: s.before)), to: t.endsAt.add(Duration(minutes: s.after)),
+        bookingId: booked.bookingId, serviceId: s.id, memberId: memberId));
+    return (session: session.id, booking: booked, time: t);
+  }
+
+  /// The next free times after [after], as a refusal names them.
+  List<Map<String, String>> _next(String ws, DemoAppt s, String? practitionerId, DateTime after) => demoNextFreeTimes(
+      after, (day) => [for (final f in _onePerStart(_free(ws, s, practitionerId, day)))
+        (practitionerId: f.practitionerId, startsAt: f.startsAt, endsAt: f.endsAt)]);
 
   static AppointmentAnswer _replay(AppointmentAnswer a) => AppointmentAnswer(
       booking: DemoSessionBooking.replayed(a.booking),

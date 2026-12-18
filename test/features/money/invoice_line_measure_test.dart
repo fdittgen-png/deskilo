@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4162 -- the invoice sheet states an issued commercial line's exact quantity
-// and unit at its entered price (1.5 h at 90 EUR, 0.75 kg at 12.5 EUR per 10
+// and unit at its entered price (1.5 h at 90.00 EUR, 0.75 kg at 12.50 EUR per 10
 // kg), never the legacy integer; a legacy line of several units shows its quantity at the unit price the PDF prints;
 // a line recorded by a newer version is shown and said to be unusable here. On
 // a phone and on a desk.
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_line_measure.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -167,28 +168,30 @@ Future<void> _expectMeasures(WidgetTester tester) async {
     return found.evaluate().isEmpty ? null : tester.widget<Text>(found).data;
   }
 
-  expect(await measureOf(0), '1.5 h at 90 EUR');
-  expect(await measureOf(1), '0.75 kg at 12.5 EUR per 10 kg');
+  expect(await measureOf(0), '1.5 h at 90.00 EUR');
+  expect(await measureOf(1), '0.75 kg at 12.50 EUR per 10 kg');
   expect(await measureOf(2), contains('2.25 · Recorded by a newer version'));
   // #5221 -- a legacy line of several units states its quantity and the unit price the PDF prints
   expect(await measureOf(3), '3 at €3.00');
   expect(tester.takeException(), isNull);
 }
 
+const _format = AppFormat(locale: 'en', currencyCode: 'EUR');
+
 void main() {
   test('the measure text of each kind of line', () {
     final l10n = AppLocalizationsEn();
-    expect(invoiceLineMeasureText(l10n, _hours), '1.5 h at 90 EUR');
+    expect(invoiceLineMeasureText(l10n, _hours, _format), '1.5 h at 90.00 EUR');
     expect(
-      invoiceLineMeasureText(l10n, _kilos),
-      '0.75 kg at 12.5 EUR per 10 kg',
+      invoiceLineMeasureText(l10n, _kilos, _format),
+      '0.75 kg at 12.50 EUR per 10 kg',
     );
     expect(
-      invoiceLineMeasureText(l10n, _future),
+      invoiceLineMeasureText(l10n, _future, _format),
       startsWith('2.25 · '),
       reason: 'the raw quantity of a newer version is shown, never 1',
     );
-    expect(invoiceLineMeasureText(l10n, _legacy), isNull);
+    expect(invoiceLineMeasureText(l10n, _legacy, _format), isNull);
     expect(_hours.commercial, isA<CommercialLineV1>());
     expect(_future.commercial, isA<CommercialLineUnsupported>());
   });

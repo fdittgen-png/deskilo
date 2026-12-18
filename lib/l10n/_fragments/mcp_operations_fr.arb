@@ -46,5 +46,6 @@
   "mcpOpBookSession": "Réserver un cours ou un rendez-vous pour vous",
   "mcpOpCancelSessionBooking": "Annuler votre réservation d'un cours ou d'un rendez-vous",
   "mcpOpMySessionBookings": "Voir vos réservations de cours et de rendez-vous",
-  "mcpOpMySessionHoldings": "Voir vos carnets et abonnements"
+  "mcpOpMySessionHoldings": "Voir vos carnets et abonnements",
+  "mcpOpBookAppointment": "Prendre un rendez-vous pour vous"
 }

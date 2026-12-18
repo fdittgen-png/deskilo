@@ -9,6 +9,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../locale/device_locale.dart';
 import '../settings/region_defaults.dart';
 import '../settings/setting_defaults.g.dart';
+import '../time/clock.dart';
 import '../trace/trace_logger.dart';
 import 'app_format.dart';
 import 'format_prefs.dart';
@@ -147,6 +148,17 @@ AppFormat businessClockFormatOf(BuildContext context) =>
 /// file of a personal surface reads.
 AppFormat personalFormatOf(BuildContext context) =>
     _formatOf(context, personalFormatProvider);
+
+/// #5002 -- the app clock's now from a widget that has no `ref`, for [AppFormat.stamp]: without a scope above it (a
+/// sheet pumped on its own) [orElse], so the stamp reads as it did before the year was added.
+DateTime appNowOf(BuildContext context, {required DateTime orElse}) {
+  try {
+    return ProviderScope.containerOf(context, listen: false).read(clockProvider).now();
+  } on StateError catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.debug, 'i18n', 'format_controller: no scope for the clock', error: e, stackTrace: st);
+    return orElse;
+  }
+}
 
 AppFormat _formatOf(
   BuildContext context,
