@@ -237,6 +237,12 @@ signal that the later one must take the next number.
 - If a fix adds an affordance (button, banner), a test must tap it.
 - Structural widget tests only — no platform-baselined golden PNGs.
 - Fakes over mocks for the service layer; `mocktail` only for widget-level callbacks.
+- **Every nested surface is reached, excluded or held as debt (#5219, UX-01).** A task, sheet, dialog, choice menu or
+  picker opened over a page is found in the syntax tree of lib (`tool/nested_surfaces/scan.dart`); a test reaches it by
+  naming the widget it builds or the public function that opens it. The rest is debt in
+  `docs/testing/nested_surfaces/<module>.json`, which never grows: a new surface gets a test or an exclusion with its
+  reason. `dart run tool/nested_surfaces.dart` lowers the ledger and carries a moved surface's debt; it refuses to raise
+  it. `acceptance.json` traces each audit finding to its source and the proof that closes it.
 - **A claim about the DATABASE is proved in the database (#1226).** RLS,
   a definer function's guard, a trigger, an idempotency check: none of
   them can be tested by a Dart fake, and a lint that greps the migration

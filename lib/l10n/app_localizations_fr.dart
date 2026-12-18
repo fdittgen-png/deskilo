@@ -22537,7 +22537,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemGroupDeleted => 'Groupe supprimé.';
 
   @override
-  String get itemGroupDepositAmount => 'Montant de la consigne (centimes)';
+  String get itemGroupDepositAmount => 'Montant de la consigne';
 
   @override
   String get itemGroupDepositItem => 'Article de consigne';
@@ -25044,6 +25044,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get masterDataVatDesc => 'Les taux que vos documents appliquent';
+
+  @override
+  String get masterDataVatUndecided => 'Pas encore choisi';
 
   @override
   String get masterListInUse => 'En usage';
@@ -33643,6 +33646,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderQuantityDecimals => 'Six décimales au plus';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Enregistrer une réception';
 
   @override
@@ -33660,6 +33668,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description : refusés';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description : refusé, en $unit';
   }
 
   @override
@@ -33777,6 +33790,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseOrderVatRate => 'Taux de TVA (%)';
+
+  @override
+  String get purchaseOrderVatUndecided =>
+      'Choisissez un taux de TVA, ou Sans TVA.';
 
   @override
   String get purchaseOrdersEmpty =>
@@ -46431,7 +46448,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Coût total (unités mineures)';
+  String get stockPutAwayCostTotal => 'Coût total hors TVA';
 
   @override
   String get stockPutAwayCostUnknown => 'Inconnu';
@@ -46539,6 +46556,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPutAwayVariant => 'Variante';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity pièces',
+      one: '$quantity pièce',
+      zero: '$quantity pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46571,7 +46600,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'Ce coût n’est pas valide : un total en unités mineures, et un taux seulement pour une autre devise.';
+      'Ce coût n’est pas valide : un total est un montant de la devise, et un taux seulement pour une autre devise.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47763,7 +47792,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockValueUncostedTitle => 'Coût inconnu';
 
   @override
-  String get stockVariantPrice => 'Prix propre (unités mineures, facultatif)';
+  String get stockVariantPrice => 'Prix propre (facultatif)';
 
   @override
   String get stockVariantsAdd => 'Ajouter une variante';
@@ -47788,6 +47817,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockWhereIsAway => 'Sorti ou venu de l\'extérieur';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity en entrée';
+  }
+
+  @override
   String get stockWhereIsNow => 'Maintenant';
 
   @override
@@ -47795,8 +47829,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n\'est tenu dans un emplacement à cette date.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity en tout';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity en route';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity sur place';
   }
 
   @override
@@ -47826,6 +47865,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'De $from à $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity en sortie';
   }
 
   @override

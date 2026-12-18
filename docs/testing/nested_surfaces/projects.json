@@ -1,0 +1,8 @@
+{
+  "debt": {
+    "lib/features/projects/presentation/project_editor.dart::showScopedFormSheet>ProjectEditorState": 1,
+    "lib/features/projects/presentation/project_editor_fields.dart::showAppTimePicker>inline": 1,
+    "lib/features/projects/presentation/project_record_screen.dart::showAppDialog>inline": 1
+  },
+  "excluded": {}
+}

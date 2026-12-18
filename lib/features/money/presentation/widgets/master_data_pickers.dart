@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart' show FormErrorsScope;
 import '../../providers/money_providers.dart' show vatRatesProvider;
 
 /// Whether [percent] (null: none) is the rate of one of [rates].
@@ -20,7 +21,16 @@ const _noVat = 'none';
 
 /// A VAT rate of the business, picked by its identity (two rates may share a percentage); the percent is never typed (#4479).
 class VatRatePicker extends ConsumerWidget {
-  const VatRatePicker({super.key, required this.rateId, required this.percent, required this.onChanged, required this.label, this.enabled = true});
+  const VatRatePicker({
+    super.key,
+    required this.rateId,
+    required this.percent,
+    required this.onChanged,
+    required this.label,
+    this.enabled = true,
+    this.fieldKey,
+    this.undecided = false,
+  });
 
   /// The rate the row holds; null while none is chosen.
   final String? rateId;
@@ -33,6 +43,12 @@ class VatRatePicker extends ConsumerWidget {
   final String label;
   final bool enabled;
 
+  /// The key the form's problems name this field by: a problem under it is said under the field.
+  final String? fieldKey;
+
+  /// #5226 -- no rate and no "No VAT" was chosen yet: the field says so, it never shows "No VAT" for a line not decided.
+  final bool undecided;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(vatRatesProvider)) {
     AsyncData(:final value) => _VatChoice(
@@ -44,6 +60,8 @@ class VatRatePicker extends ConsumerWidget {
       percent: percent,
       onChanged: enabled ? onChanged : null,
       label: label,
+      fieldKey: fieldKey,
+      undecided: undecided && rateId == null && percent == null,
     ),
     AsyncError(:final error) => ReadFailureBanner(
       key: const ValueKey('vat-rates-failed'),
@@ -60,13 +78,24 @@ bool vatRateIsListed(List<VatRate> rates, String? rateId, double? percent) =>
 
 /// The choice once the rates are read: none, each rate, and a held rate that is none of them, shown as it is and flagged.
 class _VatChoice extends StatelessWidget {
-  const _VatChoice({super.key, required this.rates, required this.rateId, required this.percent, required this.onChanged, required this.label});
+  const _VatChoice({
+    super.key,
+    required this.rates,
+    required this.rateId,
+    required this.percent,
+    required this.onChanged,
+    required this.label,
+    this.fieldKey,
+    this.undecided = false,
+  });
 
   final List<VatRate> rates;
   final String? rateId;
   final double? percent;
   final ValueChanged<VatRate?>? onChanged;
   final String label;
+  final String? fieldKey;
+  final bool undecided;
 
   @override
   Widget build(BuildContext context) {
@@ -79,16 +108,24 @@ class _VatChoice extends StatelessWidget {
     final known = current == _noVat || rates.any((r) => r.id == current);
     final picked = onChanged;
     return AppDropdownField<String>(
-      key: ValueKey('vat-$current'),
+      key: ValueKey(undecided ? 'vat-undecided' : 'vat-$current'),
       label: label,
-      value: current,
+      value: undecided ? null : current,
+      hint: undecided ? l.masterDataVatUndecided : null,
+      fieldKey: fieldKey,
       error: listed ? null : l.masterDataUnlisted,
       items: [
         if (!known) (current, percent == null ? current : format.ratePercent(percent!)),
         (_noVat, l.masterDataNoVat),
         for (final r in rates) (r.id, '${r.label} (${format.ratePercent(r.percent)})'),
       ],
-      onChanged: picked == null ? null : (v) => picked(rates.where((r) => r.id == v).firstOrNull),
+      onChanged: picked == null
+          ? null
+          : (v) {
+              // a pick answers the form's problem under the field too, also while the field flags a rate not in the list
+              if (fieldKey case final key?) FormErrorsScope.maybeOf(context)?.onEdit(key);
+              picked(rates.where((r) => r.id == v).firstOrNull);
+            },
     );
   }
 }

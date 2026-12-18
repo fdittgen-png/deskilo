@@ -1,0 +1,6 @@
+{
+  "debt": {
+    "lib/features/search/presentation/search_palette.dart::showAppDialog>_SearchPalette": 1
+  },
+  "excluded": {}
+}

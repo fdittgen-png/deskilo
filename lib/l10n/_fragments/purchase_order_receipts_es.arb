@@ -6,6 +6,7 @@
   "purchaseOrderReceiveNothing": "Indique lo que llegó de al menos una línea",
   "purchaseOrderReceivedOn": "Llegó el",
   "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceiveNote": "Nota (opcional)",
   "purchaseBillOrder": "Pedido de compra",
   "purchaseBillOrderHint": "El pedido que cobra esta factura: sus importes se toman y siguen editables",

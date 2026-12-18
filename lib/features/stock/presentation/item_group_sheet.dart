@@ -94,7 +94,7 @@ class _GroupDraft {
         'count': '${group?.params['count_every_days'] ?? ''}',
         'age': '${group?.params['min_age'] ?? ''}',
         'keyColour': '${group?.params[groupParamColour] ?? ''}',
-        'depositMinor': '${group?.params[groupParamDepositMinor] ?? ''}',
+        'depositMinor': switch (int.tryParse('${group?.params[groupParamDepositMinor] ?? ''}')) { final m? => amountInputText(m, currency: format.currencyCode, locale: format.locale), null => '' },
         ...GroupUnitProposals.initial(group?.params ?? const {}, format),
         'reorderPoint': _shownQuantity(format, group?.params['reorder_point_default']),
         'reorderQty': _shownQuantity(format, group?.params['reorder_quantity_default']),
@@ -168,7 +168,7 @@ class _GroupDraft {
       groupParamColour: _text('keyColour'),
       groupParamTillShowsStock: showsStock,
       groupParamDepositItem: depositItem,
-      groupParamDepositMinor: _int('depositMinor'),
+      groupParamDepositMinor: format.readAmount(fields.text('depositMinor'), currency: format.currencyCode, allowNegative: false).minor, // #5227 -- an amount of the business's currency, never typed in minor units
       groupParamLabelTemplate: labelFormat,
       // the units decide what an item sells for and costs: sent only by someone who may see it, as the VAT rate is
       if (financeAllowed) ..._units.parameters(),
@@ -189,7 +189,7 @@ class _GroupDraft {
   /// The till's own settings: a colour is #rrggbb, a deposit an amount (a category is picked from the list).
   FieldErrors _tillErrors(AppLocalizations l10n) => {
     if (fields.text('keyColour').isNotEmpty && !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(fields.text('keyColour'))) 'keyColour': l10n.stockReasonOutOfRange,
-    if (fields.text('depositMinor').isNotEmpty && _int('depositMinor') == null) 'depositMinor': l10n.stockReasonOutOfRange,
+    if (format.readAmount(fields.text('depositMinor'), currency: format.currencyCode, allowNegative: false).problem case final problem?) 'depositMinor': amountInputProblemText(l10n, problem, currency: format.currencyCode),
   };
 
   FieldErrors validate(AppLocalizations l10n) => {
@@ -343,8 +343,8 @@ class _GroupDraft {
       AppDropdownField<String?>(key: const ValueKey('item-group-deposit-item'), label: l10n.itemGroupDepositItem, value: depositItem,
         items: [(null, l10n.itemGroupNotSet), for (final i in choices.items) (i.id, i.name)], onChanged: (v) => edit(() => depositItem = v)),
       const FormGap(),
-      AppTextField(key: const ValueKey('item-group-deposit-minor'), controller: fields['depositMinor'], fieldKey: 'depositMinor', label: l10n.itemGroupDepositAmount,
-        keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly], onChanged: (_) => _preview = null),
+      AppAmountField(key: const ValueKey('item-group-deposit-minor'), controller: fields['depositMinor'], fieldKey: 'depositMinor', label: l10n.itemGroupDepositAmount,
+        currency: format.currencyCode, allowNegative: false, onChanged: (_) => _preview = null),
       if (choices.labels) ...[const FormGap(), LabelFormatField(fieldKey: const ValueKey('item-group-label-template'), value: labelFormat,
         lost: labelFormat == null ? group?.labelLost : null, onChanged: (v) => edit(() => labelFormat = v))],
   ];
