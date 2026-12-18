@@ -256,5 +256,9 @@
   "demoSessionResetAsk": "Put the demo back as it started? What you did here is lost.",
   "@demoSessionResetAsk": {
     "description": "#4832 the Demo bar asks once before Reset throws away what the visitor did"
+  },
+  "demoEntryPreparing": "Opening the demo…",
+  "@demoEntryPreparing": {
+    "description": "#5218 said while the demo is being opened, after the visitor chose to start it"
   }
 }

@@ -30,5 +30,16 @@
   "guestPassProblemHourlyOneDay": "Un pass à l'heure vaut pour un seul jour.",
   "guestPassNameRequired": "Saisissez un nom.",
   "guestPassPriceInvalid": "Saisissez un prix.",
-  "guestPassSaveFailed": "Le pass n'a pas pu être enregistré."
+  "guestPassSaveFailed": "Le pass n'a pas pu être enregistré.",
+  "guestPassDaysLess": "Un jour de moins",
+  "guestPassDaysMore": "Un jour de plus",
+  "guestPassMethod": "Moyen de paiement",
+  "guestPassProblemBeforeToday": "Le pass commence avant aujourd'hui. Choisissez un autre premier jour.",
+  "guestPassProblemHorizon": "Les réservations sont ouvertes jusqu'au {last} : le pass doit se terminer d'ici là.",
+  "guestPassProblemOfferUnavailable": "Ce pass n'est plus en vente. Choisissez un autre pass.",
+  "guestPassProblemSeatUnavailable": "Cette place ne peut plus être réservée. Choisissez une autre place.",
+  "guestPassUnavailable": "{name} (indisponible)",
+  "guestPassSummary": "{days, plural, one{{days} jour : le {first}, {from}–{to} ({zone})} other{{days} jours : du {first} au {last}, {from}–{to} chaque jour ({zone})}}",
+  "guestPassPaymentRecorded": "Le paiement est enregistré avec la vente.",
+  "guestPassPaymentOpen": "Aucun paiement n'est enregistré : la facture reste ouverte."
 }

@@ -24,5 +24,12 @@
   "tillReceiptIssuedUnder": "Ausgestellt nach: {specification} ({version})",
   "tillReceiptDisagrees": "Die Beträge dieses Belegs stimmen nicht miteinander überein. Er wird gezeigt, wie er festgeschrieben wurde; sagen Sie es Ihrer Verwaltung.",
   "tillReceiptUnreadable": "Dieser Beleg wurde von einer neueren Version von DesKilo geschrieben: Aktualisieren Sie die App, um ihn zu lesen.",
-  "tillReceiptAgeChecked": "Alter {age}+ geprüft"
+  "tillReceiptAgeChecked": "Alter {age}+ geprüft",
+  "tillDeclarationUnknown": "eine Erklärung, die diese App nicht kennt ({value}): Dafür wird nichts behauptet",
+  "tillReadinessSells": "Bereit: Die Kasse darf verkaufen.",
+  "tillReadinessBlocked": "Nicht bereit: Die Kasse verkauft erst, wenn die Prüfungen unten erfüllt sind.",
+  "tillReadinessEvidenceTitle": "Rechtsgrundlage und Nachweis",
+  "tillReadinessSettingsScope": "Diese Einstellungen gelten für den ganzen Betrieb: jede Kasse und jeden Standort.",
+  "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
+  "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben"
 }

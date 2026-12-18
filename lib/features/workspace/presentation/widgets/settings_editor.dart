@@ -45,6 +45,7 @@ class SettingsEditor extends ConsumerWidget {
     this.keyPrefix,
     this.excludeKeyPrefix,
     this.held,
+    this.hiddenKeys = const {},
   });
 
   final SettingScope scope;
@@ -58,6 +59,9 @@ class SettingsEditor extends ConsumerWidget {
   /// Not the settings whose key starts with it: they are kept on a page of their
   /// own, and a note here says where (#4299).
   final String? excludeKeyPrefix;
+
+  /// #5229 -- settings that do not apply here (the counter's settings of another country): not shown.
+  final Set<String> hiddenKeys;
 
   /// #4655 -- the rights the person holds: when given, a setting is offered to edit only to who holds its own
   /// right (as the server asks), and one the person may not change says which right changes it.
@@ -92,7 +96,8 @@ class SettingsEditor extends ConsumerWidget {
             if (d.allows(scope) &&
                 (group == null || d.group == group) &&
                 (keyPrefix == null || d.key.startsWith(keyPrefix!)) &&
-                (excludeKeyPrefix == null || !d.key.startsWith(excludeKeyPrefix!)))
+                (excludeKeyPrefix == null || !d.key.startsWith(excludeKeyPrefix!)) &&
+                !hiddenKeys.contains(d.key))
               d,
         ]..sort((a, b) {
             final byGroup = a.group.compareTo(b.group);
@@ -211,14 +216,15 @@ class _SettingTile extends ConsumerWidget {
               ),
               IconButton(
                 key: ValueKey('setting-history-${d.key}'),
-                tooltip: l10n.settingHistory,
+                // #5229 -- the button names its setting: a reader hears which history it opens
+                tooltip: l10n.settingHistoryOf(settingLabel(l10n, d.key)),
                 icon: const Icon(Icons.history),
                 onPressed: () => _showHistory(context, ref),
               ),
               if (canEdit)
                 IconButton(
                   key: ValueKey('setting-edit-${d.key}'),
-                  tooltip: l10n.settingEdit,
+                  tooltip: l10n.settingEditOf(settingLabel(l10n, d.key)),
                   icon: const Icon(Icons.edit_outlined),
                   onPressed: () => _edit(context, ref, value),
                 ),

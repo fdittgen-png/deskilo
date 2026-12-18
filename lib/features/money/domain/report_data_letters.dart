@@ -17,6 +17,7 @@ import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
+import 'invoice_client_block.dart';
 import 'invoice_line_text.dart';
 import 'report_data.dart';
 import 'report_data_balance.dart';
@@ -397,7 +398,7 @@ Map<String, Object?> reminderReportData(
       reference: reference,
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace, strings),
+      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,

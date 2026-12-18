@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
+// #5229 -- what the cashier acts on first; the specification, proof and confirmation in one collapsed section; the
+// settings say they are the whole business's and leave out another country's. #5230 -- the declaration read as
+// stored: one this app does not know is said so.
+//
 // #4184 (CS1) -- the counter's readiness as an owner reads it, and the counter's settings beside it: for the
 // business's country and the case the owner declared, every operation with its outcome, the specification it rests
 // on (version, in force since), the proof, and whether a tax professional confirmed it. An unavailable operation says
@@ -26,13 +30,16 @@ import '../providers/till_providers.dart';
 import 'till_commissioning_panel.dart';
 import 'till_text.dart';
 
-/// The owner's declaration, in words.
-String _tillDeclarationText(AppLocalizations l10n, String declaration) =>
-    FiscalObligation.fromWire(declaration) == FiscalObligation.none
-        ? l10n.tillDeclarationNone
-        : l10n.tillDeclarationRegister;
+/// The owner's declaration, in words; #5230: a value this app does not read is shown as stored, never as one it knows.
+String _tillDeclarationText(AppLocalizations l10n, String declaration) => switch (FiscalObligation.fromWire(declaration)) {
+  FiscalObligation.none => l10n.tillDeclarationNone,
+  FiscalObligation.registerRequired => l10n.tillDeclarationRegister,
+  null => l10n.tillDeclarationUnknown(declaration),
+};
 
-/// The readiness of [readiness]'s country, operation by operation.
+/// The readiness of [readiness]'s country, operation by operation. #5229: what a cashier acts on comes first (ready or
+/// not, each operation's outcome and why one is unavailable); what each rests on and its proof are one collapsed
+/// section below, still open to every reader.
 class CounterReadinessPanel extends StatelessWidget {
   const CounterReadinessPanel({super.key, required this.readiness});
 
@@ -42,6 +49,8 @@ class CounterReadinessPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final sells = readiness.sells;
+    final format = appFormatOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -50,12 +59,28 @@ class CounterReadinessPanel extends StatelessWidget {
           key: const ValueKey('counter-readiness-case'),
           style: theme.textTheme.titleSmall,
         ),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
+          child: Text(
+            sells ? l10n.tillReadinessSells : l10n.tillReadinessBlocked,
+            key: ValueKey('counter-readiness-summary-${sells ? 'ready' : 'blocked'}'),
+          ),
+        ),
         if (readiness.unknownCountry)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: Text(l10n.tillReadinessUnknownCountry(readiness.country), key: const ValueKey('counter-readiness-no-row')),
           ),
-        for (final o in readiness.operations) _Operation(operation: o, format: appFormatOf(context)),
+        for (final o in readiness.operations) _Operation(operation: o),
+        if (readiness.operations.isNotEmpty)
+          ExpansionTile(
+            key: const ValueKey('counter-readiness-evidence'),
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            title: Text(l10n.tillReadinessEvidenceTitle),
+            children: [for (final o in readiness.operations) _Evidence(operation: o, format: format)],
+          ),
         const FormGap(),
         Text(l10n.tillReadinessOffline, key: const ValueKey('counter-readiness-offline'), style: theme.textTheme.bodySmall),
       ],
@@ -64,17 +89,15 @@ class CounterReadinessPanel extends StatelessWidget {
 }
 
 class _Operation extends StatelessWidget {
-  const _Operation({required this.operation, required this.format});
+  const _Operation({required this.operation});
 
   final TillOperation operation;
-  final AppFormat format;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final o = operation;
-    final small = theme.textTheme.bodySmall;
     return Padding(
       key: ValueKey('counter-readiness-${o.operation}'),
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -102,6 +125,32 @@ class _Operation extends StatelessWidget {
           if (o.supported && TillAdapter.fromWire(o.adapter) == TillAdapter.iscaFr)
             Text(l10n.tillReadinessNotCertified, key: ValueKey('counter-readiness-${o.operation}-not-certified')),
           if (!o.supported && o.note.isNotEmpty) Text(o.note),
+        ],
+      ),
+    );
+  }
+}
+
+/// #5229 -- what [operation] rests on, its proof, and whether a tax professional confirmed it: the technical detail.
+class _Evidence extends StatelessWidget {
+  const _Evidence({required this.operation, required this.format});
+
+  final TillOperation operation;
+  final AppFormat format;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final o = operation;
+    final small = theme.textTheme.bodySmall;
+    return Padding(
+      key: ValueKey('counter-readiness-evidence-${o.operation}'),
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tillOperationName(l10n, o), style: theme.textTheme.labelLarge),
           if (o.specification.isNotEmpty)
             Text(
               l10n.tillReadinessSpecification(o.specification, o.specificationVersion, _day(o.effectiveFrom)),
@@ -168,7 +217,13 @@ class _ReadinessSheet extends ConsumerWidget {
               ),
           const FormGap(),
           Text(l10n.tillReadinessSettings, style: theme.textTheme.titleMedium),
-          ref.watch(counterSettingsEditorProvider)(workspaceId),
+          // #5229 -- the settings are the business's, not one till's or one site's; another country's are not shown
+          Text(l10n.tillReadinessSettingsScope, key: const ValueKey('counter-readiness-settings-scope'),
+              style: theme.textTheme.bodySmall),
+          ref.watch(counterSettingsEditorProvider)(
+            workspaceId,
+            counterSettingsNotFor(ref.watch(tillReadinessProvider(workspaceId)).value?.country),
+          ),
         ],
       ),
     );

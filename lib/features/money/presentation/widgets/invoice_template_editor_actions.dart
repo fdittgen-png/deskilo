@@ -322,7 +322,9 @@ mixin ReportTemplateEditorActions on ConsumerState<ReportTemplateEditor> {
       return;
     }
     await showReportQuickPreview(context,
-        report: report, simulated: simulated, images: images);
+        report: report, simulated: simulated, images: images,
+        // #5221 -- the designer previews the newest invoice: the one path that title is true of
+        named: simulated ? null : (title: l10n.reportPreviewTitle, download: null));
   }
 
   /// Renders the selected DOCUMENT through the UNSAVED bands as a PDF —

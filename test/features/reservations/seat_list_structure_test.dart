@@ -132,12 +132,16 @@ void main() {
   });
 
   testWidgets('without the right to reserve whole spaces nothing is '
-      'actionable', (tester) async {
+      'actionable, and a seatless desk is no bare heading (#5231)', (
+    tester,
+  ) async {
     await _pump(tester, mayReserveWhole: false);
-    final tile = tester.widget<ListTile>(
-      find.byKey(const ValueKey('list-desk-d1')),
-    );
-    expect(tile.onTap, isNull);
+    for (final k in ['list-office-o1', 'list-desk-d2']) {
+      expect(tester.widget<ListTile>(find.byKey(ValueKey(k))).onTap, isNull,
+          reason: k);
+    }
+    expect(find.byKey(const ValueKey('list-desk-d1')), findsNothing,
+        reason: 'reservable as a whole by others only: nothing to choose');
   });
 
   testWidgets('a level bookable as a whole heads the list and opens the '

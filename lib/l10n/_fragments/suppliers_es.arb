@@ -261,5 +261,10 @@
   "supplierPartyChanged": "Alguien cambió este vínculo mientras tanto; se muestra como está ahora.",
   "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo.",
   "memberRoleTeacher": "También profesor: {name}",
-  "memberRoleSupplier": "También proveedor: {name}"
+  "memberRoleSupplier": "También proveedor: {name}",
+  "suppliersBankHistoryUnavailable": "No se pudo leer el historial bancario. Lo que escribió se conserva; vuelva a intentarlo.",
+  "suppliersBankClear": "Quitar los datos bancarios",
+  "suppliersBankClearPreview": "Al guardar se registra una nueva revisión sin cuenta bancaria: los pagos a este proveedor no tendrán cuenta hasta que se introduzcan nuevos datos. Las revisiones anteriores siguen en el historial.",
+  "suppliersBankIbanNeeded": "Escriba el IBAN. Para quitar los datos bancarios, active «Quitar los datos bancarios».",
+  "suppliersBankRefused": "Los datos bancarios no se guardaron. Lo que escribió se conserva: compruebe la conexión y que puede gestionar proveedores, y vuelva a guardar."
 }

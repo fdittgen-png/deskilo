@@ -1,5 +1,10 @@
 {
   "seriesPreviewFailing": "Estas fechas no se pueden reservar:",
   "seriesPreviewBookOthers": "{count, plural, one{Reservar la otra fecha} other{Reservar las otras {count} fechas}}",
-  "seriesPreviewNone": "Ninguna de estas fechas se puede reservar."
+  "seriesPreviewNone": "Ninguna de estas fechas se puede reservar.",
+  "seriesPreviewLoading": "Comprobando qué fechas se pueden reservar…",
+  "seriesPreviewUnavailable": "No se han podido comprobar las fechas en este momento. Se comprobarán de nuevo al reservar.",
+  "seriesPreviewCount": "{count, plural, =0{No se reservará ninguna fecha} one{Se reservará 1 fecha} other{Se reservarán {count} fechas}}",
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no quedan medias jornadas en su bono} one{queda 1 media jornada en su bono} other{quedan {count} medias jornadas en su bono}}",
+  "seriesPreviewAllowanceBasis": "Cada fecha se descuenta del bono de su propio mes."
 }
