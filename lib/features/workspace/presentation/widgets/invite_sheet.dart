@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -332,25 +333,22 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         const SizedBox(height: AppSpacing.md),
         Row(children: [
           Expanded(
-            child: TextField(
+            child: AppTextField(
               key: const ValueKey('invite-first-name'),
               controller: _firstName,
               textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText: l10n.inviteFirstNameLabel,
-              ),
+              autofillHints: const [AutofillHints.givenName],
+              label: l10n.inviteFirstNameLabel,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: TextField(
+            child: AppTextField(
               key: const ValueKey('invite-last-name'),
               controller: _lastName,
               textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText:
-                    l10n.inviteLastNameLabel,
-              ),
+              autofillHints: const [AutofillHints.familyName],
+              label: l10n.inviteLastNameLabel,
             ),
           ),
         ]),

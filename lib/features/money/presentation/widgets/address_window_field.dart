@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/address_window.dart';
 import '../../providers/money_providers.dart';
 
@@ -49,6 +50,22 @@ class AddressWindowField extends StatelessWidget {
           AddressWindow.right => l10n.addressWindowRight,
           AddressWindow.off => l10n.addressWindowOff,
         };
+    // The field names itself and says what it decides; a stand-in keeps the heading above it.
+    final shown = standIn;
+    if (shown == null) {
+      return AppDropdownField<String>(
+        key: const ValueKey('invoice-address-window'),
+        label: l10n.addressWindowTitle,
+        helper: l10n.addressWindowSubtitle,
+        value: value == null ? '' : addressWindowWire(value!),
+        items: [
+          ('', l10n.titleDashDetail(l10n.addressWindowCountry, labelOf(resolved))),
+          for (final window in AddressWindow.values) (addressWindowWire(window), labelOf(window)),
+        ],
+        onChanged: (wire) => onChanged(
+            wire == null || wire.isEmpty ? null : addressWindowFromWire(wire)),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,33 +77,7 @@ class AddressWindowField extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),
-        if (standIn != null)
-          standIn!
-        else
-        DropdownButtonFormField<String>(
-          key: const ValueKey('invoice-address-window'),
-          // #1869 C — long window names overflowed a phone.
-          isExpanded: true,
-          initialValue: value == null ? '' : addressWindowWire(value!),
-          items: [
-            DropdownMenuItem(
-              value: '',
-              child: Text(
-                l10n.titleDashDetail(
-                  l10n.addressWindowCountry,
-                  labelOf(resolved),
-                ),
-              ),
-            ),
-            for (final window in AddressWindow.values)
-              DropdownMenuItem(
-                value: addressWindowWire(window),
-                child: Text(labelOf(window)),
-              ),
-          ],
-          onChanged: (wire) => onChanged(
-              wire == null || wire.isEmpty ? null : addressWindowFromWire(wire)),
-        ),
+        shown,
       ],
     );
   }

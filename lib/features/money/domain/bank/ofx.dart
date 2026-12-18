@@ -49,7 +49,7 @@ BankStatement readOfx(String text) {
               (bank.isEmpty || id.isEmpty ? id : '$bank/$id');
     if (account != null && number != account) {
       throw const BankFileException(
-        BankFileProblem.malformed,
+        BankFileProblem.severalAccounts,
         detail: 'several accounts in one file',
       );
     }

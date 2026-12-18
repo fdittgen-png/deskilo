@@ -4,6 +4,7 @@
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/personal_preferences_repository.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -124,11 +125,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<AccountActivityKind>));
+    await tester.tap(find.byType(DropdownButton<AccountActivityKind>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Payments').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.byType(AppDropdownField<String>));
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Stripe').last);
     await tester.pumpAndSettle();

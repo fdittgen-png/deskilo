@@ -16,6 +16,7 @@ import '../../../../core/jurisdiction/installed_legal_forms.dart';
 import '../../../../core/jurisdiction/legal_mention.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../invoice_documents.dart' show l10nForLanguage, resolveMemberReportLanguage;
@@ -171,20 +172,12 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
-          child: DropdownButtonFormField<String>(
+          child: AppDropdownField<String>(
             key: const ValueKey('legal-identity-form-pick'),
-            isExpanded: true,
-            initialValue: value,
-            decoration: InputDecoration(labelText: l10n.invoiceLegalFormPick),
-            items: [
-              for (final e in entries)
-                DropdownMenuItem(
-                  key: ValueKey('legal-form-${e.code}'),
-                  value: e.code,
-                  child: Text(_label(l10n, e), overflow: TextOverflow.ellipsis),
-                ),
-              DropdownMenuItem(key: const ValueKey('legal-form-other'), value: _otherValue, child: Text(l10n.invoiceLegalFormOther)),
-            ],
+            label: l10n.invoiceLegalFormPick,
+            value: value,
+            items: [for (final e in entries) (e.code, _label(l10n, e)), (_otherValue, l10n.invoiceLegalFormOther)],
+            itemKey: (code) => code == _otherValue ? const ValueKey('legal-form-other') : ValueKey('legal-form-$code'),
             onChanged: _pick,
           ),
         ),

@@ -135,14 +135,13 @@ class _PlaceDraft {
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     return [
-      DropdownButtonFormField<String>(
+      AppDropdownField<String>(
         key: const ValueKey('stock-place-kind'),
-        initialValue: kind,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockPlaceKind),
+        label: l10n.stockPlaceKind,
+        value: kind,
         items: [
           for (final k in {if (!stockPlaceKinds.contains(kind)) kind, ...stockPlaceKinds})
-            DropdownMenuItem(value: k, child: Text(stockPlaceKindLabel(l10n, k))),
+            (k, stockPlaceKindLabel(l10n, k)),
         ],
         onChanged: (v) {
           kind = v ?? kind;
@@ -174,15 +173,11 @@ class _PlaceDraft {
       ),
       const FormGap(),
       if (!isSite)
-      DropdownButtonFormField<String?>(
+      AppDropdownField<String?>(
         key: const ValueKey('stock-place-parent'),
-        initialValue: parent,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockPlaceParent),
-        items: [
-          DropdownMenuItem<String?>(child: Text(l10n.stockPlaceNoParent)),
-          for (final p in parents) DropdownMenuItem<String?>(value: p.id, child: Text(stockPlaceCodeTitle(p))),
-        ],
+        label: l10n.stockPlaceParent,
+        value: parent,
+        items: [(null, l10n.stockPlaceNoParent), for (final p in parents) (p.id, stockPlaceCodeTitle(p))],
         onChanged: (v) {
           parent = v;
           refresh();

@@ -20,7 +20,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../features/events/providers/attention_providers.dart';
 import '../../features/money/domain/bank/bank_records.dart';
 import '../../features/money/domain/purchase_approval_reads.dart';
-import '../../features/money/presentation/widgets/bank_statements_sheet.dart';
 import '../../features/money/presentation/widgets/purchases_sheet.dart';
 import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/profile/presentation/widgets/personal_avatar.dart';
@@ -116,19 +115,10 @@ void _openBankStatements(
   Set<WorkspacePermission> permissions, {
   required bool permanent,
 }) {
-  final navigator = permanent
-      ? GoRouter.of(context).routerDelegate.navigatorKey.currentState!
-      : Navigator.of(context);
-  if (!permanent) navigator.pop();
-  final owner = ref.read(myMemberProvider).value?.isOwner ?? false;
-  bool holds(String wire) => permissions.any((p) => p.wireName == wire);
-  unawaited(showBankStatementsSheet(
-    navigator.context,
-    workspaceId: workspaceId,
-    currency: currency,
-    canMatch: owner || holds(bankMatchPermission),
-    canReconcile: owner || holds(bankReconcilePermission),
-  ));
+  // #5136 -- the statements are a page: load the file, map its movements
+  final router = GoRouter.of(context);
+  if (!permanent) Navigator.of(context).pop();
+  router.go(Routes.moneyBank);
 }
 
 /// Whether the shell navigates through the drawer — the web build

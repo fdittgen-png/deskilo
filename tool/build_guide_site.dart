@@ -242,7 +242,11 @@ Rendered renderBody(
     }
     cleaned.add(line);
   }
-  var html = _html(cleaned.join('\n'));
+  // The <details> blocks hold the wiki's full-length captures. The bundle ships
+  // only the images the in-app help links (tool/build_help.dart drops these
+  // blocks too), so a figure made from one points at a file that is not there
+  // — and the GoDaddy package refuses a page with an image it cannot resolve.
+  var html = _html(cleaned.join('\n').replaceAll(RegExp(r'<details>[\s\S]*?</details>\n?'), ''));
 
   final figures = <String>[];
   final images = <({String src, String alt})>[];

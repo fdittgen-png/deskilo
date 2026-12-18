@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -335,14 +336,12 @@ class _EraseQuestionState extends State<_EraseQuestion> {
             ],
             Text(l10n.privacyEraseConfirmHint(phrase)),
             const SizedBox(height: AppSpacing.md),
-            TextField(
+            AppTextField(
               key: const ValueKey('privacy-erase-phrase'),
               controller: _phrase,
               autofocus: true,
-              decoration: InputDecoration(
-                labelText: l10n.privacyErasePhraseLabel,
-                hintText: phrase,
-              ),
+              label: l10n.privacyErasePhraseLabel,
+              hint: phrase,
             ),
           ],
         ),

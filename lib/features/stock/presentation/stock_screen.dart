@@ -16,6 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/records_table.dart';
@@ -134,16 +135,11 @@ class _Filters extends ConsumerWidget {
       void Function(String? id) onChanged,
     ) => ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 200, maxWidth: kFilterFieldMaxWidth),
-      child: DropdownButtonFormField<String?>(
+      child: AppDropdownField<String?>(
         key: key,
-        initialValue: value,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: label),
-        items: [
-          DropdownMenuItem<String?>(child: Text(l10n.inboxFilterAll)),
-          for (final (id, text) in options)
-            DropdownMenuItem<String?>(value: id, child: Text(text)),
-        ],
+        label: label,
+        value: value,
+        items: [(null, l10n.inboxFilterAll), ...options],
         onChanged: onChanged,
       ),
     );

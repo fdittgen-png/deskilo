@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/stock/presentation/stock_transfers_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -80,8 +81,8 @@ Future<void> _scan(WidgetTester tester, String code) async {
 }
 
 String? _shown(WidgetTester tester, String key) {
-  final field = tester.widget<DropdownButtonFormField<String?>>(find.byKey(ValueKey(key)));
-  return field.initialValue;
+  final field = tester.widget<AppDropdownField<String?>>(find.byKey(ValueKey(key)));
+  return field.value;
 }
 
 void main() {

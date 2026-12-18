@@ -6,6 +6,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 
@@ -65,13 +66,12 @@ Future<void> showTemplateShareSheet(
                 const SizedBox(height: AppSpacing.sm),
                 Row(children: [
                   Expanded(
-                    child: TextField(
+                    child: AppTextField(
                       key: const ValueKey('share-email'),
                       controller: email,
                       keyboardType: TextInputType.emailAddress,
                       autofillHints: const [AutofillHints.email],
-                      decoration: InputDecoration(
-                          labelText: l10n.libraryShareEmail),
+                      label: l10n.libraryShareEmail,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),

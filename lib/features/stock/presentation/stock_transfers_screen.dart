@@ -18,6 +18,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/master_list_page.dart';
@@ -350,15 +351,11 @@ class _ReceiveDraft {
     return [
       Text(l10n.stockTransferReceiveHint, style: Theme.of(context).textTheme.bodySmall),
       const FormGap(),
-      DropdownButtonFormField<String>(
+      AppDropdownField<String>(
         key: const ValueKey('stock-receive-to'),
-        initialValue: to,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.stockTransferReceiveTo),
-        items: [
-          for (final p in targets)
-            DropdownMenuItem(value: p.id, child: Text(stockPlaceTitle(p, separator))),
-        ],
+        label: l10n.stockTransferReceiveTo,
+        value: to,
+        items: [for (final p in targets) (p.id, stockPlaceTitle(p, separator))],
         onChanged: (v) {
           to = v ?? to;
           refresh();

@@ -15,6 +15,7 @@ import '../../../../core/net/net_timeouts.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -200,24 +201,14 @@ class _SupportBundleScreenState extends ConsumerState<SupportBundleScreen> {
             if (demo)
               Text(l10n.supportDemo),
             const SizedBox(height: AppSpacing.lg),
-            DropdownButton<int>(
+            AppCompactDropdown<int>(
               key: const ValueKey('support-window'),
+              expanded: true,
               value: _hours,
-              isExpanded: true,
-              items: [
-                DropdownMenuItem(
-                  value: 1,
-                  child: Text(l10n.supportHour),
-                ),
-                DropdownMenuItem(
-                  value: 24,
-                  child: Text(l10n.supportDay),
-                ),
-              ],
+              items: [(1, l10n.supportHour), (24, l10n.supportDay)],
               onChanged: _busy
                   ? null
                   : (value) {
-                      if (value == null) return;
                       _invalidate();
                       setState(() => _hours = value);
                     },

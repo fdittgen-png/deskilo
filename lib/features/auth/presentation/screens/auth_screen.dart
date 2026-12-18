@@ -13,6 +13,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -262,12 +263,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   /// forgotten-password link on the sign-in form.
   List<Widget> _credentialFields(AppLocalizations l10n) => [
             if (_isSignUp) ...[
-              TextFormField(
+              AppTextField(
                 controller: _displayName,
-                decoration: InputDecoration(
-                  labelText:
-                      l10n.authDisplayNameLabel,
-                ),
+                label: l10n.authDisplayNameLabel,
                 textInputAction: TextInputAction.next,
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? (l10n.taxRefRequired)
@@ -275,12 +273,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
             ],
-            TextFormField(
+            AppTextField(
               controller: _email,
               focusNode: _emailFocus,
-              decoration: InputDecoration(
-                labelText: l10n.authEmailLabel,
-              ),
+              label: l10n.authEmailLabel,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
               textInputAction: TextInputAction.next,
@@ -289,11 +285,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   : null,
             ),
             const SizedBox(height: AppSpacing.md),
-            TextFormField(
+            AppTextField(
+              key: const ValueKey('auth-password'),
               controller: _password,
-              decoration: InputDecoration(
-                labelText: l10n.authPasswordLabel,
-                suffixIcon: IconButton(
+              label: l10n.authPasswordLabel,
+              action: IconButton(
                   key: const ValueKey('auth-show-password'),
                   tooltip: _obscurePassword
                       ? (l10n.authShowPassword)
@@ -307,7 +303,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     () => _obscurePassword = !_obscurePassword,
                   ),
                 ),
-              ),
               obscureText: _obscurePassword,
               // A password manager saves a NEW password and fills
               // an existing one; telling it which is which is the
@@ -315,7 +310,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               autofillHints: [
                 if (_isSignUp) AutofillHints.newPassword else AutofillHints.password,
               ],
-              onFieldSubmitted: (_) => _submit(),
+              onSubmitted: (_) => _submit(),
               // The minimum length is a CREATION policy (#3904: the
               // instance's own). An account made under an older one
               // signs in with the password it has; refusing it here,

@@ -16,6 +16,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -78,7 +79,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.workspaceCodeEdit),
-        content: TextField(
+        content: AppTextField(
           controller: controller,
           autofocus: true,
           maxLength: TextLimits.inviteCode,
@@ -86,14 +87,10 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]')),
           ],
-          decoration: InputDecoration(
-            labelText: l10n.workspaceCodeLabel,
-            helperText:
-                l10n.workspaceCodeHint,
-            suffixIcon:
-                HelpDot(l10n.helpTopicWorkspaceId,
-                  anchor: HelpAnchor.workspaceCode,
-                ),
+          label: l10n.workspaceCodeLabel,
+          helper: l10n.workspaceCodeHint,
+          help: HelpDot(l10n.helpTopicWorkspaceId,
+            anchor: HelpAnchor.workspaceCode,
           ),
         ),
         actions: [

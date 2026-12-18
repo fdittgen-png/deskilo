@@ -15,6 +15,8 @@ import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_info.dart';
@@ -215,7 +217,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     List<String>? autofill,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: TextField(
+    child: AppTextField(
       key: ValueKey('personal-info-$keySuffix'),
       controller: controller,
       enabled: !widget.saving,
@@ -223,10 +225,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       autofillHints: autofill,
       textCapitalization: capitalization,
       autocorrect: autocorrect,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-      ),
+      label: label,
     ),
   );
 
@@ -258,21 +257,13 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   List<Widget> _countryAndRegion(AppLocalizations l10n) => [
     Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: DropdownButtonFormField<String>(
+      child: AppDropdownField<String>(
         key: const ValueKey('personal-info-country'),
-        initialValue: _country,
-        decoration: InputDecoration(
-          labelText: l10n.workspaceCountryLabel,
-          border: const OutlineInputBorder(),
-        ),
+        label: l10n.workspaceCountryLabel,
+        value: _country,
         items: [
-          for (final code in CountryCatalog.addressCodes(
-            stored: widget.initial.countryCode,
-          ))
-            DropdownMenuItem(
-              value: code,
-              child: Text(localizedCountryName(l10n, code)),
-            ),
+          for (final code in CountryCatalog.addressCodes(stored: widget.initial.countryCode))
+            (code, localizedCountryName(l10n, code)),
         ],
         onChanged: widget.saving ? null : _setCountry,
       ),
@@ -341,24 +332,12 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
         const SizedBox(height: AppSpacing.lg),
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
-          child: DropdownButtonFormField<Courtesy>(
+          child: AppDropdownField<Courtesy>(
             key: const ValueKey('personal-info-courtesy'),
-            initialValue: _courtesy,
-            decoration: InputDecoration(
-              labelText: l10n.courtesyLabel,
-              helperMaxLines: 3,
-              helperText: widget.managed
-                  ? (l10n.courtesyHintManaged)
-                  : (l10n.courtesyHint),
-              border: const OutlineInputBorder(),
-            ),
-            items: [
-              for (final c in Courtesy.values)
-                DropdownMenuItem(
-                  value: c,
-                  child: Text(courtesyOptionLabel(l10n, c)),
-                ),
-            ],
+            label: l10n.courtesyLabel,
+            helper: widget.managed ? l10n.courtesyHintManaged : l10n.courtesyHint,
+            value: _courtesy,
+            items: [for (final c in Courtesy.values) (c, courtesyOptionLabel(l10n, c))],
             onChanged: widget.saving
                 ? null
                 : (v) => setState(() => _courtesy = v ?? _courtesy),

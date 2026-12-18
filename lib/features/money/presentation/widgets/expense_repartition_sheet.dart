@@ -17,6 +17,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
@@ -183,24 +184,21 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: AppSpacing.md),
-            TextField(
+            AppTextField(
               key: const ValueKey('repartition-title'),
               controller: _title,
+              label: l10n.repartitionTitleField,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                  labelText: l10n.repartitionTitleField),
             ),
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppTextField(
               key: const ValueKey('repartition-amount'),
               controller: _amount,
+              label: l10n.repartitionAmount,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.repartitionAmount,
-                suffixText: workspace?.currencyCode ?? '',
-              ),
+              suffixText: workspace?.currencyCode ?? '',
             ),
             SwitchListTile(
               key: const ValueKey('repartition-reverse'),
@@ -305,17 +303,15 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
                 if (_method == RepartitionMethod.custom)
                   SizedBox(
                     width: 64,
-                    child: TextField(
+                    child: AppTextField(
                       key: ValueKey('repartition-weight-${m.id}'),
                       controller: _weightOf(m.id),
+                      label: l10n.repartitionWeight,
                       keyboardType: const TextInputType.numberWithOptions(
                           decimal: true),
                       textAlign: TextAlign.right,
                       onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        labelText: l10n.repartitionWeight,
-                      ),
+                      dense: true,
                     ),
                   ),
                 const SizedBox(width: AppSpacing.md),

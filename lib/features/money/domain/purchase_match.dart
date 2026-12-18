@@ -25,7 +25,13 @@ enum ReceiptLineProblem {
   reason('reason'),
 
   /// Accepted plus rejected beyond what is left of the order line.
-  moreThanOrdered('more_than_ordered');
+  moreThanOrdered('more_than_ordered'),
+
+  /// A quantity with more than six decimals (#4973): the app sends exact quantities, an older writer may not.
+  scale('scale'),
+
+  /// The line is named twice in one delivery.
+  duplicate('duplicate');
 
   const ReceiptLineProblem(this.wire);
 

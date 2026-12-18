@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -156,18 +157,13 @@ class _Levels extends ConsumerWidget {
             key: ValueKey('site-level-${level.id}'),
             contentPadding: EdgeInsets.zero,
             title: Text(level.name),
-            trailing: DropdownButton<String>(
+            trailing: AppCompactDropdown<String>(
               key: ValueKey('site-level-pick-${level.id}'),
+              semanticLabel: level.name,
               value: rows.any((s) => s.id == level.siteId && !s.isDefault)
-                  ? level.siteId
+                  ? level.siteId!
                   : '',
-              items: [
-                for (final s in rows)
-                  DropdownMenuItem(
-                    value: s.isDefault ? '' : s.id,
-                    child: Text(s.name),
-                  ),
-              ],
+              items: [for (final s in rows) (s.isDefault ? '' : s.id, s.name)],
               onChanged: (v) async {
                 final ok = await runGuarded(
                   context,
@@ -176,7 +172,7 @@ class _Levels extends ConsumerWidget {
                   errorText: l10n.workspaceGenericError,
                   action: () => ref
                       .read(floorPlanRepositoryProvider)
-                      .setLevelSite(level.id, (v ?? '').isEmpty ? null : v),
+                      .setLevelSite(level.id, v.isEmpty ? null : v),
                 );
                 if (ok) ref.invalidate(levelsProvider);
               },

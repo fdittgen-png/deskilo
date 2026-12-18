@@ -15,6 +15,7 @@ import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/settle_invoices.dart';
@@ -171,17 +172,11 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
                 style: theme.textTheme.bodySmall,
               )
             else ...[
-              DropdownButtonFormField<String>(
+              AppDropdownField<String>(
                 key: const ValueKey('settlement-member'),
-                initialValue: memberId,
-                decoration: InputDecoration(
-                  labelText: l10n.invoiceMemberLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  for (final id in eligible)
-                    DropdownMenuItem(value: id, child: Text(names[id] ?? id)),
-                ],
+                value: memberId,
+                label: l10n.invoiceMemberLabel,
+                items: [for (final id in eligible) (id, names[id] ?? id)],
                 onChanged: (v) => setState(() {
                   _memberId = v;
                   _picked.clear();

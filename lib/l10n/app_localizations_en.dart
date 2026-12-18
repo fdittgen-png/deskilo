@@ -2814,7 +2814,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankCsvValueDate => 'Value date column';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Bank statement';
+
+  @override
+  String get bankFileUnreadable =>
+      'The file could not be opened: this browser or device did not hand it over. Nothing was imported. Choose the file again; if it happens again, save it on this device and choose it from there.';
 
   @override
   String get bankFormatCamt052 => 'ISO 20022 account report (camt.052)';
@@ -2860,11 +2869,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'The statement could not be imported. Nothing was added.';
+      'The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.';
 
   @override
   String get bankImportNeedsAccount =>
       'Add the bank account first, under Settings › Master data › Bank accounts.';
+
+  @override
+  String get bankImportReadFailed =>
+      'The file was read, but the bank accounts and open invoices of the business could not be loaded to compare it with. Nothing was imported. Check the connection, then import the file again.';
 
   @override
   String get bankImportRepeated =>
@@ -2885,6 +2898,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 already known',
     );
     return 'Imported: $_temp0, $_temp1, $review to review.';
+  }
+
+  @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported The file itself could not be kept. Import the same file again to keep it.';
   }
 
   @override
@@ -2963,10 +2981,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Map its movements';
+
+  @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankPageBack => 'Back to the statements';
+
+  @override
+  String get bankPageChoose =>
+      'Import a file or choose a statement: its movements appear here to be mapped.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Choose the file your bank produces (OFX, QFX, camt, MT940, CODA, CFONB, QIF or CSV), or drop it on this page. You see what was read before anything is imported.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Load the file';
+
+  @override
+  String get bankPageMapHint =>
+      'Money in settles an invoice. Money out is reconciled with a payment recorded as made. Nothing is written until you confirm.';
+
+  @override
+  String get bankPageMapTitle => '2 · Map the movements';
+
+  @override
+  String get bankPageStatements => 'Imported statements';
 
   @override
   String get bankPreviewAccount => 'Bank account';
@@ -3159,6 +3204,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'The file names no account. Nothing was imported.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'The file holds several accounts. Export one file per account at the bank. Nothing was imported.';
 
   @override
   String get bankRefusedTooLarge =>
@@ -11466,6 +11515,86 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Attach the TSE provider\'s export';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Attached unchanged: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Close every till first: a till session of this period is still open.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exported in DSFinV-K $versions: $files files, fingerprint $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'From';
+
+  @override
+  String get dsfinvkIntro =>
+      'The till data of a period in the tax authority\'s format, each record in the DSFinV-K version of the day it was recorded. Submitting it is yours to do.';
+
+  @override
+  String get dsfinvkNotExported => 'The export was not made.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Choose a period of at most a year that does not end before it starts.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'TSE certification: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copy';
+
+  @override
+  String get dsfinvkRegInUse => 'today, still in use';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Till $name: in use from $start until $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): in use from $start until $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Registration sheet';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'What the business reports to the tax office for each till and each TSE (§ 146a(4) AO). Report it yourself through ELSTER: there is no file to submit, so copy this summary.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'The same bytes as an earlier export of this period.';
+
+  @override
+  String get dsfinvkTitle => 'Till data for the tax office (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'To';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records of days without a day close.',
+      one: 'One record of a day without a day close.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Automatic reminders';
 
   @override
@@ -14338,6 +14467,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'This part could not be shown. Go back and open it again.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what The app could not determine the cause. If it happens again, report it at $url or write to $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
@@ -24298,6 +24432,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsLinked => 'Linked';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Link another sign-in';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Linked sign-ins';
+
+  @override
   String get linkedAccountsTitle => 'Linked accounts';
 
   @override
@@ -32296,6 +32436,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'Your workspaces';
+
+  @override
+  String get profilesSectionPlatform => 'Platform';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Site: $site';
   }
@@ -33064,6 +33210,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Print';
+
+  @override
+  String get purchaseOrderQuantityDecimals => 'At most six decimals';
 
   @override
   String get purchaseOrderReceive => 'Record a delivery';
@@ -34882,6 +35031,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
 
   @override
+  String refusalQuantityDecimals(String line) {
+    return 'Line $line: a quantity has at most six decimals.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'Line $line is named twice in this delivery: enter it once.';
+  }
+
+  @override
   String refusalReceiptQuantities(String line) {
     return 'Line $line: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.';
   }
@@ -34890,6 +35049,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Say why the goods of line $line are rejected.';
   }
+
+  @override
+  String get refusalRequestOfAnother =>
+      'This request was sent by someone else. Nothing was changed; start it again yourself.';
 
   @override
   String get refusalRetentionHold =>
@@ -50309,6 +50472,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'The till could not do that. Try again.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Tax export';
 
   @override
   String get tillDrawerFloat => 'Float in the drawer';

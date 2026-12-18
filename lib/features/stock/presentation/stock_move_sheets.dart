@@ -18,6 +18,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
@@ -370,12 +371,12 @@ class StockPickField extends StatelessWidget {
   Widget build(BuildContext context) => KeyedSubtree(
     // a scan sets the value from outside: the field starts again from it
     key: ValueKey('$keyName-$value'),
-    child: DropdownButtonFormField<String?>(
+    child: AppDropdownField<String?>(
       key: ValueKey('stock-move-$keyName'),
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: label, errorText: FormErrorsScope.maybeOf(context)?.errors[keyName]),
-      items: [for (final (id, text) in options) DropdownMenuItem<String?>(value: id, child: Text(text))],
+      label: label,
+      fieldKey: keyName,
+      value: value,
+      items: options,
       onChanged: onPicked,
     ),
   );

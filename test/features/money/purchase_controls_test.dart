@@ -131,6 +131,9 @@ void main() {
     expect(words(DkCode.dkx12, '{"line_no": 2, "problem": "reason"}'), en.refusalReceiptRejectionReason('2'));
     expect(words(DkCode.dkx12, '{"line_no": 1, "problem": "more_than_ordered"}'), en.refusalReceiptQuantities('1'));
     expect(words(DkCode.dkx12, 'not json'), en.refusalReceiptQuantities(''));
+    // #4973: a quantity with more than six decimals, a line named twice in one delivery
+    expect(words(DkCode.dkx12, '{"line_no": 3, "problem": "scale"}'), en.refusalQuantityDecimals('3'));
+    expect(words(DkCode.dkx12, '{"line_no": 1, "problem": "duplicate"}'), en.refusalReceiptLineTwice('1'));
   });
 
   testWidgets('the held bill offers Release to an approver; a release states why', (tester) async {

@@ -6,6 +6,7 @@ import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/process_status.dart';
 import '../../domain/workspace_feature.dart';
@@ -190,30 +191,13 @@ class _ProcessOverviewState extends State<ProcessOverview> {
             right: AppSpacing.md,
             bottom: AppSpacing.xs,
           ),
-          child: TextField(
+          child: AppSearchField(
             key: const ValueKey('process-search'),
             controller: _search,
             onChanged: (value) => setState(() => _query = value.trim()),
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              isDense: true,
-              prefixIcon: const Icon(Icons.search),
-              labelText:
-                  l10n.processSearchLabel,
-              suffixIcon: _search.text.isEmpty
-                  ? null
-                  : IconButton(
-                      key: const ValueKey('process-search-clear'),
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).deleteButtonTooltip,
-                      icon: const Icon(Icons.clear),
-                      onPressed: () => setState(() {
-                        _search.clear();
-                        _query = '';
-                      }),
-                    ),
-            ),
+            dense: true,
+            label: l10n.processSearchLabel,
+            clearKey: const ValueKey('process-search-clear'),
           ),
         ),
         // A Wrap, not a scrolling row: four chips fit a phone on two

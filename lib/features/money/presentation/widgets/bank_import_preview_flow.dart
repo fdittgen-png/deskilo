@@ -6,11 +6,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/scoped_form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/bank_import_commands.dart';
 import '../../application/bank_import_preview.dart';
 import '../../domain/bank/bank_file.dart';
 import '../../domain/bank/bank_match.dart';
@@ -22,6 +24,7 @@ import '../../providers/money_providers.dart';
 import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_import_preview_sheet.dart';
+import 'bank_notice.dart';
 
 /// One recognised file of [workspaceId], from its preview to its import.
 class BankImportPreviewFlow {
@@ -29,6 +32,9 @@ class BankImportPreviewFlow {
 
   final WidgetRef _ref;
   final String workspaceId;
+
+  /// #5136 -- where every outcome is said: in the statements' own content, never in a snackbar under their sheet.
+  BankNoticeController get _notice => _ref.read(bankNoticeProvider(workspaceId).notifier);
 
   /// Reads [bytes] as [format], shows what they will bring and imports them when the person says so.
   Future<void> run(
@@ -52,10 +58,7 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      AppSnack.error(
-        context,
-        bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines),
-      );
+      _notice.failed(bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines));
       return;
     }
     final BankImportPreview preview;
@@ -88,11 +91,14 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      if (context.mounted) AppSnack.error(context, l10n.bankImportFailed);
+      if (context.mounted) {
+        _notice.failed(guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankImportReadFailed)));
+      }
       return;
     }
     if (!context.mounted) return;
     String? done;
+    String? statementId;
     final imported = await showScopedFormSheet(
       context,
       (sheetRef) => bankImportPreviewSheet(
@@ -108,6 +114,7 @@ class BankImportPreviewFlow {
             qif: qif,
           ), target);
           done = result.done;
+          statementId = result.statementId;
           return result.refusal;
         },
       ),
@@ -116,13 +123,11 @@ class BankImportPreviewFlow {
       ..invalidate(bankStatementsProvider(workspaceId))
       ..invalidate(unattachedBankNamesProvider(workspaceId))
       ..invalidate(bankAccountsProvider(workspaceId));
-    if (imported && done != null && context.mounted) {
-      AppSnack.success(context, done!);
-    }
+    if (imported && done != null && context.mounted) _notice.done(done!, statementId: statementId);
   }
 
-  /// Imports the file into [target]: what to say when done, or the sentence of its refusal.
-  Future<({String? done, String? refusal})> _import(
+  /// Imports the file into [target]: what to say when done and the statement it made, or the sentence of its refusal.
+  Future<({String? done, String? refusal, String? statementId})> _import(
     WidgetRef ref,
     AppLocalizations l10n,
     _Upload upload,
@@ -142,7 +147,7 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      return (done: null, refusal: bankAccountRefusalText(l10n, e));
+      return (done: null, refusal: bankAccountRefusalText(l10n, e), statementId: null);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -150,20 +155,30 @@ class BankImportPreviewFlow {
         error: e,
         stackTrace: st,
       );
-      return (done: null, refusal: l10n.bankPreviewAccountFailed);
+      return (done: null, refusal: guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankPreviewAccountFailed)), statementId: null);
     }
-    final outcome = await ref
-        .read(bankImportCommandsProvider)
-        .importFile(
-          workspaceId,
-          bytes: bytes,
-          fileName: fileName,
-          format: format,
-          settings: settings,
-          into: (bankAccountId: accountId, csv: null, qif: qif),
-        );
+    // #5136 -- a save that fails (no connection, a right or a flag refused, a validation held) is a sentence of the
+    // form, which can be sent again
+    BankImportOutcome? answered;
+    final problem = await guardSave(
+      domain: 'money',
+      message: 'bank statement import failed',
+      problem: (e) => guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankImportFailed)),
+      action: () async => answered = await ref
+          .read(bankImportCommandsProvider)
+          .importFile(
+            workspaceId,
+            bytes: bytes,
+            fileName: fileName,
+            format: format,
+            settings: settings,
+            into: (bankAccountId: accountId, csv: null, qif: qif),
+          ),
+    );
+    if (problem != null) return (done: null, refusal: problem, statementId: null);
+    final outcome = answered!;
     if (outcome.accountRefused case final r?) {
-      return (done: null, refusal: bankAccountRefusalText(l10n, r));
+      return (done: null, refusal: bankAccountRefusalText(l10n, r), statementId: null);
     }
     if (outcome.refused case final r?) {
       return (
@@ -174,14 +189,13 @@ class BankImportPreviewFlow {
           format: format,
           maxLines: settings.maxLines,
         ),
+        statementId: null,
       );
     }
-    final result = outcome.result!;
     return (
-      done: result.repeated
-          ? l10n.bankImportRepeated
-          : l10n.bankImported(result.created, result.known, result.review),
+      done: bankImportedText(l10n, outcome.result!, originalLost: outcome.originalLost),
       refusal: null,
+      statementId: outcome.result!.statementId,
     );
   }
 }

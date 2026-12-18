@@ -32,7 +32,6 @@ import '../../providers/bank_statement_providers.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
-import '../widgets/bank_statements_sheet.dart';
 import '../widgets/book_periods_sheet.dart';
 
 /// The figures of the status page, each as its page reads it.
@@ -268,18 +267,6 @@ class AccountingStatusGrid extends ConsumerWidget {
 /// The export history's address.
 const String _accountingExportsPath = '/money/accounting/exports';
 
-/// Opens the bank statements of [workspaceId] in their sheet.
-VoidCallback bankStatementsDoor(
-  BuildContext context, {
-  required String workspaceId,
-  required String currency,
-  required bool canMatch,
-  required bool canReconcile,
-}) =>
-    () => showBankStatementsSheet(
-      context,
-      workspaceId: workspaceId,
-      currency: currency,
-      canMatch: canMatch,
-      canReconcile: canReconcile,
-    );
+/// #5136 -- opens the bank statements: their page.
+VoidCallback bankStatementsDoor(BuildContext context) =>
+    () => context.go(Routes.moneyBank);

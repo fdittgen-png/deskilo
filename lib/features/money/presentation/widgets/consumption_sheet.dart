@@ -12,6 +12,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -132,17 +133,15 @@ Future<void> showConsumptionSheet(
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            TextField(
+            AppTextField(
               key: ValueKey('consumption-sheet-period-label-$subjectMemberId'),
               controller: period,
+              label: l10n.consumptionPeriodLabel,
               // #1449 — the button below reads this field, so it has to
               // be rebuilt when the field changes. Typing a period that
               // is not a month used to close the sheet and then write
               // nothing, silently.
               onChanged: (_) => setSheetState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.consumptionPeriodLabel,
-              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             FilledButton(

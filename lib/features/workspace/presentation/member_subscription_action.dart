@@ -8,6 +8,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/providers/money_providers.dart';
 import '../application/set_member_subscription.dart';
@@ -73,15 +74,13 @@ Future<void> pickMemberSubscription(
           const SizedBox(height: AppSpacing.md),
           // The owner may always negotiate a free value, even when
           // allow_custom hides it from member-facing pickers.
-          TextField(
+          AppTextField(
             controller: custom,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.memberSubscriptionCustom,
-              suffixIcon: HelpDot(
-                l10n.helpHintMembersTopic,
-                anchor: HelpAnchor.membersSubscription,
-              ),
+            label: l10n.memberSubscriptionCustom,
+            help: HelpDot(
+              l10n.helpHintMembersTopic,
+              anchor: HelpAnchor.membersSubscription,
             ),
           ),
         ],

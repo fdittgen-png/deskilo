@@ -155,7 +155,7 @@ void main() {
 
     await openWorkspaceConversation(tester, 'conv-ana');
     final field = tester
-        .widget<TextField>(find.byKey(const ValueKey('member-note-body')));
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('member-note-body')), matching: find.byType(TextField), matchRoot: true));
     expect(field.controller?.text, 'on my way');
     // Sending clears the draft for good.
     await tester.tap(find.byKey(const ValueKey('member-note-send')));
@@ -165,7 +165,7 @@ void main() {
     await openWorkspaceConversation(tester, 'conv-ana');
     expect(
         tester
-            .widget<TextField>(find.byKey(const ValueKey('member-note-body')))
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('member-note-body')), matching: find.byType(TextField), matchRoot: true))
             .controller
             ?.text,
         isEmpty);

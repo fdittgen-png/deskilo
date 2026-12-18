@@ -28,8 +28,8 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('wizard-step-name')));
     await tester.tap(find.byKey(const ValueKey('wizard-step-name')));
     await tester.pump();
-    expect(tester.widget<TextFormField>(find.byKey(
-      const ValueKey('onboarding-name'))).controller!.text, 'Draft');
+    expect(tester.widget<TextField>(find.descendant(of: find.byKey(
+      const ValueKey('onboarding-name')), matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Draft');
     semantics.dispose();
   });
 
@@ -53,9 +53,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       expect(
         tester
-            .widget<TextField>(
-              find.descendant(of: currency, matching: find.byType(TextField)),
-            )
+            .widget<TextField>(find.descendant(of: find.descendant(of: currency, matching: find.byType(TextField)), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         'CHF',

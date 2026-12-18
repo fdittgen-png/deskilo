@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
@@ -172,18 +173,11 @@ class _SetupKioskStepState extends ConsumerState<SetupKioskStep> {
                 key: const ValueKey('setup-kiosk-no-candidate'),
               )
             else ...[
-              DropdownButtonFormField<String>(
+              AppDropdownField<String>(
                 key: const ValueKey('setup-kiosk-pick'),
-                isExpanded: true,
-                initialValue: picked?.id,
-                decoration: InputDecoration(labelText: l10n.setupKioskPick),
-                items: [
-                  for (final m in candidates)
-                    DropdownMenuItem(
-                      value: m.id,
-                      child: Text(who(m), overflow: TextOverflow.ellipsis),
-                    ),
-                ],
+                label: l10n.setupKioskPick,
+                value: picked?.id,
+                items: [for (final m in candidates) (m.id, who(m))],
                 onChanged: busy ? null : (id) => _picked.value = id,
               ),
               const SizedBox(height: AppSpacing.sm),

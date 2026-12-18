@@ -274,7 +274,7 @@ A typed **entry intent** remembers what a person came to do (open a screen, join
 |---|---|
 | **Web** | The live app in the browser (needs a sign-in); *Demo* is a self-contained workspace with no backend. Built by `web.yml`, published to GitHub Pages on request. |
 | **Android** | Google Play closed test; F-Droid through the libre flavour. |
-| **iPhone / iPad** | TestFlight beta. |
+| **iPhone / iPad** | TestFlight, internal tests; the public beta starts on 29 March 2027. |
 | **macOS, Windows** | Full app; macOS DMG, Windows MSI built by WiX (`windows/installer/deskilo.wxs`). The macOS sandbox needs the network-client, camera and file entitlements. |
 
 Platform-specific behaviour degrades gracefully: push needs a transport and reports unavailable without one; NFC reading is a seam that is absent where the hardware is; the kiosk is a locked plan view that acts as the badge's member without any session on the device.

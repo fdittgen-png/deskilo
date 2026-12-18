@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/context_l10n.dart';
 import '../time/clock.dart';
+import '../ui/dropdown_field.dart';
+import '../ui/form_kit.dart';
 import 'money_format.dart';
 import 'time_zone_picker.dart';
 import 'time_zones.dart';
@@ -54,36 +56,26 @@ class WorkspaceLocaleFields extends ConsumerWidget {
         // controller shows up: a form field only reads initialValue once.
         builder: (context, value, _) => KeyedSubtree(
           key: ValueKey('workspace-currency-${value.text}'),
-          child: DropdownButtonFormField<String>(
-        key: const Key('workspaceSettingsCurrency'),
-        isExpanded: true,
-        initialValue: Currencies.selectable.contains(currency.text)
-            ? currency.text
-            : null,
-        items: [
-          for (final code in Currencies.selectable)
-            DropdownMenuItem(
-              value: code,
-              child: Text(
-                '$code · ${moneyFormat(code, locale: Localizations.maybeLocaleOf(context)?.toString()).currencySymbol}',
-              ),
-            ),
-        ],
-        onChanged: !_currencyOpen
-            ? null
-            : (code) {
-                if (code != null) currency.text = code;
-              },
-        decoration: InputDecoration(
-          labelText: l10n.workspaceCurrencyLabel,
-          helperText: l10n.workspaceSettingsCurrencyHelper,
-          // #4078 — the helper wraps, whole, on a phone.
-          helperMaxLines: 4,
-        ),
-        validator: (value) => value == null
-            ? (l10n.taxRefRequired)
-            : null,
-      ),
+          child: AppDropdownField<String>(
+            key: const Key('workspaceSettingsCurrency'),
+            label: l10n.workspaceCurrencyLabel,
+            // #4078 — the helper wraps, whole, on a phone.
+            helper: l10n.workspaceSettingsCurrencyHelper,
+            value: Currencies.selectable.contains(currency.text) ? currency.text : null,
+            items: [
+              for (final code in Currencies.selectable)
+                (
+                  code,
+                  '$code · ${moneyFormat(code, locale: Localizations.maybeLocaleOf(context)?.toString()).currencySymbol}',
+                ),
+            ],
+            onChanged: !_currencyOpen
+                ? null
+                : (code) {
+                    if (code != null) currency.text = code;
+                  },
+            validator: (value) => value == null ? l10n.taxRefRequired : null,
+          ),
         ),
       ),
       const SizedBox(height: 12),
@@ -91,9 +83,10 @@ class WorkspaceLocaleFields extends ConsumerWidget {
       // installs from. `Europe/Pairs` used to save fine and
       // silently fall every booking window back to the
       // device clock.
-      TextFormField(
+      AppTextField(
         key: const Key('workspaceSettingsTimezone'),
         controller: timezone,
+        label: l10n.workspaceTimezoneLabel,
         enabled: enabled,
         readOnly: true, // field-locked: the zone is picked from the list, never typed
         onTap: () async {
@@ -104,10 +97,7 @@ class WorkspaceLocaleFields extends ConsumerWidget {
           );
           if (picked != null) onTimezonePicked(picked);
         },
-        decoration: InputDecoration(
-          labelText: l10n.workspaceTimezoneLabel,
-          suffixIcon: const Icon(Icons.search),
-        ),
+        action: const Icon(Icons.search),
         validator: (value) => TimeZones.isKnown(value?.trim() ?? '')
             ? null
             : (l10n.workspaceTimezoneUnknown),

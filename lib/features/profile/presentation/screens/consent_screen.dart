@@ -15,8 +15,10 @@ import '../../../../core/privacy/privacy_policy.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../providers/profile_providers.dart';
 import '../widgets/privacy_notice_view.dart';
 
@@ -61,36 +63,41 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
       body: SafeArea(
         child: Column(children: [
           Expanded(
-            child: ListView(
+            // #4795 -- the policy's parts are the page's sections, each name beside its text at the desk.
+            child: KeyedSubtree(
               key: const ValueKey('consent-text'),
-              padding: AppSpacing.lgAll,
-              children: [
+              child: SectionedPage(
+              id: 'consent',
+              sections: [
+                for (final (i, s) in privacySections(l10n).indexed)
+                  PageSection(
+                    id: 'policy-$i',
+                    title: s.title,
+                    padded: true,
+                    children: [
+                      Text(s.body, style: theme.textTheme.bodyMedium),
+                      if (s.more.isNotEmpty) ...[
+                        const FormGap.small(),
+                        Text(s.more, style: theme.textTheme.bodyMedium),
+                      ],
+                    ],
+                  ),
+                // #1914 — the notice the server publishes for this
+                // installation: the controller and every recipient.
+                if (notice != null)
+                  PageSection(
+                    id: 'notice',
+                    title: l10n.privacyNoticeTitle,
+                    padded: true,
+                    children: [PrivacyNoticeView(notice: notice, showVersion: false)],
+                  ),
+              ],
+              header: [
                 Text(
                   l10n.consentIntro,
                   style: theme.textTheme.bodyLarge,
                 ),
-                const SizedBox(height: AppSpacing.md),
-                for (final s in privacySections(l10n)) ...[
-                  Text(s.title, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(s.body, style: theme.textTheme.bodyMedium),
-                  if (s.more.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(s.more, style: theme.textTheme.bodyMedium),
-                  ],
-                  const SizedBox(height: AppSpacing.md),
-                ],
-                // #1914 — the notice the server publishes for this
-                // installation: the controller and every recipient.
-                if (notice != null) ...[
-                  Text(
-                    l10n.privacyNoticeTitle,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  PrivacyNoticeView(notice: notice, showVersion: false),
-                  const SizedBox(height: AppSpacing.md),
-                ],
+                const FormGap(),
                 Text(
                   l10n.consentVersionNumber(requiredVersion),
                   style: theme.textTheme.bodySmall
@@ -130,6 +137,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                   ),
                 ]),
               ],
+              ),
             ),
           ),
           if (failure != null)

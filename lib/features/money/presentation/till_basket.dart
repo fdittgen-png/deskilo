@@ -172,7 +172,7 @@ class TillBasket extends StatelessWidget {
                     onReceipt: onReceipt == null || offline.sale != null ? null : () => onReceipt!(sold.receiptId),
                     print: switch ((offline.sale, state.draft)) {
                       (final OfflineSale sale, _) => TillPrintPanel.offline(sold: sold, offline: sale, offer: receiptOffer, drawer: drawerTransport),
-                      (null, final TillDraft draft) => TillPrintPanel(sold: sold, draft: draft, lines: state.lines, changeMinor: state.change ?? 0, cash: state.soldCash, offer: receiptOffer, drawer: drawerTransport, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId), customer: customer),
+                      (null, TillDraft()) => TillPrintPanel(sold: sold, cash: state.soldCash, offer: receiptOffer, drawer: drawerTransport, onShare: onReceipt == null ? null : () => onReceipt!(sold.receiptId), customer: customer),
                       _ => null,
                     },
                   )

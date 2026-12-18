@@ -19,6 +19,8 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/wizard_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
@@ -386,14 +388,11 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
         WizardText(l10n.instanceAccountIntro),
         CopyableLink(supabaseUrl, label: l10n.commonCopy),
         CopyableLink(tokensUrl, label: l10n.commonCopy),
-        TextField(
+        AppTextField(
           key: const ValueKey('instance-token'),
           controller: _token,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText: l10n.instanceTokenLabel,
-            border: const OutlineInputBorder(),
-          ),
+          label: l10n.instanceTokenLabel,
         ),
         const SizedBox(height: AppSpacing.sm),
         FilledButton.tonalIcon(
@@ -424,30 +423,20 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
       ];
 
   List<Widget> _projectStep(AppLocalizations l10n) => [
-        TextField(
+        AppTextField(
           key: const ValueKey('instance-project-name'),
           controller: _name,
           // #2343 — the create button reads this field: with no workspace
           // to prefill it (the first start), typing must enable it.
           onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            labelText: l10n.instanceProjectName,
-            border: const OutlineInputBorder(),
-          ),
+          label: l10n.instanceProjectName,
         ),
         const SizedBox(height: AppSpacing.sm),
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('instance-region'),
-          isExpanded: true,
-          initialValue: _region,
-          decoration: InputDecoration(
-            labelText: l10n.instanceRegion,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final r in supabaseRegions)
-              DropdownMenuItem(value: r.code, child: Text(r.label)),
-          ],
+          label: l10n.instanceRegion,
+          value: _region,
+          items: [for (final r in supabaseRegions) (r.code, r.label)],
           onChanged: (v) => setState(() => _region = v ?? _region),
         ),
         const SizedBox(height: AppSpacing.sm),

@@ -146,6 +146,15 @@ void main() {
         _refused(BankFileProblem.missingAccount),
       );
     });
+    test('#5136 — a second account in the same file is named as that, not as an unreadable file', () {
+      final i = text.indexOf('<STMTTRNRS>');
+      final j = text.indexOf('</STMTTRNRS>') + '</STMTTRNRS>'.length;
+      final other = text.substring(i, j).replaceFirst('<ACCTID>000123456789', '<ACCTID>000987654321');
+      expect(
+        () => _read(text.replaceFirst('</STMTTRNRS>', '</STMTTRNRS>\n$other')),
+        _refused(BankFileProblem.severalAccounts),
+      );
+    });
     test('no transaction', () {
       final i = text.indexOf('<STMTTRN>');
       final j = text.lastIndexOf('</STMTTRN>') + '</STMTTRN>'.length;
