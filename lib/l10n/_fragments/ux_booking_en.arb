@@ -44,5 +44,9 @@
         "type": "int"
       }
     }
+  },
+  "uxBookingModeDropsRepeat": "Check in now books the current window only; the repeat is not kept.",
+  "@uxBookingModeDropsRepeat": {
+    "description": "#5232 booking sheet: shown while a repeat is chosen — what switching to Check in now drops."
   }
 }

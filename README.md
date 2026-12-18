@@ -15,7 +15,7 @@
 
 <a href="https://fdittgen-png.github.io/deskilo/"><img src="docs/readme/screens.jpg" width="100%" alt="Four screens from Atelier du Marché showing personal workspaces, desk availability, approvals and a monthly statement"></a>
 
-<sub>Atelier du Marché &nbsp; / &nbsp; Sample workspace with fictional data &nbsp; · &nbsp; Public beta</sub>
+<sub>Atelier du Marché &nbsp; / &nbsp; Sample workspace with fictional data &nbsp; · &nbsp; Internal tests · sneak preview on the web · public beta on 29 March 2027</sub>
 
 </div>
 
@@ -143,12 +143,12 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 | Platform | Status |
 |---|---|
-| **Web** | [Open DesKilo](https://fdittgen-png.github.io/deskilo/) · Local demo or signed-in workspace |
+| **Web** | [Open DesKilo](https://fdittgen-png.github.io/deskilo/) · Sneak preview: local demo or signed-in workspace |
 | **Android** | [Closed test](https://play.google.com/apps/testing/de.deskilo.app) on Google Play; access depends on tester enrollment. |
-| **iPhone / iPad** | [Public beta through TestFlight](https://testflight.apple.com/join/RgFX9zBe). |
+| **iPhone / iPad** | [Internal tests through TestFlight](https://testflight.apple.com/join/RgFX9zBe). |
 | **macOS · Windows** | Build and release workflows are included; installers are attached to [releases](https://github.com/fdittgen-png/deskilo/releases). |
 
-**DesKilo is in beta.** Pilot your workflows before relying on them in production.
+**DesKilo is in internal tests; the public beta starts on 29 March 2027.** Until then the web app is open as a sneak preview: it is early, but anyone can look at where the app stands today. Pilot your workflows before relying on them in production.
 
 <details>
 <summary><strong>Planning a pilot</strong></summary>

@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -53,7 +54,8 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     return GuestPassDraft(
       offer: offers.where((o) => o.active).firstOrNull,
       seatId: null,
-      day: DateTime(now.year, now.month, now.day),
+      // #5237 -- the space's own today, not the device's.
+      day: businessDayOf(ref.read(businessCalendarProvider), now),
       startMinutes: 9 * 60,
       endMinutes: 18 * 60,
     );
@@ -211,7 +213,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
         currency: currency,
         onChanged: (d) => setState(() => _draft = d),
       ),
-      onSave: (info) => _sell(workspace, info, currency),
+      onSave: (info) => _sell(workspace, info, currency, (offers: offers, places: places)),
     );
   }
 
@@ -219,13 +221,22 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     Workspace workspace,
     PersonalInfo info,
     MoneyFormat currency,
+    ({List<GuestPassOffer> offers, List<GuestPassPlace> places}) read,
   ) async {
     final l10n = context.l10n;
     final draft = _draft;
     if (draft == null) return;
-    final problems = guestPassProblems(draft);
+    // #5237 -- every day inside the space's window, the offer and the place
+    // still those read: the same rules the form shows.
+    final window = guestPassWindowOf(ref, listen: false);
+    final problems = guestPassProblems(
+      draft,
+      window: window,
+      offers: read.offers,
+      places: read.places,
+    );
     if (problems.isNotEmpty) {
-      AppSnack.error(context, guestPassProblemText(l10n, problems.first));
+      AppSnack.error(context, guestPassProblemText(context, problems.first, window));
       return;
     }
     final guest = info.normalized();

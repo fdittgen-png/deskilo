@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "bankFileSaid": "{file}: {message}",
+  "bankFileUnreadable": "Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde importiert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.",
+  "bankImportReadFailed": "Die Datei wurde gelesen, aber die Bankkonten und offenen Rechnungen des Betriebs konnten für den Abgleich nicht geladen werden. Nichts wurde importiert. Prüfen Sie die Verbindung und importieren Sie die Datei erneut.",
+  "bankPageLoadTitle": "1 · Datei laden",
+  "bankPageLoadHint": "Wählen Sie die Datei, die Ihre Bank erstellt (OFX, QFX, camt, MT940, CODA, CFONB, QIF oder CSV), oder ziehen Sie sie auf diese Seite. Sie sehen, was gelesen wurde, bevor etwas importiert wird.",
+  "bankPageMapTitle": "2 · Bewegungen zuordnen",
+  "bankPageMapHint": "Ein Geldeingang begleicht eine Rechnung. Ein Geldausgang wird mit einer als ausgeführt erfassten Zahlung abgeglichen. Nichts wird geschrieben, bevor Sie bestätigen.",
+  "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
+  "bankPageStatements": "Importierte Auszüge",
+  "bankNoticeMap": "Bewegungen zuordnen",
+  "bankPageBack": "Zurück zu den Auszügen"
+}

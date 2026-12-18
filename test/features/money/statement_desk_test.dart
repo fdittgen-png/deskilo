@@ -4,6 +4,8 @@
 // lines, every line a figure the server computed, signed as the balance —
 // so the lines add up to the balance shown above them. A tile shows its own
 // lines.
+import 'package:deskilo/features/money/domain/account_standing.dart';
+import 'package:deskilo/features/money/domain/member_account.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/statement_desk.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -33,10 +35,19 @@ Future<void> _pump(
   WidgetTester tester, {
   Statement statement = _statement,
   Size size = const Size(1440, 1200),
+  bool showAccount = false,
+  MemberAccount? account,
+  VoidCallback? onOpenInvoices,
 }) => pumpStateScreen(
   tester,
   Scaffold(
-    body: StatementDesk(statement: statement, currencyCode: 'EUR'),
+    body: StatementDesk(
+      statement: statement,
+      currencyCode: 'EUR',
+      showAccount: showAccount,
+      account: account,
+      onOpenInvoices: onOpenInvoices,
+    ),
   ),
   overrides: standardTestOverrides(),
   size: size,
@@ -153,5 +164,107 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(tester.takeException(), isNull);
     expect(_text(tester, 'statement-desk-used'), '24 of 20 half-days');
+  });
+
+  // #5222 -- the May statement of a member whose March invoice is still open: the month is settled, the account
+  // is not, and the desk says both, each of its own scope.
+  group('#5222 the month and the account across months', () {
+    const settledMonth = Statement(
+      period: '2026-05',
+      subscriptionPct: 100,
+      feeCents: 0,
+      includedHalfDays: 0,
+      openDays: 21,
+      usedHalfDays: 0,
+      extraHalfDays: 0,
+      overageCents: 0,
+      creditsCents: 0,
+      balanceCents: 0,
+    );
+    MemberAccount account({int credit = 0, List<int> open = const [], int refunds = 0}) {
+      final openTotal = open.fold<int>(0, (a, b) => a + b);
+      return MemberAccount(
+        creditCents: credit,
+        openInvoices: [
+          for (final (i, cents) in open.indexed)
+            (
+              invoiceId: 'inv-$i',
+              number: 'PRACTICE-2026-03-$i',
+              period: '2026-03',
+              totalCents: cents,
+              paidCents: 0,
+              remainingCents: cents,
+            ),
+        ],
+        openTotalCents: openTotal,
+        refundsDueCents: refunds,
+        netPositionCents: credit + refunds - openTotal,
+      );
+    }
+
+    test('the standing is read from the account, never from the month', () {
+      expect(accountStandingOf(null), AccountStanding.unknown);
+      expect(accountStandingOf(account(open: [327800])), AccountStanding.owes);
+      expect(accountStandingOf(account(credit: 327800, open: [327800])), AccountStanding.coveredByCredit);
+      expect(accountStandingOf(account(credit: 5000)), AccountStanding.inFavour);
+      expect(accountStandingOf(account(refunds: 1200)), AccountStanding.inFavour);
+      expect(accountStandingOf(account()), AccountStanding.settled);
+    });
+
+    for (final size in const [Size(390, 844), Size(1366, 900)]) {
+      testWidgets('a settled month with an older invoice open says both (${size.width.toInt()} wide)',
+          (tester) async {
+        final en = AppLocalizationsEn();
+        var opened = 0;
+        await _pump(
+          tester,
+          statement: settledMonth,
+          size: size,
+          showAccount: true,
+          account: account(open: [327800]),
+          onOpenInvoices: () => opened++,
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        expect(find.text(en.statementDeskBalanceSettled), findsOneWidget);
+        expect(en.statementDeskBalanceSettled, startsWith('This month'), reason: 'the note is the month\'s');
+        expect(find.text(en.statementDeskAccountOwes(1)), findsOneWidget);
+        expect(_text(tester, 'statement-desk-account'), contains('3,278.00'));
+        expect(_text(tester, 'statement-desk-account'), startsWith('-'));
+        // no quota and no subscription: no tile says 0 of 0 or a zero fee
+        expect(find.byKey(const ValueKey('statement-desk-used')), findsNothing);
+        expect(find.byKey(const ValueKey('statement-desk-tile-subscription')), findsNothing);
+        await tester.ensureVisible(find.byKey(const ValueKey('statement-desk-tile-account')));
+        await tester.tap(find.byKey(const ValueKey('statement-desk-tile-account')));
+        await tester.pump();
+        expect(opened, 1, reason: 'the open invoices are one tap away');
+      });
+    }
+
+    testWidgets('an overpayment, a genuine zero and an unread account each say their own', (tester) async {
+      final en = AppLocalizationsEn();
+      await _pump(tester, statement: settledMonth, showAccount: true, account: account(credit: 5000));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(en.statementDeskAccountInFavour), findsOneWidget);
+
+      await _pump(tester, statement: settledMonth, showAccount: true, account: account());
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(en.statementDeskAccountSettled), findsOneWidget);
+
+      var opened = 0;
+      await _pump(tester, statement: settledMonth, showAccount: true, onOpenInvoices: () => opened++);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(en.statementDeskAccountUnknown), findsOneWidget, reason: 'never read as settled');
+      expect(find.text(en.statementDeskAccountSettled), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('statement-desk-tile-account')), warnIfMissed: false);
+      await tester.pump();
+      expect(opened, 0, reason: 'nothing open is known: nothing to open');
+    });
+
+    testWidgets('without the account the month stands alone, as before', (tester) async {
+      await _pump(tester, statement: settledMonth);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('statement-desk-account')), findsNothing);
+    });
   });
 }

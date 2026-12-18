@@ -5,12 +5,16 @@
 // carries none and prints as before.
 import 'dart:convert';
 
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_tse.dart';
 import 'package:deskilo/features/money/domain/escpos_receipt.dart';
+import 'package:deskilo/features/money/presentation/counter_receipt_view.dart' show counterReceiptText;
 import 'package:deskilo/features/money/presentation/till_tse_lines.dart';
+import 'package:deskilo/features/money/presentation/till_web_print.dart' show counterReceiptPrint;
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 final _de = AppLocalizationsDe();
 
@@ -119,5 +123,22 @@ void main() {
     expect(text, contains(_signed['qr_code_data']));
     final plain = encodeReceipt(_print(const [], ''), const EscposProfile());
     expect(latin1.decode(plain, allowInvalid: true), isNot(contains('TSE')));
+  });
+
+  test('B6: the view, the share, the first print and a copy carry the same TSE lines and QR data, from one builder', () async {
+    await initializeDateFormatting('de');
+    const format = AppFormat(locale: 'de', currencyCode: 'EUR');
+    for (final tse in [_signed, {'state': 'failed', 'tx_id': 'x', 'failure': 'unreachable'}]) {
+      final doc = CounterReceiptDocument.decode(_frozen(tse));
+      final first = counterReceiptPrint(_de, format, doc, business: 'Bäckerei', copy: null);
+      final copy = counterReceiptPrint(_de, format, doc, business: 'Bäckerei', copy: 1);
+      final shared = counterReceiptText(_de, format, doc);
+      expect(first.fiscal, isNotEmpty);
+      expect(copy.fiscal, first.fiscal);
+      expect(copy.qr, first.qr);
+      for (final line in [...first.fiscal, if (first.qr.isNotEmpty) first.qr]) {
+        expect(shared, contains(line), reason: 'the view and the share say what the print says: $line');
+      }
+    }
   });
 }

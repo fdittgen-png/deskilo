@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.save_stock_location_v1(p_workspace_id uuid, p_
 AS $function$
 declare
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_old public.stock_locations;
   v_kind text;
   v_code text;
@@ -33,15 +33,9 @@ begin
   end if;
   v_digest := md5('stock_location_save|' || coalesce(p_place_id::text, '') || '|'
                   || coalesce(p_expected_revision::text, '') || '|' || p_place::text);
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'stock_location_save' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_location_save', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
 
   if p_place_id is not null then
@@ -172,8 +166,7 @@ begin
     returning id, revision into v_id, v_rev;
   end if;
   v_result := jsonb_build_object('place_id', v_id, 'revision', v_rev, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'stock_location_save', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'stock_location_save', v_digest, v_result);
   return v_result;
 end;
 $function$

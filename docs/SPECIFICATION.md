@@ -306,7 +306,7 @@ Beyond the plan, the owner configures the space: which processes and **features*
 |---|---|
 | **Web** | Browser app (GitHub Pages deploy, opt-in); NFC and camera scanning guarded off |
 | **Android** | Google Play closed test; per-ABI builds; a separate F-Droid build without Google services |
-| **iPhone / iPad** | TestFlight public beta |
+| **iPhone / iPad** | TestFlight, internal tests (public beta from 29 March 2027) |
 | **Windows** | WiX MSI, attached to the GitHub release |
 | **macOS** | Developer-ID-signed, notarised DMG, attached to the GitHub release (notarisation is required since macOS 15) |
 
@@ -344,7 +344,7 @@ The delivered/planned split lives in [`product/CAPABILITIES.md`](product/CAPABIL
 
 - **Delivered in substance** (see CAPABILITIES for evidence): the editor and floor plan, booking with series and rules, the ledger and statements, approvals, shared expenses, online payments, invoicing, VAT, e-invoicing and accounting exports, reports, the person-centred layer, kiosk and badges, environments, assistants, the task recorder, five languages, the platforms of §12.
 - **Planned or in validation:** a subscribable calendar feed, storage-level recovery, live validation of payment providers and e-invoice transmission against real counterparties, public store releases, further business-kind and workflow refinements (see [ADR 0038](decisions/0038-the-me-space-holds-everything-personal.md), *proposed*), and Splitwise-style debt simplification.
-- **Honest maturity:** DesKilo is in beta and best suited to communities willing to run a pilot; accounting acceptance, provider reliability and operations need validation for each operator's own use.
+- **Honest maturity:** DesKilo is in internal tests, with a sneak preview on the web, until the public beta on 29 March 2027; it is best suited to communities willing to run a pilot; accounting acceptance, provider reliability and operations need validation for each operator's own use.
 
 ---
 

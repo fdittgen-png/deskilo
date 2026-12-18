@@ -9,6 +9,9 @@ abstract final class ExternalHosts {
   /// reference, and the web app's own sign-in links.
   static const projectSite = 'https://fdittgen-png.github.io/deskilo/';
 
+  /// The project's source repository: its code, its privacy page and its issues.
+  static const repository = 'https://github.com/fdittgen-png/deskilo';
+
   /// The hosted database service a new instance is created on.
   static const supabase = 'https://supabase.com';
 }

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_import_commands.dart';
@@ -154,14 +155,11 @@ List<Widget> _typedFields(
       key: const ValueKey('bank-csv-account'),
     ),
     const FormGap(),
-    DropdownButtonFormField<BankCsvDatePattern>(
+    AppDropdownField<BankCsvDatePattern>(
       key: const ValueKey('bank-csv-date-pattern'),
-      initialValue: draft.pattern,
-      decoration: InputDecoration(labelText: l10n.bankCsvDateFormat),
-      items: [
-        for (final p in BankCsvDatePattern.values)
-          DropdownMenuItem(value: p, child: Text(bankCsvDateExample(p))),
-      ],
+      label: l10n.bankCsvDateFormat,
+      value: draft.pattern,
+      items: [for (final p in BankCsvDatePattern.values) (p, bankCsvDateExample(p))],
       onChanged: (p) {
         draft.pattern = p ?? draft.pattern;
         refresh();
@@ -199,21 +197,14 @@ List<Widget> _columnFields(
   final l10n = context.l10n;
   Widget column(String key, String label, {bool optional = true}) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: DropdownButtonFormField<int?>(
+    child: AppDropdownField<int?>(
       key: ValueKey('bank-csv-$key'),
-      initialValue: draft.chosen[key],
-      decoration: InputDecoration(labelText: label),
+      label: label,
+      value: draft.chosen[key],
       items: [
-        if (optional) DropdownMenuItem<int?>(child: Text(l10n.bankCsvNone)),
+        if (optional) (null, l10n.bankCsvNone),
         for (var i = 0; i < draft.columns.length; i++)
-          DropdownMenuItem<int?>(
-            value: i,
-            child: Text(
-              draft.header
-                  ? draft.columns[i]
-                  : l10n.bankCsvColumn(i + 1, draft.columns[i]),
-            ),
-          ),
+          (i, draft.header ? draft.columns[i] : l10n.bankCsvColumn(i + 1, draft.columns[i])),
       ],
       onChanged: (v) {
         draft.chosen[key] = v;

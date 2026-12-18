@@ -9,7 +9,7 @@ AS $function$
 declare
   v_me uuid;
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_item public.services;
   v_inventory text;
   v_tracking text;
@@ -44,15 +44,9 @@ begin
     perform public.stock_config_refuse('request', 'malformed');
   end if;
   v_digest := md5('stock_item_save|' || p_item_id::text || '|' || p_expected_revision::text || '|' || p_item::text);
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'stock_item_save' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_item_save', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
 
   select * into v_item from public.services
@@ -118,12 +112,12 @@ begin
     v_seen := v_seen || v_unit;
     begin
       v_num := (e ->> 'factor_num')::bigint;
-    exception when others then
+    exception when invalid_text_representation or numeric_value_out_of_range then
       perform public.stock_config_refuse(format('units[%s].factor_num', i - 1), 'factor_invalid');
     end;
     begin
       v_den := (e ->> 'factor_den')::bigint;
-    exception when others then
+    exception when invalid_text_representation or numeric_value_out_of_range then
       perform public.stock_config_refuse(format('units[%s].factor_den', i - 1), 'factor_invalid');
     end;
     if v_num is null or v_num <= 0 or v_num > 1000000000 then
@@ -244,8 +238,7 @@ begin
       from public.item_units u where u.item_id = s.id and u.default_purchase and s.id = p_item_id;
   end if;
   v_result := jsonb_build_object('item_id', p_item_id, 'revision', p_expected_revision + 1, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'stock_item_save', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'stock_item_save', v_digest, v_result);
   return v_result;
 end;
 $function$

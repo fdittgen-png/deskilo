@@ -18,6 +18,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -266,32 +267,17 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     return Row(
       children: [
         Expanded(
-          child: DropdownButtonFormField<NumberDatePart>(
+          child: AppDropdownField<NumberDatePart>(
             key: ValueKey('number-sequence-date-${_draft.journal}'),
-            initialValue: _draft.datePart,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.numberSequenceDatePart,
-              errorText: removalBlocked
-                  ? l10n.numberSequenceDateRemovalBlocked
-                  : null,
-              errorMaxLines: 4,
-            ),
+            value: _draft.datePart,
+            label: l10n.numberSequenceDatePart,
+            error: removalBlocked
+                ? l10n.numberSequenceDateRemovalBlocked
+                : null,
             items: [
-              DropdownMenuItem(
-                value: NumberDatePart.none,
-                child: Text(l10n.numberSequenceDateNone),
-              ),
-              DropdownMenuItem(
-                value: NumberDatePart.year,
-                child: Text(l10n.numberSequenceDateYear),
-              ),
-              DropdownMenuItem(
-                value: NumberDatePart.yearMonth,
-                child: Text(
-                  l10n.numberSequenceDateYearMonth,
-                ),
-              ),
+              (NumberDatePart.none, l10n.numberSequenceDateNone),
+              (NumberDatePart.year, l10n.numberSequenceDateYear),
+              (NumberDatePart.yearMonth, l10n.numberSequenceDateYearMonth),
             ],
             onChanged: _saving
                 ? null
@@ -312,16 +298,11 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
-          child: DropdownButtonFormField<int>(
+          child: AppDropdownField<int>(
             key: ValueKey('number-sequence-digits-${_draft.journal}'),
-            initialValue: _draft.digits,
-            decoration: InputDecoration(
-              labelText: l10n.numberSequenceDigits,
-            ),
-            items: [
-              for (var d = 1; d <= 9; d++)
-                DropdownMenuItem(value: d, child: Text(d.toString())),
-            ],
+            value: _draft.digits,
+            label: l10n.numberSequenceDigits,
+            items: [for (var d = 1; d <= 9; d++) (d, d.toString())],
             onChanged: _saving
                 ? null
                 : (v) => setState(
@@ -334,38 +315,27 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
   }
 
   Widget _resetField(AppLocalizations l10n, {required bool repairedPair}) {
-    return DropdownButtonFormField<NumberReset>(
+    return AppDropdownField<NumberReset>(
       // Keyed by the date part: the restarts on offer change with
       // it, and a form field keeps its initial value otherwise.
       key: ValueKey(
         'number-sequence-reset-${_draft.journal}-${_draft.datePart.name}',
       ),
-      initialValue: _draft.reset,
-      isExpanded: true,
-      decoration: InputDecoration(
-        labelText: l10n.numberSequenceReset,
-        helperText: _draft.datePart == NumberDatePart.yearMonth
-            ? null
-            : l10n.numberSequenceResetLimited,
-        helperMaxLines: 4,
-        errorText: repairedPair
-            ? l10n.numberSequenceResetWasInvalid
-            : null,
-        errorMaxLines: 4,
-      ),
+      value: _draft.reset,
+      label: l10n.numberSequenceReset,
+      helper: _draft.datePart == NumberDatePart.yearMonth
+          ? null
+          : l10n.numberSequenceResetLimited,
+      error: repairedPair
+          ? l10n.numberSequenceResetWasInvalid
+          : null,
       items: [
         for (final reset in NumberSequence.resetsFor(_draft.datePart))
-          DropdownMenuItem(
-            value: reset,
-            child: Text(switch (reset) {
-              NumberReset.never =>
-                l10n.numberSequenceResetNever,
-              NumberReset.yearly =>
-                l10n.numberSequenceResetYearly,
-              NumberReset.monthly =>
-                l10n.numberSequenceResetMonthly,
-            }),
-          ),
+          (reset, switch (reset) {
+            NumberReset.never => l10n.numberSequenceResetNever,
+            NumberReset.yearly => l10n.numberSequenceResetYearly,
+            NumberReset.monthly => l10n.numberSequenceResetMonthly,
+          }),
       ],
       onChanged: _saving
           ? null

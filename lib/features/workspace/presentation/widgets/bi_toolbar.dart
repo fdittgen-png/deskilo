@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
@@ -57,54 +58,41 @@ class BiToolbar extends StatelessWidget {
   /// A module's display name, for the analyses dialog.
   final String Function(String moduleId)? cardTitle;
 
-  DropdownMenuItem<T> _item<T>(
+  /// A choice of a field: its value, its words (with the reason when no
+  /// module on the page offers it) and whether one does.
+  (T, String, bool) _item<T>(
     BuildContext context,
     T value,
     String label, {
     required bool supported,
-  }) =>
-      DropdownMenuItem<T>(
-        value: value,
-        enabled: supported,
-        child: Text(
-          supported ? label : context.l10n.titleDashDetail(label, context.l10n.biNotOffered),
-        ),
-      );
+  }) => (
+    value,
+    supported ? label : context.l10n.titleDashDetail(label, context.l10n.biNotOffered),
+    supported,
+  );
 
   Widget _field<T>({
     required String fieldKey,
     required String label,
     required T value,
-    required List<DropdownMenuItem<T>> items,
+    required List<(T, String, bool)> items,
     required ValueChanged<T> onSelected,
     bool enabled = true,
-  }) =>
-      SizedBox(
-
+  }) => SizedBox(
     width: 200,
-    // A stateless dropdown: the value is the address's, so Back and a
-    // reload show what is asked, never a field's stale selection.
-    child: InputDecorator(
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        isDense: true,
-        enabled: enabled,
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
-          key: ValueKey('bi-$fieldKey'),
-          value: value,
-          isExpanded: true,
-          // #3617 — a whole 48 dp target: the guard measured 24 at the desk.
-          items: items,
-          onChanged: enabled
-              ? (v) {
-                  if (v != null && v != value) onSelected(v);
-                }
-              : null,
-        ),
-      ),
+    // The value is the address's, so Back and a reload show what is asked,
+    // never a field's stale selection.
+    child: AppDropdownField<T>(
+      key: ValueKey('bi-$fieldKey'),
+      label: label,
+      value: value,
+      items: [for (final (v, text, _) in items) (v, text)],
+      isEnabled: (v) => items.any((i) => i.$1 == v && i.$3),
+      onChanged: enabled
+          ? (v) {
+              if (v != null && v != value) onSelected(v);
+            }
+          : null,
     ),
   );
 

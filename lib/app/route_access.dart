@@ -107,6 +107,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/accounting/chart': {_P.viewFinances, _P.manageBilling}, // #4645, as book_chart reads (0338)
   '/money/cash': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
   '/money/bank-accounts': {_P.viewFinances, _P.issueInvoices}, // #4496
+  '/money/bank': {_P.viewFinances, _P.issueInvoices}, // #5136 the readers of the bank statements
   '/money/expense-categories': {_P.workspaceSettings}, // #4512
   '/money/service-categories': {_P.workspaceSettings}, // #4529
   '/sessions/rooms': {_P.manageServices}, // #3630

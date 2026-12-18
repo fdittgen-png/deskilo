@@ -137,6 +137,25 @@ void main() {
     );
   });
 
+  group('#5136 — a file that declares a legacy charset and is written in UTF-8', () {
+    const header = 'OFXHEADER:100\nDATA:OFXSGML\nVERSION:102\nENCODING:USASCII\nCHARSET:1252\n\n';
+
+    test('is read as the UTF-8 it is: an accent stays one letter', () {
+      expect(ofxText(utf8.encode('$header<OFX>RENÉE LEFÈVRE €')), endsWith('<OFX>RENÉE LEFÈVRE €'));
+      expect(
+        ofxText(utf8.encode('<?xml version="1.0" encoding="windows-1252"?><OFX>CÔTÉ')),
+        endsWith('<OFX>CÔTÉ'),
+      );
+      expect(ofxText(utf8.encode('OFXHEADER:100\nCHARSET:ISO-8859-1\n\n<OFX>CÔTÉ')), endsWith('<OFX>CÔTÉ'));
+    });
+
+    test('a file truly in the charset it declares is still read in it', () {
+      expect(ofxText(latin1.encode('$header<OFX>RENÉE LEFÈVRE')), endsWith('<OFX>RENÉE LEFÈVRE'));
+      expect(ofxText([...ascii.encode('$header<OFX>'), 0x80, 0x20, 0xC9]), endsWith('<OFX>€ É'));
+      expect(ofxText(ascii.encode('$header<OFX>PLAIN')), endsWith('<OFX>PLAIN'));
+    });
+  });
+
   group('a French RIB', () {
     test(
       'its key and IBAN; an account carrying its key must carry the right one',

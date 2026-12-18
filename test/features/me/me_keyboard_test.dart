@@ -118,6 +118,35 @@ void main() {
     },
   );
 
+  testWidgets('#5236 Ctrl K: a date that does not exist opens no other day and keeps the text', (tester) async {
+    final router = await _pump(tester);
+    final before = router.state.uri.toString();
+    await _ctrlK(tester);
+    await tester.enterText(_key('me-command-field'), '2026-02-31');
+    await tester.pump();
+    expect(_key('me-command-day'), findsNothing, reason: 'never the 3rd of March');
+    expect(_key('me-command-day-impossible'), findsOneWidget);
+    expect(find.textContaining('“2026-02-31” is not a day of the calendar'), findsOneWidget);
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(_key('me-command-day-impossible'), warnIfMissed: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_key('me-command-bar'), findsOneWidget, reason: 'Enter and a tap leave the bar open');
+    expect(find.text('2026-02-31'), findsOneWidget, reason: 'the text stays to be corrected');
+    expect(router.state.uri.toString(), before);
+  });
+
+  testWidgets('#5236 an address naming a day that does not exist opens the calendar on no other day', (tester) async {
+    final router = await _pump(tester);
+    await goTo(tester, router, '/me/calendar?day=2026-02-31');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('March 3'), findsNothing);
+    expect(find.textContaining('Mar 3'), findsNothing);
+  });
+
   testWidgets('a key typed into the command bar is typing, never a shortcut', (
     tester,
   ) async {
@@ -234,5 +263,42 @@ void main() {
     expect(MeTypedDay.read('15/12', 'fr', year: 2026), DateTime(2026, 12, 15));
     expect(MeTypedDay.read('Discover', 'en', year: 2026), isNull);
     expect(MeTypedDay.read('31/02/2026', 'fr', year: 2026), isNull);
+  });
+
+  group('#5236 a date that does not exist is never another day', () {
+    MeDayReading? r(String t, String l, {int year = 2026}) => MeTypedDay.reading(t, l, year: year);
+    test('ISO: impossible day or month, leap years', () {
+      expect(r('2026-02-31', 'en'), isA<MeDayImpossible>());
+      expect(r('2026-13-01', 'en'), isA<MeDayImpossible>());
+      expect(r('2026-00-10', 'en'), isA<MeDayImpossible>());
+      expect(r('2026-04-00', 'en'), isA<MeDayImpossible>());
+      expect(r('2026-02-29', 'en'), isA<MeDayImpossible>());
+      expect((r('2028-02-29', 'en')! as MeDayFound).day, DateTime(2028, 2, 29));
+      expect(MeTypedDay.read('2026-02-31', 'en', year: 2026), isNull);
+    });
+    test('the person\'s own short date in en, fr and de', () {
+      expect(r('2/30/2026', 'en_US'), isA<MeDayImpossible>());
+      expect(r('31/02/2026', 'fr'), isA<MeDayImpossible>());
+      expect(r('31.02.2026', 'de'), isA<MeDayImpossible>());
+      expect((r('15.12.2026', 'de')! as MeDayFound).day, DateTime(2026, 12, 15));
+      expect((r('15.12.', 'de')! as MeDayFound).day, DateTime(2026, 12, 15));
+      expect((r('12/15', 'en_US')! as MeDayFound).day, DateTime(2026, 12, 15));
+    });
+    test('a year-less 29 February is read in the intended year', () {
+      expect((r('29/02', 'fr', year: 2028)! as MeDayFound).day, DateTime(2028, 2, 29));
+      expect(r('29/02', 'fr'), isA<MeDayImpossible>());
+      expect(r('2/29', 'en_US'), isA<MeDayImpossible>());
+    });
+    test('a text that is no date stays a search', () {
+      expect(r('Discover', 'en'), isNull);
+      expect(r('Room 12', 'en'), isNull);
+      expect(r('1-2', 'fr'), isNull, reason: 'not the French separator');
+    });
+    test('an address takes only an ISO day that exists', () {
+      expect(MeTypedDay.ofAddress('2026-12-15'), DateTime(2026, 12, 15));
+      expect(MeTypedDay.ofAddress('2026-02-31'), isNull);
+      expect(MeTypedDay.ofAddress('15/12/2026'), isNull);
+      expect(MeTypedDay.ofAddress(''), isNull);
+    });
   });
 }

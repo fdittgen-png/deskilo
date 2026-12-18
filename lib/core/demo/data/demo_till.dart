@@ -6,7 +6,8 @@
 // same request id. A country that is not ready is a Demo choice: [ready] false answers the server's `unavailable`.
 //
 // #4184 -- the readiness is the server's registry for the case the Demo's owners declared (no fiscal register
-// obligation): France, Germany and Spain are supported with the specification each row rests on, Italy is
+// obligation; #5230: the declaration their settings hold, `counter.fiscal_obligation`): France, Germany and Spain
+// are supported with the specification each row rests on, Italy is
 // unavailable, and a country the registry does not name has no operation at all. A sale freezes its version-1
 // document, read back through the same versioned reader as the server's.
 //
@@ -45,6 +46,10 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   /// #4811 -- the business's stock ledger the goods of a finalized sale leave; set with the till's port, null where
   /// the Demo keeps no stock for this business.
   DemoCounterGoods? Function()? goods;
+
+  /// #5230 -- the business's declaration (`counter.fiscal_obligation`) as its settings hold it, read on each readiness:
+  /// the readiness and the settings editor read one value. Unset (a till built alone), the Demo's declared case `none`.
+  Future<String> Function(String workspaceId)? declaration;
 
   /// #4718 P4 -- the catalogue whose passes a finalized sale writes and a correction takes back.
   final DemoUseCatalogue Function()? passes;
@@ -96,7 +101,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   @override
   Future<TillReadiness> readiness(String workspaceId) async {
     _line();
-    return demoTillReadiness(country, ready: ready);
+    final declared = await declaration?.call(workspaceId) ?? 'none';
+    return demoTillReadiness(country, ready: ready, declaration: declared);
   }
 
   // ── the sale (till/demo_till_sale.dart) ──

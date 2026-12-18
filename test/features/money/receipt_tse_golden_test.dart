@@ -6,22 +6,39 @@
 // value, the serial numbers of the TSE and of the till) with the DSFinV-K QR code (Nr. 2.4.5); and the same sale during
 // an outage (Nr. 1.14.2): the failure and the start of the outage, no transaction number, no QR code. The receipt is
 // the one printed from the frozen document (the receipt view, its share and every copy: counterReceiptPrint, German
-// words), encoded at 80 mm. Regenerate a golden only when the receipt is MEANT to change:
+// words), encoded at 80 mm. B6 -- the first print right after the sale goes through the same builder from the same frozen
+// document: printed by the till's print panel it carries the TSE lines and the QR code (or the outage), byte-identical to
+// its own golden, and its second print is byte-identical to the copy's golden above. Regenerate a golden only when the receipt is MEANT to change:
 // `--dart-define=WRITE_GOLDEN=true`, and say so.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/demo/data/demo_receipt_printer.dart';
+import 'package:deskilo/core/demo/data/demo_till.dart';
+import 'package:deskilo/core/demo/demo_receipt_printer_overrides.dart';
+
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
 import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref;
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart' show CounterBookTender;
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart' show TillTotals;
 import 'package:deskilo/features/money/domain/escpos_receipt.dart';
+import 'package:deskilo/features/money/domain/till_printer_settings.dart';
+import 'package:deskilo/features/money/domain/till_sold.dart';
+import 'package:deskilo/features/money/presentation/till_print_panel.dart';
 import 'package:deskilo/features/money/presentation/till_web_print.dart';
+import 'package:deskilo/features/money/providers/till_printer_providers.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
 
 const _write = bool.fromEnvironment('WRITE_GOLDEN');
 final _de = AppLocalizationsDe();
@@ -81,12 +98,64 @@ Map<String, Object?> _frozen(Map<String, Object?> tse) => {
   'tse': tse,
 };
 
-Uint8List _roll(Map<String, Object?> tse) {
-  final doc = CounterReceiptDocument.decode(_frozen(tse), paid: const [
-    CounterBookTender(id: 't1', part: 1, kind: 'cash', amountMinor: 357, state: 'accepted', cashGivenMinor: 500, changeMinor: 143),
-  ]);
-  final print = counterReceiptPrint(_de, _format, doc, business: 'Bäckerei Sonnenschein, Hauptstraße 1, 04109 Leipzig', copy: 1);
-  return encodeReceipt(print, const EscposProfile());
+const _business = 'Bäckerei Sonnenschein, Hauptstraße 1, 04109 Leipzig';
+
+CounterReceiptDocument _doc(Map<String, Object?> tse) => CounterReceiptDocument.decode(_frozen(tse), paid: const [
+  CounterBookTender(id: 't1', part: 1, kind: 'cash', amountMinor: 357, state: 'accepted', cashGivenMinor: 500, changeMinor: 143),
+]);
+
+Uint8List _roll(Map<String, Object?> tse, {int? copy = 1}) =>
+    encodeReceipt(counterReceiptPrint(_de, _format, _doc(tse), business: _business, copy: copy), const EscposProfile());
+
+/// The Demo's till answering the German sale's frozen receipt, as the server's read does.
+class _GermanTill extends DemoTill {
+  _GermanTill(this.signedOrFailed) : super(country: 'DE', currency: 'EUR', vatPercent: 19);
+
+  final Map<String, Object?> signedOrFailed;
+
+  @override
+  Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) async => _doc(signedOrFailed);
+
+  /// The server counts the first copy of this receipt.
+  @override
+  Future<int> copy(String workspaceId, {required String requestId, required String receiptId}) async => 1;
+}
+
+const _settings = TillPrinterSettings(host: 'printer.local');
+
+/// The till's print panel after the sale [tse] was made: the first print, then a second (the copy the till counts).
+Future<List<Uint8List>> _printedByTheTill(WidgetTester tester, Map<String, Object?> tse) async {
+  final printer = DemoReceiptPrinter();
+  await pumpApp(
+    tester,
+    const Scaffold(
+      body: TillPrintPanel(
+        sold: TillSold(receiptId: 'r-de', number: 'K-00042', totals: TillTotals(netMinor: 300, taxMinor: 57, grossMinor: 357, currency: 'EUR')),
+        cash: false,
+      ),
+    ),
+    locale: const Locale('de'),
+    size: const Size(1024, 768),
+    overrides: [
+      ...standardTestOverrides(pinFormats: false),
+      appFormatProvider.overrideWithValue(_format),
+      tillPortProvider.overrideWithValue(_GermanTill(tse)),
+      tillPrinterOnProvider.overrideWithValue(true),
+      tillPrinterStoreProvider.overrideWithValue(DemoTillPrinterStore(_settings)),
+      receiptSenderProvider.overrideWith((ref, s) => printer),
+      tillBusinessProvider.overrideWithValue((id: 'ws', name: _business)),
+    ],
+  );
+  await tester.pump(const Duration(milliseconds: 50));
+  await tester.tap(find.byKey(const ValueKey('till-print')));
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  await tester.tap(find.byKey(const ValueKey('till-print-copy')));
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  return [for (final j in printer.jobs) Uint8List.fromList(j)];
 }
 
 String _hex(Uint8List bytes) {
@@ -136,4 +205,23 @@ void main() {
     expect(text, contains(_de.tillTseFailed.substring(0, 6)));
     _golden('receipt_escpos_80_tse_de_outage', bytes);
   });
+
+  for (final (name, tse) in [('receipt_escpos_80_tse_de', _signed), ('receipt_escpos_80_tse_de_outage', _outage)]) {
+    testWidgets('B6: the till prints the sale right after it from the frozen receipt, byte-identical ($name)', (tester) async {
+      final jobs = await _printedByTheTill(tester, tse);
+      expect(jobs, hasLength(2), reason: 'the first print, then the copy');
+      expect(jobs.first, _roll(tse, copy: null), reason: 'the first print is the one builder\'s, from the frozen document');
+      _golden('${name}_first', jobs.first);
+      final first = latin1.decode(jobs.first, allowInvalid: true);
+      if (tse == _signed) {
+        expect(first, contains('TSE-Transaktion: 4711'));
+        expect(first, contains(_signed['qr_code_data']! as String));
+      } else {
+        expect(first, contains(_de.tillTseFailed.substring(0, 6)));
+        expect(first, isNot(contains('TSE-Transaktion')));
+      }
+      expect(jobs.last, _roll(tse), reason: 'the second print is the copy, byte-identical to its golden');
+      _golden(name, jobs.last);
+    });
+  }
 }

@@ -250,3 +250,51 @@ Deno.test("a command past its ceiling is refused before anything", async () => {
   const res = await handle(post(command("draft", { request_id: REQUEST, lines: ["x".repeat(17000)] })), d.deps);
   assertEquals([res.status, d.rpcCalls.length], [413, 0]);
 });
+
+Deno.test("a payment whose answer was lost is sent again as the same request, and the till takes it once (#4456)", async () => {
+  // the till's side: a request id is taken once; its answer is kept and given again for the same request
+  const taken = new Map<string, { body: string; answer: string }>();
+  let effects = 0, drop = true;
+  const rest: RestCall = (_fn, body, _bearer) => {
+    const id = JSON.parse(body).p_request_id as string;
+    const kept = taken.get(id);
+    if (kept && kept.body !== body) {
+      return Promise.resolve({ status: 400, bytes: new TextEncoder().encode('{"code":"DKG30","details":"{\\"reason\\": \\"request_changed\\"}"}') });
+    }
+    if (!kept) {
+      effects++;
+      taken.set(id, { body, answer: '{"receipt_id":"r","number":"T-7","replayed":false}' });
+    }
+    if (drop) { drop = false; return Promise.reject(new Error("connection reset")); }   // committed, the answer lost
+    const answer = kept ? '{"receipt_id":"r","number":"T-7","replayed":true}' : taken.get(id)!.answer;
+    return Promise.resolve({ status: 200, bytes: new TextEncoder().encode(answer) });
+  };
+  const finalize = command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [{ kind: "cash", amount_minor: "1250" }] });
+  const first = deps(await lease());
+  const lost = await handle(post(finalize), { ...first.deps, rest });
+  assertEquals([lost.status, (await lost.json()).reason], [503, "uncertain"], "a lost answer is uncertain, never a refusal");
+  // the cashier's next lease (another sign-in of the same cashier): the board sends the attempt it kept, unchanged
+  const renewed = deps(await lease({ auth_session_id: "88888888-8888-4888-8888-888888888888", ...(await sealed(key, BEARER, TERMINAL, USER, "88888888-8888-4888-8888-888888888888")) }));
+  const again = await (await handle(post(finalize), { ...renewed.deps, rest })).json();
+  assertEquals([again.ok, again.result.number, again.result.replayed], [true, "T-7", true], "the same number, as a replay");
+  assertEquals(effects, 1, "one sale");
+  assertEquals(taken.size, 1, "under one request id");
+  // the same request with another payment is not taken: the board's kept attempt stays uncertain
+  const changed = command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [{ kind: "cash", amount_minor: "2000" }] });
+  assertEquals((await (await handle(post(changed), { ...renewed.deps, rest })).json()).reason, "uncertain");
+  assertEquals(effects, 1, "and still one sale");
+});
+
+Deno.test("a request id held by another cashier's request, or by other values, leaves the payment uncertain (#4456)", async () => {
+  for (const code of ["DKG31", "DKG30"]) {
+    const d = deps(await lease(), { status: 400, text: `{"code":"${code}","details":null,"message":"x"}` });
+    const fin = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
+    assertEquals([fin.status, (await fin.json()).reason], [502, "uncertain"], code);
+    const draft = await handle(post(command("draft", { request_id: REQUEST, lines: [] })), d.deps);
+    assertEquals((await draft.json()).reason, "uncertain", `${code}: a draft's answer is not known either`);
+  }
+  // another code keeps its refusal
+  const d = deps(await lease(), { status: 400, text: '{"code":"DKL04","details":null,"message":"x"}' });
+  const res = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
+  assertEquals(await res.json(), { ok: false, reason: "refused", code: "DKL04", detail: null });
+});

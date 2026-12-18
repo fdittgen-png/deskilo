@@ -18,6 +18,10 @@ bool isTseUnsigned(Object error) => _reason(error, DkCode.dkl01) == 'tse_unsigne
 /// was asked, and the basket waits for the outcome or for the sale's cancellation.
 bool isTsePaying(Object error) => _reason(error, DkCode.dkl03) == 'tse_paying';
 
+/// #4370 -- whether [error] is the DSFinV-K export's refusal of a period in which a till session is still open (DKL14,
+/// `sessions_open`): every till is closed first.
+bool isTillSessionsOpen(Object error) => _reason(error, DkCode.dkl14) == 'sessions_open';
+
 /// The reason a refusal of [code] names in its details; null for another refusal.
 String? _reason(Object error, String code) {
   if (serverErrorCode(error) != code) return null;

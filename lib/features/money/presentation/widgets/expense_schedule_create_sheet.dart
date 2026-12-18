@@ -15,14 +15,17 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/expense_schedule.dart';
+import '../../domain/schedule_cadence.dart';
 import '../../providers/money_providers.dart';
 import 'expense_schedule_refresh.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
+import 'schedule_cadence_preview.dart';
 import 'schedule_supplier_field.dart';
 
 /// What the form holds while it is open, and its write once submitted.
@@ -42,6 +45,23 @@ class _ScheduleDraft {
   DateRead ends = (date: null, problem: null);
   bool invalid = false;
   String? supplierId;
+  final everyFocus = FocusNode();
+  final timesFocus = FocusNode();
+
+  /// #5217 -- the interval and the count as typed, read exactly: never "1" for a malformed interval, never "no
+  /// limit" for a malformed count.
+  CadenceNumber get everyRead => readScheduleEvery(every.text);
+  CadenceNumber get timesRead => readScheduleRepeat(times.text);
+  bool get cadenceRead => everyRead.problem == null && timesRead.problem == null;
+
+  /// Puts the cursor on the first cadence entry that is not taken.
+  void focusCadenceProblem() {
+    if (everyRead.problem != null) {
+      everyFocus.requestFocus();
+    } else if (timesRead.problem != null) {
+      timesFocus.requestFocus();
+    }
+  }
 
   /// The submitted form, written: refused with the reason when it lacks a fact, else scheduled for [workspaceId]
   /// and sent for validation.
@@ -58,6 +78,8 @@ class _ScheduleDraft {
       AppSnack.error(context, l10n.scheduleMissingFields);
       return false;
     }
+    final every = everyRead.value;
+    if (every == null || timesRead.problem != null) return false; // the sheet refused it already: nothing is sent
     final vatProblem = vat.problem(l10n, appFormatOf(context).locale);
     if (vatProblem != null) {
       AppSnack.error(context, vatProblem);
@@ -76,8 +98,8 @@ class _ScheduleDraft {
             amountCents: cents,
             startsOn: startsOn,
             unit: unit,
-            every: int.tryParse(every.text) ?? 1,
-            repeatCount: int.tryParse(times.text),
+            every: every,
+            repeatCount: timesRead.value,
             endsOn: endsOn,
             details: ScheduleDetails(
               description: description.text.trim(),
@@ -199,23 +221,20 @@ List<Widget> _cadenceFields(
           child: AppTextField(
             key: const ValueKey('schedule-every'),
             controller: draft.every,
+            focusNode: draft.everyFocus,
             label: l10n.scheduleEveryLabel,
             keyboardType: TextInputType.number,
+            error: draft.invalid ? scheduleCadenceProblemText(l10n, draft.everyRead.problem, every: true) : null,
+            onChanged: (_) => setSheetState(() {}),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: DropdownButtonFormField<ScheduleUnit>(
+          child: AppDropdownField<ScheduleUnit>(
             key: const ValueKey('schedule-unit'),
-            initialValue: draft.unit,
-            decoration: InputDecoration(labelText: l10n.scheduleUnitLabel),
-            items: [
-              for (final u in ScheduleUnit.values)
-                DropdownMenuItem(
-                  value: u,
-                  child: Text(scheduleUnitText(l10n, u)),
-                ),
-            ],
+            value: draft.unit,
+            label: l10n.scheduleUnitLabel,
+            items: [for (final u in ScheduleUnit.values) (u, scheduleUnitText(l10n, u))],
             onChanged: (v) => setSheetState(() => draft.unit = v ?? draft.unit),
           ),
         ),
@@ -225,8 +244,11 @@ List<Widget> _cadenceFields(
     AppTextField(
       key: const ValueKey('schedule-times'),
       controller: draft.times,
+      focusNode: draft.timesFocus,
       label: l10n.scheduleTimesLabel,
       keyboardType: TextInputType.number,
+      error: draft.invalid ? scheduleCadenceProblemText(l10n, draft.timesRead.problem, every: false) : null,
+      onChanged: (_) => setSheetState(() {}),
     ),
     ScheduleEndsTile(
       key: const ValueKey('schedule-ends-tile'),
@@ -239,6 +261,16 @@ List<Widget> _cadenceFields(
           ..endsOn = read.date;
       }),
     ),
+    // #5217 -- what the entries come to: the first due dates and when it stops, before anything is sent
+    if (draft.everyRead.value case final every? when draft.timesRead.problem == null)
+      ScheduleCadencePreview(
+        key: const ValueKey('schedule-preview'),
+        startsOn: draft.startsOn,
+        unit: draft.unit,
+        every: every,
+        repeatCount: draft.timesRead.value,
+        endsOn: draft.endsOn,
+      ),
     const SizedBox(height: AppSpacing.sm),
     Text(
       l10n.scheduleValidationHint,
@@ -247,14 +279,23 @@ List<Widget> _cadenceFields(
     const SizedBox(height: AppSpacing.md),
     FilledButton(
       key: const ValueKey('schedule-submit'),
-      onPressed: () => submitScheduleEntries(
-        context,
-        starts: draft.starts,
-        ends: draft.ends,
-        amount: draft.amount.text,
-        currency: currency.code,
-        onUnread: () => setSheetState(() => draft.invalid = true),
-      ),
+      onPressed: () {
+        void unread() {
+          setSheetState(() => draft.invalid = true);
+          draft.focusCadenceProblem();
+        }
+
+        // #5217 -- a malformed interval or count keeps the draft open, its reason under its field
+        if (!draft.cadenceRead) return unread();
+        submitScheduleEntries(
+          context,
+          starts: draft.starts,
+          ends: draft.ends,
+          amount: draft.amount.text,
+          currency: currency.code,
+          onUnread: unread,
+        );
+      },
       child: Text(l10n.scheduleSubmit),
     ),
   ];

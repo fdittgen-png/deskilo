@@ -31,6 +31,7 @@ extension CashEntries on DrawerEntries {
         Icons.account_balance_wallet_outlined,
         l10n.bankStatementsTitle,
         open,
+        route: '/money/bank',
       ),
   ];
 }

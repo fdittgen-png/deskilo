@@ -179,5 +179,38 @@
         "type": "String"
       }
     }
+  },
+  "tillDeclarationUnknown": "a declaration this app does not know ({value}): nothing is claimed for it",
+  "@tillDeclarationUnknown": {
+    "description": "#5230 the counter readiness: a declaration value this app does not read, shown as stored",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReadinessSells": "Ready: the till may sell.",
+  "@tillReadinessSells": {
+    "description": "#5229 the counter readiness: the summary when the till may sell"
+  },
+  "tillReadinessBlocked": "Not ready: the till does not sell until the checks below are met.",
+  "@tillReadinessBlocked": {
+    "description": "#5229 the counter readiness: the summary when the till may not sell"
+  },
+  "tillReadinessEvidenceTitle": "Legal basis and proof",
+  "@tillReadinessEvidenceTitle": {
+    "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
+  },
+  "tillReadinessSettingsScope": "These settings apply to the whole business: every till and every site.",
+  "@tillReadinessSettingsScope": {
+    "description": "#5229 the counter readiness: the scope of the counter settings"
+  },
+  "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
+  "@settingChoiceCounterFiscalObligationNone": {
+    "description": "#5230 the counter.fiscal_obligation choice none"
+  },
+  "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
+  "@settingChoiceCounterFiscalObligationRegister": {
+    "description": "#5230 the counter.fiscal_obligation choice register_required"
   }
 }

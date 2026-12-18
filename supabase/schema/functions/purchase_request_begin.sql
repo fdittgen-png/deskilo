@@ -11,11 +11,11 @@ declare
 begin
   perform pg_advisory_xact_lock(
     hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
+  -- the sender first (request_stored): another person learns nothing of the request, not even whether it differs
+  v := public.request_stored(p_workspace_id, p_request_id);
   if v.id is null then return null; end if;
   if v.operation <> p_operation or v.digest <> p_digest then
-    raise exception 'this request id was already used for a different request';
+    perform public.refuse('DKG30', '{"reason": "request_changed"}'::jsonb, 'this request id was already used for a different request');
   end if;
   return v.result;
 end;

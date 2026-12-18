@@ -145,12 +145,18 @@ void main() {
       'Coffee beans',
     );
     await tester.enterText(
-      find.byKey(const ValueKey('purchase-order-qty-0')),
-      '5',
-    );
-    await tester.enterText(
       find.byKey(const ValueKey('purchase-order-price-0')),
       '12,50',
+    );
+    // #4973 -- the server keeps six decimals: a seventh is refused under the field, nothing is saved
+    await tester.enterText(find.byKey(const ValueKey('purchase-order-qty-0')), '0.1234567');
+    await tester.tap(find.byKey(const ValueKey('purchase-order-save')));
+    await _settle(tester);
+    expect(find.text('At most six decimals'), findsOneWidget);
+    expect(orders.orders, hasLength(1));
+    await tester.enterText(
+      find.byKey(const ValueKey('purchase-order-qty-0')),
+      '5',
     );
     // #4479 -- two rates share a percentage: the one picked is the one kept, by its identity
     await _pick(tester, 'purchase-order-vat-0', 'Books');

@@ -57,7 +57,8 @@ class SessionTimetableScreen extends ConsumerWidget {
               IconButton(
                 key: const ValueKey('session-timetable-calendar'),
                 icon: const Icon(Icons.calendar_month),
-                tooltip: l10n.sessionTimetableTitle,
+                // #5216 -- named by where it leads, not by the page it is on
+                tooltip: l10n.sessionTimetableOpenCalendar,
                 onPressed: () => context.go(Routes.calendarSessions),
               ),
               if (agenda case final agenda?) agenda(_today(ref)),
@@ -65,14 +66,9 @@ class SessionTimetableScreen extends ConsumerWidget {
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
           ),
-          floatingActionButton: workspace == null || board
-              ? null
-              : FloatingActionButton.extended(
-                  key: const ValueKey('session-timetable-add'),
-                  onPressed: add,
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.sessionTimetableAdd),
-                ),
+          // #5216 -- on a phone Add has a footer of its own: the list ends above it, so the last class's details and its
+          // archive button are never under it
+          bottomNavigationBar: workspace == null || board ? null : _AddFooter(onAdd: add),
           body: workspace == null
               ? const SizedBox.shrink()
               : SingleChildScrollView(
@@ -168,6 +164,39 @@ class _Header extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// #5216 -- Add a class on a phone: a bar below the list, clear of the system's insets, as wide as the list's column.
+class _AddFooter extends StatelessWidget {
+  const _AddFooter({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    child: SafeArea(
+      top: false,
+      child: Container(
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).dividerColor))),
+        padding: AppSpacing.gutterAll,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('session-timetable-add'),
+                onPressed: onAdd,
+                icon: const Icon(Icons.add),
+                label: Text(context.l10n.sessionTimetableAdd, textAlign: TextAlign.center),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// How many weeks ahead the sessions are made; a tap changes it.

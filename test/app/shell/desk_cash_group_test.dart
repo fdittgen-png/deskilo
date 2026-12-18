@@ -248,25 +248,31 @@ void main() {
 
   // The statements open as a sheet over the desk: at 1024 as at 1440 it
   // lies within the window and nothing in it overflows.
+  // #5136 -- the statements are a page of their own: the entry goes to its address.
   for (final size in const [Size(1024, 768), Size(1440, 900)]) {
-    testWidgets('at ${size.width.toInt()} the bank entry opens the '
-        'statements over the page, whole', (tester) async {
-      await _pumpMenu(
+    testWidgets('at ${size.width.toInt()} the bank entry goes to the '
+        'statements\' page, whole', (tester) async {
+      final desk = await _pumpApp(
         tester,
-        permanent: true,
-        permissions: {WorkspacePermission.viewFinances},
         size: size,
+        permissions: {WorkspacePermission.viewFinances},
       );
-      await openMenuGroupWhole(tester, 'finance');
-      await tester.tap(find.byKey(const ValueKey('drawer-bank-statements')));
+      if (size.width >= 1440) {
+        await openMenuGroupWhole(tester, 'finance');
+        await tester.tap(find.byKey(const ValueKey('drawer-bank-statements')));
+      } else {
+        // The narrower window folds the menu: the address is asked directly.
+        desk.go('/money/bank');
+      }
       await tester.pumpAndSettle();
-      final sheet = find.byType(BankStatementsView);
-      expect(sheet, findsOneWidget);
-      final rect = tester.getRect(sheet);
+      expect(desk.routeInformationProvider.value.uri.path, '/money/bank');
+      final page = find.byType(BankStatementsView);
+      expect(page, findsOneWidget);
+      final rect = tester.getRect(page);
       expect(
         (Offset.zero & size).intersect(rect),
         rect,
-        reason: 'the sheet lies within the window',
+        reason: 'the statements lie within the window',
       );
       expect(tester.takeException(), isNull);
     });
