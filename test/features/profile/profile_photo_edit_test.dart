@@ -67,9 +67,10 @@ void main() {
     await tester.tap(find.text('Choose a photo'));
     await tester.pumpAndSettle();
 
-    // Uploaded to the fake and recorded on the profile.
-    expect(profile.avatarBytes['user-1'], _png);
-    expect(profile.profiles.single.hasAvatar, isTrue);
+    // Uploaded to the fake under a path of its own, named by the profile.
+    final path = profile.profiles.single.avatarPath;
+    expect(path, startsWith('user-1/'));
+    expect(profile.avatarBytes[path], _png);
     expect(find.text('Photo updated'), findsOneWidget);
     expect(find.text('Tap to change'), findsOneWidget);
   });
@@ -83,7 +84,7 @@ void main() {
           avatarPath: 'user-1/avatar',
         ),
       ],
-    )..avatarBytes['user-1'] = _png;
+    )..avatarBytes['user-1/avatar'] = _png;
     await pumpSettings(tester, profile);
 
     expect(find.text('Tap to change'), findsOneWidget);
@@ -93,7 +94,7 @@ void main() {
     await tester.tap(find.text('Remove photo'));
     await tester.pumpAndSettle();
 
-    expect(profile.avatarBytes.containsKey('user-1'), isFalse);
+    expect(profile.avatarBytes, isEmpty);
     expect(profile.profiles.single.hasAvatar, isFalse);
     expect(find.text('Photo removed'), findsOneWidget);
   });
@@ -109,8 +110,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(profile.avatarBytes['user-1'], _png);
-    expect(profile.profiles.single.hasAvatar, isTrue);
+    expect(profile.avatarBytes[profile.profiles.single.avatarPath], _png);
     expect(find.text('Photo updated'), findsOneWidget);
   });
 
@@ -126,5 +126,70 @@ void main() {
 
     expect(find.textContaining('takes .jpg, .jpeg, .png, .webp'), findsOneWidget);
     expect(profile.avatarBytes, isEmpty);
+  });
+
+  // #5152 — the photo and the column that names it are two writes; a
+  // failure between them keeps the photo the column names.
+  group('a photo write that fails half-way', () {
+    final earlier = Uint8List.fromList([1, 2, 3]);
+    FakeProfileRepository withEarlierPhoto() => FakeProfileRepository(
+          profiles: [
+            const Profile(
+              id: 'user-1',
+              displayName: 'Test User',
+              avatarPath: 'user-1/avatar',
+            ),
+          ],
+        )..avatarBytes['user-1/avatar'] = earlier;
+
+    testWidgets('a new photo whose column update fails leaves the earlier '
+        'one in place', (tester) async {
+      final profile = withEarlierPhoto()..avatarColumnFails = true;
+      await pumpSettings(tester, profile);
+
+      await tester.tap(find.byKey(const ValueKey('settings-photo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Choose a photo'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("Could not update the photo"), findsOneWidget);
+      expect(profile.profiles.single.avatarPath, 'user-1/avatar');
+      expect(profile.avatarBytes['user-1/avatar'], earlier,
+          reason: 'the photo the profile names is still the earlier one');
+    });
+
+    testWidgets('a removal whose column update fails keeps the photo and '
+        'still announces it', (tester) async {
+      final profile = withEarlierPhoto()..avatarColumnFails = true;
+      await pumpSettings(tester, profile);
+
+      await tester.tap(find.byKey(const ValueKey('settings-photo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove photo'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("Could not update the photo"), findsOneWidget);
+      expect(profile.profiles.single.hasAvatar, isTrue);
+      expect(profile.avatarBytes['user-1/avatar'], earlier,
+          reason: 'the photo the profile still names was not removed');
+      expect(find.text('Tap to change'), findsOneWidget);
+    });
+
+    testWidgets('a replacement that succeeds retires the earlier file',
+        (tester) async {
+      final profile = withEarlierPhoto();
+      await pumpSettings(tester, profile);
+
+      await tester.tap(find.byKey(const ValueKey('settings-photo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Choose a photo'));
+      await tester.pumpAndSettle();
+
+      final path = profile.profiles.single.avatarPath;
+      expect(path, isNot('user-1/avatar'));
+      expect(profile.avatarBytes.keys, [path],
+          reason: 'the earlier file is gone, only the new one is stored');
+      expect(profile.avatarBytes[path], _png);
+    });
   });
 }

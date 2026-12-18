@@ -29,10 +29,9 @@ FakeProfileRepository seedDemoPhotos(FakeProfileRepository profiles) {
   for (final person in demoCast.take(3)) {
     final i = profiles.profiles.indexWhere((p) => p.id == person.userId);
     if (i < 0) continue;
-    profiles.profiles[i] = profiles.profiles[i].copyWith(
-      avatarPath: '${person.userId}/avatar',
-    );
-    profiles.avatarBytes[person.userId] = _photo;
+    final path = '${person.userId}/avatar';
+    profiles.profiles[i] = profiles.profiles[i].copyWith(avatarPath: path);
+    profiles.avatarBytes[path] = _photo;
   }
   return profiles;
 }

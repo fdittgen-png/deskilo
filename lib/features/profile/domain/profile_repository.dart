@@ -146,7 +146,8 @@ abstract class ProfileRepository {
   /// when none is set. Throws [StateError] signed out.
   Future<void> clearAvatar();
 
-  /// Bytes of [userId]'s avatar, or null when they have none / it is not
-  /// readable. RLS grants it to self and co-workspace members (0038).
-  Future<Uint8List?> fetchAvatarBytes(String userId);
+  /// Bytes of the photo stored at [avatarPath] (`Profile.avatarPath`), or
+  /// null when it is missing or not readable. RLS grants it to its owner and
+  /// co-workspace members (0038).
+  Future<Uint8List?> fetchAvatarBytes(String avatarPath);
 }

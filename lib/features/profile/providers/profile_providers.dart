@@ -101,19 +101,20 @@ Future<Profile?> myProfile(Ref ref) async {
   return recordingProfile(profile);
 }
 
-/// Bytes of [userId]'s profile photo (0038), or null when they have none.
-/// Kept alive so a member's avatar is fetched once and reused across the
-/// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-/// before watching this so the download only runs for members who set one.
+/// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+/// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+/// once and reused across the directory, calendar and sheets; a new photo
+/// has a new path, so it is fetched afresh. Callers only watch this for a
+/// profile that names a photo.
 @Riverpod(keepAlive: true)
-Future<Uint8List?> memberAvatar(Ref ref, String userId) async {
+Future<Uint8List?> memberAvatar(Ref ref, String avatarPath) async {
   // #1514 — a face identifies a person at least as well as the name
   // beside it. Filming mode shows the monogram every member without a
   // photograph already shows, so the plan, the directory and the kiosk
   // receipt carry nobody's likeness. The photograph is never fetched at
   // all, so it is not merely hidden.
   if (ref.watch(recordingPrivacyProvider)) return null;
-  return ref.watch(memberProfileRepositoryProvider).fetchAvatarBytes(userId);
+  return ref.watch(memberProfileRepositoryProvider).fetchAvatarBytes(avatarPath);
 }
 
 /// #793 — the monogram each member's avatar shows, keyed by auth user id
