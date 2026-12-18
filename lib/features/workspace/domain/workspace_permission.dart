@@ -180,7 +180,11 @@ enum WorkspacePermission {
   viewRoster,
 
   /// #3635 — check a person in to a session and mark who did not come, before the attendance closes. An admin default.
-  checkInSessions;
+  checkInSessions,
+
+  /// #4356 — a practitioner books an appointment for a client with themselves as the practitioner, and finds their
+  /// clients by name. Not an admin default: whoever books for any practitioner already holds manageReservations.
+  bookOwnAppointments;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
