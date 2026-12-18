@@ -10,6 +10,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/member.dart';
 import '../../providers/member_admin_providers.dart';
@@ -63,15 +64,13 @@ Future<void> pickMemberReservationLimit(
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             controller: custom,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.memberReservationLimitCustom,
-              suffixIcon: HelpDot(
-                l10n.helpHintMembersTopic,
-                anchor: HelpAnchor.membersReservationLimit,
-              ),
+            label: l10n.memberReservationLimitCustom,
+            help: HelpDot(
+              l10n.helpHintMembersTopic,
+              anchor: HelpAnchor.membersReservationLimit,
             ),
           ),
         ],

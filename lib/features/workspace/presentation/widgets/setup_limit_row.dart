@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 
 class SetupLimitRow extends StatelessWidget {
   const SetupLimitRow({
@@ -70,16 +71,11 @@ class SetupLimitDropdown extends StatelessWidget {
     final items = options.contains(value)
         ? options
         : (<int>[...options, value]..sort());
-    return DropdownButton<int>(
+    return AppCompactDropdown<int>(
       key: ValueKey(dropdownKey),
       value: value,
-      items: [
-        for (final option in items)
-          DropdownMenuItem(value: option, child: Text(format(option))),
-      ],
-      onChanged: (v) {
-        if (v != null && v != value) onChanged(v);
-      },
+      items: [for (final option in items) (option, format(option))],
+      onChanged: onChanged,
     );
   }
 }

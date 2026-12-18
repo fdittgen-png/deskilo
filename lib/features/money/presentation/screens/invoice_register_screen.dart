@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
@@ -301,17 +302,14 @@ class _InvoiceRegisterScreenState
   /// The year's narrowing, when the register spans more than one.
   Widget _yearPicker(AppLocalizations l10n, List<int> years) => Padding(
     padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-    child: DropdownButton<int?>(
+    child: AppCompactDropdown<int?>(
       key: const ValueKey('invoice-register-year'),
       value: _year,
-      hint: Text(l10n.numberSequenceDateYear),
-      underline: const SizedBox.shrink(),
+      semanticLabel: l10n.numberSequenceDateYear,
       items: [
-        DropdownMenuItem(child: Text(l10n.invoiceRegisterAllYears)),
-        for (final year in years)
-          // A year is a number, not copy — but the lint reads the
-          // literal, so the digits go through a variable.
-          DropdownMenuItem(value: year, child: Text(year.toString())),
+        (null, l10n.invoiceRegisterAllYears),
+        // A year is a number, not copy: the digits go through a variable.
+        for (final year in years) (year, year.toString()),
       ],
       onChanged: (value) => setState(() => _year = value),
     ),

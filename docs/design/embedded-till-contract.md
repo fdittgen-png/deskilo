@@ -61,6 +61,9 @@ lease, never from the board's request.
 
 A financial command whose answer is lost, failed or unreadable is **uncertain**: the board keeps
 the attempt and sends the same request again, never a new one, and the database replays it.
+The replay answers the first number, marked `replayed`; the database then holds one receipt and one
+tender. The same request id with another payment, or a new request for a finalized receipt, adds
+nothing (pgTAP `900_board_sale_replay.sql`; the adapter's side in `embedded-till/operator_test.ts`).
 
 ## Answers
 

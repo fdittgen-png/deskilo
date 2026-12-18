@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/einvoice_gateway.dart';
@@ -112,21 +113,11 @@ class EInvoiceProviderSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DropdownButtonFormField<EInvoiceProvider>(
+        AppDropdownField<EInvoiceProvider>(
           key: const ValueKey('einvoice-provider'),
-          initialValue: provider,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.eInvoiceProviderLabel),
-          items: [
-            for (final option in EInvoiceProvider.offered)
-              DropdownMenuItem(
-                value: option,
-                child: Text(
-                  eInvoiceProviderName(l10n, option),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-          ],
+          value: provider,
+          label: l10n.eInvoiceProviderLabel,
+          items: [for (final option in EInvoiceProvider.offered) (option, eInvoiceProviderName(l10n, option))],
           onChanged: (value) {
             if (value == null) return;
             form.provider = value;

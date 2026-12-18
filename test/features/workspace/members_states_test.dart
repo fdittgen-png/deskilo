@@ -171,7 +171,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(
       tester
-          .widget<TextField>(find.byKey(const ValueKey('member-note-body')))
+          .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('member-note-body')), matching: find.byType(TextField), matchRoot: true))
           .controller!
           .text,
       'Printer is out of toner.',

@@ -316,15 +316,12 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (_isNew)
-                TextField(
+                AppTextField(
                   key: QuestionEditorSheet.keyFieldKey,
                   controller: _key,
                   autocorrect: false,
-                  decoration: InputDecoration(
-                    labelText: l10n.repartitionWeight,
-                    helperText: l10n.questionEditorKeyHelp,
-                    helperMaxLines: 3,
-                  ),
+                  label: l10n.repartitionWeight,
+                  helper: l10n.questionEditorKeyHelp,
                   onChanged: (_) => setState(() {}),
                 ),
               const SizedBox(height: AppSpacing.md),

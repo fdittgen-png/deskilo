@@ -189,14 +189,12 @@ Future<void> showSeatPropertiesSheet(
               // #585 — a physical tag on the chair resolves to this
               // seat like its printed QR card (#604: flag-gated).
               if (seatTagsOn)
-              TextField(
+              AppTextField(
                 key: const ValueKey('editor-seat-nfc'),
                 controller: nfcUid,
-                decoration: InputDecoration(
-                  labelText:
-                      l10n.editorSeatNfcLabel,
-                  helperText: l10n.editorSeatNfcHelp,
-                  suffixIcon: nfcReady
+                label: l10n.editorSeatNfcLabel,
+                helper: l10n.editorSeatNfcHelp,
+                action: nfcReady
                       ? IconButton(
                           key: const ValueKey('editor-seat-nfc-read'),
                           tooltip: l10n.editorSeatNfcRead,
@@ -217,7 +215,6 @@ Future<void> showSeatPropertiesSheet(
                           },
                         )
                       : null,
-                ),
               ),
               AppSwitchRow(
                 key: ValueKey('seat-properties-sheet-editor-blocked-label-$levelId'),

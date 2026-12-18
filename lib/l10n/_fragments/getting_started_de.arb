@@ -14,7 +14,7 @@
   "gettingStartedStandingMember": "Sie sind hier Mitglied.",
   "gettingStartedStandingAdmin": "Sie sind hier Administrator:in.",
   "gettingStartedStandingOwner": "Sie sind Inhaber dieses Workspace.",
-  "gettingStartedReadyToBook": "Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz auf dem Plan — gebucht wird erst, wenn Sie bestätigen.",
+  "gettingStartedReadyToBook": "Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz — gebucht wird erst, wenn Sie bestätigen.",
   "gettingStartedClosedToday": "Der Workspace ist am gewählten Tag geschlossen. Wählen Sie einen anderen Tag, um zu sehen, was frei ist.",
   "gettingStartedNoSpaces": "Hier kann noch nichts gebucht werden. Ihre Mitgliedschaft zeigt, was Ihr Zugang umfasst.",
   "gettingStartedAvailabilityUnknown": "Die Verfügbarkeit konnte nicht geladen werden. Die Hilfe erklärt, wie Buchen hier funktioniert.",

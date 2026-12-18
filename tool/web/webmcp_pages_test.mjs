@@ -101,7 +101,9 @@ const entries = [...welcome.matchAll(/<a [^>]*data-entry="(\w+)"[^>]*>/g)].map((
 }));
 
 await t('welcome: CSP unchanged and the declared scripts', () => {
-  assert.match(welcome, /connect-src 'none'/);
+  // 'self' only: the countdown asks the page's own server for today's date
+  // (a HEAD request); no other host may be reached.
+  assert.match(welcome, /connect-src 'self';/);
   assert.match(welcome, /script-src 'self'/);
   const srcs = [...welcome.matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(srcs, ['i18n.js', 'welcome.js', '../webmcp.js', 'welcome_webmcp.js']);

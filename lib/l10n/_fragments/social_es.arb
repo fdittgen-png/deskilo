@@ -6,6 +6,8 @@
   "linkedAccountsLink": "Vincular",
   "linkedAccountsUnlink": "Desvincular",
   "linkedAccountsLinked": "Vinculada",
+  "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
+  "linkedAccountsSectionAvailable": "Vincular otro inicio de sesión",
   "linkedAccountsLinkStarted": "Continúe en el navegador para terminar la vinculación.",
   "authLinkManualDisabled": "La vinculación de cuentas está desactivada en este servidor. Su administrador debe activar «Permitir vinculación manual» en los ajustes de autenticación.",
   "@authLinkManualDisabled": {

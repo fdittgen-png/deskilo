@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/country/country_catalog.dart';
 import '../../../../../core/i18n/country_names.dart';
 import '../../../../../core/l10n/context_l10n.dart';
+import '../../../../../core/ui/dropdown_field.dart';
 
 class OnboardingCountryField extends StatelessWidget {
   const OnboardingCountryField({super.key, required this.countryCode, required this.onChanged});
@@ -16,15 +17,11 @@ class OnboardingCountryField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return DropdownButtonFormField<String>(
+    return AppDropdownField<String>(
       key: const ValueKey('onboarding-workspace-country-label'),
-      isExpanded: true,
-      initialValue: countryCode,
-      decoration: InputDecoration(labelText: l10n.workspaceCountryLabel),
-      items: [
-        for (final country in CountryCatalog.countries)
-          DropdownMenuItem(value: country.code, child: Text(localizedCountryName(l10n, country.code))),
-      ],
+      label: l10n.workspaceCountryLabel,
+      value: countryCode,
+      items: [for (final country in CountryCatalog.countries) (country.code, localizedCountryName(l10n, country.code))],
       onChanged: (code) {
         if (code != null) onChanged(code);
       },

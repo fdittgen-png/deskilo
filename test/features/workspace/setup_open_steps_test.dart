@@ -62,9 +62,7 @@ void main() {
       );
       expect(
         tester
-            .widget<TextFormField>(
-              find.byKey(const Key('workspaceSettingsTimezone')),
-            )
+            .widget<TextField>(find.descendant(of: find.byKey(const Key('workspaceSettingsTimezone')), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         'Europe/Berlin',

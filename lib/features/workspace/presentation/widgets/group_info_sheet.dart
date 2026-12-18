@@ -11,6 +11,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_commit_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/providers/message_marks_providers.dart';
@@ -353,9 +354,10 @@ class _GroupInfoSheet extends ConsumerWidget {
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(title),
-        content: TextField(
+        content: AppTextField(
           key: fieldKey,
           controller: controller,
+          label: '',
           autofocus: true,
           maxLength: maxLength,
           maxLines: maxLines,

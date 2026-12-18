@@ -9,6 +9,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -172,29 +173,25 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                 Text(l10n.librarySave,
                     style: theme.textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.md),
-                TextField(
+                AppTextField(
                   key: const ValueKey('save-template-name'),
                   controller: _name,
                   autofocus: true,
                   onChanged: (_) => setState(() {}),
-                  decoration: InputDecoration(
-                      labelText: l10n.librarySaveName),
+                  label: l10n.librarySaveName,
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                TextField(
+                AppTextField(
                   key: const ValueKey('save-template-description'),
                   controller: _description,
                   maxLines: 2,
-                  decoration: InputDecoration(
-                      labelText: l10n.librarySaveDescription),
+                  label: l10n.librarySaveDescription,
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                TextField(
+                AppTextField(
                   key: const ValueKey('save-template-tags'),
                   controller: _tags,
-                  decoration: InputDecoration(
-                      labelText:
-                          l10n.librarySaveTags),
+                  label: l10n.librarySaveTags,
                 ),
                 if (publication != null) ...[
                   const SizedBox(height: AppSpacing.md),

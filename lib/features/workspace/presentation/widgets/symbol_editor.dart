@@ -11,6 +11,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../application/workspace_symbol.dart';
 import '../../domain/workspace_branding.dart';
@@ -117,15 +118,13 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
             const SizedBox(width: AppSpacing.md),
             SizedBox(
               width: 96,
-              child: TextField(
+              child: AppTextField(
                 key: const ValueKey('symbol-letters'),
                 controller: _text,
                 maxLength: TextLimits.workspaceSymbol,
                 textCapitalization: TextCapitalization.characters,
-                decoration: InputDecoration(
-                  labelText: l10n.symbolLetters,
-                  counterText: '',
-                ),
+                label: l10n.symbolLetters,
+                counter: false,
               ),
             ),
           ],

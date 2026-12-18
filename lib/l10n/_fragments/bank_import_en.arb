@@ -110,9 +110,18 @@
   "@bankImportRepeated": {
     "description": "#2380 Snack: this very file was imported before."
   },
-  "bankImportFailed": "The statement could not be imported. Nothing was added.",
+  "bankImportFailed": "The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.",
   "@bankImportFailed": {
     "description": "#2380 Snack: the server refused or could not be reached."
+  },
+  "bankImportedOriginalLost": "{imported} The file itself could not be kept. Import the same file again to keep it.",
+  "@bankImportedOriginalLost": {
+    "description": "#5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.",
+    "placeholders": {
+      "imported": {
+        "type": "String"
+      }
+    }
   },
   "bankRefusedTooLarge": "The file is larger than this server imports. Nothing was imported.",
   "@bankRefusedTooLarge": {
@@ -139,6 +148,10 @@
   "bankRefusedMissingAccount": "The file names no account. Nothing was imported.",
   "@bankRefusedMissingAccount": {
     "description": "#2380 Refusal: the file names no account."
+  },
+  "bankRefusedSeveralAccounts": "The file holds several accounts. Export one file per account at the bank. Nothing was imported.",
+  "@bankRefusedSeveralAccounts": {
+    "description": "#5136 Refusal: the bank file holds the statements of more than one account; names the next step, an export per account."
   },
   "bankRefusedBadAmount": "An amount in the file is not a valid amount. Nothing was imported.",
   "@bankRefusedBadAmount": {

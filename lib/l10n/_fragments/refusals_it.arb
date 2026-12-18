@@ -12,5 +12,6 @@
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
   },
-  "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni."
+  "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
+  "refusalRequestOfAnother": "Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei."
 }

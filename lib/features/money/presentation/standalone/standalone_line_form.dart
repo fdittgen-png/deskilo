@@ -16,6 +16,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
@@ -278,19 +279,16 @@ class StandaloneLineEditor extends StatelessWidget {
     final l = context.l10n;
     final held = form.serviceId;
     final known = services.any((s) => s.id == held);
-    return DropdownButtonFormField<String?>(
+    return AppDropdownField<String?>(
       key: ValueKey('standalone-line-$index-service'),
-      isExpanded: true,
-      initialValue: held,
-      decoration: InputDecoration(
-        labelText: l.standaloneInvoiceLineService,
-        suffixIcon: HelpDot(l.standaloneInvoiceLineService, anchor: MoneyHelpAnchor.moneyLineService),
-      ),
+      value: held,
+      label: l.standaloneInvoiceLineService,
+      help: HelpDot(l.standaloneInvoiceLineService, anchor: MoneyHelpAnchor.moneyLineService),
       items: [
-        DropdownMenuItem<String?>(child: Text(l.standaloneInvoiceLineNoService)),
+        (null, l.standaloneInvoiceLineNoService),
         // a service that is retired since stays shown on the line that holds it
-        if (held != null && !known) DropdownMenuItem<String?>(value: held, child: Text(form.description.text)),
-        for (final s in services) DropdownMenuItem<String?>(value: s.id, child: Text(s.name, overflow: TextOverflow.ellipsis)),
+        if (held != null && !known) (held, form.description.text),
+        for (final s in services) (s.id, s.name),
       ],
       onChanged: enabled
           ? (v) {
@@ -340,17 +338,14 @@ class StandaloneLineEditor extends StatelessWidget {
             ),
             if (goods.isNotEmpty || form.itemId != null) ...[
               const FormGap(),
-              DropdownButtonFormField<String?>(
+              AppDropdownField<String?>(
                 key: ValueKey('standalone-line-$index-goods'),
-                isExpanded: true,
-                initialValue: form.itemId,
-                decoration: InputDecoration(labelText: l.standaloneInvoiceLineGoods),
+                value: form.itemId,
+                label: l.standaloneInvoiceLineGoods,
                 items: [
-                  DropdownMenuItem<String?>(child: Text(l.standaloneInvoiceLineNoGoods)),
-                  if (form.itemId != null && sold == null)
-                    DropdownMenuItem<String?>(value: form.itemId, child: Text(form.description.text)),
-                  for (final g in goods)
-                    DropdownMenuItem<String?>(value: g.id, child: Text(g.name, overflow: TextOverflow.ellipsis)),
+                  (null, l.standaloneInvoiceLineNoGoods),
+                  if (form.itemId != null && sold == null) (form.itemId, form.description.text),
+                  for (final g in goods) (g.id, g.name),
                 ],
                 onChanged: enabled
                     ? (v) {
@@ -412,17 +407,13 @@ class StandaloneLineEditor extends StatelessWidget {
                   : null,
             ),
             if (rates.length > 1)
-              DropdownButtonFormField<String?>(
+              AppDropdownField<String?>(
                 key: ValueKey('standalone-line-$index-rate'),
-                isExpanded: true,
-                initialValue: form.rateId,
-                decoration: InputDecoration(labelText: l.standaloneInvoiceLineRate),
+                value: form.rateId,
+                label: l.standaloneInvoiceLineRate,
                 items: [
-                  DropdownMenuItem<String?>(
-                    child: Text(l.standaloneInvoiceLineRateDefault),
-                  ),
-                  for (final r in rates)
-                    DropdownMenuItem<String?>(value: r.id, child: Text(r.label)),
+                  (null, l.standaloneInvoiceLineRateDefault),
+                  for (final r in rates) (r.id, r.label),
                 ],
                 onChanged: enabled
                     ? (v) {

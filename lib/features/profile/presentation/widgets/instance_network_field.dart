@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/instance/instance_network.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'instance_done_step.dart';
@@ -89,18 +90,11 @@ class InstanceNetworkField extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               WizardText(l10n.instanceNetworkIntro),
-              DropdownButtonFormField<InstanceRoleChoice>(
+              AppDropdownField<InstanceRoleChoice>(
                 key: const ValueKey('instance-network-role'),
-                isExpanded: true,
-                initialValue: controller.role,
-                decoration: InputDecoration(
-                  labelText: l10n.instanceNetworkRoleLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  for (final r in InstanceRoleChoice.values)
-                    DropdownMenuItem(value: r, child: Text(_label(l10n, r))),
-                ],
+                label: l10n.instanceNetworkRoleLabel,
+                value: controller.role,
+                items: [for (final r in InstanceRoleChoice.values) (r, _label(l10n, r))],
                 onChanged: enabled
                     ? (v) => controller.role = v ?? controller.role
                     : null,

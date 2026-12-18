@@ -124,6 +124,8 @@
   "sessionTimetableTitle": "Emploi du temps",
   "sessionTimetableSubtitle": "Les cours de la semaine, et les séances qu'ils créent pour les semaines à venir.",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
+  "sessionTimetableOpenCalendar": "Ouvrir le calendrier des cours",
+  "sessionBookingTeacherNotNamed": "Non communiqué",
   "sessionTimetableNew": "Nouvelle ligne de l'emploi du temps",
   "sessionTimetableEdit": "Modifier la ligne de l'emploi du temps",
   "sessionTimetableEmpty": "Aucun cours à l'emploi du temps pour l'instant.",

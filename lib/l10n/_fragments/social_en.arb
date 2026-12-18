@@ -32,6 +32,14 @@
   "@linkedAccountsLinked": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedAccountsSectionLinked": "Linked sign-ins",
+  "@linkedAccountsSectionLinked": {
+    "description": "The name of the linked accounts page's section listing the sign-ins already linked (auth)."
+  },
+  "linkedAccountsSectionAvailable": "Link another sign-in",
+  "@linkedAccountsSectionAvailable": {
+    "description": "The name of the linked accounts page's section offering the providers not linked yet (auth)."
+  },
   "linkedAccountsLinkStarted": "Continue in the browser to finish linking.",
   "@linkedAccountsLinkStarted": {
     "description": "Shown as the text in linked accounts screen (auth)."

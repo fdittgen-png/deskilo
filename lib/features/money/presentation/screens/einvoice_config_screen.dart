@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -187,59 +188,49 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
   ) =>
       [
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-endpoint'),
           controller: _endpoint,
+          label: l10n.einvoiceConfigEndpoint,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceConfigEndpoint,
-            suffixIcon: HelpDot(
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceEndpoint,
             ),
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-token'),
           controller: _token,
+          label: l10n.einvoiceConfigToken,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText:
-                l10n.einvoiceConfigToken,
-            helperMaxLines: 2,
-            helperText: status.secretsSet.contains('auth_value')
+          helper: status.secretsSet.contains('auth_value')
                 ? (l10n.einvoiceConfigTokenSet)
                 : null,
-            suffixIcon: HelpDot(
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceToken,
             ),
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-header'),
           controller: _header,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceConfigHeader,
-            suffixIcon: HelpDot(
+          label: l10n.einvoiceConfigHeader,
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceAuthHeader,
             ),
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-field'),
           controller: _field,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceConfigField,
-            suffixIcon: HelpDot(
+          label: l10n.einvoiceConfigField,
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceFileField,
             ),
-          ),
         ),
       ];
 
@@ -263,45 +254,33 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
               ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-customer-endpoint'),
           controller: _customerEndpoint,
+          label: l10n.einvoiceConfigEndpoint,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceConfigEndpoint,
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-customer-token'),
           controller: _customerToken,
+          label: l10n.einvoiceConfigToken,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText:
-                l10n.einvoiceConfigToken,
-            helperMaxLines: 2,
-            helperText:
-                status.secretsSet.contains('customer_auth_value')
+          helper: status.secretsSet.contains('customer_auth_value')
                     ? (l10n.einvoiceConfigTokenSet)
                     : null,
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-customer-header'),
           controller: _customerHeader,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceConfigHeader,
-          ),
+          label: l10n.einvoiceConfigHeader,
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-customer-field'),
           controller: _customerField,
-          decoration: InputDecoration(
-            labelText:
-                l10n.einvoiceConfigField,
-          ),
+          label: l10n.einvoiceConfigField,
         ),
       ];
 
@@ -324,56 +303,46 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
               ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-endpoint-uat'),
           controller: _uatEndpoint,
+          label: l10n.einvoiceUatEndpoint,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceUatEndpoint,
-            suffixIcon: HelpDot(
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceUat,
             ),
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-token-uat'),
           controller: _uatToken,
+          label: l10n.einvoiceUatToken,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText:
-                l10n.einvoiceUatToken,
-            helperText: status.secretsSet.contains('auth_value_uat')
+          helper: status.secretsSet.contains('auth_value_uat')
                 ? (l10n.einvoiceConfigTokenSet)
                 : null,
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-endpoint-dev'),
           controller: _devEndpoint,
+          label: l10n.einvoiceDevEndpoint,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            labelText: l10n.einvoiceDevEndpoint,
-            suffixIcon: HelpDot(
+          help: HelpDot(
               l10n.helpTopicEinvoice,
               anchor: HelpAnchor.einvoiceDev,
             ),
-          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('einvoice-token-dev'),
           controller: _devToken,
+          label: l10n.einvoiceDevToken,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText:
-                l10n.einvoiceDevToken,
-            helperText: status.secretsSet.contains('auth_value_dev')
+          helper: status.secretsSet.contains('auth_value_dev')
                 ? (l10n.einvoiceConfigTokenSet)
                 : null,
-          ),
         ),
       ];
 

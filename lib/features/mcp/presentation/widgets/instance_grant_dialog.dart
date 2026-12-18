@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/ui/form_kit.dart';
 
 /// The reason and the length of an operator's approval; null on cancel.
 class InstanceGrantDialog extends StatefulWidget {
@@ -37,14 +38,12 @@ class _InstanceGrantDialogState extends State<InstanceGrantDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(
+          AppTextField(
             key: const ValueKey('instance-grant-reason'),
             controller: _reason,
+            label: l10n.instanceGrantReason,
             maxLength: TextLimits.instanceGrantReason,
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: l10n.instanceGrantReason,
-            ),
           ),
           Text(
             l10n.instanceGrantDaysLabel(days),

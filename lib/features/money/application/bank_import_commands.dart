@@ -27,10 +27,13 @@ import '../domain/bank/csv_statement.dart';
 /// for a CSV how it is read.
 typedef BankImportInto = ({String? bankAccountId, BankCsvMapping? csv, BankQifReading? qif});
 
+/// What importing one file came to. #5136 -- [originalLost]: the statement is imported and its file could not be
+/// kept; importing the same file again keeps it.
 typedef BankImportOutcome = ({
   BankImportResult? result,
   BankFileException? refused,
   BankAccountRefused? accountRefused,
+  bool originalLost,
 });
 
 
@@ -65,7 +68,7 @@ class BankImportCommands {
         error: e,
         stackTrace: st,
       );
-      return (result: null, refused: e, accountRefused: null);
+      return (result: null, refused: e, accountRefused: null, originalLost: false);
     }
     final digest = sha256.convert(bytes).toString();
     final BankImportResult result;
@@ -79,29 +82,31 @@ class BankImportCommands {
       );
     } on BankAccountRefused catch (e, st) {
       TraceLogger.instance.warn('money', 'bank statement refused for its account: $e', error: e, stackTrace: st);
-      return (result: null, refused: null, accountRefused: e);
+      return (result: null, refused: null, accountRefused: e, originalLost: false);
     }
     // #2380 — the original after its statement: the server keeps a file only
-    // for a statement its uploader imported (0621). A failed upload of a new
-    // statement throws; importing the same file again finds it repeated and
-    // keeps the file then. A repeated file another member imported is theirs
-    // to keep, so its refusal is logged, not reported.
+    // for a statement its uploader imported (0621). #5136 -- a failed upload
+    // of a new statement is said with the import, which did happen: importing
+    // the same file again finds it repeated and keeps the file then. A
+    // repeated file another member imported is theirs to keep, so its refusal
+    // is logged, not reported.
+    var originalLost = false;
     try {
       await _repository.storeOriginal(
         workspaceId,
         sourceSha256: digest,
         bytes: bytes,
       );
-    } catch (e, st) {
-      if (!result.repeated) rethrow;
+    } on Object catch (e, st) {
+      originalLost = !result.repeated;
       TraceLogger.instance.warn(
         'money',
-        'bank original of a repeated statement not kept: $e',
+        'bank original of a ${result.repeated ? 'repeated' : 'new'} statement not kept: $e',
         error: e,
         stackTrace: st,
       );
     }
-    return (result: result, refused: null, accountRefused: null);
+    return (result: result, refused: null, accountRefused: null, originalLost: originalLost);
   }
 
   /// Confirms [line] against [invoiceId] with the resolution its amount

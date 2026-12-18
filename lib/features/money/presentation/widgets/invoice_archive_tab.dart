@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -279,56 +280,29 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
           Row(children: [
             if (widget.showMemberNames) ...[
               Expanded(
-                child: DropdownButtonFormField<String?>(
+                child: AppDropdownField<String?>(
                   key: const ValueKey('invoice-filter-member'),
-                  initialValue: _filterMemberId,
-                  isExpanded: true,
+                  label: l10n.invoiceMemberLabel,
+                  value: _filterMemberId,
                   items: [
-                    DropdownMenuItem(
-                      child: Text(
-                        l10n.invoiceFilterAllMembers,
-                      ),
-                    ),
-                    for (final entry in memberOptions.entries)
-                      DropdownMenuItem(
-                        value: entry.key,
-                        child: Text(entry.value,
-                            overflow: TextOverflow.ellipsis),
-                      ),
+                    (null, l10n.invoiceFilterAllMembers),
+                    for (final entry in memberOptions.entries) (entry.key, entry.value),
                   ],
-                  onChanged: (value) =>
-                      setState(() => _filterMemberId = value),
-                  decoration: InputDecoration(
-                    labelText: l10n.invoiceMemberLabel,
-                  ),
+                  onChanged: (value) => setState(() => _filterMemberId = value),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
             ],
             Expanded(
-              child: DropdownButtonFormField<String?>(
+              child: AppDropdownField<String?>(
                 key: const ValueKey('invoice-filter-period'),
-                initialValue: _filterPeriod,
-                isExpanded: true,
+                label: l10n.reserveMonthView,
+                value: _filterPeriod,
                 items: [
-                  DropdownMenuItem(
-                    child: Text(
-                      l10n.invoiceFilterAllMonths,
-                    ),
-                  ),
-                  for (final period in periodOptions)
-                    DropdownMenuItem(
-                      value: period,
-                      child: Text(
-                        monthLabel(context, period),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
+                  (null, l10n.invoiceFilterAllMonths),
+                  for (final period in periodOptions) (period, monthLabel(context, period)),
                 ],
                 onChanged: (value) => setState(() => _filterPeriod = value),
-                decoration: InputDecoration(
-                  labelText: l10n.reserveMonthView,
-                ),
               ),
             ),
             // #4795 -- a short choice is a menu anchored to its control, the chosen order checked

@@ -157,7 +157,7 @@ delete from public.setting_values where key = 'stock.allow_negative' and workspa
 select is((pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '2', 'MAIN', 'LOSS')))::jsonb -> 'movements' -> 0 ->> 'quantity'), '2', 'goods consumed leave MAIN for the loss place');
 select is((pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '2', 'MAIN', 'LOSS')))::jsonb -> 'movements' -> 0 ->> 'id') = (select id::text from public.stock_movements where request_id = pg_temp.u(951) limit 1),
   true, 'the same request answers the same movement');
-select is(pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '3', 'MAIN', 'LOSS'))) like 'ERR P0001%', true, 'the same id with another body is refused');
+select is(pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '3', 'MAIN', 'LOSS'))) like 'ERR DKG30%', true, 'the same id with another body is refused');
 select is(pg_temp.cmd(1, 'stock_consume_v1', 952, pg_temp.arr(pg_temp.line(302, '1', 'MAIN', 'LOSS', format(', "lot_id": "%s"', current_setting('t.old'))))),
   'ERR DKG11 {"field": "lines[0].lot_id", "reason": "lot_expired"}', 'an expired lot needs an explicit acknowledgement');
 select is((pg_temp.cmd(1, 'stock_consume_v1', 953, pg_temp.arr(pg_temp.line(302, '1', 'MAIN', 'LOSS', format(', "lot_id": "%s", "expired_ack": true', current_setting('t.old')))))::jsonb -> 'movements' -> 0 ->> 'lot_id'),
@@ -280,8 +280,8 @@ select is(pg_temp.run_as(pg_temp.u(1), format('select public.stock_move_v1(%L, %
 select is(pg_temp.run_as(pg_temp.u(1), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(900))), 'none',
   'a generic move''s request is not this family''s outcome');
 update public.workspaces set role_permissions = '{"member": ["viewStock", "manageStock"]}' where id = pg_temp.u(101);
-select is(pg_temp.run_as(pg_temp.u(2), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(960))), 'none',
-  'and a request somebody else made is not read, though the reader may move stock too');
+select is(pg_temp.run_as(pg_temp.u(2), format('select coalesce(public.stock_command_outcome_v1(%L, %L)::text, ''none'')', pg_temp.u(101), pg_temp.u(960))), 'ERR DKG31 {"reason": "request_owner"}',
+  'and a request somebody else made is not read, though the reader may move stock too: it is refused');
 update public.workspaces set role_permissions = '{"member": ["viewStock", "manageServices"]}' where id = pg_temp.u(101);
 
 -- 7. The bridge never takes a lot past its date, and says which refusal it is.

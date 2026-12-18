@@ -24,6 +24,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../events/providers/event_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -66,16 +67,13 @@ Future<void> requestInvoiceWriteoffDialog(
             l10n.invoiceWriteoffExplain,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('invoice-writeoff-reason'),
             controller: reasonController,
+            label: l10n.reservationDeleteReasonLabel,
             maxLength: TextLimits.writeOffReason,
             maxLines: 2,
-            decoration: InputDecoration(
-              labelText:
-                  l10n.reservationDeleteReasonLabel,
-              counterText: '',
-            ),
+            counter: false,
           ),
         ],
       ),

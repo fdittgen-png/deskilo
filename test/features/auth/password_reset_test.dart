@@ -79,7 +79,7 @@ void main() {
 
     expect(
       tester
-          .widget<TextField>(find.byKey(const ValueKey('reset-email')))
+          .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('reset-email')), matching: find.byType(TextField), matchRoot: true))
           .controller
           ?.text,
       'flo@example.com',
