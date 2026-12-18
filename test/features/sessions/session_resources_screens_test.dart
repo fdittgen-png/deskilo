@@ -10,7 +10,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/devices/device_board.dart' show TillBoardPlace;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
-import 'package:deskilo/features/sessions/presentation/session_rooms_screen.dart' show SessionRoomPlaceField;
+import 'package:deskilo/features/sessions/presentation/widgets/session_room_place_field.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
