@@ -32,12 +32,17 @@ Uint8List _index({int? size}) => utf8.encode(
   }),
 );
 
-/// A picked file that records whether its bytes were asked for.
+/// A picked file that records whether its bytes were asked for (named by
+/// hand: `XFile.fromData` keeps no name on the desktop implementation).
 class _Picked extends XFile {
-  _Picked(this.bytes, String name) : super.fromData(bytes, name: name);
+  _Picked(this.bytes, this._name) : super.fromData(bytes);
 
   final Uint8List bytes;
+  final String _name;
   bool read = false;
+
+  @override
+  String get name => _name;
 
   @override
   Future<Uint8List> readAsBytes() async {

@@ -85,6 +85,7 @@ Future<FileRead<String>> readPickedText(
 }
 
 /// The sentence a refusal is said with.
+@visibleForTesting
 String fileReadRefusalText(AppLocalizations l10n, FileReadRefusal reason) =>
     switch (reason) {
       FileReadRefusal.tooLarge => l10n.fileReadRefusedTooLarge,
