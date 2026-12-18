@@ -174,15 +174,24 @@ String windows1252Text(List<int> bytes) {
 }
 
 /// #5067 -- an OFX file as text, by the charset it declares: an OFX 1.x header `CHARSET:1252` (or `ISO-8859-1`), an OFX
-/// 2.x `encoding="windows-1252"`, read so; otherwise UTF-8, and a file that is not UTF-8 read as Windows-1252, as the
-/// other legacy formats fall back to their old charset.
+/// 2.x `encoding="windows-1252"`, read so unless its bytes are UTF-8; otherwise UTF-8, and a file that is not UTF-8
+/// read as Windows-1252, as the other legacy formats fall back to their old charset.
 String ofxText(List<int> bytes) {
   final head = latin1.decode(bytes.length > 512 ? bytes.sublist(0, 512) : bytes, allowInvalid: true).toUpperCase();
   final declared = RegExp(r'CHARSET:\s*([A-Z0-9-]+)').firstMatch(head)?.group(1) ??
       RegExp(r'ENCODING="([A-Z0-9-]+)"').firstMatch(head)?.group(1) ??
       '';
-  if (declared == '1252' || declared == 'WINDOWS-1252' || declared == 'CP1252') return windows1252Text(bytes);
-  if (declared == 'ISO-8859-1' || declared == '8859-1' || declared == 'LATIN1') return latin1.decode(bytes);
+  final windows = declared == '1252' || declared == 'WINDOWS-1252' || declared == 'CP1252';
+  if (windows || declared == 'ISO-8859-1' || declared == '8859-1' || declared == 'LATIN1') {
+    // #5136 -- some exports declare the old charset and are written in UTF-8: read by the header, every accent came
+    // out as two wrong letters. Bytes above ASCII that are all valid UTF-8 are UTF-8; an accented text in the old
+    // charset is not (its accent is one byte, followed by a letter).
+    if (bytes.any((b) => b > 0x7F)) {
+      final unicode = utf8.decode(bytes, allowMalformed: true);
+      if (!unicode.contains('\uFFFD')) return unicode;
+    }
+    return windows ? windows1252Text(bytes) : latin1.decode(bytes);
+  }
   const bom = [0xEF, 0xBB, 0xBF];
   final body = bytes.length >= 3 && bytes[0] == bom[0] && bytes[1] == bom[1] && bytes[2] == bom[2]
       ? bytes.sublist(3)

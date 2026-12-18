@@ -2840,7 +2840,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankCsvValueDate => 'Columna de la fecha valor';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Extracto bancario';
+
+  @override
+  String get bankFileUnreadable =>
+      'No se ha podido abrir el archivo: este navegador o dispositivo no lo ha entregado. No se ha importado nada. Elija el archivo de nuevo; si vuelve a ocurrir, guárdelo en este dispositivo y elíjalo desde allí.';
 
   @override
   String get bankFormatCamt052 => 'Informe de cuenta ISO 20022 (camt.052)';
@@ -2886,11 +2895,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'No se ha podido importar el extracto. No se ha añadido nada.';
+      'El archivo se ha leído, pero no se ha podido guardar el extracto. No se ha añadido nada. Importe de nuevo el mismo archivo: ningún movimiento se importa dos veces.';
 
   @override
   String get bankImportNeedsAccount =>
       'Añada primero la cuenta bancaria, en Ajustes › Datos maestros › Cuentas bancarias.';
+
+  @override
+  String get bankImportReadFailed =>
+      'El archivo se ha leído, pero no se han podido cargar las cuentas bancarias y las facturas abiertas de la empresa para compararlo. No se ha importado nada. Compruebe la conexión e importe el archivo de nuevo.';
 
   @override
   String get bankImportRepeated =>
@@ -2911,6 +2924,11 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 ya conocida',
     );
     return 'Importado: $_temp0, $_temp1, $review por revisar.';
+  }
+
+  @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.';
   }
 
   @override
@@ -2990,11 +3008,38 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Asignar sus movimientos';
+
+  @override
   String get bankOutNone =>
       'No hay ningún pago de este importe registrado como realizado.';
 
   @override
   String get bankOutTitle => 'El pago registrado como realizado';
+
+  @override
+  String get bankPageBack => 'Volver a los extractos';
+
+  @override
+  String get bankPageChoose =>
+      'Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Elija el archivo que genera su banco (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) o suéltelo en esta página. Verá lo que se ha leído antes de que se importe nada.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Cargar el archivo';
+
+  @override
+  String get bankPageMapHint =>
+      'Una entrada de dinero liquida una factura. Una salida se concilia con un pago registrado como efectuado. No se escribe nada hasta que usted confirma.';
+
+  @override
+  String get bankPageMapTitle => '2 · Asignar los movimientos';
+
+  @override
+  String get bankPageStatements => 'Extractos importados';
 
   @override
   String get bankPreviewAccount => 'Cuenta bancaria';
@@ -3187,6 +3232,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'El archivo no indica ninguna cuenta. No se ha importado nada.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'El archivo contiene varias cuentas. Exporte un archivo por cuenta en el banco. No se ha importado nada.';
 
   @override
   String get bankRefusedTooLarge =>
@@ -14458,6 +14507,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'Esta parte no se ha podido mostrar. Vuelva atrás y ábrala de nuevo.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what La aplicación no ha podido determinar la causa. Si vuelve a ocurrir, notifíquelo en $url o escriba a $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>

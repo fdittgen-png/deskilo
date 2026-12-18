@@ -1,0 +1,4 @@
+{
+  "@@locale": "de",
+  "failureCauseUnknown": "{what} Die App konnte die Ursache nicht feststellen. Tritt es erneut auf, melden Sie es unter {url} oder schreiben Sie an {email}."
+}

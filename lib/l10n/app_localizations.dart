@@ -4579,11 +4579,23 @@ abstract class AppLocalizations {
   /// **'Value date column'**
   String get bankCsvValueDate;
 
+  /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'{file}: {message}'**
+  String bankFileSaid(String file, String message);
+
   /// #2380 File picker: the kind of file asked for.
   ///
   /// In en, this message translates to:
   /// **'Bank statement'**
   String get bankFileTypeLabel;
+
+  /// #5136 Refusal: the picked or dropped bank file could not be read by the app at all (the browser or the device refused). Says what happened and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened: this browser or device did not hand it over. Nothing was imported. Choose the file again; if it happens again, save it on this device and choose it from there.'**
+  String get bankFileUnreadable;
 
   /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
   ///
@@ -4672,7 +4684,7 @@ abstract class AppLocalizations {
   /// #2380 Snack: the server refused or could not be reached.
   ///
   /// In en, this message translates to:
-  /// **'The statement could not be imported. Nothing was added.'**
+  /// **'The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.'**
   String get bankImportFailed;
 
   /// #4496 the bank accounts of a business (Master data) and the account a statement is imported into
@@ -4680,6 +4692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add the bank account first, under Settings › Master data › Bank accounts.'**
   String get bankImportNeedsAccount;
+
+  /// #5136 Failure: the bank file was read, but the accounts and open invoices its preview compares it with could not be loaded. Says what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was read, but the bank accounts and open invoices of the business could not be loaded to compare it with. Nothing was imported. Check the connection, then import the file again.'**
+  String get bankImportReadFailed;
 
   /// #2380 Snack: this very file was imported before.
   ///
@@ -4692,6 +4710,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported: {created, plural, one{1 new entry} other{{created} new entries}}, {known, plural, one{1 already known} other{{known} already known}}, {review} to review.'**
   String bankImported(int created, int known, int review);
+
+  /// #5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
+  String bankImportedOriginalLost(String imported);
 
   /// #2380 Movement status: a duplicate, settles nothing.
   ///
@@ -4825,6 +4849,12 @@ abstract class AppLocalizations {
   /// **'Match {amount}'**
   String bankMatchTitle(String amount);
 
+  /// #5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them.
+  ///
+  /// In en, this message translates to:
+  /// **'Map its movements'**
+  String get bankNoticeMap;
+
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
   /// In en, this message translates to:
@@ -4836,6 +4866,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the statements'**
+  String get bankPageBack;
+
+  /// #5136 Bank statements page, at the desk: shown beside the statements while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a file or choose a statement: its movements appear here to be mapped.'**
+  String get bankPageChoose;
+
+  /// #5136 Bank statements page: what the first step takes and that nothing is imported before the preview is confirmed. The format names are not translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the file your bank produces (OFX, QFX, camt, MT940, CODA, CFONB, QIF or CSV), or drop it on this page. You see what was read before anything is imported.'**
+  String get bankPageLoadHint;
+
+  /// #5136 Bank statements page: heading of the first step, where a file is chosen or dropped. Keep the number and the middle dot.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Load the file'**
+  String get bankPageLoadTitle;
+
+  /// #5136 Bank statements page: what a movement can be mapped to, and that a person confirms each one.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in settles an invoice. Money out is reconciled with a payment recorded as made. Nothing is written until you confirm.'**
+  String get bankPageMapHint;
+
+  /// #5136 Bank statements page: heading of the second step, where each movement of a statement is mapped to what it settles. Keep the number and the middle dot.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Map the movements'**
+  String get bankPageMapTitle;
+
+  /// #5136 Bank statements page: heading of the list of the statements imported so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported statements'**
+  String get bankPageStatements;
 
   /// #5067 Bank import preview: the bank account the file lands on, a label.
   ///
@@ -5124,6 +5196,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file names no account. Nothing was imported.'**
   String get bankRefusedMissingAccount;
+
+  /// #5136 Refusal: the bank file holds the statements of more than one account; names the next step, an export per account.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds several accounts. Export one file per account at the bank. Nothing was imported.'**
+  String get bankRefusedSeveralAccounts;
 
   /// #2380 Refusal: the file is larger than the setting allows.
   ///
@@ -23030,6 +23108,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This part could not be shown. Go back and open it again.'**
   String get failedPartNotShown;
+
+  /// #5136 A failure whose cause the app cannot tell. The placeholder what is the whole sentence of what happened, with its full stop; url is the address where a problem is reported and email the address of the author: neither is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.'**
+  String failureCauseUnknown(String what, String url, String email);
 
   /// Shown as a text in personal space card (me).
   ///

@@ -2844,7 +2844,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankCsvValueDate => 'Spalte Valutadatum';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file: $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Kontoauszug';
+
+  @override
+  String get bankFileUnreadable =>
+      'Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde importiert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.';
 
   @override
   String get bankFormatCamt052 => 'ISO-20022-Kontobericht (camt.052)';
@@ -2890,11 +2899,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'Der Auszug konnte nicht importiert werden. Nichts wurde hinzugefügt.';
+      'Die Datei wurde gelesen, aber der Auszug konnte nicht gespeichert werden. Nichts wurde hinzugefügt. Importieren Sie dieselbe Datei erneut: Keine Bewegung wird doppelt importiert.';
 
   @override
   String get bankImportNeedsAccount =>
       'Legen Sie zuerst das Bankkonto an, unter Einstellungen › Stammdaten › Bankkonten.';
+
+  @override
+  String get bankImportReadFailed =>
+      'Die Datei wurde gelesen, aber die Bankkonten und offenen Rechnungen des Betriebs konnten für den Abgleich nicht geladen werden. Nichts wurde importiert. Prüfen Sie die Verbindung und importieren Sie die Datei erneut.';
 
   @override
   String get bankImportRepeated =>
@@ -2915,6 +2928,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 bereits bekannt',
     );
     return 'Importiert: $_temp0, $_temp1, $review zu prüfen.';
+  }
+
+  @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.';
   }
 
   @override
@@ -2993,11 +3011,38 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Bewegungen zuordnen';
+
+  @override
   String get bankOutNone =>
       'Keine Zahlung dieses Betrags ist als geleistet erfasst.';
 
   @override
   String get bankOutTitle => 'Die als geleistet erfasste Zahlung';
+
+  @override
+  String get bankPageBack => 'Zurück zu den Auszügen';
+
+  @override
+  String get bankPageChoose =>
+      'Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Wählen Sie die Datei, die Ihre Bank erstellt (OFX, QFX, camt, MT940, CODA, CFONB, QIF oder CSV), oder ziehen Sie sie auf diese Seite. Sie sehen, was gelesen wurde, bevor etwas importiert wird.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Datei laden';
+
+  @override
+  String get bankPageMapHint =>
+      'Ein Geldeingang begleicht eine Rechnung. Ein Geldausgang wird mit einer als ausgeführt erfassten Zahlung abgeglichen. Nichts wird geschrieben, bevor Sie bestätigen.';
+
+  @override
+  String get bankPageMapTitle => '2 · Bewegungen zuordnen';
+
+  @override
+  String get bankPageStatements => 'Importierte Auszüge';
 
   @override
   String get bankPreviewAccount => 'Bankkonto';
@@ -3190,6 +3235,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'Die Datei nennt kein Konto. Nichts wurde importiert.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'Die Datei enthält mehrere Konten. Exportieren Sie bei der Bank eine Datei pro Konto. Nichts wurde importiert.';
 
   @override
   String get bankRefusedTooLarge =>
@@ -14506,6 +14555,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'Dieser Teil konnte nicht angezeigt werden. Gehen Sie zurück und öffnen Sie ihn erneut.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what Die App konnte die Ursache nicht feststellen. Tritt es erneut auf, melden Sie es unter $url oder schreiben Sie an $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
