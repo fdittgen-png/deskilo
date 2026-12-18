@@ -53,7 +53,7 @@ void main() {
     expect(draft('x' * (ClientRecordLimits.noteBody + 1), ClientRecordCategory.sensitive).sendable, isFalse);
   });
 
-  test('the bounds are the columns\' checks of 1186', () {
+  test('the bounds are the columns\' checks of the client record tables', () {
     expect(
       [ClientRecordLimits.purpose, ClientRecordLimits.noteBody, ClientRecordLimits.documentVersion, ClientRecordLimits.evidence],
       [200, 20000, 100, 500],
