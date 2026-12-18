@@ -5168,7 +5168,7 @@ routine public.me_hideable_functions() -> text[] | function | invoker | immutabl
 routine public.me_meeting_answer_v1(p_meeting uuid, p_answer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d922a13986ba
 routine public.me_meeting_caller() -> uuid | function | definer | stable | exec:service_role | body:69773ef96a78
 routine public.me_meeting_cancel_v1(p_meeting uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1396838f9d45
-routine public.me_meeting_invitable_v1(p_query text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:854cc3f77e61
+routine public.me_meeting_invitable_v1(p_query text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b25bd9f98a4b
 routine public.me_meeting_may_invite(p_organiser uuid, p_guest uuid) -> boolean | function | definer | stable | exec:service_role | body:32ef9c57d31e
 routine public.me_meeting_name(p_user uuid) -> text | function | definer | stable | exec:service_role | body:8817d000ae0d
 routine public.me_meeting_save_v1(p_meeting uuid, p_title text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_place text, p_link text, p_note text, p_guests uuid[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c71dfce59f0a

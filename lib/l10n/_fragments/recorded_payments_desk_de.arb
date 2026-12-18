@@ -5,8 +5,8 @@
   "usageColBilled": "Abgerechnet",
   "moneyReportsForMonth": "Berichte für {month}",
   "statementDeskUsed": "{used} von {allowance, plural, one{1 Halbtag} other{{allowance} Halbtagen}}",
-  "statementDeskBalanceOwed": "Geschuldet: Sie schulden diesen Betrag",
-  "statementDeskBalanceCredit": "Guthaben: dieser Betrag steht Ihnen zu",
-  "statementDeskBalanceSettled": "Ausgeglichen: nichts ist offen",
+  "statementDeskBalanceOwed": "Dieser Monat: Sie schulden diesen Betrag",
+  "statementDeskBalanceCredit": "Dieser Monat: dieser Betrag steht Ihnen zu",
+  "statementDeskBalanceSettled": "Dieser Monat: nichts ist offen",
   "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung."
 }

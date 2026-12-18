@@ -196,7 +196,7 @@
   "client_legal_id": "",
   "client_member_number": "",
   "payment_terms_source": "workspace",
-  "payment_terms": "Zahlbar sofort nach Erhalt.",
+  "payment_terms": "Zahlbar 30 Tage nach Rechnungsdatum.",
   "late_penalty": "Verzugszinsen: dreifacher gesetzlicher Zinssatz.",
   "recovery_indemnity": "Pauschale für Beitreibungskosten: 40 €.",
   "escompte": "Kein Skonto bei vorzeitiger Zahlung.",

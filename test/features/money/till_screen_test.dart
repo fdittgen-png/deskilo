@@ -147,6 +147,14 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
+/// #5229 -- opens what [text] heads (the collapsed legal basis and proof), scrolled into view first.
+Future<void> _tapText(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.text(text));
+  await _settle(tester);
+  await tester.tap(find.text(text));
+  await _settle(tester);
+}
+
 DemoTill _ready() => DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
 
 void main() {
@@ -354,6 +362,7 @@ void main() {
         expect(find.byKey(const ValueKey('counter-readiness-sheet')), findsOneWidget);
         expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationNone)), findsOneWidget);
         expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-supported')), findsOneWidget);
+        await _tapText(tester, _en.tillReadinessEvidenceTitle); // #5229 the proof is collapsed
         expect(find.textContaining('pgTAP 520'), findsOneWidget);
         expect(find.text(_en.tillReadinessUnconfirmed), findsWidgets);
       });
@@ -362,6 +371,7 @@ void main() {
         await _open(tester, DemoTill(country: 'IT', currency: 'EUR', vatPercent: 22), size);
         expect(find.byKey(const ValueKey('till-not-ready')), findsOneWidget);
         expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-unavailable')), findsOneWidget);
+        await _tapText(tester, _en.tillReadinessEvidenceTitle); // #5229 the legal basis is collapsed
         expect(find.textContaining('Decreto legislativo 127/2015'), findsWidgets);
         expect(find.byKey(const ValueKey('till-key-demo-item-milk')), findsNothing);
       });

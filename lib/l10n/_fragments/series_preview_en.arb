@@ -15,5 +15,38 @@
   },
   "@seriesPreviewFailing": {
     "description": "Series preview (#2575): heading above the dates that would fail"
+  },
+  "seriesPreviewLoading": "Checking which dates can be booked…",
+  "@seriesPreviewLoading": {
+    "description": "#5232 booking sheet: while the repeat's dates are being checked."
+  },
+  "seriesPreviewUnavailable": "The dates could not be checked right now. They are checked again when you reserve.",
+  "@seriesPreviewUnavailable": {
+    "description": "#5232 booking sheet: the repeat's dates could not be read; the submission checks them again."
+  },
+  "seriesPreviewCount": "{count, plural, =0{No date will be booked} one{1 date will be booked} other{{count} dates will be booked}}",
+  "@seriesPreviewCount": {
+    "description": "#5232 booking sheet: how many dates of the repeat would book. Placeholders: {count} (int).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}",
+  "@seriesPreviewMonthAllowance": {
+    "description": "#5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesPreviewAllowanceBasis": "Each date counts against the allowance of its own month.",
+  "@seriesPreviewAllowanceBasis": {
+    "description": "#5232 booking sheet: how a repeat uses the monthly allowance."
   }
 }

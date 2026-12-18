@@ -23,6 +23,7 @@
 // [AppFormSheet.validate], and each [AppTextField] with that [fieldKey]
 // shows its own error under itself.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -71,7 +72,42 @@ class FormErrorsScope extends InheritedWidget {
       !identical(errors, oldWidget.errors);
 }
 
-/// The space between two fields of a form.
+/// #5228 -- the room an outlined field's floating label takes above the
+/// field's own top edge: the label is drawn centred on the top border, half
+/// of it outside the field. It grows with the text size.
+@visibleForTesting
+double floatingLabelRoom(BuildContext context) {
+  final theme = Theme.of(context);
+  final decoration = theme.inputDecorationTheme;
+  final style = decoration.floatingLabelStyle ?? decoration.labelStyle ?? theme.textTheme.bodyLarge;
+  final painter = TextPainter(
+    text: TextSpan(text: 'Ag', style: style),
+    textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final label = painter.height;
+  painter.dispose();
+  // the floating label is drawn at three quarters of its size; one more
+  // pixel for the border it straddles, a hairline so it never touches
+  return label * 0.75 / 2 + 1 + AppSpacing.xxs;
+}
+
+/// #5228 -- [fields] with a [FormGap] between two neighbours that have no
+/// space of their own between them, so a floating label never lands on the
+/// helper, counter, error or border of the field above it.
+@visibleForTesting
+List<Widget> spacedFields(List<Widget> fields) {
+  bool spacing(Widget w) => w is FormGap || w is SizedBox || w is Divider || w is Spacer || w is FormSection;
+  return [
+    for (var i = 0; i < fields.length; i++) ...[
+      if (i > 0 && !spacing(fields[i - 1]) && !spacing(fields[i])) const FormGap(),
+      fields[i],
+    ],
+  ];
+}
+
+/// The space between two fields of a form: never less than a floating
+/// label needs at the person's text size (#5228).
 class FormGap extends StatelessWidget {
   /// Between two fields.
   const FormGap({super.key}) : height = AppSpacing.md;
@@ -85,7 +121,8 @@ class FormGap extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(height: height);
+  Widget build(BuildContext context) =>
+      SizedBox(height: math.max(height, floatingLabelRoom(context)));
 }
 
 /// A titled group of fields, separated from the previous group.
@@ -103,7 +140,7 @@ class FormSection extends StatelessWidget {
       children: [
         Text(title, style: Theme.of(context).textTheme.titleSmall),
         const FormGap.small(),
-        ...children,
+        ...spacedFields(children),
       ],
     ),
   );
@@ -300,7 +337,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: widget.builder(context, _refresh),
+                      children: spacedFields(widget.builder(context, _refresh)),
                     ),
                   ),
                   if (widget.summary case final s? when page?.summaryBeside == false)

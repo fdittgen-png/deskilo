@@ -14,6 +14,7 @@ import '../../domain/seat_state_logic.dart';
 import '../../domain/upcoming_on_seat.dart';
 import '../booking_trace_points.dart';
 import 'blocked_seat_tap.dart';
+import 'free_stretch_offer.dart';
 import 'my_seat_tap.dart';
 import 'others_booking_tap.dart';
 import 'seat_action_scope.dart';
@@ -116,7 +117,27 @@ Future<void> tapSeat(
     case SeatState.occupied:
       final other = _covering(scope, plan, at);
       if (other == null) return;
-      await openOthersBooking(scope, seat, other, state);
+      // #5231 — browsing a window the seat is only partly taken in: the
+      // free part the gate accepts is offered beside the holder.
+      final free = isLive
+          ? null
+          : freeStretchOffer(
+              ref,
+              (
+                plan: plan,
+                seat: seat,
+                reservations: at.reservations,
+                from: at.window.start,
+                to: at.window.end,
+              ),
+              (window) => openSheet((
+                plan: plan,
+                seat: seat,
+                reservations: at.reservations,
+                window: window,
+              )),
+            );
+      await openOthersBooking(scope, seat, other, state, reserveFree: free);
   }
 }
 

@@ -33,17 +33,17 @@
       }
     }
   },
-  "statementDeskBalanceOwed": "Owed: you owe this amount",
+  "statementDeskBalanceOwed": "This month: you owe this amount",
   "@statementDeskBalanceOwed": {
-    "description": "#4068 Note under the balance tile when the balance is negative (owed)."
+    "description": "#4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceCredit": "Credit: this amount is in your favour",
+  "statementDeskBalanceCredit": "This month: this amount is in your favour",
   "@statementDeskBalanceCredit": {
-    "description": "#4068 Note under the balance tile when the balance is positive (a credit)."
+    "description": "#4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceSettled": "Settled: nothing is owed",
+  "statementDeskBalanceSettled": "This month: nothing is owed",
   "@statementDeskBalanceSettled": {
-    "description": "#4068 Note under the balance tile when the balance is zero."
+    "description": "#4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it."
   },
   "statementDeskNoMovements": "No other movements this month: the figures above are the whole statement.",
   "@statementDeskNoMovements": {
