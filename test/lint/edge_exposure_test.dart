@@ -34,19 +34,25 @@ void main() {
         source = handler.readAsStringSync();
         serveMarker = 'export async function handle(';
       }
-      final guard = source.indexOf('refuseDelegated(req');
+      // #5160 — the mail senders open through the shared opening, whose
+      // first act is the guard (held by the test below).
+      final marker = source.contains('openMailRequest(req') ? 'openMailRequest(req' : 'refuseDelegated(req';
+      final guard = source.indexOf(marker);
       expect(guard, greaterThan(0), reason: '${entry.key} never refuses a delegated token');
       final serve = source.indexOf(serveMarker);
       final body = source.substring(serve);
-      final firstPrivileged = [
-        body.indexOf('createClient('),
-        body.indexOf('.rpc('),
-        body.indexOf('.from('),
-        body.indexOf('fetch('),
-      ].where((i) => i >= 0).fold<int>(body.length, (a, b) => a < b ? a : b);
-      expect(body.indexOf('refuseDelegated(req'), lessThan(firstPrivileged),
+      expect(body.indexOf(marker), lessThan(_firstPrivileged(body)),
           reason: '${entry.key} refuses the delegated token only after privileged work');
     }
+  });
+
+  test('the shared mail opening refuses a delegated token before anything else', () {
+    final source = File('supabase/functions/_shared/mail_send.ts').readAsStringSync();
+    final open = source.substring(source.indexOf('export async function openMailRequest'));
+    final guard = open.indexOf('refuseDelegated(req');
+    expect(guard, greaterThan(0));
+    expect(guard, lessThan(open.indexOf('readBoundedText(')));
+    expect(guard, lessThan(_firstPrivileged(open)));
   });
 
   test('the MCP endpoint accepts only delegated tokens and never the service role', () {
@@ -66,3 +72,12 @@ void main() {
     }
   });
 }
+
+/// Where the first privileged act of [body] is: a client, an RPC, a table
+/// read or a fetch (its length when there is none).
+int _firstPrivileged(String body) => [
+      body.indexOf('createClient('),
+      body.indexOf('.rpc('),
+      body.indexOf('.from('),
+      body.indexOf('fetch('),
+    ].where((i) => i >= 0).fold<int>(body.length, (a, b) => a < b ? a : b);

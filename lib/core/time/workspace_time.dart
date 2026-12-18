@@ -67,14 +67,6 @@ abstract final class WorkspaceTime {
         : tz.TZDateTime(location, year, month, day, hour, minute);
   }
 
-  /// The workspace-local hour of [instant] (walk-up half derivation).
-  static int hourOf(DateTime instant) {
-    final location = _location;
-    return location == null
-        ? instant.toLocal().hour
-        : tz.TZDateTime.from(instant, location).hour;
-  }
-
   /// Workspace-local minutes after midnight of [instant] — the working
   /// day's bounds are minute-granular (#446), a whole hour is not
   /// enough to place an instant against them.
