@@ -18,6 +18,7 @@ import '../../domain/reservation.dart';
 import '../../domain/seat_state_logic.dart';
 import '../../domain/space_code.dart';
 import '../../domain/whole_space_blocking.dart';
+import '../seat_tap/free_stretch_offer.dart';
 import 'list_space_tap.dart';
 import 'place_feedback_bar.dart';
 import 'resource_row_info.dart';
@@ -78,15 +79,6 @@ class SeatListView extends ConsumerWidget {
         ?.where((l) => l.id == plan.levelId)
         .firstOrNull;
     final wholeLevel = onSpaceTap != null && levelReservable(ref, level);
-    if (plan.seats.isEmpty &&
-        !wholeLevel &&
-        !plan.desks.any((d) => d.bookableAsWhole) &&
-        !plan.offices.any((o) => o.bookableAsWhole)) {
-      return EmptyState(
-        icon: Icons.event_seat_outlined,
-        title: l10n.planNoSeats,
-      );
-    }
 
     // #1273 — a level's only room is named by the level.
     final byLevel = namesSingleRoomsByLevel(ref);
@@ -129,7 +121,11 @@ class SeatListView extends ConsumerWidget {
     for (final seat in unplaced) {
       rows.add(_seatRow(context, ref, seat, 0, _contextOf(seat, levelName, byLevel)));
     }
-
+    // #5231 — nothing this member can reserve: said once, not as a list of
+    // bare room headings.
+    if (rows.isEmpty) {
+      return EmptyState(icon: Icons.event_seat_outlined, title: l10n.planNoSeats);
+    }
     return ListView(children: rows);
   }
 
@@ -253,9 +249,10 @@ class SeatListView extends ConsumerWidget {
         ]..sort((a, b) => _byName(a.name, b.name)),
     };
     final shown = desks
-        .where((d) => d.bookableAsWhole || seatsOf[d.id]!.isNotEmpty)
+        .where((d) => _offered(d.bookableAsWhole) || seatsOf[d.id]!.isNotEmpty)
         .toList();
-    if (shown.isEmpty && !office.bookableAsWhole) return const [];
+    final officeOffered = _offered(office.bookableAsWhole);
+    if (shown.isEmpty && !officeOffered) return const [];
     final officeName =
         plan.officeContextName(office, levelName: levelName, byLevel: byLevel);
     // #1273 — a level's only room is named by the level: under the level
@@ -263,7 +260,6 @@ class SeatListView extends ConsumerWidget {
     final duplicate = wholeLevelName != null && officeName == wholeLevelName;
     final officeTaken = _blocking(SpaceKind.office,
         officeId: office.id, levelId: office.levelId);
-    final officeOffered = onSpaceTap != null && office.bookableAsWhole;
     final rows = <Widget>[];
     if (!duplicate) {
       rows.add(_header(
@@ -297,7 +293,7 @@ class SeatListView extends ConsumerWidget {
           subtitle: _wholeLine(
             context,
             currency,
-            offered: onSpaceTap != null && desk.bookableAsWhole,
+            offered: _offered(desk.bookableAsWhole),
             taken: deskTaken,
             seats: seatsOf[desk.id]!.length,
             priceCents: desk.priceCents,
@@ -308,6 +304,38 @@ class SeatListView extends ConsumerWidget {
       }
     }
     return rows;
+  }
+
+  /// #5231 — a heading stands only over something this member can reserve:
+  /// a seat, or a desk or room offered to them as a whole. One reservable as
+  /// a whole by others only is structure, not a choice.
+  bool _offered(bool bookableAsWhole) => onSpaceTap != null && bookableAsWhole;
+
+  /// Who holds the seat and until when; #5231 — while browsing, the part of
+  /// the window still free, as the booking gate would book it.
+  String _heldLine(
+    BuildContext context,
+    WidgetRef ref,
+    Seat seat,
+    String holder,
+    String until,
+  ) {
+    final l10n = context.l10n;
+    final windowEnd = windowEndOrNull;
+    final free = windowEnd == null
+        ? null
+        : bookableStretchOf(
+            ref,
+            (plan: plan, seat: seat, reservations: reservations, from: at, to: windowEnd),
+            watch: true,
+          );
+    final format = ref.watch(appFormatProvider);
+    return [
+      holder,
+      l10n.planUntil(until),
+      if (free != null)
+        l10n.planFreeStretch(format.time(free.start), format.time(free.end)),
+    ].join(' · ');
   }
 
   Widget _seatRow(
@@ -374,9 +402,9 @@ class SeatListView extends ConsumerWidget {
                 SeatState.mine =>
                   '${l10n.planStateYours} · ${l10n.planUntil(until ?? '')}',
                 SeatState.reserved =>
-                  '${l10n.planReservedBy(who)} · ${l10n.planUntil(until ?? '')}',
+                  _heldLine(context, ref, seat, l10n.planReservedBy(who), until ?? ''),
                 SeatState.occupied =>
-                  '${l10n.planOccupiedBy(who)} · ${l10n.planUntil(until ?? '')}',
+                  _heldLine(context, ref, seat, l10n.planOccupiedBy(who), until ?? ''),
               };
         final accent = SeatStateColors.of(
           state,

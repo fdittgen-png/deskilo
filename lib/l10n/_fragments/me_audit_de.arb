@@ -1,0 +1,5 @@
+{
+  "@@locale": "de",
+  "meCommandNoSuchDay": "„{text}“ ist kein Kalendertag: Prüfen Sie Tag und Monat",
+  "meCalendarSiteTime": "{times} Ortszeit {place}"
+}

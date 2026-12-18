@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.save_item_dimension_v1(p_workspace_id uuid, p_
 AS $function$
 declare
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_old public.item_dimensions;
   v_name text;
   v_active boolean;
@@ -30,15 +30,9 @@ begin
   end if;
   v_digest := md5('item_dimension_save|' || coalesce(p_dimension_id::text, '') || '|'
                   || coalesce(p_expected_revision::text, '') || '|' || p_dimension::text);
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'item_dimension_save' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'item_dimension_save', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
   if p_dimension_id is not null then
     select * into v_old from public.item_dimensions
@@ -100,8 +94,7 @@ begin
     end if;
   end loop;
   v_result := jsonb_build_object('dimension_id', v_id, 'revision', v_rev, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'item_dimension_save', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'item_dimension_save', v_digest, v_result);
   return v_result;
 end;
 $function$

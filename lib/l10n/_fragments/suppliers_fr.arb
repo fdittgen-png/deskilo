@@ -261,5 +261,10 @@
   "supplierPartyChanged": "Quelqu'un a modifié ce lien entre-temps ; il est affiché tel qu'il est maintenant.",
   "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez.",
   "memberRoleTeacher": "Aussi enseignant : {name}",
-  "memberRoleSupplier": "Aussi fournisseur : {name}"
+  "memberRoleSupplier": "Aussi fournisseur : {name}",
+  "suppliersBankHistoryUnavailable": "L'historique bancaire n'a pas pu être lu. Votre saisie reste ici ; réessayez.",
+  "suppliersBankClear": "Supprimer les coordonnées bancaires",
+  "suppliersBankClearPreview": "L'enregistrement crée une nouvelle révision sans compte bancaire : les paiements à ce fournisseur n'ont alors plus de compte jusqu'à la saisie de nouvelles coordonnées. Les révisions précédentes restent dans l'historique.",
+  "suppliersBankIbanNeeded": "Saisissez l'IBAN. Pour supprimer les coordonnées bancaires, activez « Supprimer les coordonnées bancaires ».",
+  "suppliersBankRefused": "Les coordonnées bancaires n'ont pas été enregistrées. Votre saisie est conservée : vérifiez la connexion et votre droit de gérer les fournisseurs, puis enregistrez à nouveau."
 }

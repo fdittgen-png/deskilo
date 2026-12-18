@@ -215,5 +215,23 @@
         "type": "String"
       }
     }
+  },
+  "settingHistoryOf": "History of {setting}",
+  "@settingHistoryOf": {
+    "description": "#5229 settings: the accessible name of a setting's History button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
+  "settingEditOf": "Change {setting}",
+  "@settingEditOf": {
+    "description": "#5229 settings: the accessible name of a setting's Change button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   }
 }

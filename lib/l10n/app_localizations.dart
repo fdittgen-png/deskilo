@@ -15885,6 +15885,12 @@ abstract class AppLocalizations {
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
 
+  /// #5218 said while the demo is being opened, after the visitor chose to start it
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the demo…'**
+  String get demoEntryPreparing;
+
   /// #3235 demo visit: demoEntrySignIn
   ///
   /// In en, this message translates to:
@@ -27390,7 +27396,7 @@ abstract class AppLocalizations {
   /// #1654 getting started card: gettingStartedReadyToBook
   ///
   /// In en, this message translates to:
-  /// **'The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.'**
+  /// **'The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.'**
   String get gettingStartedReadyToBook;
 
   /// #1654 getting started card: gettingStartedReopen
@@ -27805,6 +27811,18 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get guestPassDays;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day fewer'**
+  String get guestPassDaysLess;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get guestPassDaysMore;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27841,6 +27859,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number} not corrected yet'**
   String guestPassInvoiceNotCorrected(String number);
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get guestPassMethod;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27864,6 +27888,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid at the desk'**
   String get guestPassPaid;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'No payment is recorded: the invoice stays open.'**
+  String get guestPassPaymentOpen;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is recorded with the sale.'**
+  String get guestPassPaymentRecorded;
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27889,6 +27925,12 @@ abstract class AppLocalizations {
   /// **'Enter a price.'**
   String get guestPassPriceInvalid;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The pass starts before today. Choose another first day.'**
+  String get guestPassProblemBeforeToday;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27900,6 +27942,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The end is before the start.'**
   String get guestPassProblemEndBeforeStart;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings are open until {last}: the pass must end by then.'**
+  String guestPassProblemHorizon(String last);
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27918,6 +27966,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a place.'**
   String get guestPassProblemNoSeat;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This pass is no longer on sale. Choose another pass.'**
+  String get guestPassProblemOfferUnavailable;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This place can no longer be booked. Choose another place.'**
+  String get guestPassProblemSeatUnavailable;
 
   /// what a revoked pass cancelled (#3829)
   ///
@@ -28021,6 +28081,19 @@ abstract class AppLocalizations {
   /// **'State'**
   String get guestPassState;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}'**
+  String guestPassSummary(
+    int days,
+    String first,
+    String last,
+    String from,
+    String to,
+    String zone,
+  );
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -28032,6 +28105,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{units} × {price} = {total}'**
   String guestPassTotal(String units, String price, String total);
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (unavailable)'**
+  String guestPassUnavailable(String name);
 
   /// #3308 guest passes sold at the desk
   ///
@@ -31967,6 +32046,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.'**
   String get invoiceCreditNoteUnknown;
+
+  /// #5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include VAT'**
+  String get invoiceDetailPricesIncludeVat;
+
+  /// #5221 Label of the invoice total when its prices include VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice total, VAT included'**
+  String get invoiceDetailTotalGross;
+
+  /// #5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} included'**
+  String invoiceDetailVatIncluded(String rate);
 
   /// Issue form switch (0064): snapshot the annex into the invoice
   ///
@@ -37300,11 +37397,23 @@ abstract class AppLocalizations {
   /// **'Bill'**
   String get leaseMatchBill;
 
+  /// #5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed).
+  ///
+  /// In en, this message translates to:
+  /// **'This bill can no longer be matched: choose another.'**
+  String get leaseMatchBillGone;
+
   /// #2575 commitment matching
   ///
   /// In en, this message translates to:
   /// **'Matched'**
   String get leaseMatchDone;
+
+  /// #5235 The supplier of the chosen bill. supplier: its name
+  ///
+  /// In en, this message translates to:
+  /// **'From {supplier}'**
+  String leaseMatchFrom(String supplier);
 
   /// #2575 commitment matching
   ///
@@ -37323,6 +37432,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Line of the bill'**
   String get leaseMatchLine;
+
+  /// #5235 Helper under the line picker of a bill with several lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the line of the bill that pays this month.'**
+  String get leaseMatchLineChoose;
 
   /// #2575 commitment matching
   ///
@@ -41181,6 +41296,12 @@ abstract class AppLocalizations {
   /// **'Open as received'**
   String get meCalendarOpenReceived;
 
+  /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
+  ///
+  /// In en, this message translates to:
+  /// **'{times} in {place}'**
+  String meCalendarSiteTime(String times, String place);
+
   /// #4735 M2 the person's calendar: open the subscription address sheet
   ///
   /// In en, this message translates to:
@@ -41210,6 +41331,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New message'**
   String get meCommandNewMessage;
+
+  /// #5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}” is not a day of the calendar: check the day and the month'**
+  String meCommandNoSuchDay(String text);
 
   /// #4921 the command bar: nothing matches what the person typed
   ///
@@ -49075,6 +49202,12 @@ abstract class AppLocalizations {
   /// **'End must be after start.'**
   String get planEndBeforeStart;
 
+  /// #5231 Reserve list: the part of the browsed window a partly taken seat still has free, after who holds it. Placeholders: {from}, {to} (times).
+  ///
+  /// In en, this message translates to:
+  /// **'Free {from}–{to}'**
+  String planFreeStretch(String from, String to);
+
   /// Tooltip of the browse-window start time chip in the plan header (#184)
   ///
   /// In en, this message translates to:
@@ -49230,6 +49363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserve'**
   String get planReserveButton;
+
+  /// #5231 sheet on a seat another member holds for part of the window: opens the booking sheet for the free part. Placeholders: {from}, {to} (times).
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve the free time, {from}–{to}'**
+  String planReserveFreeStretch(String from, String to);
 
   /// Snackbar fragment for a seat reserved by someone else
   ///
@@ -58710,6 +58849,18 @@ abstract class AppLocalizations {
   /// **'Fit the width'**
   String get reportPreviewFit;
 
+  /// #5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {number}, {period}'**
+  String reportPreviewOfInvoice(String number, String period);
+
+  /// #5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {period}'**
+  String reportPreviewOfPeriod(String period);
+
   /// Report UX: presets, quick preview, download (#474)
   ///
   /// In en, this message translates to:
@@ -60480,6 +60631,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{every month} other{every {count} months}}'**
   String scheduleEveryMonths(int count);
 
+  /// #5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}.'**
+  String scheduleEveryProblem(int max);
+
   /// #3485 Schedule interval or repetition count (ICU plural).
   ///
   /// In en, this message translates to:
@@ -60503,6 +60660,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule a recurring expense'**
   String get scheduleNew;
+
+  /// #5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Next due dates: {dates}'**
+  String scheduleNextDates(String dates);
 
   /// Shown as a text in expense schedule sheet (money).
   ///
@@ -60534,6 +60697,12 @@ abstract class AppLocalizations {
   /// **'Scheduled — waiting for the validators to confirm it.'**
   String get schedulePending;
 
+  /// #5217 When a recurring expense stops: never by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats until it is ended'**
+  String get scheduleRunsUntilEnded;
+
   /// Shown as a title in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60564,6 +60733,18 @@ abstract class AppLocalizations {
   /// **'Rejected'**
   String get scheduleStatusRejected;
 
+  /// #5217 When a recurring expense stops: after a number of repetitions (ICU plural).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Stops after {count} time} other{Stops after {count} times}}'**
+  String scheduleStopsAfter(int count);
+
+  /// #5217 When a recurring expense stops: its end date. date: a formatted date
+  ///
+  /// In en, this message translates to:
+  /// **'Last due date on or before {date}'**
+  String scheduleStopsOn(String date);
+
   /// Shown as a text in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60587,6 +60768,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repetitions (empty = until the end date)'**
   String get scheduleTimesLabel;
+
+  /// #5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}, or empty to repeat until the end date.'**
+  String scheduleTimesProblem(int max);
 
   /// Shown as the label of a field in expense schedule sheet (money).
   ///
@@ -60846,11 +61033,23 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 booking created} other{{count} bookings created}}'**
   String seriesBookedCount(int count);
 
+  /// #5232 booking sheet: how a repeat uses the monthly allowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Each date counts against the allowance of its own month.'**
+  String get seriesPreviewAllowanceBasis;
+
   /// Shown as the text in series preview dialog (reservations). Placeholders: {count} (int).
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Book the other date} other{Book the other {count} dates}}'**
   String seriesPreviewBookOthers(int count);
+
+  /// #5232 booking sheet: how many dates of the repeat would book. Placeholders: {count} (int).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No date will be booked} one{1 date will be booked} other{{count} dates will be booked}}'**
+  String seriesPreviewCount(int count);
 
   /// Series preview (#2575): heading above the dates that would fail
   ///
@@ -60858,11 +61057,29 @@ abstract class AppLocalizations {
   /// **'These dates cannot be booked:'**
   String get seriesPreviewFailing;
 
+  /// #5232 booking sheet: while the repeat's dates are being checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking which dates can be booked…'**
+  String get seriesPreviewLoading;
+
+  /// #5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}'**
+  String seriesPreviewMonthAllowance(String month, int count);
+
   /// Shown as the text in series preview dialog (reservations).
   ///
   /// In en, this message translates to:
   /// **'None of these dates can be booked.'**
   String get seriesPreviewNone;
+
+  /// #5232 booking sheet: the repeat's dates could not be read; the submission checks them again.
+  ///
+  /// In en, this message translates to:
+  /// **'The dates could not be checked right now. They are checked again when you reserve.'**
+  String get seriesPreviewUnavailable;
 
   /// Heading above the list of conflicted series instances
   ///
@@ -61689,6 +61906,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take the place'**
   String get sessionBookingTakePlace;
+
+  /// #5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)
+  ///
+  /// In en, this message translates to:
+  /// **'Not named'**
+  String get sessionBookingTeacherNotNamed;
 
   /// #3632 the booking page
   ///
@@ -63075,6 +63298,12 @@ abstract class AppLocalizations {
   /// **'No practitioner gives this class yet: add it to a practitioner\'s services first.'**
   String get sessionTimetableNoPractitionerGives;
 
+  /// #5216 the timetable: the tooltip of the button that opens the calendar on its classes board
+  ///
+  /// In en, this message translates to:
+  /// **'Open the classes calendar'**
+  String get sessionTimetableOpenCalendar;
+
   /// #4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)
   ///
   /// In en, this message translates to:
@@ -63189,6 +63418,18 @@ abstract class AppLocalizations {
   /// **'Warn only'**
   String get settingChoiceCounterCommissioningModeWarn;
 
+  /// #5230 the counter.fiscal_obligation choice none
+  ///
+  /// In en, this message translates to:
+  /// **'No fiscal register obligation'**
+  String get settingChoiceCounterFiscalObligationNone;
+
+  /// #5230 the counter.fiscal_obligation choice register_required
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal register required'**
+  String get settingChoiceCounterFiscalObligationRegister;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -63218,6 +63459,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get settingEdit;
+
+  /// #5229 settings: the accessible name of a setting's Change button
+  ///
+  /// In en, this message translates to:
+  /// **'Change {setting}'**
+  String settingEditOf(String setting);
 
   /// #4655 settings: a setting the person may not change says which right changes it.
   ///
@@ -64268,6 +64515,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No stored version: the default applies.'**
   String get settingHistoryEmpty;
+
+  /// #5229 settings: the accessible name of a setting's History button
+  ///
+  /// In en, this message translates to:
+  /// **'History of {setting}'**
+  String settingHistoryOf(String setting);
 
   /// #3732 Platform setting apps.promises_android_fdroid: its name in the settings editor
   ///
@@ -70340,22 +70593,58 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
 
-  /// #4068 Note under the balance tile when the balance is positive (a credit).
+  /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
   /// In en, this message translates to:
-  /// **'Credit: this amount is in your favour'**
+  /// **'Your credit covers the open invoices'**
+  String get statementDeskAccountCovered;
+
+  /// #5222 Note under the across-months tile when the workspace owes the member.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount is in your favour'**
+  String get statementDeskAccountInFavour;
+
+  /// #5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}'**
+  String statementDeskAccountOwes(int count);
+
+  /// #5222 Note under the across-months tile when nothing is open either way.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is open'**
+  String get statementDeskAccountSettled;
+
+  /// #5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Across months'**
+  String get statementDeskAccountTitle;
+
+  /// #5222 Note under the across-months tile while the account has not been read: never read as settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet: this month alone says nothing about earlier invoices'**
+  String get statementDeskAccountUnknown;
+
+  /// #4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: this amount is in your favour'**
   String get statementDeskBalanceCredit;
 
-  /// #4068 Note under the balance tile when the balance is negative (owed).
+  /// #4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Owed: you owe this amount'**
+  /// **'This month: you owe this amount'**
   String get statementDeskBalanceOwed;
 
-  /// #4068 Note under the balance tile when the balance is zero.
+  /// #4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Settled: nothing is owed'**
+  /// **'This month: nothing is owed'**
   String get statementDeskBalanceSettled;
 
   /// #3627 Column header of the month's statement lines at the desk.
@@ -75595,6 +75884,18 @@ abstract class AppLocalizations {
   /// **'BIC'**
   String get suppliersBankBic;
 
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the bank details'**
+  String get suppliersBankClear;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.'**
+  String get suppliersBankClearPreview;
+
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
@@ -75606,6 +75907,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revisions'**
   String get suppliersBankHistory;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'The bank history could not be read. What you typed stays here; try again.'**
+  String get suppliersBankHistoryUnavailable;
 
   /// #2567 suppliers
   ///
@@ -75619,6 +75926,12 @@ abstract class AppLocalizations {
   /// **'IBAN'**
   String get suppliersBankIban;
 
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Type the IBAN. To remove the bank details, turn on “Remove the bank details”.'**
+  String get suppliersBankIbanNeeded;
+
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
@@ -75630,6 +75943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No bank details recorded.'**
   String get suppliersBankNone;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.'**
+  String get suppliersBankRefused;
 
   /// #2567 suppliers
   ///
@@ -80028,6 +80347,12 @@ abstract class AppLocalizations {
   /// **'a fiscal register is required'**
   String get tillDeclarationRegister;
 
+  /// #5230 the counter readiness: a declaration value this app does not read, shown as stored
+  ///
+  /// In en, this message translates to:
+  /// **'a declaration this app does not know ({value}): nothing is claimed for it'**
+  String tillDeclarationUnknown(String value);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -82337,6 +82662,12 @@ abstract class AppLocalizations {
   /// **'The registry allows it, but nothing in the app carries it yet.'**
   String get tillReadinessAdapterMissing;
 
+  /// #5229 the counter readiness: the summary when the till may not sell
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready: the till does not sell until the checks below are met.'**
+  String get tillReadinessBlocked;
+
   /// #4184 the counter readiness
   ///
   /// In en, this message translates to:
@@ -82354,6 +82685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proof: {evidence}'**
   String tillReadinessEvidence(String evidence);
+
+  /// #5229 the counter readiness: the collapsed section with each operation's legal basis and test proof
+  ///
+  /// In en, this message translates to:
+  /// **'Legal basis and proof'**
+  String get tillReadinessEvidenceTitle;
 
   /// #4371 the French till journal
   ///
@@ -82373,11 +82710,23 @@ abstract class AppLocalizations {
   /// **'Counter readiness and settings'**
   String get tillReadinessOpen;
 
+  /// #5229 the counter readiness: the summary when the till may sell
+  ///
+  /// In en, this message translates to:
+  /// **'Ready: the till may sell.'**
+  String get tillReadinessSells;
+
   /// #4184 the counter readiness
   ///
   /// In en, this message translates to:
   /// **'Counter settings'**
   String get tillReadinessSettings;
+
+  /// #5229 the counter readiness: the scope of the counter settings
+  ///
+  /// In en, this message translates to:
+  /// **'These settings apply to the whole business: every till and every site.'**
+  String get tillReadinessSettingsScope;
 
   /// #4184 the counter readiness
   ///
@@ -83995,6 +84344,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking for'**
   String get uxBookingFor;
+
+  /// #5232 booking sheet: shown while a repeat is chosen — what switching to Check in now drops.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in now books the current window only; the repeat is not kept.'**
+  String get uxBookingModeDropsRepeat;
 
   /// Shown as the text in booking sheet (reservations).
   ///

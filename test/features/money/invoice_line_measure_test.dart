@@ -2,7 +2,7 @@
 //
 // #4162 -- the invoice sheet states an issued commercial line's exact quantity
 // and unit at its entered price (1.5 h at 90.00 EUR, 0.75 kg at 12.50 EUR per 10
-// kg), never the legacy integer; a legacy line shows only its label and amount;
+// kg), never the legacy integer; a legacy line of several units shows its quantity at the unit price the PDF prints;
 // a line recorded by a newer version is shown and said to be unusable here. On
 // a phone and on a desk.
 import 'package:deskilo/core/i18n/app_format.dart';
@@ -171,7 +171,8 @@ Future<void> _expectMeasures(WidgetTester tester) async {
   expect(await measureOf(0), '1.5 h at 90.00 EUR');
   expect(await measureOf(1), '0.75 kg at 12.50 EUR per 10 kg');
   expect(await measureOf(2), contains('2.25 · Recorded by a newer version'));
-  expect(await measureOf(3), isNull, reason: 'a legacy line shows no measure');
+  // #5221 -- a legacy line of several units states its quantity and the unit price the PDF prints
+  expect(await measureOf(3), '3 at €3.00');
   expect(tester.takeException(), isNull);
 }
 

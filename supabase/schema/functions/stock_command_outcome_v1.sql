@@ -10,12 +10,13 @@ declare
   v public.purchase_requests;
 begin
   perform public.stock_ops_actor(p_workspace_id);
-  -- only the stock commands of this family, and only the caller's own request
-  select * into v from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id
-     and operation in ('stock_transfer', 'stock_transfer_load', 'stock_transfer_receive', 'stock_consumption', 'stock_loss')
-     and created_by_user = auth.uid();
-  if v.id is null then return null; end if;
+  -- only the caller's own request (another person's is refused by request_stored), and only the stock commands of
+  -- this family
+  v := public.request_stored(p_workspace_id, p_request_id);
+  if v.id is null
+     or v.operation not in ('stock_transfer', 'stock_transfer_load', 'stock_transfer_receive', 'stock_consumption', 'stock_loss') then
+    return null;
+  end if;
   -- the feature and right the command itself asks for
   if v.operation in ('stock_consumption', 'stock_loss') and not public.feature_effective(p_workspace_id, 'stockTakeOut') then
     raise exception 'taking goods out is off in this business' using errcode = 'DKG01';

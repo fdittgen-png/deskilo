@@ -15,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/expense_schedule.dart';
 import '../../domain/money_face.dart';
 import '../../providers/expense_schedule_providers.dart';
+import '../../providers/money_face_controller.dart';
 import '../widgets/account_card.dart';
 import '../widgets/bill_view.dart';
 import '../widgets/documents_face.dart';
@@ -69,6 +70,12 @@ class MoneyFaceContent {
         // #4851 — the invoice decides the month, and the cards the phone
         // shows beside the bill are shown at the desk too.
         settlement: data.settlement,
+        // #5222 -- the account across months beside the month's balance, and the way to its open invoices
+        account: data.account,
+        showAccount: true,
+        onOpenInvoices: data.member == null
+            ? null
+            : () => ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.invoices),
         cards: [
           ...data.attemptsCard,
           if (data.account case final account? when account.isNotable)

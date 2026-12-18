@@ -22,6 +22,7 @@ import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/features/money/presentation/widgets/carnets_editor.dart';
 import 'package:deskilo/features/money/presentation/widgets/member_carnet_tile.dart';
+import 'package:deskilo/features/workspace/domain/business_profile.dart' show businessKindKey;
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -197,7 +198,7 @@ void main() {
     expect(leipzig.floorPlan.seats, isNotEmpty);
     expect(leipzig.reservations.reservations, isNotEmpty);
     expect(
-      demoSettingSeed.where((s) => s.workspaceId == demoSecondSpaceId),
+      demoSettingSeed.where((s) => s.workspaceId == demoSecondSpaceId && s.key == businessKindKey),
       isEmpty,
       reason: 'Leipzig reads the default kind, coworking',
     );

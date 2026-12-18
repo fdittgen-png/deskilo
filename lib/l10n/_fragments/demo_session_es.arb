@@ -184,5 +184,6 @@
   "demoExampleConsultancyWho": "Como miembro de una consultoría",
   "demoExamplePersonal": "Sus propias reservas y facturas, en cada espacio",
   "demoExamplePersonalWho": "Como miembro de varios negocios",
-  "demoSessionResetAsk": "¿Devolver la demo a su inicio? Lo que hizo aquí se perderá."
+  "demoSessionResetAsk": "¿Devolver la demo a su inicio? Lo que hizo aquí se perderá.",
+  "demoEntryPreparing": "Abriendo la demo…"
 }

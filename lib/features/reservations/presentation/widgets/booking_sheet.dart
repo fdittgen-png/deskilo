@@ -22,10 +22,12 @@ import 'booking_sheet/booking_duration_slider.dart';
 import 'booking_sheet/booking_period_chips.dart';
 import 'booking_sheet/booking_refusal_row.dart';
 import 'booking_sheet/booking_repeat_options.dart';
+import 'booking_sheet/booking_series_consequences.dart';
 import 'booking_sheet/booking_sheet_rules.dart';
 import 'booking_sheet_parts.dart';
 
 export 'booking_sheet/booking_choice.dart';
+export 'booking_sheet/booking_series_consequences.dart' show SeriesDraft, SeriesPreviewOf;
 
 /// Bottom-sheet body for booking a seat (#206): walk-up check-in or a
 /// punctual reservation. The **period is editable right here** — a
@@ -64,7 +66,12 @@ class BookingSheet extends StatefulWidget {
     this.now,
     this.overlaps,
     this.onFieldCommitted,
+    this.previewSeries,
   });
+
+  /// #5232 — which dates a repeat would book, asked as the member edits it;
+  /// null shows no preview (the submission still names failing dates).
+  final SeriesPreviewOf? previewSeries;
 
   /// #1865 — told WHICH field a person committed ('time', 'for_whom',
   /// 'repeat', 'check_in'), never its value; the task recorder's seam.
@@ -263,6 +270,7 @@ class _BookingSheetState extends State<BookingSheet> {
             if (_offerModes)
               Text(words.uxBookingModesHelp,
                 style: Theme.of(context).textTheme.bodySmall),
+            _dropsRepeatNotice(words),
 
             _summary(l10n),
             if (widget.seatId != null)
@@ -297,6 +305,7 @@ class _BookingSheetState extends State<BookingSheet> {
               BookingRepeatOptions(repeat: (pattern: _pattern, until: _until), first: widget.start,
                   // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
                   maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
+            _seriesPreview(),
             if (_liveWindow && !_offerModes) _checkInSwitch(l10n), // #3284 one "present"
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
             if (widget.allowBlocking)
@@ -304,6 +313,22 @@ class _BookingSheetState extends State<BookingSheet> {
                 BookingChoice(_start, _end, null, null, null, block: true))),
       ],
     );
+  }
+
+  /// #5232 — while a repeat is chosen, what switching to the walk-up drops.
+  Widget _dropsRepeatNotice(AppLocalizations words) => _offerModes && !_walkUp && _pattern != null
+      ? Text(words.uxBookingModeDropsRepeat, key: const ValueKey('booking-mode-drops-repeat'),
+          style: Theme.of(context).textTheme.bodySmall)
+      : const SizedBox.shrink();
+
+  /// #5232 — what the chosen repeat commits to, before the Reserve button.
+  Widget _seriesPreview() {
+    final pattern = _pattern;
+    final preview = widget.previewSeries;
+    if (!_showRepeat || pattern == null || preview == null) return const SizedBox.shrink();
+    return BookingSeriesConsequences(preview: preview, dateOf: WorkspaceTime.dateOf,
+        draft: (start: _start, end: _end, pattern: pattern, until: _until),
+        allowanceMemberId: _hasProviderScope(context) ? _forMemberId : null);
   }
 
   void _slideEnd(DateTime end) {
