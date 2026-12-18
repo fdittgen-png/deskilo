@@ -78,14 +78,33 @@ enum SaveFailure {
   /// file; nothing half-written remains there.
   chosenFolderRefused,
 
+  /// A save over a file the person chose to replace failed part-way, and
+  /// that file could not be written back: its earlier content is kept in
+  /// the app's own folder, at [SaveFailed.recoveryPath].
+  replacedFileNotRestored,
+
   /// The seam could not say more than "not saved".
   unknown,
 }
 
-/// The save failed; nothing was written that the app knows of.
+/// The save failed; nothing was written that the app knows of, except
+/// where [reason] says the earlier file was kept aside at [recoveryPath].
 final class SaveFailed extends SaveOutcome {
-  const SaveFailed([this.reason = SaveFailure.unknown]);
+  const SaveFailed([this.reason = SaveFailure.unknown])
+    : recoveryPath = null,
+      assert(
+        reason != SaveFailure.replacedFileNotRestored,
+        'the earlier file is kept somewhere: SaveFailed.earlierFileKept',
+      );
+
+  /// [SaveFailure.replacedFileNotRestored], with the place of the copy.
+  const SaveFailed.earlierFileKept(String this.recoveryPath)
+    : reason = SaveFailure.replacedFileNotRestored;
+
   final SaveFailure reason;
+
+  /// Where the earlier content of the replaced file is kept.
+  final String? recoveryPath;
 }
 
 /// A local save with a typed answer.

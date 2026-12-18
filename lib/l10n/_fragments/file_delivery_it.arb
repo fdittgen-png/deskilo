@@ -83,5 +83,26 @@
   "fileSaveFailureChosenFolder": "la cartella scelta non ha accettato il file",
   "@fileSaveFailureChosenFolder": {
     "description": "Reason phrase for fileSaveFailedBecause: the place chosen in the desktop save dialog refused the file"
+  },
+  "fileSaveFailedEarlierKept": "Impossibile salvare il file, e il file che doveva sostituire non è stato ripristinato. Il suo contenuto precedente è conservato in {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "fileReadRefusedTooLarge": "Il file è più grande di quanto questo punto accetti. Non è stato modificato nulla.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "Impossibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato modificato nulla. Scegli di nuovo il file; se succede ancora, salvalo su questo dispositivo e sceglilo da lì.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
+  "fileReadRefusedNotText": "Il file non è un testo che questa app sa leggere (non è in UTF-8). Non è stato modificato nulla.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
   }
 }

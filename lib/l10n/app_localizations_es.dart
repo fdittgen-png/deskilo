@@ -6375,6 +6375,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'install.json y las imágenes que nombra, tal como las empaqueta la compilación del firmware.';
 
   @override
+  String boardInstallRefusedDuplicateName(String file) {
+    return 'Dos de los archivos elegidos se llaman $file. No se ha escrito nada: elija cada archivo del paquete una sola vez.';
+  }
+
+  @override
   String get boardInstallRefusedImageChanged =>
       'Una imagen no es lo que dice el paquete. No se ha escrito nada: vuelva a obtener el paquete.';
 
@@ -16530,8 +16535,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fileOpenSaved => 'Abrir';
 
   @override
+  String get fileReadRefusedNotText =>
+      'El archivo no es un texto que esta aplicación pueda leer (no está en UTF-8). No se ha cambiado nada.';
+
+  @override
+  String get fileReadRefusedTooLarge =>
+      'El archivo es más grande de lo que admite este lugar. No se ha cambiado nada.';
+
+  @override
+  String get fileReadRefusedUnreadable =>
+      'No se pudo abrir el archivo: este navegador o dispositivo no lo entregó. No se ha cambiado nada. Vuelva a elegir el archivo; si vuelve a ocurrir, guárdelo en este dispositivo y elíjalo desde allí.';
+
+  @override
   String fileSaveFailedBecause(String reason) {
     return 'No se pudo guardar el archivo: $reason.';
+  }
+
+  @override
+  String fileSaveFailedEarlierKept(String path) {
+    return 'No se pudo guardar el archivo, y el archivo que debía sustituir no se pudo restaurar. Su contenido anterior se conserva en $path.';
   }
 
   @override

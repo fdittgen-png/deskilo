@@ -40,5 +40,14 @@
   "boardInstallNoAnswer": "Le terminal n'a pas répondu. Vérifiez le câble ; sur certains terminaux, maintenez BOOT en le branchant.",
   "boardInstallBoardRefused": "Le terminal a refusé une étape de l'installation. Débranchez-le, rebranchez-le et réessayez.",
   "boardInstallVerifyFailed": "Ce qui a été écrit ne s'est pas relu à l'identique : le terminal n'a pas été redémarré dessus. Réessayez.",
-  "boardInstallFailed": "L'installation s'est arrêtée. Vérifiez le câble, fermez toute autre application qui utilise ce port et réessayez."
+  "boardInstallFailed": "L'installation s'est arrêtée. Vérifiez le câble, fermez toute autre application qui utilise ce port et réessayez.",
+  "boardInstallRefusedDuplicateName": "Deux des fichiers choisis s'appellent {file}. Rien n'a été écrit : choisissez chaque fichier du paquet une seule fois.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

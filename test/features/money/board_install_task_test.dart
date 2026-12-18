@@ -15,6 +15,7 @@ import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
 import 'package:deskilo/features/money/presentation/widgets/board_install_task.dart';
 import 'package:deskilo/features/money/providers/board_install_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,7 +82,11 @@ Future<_Installer> _pump(
     overrides: [
       boardInstallTargetProvider.overrideWithValue(target),
       boardInstallerProvider.overrideWithValue(installer.call),
-      boardPackagePickerProvider.overrideWithValue(() async => picked ?? _package()),
+      boardPackagePickerProvider.overrideWithValue(
+        () async => [
+          for (final MapEntry(:key, :value) in (picked ?? _package()).entries) XFile.fromData(value, name: key),
+        ],
+      ),
     ],
   );
   return installer;

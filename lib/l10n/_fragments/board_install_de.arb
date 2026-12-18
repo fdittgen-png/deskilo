@@ -40,5 +40,14 @@
   "boardInstallNoAnswer": "Das Terminal hat nicht geantwortet. Prüfen Sie das Kabel; bei manchen Terminals BOOT beim Einstecken gedrückt halten.",
   "boardInstallBoardRefused": "Das Terminal hat einen Schritt abgelehnt. Ziehen Sie es ab, stecken Sie es wieder ein und versuchen Sie es erneut.",
   "boardInstallVerifyFailed": "Das Geschriebene ließ sich nicht gleich zurücklesen, daher wurde das Terminal nicht damit neu gestartet. Versuchen Sie es erneut.",
-  "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut."
+  "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut.",
+  "boardInstallRefusedDuplicateName": "Zwei der gewählten Dateien heißen {file}. Nichts wurde geschrieben: Wählen Sie jede Datei des Pakets nur einmal.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }
