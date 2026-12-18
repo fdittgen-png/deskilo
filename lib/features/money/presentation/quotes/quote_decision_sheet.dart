@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_quote.dart';
@@ -163,18 +164,11 @@ List<Widget> _fields(
       },
     ),
     const FormGap(),
-    DropdownButtonFormField<String>(
+    AppDropdownField<String>(
       key: const ValueKey('quote-decision-source'),
-      isExpanded: true,
-      initialValue: state.source,
-      decoration: InputDecoration(labelText: l10n.quoteFieldSource),
-      items: [
-        for (final s in _decisionSources)
-          DropdownMenuItem(
-            value: s,
-            child: Text(quoteSourceLabel(l10n, s), overflow: TextOverflow.ellipsis),
-          ),
-      ],
+      label: l10n.quoteFieldSource,
+      value: state.source,
+      items: [for (final s in _decisionSources) (s, quoteSourceLabel(l10n, s))],
       onChanged: (v) {
         state.source = v ?? state.source;
         refresh();

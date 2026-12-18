@@ -26,6 +26,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../application/recorder_controller.dart';
 import '../../domain/stored_recording.dart';
 import '../../providers/recorder_providers.dart';
@@ -128,9 +129,10 @@ class _TaskRecorderScreenState extends ConsumerState<TaskRecorderScreen> {
         state == RecorderState.recording || state == RecorderState.paused;
     return Scaffold(
       appBar: pageBar(context, title: l10n.taskRecorderTitle),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
-        children: [
+      // #4795 -- the recording in hand above, the person's recordings a section of the page.
+      body: SectionedPage(
+        id: 'task-recorder',
+        header: [
           if (live)
             _LiveControls(
               paused: state == RecorderState.paused,
@@ -155,12 +157,13 @@ class _TaskRecorderScreenState extends ConsumerState<TaskRecorderScreen> {
               onCaptureValues: (v) => setState(() => _captureValues = v),
               onStart: _start,
             ),
-          const SizedBox(height: AppSpacing.xl),
-          Text(
-            l10n.taskRecorderMyRecordings,
-            style: Theme.of(context).textTheme.titleMedium,
+        ],
+        sections: [
+          PageSection(
+            id: 'recordings',
+            title: l10n.taskRecorderMyRecordings,
+            children: const [_RecordingsList()],
           ),
-          const _RecordingsList(),
         ],
       ),
     );

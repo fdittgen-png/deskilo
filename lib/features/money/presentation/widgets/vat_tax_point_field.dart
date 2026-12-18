@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../vat_tax_point_labels.dart';
 
@@ -31,26 +32,13 @@ class VatTaxPointField extends ConsumerWidget {
     final reference = watchWorkspaceTaxReference(ref);
     if (reference == null) return const SizedBox.shrink();
     final policy = vatTaxPointPolicy(country, reference: reference);
-    return DropdownButtonFormField<VatTaxPointOption>(
+    return AppDropdownField<VatTaxPointOption>(
       key: const ValueKey('legal-identity-exigibility'),
-      initialValue: policy.effective(value),
-      isExpanded: true,
-      items: [
-        for (final option in policy.options)
-          DropdownMenuItem(
-            value: option,
-            child: Text(
-              vatTaxPointOptionLabel(l10n, policy, option),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-      ],
+      label: vatWords(l10n).vatExigibilityTitle,
+      helper: vatWords(l10n).vatExigibilitySubtitle,
+      value: policy.effective(value),
+      items: [for (final option in policy.options) (option, vatTaxPointOptionLabel(l10n, policy, option))],
       onChanged: (v) => onChanged(v ?? value),
-      decoration: InputDecoration(
-        labelText: vatWords(l10n).vatExigibilityTitle,
-        helperMaxLines: 6,
-        helperText: vatWords(l10n).vatExigibilitySubtitle,
-      ),
     );
   }
 }

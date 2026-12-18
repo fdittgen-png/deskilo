@@ -14,17 +14,21 @@ import '../../domain/seat_state_logic.dart';
 import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
 import '../widgets/message_reserver.dart';
+import 'free_stretch_offer.dart';
 import 'seat_action_scope.dart';
 import 'seat_tap_features.dart';
 
 /// [state] says whether the seat reads occupied or reserved; the hub's live
 /// mode and the staff's powers decide whether a check-in for them is offered.
+/// #5231 — [reserveFree] is the free part of the browsed window, offered
+/// beside the holder's line.
 Future<void> openOthersBooking(
   SeatActionScope scope,
   Seat seat,
   Reservation other,
-  SeatState state,
-) async {
+  SeatState state, {
+  FreeStretchOffer? reserveFree,
+}) async {
   final SeatActionScope(:context, :ref, :granularity, :isLive) = scope;
   final canCheckInForOthers = scope.actsForOthers;
   final l10n = context.l10n;
@@ -84,16 +88,29 @@ Future<void> openOthersBooking(
   final infoLine = '$template · ${l10n.planUntil(until)}';
   // #622 — a REGULAR member can message the holder instead of
   // reading a dead-end snack; the flag off keeps the plain line.
-  if (canMessageReserver(ref, other)) {
-    await showBlockedSpaceSheet(
+  // #5231 — and reserve the part of the window that is still free.
+  final offerMessage = canMessageReserver(ref, other);
+  if (offerMessage || reserveFree != null) {
+    final format = ref.read(appFormatProvider);
+    final reserve = await showBlockedSpaceSheet(
       context,
       ref,
-      title: seat.name,
-      infoLine: infoLine,
-      blocking: other,
-      name: name,
-      spaceName: seat.name,
+      (
+        title: seat.name,
+        infoLine: infoLine,
+        blocking: other,
+        name: name,
+        spaceName: seat.name,
+      ),
+      offerMessage: offerMessage,
+      freeLabel: reserveFree == null
+          ? null
+          : l10n.planReserveFreeStretch(
+              format.time(reserveFree.window.start),
+              format.time(reserveFree.window.end),
+            ),
     );
+    if (reserve && context.mounted) await reserveFree?.reserve();
     return;
   }
   AppSnack.info(context, infoLine, replace: true);

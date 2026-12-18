@@ -18,6 +18,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -69,11 +70,10 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
           title: l10n.bookChartPageTitle,
           actions: [
             if (all.length > 1 && site != null)
-              DropdownButton<String>(
+              AppCompactDropdown<String>(
                 key: const ValueKey('book-chart-site'),
                 value: site.id,
-                underline: const SizedBox.shrink(),
-                items: [for (final s in all) DropdownMenuItem(value: s.id, child: Text(s.name))],
+                items: [for (final s in all) (s.id, s.name)],
                 onChanged: (id) => setState(() => _siteId = id),
               ),
             // the bar's action is always there; it waits for the chart and a site

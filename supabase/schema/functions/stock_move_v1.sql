@@ -9,7 +9,7 @@ AS $function$
 declare
   v_me uuid;
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_at timestamptz := coalesce(p_occurred_at, now());
   v_links jsonb := coalesce(p_links, '{}'::jsonb);
   v_out jsonb;
@@ -51,21 +51,13 @@ begin
     raise exception 'a link names a record of another business or none' using errcode = 'DKG07';
   end if;
   v_digest := md5(p_reason || '|' || coalesce(p_occurred_at::text, '') || '|' || p_lines::text || '|' || v_links::text);
-  v_done := null;
-  perform pg_advisory_xact_lock(hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'stock_move' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result;
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_move', v_digest);
+  if v_done is not null then
+    return v_done;
   end if;
   v_out := public.stock_apply_lines(p_workspace_id, v_me, p_request_id, p_lines, p_reason, v_at, v_links, 'generic');
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'stock_move', v_digest,
-          jsonb_build_object('request_id', p_request_id, 'movements', v_out))
-  returning result into v_out;
+  v_out := public.request_finish(p_workspace_id, p_request_id, 'stock_move', v_digest,
+                                 jsonb_build_object('request_id', p_request_id, 'movements', v_out));
   return v_out;
 end;
 $function$

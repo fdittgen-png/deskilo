@@ -10,11 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
-
-/// As many lines as a helper sentence takes in the longest language.
-const int _helperLines = 6;
 
 class PurchaseBillOrderField extends ConsumerWidget {
   const PurchaseBillOrderField({
@@ -54,24 +52,13 @@ class PurchaseBillOrderField extends ConsumerWidget {
           o,
     ];
     if (orders.isEmpty) return const SizedBox.shrink();
-    return DropdownButtonFormField<String?>(
+    return AppDropdownField<String?>(
       key: const ValueKey('purchase-order-link'),
-      initialValue: orders.any((o) => o.id == orderId) ? orderId : null,
-      isExpanded: true,
-      decoration: InputDecoration(
-        labelText: l10n.purchaseBillOrder,
-        helperText: l10n.purchaseBillOrderHint,
-        // #3782 — a helper line wraps; it is never cut.
-        helperMaxLines: _helperLines,
-      ),
-      items: [
-        DropdownMenuItem<String?>(child: Text(l10n.purchaseBillNoOrder)),
-        for (final o in orders)
-          DropdownMenuItem<String?>(
-            value: o.id,
-            child: Text('${o.reference} · ${o.supplierName}'),
-          ),
-      ],
+      label: l10n.purchaseBillOrder,
+      // #3782 — a helper line wraps; it is never cut.
+      helper: l10n.purchaseBillOrderHint,
+      value: orders.any((o) => o.id == orderId) ? orderId : null,
+      items: [(null, l10n.purchaseBillNoOrder), for (final o in orders) (o.id, '${o.reference} · ${o.supplierName}')],
       onChanged: (id) => onChanged(orders.where((o) => o.id == id).firstOrNull),
     );
   }

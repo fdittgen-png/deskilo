@@ -21,6 +21,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/member.dart';
@@ -254,12 +255,14 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       children: [
         Text(l10n.repartitionRuleHint),
         const SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<RepartitionMethod>(
+        AppCompactDropdown<RepartitionMethod>(
           key: const ValueKey('wizard-method'),
-          initialValue: rule.method,
+          expanded: true,
+          semanticLabel: l10n.repartitionRuleHint,
+          value: rule.method,
           items: [
             for (final m in const [RepartitionMethod.subscription, RepartitionMethod.equal, RepartitionMethod.custom])
-              DropdownMenuItem(value: m, child: Text(m.name)),
+              (m, m.name),
           ],
           onChanged: (m) => setState(() => _rule = rule.copyWith(method: m)),
         ),

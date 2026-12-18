@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "failureCauseUnknown": "{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.",
+  "@failureCauseUnknown": {
+    "description": "#5136 A failure whose cause the app cannot tell. The placeholder what is the whole sentence of what happened, with its full stop; url is the address where a problem is reported and email the address of the author: neither is translated.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  }
+}

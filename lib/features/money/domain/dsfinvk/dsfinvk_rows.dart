@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4370 -- the records of a period as DSFinV-K rows, before they are written in a version's columns. Each record is
+// filed under its till's close of its business day (Kassenabschluss): the till's client at the TSE names the till
+// (Z_KASSE_ID, else the till's id), the day close its number and time; a record of a day not closed is filed under
+// close 0 and counted apart. A sale and a correction are receipts (Beleg) of turnover (Umsatz), a correction's
+// amounts negative and citing the original; a payment of an invoice is a receipt settling a receivable
+// (Forderungsaufloesung) without a VAT split (key 5, not taxable); cash paid in or out and a refund are transfers
+// (AVTransfer), in positive and out negative. The TSE values are taken as the TSE returned them.
+import '../counter_receipt_tse.dart';
+import 'dsfinvk_period.dart';
+
+/// The DSFinV-K VAT key of a frozen percent: 1 standard (19), 2 reduced (7), 3 and 4 the flat rates (10.7, 5.5),
+/// 6 exempt (0); 5, not taxable, is a payment's or a transfer's.
+int _vatKey(String percent) => switch (num.tryParse(percent)) {
+  19 => 1,
+  7 => 2,
+  10.7 => 3,
+  5.5 => 4,
+  0 => 6,
+  _ => 7, // a rate the keys do not name: "not determinable"
+};
+
+/// The rate of a VAT key, as written in the master data.
+const Map<int, ({String rate, String name})> dsfinvkVatKeys = {
+  1: (rate: '19.00', name: 'Regelsteuersatz'),
+  2: (rate: '7.00', name: 'Ermäßigter Steuersatz'),
+  3: (rate: '10.70', name: 'Durchschnittsatz (§ 24 Abs. 1 Nr. 3 UStG)'),
+  4: (rate: '5.50', name: 'Durchschnittsatz (§ 24 Abs. 1 Nr. 1 UStG)'),
+  5: (rate: '0.00', name: 'Nicht Steuerbar'),
+  6: (rate: '0.00', name: 'Umsatzsteuerfrei'),
+  7: (rate: '0.00', name: 'UmsatzsteuerNichtErmittelbar'),
+};
+
+/// One line of a receipt or transfer.
+typedef DsfinvkPos = ({int no, String text, String type, String quantity, String unit, int vatKey, int grossMinor, int netMinor, int taxMinor});
+
+/// A payment of a receipt or transfer: `Bar` or `Unbar`.
+typedef DsfinvkPay = ({String type, int amountMinor});
+
+/// A receipt or a transfer as a DSFinV-K row: under which close of which till, with its lines, payments and TSE.
+class DsfinvkBon {
+  const DsfinvkBon({
+    required this.till,
+    required this.closeNo,
+    required this.closeAt,
+    required this.day,
+    required this.id,
+    required this.number,
+    required this.type,
+    required this.start,
+    required this.end,
+    required this.grossMinor,
+    required this.lines,
+    required this.payments,
+    required this.recordedAt,
+    this.reference,
+    this.tse,
+    this.tseId,
+  });
+
+  /// Z_KASSE_ID.
+  final String till;
+
+  /// The close's number (0 when the day is not closed) and when it was made (null then).
+  final String closeNo;
+  final DateTime? closeAt;
+
+  /// The business day it was recorded on: what picks its version (#4934).
+  final DateTime day;
+  final String id;
+  final String number;
+
+  /// `Beleg` or `AVTransfer`.
+  final String type;
+  final DateTime start;
+  final DateTime end;
+  final int grossMinor;
+  final List<DsfinvkPos> lines;
+  final List<DsfinvkPay> payments;
+  final DateTime recordedAt;
+
+  /// A correction's original (its number), or a payment's invoice: `(type, name)`.
+  final ({String type, String name})? reference;
+  final CounterReceiptTse? tse;
+
+  /// The TSE's place in the period's list (Stamm_TSE), from 1; null without a signature.
+  final int? tseId;
+}
+
+/// The business day of an instant, on the business's clock [wall].
+DateTime _day(DateTime instant, DateTime Function(DateTime) wall) {
+  final w = wall(instant);
+  return DateTime.utc(w.year, w.month, w.day);
+}
+
+DateTime? _tseTime(String iso) => iso.isEmpty ? null : DateTime.tryParse(iso)?.toUtc();
+
+/// What files a record: the business's clock, the closes by day, the till's client and the TSEs by serial.
+class _Filing {
+  _Filing(this.p, this.wall)
+    : _clientOf = {for (final c in p.clients) c.tillId: c.client},
+      _closes = {for (final c in p.closes) c.businessDate: c},
+      _serials = [for (final u in p.units) u.serial];
+
+  final DsfinvkPeriod p;
+  final DateTime Function(DateTime) wall;
+  final Map<String, String> _clientOf;
+  final Map<DateTime, DsfinvkClose> _closes;
+  final List<String> _serials;
+
+  int? _tseId(CounterReceiptTse? tse) => tse == null || tse.tssSerial.isEmpty ? null : _serials.indexOf(tse.tssSerial) + 1;
+
+  /// [head] filed under its till's close of its day.
+  DsfinvkBon file(({String tillId, DateTime at, String id, String number, String type, int grossMinor, CounterReceiptTse? tse}) head,
+      List<DsfinvkPos> lines, List<DsfinvkPay> payments, {({String type, String name})? reference}) {
+    final day = _day(head.at, wall);
+    final close = _closes[day];
+    final tse = head.tse;
+    return DsfinvkBon(
+      till: _clientOf[head.tillId] ?? (head.tillId.isEmpty ? '-' : head.tillId),
+      closeNo: close == null ? '0' : close.number.replaceAll(RegExp('[^0-9]'), '').replaceFirst(RegExp('^0+(?=.)'), ''),
+      closeAt: close?.closedAt,
+      day: day,
+      id: head.id,
+      number: head.number,
+      type: head.type,
+      start: _tseTime(tse?.timeStart ?? '') ?? head.at,
+      end: _tseTime(tse?.timeEnd ?? '') ?? head.at,
+      grossMinor: head.grossMinor,
+      lines: lines,
+      payments: payments,
+      recordedAt: head.at,
+      reference: reference,
+      tse: tse,
+      tseId: _tseId(tse),
+    );
+  }
+
+  /// A sale or a correction (negative), or a payment of an invoice (a receivable settled, not taxable).
+  DsfinvkBon receipt(DsfinvkReceipt r) {
+    if (r.kind == 'payment') {
+      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: r.totalMinor, tse: r.tse),
+          [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: '1', unit: '', vatKey: 5,
+            grossMinor: r.totalMinor, netMinor: r.totalMinor, taxMinor: 0)],
+          _payments(r.tenders, 1),
+          reference: r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
+    }
+    final sign = r.kind == 'correction' ? -1 : 1;
+    return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse),
+        [
+          for (final (i, l) in r.lines.indexed)
+            (no: i + 1, text: l.label, type: 'Umsatz', quantity: l.quantity, unit: l.unit, vatKey: _vatKey(l.vatPercent),
+             grossMinor: sign * l.grossMinor, netMinor: sign * l.netMinor, taxMinor: sign * l.taxMinor),
+        ],
+        _payments(r.tenders, sign),
+        reference: r.corrects.isEmpty ? null : (type: 'Transaktion', name: r.corrects));
+  }
+
+  /// Cash paid in (positive), paid out or refunded (negative): a transfer, not taxable.
+  DsfinvkBon movement(DsfinvkMovement m) {
+    final signed = m.kind == 'paid_in' ? m.amountMinor : -m.amountMinor;
+    return file((tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse),
+        [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: '1', unit: '', vatKey: 5,
+          grossMinor: signed, netMinor: signed, taxMinor: 0)],
+        [(type: m.tender == 'cash' ? 'Bar' : 'Unbar', amountMinor: signed)]);
+  }
+}
+
+/// The rows of [p], in the order they were recorded; [wall] reads an instant on the business's clock.
+List<DsfinvkBon> dsfinvkBons(DsfinvkPeriod p, DateTime Function(DateTime) wall) {
+  final filing = _Filing(p, wall);
+  return [for (final r in p.receipts) filing.receipt(r), for (final m in p.movements) filing.movement(m)]
+    ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt) != 0 ? a.recordedAt.compareTo(b.recordedAt) : a.id.compareTo(b.id));
+}
+
+List<DsfinvkPay> _payments(List<DsfinvkTender> tenders, int sign) {
+  final bar = tenders.where((t) => t.kind == 'cash').fold(0, (s, t) => s + t.amountMinor);
+  final unbar = tenders.where((t) => t.kind != 'cash').fold(0, (s, t) => s + t.amountMinor);
+  return [
+    if (bar != 0) (type: 'Bar', amountMinor: sign * bar),
+    if (unbar != 0) (type: 'Unbar', amountMinor: sign * unbar),
+  ];
+}

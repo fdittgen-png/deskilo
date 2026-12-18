@@ -3647,9 +3647,25 @@
   "@bankCsvValueDate": {
     "description": "#2380 CSV sheet: the value date column."
   },
+  "bankFileSaid": "{file}: {message}",
+  "@bankFileSaid": {
+    "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "bankFileTypeLabel": "Bank statement",
   "@bankFileTypeLabel": {
     "description": "#2380 File picker: the kind of file asked for."
+  },
+  "bankFileUnreadable": "The file could not be opened: this browser or device did not hand it over. Nothing was imported. Choose the file again; if it happens again, save it on this device and choose it from there.",
+  "@bankFileUnreadable": {
+    "description": "#5136 Refusal: the picked or dropped bank file could not be read by the app at all (the browser or the device refused). Says what happened and what to do."
   },
   "bankFormatCamt052": "ISO 20022 account report (camt.052)",
   "@bankFormatCamt052": {
@@ -3707,13 +3723,17 @@
   "@bankImportAction": {
     "description": "#2380 Bank statements: import a file."
   },
-  "bankImportFailed": "The statement could not be imported. Nothing was added.",
+  "bankImportFailed": "The file was read, but saving the statement failed. Nothing was added. Import the same file again: no movement is imported twice.",
   "@bankImportFailed": {
     "description": "#2380 Snack: the server refused or could not be reached."
   },
   "bankImportNeedsAccount": "Add the bank account first, under Settings › Master data › Bank accounts.",
   "@bankImportNeedsAccount": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
+  },
+  "bankImportReadFailed": "The file was read, but the bank accounts and open invoices of the business could not be loaded to compare it with. Nothing was imported. Check the connection, then import the file again.",
+  "@bankImportReadFailed": {
+    "description": "#5136 Failure: the bank file was read, but the accounts and open invoices its preview compares it with could not be loaded. Says what to do."
   },
   "bankImportRepeated": "This file was already imported. Nothing was added.",
   "@bankImportRepeated": {
@@ -3731,6 +3751,15 @@
       },
       "review": {
         "type": "int"
+      }
+    }
+  },
+  "bankImportedOriginalLost": "{imported} The file itself could not be kept. Import the same file again to keep it.",
+  "@bankImportedOriginalLost": {
+    "description": "#5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.",
+    "placeholders": {
+      "imported": {
+        "type": "String"
       }
     }
   },
@@ -3845,6 +3874,10 @@
       }
     }
   },
+  "bankNoticeMap": "Map its movements",
+  "@bankNoticeMap": {
+    "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
+  },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."
@@ -3852,6 +3885,34 @@
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
     "description": "#2380 Reconcile dialog title for money out."
+  },
+  "bankPageBack": "Back to the statements",
+  "@bankPageBack": {
+    "description": "#5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements."
+  },
+  "bankPageChoose": "Import a file or choose a statement: its movements appear here to be mapped.",
+  "@bankPageChoose": {
+    "description": "#5136 Bank statements page, at the desk: shown beside the statements while none is chosen."
+  },
+  "bankPageLoadHint": "Choose the file your bank produces (OFX, QFX, camt, MT940, CODA, CFONB, QIF or CSV), or drop it on this page. You see what was read before anything is imported.",
+  "@bankPageLoadHint": {
+    "description": "#5136 Bank statements page: what the first step takes and that nothing is imported before the preview is confirmed. The format names are not translated."
+  },
+  "bankPageLoadTitle": "1 · Load the file",
+  "@bankPageLoadTitle": {
+    "description": "#5136 Bank statements page: heading of the first step, where a file is chosen or dropped. Keep the number and the middle dot."
+  },
+  "bankPageMapHint": "Money in settles an invoice. Money out is reconciled with a payment recorded as made. Nothing is written until you confirm.",
+  "@bankPageMapHint": {
+    "description": "#5136 Bank statements page: what a movement can be mapped to, and that a person confirms each one."
+  },
+  "bankPageMapTitle": "2 · Map the movements",
+  "@bankPageMapTitle": {
+    "description": "#5136 Bank statements page: heading of the second step, where each movement of a statement is mapped to what it settles. Keep the number and the middle dot."
+  },
+  "bankPageStatements": "Imported statements",
+  "@bankPageStatements": {
+    "description": "#5136 Bank statements page: heading of the list of the statements imported so far."
   },
   "bankPreviewAccount": "Bank account",
   "@bankPreviewAccount": {
@@ -4093,6 +4154,10 @@
   "bankRefusedMissingAccount": "The file names no account. Nothing was imported.",
   "@bankRefusedMissingAccount": {
     "description": "#2380 Refusal: the file names no account."
+  },
+  "bankRefusedSeveralAccounts": "The file holds several accounts. Export one file per account at the bank. Nothing was imported.",
+  "@bankRefusedSeveralAccounts": {
+    "description": "#5136 Refusal: the bank file holds the statements of more than one account; names the next step, an export per account."
   },
   "bankRefusedTooLarge": "The file is larger than this server imports. Nothing was imported.",
   "@bankRefusedTooLarge": {
@@ -15072,6 +15137,133 @@
       }
     }
   },
+  "dsfinvkAttach": "Attach the TSE provider's export",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Attached unchanged: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Close every till first: a till session of this period is still open.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkExported": "Exported in DSFinV-K {versions}: {files} files, fingerprint {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkFrom": "From",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkIntro": "The till data of a period in the tax authority's format, each record in the DSFinV-K version of the day it was recorded. Submitting it is yours to do.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkNotExported": "The export was not made.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Choose a period of at most a year that does not end before it starts.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegCertification": "TSE certification: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Copy",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  },
+  "dsfinvkRegInUse": "today, still in use",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegTill": "Till {name}: in use from {start} until {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): in use from {start} until {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegistration": "Registration sheet",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "What the business reports to the tax office for each till and each TSE (§ 146a(4) AO). Report it yourself through ELSTER: there is no file to submit, so copy this summary.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRepeated": "The same bytes as an earlier export of this period.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkTitle": "Till data for the tax office (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkTo": "To",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{One record of a day without a day close.} other{{count} records of days without a day close.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dunningAutomatic": "Automatic reminders",
   "@dunningAutomatic": {
     "description": "Shown as a title in dunning rules dialog (money)."
@@ -19021,6 +19213,21 @@
   "@failedPartNotShown": {
     "description": "#4416 Shown in a release build where a part of a screen failed to build, instead of the framework's grey box. The failure is in the trace."
   },
+  "failureCauseUnknown": "{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.",
+  "@failureCauseUnknown": {
+    "description": "#5136 A failure whose cause the app cannot tell. The placeholder what is the whole sentence of what happened, with its full stop; url is the address where a problem is reported and email the address of the author: neither is translated.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "favoriteKeptOnDeviceRefused": "Kept on this device only: your account cannot save this place.",
   "@favoriteKeptOnDeviceRefused": {
     "description": "Shown as a text in personal space card (me)."
@@ -22304,7 +22511,7 @@
   "@gettingStartedNotNow": {
     "description": "#1654 getting started card: gettingStartedNotNow"
   },
-  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.",
+  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.",
   "@gettingStartedReadyToBook": {
     "description": "#1654 getting started card: gettingStartedReadyToBook"
   },
@@ -31999,6 +32206,14 @@
   "@linkedAccountsLinked": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedAccountsSectionAvailable": "Link another sign-in",
+  "@linkedAccountsSectionAvailable": {
+    "description": "The name of the linked accounts page's section offering the providers not linked yet (auth)."
+  },
+  "linkedAccountsSectionLinked": "Linked sign-ins",
+  "@linkedAccountsSectionLinked": {
+    "description": "The name of the linked accounts page's section listing the sign-ins already linked (auth)."
+  },
   "linkedAccountsTitle": "Linked accounts",
   "@linkedAccountsTitle": {
     "description": "Shown as the title in linked accounts screen (auth), and 1 other place."
@@ -40417,6 +40632,18 @@
   "@planEndBeforeStart": {
     "description": "Snackbar when the picked browse-window end is not after its start (#184)"
   },
+  "planFreeStretch": "Free {from}–{to}",
+  "@planFreeStretch": {
+    "description": "#5231 Reserve list: the part of the browsed window a partly taken seat still has free, after who holds it. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "planFromLabel": "From",
   "@planFromLabel": {
     "description": "Tooltip of the browse-window start time chip in the plan header (#184)"
@@ -40543,6 +40770,18 @@
   "planReserveButton": "Reserve",
   "@planReserveButton": {
     "description": "Confirm button when booking a future slot from the scroller"
+  },
+  "planReserveFreeStretch": "Reserve the free time, {from}–{to}",
+  "@planReserveFreeStretch": {
+    "description": "#5231 sheet on a seat another member holds for part of the window: opens the booking sheet for the free part. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "planReservedBy": "Reserved by {name}",
   "@planReservedBy": {
@@ -42361,6 +42600,14 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Your workspaces",
+  "@profilesSectionMine": {
+    "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
+  },
+  "profilesSectionPlatform": "Platform",
+  "@profilesSectionPlatform": {
+    "description": "The name of the profiles page's section with the platform owner's tools and every workspace (#4795)."
+  },
   "profilesSiteLine": "Site: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -43414,6 +43661,10 @@
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderQuantityDecimals": "At most six decimals",
+  "@purchaseOrderQuantityDecimals": {
+    "description": "#4973 purchase order form: the error under a line's quantity typed with more than six decimals"
   },
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "@purchaseOrderQuantityInUnit": {
@@ -45818,6 +46069,24 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Line {line}: a quantity has at most six decimals.",
+  "@refusalQuantityDecimals": {
+    "description": "#4973 refusal: a delivery or an order line names a quantity with more than six decimals",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceiptLineTwice": "Line {line} is named twice in this delivery: enter it once.",
+  "@refusalReceiptLineTwice": {
+    "description": "#4973 refusal: one delivery names the same order line twice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "refusalReceiptQuantities": "Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.",
   "@refusalReceiptQuantities": {
     "description": "#4968 purchase controls",
@@ -45835,6 +46104,10 @@
         "type": "String"
       }
     }
+  },
+  "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
+  "@refusalRequestOfAnother": {
+    "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
   },
   "refusalRetentionHold": "This hold was not placed: its issuer, its class of record or its reason was refused.",
   "@refusalRetentionHold": {
@@ -49736,9 +50009,22 @@
       }
     }
   },
+  "seriesPreviewAllowanceBasis": "Each date counts against the allowance of its own month.",
+  "@seriesPreviewAllowanceBasis": {
+    "description": "#5232 booking sheet: how a repeat uses the monthly allowance."
+  },
   "seriesPreviewBookOthers": "{count, plural, one{Book the other date} other{Book the other {count} dates}}",
   "@seriesPreviewBookOthers": {
     "description": "Shown as the text in series preview dialog (reservations). Placeholders: {count} (int).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesPreviewCount": "{count, plural, =0{No date will be booked} one{1 date will be booked} other{{count} dates will be booked}}",
+  "@seriesPreviewCount": {
+    "description": "#5232 booking sheet: how many dates of the repeat would book. Placeholders: {count} (int).",
     "placeholders": {
       "count": {
         "type": "int"
@@ -49749,9 +50035,29 @@
   "@seriesPreviewFailing": {
     "description": "Series preview (#2575): heading above the dates that would fail"
   },
+  "seriesPreviewLoading": "Checking which dates can be booked…",
+  "@seriesPreviewLoading": {
+    "description": "#5232 booking sheet: while the repeat's dates are being checked."
+  },
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}",
+  "@seriesPreviewMonthAllowance": {
+    "description": "#5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "seriesPreviewNone": "None of these dates can be booked.",
   "@seriesPreviewNone": {
     "description": "Shown as the text in series preview dialog (reservations)."
+  },
+  "seriesPreviewUnavailable": "The dates could not be checked right now. They are checked again when you reserve.",
+  "@seriesPreviewUnavailable": {
+    "description": "#5232 booking sheet: the repeat's dates could not be read; the submission checks them again."
   },
   "seriesSkippedTitle": "Skipped (already taken):",
   "@seriesSkippedTitle": {
@@ -50427,6 +50733,10 @@
   "sessionBookingTakePlace": "Take the place",
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingTeacherNotNamed": "Not named",
+  "@sessionBookingTeacherNotNamed": {
+    "description": "#5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)"
   },
   "sessionBookingTitle": "Classes",
   "@sessionBookingTitle": {
@@ -51701,6 +52011,10 @@
   "@sessionTimetableNoPractitionerGives": {
     "description": "#4804 the timetable: no practitioner gives the chosen class"
   },
+  "sessionTimetableOpenCalendar": "Open the classes calendar",
+  "@sessionTimetableOpenCalendar": {
+    "description": "#5216 the timetable: the tooltip of the button that opens the calendar on its classes board"
+  },
   "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
   "@sessionTimetableOutsideHours": {
     "description": "#4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)",
@@ -51826,6 +52140,14 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
+  "@settingChoiceCounterFiscalObligationNone": {
+    "description": "#5230 the counter.fiscal_obligation choice none"
+  },
+  "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
+  "@settingChoiceCounterFiscalObligationRegister": {
+    "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
     "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
@@ -51853,6 +52175,15 @@
   "settingEdit": "Change",
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
+  },
+  "settingEditOf": "Change {setting}",
+  "@settingEditOf": {
+    "description": "#5229 settings: the accessible name of a setting's Change button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -52566,6 +52897,15 @@
   "settingHistoryEmpty": "No stored version: the default applies.",
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
+  },
+  "settingHistoryOf": "History of {setting}",
+  "@settingHistoryOf": {
+    "description": "#5229 settings: the accessible name of a setting's History button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
@@ -61644,6 +61984,14 @@
   "@suppliersBankBic": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankClear": "Remove the bank details",
+  "@suppliersBankClear": {
+    "description": "#5234 supplier bank editor"
+  },
+  "suppliersBankClearPreview": "Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.",
+  "@suppliersBankClearPreview": {
+    "description": "#5234 supplier bank editor"
+  },
   "suppliersBankCleared": "cleared",
   "@suppliersBankCleared": {
     "description": "#2567 suppliers"
@@ -61651,6 +61999,10 @@
   "suppliersBankHistory": "Revisions",
   "@suppliersBankHistory": {
     "description": "#2567 suppliers"
+  },
+  "suppliersBankHistoryUnavailable": "The bank history could not be read. What you typed stays here; try again.",
+  "@suppliersBankHistoryUnavailable": {
+    "description": "#5234 supplier bank editor"
   },
   "suppliersBankHolder": "Account holder",
   "@suppliersBankHolder": {
@@ -61660,6 +62012,10 @@
   "@suppliersBankIban": {
     "description": "#2567 suppliers"
   },
+  "suppliersBankIbanNeeded": "Type the IBAN. To remove the bank details, turn on “Remove the bank details”.",
+  "@suppliersBankIbanNeeded": {
+    "description": "#5234 supplier bank editor"
+  },
   "suppliersBankInvalid": "invalid",
   "@suppliersBankInvalid": {
     "description": "#2567 suppliers"
@@ -61667,6 +62023,10 @@
   "suppliersBankNone": "No bank details recorded.",
   "@suppliersBankNone": {
     "description": "#2567 suppliers"
+  },
+  "suppliersBankRefused": "The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.",
+  "@suppliersBankRefused": {
+    "description": "#5234 supplier bank editor"
   },
   "suppliersBankRevision": "Revision {revision}: {outcome}",
   "@suppliersBankRevision": {
@@ -65105,6 +65465,15 @@
   "@tillDeclarationRegister": {
     "description": "#4184 the counter readiness"
   },
+  "tillDeclarationUnknown": "a declaration this app does not know ({value}): nothing is claimed for it",
+  "@tillDeclarationUnknown": {
+    "description": "#5230 the counter readiness: a declaration value this app does not read, shown as stored",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "tillDepositLine": "deposit",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -65470,6 +65839,10 @@
   "tillDrawerFailed": "The till could not do that. Try again.",
   "@tillDrawerFailed": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerFiscalExport": "Tax export",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
   },
   "tillDrawerFloat": "Float in the drawer",
   "@tillDrawerFloat": {
@@ -67002,6 +67375,10 @@
   "@tillReadinessAdapterMissing": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessBlocked": "Not ready: the till does not sell until the checks below are met.",
+  "@tillReadinessBlocked": {
+    "description": "#5229 the counter readiness: the summary when the till may not sell"
+  },
   "tillReadinessCase": "Country {country}, declared case: {declaration}",
   "@tillReadinessCase": {
     "description": "#4184 the counter readiness",
@@ -67027,6 +67404,10 @@
       }
     }
   },
+  "tillReadinessEvidenceTitle": "Legal basis and proof",
+  "@tillReadinessEvidenceTitle": {
+    "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
+  },
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
@@ -67039,9 +67420,17 @@
   "@tillReadinessOpen": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessSells": "Ready: the till may sell.",
+  "@tillReadinessSells": {
+    "description": "#5229 the counter readiness: the summary when the till may sell"
+  },
   "tillReadinessSettings": "Counter settings",
   "@tillReadinessSettings": {
     "description": "#4184 the counter readiness"
+  },
+  "tillReadinessSettingsScope": "These settings apply to the whole business: every till and every site.",
+  "@tillReadinessSettingsScope": {
+    "description": "#5229 the counter readiness: the scope of the counter settings"
   },
   "tillReadinessSpecification": "Rests on: {specification} ({version}), in force since {date}",
   "@tillReadinessSpecification": {
@@ -68459,6 +68848,10 @@
   "uxBookingFor": "Booking for",
   "@uxBookingFor": {
     "description": "Shown as the text in booking review summary (reservations)."
+  },
+  "uxBookingModeDropsRepeat": "Check in now books the current window only; the repeat is not kept.",
+  "@uxBookingModeDropsRepeat": {
+    "description": "#5232 booking sheet: shown while a repeat is chosen — what switching to Check in now drops."
   },
   "uxBookingModesHelp": "Reserve keeps the selected window. Check in now switches to the current window and marks you present.",
   "@uxBookingModesHelp": {

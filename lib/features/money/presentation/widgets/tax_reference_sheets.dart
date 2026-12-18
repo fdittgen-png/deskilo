@@ -14,6 +14,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/vat/threshold_effects.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -309,12 +310,11 @@ class _VersionForm {
           ValueChanged<String> onChanged) =>
       Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: DropdownButtonFormField<String>(
+        child: AppDropdownField<String>(
           key: ValueKey('tax-ref-$k'),
-          initialValue: current,
-          isExpanded: true, // #5227 -- a long choice (simplified_invoice) fits a phone's width
-          decoration: InputDecoration(labelText: label),
-          items: [for (final i in items) DropdownMenuItem(value: i, child: Text(i))],
+          label: label,
+          value: current,
+          items: [for (final i in items) (i, i)],
           onChanged: (x) => onChanged(x ?? current),
         ),
       );

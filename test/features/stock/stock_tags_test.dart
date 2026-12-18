@@ -14,6 +14,7 @@ import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/nfc/nfc_uid_reader.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/stock/domain/stock_bulk_read.dart';
 import 'package:deskilo/features/stock/domain/stock_tags.dart';
 import 'package:deskilo/features/stock/presentation/stock_tags_dialog.dart';
@@ -191,7 +192,7 @@ void main() {
         await _frames(tester);
         await tester.tap(find.byKey(const ValueKey('stock-scan-nfc')));
         await _frames(tester);
-        expect(tester.widget<DropdownButtonFormField<String?>>(find.byKey(const ValueKey('stock-move-from'))).initialValue, 'demo-place-shelf');
+        expect(tester.widget<AppDropdownField<String?>>(find.byKey(const ValueKey('stock-move-from'))).value, 'demo-place-shelf');
         await tester.tap(find.byKey(const ValueKey('stock-scan-nfc')));
         await _frames(tester);
         expect(find.byKey(const ValueKey('stock-scan-already-read')), findsOneWidget);

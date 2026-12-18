@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/jurisdiction/installed_invoice_mentions.dart';
 import '../../../../core/jurisdiction/jurisdiction_resolver.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// #2440 — RD 1619/2012 art. 15: the reason (R1-R5) a Spanish seller gives
@@ -38,19 +39,12 @@ class InvoiceCorrectionReasonField extends StatelessWidget {
       _ => const <String>[],
     };
     if (codes.isEmpty) return const SizedBox.shrink();
-    return DropdownButtonFormField<String>(
+    return AppDropdownField<String>(
       key: const ValueKey('invoice-correction-reason'),
-      initialValue: value.isEmpty ? null : value,
-      isExpanded: true,
-      items: [
-        for (final code in codes)
-          DropdownMenuItem(
-            value: code,
-            child: Text(_label(l10n, code), overflow: TextOverflow.ellipsis),
-          ),
-      ],
+      label: l10n.invoiceCorrectionReason,
+      value: value.isEmpty ? null : value,
+      items: [for (final code in codes) (code, _label(l10n, code))],
       onChanged: onChanged,
-      decoration: InputDecoration(labelText: l10n.invoiceCorrectionReason),
     );
   }
 }

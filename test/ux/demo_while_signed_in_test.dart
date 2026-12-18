@@ -22,6 +22,7 @@ import 'package:deskilo/core/demo/demo_entry.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/presentation/screens/features_screen.dart';
@@ -338,7 +339,7 @@ void main() {
     String choices() => [
       for (final p in SetupProcess.values)
         '${p.name}='
-            '${tester.widget<DropdownButton<String>>(find.byKey(ValueKey('setup-level-${p.name}'))).value}',
+            '${tester.widget<AppCompactDropdown<String>>(find.byKey(ValueKey('setup-level-${p.name}'))).value}',
       for (final tile in tester.widgetList<SwitchListTile>(
         find.descendant(
           of: find.byKey(const ValueKey('setup-levels')),

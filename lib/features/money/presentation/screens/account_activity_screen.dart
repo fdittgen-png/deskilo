@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../auth/providers/auth_providers.dart';
@@ -56,31 +57,25 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
               children: [
                 Padding(
                   padding: AppSpacing.mdAll,
-                  child: DropdownButtonFormField<AccountActivityKind>(
+                  child: AppCompactDropdown<AccountActivityKind>(
                     key: const ValueKey('account-activity-invoices-title'),
-                    initialValue: _kind,
+                    expanded: true,
+                    value: _kind,
                     items: [
                       for (final kind in AccountActivityKind.values)
-                        DropdownMenuItem(
-                          value: kind,
-                          child: Text(switch (kind) {
-                            AccountActivityKind.invoices =>
-                              l10n.featureInvoicing,
-                            AccountActivityKind.payments =>
-                              l10n.invoicePdfPayments,
-                            AccountActivityKind.usage =>
-                              l10n.usageTitle,
-                          }),
+                        (
+                          kind,
+                          switch (kind) {
+                            AccountActivityKind.invoices => l10n.featureInvoicing,
+                            AccountActivityKind.payments => l10n.invoicePdfPayments,
+                            AccountActivityKind.usage => l10n.usageTitle,
+                          },
                         ),
                     ],
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          _kind = value;
-                          _pages.clear();
-                        });
-                      }
-                    },
+                    onChanged: (value) => setState(() {
+                      _kind = value;
+                      _pages.clear();
+                    }),
                   ),
                 ),
                 Expanded(
