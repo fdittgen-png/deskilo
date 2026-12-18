@@ -30,5 +30,16 @@
   "guestPassProblemHourlyOneDay": "Ein Stundenpass gilt für einen Tag.",
   "guestPassNameRequired": "Geben Sie einen Namen ein.",
   "guestPassPriceInvalid": "Geben Sie einen Preis ein.",
-  "guestPassSaveFailed": "Der Pass konnte nicht gespeichert werden."
+  "guestPassSaveFailed": "Der Pass konnte nicht gespeichert werden.",
+  "guestPassDaysLess": "Einen Tag weniger",
+  "guestPassDaysMore": "Einen Tag mehr",
+  "guestPassMethod": "Zahlungsart",
+  "guestPassProblemBeforeToday": "Der Pass beginnt vor heute. Wählen Sie einen anderen ersten Tag.",
+  "guestPassProblemHorizon": "Buchungen sind bis {last} möglich: Der Pass muss bis dahin enden.",
+  "guestPassProblemOfferUnavailable": "Dieser Pass wird nicht mehr verkauft. Wählen Sie einen anderen Pass.",
+  "guestPassProblemSeatUnavailable": "Dieser Platz kann nicht mehr gebucht werden. Wählen Sie einen anderen Platz.",
+  "guestPassUnavailable": "{name} (nicht verfügbar)",
+  "guestPassSummary": "{days, plural, one{{days} Tag: am {first}, {from}–{to} ({zone})} other{{days} Tage: {first} bis {last}, täglich {from}–{to} ({zone})}}",
+  "guestPassPaymentRecorded": "Die Zahlung wird mit dem Verkauf erfasst.",
+  "guestPassPaymentOpen": "Es wird keine Zahlung erfasst: Die Rechnung bleibt offen."
 }
