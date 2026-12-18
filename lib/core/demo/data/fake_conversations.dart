@@ -10,6 +10,7 @@ import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/conversation_repository.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
+import 'package:deskilo/features/workspace/domain/message_order.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/pg_code.dart';
@@ -40,6 +41,9 @@ mixin FakeConversations implements ConversationRepository {
   final Map<String, List<ConversationParticipant>> participants = {};
 
   final List<({String conversationId, String body})> sentMessages = [];
+
+  /// #5153 — the requests already written, by sender and request id.
+  final Set<(String, String)> answeredRequests = {};
   final List<String> readConversations = [];
   final List<({String conversationId, String memberId})> addedParticipants = [];
   final List<({String conversationId, String memberId})> removedParticipants =
@@ -247,8 +251,9 @@ mixin FakeConversations implements ConversationRepository {
   @override
   Future<void> sendConversationMessage(
     String conversationId,
-    String body,
-  ) async {
+    String body, {
+    String? requestId,
+  }) async {
     // #3293 — as send_conversation_message: only a current participant
     // sends, and a direct message goes to the OTHER person.
     final me = myMember.id;
@@ -259,6 +264,8 @@ mixin FakeConversations implements ConversationRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
+    // #5153 — as send_conversation_message_v2: a request already answered is the same message, written once.
+    if (requestId != null && !answeredRequests.add((me, requestId))) return;
     sentMessages.add((conversationId: conversationId, body: body));
     // #702 — a conversation message IS a member note, as it is on the
     // server: `send_conversation_message` inserts into `member_notes`
@@ -292,15 +299,17 @@ mixin FakeConversations implements ConversationRepository {
     String conversationId, {
     int limit = 200,
     DateTime? before,
+    String? beforeId,
   }) async {
     // #3293 — only what the signed-in member may read.
+    // #5153 — in the server's order, by time then id, and before the cursor by both.
     final all = [
       for (final n in conversationMessages[conversationId] ?? const <MemberNote>[])
         if (mayReadNote(n)) n,
-    ];
+    ]..sort(compareMessages);
     final older = before == null
         ? all
-        : [for (final n in all) if (n.createdAt.isBefore(before)) n];
+        : [for (final n in all) if (comesBefore(n, before, beforeId)) n];
     // The newest [limit], oldest first — like the paged query.
     return older.length <= limit
         ? List.of(older)

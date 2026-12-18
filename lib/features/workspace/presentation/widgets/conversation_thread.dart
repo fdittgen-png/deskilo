@@ -9,14 +9,13 @@ import '../../../../core/capture/capture_shield.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/domain/message_marks.dart';
 import '../../../directory/domain/messenger.dart';
+import '../../../directory/domain/pending_send_ids.dart';
 import '../../../directory/presentation/messenger/message_actions_sheet.dart';
 import '../../../directory/presentation/messenger/message_marks.dart';
 import '../../../directory/providers/message_marks_providers.dart';
@@ -33,6 +32,7 @@ import 'conversation_bubble.dart';
 import 'conversation_header.dart';
 import 'conversation_thread/conversation_composer_section.dart';
 import 'conversation_thread/conversation_message_list.dart';
+import 'conversation_thread/conversation_pages.dart';
 import 'conversation_thread/conversation_thread_rules.dart';
 import 'group_info_sheet.dart';
 import 'message_reach_sheet.dart';
@@ -140,11 +140,11 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   /// bubble right and cleared by sending or by the chip's close button.
   ({String id, String preview})? _quoted;
 
-  /// #821 — pages of history older than the provider's newest page,
-  /// oldest first, loaded on demand.
-  final List<MemberNote> _earlier = [];
-  bool _loadingEarlier = false;
-  bool _noMoreEarlier = false;
+  /// #821 — pages of history older than the provider's newest page, loaded on demand; #5153 — joined by id.
+  final _pages = ConversationPages();
+
+  /// #5153 — one request id per draft until the server answers the send.
+  final _sendIds = PendingSendIds();
 
   /// One key per bubble so a tapped quote can scroll to its original.
   final Map<String, GlobalKey> _bubbleKeys = {};
@@ -243,26 +243,21 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       _bubbleKeys.putIfAbsent(noteId, GlobalKey.new);
 
   Future<void> _loadEarlier(List<MemberNote> newest) async {
-    if (_loadingEarlier || _noMoreEarlier) return;
-    final oldest = [..._earlier, ...newest].firstOrNull;
-    if (oldest == null) return;
-    setState(() => _loadingEarlier = true);
+    final repository = ref.read(workspaceRepositoryProvider);
+    final read = _pages.loadEarlier(
+      newest,
+      (before, beforeId) =>
+          repository.fetchConversationMessages(widget.conversationId, before: before, beforeId: beforeId),
+    );
+    setState(() {});
     try {
-      final page = await ref
-          .read(workspaceRepositoryProvider)
-          .fetchConversationMessages(widget.conversationId,
-              before: oldest.createdAt);
-      if (!mounted) return;
-      setState(() {
-        _earlier.insertAll(0, page);
-        _noMoreEarlier = page.isEmpty;
-        _loadingEarlier = false;
-      });
+      await read;
     } on Object catch (e, st) {
-      TraceLogger.instance.error('messaging', 'load earlier failed',
-          error: e, stackTrace: st);
-      if (mounted) setState(() => _loadingEarlier = false);
+      // #5153 — said in the thread, with Try again; what is shown stays where it is.
+      TraceLogger.instance.error('messaging', 'load earlier failed', error: e, stackTrace: st);
+      _pages.failure = e;
     }
+    if (mounted) setState(() {});
   }
 
   void _scrollToQuote(String noteId) {
@@ -278,11 +273,13 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   void _markReadAsMessagesLand(String conversationId) {
     // #821 — a message that lands while the thread is OPEN is read as it
     // lands: the watermark moves again, so the badge behind never counts
-    // what is on screen.
+    // what is on screen. #5153 — "lands" is a newest message other than
+    // before (a full page keeps its length), the first one into an empty
+    // thread included; what newer messages push out of the page stays shown.
     ref.listen(conversationMessagesProvider(conversationId), (prev, next) {
-      final before = prev?.value?.length ?? 0;
-      final after = next.value?.length ?? 0;
-      if (after > before && before > 0) {
+      final shown = next.value;
+      if (shown != null) _pages.newestChanged(prev?.value, shown);
+      if (ConversationPages.landed(prev?.value, shown)) {
         unawaited(ref
             .read(workspaceRepositoryProvider)
             .markConversationRead(conversationId)
@@ -307,17 +304,6 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
     if (other == null) return null;
     return () => openMemberProfile(context, ref, memberId: other);
   }
-
-  Widget _earlierRow(List<MemberNote> newest) => Center(
-        child: _loadingEarlier
-            ? const Padding(padding: EdgeInsets.all(AppSpacing.sm), child: ProgressMark())
-            : TextButton.icon(
-                key: const ValueKey('conversation-load-earlier'),
-                onPressed: () => _loadEarlier(newest),
-                icon: const Icon(Icons.history, size: 18),
-                label: Text(context.l10n.conversationLoadEarlier),
-              ),
-      );
 
   void _marksFollow(Object? _, AsyncValue<Object?> next) {
     if (!next.isLoading) ref.invalidate(messageMarksProvider(_marksKey));
@@ -376,11 +362,13 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
     Conversation? conversation,
   ) {
     final more = offersEarlierPage(
-        hub: _hub, newest: newest.length, exhausted: _noMoreEarlier, loading: _loadingEarlier);
+        hub: _hub, newest: newest.length, exhausted: _pages.exhausted, loading: _pages.loading);
     return ConversationMessageList(
-      messages: [..._earlier, ...newest],
+      messages: _pages.shown(newest),
       hub: _hub,
-      earlierRow: more || _loadingEarlier ? _earlierRow(newest) : null,
+      earlierRow: more || _pages.loading || _pages.failure != null
+          ? EarlierPageRow(pages: _pages, onLoad: () => _loadEarlier(newest))
+          : null,
       bubbleOf: (note) => _bubble(note, me, names, conversation),
     );
   }
@@ -481,10 +469,12 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       domain: 'workspace',
       message: 'send conversation message failed',
       errorText: l10n.workspaceGenericError,
+      // #5153 — a send repeated after a lost answer carries the same id: one message.
       action: () => ref
           .read(workspaceRepositoryProvider)
-          .sendConversationMessage(conversationId, body),
+          .sendConversationMessage(conversationId, body, requestId: _sendIds.idFor(conversationId, body)),
     );
+    if (ok) _sendIds.settled(conversationId);
     if (!ok || !mounted) return ok; // a late answer: nothing to refresh
     setState(() => _quoted = null);
     ref.read(conversationDraftsProvider.notifier).set(conversationId, '');

@@ -5,6 +5,7 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../workspace/data/conversation_send.dart';
 import '../domain/account_group.dart';
 import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
@@ -496,10 +497,10 @@ class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRe
       });
 
   @override
-  Future<void> sendSpaceMessage(String conversation, String body) => _rpc<void>(
-    'send_conversation_message',
-    {'p_conversation_id': conversation, 'p_body': body},
-  );
+  // #5153 -- the same request twice is one message.
+  Future<void> sendSpaceMessage(String conversation, String body, {String? requestId}) =>
+      sendConversationOnce((name, params) => _rpc<void>(name, params),
+          conversationId: conversation, body: body, requestId: requestId);
 
   @override
   Future<void> markSpaceConversationRead(String conversation) =>

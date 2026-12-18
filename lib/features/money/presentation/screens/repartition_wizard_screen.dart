@@ -152,10 +152,13 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       return;
     }
     if (ok) {
-      _booked = true;
+      // #5148 -- booked: nothing is left to lose, so the leave question is down before the wizard closes.
+      setState(() => _booked = true);
       ref.invalidate(repartitionRuleProvider);
       AppSnack.success(context, l10n.repartitionBooked);
-      unawaited(Navigator.of(context).maybePop());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(Navigator.of(context).maybePop());
+      });
     }
   }
 

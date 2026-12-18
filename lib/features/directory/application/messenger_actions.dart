@@ -159,7 +159,10 @@ class MessengerActions {
         return contextId;
       case MessageContextKind.space:
         if (contextId.isEmpty) throw ArgumentError('conversation required');
-        await repository.sendSpaceMessage(contextId, text);
+        // #5153 -- one id per draft until the server answers, as an inquiry reply.
+        final key = 'space:$contextId';
+        await repository.sendSpaceMessage(contextId, text, requestId: _sendIds.idFor(key, text));
+        _sendIds.settled(key);
         return contextId;
       case MessageContextKind.accountGroup:
         if (contextId.isEmpty) throw ArgumentError('group required');
