@@ -169,13 +169,27 @@ class MeCommands {
 
   MeCommand? _day(String query) {
     if (!tabs.contains(MeTab.calendar)) return null;
-    final day = MeTypedDay.read(
+    final reading = MeTypedDay.reading(
       query,
       Localizations.localeOf(context).toString(),
       year: personalDateOf(ref.read(clockProvider).now()).year,
     );
-    if (day == null) return null;
     final l10n = context.l10n;
+    final day = switch (reading) {
+      MeDayFound(:final day) => day,
+      // #5236 -- a date that does not exist opens no other day: the row says so, the text stays
+      MeDayImpossible() => null,
+      null => null,
+    };
+    if (reading is MeDayImpossible) {
+      return MeCommand.note(
+        id: 'day-impossible',
+        group: l10n.billingPackageDays,
+        icon: Icons.event_busy_outlined,
+        label: l10n.meCommandNoSuchDay(query.trim()),
+      );
+    }
+    if (day == null) return null;
     return MeCommand(
       id: 'day',
       group: l10n.billingPackageDays,

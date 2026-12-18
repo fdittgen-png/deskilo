@@ -15855,6 +15855,12 @@ abstract class AppLocalizations {
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
 
+  /// #5218 said while the demo is being opened, after the visitor chose to start it
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the demo…'**
+  String get demoEntryPreparing;
+
   /// #3235 demo visit: demoEntrySignIn
   ///
   /// In en, this message translates to:
@@ -27769,6 +27775,18 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get guestPassDays;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day fewer'**
+  String get guestPassDaysLess;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get guestPassDaysMore;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27805,6 +27823,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number} not corrected yet'**
   String guestPassInvoiceNotCorrected(String number);
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get guestPassMethod;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27828,6 +27852,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid at the desk'**
   String get guestPassPaid;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'No payment is recorded: the invoice stays open.'**
+  String get guestPassPaymentOpen;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is recorded with the sale.'**
+  String get guestPassPaymentRecorded;
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27853,6 +27889,12 @@ abstract class AppLocalizations {
   /// **'Enter a price.'**
   String get guestPassPriceInvalid;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'The pass starts before today. Choose another first day.'**
+  String get guestPassProblemBeforeToday;
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27864,6 +27906,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The end is before the start.'**
   String get guestPassProblemEndBeforeStart;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings are open until {last}: the pass must end by then.'**
+  String guestPassProblemHorizon(String last);
 
   /// #3308 guest passes sold at the desk
   ///
@@ -27882,6 +27930,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a place.'**
   String get guestPassProblemNoSeat;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This pass is no longer on sale. Choose another pass.'**
+  String get guestPassProblemOfferUnavailable;
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'This place can no longer be booked. Choose another place.'**
+  String get guestPassProblemSeatUnavailable;
 
   /// what a revoked pass cancelled (#3829)
   ///
@@ -27985,6 +28045,19 @@ abstract class AppLocalizations {
   /// **'State'**
   String get guestPassState;
 
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}'**
+  String guestPassSummary(
+    int days,
+    String first,
+    String last,
+    String from,
+    String to,
+    String zone,
+  );
+
   /// #3308 guest passes sold at the desk
   ///
   /// In en, this message translates to:
@@ -27996,6 +28069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{units} × {price} = {total}'**
   String guestPassTotal(String units, String price, String total);
+
+  /// #5237 guest pass sale: days of the pass, its payment and its summary
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (unavailable)'**
+  String guestPassUnavailable(String name);
 
   /// #3308 guest passes sold at the desk
   ///
@@ -31931,6 +32010,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.'**
   String get invoiceCreditNoteUnknown;
+
+  /// #5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include VAT'**
+  String get invoiceDetailPricesIncludeVat;
+
+  /// #5221 Label of the invoice total when its prices include VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice total, VAT included'**
+  String get invoiceDetailTotalGross;
+
+  /// #5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} included'**
+  String invoiceDetailVatIncluded(String rate);
 
   /// Issue form switch (0064): snapshot the annex into the invoice
   ///
@@ -37264,11 +37361,23 @@ abstract class AppLocalizations {
   /// **'Bill'**
   String get leaseMatchBill;
 
+  /// #5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed).
+  ///
+  /// In en, this message translates to:
+  /// **'This bill can no longer be matched: choose another.'**
+  String get leaseMatchBillGone;
+
   /// #2575 commitment matching
   ///
   /// In en, this message translates to:
   /// **'Matched'**
   String get leaseMatchDone;
+
+  /// #5235 The supplier of the chosen bill. supplier: its name
+  ///
+  /// In en, this message translates to:
+  /// **'From {supplier}'**
+  String leaseMatchFrom(String supplier);
 
   /// #2575 commitment matching
   ///
@@ -37287,6 +37396,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Line of the bill'**
   String get leaseMatchLine;
+
+  /// #5235 Helper under the line picker of a bill with several lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the line of the bill that pays this month.'**
+  String get leaseMatchLineChoose;
 
   /// #2575 commitment matching
   ///
@@ -41151,6 +41266,12 @@ abstract class AppLocalizations {
   /// **'Open as received'**
   String get meCalendarOpenReceived;
 
+  /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
+  ///
+  /// In en, this message translates to:
+  /// **'{times} in {place}'**
+  String meCalendarSiteTime(String times, String place);
+
   /// #4735 M2 the person's calendar: open the subscription address sheet
   ///
   /// In en, this message translates to:
@@ -41180,6 +41301,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New message'**
   String get meCommandNewMessage;
+
+  /// #5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}” is not a day of the calendar: check the day and the month'**
+  String meCommandNoSuchDay(String text);
 
   /// #4921 the command bar: nothing matches what the person typed
   ///
@@ -58686,6 +58813,18 @@ abstract class AppLocalizations {
   /// **'Fit the width'**
   String get reportPreviewFit;
 
+  /// #5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {number}, {period}'**
+  String reportPreviewOfInvoice(String number, String period);
+
+  /// #5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {period}'**
+  String reportPreviewOfPeriod(String period);
+
   /// Report UX: presets, quick preview, download (#474)
   ///
   /// In en, this message translates to:
@@ -60456,6 +60595,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{every month} other{every {count} months}}'**
   String scheduleEveryMonths(int count);
 
+  /// #5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}.'**
+  String scheduleEveryProblem(int max);
+
   /// #3485 Schedule interval or repetition count (ICU plural).
   ///
   /// In en, this message translates to:
@@ -60479,6 +60624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule a recurring expense'**
   String get scheduleNew;
+
+  /// #5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Next due dates: {dates}'**
+  String scheduleNextDates(String dates);
 
   /// Shown as a text in expense schedule sheet (money).
   ///
@@ -60510,6 +60661,12 @@ abstract class AppLocalizations {
   /// **'Scheduled — waiting for the validators to confirm it.'**
   String get schedulePending;
 
+  /// #5217 When a recurring expense stops: never by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats until it is ended'**
+  String get scheduleRunsUntilEnded;
+
   /// Shown as a title in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60540,6 +60697,18 @@ abstract class AppLocalizations {
   /// **'Rejected'**
   String get scheduleStatusRejected;
 
+  /// #5217 When a recurring expense stops: after a number of repetitions (ICU plural).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Stops after {count} time} other{Stops after {count} times}}'**
+  String scheduleStopsAfter(int count);
+
+  /// #5217 When a recurring expense stops: its end date. date: a formatted date
+  ///
+  /// In en, this message translates to:
+  /// **'Last due date on or before {date}'**
+  String scheduleStopsOn(String date);
+
   /// Shown as a text in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -60563,6 +60732,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repetitions (empty = until the end date)'**
   String get scheduleTimesLabel;
+
+  /// #5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to {max}, or empty to repeat until the end date.'**
+  String scheduleTimesProblem(int max);
 
   /// Shown as the label of a field in expense schedule sheet (money).
   ///
@@ -70382,22 +70557,58 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
 
-  /// #4068 Note under the balance tile when the balance is positive (a credit).
+  /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
   /// In en, this message translates to:
-  /// **'Credit: this amount is in your favour'**
+  /// **'Your credit covers the open invoices'**
+  String get statementDeskAccountCovered;
+
+  /// #5222 Note under the across-months tile when the workspace owes the member.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount is in your favour'**
+  String get statementDeskAccountInFavour;
+
+  /// #5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}'**
+  String statementDeskAccountOwes(int count);
+
+  /// #5222 Note under the across-months tile when nothing is open either way.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is open'**
+  String get statementDeskAccountSettled;
+
+  /// #5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Across months'**
+  String get statementDeskAccountTitle;
+
+  /// #5222 Note under the across-months tile while the account has not been read: never read as settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet: this month alone says nothing about earlier invoices'**
+  String get statementDeskAccountUnknown;
+
+  /// #4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: this amount is in your favour'**
   String get statementDeskBalanceCredit;
 
-  /// #4068 Note under the balance tile when the balance is negative (owed).
+  /// #4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Owed: you owe this amount'**
+  /// **'This month: you owe this amount'**
   String get statementDeskBalanceOwed;
 
-  /// #4068 Note under the balance tile when the balance is zero.
+  /// #4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it.
   ///
   /// In en, this message translates to:
-  /// **'Settled: nothing is owed'**
+  /// **'This month: nothing is owed'**
   String get statementDeskBalanceSettled;
 
   /// #3627 Column header of the month's statement lines at the desk.

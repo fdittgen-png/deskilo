@@ -6,6 +6,8 @@
 // BEFORE somebody starts clicking, not inferred afterwards from a badge.
 // It says three things plainly: the data is invented, nothing reaches a
 // real workspace or leaves the device, and no account is needed.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +20,7 @@ import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../../trace/trace_logger.dart';
 import '../../ui/app_sheet.dart';
+import '../../ui/loading_view.dart';
 import '../demo_entry.dart';
 import '../demo_link.dart';
 import '../demo_loader.dart';
@@ -83,10 +86,9 @@ Future<bool> _showDemoEntrySheet(
   VoidCallback? beforeEnter, {
   bool explained = false,
 }) async {
-  // Already inside the demo, or a visit is open: no second one, and the
-  // first return target stands.
-  if (ref.read(demoEntryProvider)) return false;
-  final l10n = context.l10n;
+  // Already inside the demo, or a visit is open or being opened (#5218): no
+  // second one, and the first return target stands.
+  if (_opening || ref.read(demoEntryProvider)) return false;
   final visit = ref.read(demoVisitProvider.notifier);
   final before = await _identityOrNull(visit);
   if (!context.mounted) return false;
@@ -96,62 +98,164 @@ Future<bool> _showDemoEntrySheet(
   final chosen = explained ? const DemoLink() : await _explain(context, signedOut: before == null);
   if (chosen == null || !context.mounted) return false;
   final target = chosen.isEmpty ? link : chosen;
-  if (ref.read(demoEntryProvider)) return false;
-  if (!await _Consent.holds(context, ref, visit, before)) return false;
-  if (!context.mounted) return false;
-  if (before != null &&
-      !visit.begin(DemoOrigin(identity: before, route: route))) {
-    return false;
-  }
+  if (_opening || ref.read(demoEntryProvider)) return false;
+  _opening = true;
+  // #5218 -- from the choice until the Demo shows, the page says it is
+  // opening it, and nothing behind it can be used.
+  final preparing = _Preparing.show(context);
   try {
-    // The fixture is built here, before anything is committed: a demo
-    // that cannot start leaves the real workspace exactly as it was.
-    // #3848 — the Demo's library is fetched first; a failed fetch is a
-    // Demo that cannot start. #2872 — the link's viewpoint is taken now, its
-    // space and screen once the demo scope exists (DemoWorkspace applies them).
-    await startDemoSession(ref, target?.persona);
-  } on Object catch (e, st) {
-    TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
-    visit.cancel();
-    if (context.mounted) {
-      // #4831 -- a build published since this page opened: say so, and reload to fetch it whole
-      final reload = demoNeedsReload(ref, e);
-      final page = ref.read(demoPageProvider);
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          content: Text(reload ? l10n.demoNewVersion : l10n.demoEntryFailed),
-          action: reload
-              ? SnackBarAction(
-                  key: const ValueKey('demo-entry-reload'),
-                  label: l10n.demoReloadPage,
-                  onPressed: page.reload,
-                )
-              : null,
-        ),
-      );
+    if (!await _Consent.holds(context, ref, visit, before)) return false;
+    if (!context.mounted) return false;
+    if (before != null &&
+        !visit.begin(DemoOrigin(identity: before, route: route))) {
+      return false;
     }
-    return false;
+    try {
+      // The fixture is built here, before anything is committed: a demo
+      // that cannot start leaves the real workspace exactly as it was.
+      // #3848 — the Demo's library is fetched first; a failed fetch is a
+      // Demo that cannot start. #2872 — the link's viewpoint is taken now, its
+      // space and screen once the demo scope exists (DemoWorkspace applies them).
+      await startDemoSession(ref, target?.persona);
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
+      visit.cancel();
+      // #5218 -- trying again opens the example chosen, not the sheet
+      if (context.mounted) {
+        _Failure.say(
+          context,
+          ref,
+          e,
+          retry: () => _showDemoEntrySheet(context, ref, target, beforeEnter, explained: true),
+        );
+      }
+      return false;
+    }
+    if (!context.mounted) {
+      visit.cancel();
+      return false;
+    }
+    // #3235 — a later reload of this tab must reopen the Demo entry, never the
+    // live screen behind it. If the tab cannot hold that hint, the visit fails
+    // closed instead of starting unprotected.
+    if (!_Failure.markerArmed(context, ref)) {
+      visit.cancel();
+      return false;
+    }
+    beforeEnter?.call();
+    if (target != null) ref.read(pendingDemoLinkProvider.notifier).hold(target);
+    ref.read(demoEntryProvider.notifier).enter();
+    return true;
+  } finally {
+    _opening = false;
+    preparing.remove();
   }
-  if (!context.mounted) {
-    visit.cancel();
-    return false;
+}
+
+/// What a start that failed says, and the reload hint it needs first.
+abstract final class _Failure {
+  /// Says the Demo could not open: a build published since this page opened
+  /// is reloaded whole (#4831); anything else is tried again by [retry].
+  static void say(BuildContext context, WidgetRef ref, Object error, {required Future<bool> Function() retry}) {
+    final l10n = context.l10n;
+    final reload = demoNeedsReload(ref, error);
+    final page = ref.read(demoPageProvider);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(reload ? l10n.demoNewVersion : l10n.demoEntryFailed),
+        action: reload
+            ? SnackBarAction(
+                key: const ValueKey('demo-entry-reload'),
+                label: l10n.demoReloadPage,
+                onPressed: page.reload,
+              )
+            : SnackBarAction(
+                key: const ValueKey('demo-entry-retry'),
+                label: l10n.commonRetry,
+                onPressed: () {
+                  if (context.mounted) unawaited(retry());
+                },
+              ),
+      ),
+    );
   }
-  // #3235 — a later reload of this tab must reopen the Demo entry, never the
-  // live screen behind it. If the tab cannot hold that hint, the visit fails
-  // closed instead of starting unprotected.
-  final marker = ref.read(demoReloadMarkerProvider);
-  if (marker != null && !marker.arm()) {
-    visit.cancel();
+
+  /// #3235 — a later reload of this tab must reopen the Demo entry, never the
+  /// live screen behind it. If the tab cannot hold that hint, the visit fails
+  /// closed instead of starting unprotected (and says so).
+  static bool markerArmed(BuildContext context, WidgetRef ref) {
+    final marker = ref.read(demoReloadMarkerProvider);
+    if (marker == null || marker.arm()) return true;
     if (context.mounted) {
       ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(l10n.demoEntryFailed)));
+          ?.showSnackBar(SnackBar(content: Text(context.l10n.demoEntryFailed)));
     }
     return false;
   }
-  beforeEnter?.call();
-  if (target != null) ref.read(pendingDemoLinkProvider.notifier).hold(target);
-  ref.read(demoEntryProvider.notifier).enter();
-  return true;
+}
+
+/// #5218 -- whether a Demo is being opened: a second start meanwhile does
+/// nothing (a double tap, the page's start and a link's).
+bool _opening = false;
+
+/// #5218 -- the status shown while a Demo is being opened.
+@visibleForTesting
+const Key demoPreparingKey = Key('demo-entry-preparing');
+
+/// #5218 -- what the page shows while a Demo is being opened: a barrier no
+/// tap goes through, and a said status (no motion when the device asks for
+/// none). Above everything, so the screen it was started from is not used.
+final class _Preparing {
+  _Preparing._(this._entry);
+
+  final OverlayEntry? _entry;
+  bool _removed = false;
+
+  static _Preparing show(BuildContext context) {
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null) return _Preparing._(null);
+    final text = context.l10n.demoEntryPreparing;
+    final entry = OverlayEntry(
+      builder: (context) => Stack(
+        children: [
+          const ModalBarrier(dismissible: false, color: Colors.black26),
+          Center(
+            child: Card(
+              key: demoPreparingKey,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (MediaQuery.disableAnimationsOf(context))
+                        const Icon(Icons.hourglass_top)
+                      else
+                        const SizedBox.square(dimension: 40, child: LoadingView()),
+                      const SizedBox(width: AppSpacing.lg),
+                      Flexible(child: Text(text)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    overlay.insert(entry);
+    return _Preparing._(entry);
+  }
+
+  void remove() {
+    final entry = _entry;
+    if (entry == null || _removed) return;
+    _removed = true;
+    entry
+      ..remove()
+      ..dispose();
+  }
 }
 
 /// The sheet that explains the Demo and asks to start it: an empty link for the plain start, an example's link
