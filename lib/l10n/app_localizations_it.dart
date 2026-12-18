@@ -50006,7 +50006,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taxRefCategory => 'Categoria EN 16931';
 
   @override
-  String get taxRefCents => 'Importo (unità minore)';
+  String get taxRefCents => 'Importo';
 
   @override
   String get taxRefChKmuKeys =>
@@ -50014,7 +50014,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taxRefChargeCents =>
-      'Importo dovuto oltre la soglia (unità minore, imposta di bollo)';
+      'Importo dovuto oltre la soglia (imposta di bollo)';
 
   @override
   String get taxRefColumnKey => 'Chiave';

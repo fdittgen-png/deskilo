@@ -28279,12 +28279,12 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Betrag (kleinste Einheit)",
+  "taxRefCents": "Betrag",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Schweizer Journal (Format ch_kmu): Schlüssel ch_kmu/tax:<Gruppe> gibt den MWST-Code der Umsätze einer Satzgruppe, ch_kmu/input:<Gruppe> den ihrer Vorsteuer auf Material und Dienstleistungen (Ziffer 400), ch_kmu/asset:<Gruppe> den der Vorsteuer auf Investitionen (Ziffer 405) als Steuercode; der Code muss in der MWST-Tabelle der Banana-Datei stehen.",
-  "taxRefChargeCents": "Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)",
+  "taxRefChargeCents": "Darüber fälliger Betrag (Stempelsteuer)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

@@ -166,9 +166,9 @@
   "@taxRefDomainIssuingGate": {
     "description": "#2479 tax reference: Domain filter: the countries DesKilo issues invoices for."
   },
-  "taxRefCents": "Importo (unità minore)",
+  "taxRefCents": "Importo",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefEffect": "Effetto al superamento (next_year o immediate)",
   "@taxRefEffect": {
@@ -294,7 +294,7 @@
   "@taxRefRetentionStart": {
     "description": "#2571 retention: taxRefRetentionStart"
   },
-  "taxRefChargeCents": "Importo dovuto oltre la soglia (unità minore, imposta di bollo)",
+  "taxRefChargeCents": "Importo dovuto oltre la soglia (imposta di bollo)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

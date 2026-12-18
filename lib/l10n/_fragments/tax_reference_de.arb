@@ -166,9 +166,9 @@
   "@taxRefDomainIssuingGate": {
     "description": "#2479 tax reference: Domain filter: the countries DesKilo issues invoices for."
   },
-  "taxRefCents": "Betrag (kleinste Einheit)",
+  "taxRefCents": "Betrag",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefEffect": "Wirkung bei Überschreitung (next_year oder immediate)",
   "@taxRefEffect": {
@@ -294,7 +294,7 @@
   "@taxRefRetentionStart": {
     "description": "#2571 retention: taxRefRetentionStart"
   },
-  "taxRefChargeCents": "Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)",
+  "taxRefChargeCents": "Darüber fälliger Betrag (Stempelsteuer)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

@@ -7,12 +7,14 @@
 // quarter and province; a small-business alert never reads another kind of
 // threshold; the threshold's charge and the gate's outside-VAT postal codes
 // survive the store's JSON and the editor's fields.
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/small_business_threshold.dart';
 import 'package:deskilo/features/money/domain/stamp_duty.dart';
 import 'package:deskilo/features/money/domain/vat_filing_terms.dart';
 import 'package:deskilo/features/money/presentation/widgets/tax_reference_gate_fields.dart';
+import 'package:deskilo/features/money/presentation/widgets/tax_reference_threshold_fields.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
@@ -307,7 +309,8 @@ void main() {
       reason: 'a gate without territories keeps its JSON',
     );
     expect(taxReferenceExtraTexts(gate)['outside_vat_postal_codes'], '35, 38');
-    expect(taxReferenceExtraTexts(threshold)['charge_cents'], '200');
+    // #5227 -- the editor shows the charge as money of the row's currency
+    expect(thresholdTexts(threshold, const AppFormat(locale: 'en_US', currencyCode: 'EUR'))['charge_cents'], '2.00');
     expect(postalPrefixesOf(' 35, 38 ,, 51'), ['35', '38', '51']);
   });
 }

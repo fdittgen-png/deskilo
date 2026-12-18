@@ -50160,15 +50160,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefCategory => 'Catégorie EN 16931';
 
   @override
-  String get taxRefCents => 'Montant (plus petite unité)';
+  String get taxRefCents => 'Montant';
 
   @override
   String get taxRefChKmuKeys =>
       'Journal suisse (format ch_kmu) : la clé ch_kmu/tax:<groupe> donne le code TVA des ventes d\'un groupe de taux, ch_kmu/input:<groupe> celui de son impôt préalable sur matériel et prestations (chiffre 400), ch_kmu/asset:<groupe> celui de l\'impôt préalable sur investissements (chiffre 405), comme code fiscal ; le code doit exister dans la table TVA du fichier Banana.';
 
   @override
-  String get taxRefChargeCents =>
-      'Montant dû au-delà (plus petite unité, droit de timbre)';
+  String get taxRefChargeCents => 'Montant dû au-delà (droit de timbre)';
 
   @override
   String get taxRefColumnKey => 'Clé';

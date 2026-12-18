@@ -78890,10 +78890,10 @@ abstract class AppLocalizations {
   /// **'EN 16931 category'**
   String get taxRefCategory;
 
-  /// #2479 tax reference: Field: the threshold in minor units of the currency.
+  /// #2479 tax reference: Field: the threshold, an amount of the row's currency (#5227).
   ///
   /// In en, this message translates to:
-  /// **'Amount (minor units)'**
+  /// **'Amount'**
   String get taxRefCents;
 
   /// #2377 Tax reference editor: the keys of the Swiss journal's MWST code rows.
@@ -78905,7 +78905,7 @@ abstract class AppLocalizations {
   /// #2363 tax reference editor: taxRefChargeCents
   ///
   /// In en, this message translates to:
-  /// **'Charged once passed (minor units, stamp duty)'**
+  /// **'Charged once passed (stamp duty)'**
   String get taxRefChargeCents;
 
   /// #4795 the tax reference table: the value's key
