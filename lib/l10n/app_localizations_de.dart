@@ -35179,6 +35179,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalRequestOfAnother =>
+      'Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.';
+
+  @override
   String get refusalRetentionHold =>
       'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
 

@@ -55422,6 +55422,12 @@ abstract class AppLocalizations {
   /// **'Say why the goods of line {line} are rejected.'**
   String refusalReceiptRejectionReason(String line);
 
+  /// #4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened
+  ///
+  /// In en, this message translates to:
+  /// **'This request was sent by someone else. Nothing was changed; start it again yourself.'**
+  String get refusalRequestOfAnother;
+
   /// #4534 privacy records: refusalRetentionHold
   ///
   /// In en, this message translates to:

@@ -16512,6 +16512,7 @@ const Set<String> uiLabelKeys = {
   'refusalPermission',
   'refusalPersonalHomeHostsNoWorkspace',
   'refusalPrivacyRecord',
+  'refusalRequestOfAnother',
   'refusalRetentionHold',
   'refusalServiceCategory',
   'refusalSession',

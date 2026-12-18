@@ -54,7 +54,7 @@ select is((select count(*)::int from public.services where workspace_id = pg_tem
 select is(pg_temp.f(pg_temp.create_as(1, 701, '{"name": "Coaching hour", "price_cents": 6000, "category": "coaching"}'), 'id'),
           (select id::text from public.services where workspace_id = pg_temp.u(101)), 'the same request id and content answer the first service');
 select is((select count(*)::int from public.services where workspace_id = pg_temp.u(101)), 1, 'and create no second one');
-select is(pg_temp.create_as(1, 701, '{"name": "Coaching hour", "price_cents": 6500}'), 'ERR P0001', 'the same id with other content is refused');
+select is(pg_temp.create_as(1, 701, '{"name": "Coaching hour", "price_cents": 6500}'), 'ERR DKG30', 'the same id with other content is refused');
 select is((select count(*)::int from public.services where workspace_id = pg_temp.u(101)), 1, 'and creates nothing');
 select is(pg_temp.create_as(4, 702, '{"name": "Intruder"}', 101), 'ERR DKN01', 'another business creates nothing here');
 select is(pg_temp.f(pg_temp.create_as(4, 701, '{"name": "Coaching hour", "price_cents": 6000, "category": "coaching"}', 102), 'id') is distinct from

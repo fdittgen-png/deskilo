@@ -430,6 +430,9 @@ async function command(body: { [key: string]: ExactValue }, deps: Deps): Promise
   return await withTse(op, str(data.workspace_id), call, bearer, deps.tse, send);
 }
 
+/** #4456 -- the database's codes for a request id that already holds a request this caller gets no answer of. */
+const HELD_ELSEWHERE = new Set(["DKG30", "DKG31"]);
+
 /** The till's function called as the cashier; its answer passed on exactly. A refusal keeps its code and detail; a
  * lost, failed or unreadable answer of a financial command is `uncertain`. */
 async function forward(
@@ -470,6 +473,9 @@ async function forward(
   const err = (value ?? {}) as Record<string, ExactValue>;
   const code = str(err.code);
   if (status === 401 || code === "PGRST301" || code === "PGRST303") return refused("operator_expired", 401);
+  // #4456 -- a request id that already holds a request whose answer this call does not get (sent first by someone else,
+  // or with other values): the first may have been a sale, so the board's attempt stays uncertain, never refused
+  if (financial && HELD_ELSEWHERE.has(code)) return refused("uncertain", 502);
   if (/^DK[A-Z][A-Z0-9]{2}$/.test(code) || code === "42501") {
     return new Response(stringifyExact({ ok: false, reason: "refused", code, detail: err.details ?? null }), {
       status: 200,
