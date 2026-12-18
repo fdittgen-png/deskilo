@@ -5556,6 +5556,7 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Abriendo la demo…",
   "demoEntrySignIn": "Iniciar sesión",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -10226,25 +10227,34 @@
   "guestPassAdd": "Añadir un pase",
   "guestPassChoose": "Pase",
   "guestPassDays": "Días",
+  "guestPassDaysLess": "Un día menos",
+  "guestPassDaysMore": "Un día más",
   "guestPassEdit": "Editar el pase",
   "guestPassFilterUncorrected": "Revocados, factura sin corregir",
   "guestPassFrom": "Desde",
   "guestPassHolder": "Invitado",
   "guestPassInvoiceCorrected": "Factura {number} corregida",
   "guestPassInvoiceNotCorrected": "Factura {number} aún sin corregir",
+  "guestPassMethod": "Método de pago",
   "guestPassName": "Nombre",
   "guestPassNameRequired": "Introduzca un nombre.",
   "guestPassOpenInvoice": "Abrir la factura",
   "guestPassPaid": "Pagado en recepción",
+  "guestPassPaymentOpen": "No se registra ningún pago: la factura queda pendiente.",
+  "guestPassPaymentRecorded": "El pago se registra con la venta.",
   "guestPassPerDay": "{price} por día",
   "guestPassPerHour": "{price} por hora",
   "guestPassPrice": "Precio por unidad",
   "guestPassPriceInvalid": "Introduzca un precio.",
+  "guestPassProblemBeforeToday": "El pase empieza antes de hoy. Elija otro primer día.",
   "guestPassProblemDays": "Un pase dura de 1 a 31 días.",
   "guestPassProblemEndBeforeStart": "El final es anterior al inicio.",
+  "guestPassProblemHorizon": "Las reservas están abiertas hasta el {last}: el pase debe terminar antes.",
   "guestPassProblemHourlyOneDay": "Un pase por horas es para un solo día.",
   "guestPassProblemNoOffer": "Elija un pase.",
   "guestPassProblemNoSeat": "Elija un puesto.",
+  "guestPassProblemOfferUnavailable": "Este pase ya no está a la venta. Elija otro pase.",
+  "guestPassProblemSeatUnavailable": "Esta plaza ya no se puede reservar. Elija otra plaza.",
   "guestPassRevokeCancelled": "{count, plural, =0{Ninguna reserva cancelada} one{{count} reserva cancelada} other{{count} reservas canceladas}}",
   "guestPassRevokeConfirmBody": "Se cancelan sus reservas aún no empezadas; los días ya empezados se mantienen. No se mueve dinero: corrija la factura en su página, con una nota de abono o una anulación.",
   "guestPassRevokeConfirmTitle": "{count, plural, one{¿Revocar {count} pase?} other{¿Revocar estos {count} pases?}}",
@@ -10262,8 +10272,10 @@
   "guestPassSell": "Vender un pase",
   "guestPassSold": "Pase vendido: {total}, facturado a {name}.",
   "guestPassState": "Estado",
+  "guestPassSummary": "{days, plural, one{{days} día: el {first}, {from}–{to} ({zone})} other{{days} días: del {first} al {last}, {from}–{to} cada día ({zone})}}",
   "guestPassTo": "Hasta",
   "guestPassTotal": "{units} × {price} = {total}",
+  "guestPassUnavailable": "{name} (no disponible)",
   "guestPassUnitDay": "Por día",
   "guestPassUnitHour": "Por hora",
   "guestPassUsed": "Usado",
@@ -11312,6 +11324,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Los precios incluyen el IVA",
+  "invoiceDetailTotalGross": "Total de la factura, IVA incluido",
+  "invoiceDetailVatIncluded": "IVA {rate} incluido",
   "invoiceDetailedToggle": "Incluir el anexo detallado (asistencias, servicios, pagos)",
   "invoiceDownload": "Descargar PDF",
   "invoiceEInvoiceAction": "Factura electrónica (XML)",
@@ -13897,9 +13912,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "Esta factura ya no se puede conciliar: elija otra.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Conciliado",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "De {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "Este mes aún espera {remaining}. Elija la factura del arrendador que lo cubre.",
   "@leaseMatchHint": {
@@ -13922,6 +13950,10 @@
   "leaseMatchLine": "Línea de la factura",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Elija la línea de la factura que paga este mes.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Factura {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -15130,6 +15162,7 @@
   "meCalendarNewOn": "Nueva reunión el {day}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
+  "meCalendarSiteTime": "{times} en {place}",
   "meCalendarSubscribe": "Suscribirse desde otro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
@@ -15138,6 +15171,7 @@
   "meCalendarUndo": "Deshacer",
   "meCommandHint": "Lugares, personas, un día, una acción",
   "meCommandNewMessage": "Nuevo mensaje",
+  "meCommandNoSuchDay": "«{text}» no es un día del calendario: compruebe el día y el mes",
   "meCommandNone": "Nada coincide con «{query}»",
   "meCommandOpenDay": "El calendario el {date}",
   "meCommitmentBooked": "Reservada",
@@ -21076,6 +21110,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajustar al ancho",
+  "reportPreviewOfInvoice": "Vista rápida — {number}, {period}",
+  "reportPreviewOfPeriod": "Vista rápida — {period}",
   "reportPreviewSimulated": "Vista rápida — datos de ejemplo",
   "reportPreviewTitle": "Vista rápida — su factura más reciente",
   "reportPreviewZoomIn": "Acercar",
@@ -22049,24 +22085,73 @@
   "scheduleEveryDays": "{count, plural, one{cada día} other{cada {count} días}}",
   "scheduleEveryLabel": "Cada",
   "scheduleEveryMonths": "{count, plural, one{cada mes} other{cada {count} meses}}",
+  "scheduleEveryProblem": "Un número entero de 1 a {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{cada semana} other{cada {count} semanas}}",
   "scheduleMissingFields": "Se necesitan el nombre y el importe.",
   "scheduleMonthly": "mensual",
   "scheduleNew": "Programar un gasto recurrente",
+  "scheduleNextDates": "Próximos vencimientos: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "próxima: {date}",
   "scheduleNoEnd": "Sin fecha de fin",
   "scheduleNoSupplier": "Ningún proveedor",
   "schedulePaysSupplier": "paga a {supplier}",
   "schedulePending": "Programado — a la espera de la confirmación de los validadores.",
+  "scheduleRunsUntilEnded": "Se repite hasta que se finalice",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  },
   "scheduleStartsOn": "Primer vencimiento",
   "scheduleStatusActive": "Activa",
   "scheduleStatusEnded": "Terminada",
   "scheduleStatusPending": "Pendiente de validación",
   "scheduleStatusRejected": "Rechazada",
+  "scheduleStopsAfter": "{count, plural, one{Termina tras {count} vez} other{Termina tras {count} veces}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Último vencimiento como muy tarde el {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Programar",
   "scheduleSupplierLabel": "Proveedor al que paga (opcional)",
   "scheduleTimes": "{count, plural, one{1 vez} other{{count} veces}}",
   "scheduleTimesLabel": "Repeticiones (vacío = hasta la fecha de fin)",
+  "scheduleTimesProblem": "Un número entero de 1 a {max}, o vacío para repetir hasta la fecha de fin.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleTitleLabel": "Qué (p. ej. Internet)",
   "scheduleUnitDays": "días",
   "scheduleUnitLabel": "Unidad",
@@ -25297,9 +25382,15 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
-  "statementDeskBalanceCredit": "A favor: este importe es a su favor",
-  "statementDeskBalanceOwed": "Debido: usted debe este importe",
-  "statementDeskBalanceSettled": "Saldado: no se debe nada",
+  "statementDeskAccountCovered": "Su saldo a favor cubre las facturas abiertas",
+  "statementDeskAccountInFavour": "Este importe es a su favor",
+  "statementDeskAccountOwes": "{count, plural, one{Aún debe este importe: {count} factura abierta} other{Aún debe este importe: {count} facturas abiertas}}",
+  "statementDeskAccountSettled": "No hay nada abierto",
+  "statementDeskAccountTitle": "Todos los meses",
+  "statementDeskAccountUnknown": "Aún no leído: este mes por sí solo no dice nada de las facturas anteriores",
+  "statementDeskBalanceCredit": "Este mes: este importe es a su favor",
+  "statementDeskBalanceOwed": "Este mes: usted debe este importe",
+  "statementDeskBalanceSettled": "Este mes: no se debe nada",
   "statementDeskColLine": "Línea",
   "statementDeskNoMovements": "Ningún otro movimiento este mes: las cifras de arriba son todo el extracto.",
   "statementDeskUsed": "{used} de {allowance, plural, one{1 media jornada} other{{allowance} medias jornadas}}",

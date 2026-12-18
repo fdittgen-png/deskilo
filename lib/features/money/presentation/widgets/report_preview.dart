@@ -129,9 +129,11 @@ Future<void> showReportQuickPreview(
   required bool simulated,
   Map<String, Uint8List> images = const {},
   List<QuickPreviewAnnex> annexes = const [],
-  // #3853 — what the preview of an invoice that keeps its original says it
-  // is, and the download of that original it offers
-  ({String title, VoidCallback download})? ofOriginal,
+  // #5221 — the document shown, named by its caller; without a name a preview
+  // of real data is a quick view, never "your newest invoice". #3853 — an
+  // invoice that keeps its original says the preview is one, and offers the
+  // download of that original.
+  ({String title, VoidCallback? download})? named,
 }) =>
     showAppDialog<void>(
       context: context,
@@ -152,10 +154,10 @@ Future<void> showReportQuickPreview(
                     right: AppSpacing.lg,
                   ),
                   child: Text(
-                    ofOriginal?.title ??
+                    named?.title ??
                         (simulated
                             ? l10n.reportPreviewSimulated
-                            : l10n.reportPreviewTitle),
+                            : l10n.reportQuickView),
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                 ),
@@ -187,12 +189,12 @@ Future<void> showReportQuickPreview(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        if (ofOriginal != null)
+                        if (named?.download case final download?)
                           TextButton(
                             key: const ValueKey('report-preview-download'),
                             onPressed: () {
                               Navigator.of(context).pop();
-                              ofOriginal.download();
+                              download();
                             },
                             child: Text(l10n.invoiceDownload),
                           ),

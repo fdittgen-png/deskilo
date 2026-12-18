@@ -1,0 +1,52 @@
+{
+  "@@locale": "es",
+  "scheduleEveryProblem": "Un número entero de 1 a {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleTimesProblem": "Un número entero de 1 a {max}, o vacío para repetir hasta la fecha de fin.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleNextDates": "Próximos vencimientos: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleStopsAfter": "{count, plural, one{Termina tras {count} vez} other{Termina tras {count} veces}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Último vencimiento como muy tarde el {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleRunsUntilEnded": "Se repite hasta que se finalice",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  }
+}

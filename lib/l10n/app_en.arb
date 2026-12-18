@@ -13330,6 +13330,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Opening the demo…",
+  "@demoEntryPreparing": {
+    "description": "#5218 said while the demo is being opened, after the visitor chose to start it"
+  },
   "demoEntrySignIn": "Sign in",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -22868,6 +22872,14 @@
   "@guestPassDays": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassDaysLess": "One day fewer",
+  "@guestPassDaysLess": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassDaysMore": "One day more",
+  "@guestPassDaysMore": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassEdit": "Edit the pass",
   "@guestPassEdit": {
     "description": "#3308 guest passes sold at the desk"
@@ -22902,6 +22914,10 @@
       }
     }
   },
+  "guestPassMethod": "Payment method",
+  "@guestPassMethod": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassName": "Name",
   "@guestPassName": {
     "description": "#3308 guest passes sold at the desk"
@@ -22917,6 +22933,14 @@
   "guestPassPaid": "Paid at the desk",
   "@guestPassPaid": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassPaymentOpen": "No payment is recorded: the invoice stays open.",
+  "@guestPassPaymentOpen": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassPaymentRecorded": "The payment is recorded with the sale.",
+  "@guestPassPaymentRecorded": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassPerDay": "{price} per day",
   "@guestPassPerDay": {
@@ -22944,6 +22968,10 @@
   "@guestPassPriceInvalid": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassProblemBeforeToday": "The pass starts before today. Choose another first day.",
+  "@guestPassProblemBeforeToday": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassProblemDays": "A pass lasts 1 to 31 days.",
   "@guestPassProblemDays": {
     "description": "#3308 guest passes sold at the desk"
@@ -22951,6 +22979,15 @@
   "guestPassProblemEndBeforeStart": "The end is before the start.",
   "@guestPassProblemEndBeforeStart": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemHorizon": "Bookings are open until {last}: the pass must end by then.",
+  "@guestPassProblemHorizon": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
   },
   "guestPassProblemHourlyOneDay": "An hourly pass is for one day.",
   "@guestPassProblemHourlyOneDay": {
@@ -22963,6 +23000,14 @@
   "guestPassProblemNoSeat": "Choose a place.",
   "@guestPassProblemNoSeat": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemOfferUnavailable": "This pass is no longer on sale. Choose another pass.",
+  "@guestPassProblemOfferUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassProblemSeatUnavailable": "This place can no longer be booked. Choose another place.",
+  "@guestPassProblemSeatUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassRevokeCancelled": "{count, plural, =0{No booking cancelled} one{{count} booking cancelled} other{{count} bookings cancelled}}",
   "@guestPassRevokeCancelled": {
@@ -23060,6 +23105,30 @@
   "@guestPassState": {
     "description": "the records table's state column (#3829)"
   },
+  "guestPassSummary": "{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}",
+  "@guestPassSummary": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "guestPassTo": "To",
   "@guestPassTo": {
     "description": "#3308 guest passes sold at the desk"
@@ -23075,6 +23144,15 @@
         "type": "String"
       },
       "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPassUnavailable": "{name} (unavailable)",
+  "@guestPassUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
@@ -26411,6 +26489,23 @@
   "invoiceCreditNoteUnknown": "The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.",
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
+  },
+  "invoiceDetailPricesIncludeVat": "Prices include VAT",
+  "@invoiceDetailPricesIncludeVat": {
+    "description": "#5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross."
+  },
+  "invoiceDetailTotalGross": "Invoice total, VAT included",
+  "@invoiceDetailTotalGross": {
+    "description": "#5221 Label of the invoice total when its prices include VAT."
+  },
+  "invoiceDetailVatIncluded": "VAT {rate} included",
+  "@invoiceDetailVatIncluded": {
+    "description": "#5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
   },
   "invoiceDetailedToggle": "Include the detailed annex (check-ins, services, payments)",
   "@invoiceDetailedToggle": {
@@ -31119,9 +31214,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "This bill can no longer be matched: choose another.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Matched",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "From {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "This month still expects {remaining}. Pick the lessor’s bill that covers it.",
   "@leaseMatchHint": {
@@ -31144,6 +31252,10 @@
   "leaseMatchLine": "Line of the bill",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Choose the line of the bill that pays this month.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Bill {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -34156,6 +34268,20 @@
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
   },
+  "meCalendarSiteTime": "{times} in {place}",
+  "@meCalendarSiteTime": {
+    "description": "#5224 a date of a business on another clock: its time there, e.g. \"1:00 PM – 9:00 PM in New York\"",
+    "placeholders": {
+      "times": {
+        "type": "String",
+        "example": "1:00 PM – 9:00 PM"
+      },
+      "place": {
+        "type": "String",
+        "example": "New York"
+      }
+    }
+  },
   "meCalendarSubscribe": "Subscribe from another calendar",
   "@meCalendarSubscribe": {
     "description": "#4735 M2 the person's calendar: open the subscription address sheet"
@@ -34175,6 +34301,16 @@
   "meCommandNewMessage": "New message",
   "@meCommandNewMessage": {
     "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNoSuchDay": "“{text}” is not a day of the calendar: check the day and the month",
+  "@meCommandNoSuchDay": {
+    "description": "#5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "2026-02-31"
+      }
+    }
   },
   "meCommandNone": "Nothing matches “{query}”",
   "@meCommandNone": {
@@ -48266,6 +48402,27 @@
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"
   },
+  "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
+  "@reportPreviewOfInvoice": {
+    "description": "#5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPreviewOfPeriod": "Quick preview — {period}",
+  "@reportPreviewOfPeriod": {
+    "description": "#5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "reportPreviewSimulated": "Quick preview — sample data",
   "@reportPreviewSimulated": {
     "description": "Report UX: presets, quick preview, download (#474)"
@@ -49714,6 +49871,15 @@
       }
     }
   },
+  "scheduleEveryProblem": "A whole number from 1 to {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{every week} other{every {count} weeks}}",
   "@scheduleEveryWeeks": {
     "description": "#3485 Schedule interval or repetition count (ICU plural).",
@@ -49735,6 +49901,15 @@
   "@scheduleNew": {
     "description": "Shown as a button or chip label in expense schedule sheet (money), and 1 other place."
   },
+  "scheduleNextDates": "Next due dates: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "next: {date}",
   "@scheduleNextDue": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49754,6 +49929,10 @@
   "schedulePending": "Scheduled — waiting for the validators to confirm it.",
   "@schedulePending": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "scheduleRunsUntilEnded": "Repeats until it is ended",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
   },
   "scheduleStartsOn": "First occurrence",
   "@scheduleStartsOn": {
@@ -49775,6 +49954,24 @@
   "@scheduleStatusRejected": {
     "description": "Shown as a text in expense schedule sheet (money)."
   },
+  "scheduleStopsAfter": "{count, plural, one{Stops after {count} time} other{Stops after {count} times}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Last due date on or before {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Schedule it",
   "@scheduleSubmit": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49795,6 +49992,15 @@
   "scheduleTimesLabel": "Repetitions (empty = until the end date)",
   "@scheduleTimesLabel": {
     "description": "Shown as the label of a field in expense schedule sheet (money)."
+  },
+  "scheduleTimesProblem": "A whole number from 1 to {max}, or empty to repeat until the end date.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "scheduleTitleLabel": "What (e.g. Internet)",
   "@scheduleTitleLabel": {
@@ -57690,17 +57896,46 @@
       }
     }
   },
-  "statementDeskBalanceCredit": "Credit: this amount is in your favour",
+  "statementDeskAccountCovered": "Your credit covers the open invoices",
+  "@statementDeskAccountCovered": {
+    "description": "#5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly."
+  },
+  "statementDeskAccountInFavour": "This amount is in your favour",
+  "@statementDeskAccountInFavour": {
+    "description": "#5222 Note under the across-months tile when the workspace owes the member."
+  },
+  "statementDeskAccountOwes": "{count, plural, one{You still owe this: {count} open invoice} other{You still owe this: {count} open invoices}}",
+  "@statementDeskAccountOwes": {
+    "description": "#5222 Note under the across-months tile when the member still owes money; count is the number of open invoices, an integer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementDeskAccountSettled": "Nothing is open",
+  "@statementDeskAccountSettled": {
+    "description": "#5222 Note under the across-months tile when nothing is open either way."
+  },
+  "statementDeskAccountTitle": "Across months",
+  "@statementDeskAccountTitle": {
+    "description": "#5222 Label of the statement desk's tile for the member's account across all months, beside the month's balance."
+  },
+  "statementDeskAccountUnknown": "Not read yet: this month alone says nothing about earlier invoices",
+  "@statementDeskAccountUnknown": {
+    "description": "#5222 Note under the across-months tile while the account has not been read: never read as settled."
+  },
+  "statementDeskBalanceCredit": "This month: this amount is in your favour",
   "@statementDeskBalanceCredit": {
-    "description": "#4068 Note under the balance tile when the balance is positive (a credit)."
+    "description": "#4068 Note under the balance tile when the balance is positive (a credit). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceOwed": "Owed: you owe this amount",
+  "statementDeskBalanceOwed": "This month: you owe this amount",
   "@statementDeskBalanceOwed": {
-    "description": "#4068 Note under the balance tile when the balance is negative (owed)."
+    "description": "#4068 Note under the balance tile when the balance is negative (owed). #5222: scoped to the month shown; the account across months is the tile beside it."
   },
-  "statementDeskBalanceSettled": "Settled: nothing is owed",
+  "statementDeskBalanceSettled": "This month: nothing is owed",
   "@statementDeskBalanceSettled": {
-    "description": "#4068 Note under the balance tile when the balance is zero."
+    "description": "#4068 Note under the balance tile when the balance is zero. #5222: scoped to the month shown; the account across months is the tile beside it."
   },
   "statementDeskColLine": "Line",
   "@statementDeskColLine": {

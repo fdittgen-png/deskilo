@@ -13,6 +13,7 @@ import 'package:deskilo/features/me/application/me_meeting_commands.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/domain/me_meeting.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
+import 'package:deskilo/features/me/presentation/me_meeting_guests.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -43,9 +44,12 @@ class _Meetings implements MeMeetingRepository {
   final answers = <MeMeetingAnswer>[];
   int cancelled = 0;
 
+  /// The people offered; #5223 namesakes are set by a test.
+  List<MeMeetingPerson> people = const [MeMeetingPerson(id: 'u-ana', name: 'Ana Weber')];
+
   @override
   Future<List<MeMeetingPerson>> invitable(String query) async =>
-      const [MeMeetingPerson(id: 'u-ana', name: 'Ana Weber')];
+      [for (final p in people) if (p.name.toLowerCase().contains(query.toLowerCase())) p];
 
   @override
   Future<MeMeeting> read(String id) async => meeting;
@@ -105,7 +109,7 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<void> _screen(WidgetTester tester, _Meetings meetings) async {
+Future<void> _screen(WidgetTester tester, _Meetings meetings, {Size size = const Size(420, 1400)}) async {
   final router = GoRouter(
     initialLocation: '/me/calendar',
     routes: [GoRoute(path: '/me/calendar', builder: (_, _) => MeCalendarScreen(openBusiness: (_, _, _) async {}))],
@@ -114,7 +118,7 @@ Future<void> _screen(WidgetTester tester, _Meetings meetings) async {
     tester,
     null,
     router: router,
-    size: const Size(420, 1400),
+    size: size,
     overrides: [
       clockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
@@ -280,6 +284,71 @@ void main() {
     expect(meetings.cancelled, 1);
   });
 
+  // #5223 -- two people of one name are told apart by the businesses shared with them, on the row and on the chip
+  for (final width in [360.0, 1366.0]) {
+    testWidgets('two namesakes are two people, told apart, chosen and taken away one by one ($width wide)', (tester) async {
+      final meetings = _Meetings(_meeting())
+        ..people = const [
+          MeMeetingPerson(id: 'u-a1', name: 'Avery Cedar', spaces: ['Atelier Nord', 'Atelier Sud']),
+          MeMeetingPerson(id: 'u-a2', name: 'Avery Cedar', spaces: ['Hudson Cooperative']),
+        ];
+      await _screen(tester, meetings, size: Size(width, 1400));
+      await tester.tap(find.byKey(const ValueKey('me-calendar-new-meeting')));
+      await _settle(tester);
+      await tester.enterText(find.byKey(const ValueKey('me-meeting-title')), 'Review');
+
+      Future<void> invite(String id) async {
+        await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-add-guests')));
+        await tester.tap(find.byKey(const ValueKey('me-meeting-add-guests')));
+        await _settle(tester);
+        await tester.enterText(find.byKey(const ValueKey('me-meeting-guest-query')), 'Avery');
+        await _settle(tester);
+        await tester.tap(find.byKey(ValueKey('me-meeting-invite-$id')));
+        await _settle(tester);
+      }
+
+      await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-add-guests')));
+      await tester.tap(find.byKey(const ValueKey('me-meeting-add-guests')));
+      await _settle(tester);
+      expect(find.text('Avery Cedar'), findsNWidgets(2), reason: 'each once, by account');
+      expect(find.text('Atelier Nord, Atelier Sud'), findsOneWidget);
+      expect(find.text('Hudson Cooperative'), findsOneWidget);
+      final first = tester.getSemantics(find.byKey(const ValueKey('me-meeting-invite-u-a1')));
+      expect(first.label, contains('Atelier Nord'), reason: 'read out, not only seen');
+      await tester.tap(find.byKey(const ValueKey('me-meeting-guest-search-close')));
+      await _settle(tester);
+
+      await invite('u-a1');
+      await invite('u-a2');
+      expect(find.text('Avery Cedar · Atelier Nord'), findsOneWidget);
+      expect(find.text('Avery Cedar · Hudson Cooperative'), findsOneWidget);
+
+      // taken away and chosen again: the other keeps their chip
+      await tester.tap(find.descendant(
+        of: find.byKey(const ValueKey('me-meeting-guest-u-a1')),
+        matching: find.byIcon(Icons.clear),
+      ));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('me-meeting-guest-u-a1')), findsNothing);
+      expect(find.text('Avery Cedar'), findsOneWidget, reason: 'alone, the name is enough');
+      await invite('u-a1');
+      expect(find.byKey(const ValueKey('me-meeting-guest-u-a1')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-save')));
+      await tester.tap(find.byKey(const ValueKey('me-meeting-save')));
+      await _settle(tester);
+      expect(meetings.saved.single.guests, unorderedEquals(['u-a1', 'u-a2']));
+    });
+  }
+
+  test('#5223 a chip names the shared business only beside a namesake', () {
+    const a = MeMeetingPerson(id: 'a', name: 'Avery Cedar', spaces: ['Nord']);
+    const b = MeMeetingPerson(id: 'b', name: 'Avery Cedar', spaces: ['Sud']);
+    const c = MeMeetingPerson(id: 'c', name: 'Blair Cedar');
+    expect(meMeetingPersonLabel(a, among: const [a, c]), 'Avery Cedar');
+    expect(meMeetingPersonLabel(a, among: const [a, b]), 'Avery Cedar · Nord');
+    expect(meMeetingPersonLabel(c, among: const [a, b, c]), 'Blair Cedar');
+  });
+
   group('the Demo keeps the meetings', () {
     test('a new time asks every guest again; a declined meeting leaves the calendar', () async {
       final demo = DemoMeMeetings(DemoFixture.build());
@@ -306,7 +375,11 @@ void main() {
 
     test('only people the persona shares a house with can be invited', () async {
       final demo = DemoMeMeetings(DemoFixture.build());
-      expect(await demo.invitable(''), isNotEmpty);
+      final people = await demo.invitable('');
+      expect(people, isNotEmpty);
+      // #5223 -- each person once, by account; namesakes each carry the businesses shared with them
+      expect(people.map((p) => p.id).toSet(), hasLength(people.length));
+      expect(people.every((p) => p.spaces.isNotEmpty), isTrue);
       expect(() => demo.save(_draft(guests: ['someone-else'])), throwsStateError);
     });
   });

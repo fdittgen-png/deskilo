@@ -21,7 +21,7 @@ class SupabaseMeMeetingRepository implements MeMeetingRepository {
     return [
       for (final row in rows ?? const <Object?>[])
         if (JsonReader.of(row, context: 'person to invite') case final p)
-          MeMeetingPerson(id: p.string('id'), name: p.stringOr('name')),
+          MeMeetingPerson(id: p.string('id'), name: p.stringOr('name'), spaces: p.strings('spaces')),
     ];
   }
 

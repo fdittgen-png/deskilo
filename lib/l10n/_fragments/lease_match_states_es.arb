@@ -1,0 +1,20 @@
+{
+  "@@locale": "es",
+  "leaseMatchBillGone": "Esta factura ya no se puede conciliar: elija otra.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
+  "leaseMatchLineChoose": "Elija la línea de la factura que paga este mes.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
+  },
+  "leaseMatchFrom": "De {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  }
+}
