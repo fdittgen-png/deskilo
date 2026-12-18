@@ -4,7 +4,7 @@
 -- whoever lacks that right (viewFinances: the till's cash and the track IDs; workspaceSettings: the filing profiles and
 -- the privacy records); a table appended later is written last. No client reads or writes the rows. Rolled back.
 begin;
-select plan(8);
+select plan(10);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -52,6 +52,14 @@ select is(pg_temp.exported(1), (select array_agg(table_name order by ord) from p
   'the owner''s export answers every table, in the rows'' order');
 select is(pg_temp.exported(2), (select array_agg(table_name order by ord) from public.export_tables where required_permission is null),
   'a member who may only export reads every table but the twelve');
+
+-- the client records' holds are written only for an exporter holding the records' administrator right (#4182)
+select ok(not ('client_record_holds' = any (pg_temp.exported(2))),
+  'without the client records'' administrator right the export leaves the client records'' holds out');
+update public.workspaces set role_permissions = '{"member": ["exportData", "administerClientRecords"]}' where id = pg_temp.u(101);
+select ok('client_record_holds' = any (pg_temp.exported(2)),
+  'with the client records'' administrator right the export writes the client records'' holds');
+update public.workspaces set role_permissions = '{"member": ["exportData"]}' where id = pg_temp.u(101);
 
 -- a table appended later is written last
 create table public.zz_export_probe (id uuid primary key default gen_random_uuid(), workspace_id uuid, created_datetime timestamptz default now());
