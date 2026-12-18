@@ -6,12 +6,11 @@
 // is another revision, a stale version is refused, a confirmed order is
 // cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
-// Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
+// Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
-import '../demo_names.dart';
 import '../demo_table.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
@@ -26,7 +25,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     this.vatPercent = 20,
     this.currency = 'EUR',
     required this._clock,
+    this.drawNumber,
   });
+
+  /// #4996 -- the next number of the space's series (`demoDrawNumber`); unset, the repository counts its own.
+  final String Function(String journal)? drawNumber;
 
   static bool _always() => true;
 
@@ -135,41 +138,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _of(workspaceId).add(o);
   }
 
-  /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
-  /// [monday], confirmed, wanted three days later -- aprons, and six mugs from
-  /// the store (#4623: delivered on the Thursday); and the draft of another
-  /// for Hanna Weiss, taken [today].
-  void seedTelephoneOrders(String workspaceId, {required DateTime monday, required DateTime today}) {
-    const aprons = StandaloneLine(description: 'Linen apron', quantity: '12', unitCode: 'piece', unitLabel: 'pc',
-        unEceCode: 'C62', unitPrice: '24');
-    const workshop = StandaloneLine(
-      description: 'Workshop day',
-      quantity: '1',
-      unitCode: 'day',
-      unitLabel: 'd',
-      unEceCode: 'DAY',
-      unitPrice: '650',
-    );
-    final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '6', unitCode: 'piece',
-        unitLabel: 'pc',
-        unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
-    seedConfirmed(
-      workspaceId,
-      subjectId: 'demo-customer-lumi',
-      lines: [aprons, mugs],
-      orderedOn: monday,
-      extras: (
-        requestedOn: addCalendarDays(monday, 3),
-        buyerReference: 'By telephone',
-        notes: 'Delivered to the shop, rue du Port.',
-      ),
-    );
-    seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today);
-    seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday);
-    _cancel(_of(workspaceId).last, 'Customer cancelled before delivery');
-  }
+  /// The last order of [workspaceId], seeded and then cancelled with [reason].
+  void seedCancelLast(String workspaceId, String reason) => _cancel(_of(workspaceId).last, reason);
 
-  String _newReference(DateTime on) => 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
+  String _newReference(DateTime on) =>
+      drawNumber?.call('order') ?? 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
 
   void _freeze(_Rev rev) {
     rev

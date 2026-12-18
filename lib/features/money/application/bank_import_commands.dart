@@ -25,7 +25,7 @@ import '../domain/bank/csv_statement.dart';
 /// the reason the file was refused before anything was sent.
 /// #4496 -- where a file goes: the bank account it is imported into (null: the one its statement's name names), and
 /// for a CSV how it is read.
-typedef BankImportInto = ({String? bankAccountId, BankCsvMapping? csv});
+typedef BankImportInto = ({String? bankAccountId, BankCsvMapping? csv, BankQifReading? qif});
 
 typedef BankImportOutcome = ({
   BankImportResult? result,
@@ -50,13 +50,13 @@ class BankImportCommands {
     required String fileName,
     required BankFileFormat format,
     required BankImportSettings settings,
-    BankImportInto into = const (bankAccountId: null, csv: null),
+    BankImportInto into = const (bankAccountId: null, csv: null, qif: null),
   }) async {
-    final (:bankAccountId, :csv) = into;
+    final (:bankAccountId, :csv, :qif) = into;
     final BankStatement statement;
     try {
       statement = fitBankStatement(
-        parseBankFile(bytes, format: format, limits: settings.limits, csv: csv),
+        parseBankFile(bytes, format: format, limits: settings.limits, csv: csv, qif: qif),
       );
     } on BankFileException catch (e, st) {
       TraceLogger.instance.warn(

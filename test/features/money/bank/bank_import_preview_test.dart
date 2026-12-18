@@ -151,6 +151,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a QIF is of the account the business picks: previewed and imported there', (tester) async {
+    await pump(tester, known: const [_known]);
+    picked = File('test/features/money/fixtures/bank/qif_statement.qif').readAsBytesSync();
+    await chooseFile(tester);
+    expect(find.text('Import a bank statement'), findsOneWidget);
+    expect(find.textContaining('Quicken (QIF)'), findsOneWidget);
+    expect(find.textContaining('Compte courant · $_iban'), findsOneWidget, reason: 'the only account, picked');
+    expect(find.text('Import 3 movements'), findsOneWidget);
+    await importIt(tester);
+    final statements = await bank.fetchStatements('ws-1');
+    expect(statements.single.account, _iban);
+    expect(await bank.fetchLines(statements.single.id), hasLength(3));
+  });
+
   testWidgets('a file that is not a statement is refused in words and nothing is imported', (tester) async {
     await pump(tester, known: const [_known]);
     final broken = String.fromCharCodes(_ofx).replaceFirst('<STMTRS>', '<NOPE>').replaceFirst('</STMTRS>', '</NOPE>');
