@@ -62,7 +62,7 @@
   "@stockPutAwayCostOrder": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayCostTotal": "Total cost (minor units)",
+  "stockPutAwayCostTotal": "Total cost before VAT",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -147,7 +147,7 @@
   "@stockReasonExpiryMalformed": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "This cost is not valid: a total in minor units, and a rate only for another currency.",
+  "stockReasonCostInvalid": "This cost is not valid: a total is an amount of the currency, and a rate only for another currency.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },

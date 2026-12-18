@@ -1469,11 +1469,11 @@ Con las funciones *Etiquetas* y *Lectura de etiquetas* activadas, una tarea de r
 
 **Público:** Miembro
 
-Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote): todos los lugares que lo tienen, con la cantidad, la variante y el lote. La mercancía cargada para otro sitio dice de qué lugar a qué lugar. Lo que salió a un cliente o a una pérdida, o volvió, se muestra aparte con el movimiento que lo movió. Las piezas de un artículo seguido por pieza se listan con su lugar, su estado y sus etiquetas.
+Abra una línea de **Stock** para ver **Dónde está** ese artículo (o ese lote): todos los lugares que lo tienen, con la cantidad, la variante y el lote. La mercancía cargada para otro sitio dice de qué lugar a qué lugar. Lo que salió a un cliente o a una pérdida, o volvió, se muestra aparte con el movimiento que lo movió: cada lugar exterior dice cuánto ha salido hacia él o ha entrado desde él. Las piezas de un artículo seguido por pieza se listan con su lugar, su estado y sus etiquetas.
 
 - **Ahora** es lo que el stock tiene en este momento; **En un día…** muestra lo que tenía al acabar ese día, reconstruido desde los movimientos. Mirar no cambia nada.
-- Los lugares en un estante suman siempre la cantidad mostrada arriba.
-- En un día pasado no se muestra la mercancía en camino; las piezas sí, desde el día en que se siguen (una pieza hecha antes no tiene historial anterior).
+- La cantidad de arriba es lo que hay en el local: los lugares del negocio suman esa cantidad. La mercancía cargada para otro sitio se cuenta aparte, en camino, y una sola vez.
+- En un día pasado la mercancía en camino se muestra como una sola cantidad, sin los traslados con los que viaja; las piezas sí, desde el día en que se siguen (una pieza hecha antes no tiene historial anterior).
 - Toque un lugar que tiene un lote para ver **Todos los movimientos** de ese lote, desde la entrega con la que llegó hasta su salida; el botón de cronología de una pieza muestra **Todos los movimientos de esta pieza**. Un documento que no puede ver se nombra por su tipo, nunca se omite.
 - **Buscar un código de trazabilidad** (el botón de código arriba en **Existencias**) acepta un código de lote tal como se recibió, el código de la etiqueta de un lote o la etiqueta de una pieza, escrito o escaneado. Lista los lotes y las piezas que lo llevan y las ventas que los tomaron. Toque un lote o una pieza para ver todos sus movimientos; toque una venta para ver lo que tomó esa línea del ticket: cada lote con su cantidad, cada pieza por su etiqueta. Un ticket que no puede ver se nombra por su tipo y no se abre. Si no se encuentra nada, se indica; una búsqueda rechazada o fallida lo indica y puede repetirse.
 

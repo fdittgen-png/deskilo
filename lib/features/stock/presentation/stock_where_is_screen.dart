@@ -5,6 +5,9 @@
 // or came back, with the movement that moved it; the pieces with their place, state and tags. The real places add up to
 // what the item holds, and the screen says so. A failed read says so and can be asked again; it is never an empty list.
 // #4432: a place row with a lot, and a piece, open "Every movement" of that lot or piece.
+// #5225: on site and on the road are told apart, each said once; a place outside says which way the goods went; places
+// and units read as the stock's lists read them.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +24,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_where_is.dart';
 import '../providers/stock_providers.dart';
 import 'stock_chain_section.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 
 class StockWhereIsScreen extends ConsumerStatefulWidget {
@@ -72,7 +76,7 @@ class _State extends ConsumerState<StockWhereIsScreen> {
   }
 }
 
-class _Answer extends StatelessWidget {
+class _Answer extends ConsumerWidget {
   const _Answer({required this.answer, required this.workspaceId, required this.at, required this.today, required this.onDay, required this.onNow});
 
   final WhereIsAnswer answer;
@@ -83,30 +87,45 @@ class _Answer extends StatelessWidget {
   final VoidCallback onNow;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    // #5225 -- the places by the words the stock's lists use: the full address of a shelf, the app's word for a supplier.
+    final words = _Words(byId: stockPlaceWords(ref, l10n, workspaceId), byCode: stockPlaceWordsByCode(ref, l10n, workspaceId));
+    final road = answer.onTheRoad;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         Text(answer.itemName, key: const ValueKey('stock-where-item'), style: theme.textTheme.titleLarge),
         const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.stockWhereIsOnHand(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(answer.onHand), answer.unit)),
-          key: const ValueKey('stock-where-on-hand'),
-          style: theme.textTheme.titleMedium,
-        ),
+        // #5225 -- what is on site and what is on the road, each once; never one total that mixes the two.
+        Text(l10n.stockWhereIsOnSite(_quantity(context, answer.onSite, answer.unit)), key: const ValueKey('stock-where-on-hand'), style: theme.textTheme.titleMedium),
+        if (!road.isZero) Text(l10n.stockWhereIsOnRoad(_quantity(context, road, answer.unit)), key: const ValueKey('stock-where-on-road'), style: theme.textTheme.bodyMedium),
         const SizedBox(height: AppSpacing.sm),
         _DateChips(at: at, today: today, onDay: onDay, onNow: onNow),
         const SizedBox(height: AppSpacing.md),
-        ..._places(context, answer, workspaceId),
-        ..._transit(context, answer),
-        ..._away(context, answer),
+        ..._places(context, answer, workspaceId, words),
+        ..._transit(context, answer, words),
+        ..._away(context, answer, words),
         ..._pieces(context, answer, at, workspaceId),
       ],
     );
   }
 }
+
+/// The places as the stock's lists name them, by id and by code; a place they do not know keeps the answer's code.
+class _Words {
+  const _Words({required this.byId, required this.byCode});
+
+  final Map<String, String> byId;
+  final Map<String, String> byCode;
+
+  String place(WhereIsPlace p) => byId[p.locationId] ?? _placeTitle(p);
+  String code(String code) => byCode[code] ?? code;
+}
+
+/// #5225 -- a quantity with its unit, in the reader's words ("6 pieces", "2.5 kg").
+String _quantity(BuildContext context, ExactQuantity q, String unit) => stockQuantityText(context.l10n, q, appFormatOf(context).shownQuantity(q), unit);
 
 String _what(BuildContext context, WhereIsPlace p) {
   final l10n = context.l10n;
@@ -151,61 +170,75 @@ class _DateChips extends StatelessWidget {
   }
 }
 
-List<Widget> _places(BuildContext context, WhereIsAnswer answer, String workspaceId) {
+List<Widget> _places(BuildContext context, WhereIsAnswer answer, String workspaceId, _Words words) {
   final l10n = context.l10n;
-  final real = answer.real.toList();
+  final here = answer.onSitePlaces.toList();
   return [
-    if (real.isEmpty) Text(l10n.stockWhereIsNowhere, key: const ValueKey('stock-where-nowhere')),
-    for (final p in real)
+    if (here.isEmpty) Text(l10n.stockWhereIsNowhere, key: const ValueKey('stock-where-nowhere')),
+    for (final p in here)
       ListTile(
         key: ValueKey('stock-where-place-${p.locationId}-${p.variantId ?? ''}-${p.lotId ?? ''}'),
         contentPadding: EdgeInsets.zero,
-        title: Text(_placeTitle(p)),
+        title: Text(words.place(p)),
         subtitle: Text(_what(context, p)),
-        trailing: Text(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.quantity), answer.unit), style: Theme.of(context).textTheme.titleMedium),
+        trailing: Text(_quantity(context, p.quantity, answer.unit), style: Theme.of(context).textTheme.titleMedium),
         onTap: p.lotId == null ? null : () => showStockChainSheet(context, workspaceId: workspaceId, lotId: p.lotId),
       ),
   ];
 }
 
-List<Widget> _transit(BuildContext context, WhereIsAnswer answer) {
+/// #5225 -- the road once: each transfer with its from and to now; at a past day (a transfer keeps no past states) the
+/// ledger's road balance alone.
+List<Widget> _transit(BuildContext context, WhereIsAnswer answer, _Words words) {
   final l10n = context.l10n;
-  final transit = answer.transit;
-  if (transit == null || transit.isEmpty) return const [];
+  final transit = answer.transit ?? const <WhereIsTransit>[];
+  final road = answer.onTheRoad;
+  if (transit.isEmpty && road.isZero) return const [];
   return [
     _Heading(l10n.stockWhereIsTransit),
     for (final t in transit)
       ListTile(
         key: ValueKey('stock-where-transit-${t.transferId}-${t.lotId ?? ''}'),
         contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockWhereIsTransitLine(t.fromCode, t.toCode)),
-        trailing: Text(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(t.quantity), answer.unit), style: Theme.of(context).textTheme.titleMedium),
+        title: Text(l10n.stockWhereIsTransitLine(words.code(t.fromCode), words.code(t.toCode))),
+        trailing: Text(_quantity(context, t.quantity, answer.unit), style: Theme.of(context).textTheme.titleMedium),
+      ),
+    if (transit.isEmpty)
+      ListTile(
+        key: const ValueKey('stock-where-transit-total'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(l10n.stockWhereIsOnRoad(_quantity(context, road, answer.unit))),
       ),
   ];
 }
 
-List<Widget> _away(BuildContext context, WhereIsAnswer answer) {
+/// #5225 -- a place outside says which way the goods went, never a signed balance: "54 pieces came in", "2 pieces went out".
+List<Widget> _away(BuildContext context, WhereIsAnswer answer, _Words words) {
   final l10n = context.l10n;
-  final away = answer.places.where((p) => p.isVirtual).toList();
+  final away = answer.outside.toList();
   if (away.isEmpty && answer.documents.isEmpty) return const [];
+  final small = Theme.of(context).textTheme.bodySmall;
   return [
     _Heading(l10n.stockWhereIsAway),
     for (final p in away)
       ListTile(
         key: ValueKey('stock-where-away-${p.locationId}-${p.lotId ?? ''}'),
         contentPadding: EdgeInsets.zero,
-        title: Text(_placeTitle(p)),
+        title: Text(words.place(p)),
         subtitle: Text(_what(context, p)),
-        trailing: Text(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.quantity), answer.unit)),
+        trailing: Text(
+          p.cameIn ? l10n.stockWhereIsCameIn(_quantity(context, -p.quantity, answer.unit)) : l10n.stockWhereIsWentOut(_quantity(context, p.quantity, answer.unit)),
+          key: ValueKey('stock-where-away-amount-${p.locationId}-${p.lotId ?? ''}'),
+        ),
       ),
     for (final d in answer.documents)
       ListTile(
         key: ValueKey('stock-where-document-${d.movementId}'),
         dense: true,
         contentPadding: EdgeInsets.zero,
-        title: Text('${d.reason} \u00b7 ${d.fromCode} \u2192 ${d.toCode}'),
+        title: Text('${stockMoveReasonText(l10n, d.reason)} \u00b7 ${words.code(d.fromCode)} \u2192 ${words.code(d.toCode)}'),
         subtitle: Text(appFormatOf(context).date(d.occurredAt)),
-        trailing: Text(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(d.quantity), answer.unit)),
+        trailing: Text(_quantity(context, d.quantity, answer.unit), style: small),
       ),
   ];
 }

@@ -62,7 +62,7 @@
   "@stockPutAwayCostOrder": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayCostTotal": "Costo totale (unità minori)",
+  "stockPutAwayCostTotal": "Costo totale IVA esclusa",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -147,7 +147,7 @@
   "@stockReasonExpiryMalformed": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Questo costo non è valido: un totale in unità minori e un tasso solo per un’altra valuta.",
+  "stockReasonCostInvalid": "Questo costo non è valido: un totale è un importo della valuta e un tasso solo per un’altra valuta.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },

@@ -8,9 +8,36 @@
   "@stockWhereIsOpen": {
     "description": "#4434 where is it"
   },
-  "stockWhereIsOnHand": "{quantity} in all",
-  "@stockWhereIsOnHand": {
-    "description": "#4434 where is it",
+  "stockWhereIsOnSite": "{quantity} on site",
+  "@stockWhereIsOnSite": {
+    "description": "#5225 where is it: what the business holds on site; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsOnRoad": "{quantity} on the road",
+  "@stockWhereIsOnRoad": {
+    "description": "#5225 where is it: what is loaded and not yet received; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsCameIn": "{quantity} came in",
+  "@stockWhereIsCameIn": {
+    "description": "#5225 where is it: what came in from a place outside (a supplier); quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsWentOut": "{quantity} went out",
+  "@stockWhereIsWentOut": {
+    "description": "#5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"

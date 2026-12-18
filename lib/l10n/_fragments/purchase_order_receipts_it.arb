@@ -6,6 +6,7 @@
   "purchaseOrderReceiveNothing": "Indica cosa è arrivato di almeno una riga",
   "purchaseOrderReceivedOn": "Arrivato il",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
   "purchaseBillOrder": "Ordine di acquisto",
   "purchaseBillOrderHint": "L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili",

@@ -16,6 +16,7 @@ import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo/features/stock/presentation/stock_where_is_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,6 +56,28 @@ class _Chain implements StockTraceChainReader {
   }
 }
 
+/// #5225 -- one answer, as a server sends it for a past day: the road as a place of the ledger, no transfers.
+class _Fixed implements StockWhereIs {
+  _Fixed(this.answer);
+
+  final WhereIsAnswer answer;
+
+  @override
+  Future<WhereIsAnswer> whereIs(String workspaceId, String itemId, {String? lotId, DateTime? at}) async => answer;
+}
+
+WhereIsAnswer _pastAnswer() => WhereIsAnswer.fromJson({
+  'item': {'id': 'i1', 'name': 'Mugs', 'unit': 'piece'},
+  'as_of': '2026-11-22T00:00:00+00:00',
+  'on_hand': '9.000000',
+  'places': [
+    {'location_id': 'a', 'location_code': 'MAIN', 'location_name': '', 'location_kind': 'warehouse', 'virtual': false, 'quantity': '7.000000'},
+    {'location_id': 'b', 'location_code': 'TRANSIT', 'location_name': '', 'location_kind': 'in_transit', 'virtual': false, 'quantity': '2.000000'},
+    {'location_id': 'c', 'location_code': 'LOSS', 'location_name': '', 'location_kind': 'loss', 'virtual': true, 'quantity': '1.000000'},
+  ],
+  'documents': <Object?>[],
+});
+
 Future<void> _frames(WidgetTester tester) async {
   await tester.pump();
   for (var i = 0; i < 8; i++) {
@@ -75,6 +98,8 @@ Future<void> _open(WidgetTester tester, StockWhereIs port, String itemId, Size s
     overrides: [
       ...standardTestOverrides(),
       stockWhereIsProvider.overrideWithValue(port),
+      // #5225 -- the places as the stock's lists name them
+      stockConfigCommandsProvider.overrideWithValue(DemoStockConfigCommands('ws-1')),
       stockTraceChainReaderProvider.overrideWithValue(chain ?? _Chain()),
     ],
   );
@@ -97,7 +122,39 @@ void main() {
         }
         expect(answer.transit, isNotEmpty, reason: 'six mugs are on the road in the Demo');
         expect(find.text(_en.stockWhereIsTransit), findsOneWidget);
-        expect(find.text(_en.stockWhereIsTransitLine(answer.transit!.first.fromCode, answer.transit!.first.toCode)), findsOneWidget);
+        final t = answer.transit!.first;
+        // #5225 -- from and to by the words the stock's lists use: a known place by its address and name
+        expect(find.byKey(ValueKey('stock-where-transit-${t.transferId}-${t.lotId ?? ''}')), findsOneWidget);
+        expect(find.textContaining(_en.stockWhereIsTransitLine('MAIN · Main store', '')), findsOneWidget);
+      });
+
+      // #5225 -- on site and on the road are said apart, each once; the places outside say which way the goods went, the
+      // shelf by its whole address, the pieces in the reader's plural.
+      testWidgets('#5225 the mugs: 46 pieces on site, 6 on the road once, 54 came in and 2 went out', (tester) async {
+        await _open(tester, _demo(), 'demo-item-mugs', size);
+        final answer = await _demo().whereIs('ws-1', 'demo-item-mugs');
+        expect(find.text(_en.stockWhereIsOnSite('46 pieces')), findsOneWidget);
+        expect(find.text(_en.stockWhereIsOnRoad('6 pieces')), findsOneWidget);
+        expect(find.textContaining('in all'), findsNothing, reason: 'no total mixes on site and the road');
+        final road = answer.places.where((p) => p.onTheRoad).single;
+        expect(find.byKey(ValueKey('stock-where-away-${road.locationId}-')), findsNothing, reason: 'the road is not a place outside');
+        expect(find.byKey(ValueKey('stock-where-place-${road.locationId}--')), findsNothing, reason: 'nor a place on site');
+        expect(find.text(_en.stockWhereIsCameIn('54 pieces')), findsOneWidget, reason: 'the supplier: came in, never -54');
+        expect(find.text(_en.stockWhereIsWentOut('2 pieces')), findsOneWidget);
+        expect(find.textContaining('-54'), findsNothing);
+        expect(find.text('MAIN-SHELF-A · Shelf A'), findsOneWidget, reason: 'a shelf by its whole address, as the stock list shows it');
+        expect(find.text(_en.purchasesSupplier), findsOneWidget, reason: 'a place outside by the app\'s word, not its code');
+        expect(find.textContaining('36 piece'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#5225 at a past day the road is one quantity, never a place outside', (tester) async {
+        await _open(tester, _Fixed(_pastAnswer()), 'i1', size);
+        expect(find.text(_en.stockWhereIsOnSite('7 pieces')), findsOneWidget);
+        expect(find.text(_en.stockWhereIsOnRoad('2 pieces')), findsNWidgets(2), reason: 'on top, and as the road\'s one line');
+        expect(find.byKey(const ValueKey('stock-where-transit-total')), findsOneWidget);
+        expect(find.byKey(const ValueKey('stock-where-away-b-')), findsNothing);
+        expect(find.text(_en.stockWhereIsWentOut('1 piece')), findsOneWidget, reason: 'one piece, in the singular');
       });
 
       testWidgets('the gift basket: its pieces are listed with their tag', (tester) async {
@@ -162,6 +219,17 @@ void main() {
     expect(today.onHand, now.onHand, reason: 'replayed at this moment the movements give the balances');
   });
 
+  test('#5225 every piece is somewhere: what came in from outside is what is on site, on the road and went out again', () async {
+    final a = await _demo().whereIs('ws-1', 'demo-item-mugs');
+    var outside = ExactQuantity.zero;
+    for (final p in a.outside) {
+      outside = outside + p.quantity;
+    }
+    expect(a.onSite + a.onTheRoad + outside, ExactQuantity.zero, reason: '54 - 2 = 46 + 6, once');
+    expect(a.outside.where((p) => p.cameIn), isNotEmpty);
+    expect(a.onTheRoad, ExactQuantity.parse('6'));
+  });
+
   test('the answer of the server is read as it comes: places, road, documents, pieces, and the balance', () {
     final a = WhereIsAnswer.fromJson({
       'item': {'id': 'i1', 'name': 'Mugs', 'unit': 'piece'},
@@ -184,6 +252,10 @@ void main() {
     });
     expect(a.balances, isTrue);
     expect(a.real.length, 2);
+    // #5225 -- the server counts the road among its real places: the screen says it apart
+    expect((a.onSite, a.onTheRoad), (ExactQuantity.parse('7'), ExactQuantity.parse('2')));
+    expect(a.onSitePlaces.map((p) => p.locationCode), ['MAIN']);
+    expect(a.outside.map((p) => p.locationCode), ['LOSS']);
     expect(a.transit!.single.toCode, 'ANNEX');
     expect(a.documents.single.reason, 'loss');
     expect(a.pieces, isEmpty);

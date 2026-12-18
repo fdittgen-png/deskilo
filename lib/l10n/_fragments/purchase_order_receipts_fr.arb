@@ -6,6 +6,7 @@
   "purchaseOrderReceiveNothing": "Indiquez ce qui est arrivé d’au moins une ligne",
   "purchaseOrderReceivedOn": "Arrivé le",
   "purchaseOrderReceiveLine": "{description} ({left} à venir)",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceiveNote": "Note (facultative)",
   "purchaseBillOrder": "Bon de commande",
   "purchaseBillOrderHint": "La commande que cette facture règle : ses montants sont repris et restent modifiables",
