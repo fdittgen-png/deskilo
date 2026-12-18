@@ -26014,7 +26014,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockQuantityPieces": "{count, plural, =1{{quantity} pieza} other{{quantity} piezas}}",
+  "stockQuantityPieces": "{count, plural, one{{quantity} pieza} other{{quantity} piezas}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "No se pudieron leer las existencias. Nada se muestra como vacío: inténtelo de nuevo.",
   "stockReasonCodeDuplicate": "Este código ya se usa.",
@@ -26726,7 +26726,7 @@
   },
   "stockWhenLabel": "Cuándo",
   "stockWhereIsAway": "Salido o venido de fuera",
-  "stockWhereIsCameIn": "{quantity} entrado(s)",
+  "stockWhereIsCameIn": "{quantity} de entrada",
   "stockWhereIsNow": "Ahora",
   "stockWhereIsNowhere": "Nada de esto está en un lugar en esa fecha.",
   "stockWhereIsOnRoad": "{quantity} en camino",
@@ -26739,7 +26739,7 @@
   "stockWhereIsTitle": "Dónde está",
   "stockWhereIsTransit": "En camino",
   "stockWhereIsTransitLine": "De {from} a {to}",
-  "stockWhereIsWentOut": "{quantity} salido(s)",
+  "stockWhereIsWentOut": "{quantity} de salida",
   "subprocessAttendance": "Asistencia y uso",
   "subprocessAttendanceDesc": "Registrar asistencia y cerrar entradas al final del día.",
   "subprocessAvailability": "Días y horarios de apertura",

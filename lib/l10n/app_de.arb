@@ -26014,7 +26014,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockQuantityPieces": "{count, plural, =1{{quantity} Stück} other{{quantity} Stück}}",
+  "stockQuantityPieces": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",
   "stockReasonCodeDuplicate": "Dieser Code wird schon verwendet.",

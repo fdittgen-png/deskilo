@@ -47218,7 +47218,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockWhereIsCameIn(String quantity) {
-    return '$quantity entrado(s)';
+    return '$quantity de entrada';
   }
 
   @override
@@ -47269,7 +47269,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockWhereIsWentOut(String quantity) {
-    return '$quantity salido(s)';
+    return '$quantity de salida';
   }
 
   @override

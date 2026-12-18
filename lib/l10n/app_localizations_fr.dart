@@ -46162,6 +46162,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$quantity pièces',
       one: '$quantity pièce',
+      zero: '$quantity pièce',
     );
     return '$_temp0';
   }
@@ -47417,7 +47418,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockWhereIsCameIn(String quantity) {
-    return '$quantity entré(s)';
+    return '$quantity en entrée';
   }
 
   @override
@@ -47468,7 +47469,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String stockWhereIsWentOut(String quantity) {
-    return '$quantity sorti(s)';
+    return '$quantity en sortie';
   }
 
   @override

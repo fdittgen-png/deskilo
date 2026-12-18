@@ -72395,7 +72395,7 @@ abstract class AppLocalizations {
   /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{quantity} piece} other{{quantity} pieces}}'**
+  /// **'{count, plural, one{{quantity} piece} other{{quantity} pieces}}'**
   String stockQuantityPieces(int count, String quantity);
 
   /// #4161 an exact quantity and its inventory unit
