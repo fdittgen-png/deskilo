@@ -393,4 +393,4 @@ $fn$;
 revoke execute on function public.session_walk_in_v1(uuid, uuid, uuid, uuid, jsonb) from public, anon;
 grant execute on function public.session_walk_in_v1(uuid, uuid, uuid, uuid, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1198);
+select public.set_deskilo_schema_version(1199);
