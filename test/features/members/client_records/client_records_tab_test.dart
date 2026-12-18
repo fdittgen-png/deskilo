@@ -67,7 +67,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('client-records-new')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text(_en.clientRecordPurposeRequired), findsOneWidget, reason: 'nothing is sent without a purpose');
     expect(repo.records.length, before);
     await tester.enterText(

@@ -102,6 +102,7 @@ class _RecordTile extends StatelessWidget {
 
 /// One record opened on its notes, with the way to add or correct one.
 /// One record's notes, opened from its row; a writer adds a note from here.
+@visibleForTesting
 class ClientRecordNotes extends ConsumerWidget {
   const ClientRecordNotes({super.key, required this.workspaceId, required this.recordId, required this.canWrite});
 
