@@ -337,9 +337,9 @@ class _VersionForm {
       switch (domain) {
         TaxDomain.threshold => [
             _codeOrText('currency', l10n.taxRefCurrency),
-            thresholdAmountField(fields, 'cents', l10n.taxRefCents, format),
+            thresholdAmountField(fields, 'cents', l10n.taxRefCents, format, isRequired: true),
             _pick('effect', l10n.taxRefEffect, thresholdEffects),
-            thresholdAmountField(fields, 'charge_cents', l10n.taxRefChargeCents, format),
+            thresholdAmountField(fields, 'charge_cents', l10n.taxRefChargeCents, format, isRequired: false),
           ],
         TaxDomain.taxPoint => [
             _pick('standard', l10n.taxRefStandardRule,

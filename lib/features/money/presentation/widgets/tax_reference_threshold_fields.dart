@@ -63,15 +63,18 @@ FieldErrors thresholdFieldErrors(AppLocalizations l10n, FormControllers fields, 
   };
 }
 
-/// The amount field [k] of a threshold, in the currency the row names (redrawn when the currency changes).
-Widget thresholdAmountField(FormControllers fields, String k, String label, AppFormat format) => Padding(
+/// The amount field [k] of a threshold, in the currency the row names (redrawn when the currency changes); [isRequired]
+/// for the threshold itself. Without any currency there is nothing to read an amount in: the field waits, unshown, for
+/// the currency above it.
+Widget thresholdAmountField(FormControllers fields, String k, String label, AppFormat format, {required bool isRequired}) =>
+    Padding(
   padding: const EdgeInsets.only(bottom: AppSpacing.md),
   child: ValueListenableBuilder(
     valueListenable: fields[_currencyField],
     builder: (context, _, _) => switch (_currency(fields, format)) {
       final c? => AppAmountField(key: ValueKey('tax-ref-$k'), controller: fields[k], fieldKey: k, label: label, currency: c,
-        allowNegative: false, isRequired: k == 'cents'),
-      null => AppTextField(key: ValueKey('tax-ref-$k'), controller: fields[k], fieldKey: k, label: label, enabled: false),
+        allowNegative: false, isRequired: isRequired),
+      null => const SizedBox.shrink(),
     },
   ),
 );
