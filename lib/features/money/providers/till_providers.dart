@@ -10,6 +10,7 @@ import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
 import '../presentation/till_session.dart';
 import 'bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider, myPermissionsProvider;
+import 'money_workspace_seam.dart' show featureAvailableIn, featureManifest; // #5229 the manifest says where a feature applies
 
 /// #4366 -- the till's server: readiness, a priced draft and the one command that makes the sale. The app wires the
 /// live one (`tillPortFromApp`); the Demo and the tests replace it.
@@ -139,19 +140,19 @@ final counterDocumentChannelProvider = Provider.family<String, String>((ref, wor
 final counterSettingsEditorProvider =
     Provider<Widget Function(String workspaceId, Set<String> hidden)>((ref) => (_, _) => const SizedBox.shrink());
 
-/// #5229 -- the counter's settings that apply in one country only, by that country: the German TSE's outage cutoff, the
-/// French journal's fiscal year.
-const _counterSettingCountries = {
-  'counter.tse_outage_cutoff_hours': 'DE',
-  'counter.fiscal_year_start_month': 'FR',
+/// #5229 -- the counter's settings that belong to a feature a country's law asks for: the TSE's outage cutoff to the
+/// German TSE, the journal's fiscal year to the French journal. Where they apply is the feature's own `availableIn` in
+/// the feature manifest, never a country typed here.
+const _counterSettingFeatures = {
+  'counter.tse_outage_cutoff_hours': WorkspaceFeature.counterTseDe,
+  'counter.fiscal_year_start_month': WorkspaceFeature.counterIscaFr,
 };
 
-/// #5229 -- the counter's settings of another country than [country]: not shown to its business. A country not yet
-/// read hides nothing.
+/// #5229 -- the counter's settings whose feature [country] does not offer: not shown to its business. A country not
+/// yet read hides nothing.
 Set<String> counterSettingsNotFor(String? country) => {
-  if (country != null && country.isNotEmpty)
-    for (final MapEntry(:key, :value) in _counterSettingCountries.entries)
-      if (value != country.toUpperCase()) key,
+  for (final MapEntry(:key, :value) in _counterSettingFeatures.entries)
+    if (!featureAvailableIn(featureManifest[value]?.availableIn, country)) key,
 };
 
 /// #4583 -- the members a counter sale may be made to, by name: what the till's customer picker offers. The app wires them
