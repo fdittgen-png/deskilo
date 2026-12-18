@@ -23,7 +23,6 @@ import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
 import '../../features/directory/presentation/directory_pages.dart';
 import '../../features/me/domain/me_calendar.dart';
-import '../../features/me/domain/me_typed_day.dart';
 import '../../features/me/presentation/me_calendar_entry.dart';
 import '../../features/me/presentation/me_calendar_screen.dart';
 import '../../features/me/presentation/me_data_tab.dart';
@@ -156,8 +155,7 @@ GoRoute _calendarRoute(RouteEnv env) => GoRoute(
       builder: (context, state) => MeCalendarScreen(
         openBusiness: _openMeBusiness,
         openRecord: _openMeRecord,
-        // #5236 -- a day that does not exist (`?day=2026-02-31`) opens today, never the day it would roll into
-        day: MeTypedDay.ofAddress(_query(state, 'day')),
+        day: DateTime.tryParse(_query(state, 'day')),
       ),
     );
 

@@ -34,4 +34,4 @@ $fn$;
 revoke execute on function public.me_meeting_invitable_v1(text) from public, anon;
 grant execute on function public.me_meeting_invitable_v1(text) to authenticated;
 
-select public.set_deskilo_schema_version(1196);
+select public.set_deskilo_schema_version(1195);

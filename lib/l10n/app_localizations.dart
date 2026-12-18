@@ -41145,12 +41145,6 @@ abstract class AppLocalizations {
   /// **'Open as received'**
   String get meCalendarOpenReceived;
 
-  /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
-  ///
-  /// In en, this message translates to:
-  /// **'{times} in {place}'**
-  String meCalendarSiteTime(String times, String place);
-
   /// #4735 M2 the person's calendar: open the subscription address sheet
   ///
   /// In en, this message translates to:
@@ -41180,12 +41174,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New message'**
   String get meCommandNewMessage;
-
-  /// #5236 the command bar: a typed date that does not exist (31 February); nothing opens and the text stays
-  ///
-  /// In en, this message translates to:
-  /// **'“{text}” is not a day of the calendar: check the day and the month'**
-  String meCommandNoSuchDay(String text);
 
   /// #4921 the command bar: nothing matches what the person typed
   ///

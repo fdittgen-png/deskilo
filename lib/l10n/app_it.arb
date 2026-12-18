@@ -15129,7 +15129,6 @@
   "meCalendarNewOn": "Nuova riunione il {day}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
-  "meCalendarSiteTime": "{times} a {place}",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
@@ -15138,7 +15137,6 @@
   "meCalendarUndo": "Annulla",
   "meCommandHint": "Posti, persone, un giorno, un'azione",
   "meCommandNewMessage": "Nuovo messaggio",
-  "meCommandNoSuchDay": "«{text}» non è un giorno del calendario: controlli il giorno e il mese",
   "meCommandNone": "Nessun risultato per «{query}»",
   "meCommandOpenDay": "Il calendario al {date}",
   "meCommitmentBooked": "Prenotata",

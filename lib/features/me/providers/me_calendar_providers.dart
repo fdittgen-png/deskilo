@@ -9,8 +9,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend_settings.dart';
-import '../../workspace/domain/workspace.dart';
-import '../../workspace/providers/workspace_core_providers.dart';
 import '../application/me_calendar_feed_commands.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
@@ -25,12 +23,6 @@ export 'me_providers.dart'
         meCalendarRepositoryProvider,
         meFunctionShownProvider,
         meMeetingRepositoryProvider;
-
-/// #5224 -- the zone of each business the person belongs to, by id: a date of another zone says its time there.
-final meCalendarZonesProvider = Provider.autoDispose<Map<String, String>>(
-  // empty-ok: no business read yet, no other clock to name
-  (ref) => {for (final w in ref.watch(myWorkspacesProvider).value ?? const <Workspace>[]) w.id: w.timezone},
-);
 
 /// A period of the calendar: its first instant, and the instant after its last.
 typedef MeCalendarPeriod = ({DateTime from, DateTime to});

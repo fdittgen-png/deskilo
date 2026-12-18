@@ -4,7 +4,6 @@
 // days, each date a chip in its business's colour. A day's header picks the day; a chip picks the date.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -14,7 +13,6 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/personal_day.dart';
 import '../../domain/me_calendar.dart';
-import '../../providers/me_calendar_providers.dart';
 import '../kit/me_tokens.dart';
 import '../me_calendar_style.dart';
 
@@ -25,7 +23,7 @@ typedef MeCalendarChipOf = Widget Function(MeCalendarItem item, {bool compact});
 const _cellDates = 3;
 
 /// One date: its time and what it is, tinted by its business's colour (stronger when picked).
-class MeCalendarChip extends ConsumerWidget {
+class MeCalendarChip extends StatelessWidget {
   const MeCalendarChip({
     super.key,
     required this.item,
@@ -42,16 +40,11 @@ class MeCalendarChip extends ConsumerWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final format = personalFormatOf(context);
-    final l10n = context.l10n;
-    final site = meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider));
-    // #5224 -- two dates at one hour are told apart by their business; one on another clock says its time there
     final line = [
       format.time(item.at),
-      meCalendarTitleOf(l10n, item),
-      if (item.business.isNotEmpty) '· ${item.business}',
-      if (site != null) '($site)',
+      meCalendarTitleOf(context.l10n, item),
     ].join(' ');
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
@@ -82,8 +75,6 @@ class MeCalendarChip extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       line,
-                      // #5224 -- read out whole: day, hours, what, where, and its own clock's time
-                      semanticsLabel: meCalendarSpokenLabel(l10n, format, item, site),
                       maxLines: compact ? 1 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall,
