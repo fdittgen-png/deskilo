@@ -58644,7 +58644,7 @@ abstract class AppLocalizations {
   /// **'Fit the width'**
   String get reportPreviewFit;
 
-  /// #5221 Title of the quick preview of one invoice: its number and the period it covers, as chosen (never the newest by default).
+  /// #5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.
   ///
   /// In en, this message translates to:
   /// **'Quick preview — {number}, {period}'**

@@ -5,14 +5,13 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../profile/domain/personal_info.dart';
-import '../../workspace/domain/workspace.dart';
 
 /// The client's postal block as the document prints it — one line per
 /// element, the same renderer as the profile form and the SQL twin
 /// (#886) — from the frozen buyer party (0069) or the flat snapshot on
 /// legacy invoices.
 String clientAddressOf(
-    Invoice invoice, Workspace? workspace, ReportStrings strings) {
+    Invoice invoice, String workspaceCountry, ReportStrings strings) {
   final buyer = invoice.buyerParty;
   if (buyer == null) return invoice.memberAddress;
   final person = buyer.person.trim();
@@ -28,7 +27,7 @@ String clientAddressOf(
     subdivision: buyer.subdivision,
     countryCode: buyer.country,
   ).postalBlock(
-    workspaceCountry: workspace?.countryCode ?? '',
+    workspaceCountry: workspaceCountry,
     // #910 — the name the document prints above this block. When the
     // client IS the company, the block drops it rather than saying it
     // twice; when a person is named, the company stays where it belongs.

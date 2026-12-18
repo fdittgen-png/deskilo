@@ -12,11 +12,22 @@ import '../../../core/time/calendar_days.dart';
 /// default wording, when the invoice is due later than its issue, as that delay in calendar days.
 String coherentPaymentTerms(
   ReportStrings strings,
-  QualifiedClause terms, {
+  String terms, {
   DateTime? issuedAt,
   DateTime? dueAt,
 }) {
-  if (terms.basis != ClauseBasis.statutoryDefault || issuedAt == null || dueAt == null) return terms.text;
+  if (terms != strings.paymentTermsDefault || issuedAt == null || dueAt == null) return terms;
   final days = calendarDaysBetween(issuedAt, dueAt);
-  return days <= 0 ? terms.text : strings.termsDue(days, false);
+  return days <= 0 ? terms : strings.termsDue(days, false);
 }
+
+/// [legal] (an invoice's legal mention data) with its `payment_terms` stated coherently with [dueAt].
+Map<String, Object?> withDueTerms(
+  ReportStrings strings,
+  Map<String, Object?> legal,
+  DateTime issuedAt,
+  DateTime? dueAt,
+) => {
+  ...legal,
+  'payment_terms': coherentPaymentTerms(strings, '${legal['payment_terms'] ?? ''}', issuedAt: issuedAt, dueAt: dueAt),
+};

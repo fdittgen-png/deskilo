@@ -64,9 +64,6 @@ Map<String, Object?> legalMentionData(
   bool legacy = false,
   /// #1916 — the member's own stated capacity (wire), live documents.
   String? memberCapacity,
-  /// #5220 — the invoice's issue and due days: the default terms state that delay.
-  DateTime? issuedAt,
-  DateTime? dueAt,
 }) {
   final legal = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {});
   final terms = PaymentTerms.ofLegal(legal).mergedWith(memberTerms);
@@ -142,7 +139,7 @@ Map<String, Object?> legalMentionData(
     'payment_terms_source': frozen?.termsSource ??
         PaymentTerms.sourceOf(memberTerms),
     // #1916 — qualified per transaction, never by the reader's language.
-    'payment_terms': coherentPaymentTerms(strings, clauses.paymentTerms, issuedAt: issuedAt, dueAt: dueAt),
+    'payment_terms': clauses.paymentTerms.text,
     'late_penalty': clauses.latePenalty.text,
     'recovery_indemnity': clauses.recoveryIndemnity.text,
     'escompte': clauses.escompte.text,
@@ -161,7 +158,6 @@ Map<String, Object?> _invoiceLegalMentionData(
   required TaxReferenceSet reference,
   PaymentTerms? memberTerms,
   String? memberCapacity,
-  DateTime? dueAt,
 }) {
   final rateReasons = {
     for (final t in invoice.vatTotals)
@@ -185,7 +181,7 @@ Map<String, Object?> _invoiceLegalMentionData(
       reference: reference,
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace, strings),
+      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,
@@ -194,8 +190,6 @@ Map<String, Object?> _invoiceLegalMentionData(
       frozen: invoice.legalClauses,
       legacy: isLegacyInvoice(invoice),
       memberCapacity: memberCapacity,
-      issuedAt: invoice.issuedAt,
-      dueAt: dueAt,
     ),
     ...statutory,
     if (stamp != null)
@@ -278,7 +272,7 @@ Map<String, Object?> invoiceReportData(
   );
   final legalData = _invoiceLegalMentionData(strings, invoice, workspace,
       reference: reference,
-      memberTerms: memberTerms, memberCapacity: memberCapacity, dueAt: dueAt);
+      memberTerms: memberTerms, memberCapacity: memberCapacity);
   // #2356 — what the seller's own law adds (IT stamp duty, ES correcting
   // invoice, FR category of the operation), after the owner's mentions.
   final national = nationalMentionsOf(
@@ -355,7 +349,7 @@ Map<String, Object?> invoiceReportData(
               'amount': currency.formatMinor(c.taxCents),
             },
     ],
-    ...legalData,
+    ...withDueTerms(strings, legalData, invoice.issuedAt, dueAt), // #5220
     if (national.isNotEmpty)
       'special_mentions': [
         '${legalData['special_mentions'] ?? ''}'.trim(),

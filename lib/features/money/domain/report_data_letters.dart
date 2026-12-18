@@ -398,7 +398,7 @@ Map<String, Object?> reminderReportData(
       reference: reference,
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace, strings),
+      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,

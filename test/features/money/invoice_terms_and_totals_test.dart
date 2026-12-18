@@ -102,7 +102,7 @@ Future<void> _reveal(WidgetTester tester, String key) => tester.scrollUntilVisib
 
 void main() {
   group('#5220 the terms an invoice prints', () {
-    const fallback = QualifiedClause('Payment on receipt.', ClauseBasis.statutoryDefault);
+    final fallback = _strings.paymentTermsDefault;
 
     test('without terms of its own, the delay it was issued with', () {
       expect(
@@ -112,18 +112,17 @@ void main() {
     });
 
     test('due on its issue day: payment on receipt', () {
-      expect(coherentPaymentTerms(_strings, fallback, issuedAt: _issued, dueAt: _issued), fallback.text);
+      expect(coherentPaymentTerms(_strings, fallback, issuedAt: _issued, dueAt: _issued), fallback);
     });
 
     test('no due date known: the default wording, as before', () {
-      expect(coherentPaymentTerms(_strings, fallback, issuedAt: _issued), fallback.text);
+      expect(coherentPaymentTerms(_strings, fallback, issuedAt: _issued), fallback);
     });
 
     test('terms of its own (the owner\'s, a customer\'s, a profile\'s) are printed as written', () {
-      const own = QualifiedClause('Payable within 30 days by bank transfer.', ClauseBasis.owner);
-      expect(coherentPaymentTerms(_strings, own, issuedAt: _issued, dueAt: DateTime(2026, 4, 14)), own.text);
-      const custom = QualifiedClause('', ClauseBasis.none);
-      expect(coherentPaymentTerms(_strings, custom, issuedAt: _issued, dueAt: DateTime(2026, 4, 14)), '');
+      const own = 'Payable within 30 days by bank transfer.';
+      expect(coherentPaymentTerms(_strings, own, issuedAt: _issued, dueAt: DateTime(2026, 4, 14)), own);
+      expect(coherentPaymentTerms(_strings, '', issuedAt: _issued, dueAt: DateTime(2026, 4, 14)), '');
     });
 
     for (final style in ReportPresetStyle.values) {
@@ -152,7 +151,7 @@ void main() {
                     data: sampleReportData(_en),
                   )!,
                   simulated: false,
-                  title: _en.reportPreviewOfInvoice('PRACTICE-2026-03-5', 'March 2026'),
+                  named: (title: _en.reportPreviewOfInvoice('PRACTICE-2026-03-5', 'March 2026'), download: null),
                 ),
                 child: const Text('open'),
               ),
