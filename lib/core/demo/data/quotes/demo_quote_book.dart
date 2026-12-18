@@ -16,7 +16,12 @@ class DemoQuoteBook {
     this.vatPercent = 20,
     this.currency = 'EUR',
     required DateTime Function() clock,
+    this.drawNumber,
   }) : now = clock;
+
+  /// #4996 -- the next number of a series of the space (`demoDrawNumber`), as the series page previews it; unset (the
+  /// money-less widget tests), the book counts its own.
+  final String Function(String journal)? drawNumber;
 
   static bool _always() => true;
 
@@ -90,7 +95,7 @@ class DemoQuoteBook {
   DemoQuote newQuote(String subjectId) =>
       DemoQuote('quote-${_next++}', subjectId)..reference = newReference();
 
-  String newReference() => 'QUO-${(_reference++).toString().padLeft(4, '0')}';
+  String newReference() => drawNumber?.call('quote') ?? 'QUO-${(_reference++).toString().padLeft(4, '0')}';
 
   /// The Demo's next invoice number, for a conversion without real invoicing.
   String newInvoiceNumber() => 'INV-${(_invoice++).toString().padLeft(4, '0')}';

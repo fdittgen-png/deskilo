@@ -4585,6 +4585,12 @@ abstract class AppLocalizations {
   /// **'Bank statement'**
   String get bankFileTypeLabel;
 
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 20022 account report (camt.052)'**
+  String get bankFormatCamt052;
+
   /// #2380 Format: ISO 20022 end-of-day statement.
   ///
   /// In en, this message translates to:
@@ -4596,6 +4602,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ISO 20022 notification (camt.054)'**
   String get bankFormatCamt054;
+
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'French bank statement (CFONB 120)'**
+  String get bankFormatCfonb120;
 
   /// #2380 Format: Belgian CODA.
   ///
@@ -4620,6 +4632,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OFX / QFX'**
   String get bankFormatOfx;
+
+  /// #5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Quicken (QIF)'**
+  String get bankFormatQif;
 
   /// #2380 Format dialog and CSV sheet: read the file.
   ///
