@@ -38565,6 +38565,18 @@ abstract class AppLocalizations {
   /// **'Linked'**
   String get linkedAccountsLinked;
 
+  /// The name of the linked accounts page's section offering the providers not linked yet (auth).
+  ///
+  /// In en, this message translates to:
+  /// **'Link another sign-in'**
+  String get linkedAccountsSectionAvailable;
+
+  /// The name of the linked accounts page's section listing the sign-ins already linked (auth).
+  ///
+  /// In en, this message translates to:
+  /// **'Linked sign-ins'**
+  String get linkedAccountsSectionLinked;
+
   /// Shown as the title in linked accounts screen (auth), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -51390,6 +51402,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PROD'**
   String get profilesPairProd;
+
+  /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Your workspaces'**
+  String get profilesSectionMine;
+
+  /// The name of the profiles page's section with the platform owner's tools and every workspace (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get profilesSectionPlatform;
 
   /// #974 profiles site: profilesSiteLine
   ///

@@ -3,6 +3,7 @@
 // #925 — the one screen for every number series: reached from Settings
 // by the owner, live preview while typing, save through the repository.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -234,11 +235,8 @@ Future<void> _pickDate(WidgetTester tester, String label) async {
 /// because what is on offer IS the rule under test.
 List<NumberReset?> _offeredResets(WidgetTester tester, NumberDatePart datePart) =>
     tester
-        .widget<DropdownButton<NumberReset>>(find.descendant(
-          of: find.byKey(
-              ValueKey('number-sequence-reset-invoice-${datePart.name}')),
-          matching: find.byType(DropdownButton<NumberReset>),
-        ))
-        .items!
-        .map((item) => item.value)
+        .widget<AppDropdownField<NumberReset>>(find.byKey(
+            ValueKey('number-sequence-reset-invoice-${datePart.name}')))
+        .items
+        .map((item) => item.$1)
         .toList();

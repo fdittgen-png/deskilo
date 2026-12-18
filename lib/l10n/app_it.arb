@@ -14531,6 +14531,8 @@
   "linkedAccountsLink": "Collega",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",
   "linkedAccountsLinked": "Collegato",
+  "linkedAccountsSectionAvailable": "Collega un altro accesso",
+  "linkedAccountsSectionLinked": "Accessi collegati",
   "linkedAccountsTitle": "Account collegati",
   "linkedAccountsUnlink": "Scollega",
   "listCoversSeats": "{count, plural, one{1 posto} other{{count} posti}}",
@@ -18177,6 +18179,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "I suoi spazi di lavoro",
+  "profilesSectionPlatform": "Piattaforma",
   "profilesSiteLine": "Sede: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",

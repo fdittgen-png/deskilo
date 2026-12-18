@@ -32206,6 +32206,14 @@
   "@linkedAccountsLinked": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedAccountsSectionAvailable": "Link another sign-in",
+  "@linkedAccountsSectionAvailable": {
+    "description": "The name of the linked accounts page's section offering the providers not linked yet (auth)."
+  },
+  "linkedAccountsSectionLinked": "Linked sign-ins",
+  "@linkedAccountsSectionLinked": {
+    "description": "The name of the linked accounts page's section listing the sign-ins already linked (auth)."
+  },
   "linkedAccountsTitle": "Linked accounts",
   "@linkedAccountsTitle": {
     "description": "Shown as the title in linked accounts screen (auth), and 1 other place."
@@ -42563,6 +42571,14 @@
   "profilesPairProd": "PROD",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
+  },
+  "profilesSectionMine": "Your workspaces",
+  "@profilesSectionMine": {
+    "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
+  },
+  "profilesSectionPlatform": "Platform",
+  "@profilesSectionPlatform": {
+    "description": "The name of the profiles page's section with the platform owner's tools and every workspace (#4795)."
   },
   "profilesSiteLine": "Site: {site}",
   "@profilesSiteLine": {

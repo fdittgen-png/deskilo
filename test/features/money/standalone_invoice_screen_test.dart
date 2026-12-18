@@ -13,6 +13,7 @@ import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/date_field.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
@@ -93,7 +94,7 @@ void main() {
     final members = container.read(workspaceMembersProvider).value ?? const [];
     final id = members.firstWhere((m) => m.status == MemberStatus.active && !m.isKiosk).id;
     tester
-        .widget<DropdownButtonFormField<String>>(find.byKey(const ValueKey('standalone-customer')))
+        .widget<AppDropdownField<String>>(find.byKey(const ValueKey('standalone-customer')))
         .onChanged!(id);
     await settle(tester);
   }

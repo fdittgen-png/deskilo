@@ -14531,6 +14531,8 @@
   "linkedAccountsLink": "Verknüpfen",
   "linkedAccountsLinkStarted": "Fahre im Browser fort, um die Verknüpfung abzuschließen.",
   "linkedAccountsLinked": "Verknüpft",
+  "linkedAccountsSectionAvailable": "Weitere Anmeldung verknüpfen",
+  "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
   "linkedAccountsTitle": "Verknüpfte Konten",
   "linkedAccountsUnlink": "Trennen",
   "listCoversSeats": "{count, plural, one{1 Platz} other{{count} Plätze}}",
@@ -18177,6 +18179,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Ihre Arbeitsbereiche",
+  "profilesSectionPlatform": "Plattform",
   "profilesSiteLine": "Standort: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",

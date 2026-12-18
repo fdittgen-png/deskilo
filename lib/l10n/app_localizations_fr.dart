@@ -24657,6 +24657,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedAccountsLinked => 'Lié';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Lier une autre connexion';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Connexions liées';
+
+  @override
   String get linkedAccountsTitle => 'Comptes liés';
 
   @override
@@ -32747,6 +32753,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profilesPairProd => 'PROD';
+
+  @override
+  String get profilesSectionMine => 'Vos espaces de travail';
+
+  @override
+  String get profilesSectionPlatform => 'Plateforme';
 
   @override
   String profilesSiteLine(String site) {

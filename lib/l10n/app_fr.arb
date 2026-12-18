@@ -14531,6 +14531,8 @@
   "linkedAccountsLink": "Lier",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",
   "linkedAccountsLinked": "Lié",
+  "linkedAccountsSectionAvailable": "Lier une autre connexion",
+  "linkedAccountsSectionLinked": "Connexions liées",
   "linkedAccountsTitle": "Comptes liés",
   "linkedAccountsUnlink": "Délier",
   "listCoversSeats": "{count, plural, one{{count} place} other{{count} places}}",
@@ -18177,6 +18179,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Vos espaces de travail",
+  "profilesSectionPlatform": "Plateforme",
   "profilesSiteLine": "Site : {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",

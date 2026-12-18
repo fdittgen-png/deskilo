@@ -11,6 +11,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
@@ -186,15 +187,12 @@ class DocumentComposer extends ConsumerWidget {
     final customer = customers.isEmpty && words.noCustomers != null ?
           Text(words.noCustomers!, key: ValueKey('$p-no-customers'))
         :
-          DropdownButtonFormField<String>(
+          AppDropdownField<String>(
             key: ValueKey('$p-customer'),
-            isExpanded: true,
-            initialValue: draft.subject,
-            decoration: InputDecoration(labelText: l.invoicingColCustomer),
-            hint: Text(words.customerHint),
-            items: [
-              for (final c in customers) DropdownMenuItem(value: c.id, child: Text(c.name, overflow: TextOverflow.ellipsis)),
-            ],
+            value: draft.subject,
+            label: l.invoicingColCustomer,
+            hint: words.customerHint,
+            items: [for (final c in customers) (c.id, c.name)],
             onChanged: locked
                 ? null
                 : (v) {
