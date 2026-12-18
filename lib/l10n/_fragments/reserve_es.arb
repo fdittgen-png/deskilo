@@ -166,5 +166,7 @@
   "bookingRatePlace": "Valorar este puesto",
   "reserveLegendTooltip": "Leyenda de colores",
   "reserveLegendSheetTitle": "Qué significan los colores",
-  "reservationContextChanged": "El espacio de trabajo o la cuenta cambió mientras esto estaba abierto. No se envió nada: ábralo de nuevo."
+  "reservationContextChanged": "El espacio de trabajo o la cuenta cambió mientras esto estaba abierto. No se envió nada: ábralo de nuevo.",
+  "planFreeStretch": "Libre de {from} a {to}",
+  "planReserveFreeStretch": "Reservar el tiempo libre, de {from} a {to}"
 }

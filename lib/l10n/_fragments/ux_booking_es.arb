@@ -7,5 +7,6 @@
   "uxBookingCheckInHelp": "Marcar también mi presencia al confirmar esta reserva.",
   "uxManageResource": "Gestionar recurso",
   "uxBookingAllowanceLeft": "{count, plural, =0{No quedan medias jornadas en su bono este mes} one{Queda 1 media jornada en su bono este mes} other{Quedan {count} medias jornadas en su bono este mes}}",
-  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No quedan medias jornadas en el bono este mes} one{Queda 1 media jornada en el bono este mes} other{Quedan {count} medias jornadas en el bono este mes}}"
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No quedan medias jornadas en el bono este mes} one{Queda 1 media jornada en el bono este mes} other{Quedan {count} medias jornadas en el bono este mes}}",
+  "uxBookingModeDropsRepeat": "Registrarse ahora reserva solo el intervalo actual; la repetición no se conserva."
 }

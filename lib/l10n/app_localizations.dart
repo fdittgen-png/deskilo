@@ -27156,7 +27156,7 @@ abstract class AppLocalizations {
   /// #1654 getting started card: gettingStartedReadyToBook
   ///
   /// In en, this message translates to:
-  /// **'The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.'**
+  /// **'The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.'**
   String get gettingStartedReadyToBook;
 
   /// #1654 getting started card: gettingStartedReopen
@@ -48829,6 +48829,12 @@ abstract class AppLocalizations {
   /// **'End must be after start.'**
   String get planEndBeforeStart;
 
+  /// #5231 Reserve list: the part of the browsed window a partly taken seat still has free, after who holds it. Placeholders: {from}, {to} (times).
+  ///
+  /// In en, this message translates to:
+  /// **'Free {from}–{to}'**
+  String planFreeStretch(String from, String to);
+
   /// Tooltip of the browse-window start time chip in the plan header (#184)
   ///
   /// In en, this message translates to:
@@ -48984,6 +48990,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserve'**
   String get planReserveButton;
+
+  /// #5231 sheet on a seat another member holds for part of the window: opens the booking sheet for the free part. Placeholders: {from}, {to} (times).
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve the free time, {from}–{to}'**
+  String planReserveFreeStretch(String from, String to);
 
   /// Snackbar fragment for a seat reserved by someone else
   ///
@@ -60540,11 +60552,23 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 booking created} other{{count} bookings created}}'**
   String seriesBookedCount(int count);
 
+  /// #5232 booking sheet: how a repeat uses the monthly allowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Each date counts against the allowance of its own month.'**
+  String get seriesPreviewAllowanceBasis;
+
   /// Shown as the text in series preview dialog (reservations). Placeholders: {count} (int).
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Book the other date} other{Book the other {count} dates}}'**
   String seriesPreviewBookOthers(int count);
+
+  /// #5232 booking sheet: how many dates of the repeat would book. Placeholders: {count} (int).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No date will be booked} one{1 date will be booked} other{{count} dates will be booked}}'**
+  String seriesPreviewCount(int count);
 
   /// Series preview (#2575): heading above the dates that would fail
   ///
@@ -60552,11 +60576,29 @@ abstract class AppLocalizations {
   /// **'These dates cannot be booked:'**
   String get seriesPreviewFailing;
 
+  /// #5232 booking sheet: while the repeat's dates are being checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking which dates can be booked…'**
+  String get seriesPreviewLoading;
+
+  /// #5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}'**
+  String seriesPreviewMonthAllowance(String month, int count);
+
   /// Shown as the text in series preview dialog (reservations).
   ///
   /// In en, this message translates to:
   /// **'None of these dates can be booked.'**
   String get seriesPreviewNone;
+
+  /// #5232 booking sheet: the repeat's dates could not be read; the submission checks them again.
+  ///
+  /// In en, this message translates to:
+  /// **'The dates could not be checked right now. They are checked again when you reserve.'**
+  String get seriesPreviewUnavailable;
 
   /// Heading above the list of conflicted series instances
   ///
@@ -83683,6 +83725,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking for'**
   String get uxBookingFor;
+
+  /// #5232 booking sheet: shown while a repeat is chosen — what switching to Check in now drops.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in now books the current window only; the repeat is not kept.'**
+  String get uxBookingModeDropsRepeat;
 
   /// Shown as the text in booking sheet (reservations).
   ///

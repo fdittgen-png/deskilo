@@ -14,7 +14,7 @@
   "gettingStartedStandingMember": "Es miembro aquí.",
   "gettingStartedStandingAdmin": "Es administrador aquí.",
   "gettingStartedStandingOwner": "Es propietario de este espacio.",
-  "gettingStartedReadyToBook": "El espacio está abierto ese día. Elija un horario y un puesto en el plano — no se reserva nada hasta que confirme.",
+  "gettingStartedReadyToBook": "El espacio está abierto ese día. Elija un horario y un puesto — no se reserva nada hasta que confirme.",
   "gettingStartedClosedToday": "El espacio está cerrado el día seleccionado. Elija otro día para ver qué está libre.",
   "gettingStartedNoSpaces": "Aquí todavía no se puede reservar nada. Su membresía muestra lo que incluye su acceso.",
   "gettingStartedAvailabilityUnknown": "No se pudo cargar la disponibilidad. La ayuda explica cómo funcionan las reservas aquí.",

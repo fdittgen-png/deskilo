@@ -16906,7 +16906,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gettingStartedReadyToBook =>
-      'The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.';
+      'The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.';
 
   @override
   String get gettingStartedReopen => 'Get started';
@@ -30680,6 +30680,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planEndBeforeStart => 'End must be after start.';
 
   @override
+  String planFreeStretch(String from, String to) {
+    return 'Free $from–$to';
+  }
+
+  @override
   String get planFromLabel => 'From';
 
   @override
@@ -30764,6 +30769,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planReserveButton => 'Reserve';
+
+  @override
+  String planReserveFreeStretch(String from, String to) {
+    return 'Reserve the free time, $from–$to';
+  }
 
   @override
   String planReservedBy(String name) {
@@ -38030,6 +38040,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get seriesPreviewAllowanceBasis =>
+      'Each date counts against the allowance of its own month.';
+
+  @override
   String seriesPreviewBookOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38041,10 +38055,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String seriesPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates will be booked',
+      one: '1 date will be booked',
+      zero: 'No date will be booked',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get seriesPreviewFailing => 'These dates cannot be booked:';
 
   @override
+  String get seriesPreviewLoading => 'Checking which dates can be booked…';
+
+  @override
+  String seriesPreviewMonthAllowance(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count half-days left in your allowance',
+      one: '1 half-day left in your allowance',
+      zero: 'no half-days left in your allowance',
+    );
+    return '$month: $_temp0';
+  }
+
+  @override
   String get seriesPreviewNone => 'None of these dates can be booked.';
+
+  @override
+  String get seriesPreviewUnavailable =>
+      'The dates could not be checked right now. They are checked again when you reserve.';
 
   @override
   String get seriesSkippedTitle => 'Skipped (already taken):';
@@ -52588,6 +52633,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uxBookingFor => 'Booking for';
+
+  @override
+  String get uxBookingModeDropsRepeat =>
+      'Check in now books the current window only; the repeat is not kept.';
 
   @override
   String get uxBookingModesHelp =>

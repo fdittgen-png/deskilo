@@ -17112,7 +17112,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gettingStartedReadyToBook =>
-      'L’espace est ouvert ce jour-là. Choisissez un créneau et une place sur le plan — rien n’est réservé tant que vous ne confirmez pas.';
+      'L’espace est ouvert ce jour-là. Choisissez un créneau et une place — rien n’est réservé tant que vous ne confirmez pas.';
 
   @override
   String get gettingStartedReopen => 'Premiers pas';
@@ -31038,6 +31038,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get planEndBeforeStart => 'La fin doit être après le début.';
 
   @override
+  String planFreeStretch(String from, String to) {
+    return 'Libre de $from à $to';
+  }
+
+  @override
   String get planFromLabel => 'De';
 
   @override
@@ -31124,6 +31129,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planReserveButton => 'Réserver';
+
+  @override
+  String planReserveFreeStretch(String from, String to) {
+    return 'Réserver le créneau libre, de $from à $to';
+  }
 
   @override
   String planReservedBy(String name) {
@@ -38479,6 +38489,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get seriesPreviewAllowanceBasis =>
+      'Chaque date est décomptée du forfait de son propre mois.';
+
+  @override
   String seriesPreviewBookOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38491,11 +38505,43 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String seriesPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates seront réservées',
+      one: '1 date sera réservée',
+      zero: 'Aucune date ne sera réservée',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get seriesPreviewFailing =>
       'Ces dates ne peuvent pas être réservées :';
 
   @override
+  String get seriesPreviewLoading =>
+      'Vérification des dates qui peuvent être réservées…';
+
+  @override
+  String seriesPreviewMonthAllowance(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demi-journées restantes dans votre forfait',
+      one: '1 demi-journée restante dans votre forfait',
+      zero: 'plus aucune demi-journée dans votre forfait',
+    );
+    return '$month : $_temp0';
+  }
+
+  @override
   String get seriesPreviewNone => 'Aucune de ces dates ne peut être réservée.';
+
+  @override
+  String get seriesPreviewUnavailable =>
+      'Les dates n’ont pas pu être vérifiées pour le moment. Elles seront vérifiées à nouveau lors de la réservation.';
 
   @override
   String get seriesSkippedTitle => 'Ignorées (déjà prises) :';
@@ -53245,6 +53291,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uxBookingFor => 'Réservation pour';
+
+  @override
+  String get uxBookingModeDropsRepeat =>
+      'S’installer maintenant ne réserve que le créneau actuel ; la répétition n’est pas conservée.';
 
   @override
   String get uxBookingModesHelp =>
