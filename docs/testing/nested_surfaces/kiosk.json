@@ -1,0 +1,7 @@
+{
+  "debt": {
+    "lib/features/kiosk/presentation/screens/kiosk_screen.dart::showAppDialog>KioskSuccessCard": 1,
+    "lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart::showAppSheet>_KioskActSheet": 1
+  },
+  "excluded": {}
+}
