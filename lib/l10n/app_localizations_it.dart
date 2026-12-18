@@ -47785,10 +47785,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Rimuovere le coordinate bancarie';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Il salvataggio registra una nuova revisione senza conto bancario: i pagamenti a questo fornitore non hanno più un conto finché non si inseriscono nuove coordinate. Le revisioni precedenti restano nello storico.';
+
+  @override
   String get suppliersBankCleared => 'cancellato';
 
   @override
   String get suppliersBankHistory => 'Revisioni';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'Non è stato possibile leggere lo storico bancario. Quanto inserito resta qui; riprovi.';
 
   @override
   String get suppliersBankHolder => 'Intestatario';
@@ -47797,10 +47808,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Inserisca l\'IBAN. Per rimuovere le coordinate bancarie, attivi «Rimuovere le coordinate bancarie».';
+
+  @override
   String get suppliersBankInvalid => 'non valido';
 
   @override
   String get suppliersBankNone => 'Nessuna coordinata bancaria registrata.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Le coordinate bancarie non sono state salvate. Quanto inserito resta: verifichi la connessione e di poter gestire i fornitori, poi salvi di nuovo.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {

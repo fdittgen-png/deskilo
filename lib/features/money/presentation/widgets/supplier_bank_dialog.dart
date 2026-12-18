@@ -1,147 +1,170 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #5234 -- a supplier's bank details: the revisions as read (loading, failed
+// with Try again, or none recorded -- never "none" for a read that failed), and
+// the next revision. The save runs inside the form: a refused save keeps what
+// was typed and says why. Removing the details is its own switch with what it
+// does said before the save; an empty IBAN is never read as "remove".
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/private_values.dart' show privateValueMask;
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/task_choice.dart';
-import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/inline_banner.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../providers/supplier_providers.dart';
 
-/// What a person typed as bank details.
-class SupplierBankInput {
-  const SupplierBankInput({
-    required this.accountHolder,
-    required this.iban,
-    required this.bic,
-  });
-
-  final String accountHolder;
-  final String iban;
-  final String bic;
-}
-
-/// The bank-detail revisions of [supplier] and the form for the next one;
-/// null when cancelled.
-Future<SupplierBankInput?> showSupplierBankDialog(
+/// The bank-detail revisions of [supplier] and the form for the next one: the
+/// revision the server recorded, or null when cancelled.
+Future<int?> showSupplierBankDialog(
   BuildContext context,
   String workspaceId,
   Supplier supplier,
-) => showTask<SupplierBankInput>(
-  context,
-  size: TaskSize.standard,
-  builder: (_) =>
-      _SupplierBankDialog(workspaceId: workspaceId, supplier: supplier),
-);
-
-class _SupplierBankDialog extends ConsumerStatefulWidget {
-  const _SupplierBankDialog({
-    required this.workspaceId,
-    required this.supplier,
-  });
-
-  final String workspaceId;
-  final Supplier supplier;
-
-  @override
-  ConsumerState<_SupplierBankDialog> createState() =>
-      _SupplierBankDialogState();
+) async {
+  final l10n = context.l10n;
+  final save = MaterialLocalizations.of(context).saveButtonLabel;
+  final key = (workspaceId: workspaceId, supplierId: supplier.id);
+  final fields = FormControllers();
+  var clearing = false;
+  int? saved;
+  final done = await showScopedFormSheet(
+    context,
+    (ref) => AppFormSheet(
+      title: '${l10n.suppliersBank} · ${supplier.name}',
+      submitLabel: save,
+      submitKey: const ValueKey('supplier-bank-save'),
+      onDispose: fields.dispose,
+      // a blank IBAN is a mistake, not a removal: removing is the switch
+      validate: () => !clearing && fields.text('iban').isEmpty
+          ? {'iban': l10n.suppliersBankIbanNeeded}
+          : const {},
+      onSubmit: () => guardSave(
+        domain: 'money',
+        message: 'supplier bank change failed',
+        problem: (_) => l10n.suppliersBankRefused,
+        action: () async {
+          saved = await ref
+              .read(supplierCommandProvider)
+              .changeBank(
+                supplier.id,
+                accountHolder: clearing ? '' : fields.text('holder'),
+                iban: clearing ? '' : fields.text('iban'),
+                bic: clearing ? '' : fields.text('bic'),
+              );
+          ref.invalidate(supplierBankHistoryProvider(key));
+        },
+      ),
+      builder: (context, refresh) => [
+        _BankHistory(id: key),
+        const FormGap(),
+        AppSwitchRow(
+          key: const ValueKey('supplier-bank-clear'),
+          title: l10n.suppliersBankClear,
+          value: clearing,
+          onChanged: (v) {
+            clearing = v;
+            refresh();
+          },
+        ),
+        const FormGap(),
+        if (clearing)
+          InlineBanner(
+            key: const ValueKey('supplier-bank-clear-preview'),
+            icon: Icons.warning_amber_outlined,
+            text: l10n.suppliersBankClearPreview,
+          )
+        else ...[
+          AppTextField(
+            key: const ValueKey('supplier-bank-holder'),
+            controller: fields['holder'],
+            fieldKey: 'holder',
+            label: l10n.suppliersBankHolder,
+            maxLength: TextLimits.bankAccountHolder,
+            autofillHints: const [AutofillHints.name],
+          ),
+          const FormGap(),
+          AppTextField(
+            key: const ValueKey('supplier-bank-iban'),
+            controller: fields['iban'],
+            fieldKey: 'iban',
+            label: l10n.suppliersBankIban,
+            maxLength: TextLimits.bankIban,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+          ),
+          const FormGap(),
+          AppTextField(
+            key: const ValueKey('supplier-bank-bic'),
+            controller: fields['bic'],
+            fieldKey: 'bic',
+            label: l10n.suppliersBankBic,
+            maxLength: TextLimits.bankBic,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+          ),
+        ],
+      ],
+    ),
+  );
+  return done ? saved : null;
 }
 
-class _SupplierBankDialogState extends ConsumerState<_SupplierBankDialog> {
-  final _holder = TextEditingController();
-  final _iban = TextEditingController();
-  final _bic = TextEditingController();
+/// The revisions as read: the progress, the failure with Try again (the typed
+/// fields stay as they are), "none recorded" only for an answer with none.
+class _BankHistory extends ConsumerWidget {
+  const _BankHistory({required this.id});
+
+  final ({String workspaceId, String supplierId}) id;
 
   @override
-  void dispose() {
-    _holder.dispose();
-    _iban.dispose();
-    _bic.dispose();
-    super.dispose();
-  }
-
-  String _outcome(BuildContext context, BankValidation v) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return switch (v) {
-      BankValidation.valid => l10n.suppliersBankValid,
-      BankValidation.invalid => l10n.suppliersBankInvalid,
-      BankValidation.cleared => l10n.suppliersBankCleared,
-    };
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final history =
-        ref
-            .watch(
-              supplierBankHistoryProvider((
-                workspaceId: widget.workspaceId,
-                supplierId: widget.supplier.id,
-              )),
-            )
-            .value ??
-        const <SupplierBankRevision>[];
-    return TaskChoice(
-      title: '${l10n.suppliersBank} · ${widget.supplier.name}',
-      content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.suppliersBankHistory),
-            if (history.isEmpty) Text(l10n.suppliersBankNone),
-            for (final r in history)
-              Text(
-                key: ValueKey('supplier-bank-rev-${r.revision}'),
-                factLine(l10n, [
-                  l10n.suppliersBankRevision(r.revision.toString(), _outcome(context, r.validation)),
-                  r.iban,
-                ]),
-              ),
-            const SizedBox(height: AppSpacing.md),
-            AppTextField(
-              key: const ValueKey('supplier-bank-holder'),
-              controller: _holder,
-              label: l10n.suppliersBankHolder,
-              maxLength: TextLimits.bankAccountHolder,
-            ),
-            AppTextField(
-              key: const ValueKey('supplier-bank-iban'),
-              controller: _iban,
-              label: l10n.suppliersBankIban,
-              maxLength: TextLimits.bankIban,
-            ),
-            AppTextField(
-              key: const ValueKey('supplier-bank-bic'),
-              controller: _bic,
-              label: l10n.suppliersBankBic,
-              maxLength: TextLimits.bankBic,
-            ),
-          ],
-        ),
-      actions: [
-        TextButton(
-          key: const ValueKey('supplier-bank-cancel'),
-          onPressed: () => Navigator.of(context).maybePop(),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('supplier-bank-save'),
-          onPressed: () => Navigator.of(context).pop(
-            SupplierBankInput(
-              accountHolder: _holder.text,
-              iban: _iban.text,
-              bic: _bic.text,
-            ),
+    final read = supplierBankHistoryProvider(id);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.suppliersBankHistory, style: Theme.of(context).textTheme.titleSmall),
+        AsyncReadBody<List<SupplierBankRevision>>.part(
+          value: ref.watch(read),
+          onRetry: () => ref.invalidate(read),
+          refusal: (_) => l10n.suppliersBankHistoryUnavailable,
+          retryKey: const ValueKey('supplier-bank-history-retry'),
+          isEmpty: (history) => history.isEmpty,
+          data: (history) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (history.isEmpty) Text(l10n.suppliersBankNone, key: const ValueKey('supplier-bank-none')),
+              for (final r in history)
+                Text(
+                  key: ValueKey('supplier-bank-rev-${r.revision}'),
+                  factLine(l10n, [
+                    l10n.suppliersBankRevision(r.revision.toString(), _outcome(l10n, r.validation)),
+                    _masked(r.iban),
+                  ]),
+                ),
+            ],
           ),
-          child: Text(MaterialLocalizations.of(context).saveButtonLabel),
         ),
       ],
     );
   }
 }
+
+String _outcome(AppLocalizations l10n, BankValidation v) => switch (v) {
+  BankValidation.valid => l10n.suppliersBankValid,
+  BankValidation.invalid => l10n.suppliersBankInvalid,
+  BankValidation.cleared => l10n.suppliersBankCleared,
+};
+
+/// An account as the history shows it: its last four characters, the rest masked.
+String _masked(String iban) =>
+    iban.length <= 4 ? iban : '$privateValueMask ${iban.substring(iban.length - 4)}';

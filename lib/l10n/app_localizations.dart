@@ -75289,6 +75289,18 @@ abstract class AppLocalizations {
   /// **'BIC'**
   String get suppliersBankBic;
 
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the bank details'**
+  String get suppliersBankClear;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.'**
+  String get suppliersBankClearPreview;
+
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
@@ -75300,6 +75312,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revisions'**
   String get suppliersBankHistory;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'The bank history could not be read. What you typed stays here; try again.'**
+  String get suppliersBankHistoryUnavailable;
 
   /// #2567 suppliers
   ///
@@ -75313,6 +75331,12 @@ abstract class AppLocalizations {
   /// **'IBAN'**
   String get suppliersBankIban;
 
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'Type the IBAN. To remove the bank details, turn on “Remove the bank details”.'**
+  String get suppliersBankIbanNeeded;
+
   /// #2567 suppliers
   ///
   /// In en, this message translates to:
@@ -75324,6 +75348,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No bank details recorded.'**
   String get suppliersBankNone;
+
+  /// #5234 supplier bank editor
+  ///
+  /// In en, this message translates to:
+  /// **'The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.'**
+  String get suppliersBankRefused;
 
   /// #2567 suppliers
   ///

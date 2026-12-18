@@ -47352,10 +47352,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Remove the bank details';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Saving records a new revision with no bank account: payments to this supplier then have no account until new details are entered. Earlier revisions stay in the history.';
+
+  @override
   String get suppliersBankCleared => 'cleared';
 
   @override
   String get suppliersBankHistory => 'Revisions';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'The bank history could not be read. What you typed stays here; try again.';
 
   @override
   String get suppliersBankHolder => 'Account holder';
@@ -47364,10 +47375,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Type the IBAN. To remove the bank details, turn on “Remove the bank details”.';
+
+  @override
   String get suppliersBankInvalid => 'invalid';
 
   @override
   String get suppliersBankNone => 'No bank details recorded.';
+
+  @override
+  String get suppliersBankRefused =>
+      'The bank details were not saved. What you typed is kept: check the connection and that you may manage suppliers, then save again.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {

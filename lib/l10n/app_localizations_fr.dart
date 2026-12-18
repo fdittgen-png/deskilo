@@ -47938,10 +47938,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Supprimer les coordonnées bancaires';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'L\'enregistrement crée une nouvelle révision sans compte bancaire : les paiements à ce fournisseur n\'ont alors plus de compte jusqu\'à la saisie de nouvelles coordonnées. Les révisions précédentes restent dans l\'historique.';
+
+  @override
   String get suppliersBankCleared => 'effacé';
 
   @override
   String get suppliersBankHistory => 'Révisions';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'L\'historique bancaire n\'a pas pu être lu. Votre saisie reste ici ; réessayez.';
 
   @override
   String get suppliersBankHolder => 'Titulaire du compte';
@@ -47950,10 +47961,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Saisissez l\'IBAN. Pour supprimer les coordonnées bancaires, activez « Supprimer les coordonnées bancaires ».';
+
+  @override
   String get suppliersBankInvalid => 'invalide';
 
   @override
   String get suppliersBankNone => 'Aucune coordonnée bancaire enregistrée.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Les coordonnées bancaires n\'ont pas été enregistrées. Votre saisie est conservée : vérifiez la connexion et votre droit de gérer les fournisseurs, puis enregistrez à nouveau.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {

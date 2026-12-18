@@ -261,5 +261,10 @@
   "supplierPartyChanged": "Qualcuno ha cambiato questo collegamento nel frattempo; è mostrato com'è ora.",
   "supplierPartyFailed": "Il collegamento non è stato modificato. Riprovi.",
   "memberRoleTeacher": "Anche insegnante: {name}",
-  "memberRoleSupplier": "Anche fornitore: {name}"
+  "memberRoleSupplier": "Anche fornitore: {name}",
+  "suppliersBankHistoryUnavailable": "Non è stato possibile leggere lo storico bancario. Quanto inserito resta qui; riprovi.",
+  "suppliersBankClear": "Rimuovere le coordinate bancarie",
+  "suppliersBankClearPreview": "Il salvataggio registra una nuova revisione senza conto bancario: i pagamenti a questo fornitore non hanno più un conto finché non si inseriscono nuove coordinate. Le revisioni precedenti restano nello storico.",
+  "suppliersBankIbanNeeded": "Inserisca l'IBAN. Per rimuovere le coordinate bancarie, attivi «Rimuovere le coordinate bancarie».",
+  "suppliersBankRefused": "Le coordinate bancarie non sono state salvate. Quanto inserito resta: verifichi la connessione e di poter gestire i fornitori, poi salvi di nuovo."
 }

@@ -47739,10 +47739,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suppliersBankBic => 'BIC';
 
   @override
+  String get suppliersBankClear => 'Quitar los datos bancarios';
+
+  @override
+  String get suppliersBankClearPreview =>
+      'Al guardar se registra una nueva revisión sin cuenta bancaria: los pagos a este proveedor no tendrán cuenta hasta que se introduzcan nuevos datos. Las revisiones anteriores siguen en el historial.';
+
+  @override
   String get suppliersBankCleared => 'borrado';
 
   @override
   String get suppliersBankHistory => 'Revisiones';
+
+  @override
+  String get suppliersBankHistoryUnavailable =>
+      'No se pudo leer el historial bancario. Lo que escribió se conserva; vuelva a intentarlo.';
 
   @override
   String get suppliersBankHolder => 'Titular de la cuenta';
@@ -47751,10 +47762,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suppliersBankIban => 'IBAN';
 
   @override
+  String get suppliersBankIbanNeeded =>
+      'Escriba el IBAN. Para quitar los datos bancarios, active «Quitar los datos bancarios».';
+
+  @override
   String get suppliersBankInvalid => 'no válido';
 
   @override
   String get suppliersBankNone => 'Sin datos bancarios registrados.';
+
+  @override
+  String get suppliersBankRefused =>
+      'Los datos bancarios no se guardaron. Lo que escribió se conserva: compruebe la conexión y que puede gestionar proveedores, y vuelva a guardar.';
 
   @override
   String suppliersBankRevision(String revision, String outcome) {
