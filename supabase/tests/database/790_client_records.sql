@@ -7,7 +7,7 @@
 -- consent is versioned and withdrawn by a new version; a request id answers once. No table is read or written directly.
 -- Rolled back.
 begin;
-select plan(56);
+select plan(65);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041820' || lpad(n::text, 4, '0'))::uuid;
@@ -224,23 +224,56 @@ select alike(pg_temp.run_as(2, format('select public.retention_policy_terms_v1(%
           pg_temp.u(101), pg_temp.u(953), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKN01%',
           'a practitioner does not administer the policy');
 
--- ── holds of the client-record class ────────────────────────────────────────────────────────────────────────────────
-select is(pg_temp.f(pg_temp.run_as(1, format('select public.client_record_hold_place_v1(%L, %L, %L, %L)::text',
-          pg_temp.u(101), pg_temp.u(961), pg_temp.u(801), 'A dispute')), 'id') is not null, true,
-          'the administrator holds Carla''s record');
-select alike(pg_temp.run_as(5, format('select public.release_retention_hold(%L, %L)::text',
-          (select id from public.retention_holds where client_record_id = pg_temp.u(801)), 'Closed')), 'ERR DKN01%',
-          'whoever manages billing does not release it through the books'' door');
-select is((select released_at from public.retention_holds where client_record_id = pg_temp.u(801)), null::timestamptz,
-          'and the hold stays');
-select is(pg_temp.f(pg_temp.run_as(1, format('select public.client_record_hold_release_v1(%L, %L, %L, %L)::text',
-          pg_temp.u(101), pg_temp.u(962), (select id from public.retention_holds where client_record_id = pg_temp.u(801)),
-          'The dispute is settled')), 'id') is not null, true, 'the administrator releases it through the records'' door');
+-- ── holds on the client records: their own table, the record administrator's ───────────────────────────────────────
+create function pg_temp.hold_sql(p_req int, p_record uuid, p_reason text) returns text language sql immutable as $f$
+  select format('select public.client_record_hold_place_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+                p_record, p_reason)
+$f$;
+create function pg_temp.release_sql(p_req int, p_hold uuid) returns text language sql immutable as $f$
+  select format('select public.client_record_hold_release_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+                p_hold, 'The matter is closed')
+$f$;
+-- what the list of Carla's records says of [p_record] to person [p_reader]: its held flag, or 'absent'
+create function pg_temp.listed_held(p_reader int, p_record int) returns text language sql as $f$
+  select coalesce((select case when e ? 'held' then e ->> 'held' else 'absent' end
+                     from jsonb_array_elements(pg_temp.run_as(p_reader, format('select public.client_records_of_v1(%L, %L)::text',
+                                               pg_temp.u(101), pg_temp.u(204)))::jsonb) e
+                    where e ->> 'id' = pg_temp.u(p_record)::text), 'unlisted')
+$f$;
+select ok(pg_temp.f(pg_temp.run_as(1, pg_temp.hold_sql(961, pg_temp.u(801), 'A dispute')), 'id') is not null,
+          'the administrator holds Carla''s operational record');
+select alike(pg_temp.run_as(2, pg_temp.hold_sql(962, pg_temp.u(802), 'Mine')), 'ERR DKN01%',
+             'a practitioner who reads the record does not hold it');
+select alike(pg_temp.run_as(5, pg_temp.release_sql(963, (select id from public.client_record_holds
+                                                          where record_id = pg_temp.u(801)))), 'ERR DKN01%',
+             'whoever manages billing does not release it');
+select ok(public.client_record_held(pg_temp.u(101), pg_temp.u(801)) and not public.client_record_held(pg_temp.u(101), pg_temp.u(802)),
+          'the held record is held, the other is not');
+select is(pg_temp.listed_held(1, 801) || ',' || pg_temp.listed_held(1, 802), 'true,false',
+          'the administrator''s list of Carla''s records says which is held');
+select is(pg_temp.listed_held(2, 801), 'absent', 'a practitioner''s list says nothing of holds');
+select alike(pg_temp.run_as(1, pg_temp.hold_sql(964, pg_temp.u(801), 'Again')), 'ERR DKX07%',
+             'a second hold of the same reach is refused while the first is in place');
+select is((select count(*)::int from public.retention_holds where workspace_id = pg_temp.u(101)), 0,
+          'nothing reaches the books'' holds');
+select ok(pg_temp.f(pg_temp.run_as(1, pg_temp.release_sql(965, (select id from public.client_record_holds
+                                                                 where record_id = pg_temp.u(801)))), 'id') is not null
+          and not public.client_record_held(pg_temp.u(101), pg_temp.u(801)),
+          'the administrator releases it, and the record is held no more');
+select alike(pg_temp.run_as(1, pg_temp.release_sql(966, (select id from public.client_record_holds
+                                                          where record_id = pg_temp.u(801)))), 'ERR DKX07%',
+             'a hold is released once');
+select ok(pg_temp.f(pg_temp.run_as(1, pg_temp.hold_sql(967, null, 'An inspection')), 'id') is not null
+          and public.client_record_held(pg_temp.u(101), pg_temp.u(802))
+          and public.client_record_held(pg_temp.u(101), pg_temp.u(805)),
+          'a hold on every record of the business holds each of them');
+select is(pg_temp.listed_held(1, 801), 'true', 'and the administrator''s list says so');
+select alike(pg_temp.run_as(1, format($q$update public.client_record_holds set released_at = now() where workspace_id = %L
+              returning id::text$q$, pg_temp.u(101))), 'ERR 42501%', 'nobody releases a hold directly');
+select throws_ok(format('delete from public.client_record_holds where workspace_id = %L', pg_temp.u(101)), 'DKO01', null,
+                 'a hold is never deleted on its own');
 select alike(pg_temp.run_as(5, format('select public.place_retention_hold(%L, null, null, %L)::text', pg_temp.u(101),
-          'A tax audit')), '{%', 'whoever manages billing still holds the books as before');
-select alike(pg_temp.run_as(5, format('select public.release_retention_hold(%L, %L)::text',
-          (select id from public.retention_holds where workspace_id = pg_temp.u(101) and doc_class is null), 'Audit closed')),
-          '{%', 'and releases that hold as before');
+             'A tax audit')), '{%', 'whoever manages billing still holds the books as before');
 
 -- ── no direct door ──────────────────────────────────────────────────────────────────────────────────────────────────
 select alike(pg_temp.run_as(1, 'select count(*)::text from public.client_record_note_revisions'), 'ERR 42501%',

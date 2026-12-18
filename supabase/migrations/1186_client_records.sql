@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 -- (one feature row with its template field; four rights in the catalogue; one setting; six tables; five columns on
---  retention_policies and one on retention_holds, each with a default that keeps what is stored; the setup step, level
+--  retention_policies, each with a default that keeps what is stored; the setup step, level
 --  and assistant catalogues and the builtin association template restated as generated; new functions only; nothing
 --  stored changes)
 --
@@ -36,8 +36,11 @@
 --   * Retention: retention_policies gain a version (raised by every change of their terms, whichever door), an
 --     effective date, a category, the clock's start (the last contact with the customer, or the record's own date) and
 --     the end action (anonymise by default, erase, archive). Nothing here disposes of anything: a record without a
---     policy is listed as needing review. retention_holds gain the client-record class (doc_class 'client_record', one
---     record or all of them), which no document class matches.
+--     policy is listed as needing review.
+--   * client_record_holds: a hold on one client record or on every record of the business, with its reason, placed and
+--     released (once, with a reason) only by the record administrator; never deleted. The books' retention_holds are
+--     left as they were. client_record_held answers whether a record is held: whatever disposes of a client record
+--     (CR2) asks it first, and the administrator's list of a customer's records says which are held.
 --   * Commands (request id, digest, replay; expected revision where a row is changed): client_record_create_v1,
 --     client_record_update_v1, client_record_note_write_v1, client_consent_record_v1, client_record_assign_v1,
 --     retention_policy_terms_v1, client_record_hold_place_v1, client_record_hold_release_v1.
@@ -220,31 +223,26 @@ create table public.client_record_reads (
 select public.ensure_system_columns('client_record_reads');
 create index client_record_reads_member on public.client_record_reads (workspace_id, member_id, read_at);
 
--- a hold of the client-record class: every record of the business, or one
--- audience: all row readers (which record a hold names, read with the hold)
-alter table public.retention_holds
-  add column client_record_id uuid references public.client_records (id) on delete set null,
-  add constraint retention_holds_client_record check (client_record_id is null or doc_class = 'client_record');
-
--- A hold of the client-record class is placed, changed and released only by whoever administers the client records,
--- whichever door the write comes through; a hold of any other class is the books' as before.
-create or replace function public.client_record_holds_guard()
-returns trigger language plpgsql set search_path = public as $fn$
-declare
-  v_row public.retention_holds := case when tg_op = 'DELETE' then old else new end;
-begin
-  if auth.uid() is not null
-     and ((tg_op <> 'INSERT' and old.doc_class is not distinct from 'client_record')
-          or (tg_op <> 'DELETE' and new.doc_class is not distinct from 'client_record'))
-     and not public.has_permission(v_row.workspace_id, 'administerClientRecords') then
-    raise exception 'only whoever administers the client records holds them' using errcode = 'DKN01';
-  end if;
-  return v_row;
-end;
-$fn$;
-revoke execute on function public.client_record_holds_guard() from public, anon, authenticated;
-create trigger client_record_holds_guard before insert or update or delete on public.retention_holds
-  for each row execute function public.client_record_holds_guard();
+-- A hold on the client records: on one record ([record_id]), or on every record of the business (null). It is released
+-- once, with its reason, and never deleted but with its business or its record.
+create table public.client_record_holds (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  record_id uuid,
+  reason text not null check (char_length(btrim(reason)) between 1 and 500),
+  placed_by_member_id uuid not null,
+  placed_at timestamptz not null default now(),
+  released_at timestamptz,
+  released_by_member_id uuid,
+  release_reason text check (release_reason is null or char_length(btrim(release_reason)) between 1 and 500),
+  foreign key (workspace_id, record_id) references public.client_records (workspace_id, id) on delete cascade,
+  constraint client_record_holds_release check ((released_at is null) = (released_by_member_id is null)
+                                                and (released_at is null) = (release_reason is null))
+);
+select public.ensure_system_columns('client_record_holds');
+create unique index client_record_holds_in_place
+  on public.client_record_holds (workspace_id, coalesce(record_id, '00000000-0000-0000-0000-000000000000'::uuid))
+  where released_at is null;
 
 -- Nobody reads or writes these tables directly: every read goes through a reader that records it, every write through
 -- its command. The read policy names the administrator for the policy manifest; the grant is taken back.
@@ -253,12 +251,14 @@ select public.ensure_table_guards('public.client_record_note_revisions', array['
 select public.ensure_table_guards('public.client_record_consents', array['administerClientRecords']);
 select public.ensure_table_guards('public.client_record_assignments', array['administerClientRecords']);
 select public.ensure_table_guards('public.client_record_reads', array['administerClientRecords']);
+select public.ensure_table_guards('public.client_record_holds', array['administerClientRecords']);
 revoke select on public.client_records, public.client_record_note_revisions, public.client_record_consents,
-  public.client_record_assignments, public.client_record_reads from authenticated;
+  public.client_record_assignments, public.client_record_reads, public.client_record_holds from authenticated;
 
 -- ── 4. what never changes ───────────────────────────────────────────────────────────────────────────────────────────
 -- A revision, a consent and a read are never changed; a record keeps its customer, author, category and creation; an
--- assignment is only ended, once. Nothing is deleted but with its business or its customer's row.
+-- assignment is only ended, and a hold only released, once. Nothing is deleted but with its business or its customer's
+-- row.
 create or replace function public.client_record_rules()
 returns trigger language plpgsql set search_path = public as $fn$
 declare
@@ -283,6 +283,12 @@ begin
            is not distinct from (to_jsonb(old) - 'ended_at' - 'ended_by_member_id' - v_kept) then
       return new;
     end if;
+  elsif tg_table_name = 'client_record_holds' then
+    if (to_jsonb(old) ->> 'released_at') is null
+       and (to_jsonb(new) - 'released_at' - 'released_by_member_id' - 'release_reason' - v_kept)
+           is not distinct from (to_jsonb(old) - 'released_at' - 'released_by_member_id' - 'release_reason' - v_kept) then
+      return new;
+    end if;
   end if;
   raise exception 'a client record keeps its history' using errcode = 'DKO01', detail = 'history_kept';
 end;
@@ -298,6 +304,18 @@ create trigger client_record_assignments_rules before update or delete on public
   for each row execute function public.client_record_rules();
 create trigger client_record_reads_rules before update or delete on public.client_record_reads
   for each row execute function public.client_record_rules();
+create trigger client_record_holds_rules before update or delete on public.client_record_holds
+  for each row execute function public.client_record_rules();
+
+-- Whether the record [p_record_id] is held: a hold in place on it, or on every record of its business. Whatever disposes
+-- of a client record asks this first, and a held record is never disposed of.
+create or replace function public.client_record_held(p_workspace_id uuid, p_record_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.client_record_holds h
+                  where h.workspace_id = p_workspace_id and h.released_at is null
+                    and (h.record_id is null or h.record_id = p_record_id))
+$fn$;
+revoke execute on function public.client_record_held(uuid, uuid) from public, anon, authenticated;
 
 -- The customer a client-record command is about: their member row of this business (a billing-only customer included),
 -- answered as its id and business only, or no row. Every client-record function asks this one question.
@@ -433,9 +451,14 @@ begin
   if v_path is null then
     perform public.client_record_closed();
   end if;
+  -- the administrator, who keeps the records and their holds, also sees which are held
   select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'purpose', r.purpose, 'category', r.category, 'state', r.state,
                                                'revision', r.revision, 'review_needed', r.retention_policy_id is null,
-                                               'created_at', r.created_at) order by r.created_at, r.id), '[]'::jsonb)
+                                               'created_at', r.created_at)
+                            || case when v_path = 'administrator'
+                                    then jsonb_build_object('held', public.client_record_held(p_workspace_id, r.id))
+                                    else '{}'::jsonb end
+                            order by r.created_at, r.id), '[]'::jsonb)
     into v_list
     from public.client_records r
    where r.workspace_id = p_workspace_id and r.member_id = p_member_id
@@ -838,7 +861,8 @@ $fn$;
 revoke execute on function public.retention_policy_terms_v1(uuid, uuid, uuid, integer, jsonb) from public, anon;
 grant execute on function public.retention_policy_terms_v1(uuid, uuid, uuid, integer, jsonb) to authenticated;
 
--- A hold of the client-record class: on one record ([p_record_id]) or on every record of the business (null).
+-- A hold on the client records: on one record ([p_record_id]) or on every record of the business (null). Only the record
+-- administrator places it.
 create or replace function public.client_record_hold_place_v1(
   p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_reason text)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -855,18 +879,18 @@ begin
   end if;
   if p_record_id is not null
      and not exists (select 1 from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id) then
-    raise exception 'not a client record of the business' using errcode = 'DKX07', detail = 'hold_class';
+    raise exception 'not a client record of the business' using errcode = 'DKX07', detail = 'hold_record';
   end if;
   if char_length(btrim(coalesce(p_reason, ''))) not between 1 and 500 then
     raise exception 'a hold names its reason' using errcode = 'DKX07', detail = 'hold_reason';
   end if;
-  if exists (select 1 from public.retention_holds h
-              where h.workspace_id = p_workspace_id and h.released_at is null and h.doc_class = 'client_record'
-                and h.client_record_id is not distinct from p_record_id) then
-    raise exception 'this hold is already in place' using errcode = '23505';
+  if exists (select 1 from public.client_record_holds h
+              where h.workspace_id = p_workspace_id and h.released_at is null
+                and h.record_id is not distinct from p_record_id) then
+    raise exception 'this hold is already in place' using errcode = 'DKX07', detail = 'hold_in_place';
   end if;
-  insert into public.retention_holds (workspace_id, doc_class, client_record_id, reason, placed_by)
-  values (p_workspace_id, 'client_record', p_record_id, btrim(p_reason), auth.uid())
+  insert into public.client_record_holds (workspace_id, record_id, reason, placed_by_member_id)
+  values (p_workspace_id, p_record_id, btrim(p_reason), v_me)
   returning id into v_id;
   return public.request_finish(p_workspace_id, p_request_id, 'client_record_hold_place', v_digest,
                                jsonb_build_object('id', v_id));
@@ -875,6 +899,7 @@ $fn$;
 revoke execute on function public.client_record_hold_place_v1(uuid, uuid, uuid, text) from public, anon;
 grant execute on function public.client_record_hold_place_v1(uuid, uuid, uuid, text) to authenticated;
 
+-- The record administrator releases a hold in place, with the reason.
 create or replace function public.client_record_hold_release_v1(
   p_workspace_id uuid, p_request_id uuid, p_hold_id uuid, p_reason text)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -891,9 +916,9 @@ begin
   if char_length(btrim(coalesce(p_reason, ''))) not between 1 and 500 then
     raise exception 'a hold is released with its reason' using errcode = 'DKX07', detail = 'hold_reason';
   end if;
-  update public.retention_holds
-     set released_at = now(), released_by = auth.uid(), release_reason = btrim(p_reason)
-   where id = p_hold_id and workspace_id = p_workspace_id and doc_class = 'client_record' and released_at is null;
+  update public.client_record_holds
+     set released_at = now(), released_by_member_id = v_me, release_reason = btrim(p_reason)
+   where id = p_hold_id and workspace_id = p_workspace_id and released_at is null;
   if not found then
     raise exception 'no such hold in place' using errcode = 'DKX07', detail = 'hold_unknown';
   end if;
@@ -903,6 +928,12 @@ end;
 $fn$;
 revoke execute on function public.client_record_hold_release_v1(uuid, uuid, uuid, text) from public, anon;
 grant execute on function public.client_record_hold_release_v1(uuid, uuid, uuid, text) to authenticated;
+
+-- ── the workbook: the holds, whole, for whoever exports and administers the client records ───────────────────────────
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('client_record_holds', 'administerClientRecords');
+-- END EXPORT TABLE ROWS
 
 -- the builtin association template names every feature, clientRecords among them (dart run tool/build_builtin_templates.dart)
 insert into public.workspace_templates
