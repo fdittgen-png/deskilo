@@ -27,6 +27,7 @@
   "purchaseOrderNeedsQuantity": "Una quantità maggiore di zero",
   "purchaseOrderNeedsPrice": "Un prezzo unitario, 0 o più",
   "purchaseOrderBadVatRate": "Un’aliquota IVA da 0 a 99",
+  "purchaseOrderVatUndecided": "Scelga un’aliquota IVA, o Senza IVA.",
   "purchaseOrderBadEmail": "Un indirizzo e-mail, o lascia vuoto per stampare",
   "purchaseOrderStateSent": "Inviato",
   "purchaseOrderStatePartlyReceived": "Ricevuto in parte",

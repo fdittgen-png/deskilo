@@ -3944,11 +3944,11 @@ Sind die Funktionen *Etiketten* und *Etikettenlesung* an, bietet eine Zähl-Aufg
 
 **Zielgruppe:** Mitglied
 
-Öffnen Sie eine Zeile im **Lager**, um **Wo ist es** für diesen Artikel (oder diese Charge) zu sehen: jeder Platz, der ihn hält, mit Menge, Variante und Charge. Für einen anderen Standort geladene Ware nennt, von welchem Platz zu welchem. Was zu einem Kunden oder in einen Verlust ging oder zurückkam, steht getrennt mit der Bewegung, die es bewegt hat. Die Stücke eines stückgeführten Artikels stehen mit Platz, Zustand und Etiketten.
+Öffnen Sie eine Zeile im **Lager**, um **Wo ist es** für diesen Artikel (oder diese Charge) zu sehen: jeder Platz, der ihn hält, mit Menge, Variante und Charge. Für einen anderen Standort geladene Ware nennt, von welchem Platz zu welchem. Was zu einem Kunden oder in einen Verlust ging oder zurückkam, steht getrennt mit der Bewegung, die es bewegt hat: jeder Platz außerhalb sagt, wie viel zu ihm hinausgegangen oder von ihm hereingekommen ist. Die Stücke eines stückgeführten Artikels stehen mit Platz, Zustand und Etiketten.
 
 - **Jetzt** ist, was das Lager in diesem Moment hält; **An einem Tag…** zeigt, was es am Ende dieses Tages hielt, aus den Bewegungen nachgerechnet. Ansehen ändert nichts.
-- Die Plätze im Regal ergeben immer die oben gezeigte Menge.
-- An einem vergangenen Tag wird Ware unterwegs nicht gezeigt; die Stücke schon, ab dem Tag, an dem sie verfolgt werden (ein früher entstandenes Stück hat davor keinen Verlauf).
+- Die Menge oben ist, was vor Ort ist: die Plätze des Betriebs ergeben sie. Für einen anderen Standort geladene Ware zählt getrennt, unterwegs, und nur einmal.
+- An einem vergangenen Tag wird Ware unterwegs als eine Menge gezeigt, ohne die Transfers, mit denen sie fährt; die Stücke schon, ab dem Tag, an dem sie verfolgt werden (ein früher entstandenes Stück hat davor keinen Verlauf).
 - Tippen Sie auf einen Platz mit einer Charge, um **Alle Bewegungen** dieser Charge zu sehen, von der Lieferung, mit der sie kam, bis zu ihrem Abgang; die Zeitleisten-Schaltfläche eines Stücks zeigt **Alle Bewegungen dieses Stücks**. Ein Beleg, den Sie nicht sehen dürfen, wird mit seiner Art genannt, nie weggelassen.
 - **Rückverfolgungscode suchen** (die Code-Schaltfläche oben im **Lager**) nimmt einen Chargencode wie geliefert, den Code auf dem Etikett einer Charge oder das Etikett eines Stücks, eingegeben oder gescannt. Sie listet die Chargen und Stücke, die ihn tragen, und die Verkäufe, die davon genommen haben. Tippen Sie auf eine Charge oder ein Stück für alle seine Bewegungen; tippen Sie auf einen Verkauf, um zu sehen, was diese Bonzeile genommen hat: jede Charge mit ihrer Menge, jedes Stück mit seinem Etikett. Ein Bon, den Sie nicht sehen dürfen, wird mit seiner Art genannt und öffnet sich nicht. Wird nichts gefunden, steht das da; eine abgelehnte oder fehlgeschlagene Suche sagt es und kann wiederholt werden.
 
@@ -5009,7 +5009,11 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - **Egal wer** gibt die Zeit der ersten behandelnden Person, die sie frei hat, in einer festen Reihenfolge. Genannt werden nur Personen, die der Anzeige zugestimmt haben.
 - Hat jemand anderes dieselbe Zeit kurz vor Ihnen gebucht, werden Sie informiert und Ihnen die **Nächsten freien Zeiten** angeboten: Tippen Sie eine an, um sie zu wählen.
 - Bricht die Verbindung beim Buchen ab, tippen Sie auf **Erneut senden**: Sie werden nie doppelt gebucht.
-- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person; dort stornieren Sie ihn nach den Regeln des Betriebs.
+- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person. Solange die kostenlose Stornierung läuft, öffnet **Verschieben** daneben die freien Zeiten derselben Leistung: wählen Sie eine und tippen Sie **Verschieben auf**. Eine Anzahlung, bezahlt oder noch reserviert, und der Preis gehen mit, und die alte Zeit ist wieder frei.
+- **Stornieren** gibt die Zeit frei. Rechtzeitig storniert, wird eine bezahlte Anzahlung per Gutschrift erstattet; eine unbezahlte wird per Gutschrift storniert, wie am Ende ihrer Reservierung. Nach Ende der kostenlosen Stornierung storniert, oder wenn Sie nicht kommen, können die Regeln der Leistung die Anzahlung einbehalten: der Betrieb behandelt sie so, wie seine Inhaberin oder sein Inhaber es gewählt hat.
+- Hat der Termin stattgefunden, wird Ihnen der Rest des Preises (der Preis abzüglich der Anzahlung) berechnet, mit Verweis auf die Anzahlungsrechnung; beide ergeben den Preis.
+- Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
+- Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste

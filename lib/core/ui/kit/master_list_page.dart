@@ -13,12 +13,15 @@
 // A page gives only what is its own: its title, its sentence, its "New" and its table (columns, chips and row
 // actions). The phone's card of a row is [RecordCard]: the row's name and facts, and the same row actions as
 // buttons, keyed per row so a test and the recorder press what a person presses.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../theme/app_spacing.dart';
 import '../form_kit.dart';
+import 'kit_metrics.dart';
 import 'page_bar.dart';
 import 'records_table.dart';
 
@@ -80,22 +83,43 @@ class MasterListPage extends StatelessWidget {
     ),
     body: Padding(
       padding: AppSpacing.gutterAll,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (intro case final words?) ...[
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
-                child: Text(words, key: introKey),
-              ),
+      // #4795 -- a page too short for its sentence and a table (a phone with its keyboard up) scrolls: the sentence
+      // moves away and the table keeps the page's height.
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
+          final short = box.maxHeight < 2 * floor;
+          final words = intro;
+          if (words == null || !short) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (words != null) ...[_intro(words), const FormGap()],
+                Expanded(child: table),
+              ],
+            );
+          }
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _intro(words),
+                const FormGap(),
+                // Never shorter than the table's floor: one scroll, never a scroll inside a scroll.
+                SizedBox(height: math.max(box.maxHeight, floor), child: table),
+              ],
             ),
-            const FormGap(),
-          ],
-          Expanded(child: table),
-        ],
+          );
+        },
       ),
+    ),
+  );
+
+  Widget _intro(String words) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+      child: Text(words, key: introKey),
     ),
   );
 }

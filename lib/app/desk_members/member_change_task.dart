@@ -53,7 +53,7 @@ String _outcomeText(
   AppFormat format,
   MemberChangeResult result,
 ) {
-  final day = format.dates(DateShape.numeric).format;
+  final day = format.dates(DateShape.date).format;
   return switch (result.outcome) {
     MemberChangeOutcome.applied => l.membersOutcomeApplied,
     MemberChangeOutcome.scheduled => switch (result.answer?.effectiveOn) {

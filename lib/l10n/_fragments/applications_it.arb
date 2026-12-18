@@ -42,5 +42,13 @@
   "applicationReplyFailed": "Il messaggio non è stato inviato. La bozza è stata conservata; riprovi.",
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
+  },
+  "applicationsColumnWorkspace": "Spazio di lavoro",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
+  "applicationsColumnDate": "Richiesto il",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
   }
 }

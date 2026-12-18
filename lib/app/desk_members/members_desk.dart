@@ -263,7 +263,7 @@ class _MembersView {
       };
 
   String _visit(Member m) {
-    final dates = _format.dates(DateShape.numeric);
+    final dates = _format.dates(DateShape.date);
     return switch (lastVisitOf(m.id, visits.reservations ?? const [], now)) {
       final on? => dates.format(on),
       null when visits.reservations != null => _l.membersNoVisitSince(

@@ -9,14 +9,16 @@
 // #4436 -- under a goods line that took something traced, the track IDs it was frozen with.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The measure of [line] for the invoice sheet; null on a legacy line, which
 /// shows only its label and amount as it always did.
-String? invoiceLineMeasureText(AppLocalizations l10n, InvoiceLine line) {
+String? invoiceLineMeasureText(AppLocalizations l10n, InvoiceLine line, AppFormat format) {
   final v1 = line.exactFacts;
   if (v1 != null) {
-    final price = '${v1.unitPrice.amount.text} ${v1.unitPrice.currency}';
+    // #5002 -- the unit price as money is written, every digit it holds kept
+    final price = format.exactMajor(v1.unitPrice.amount.text, v1.unitPrice.currency);
     final base = v1.unitPrice.baseQuantity;
     return base.text == '1'
         ? l10n.commercialLineMeasure(line.printedQuantity, price)

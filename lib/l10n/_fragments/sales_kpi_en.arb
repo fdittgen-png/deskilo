@@ -87,9 +87,9 @@
   "@biSalesRoomTitle": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomBasis": "Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)",
+  "biSalesRoomBasis": "Charged {charges} for {uses}, the rooms cost {cost} ({rooms})",
   "@biSalesRoomBasis": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "charges": {
         "type": "String"
@@ -109,9 +109,9 @@
   "@biSalesRoomDefinition": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses} bookings",
+  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses}",
   "@biSalesRoomLine": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "room": {
         "type": "String"

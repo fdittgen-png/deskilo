@@ -225,6 +225,9 @@ void main() {
         'cancel_session_booking',
         'list_my_session_bookings',
         'list_my_session_holdings',
+        // #3637 — the person's own appointment, booked through the same core
+        // as book_session; a deposit it asks for is the person's own invoice.
+        'book_appointment',
       });
     });
 

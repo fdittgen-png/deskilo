@@ -170,24 +170,8 @@
   "@conversationLeft": {
     "description": "#687 - messaging centre"
   },
-  "messageSearchHint": "People, groups, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Search people, groups and what was said.",
-  "@messageSearchPrompt": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nothing matched.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "People",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchGroups": "Groups",
-  "@messageSearchGroups": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Search",

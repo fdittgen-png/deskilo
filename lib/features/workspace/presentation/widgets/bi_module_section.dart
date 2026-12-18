@@ -148,7 +148,7 @@ List<String> _financeDetails(
 ) {
   final k = _finance(m);
   if (k == null) return const [];
-  final date = DateFormat.yMd(locale);
+  final date = DateFormat.yMMMd(locale);
   return [
     if (invoiced)
       l10n.biFinanceInvoicedDefinition

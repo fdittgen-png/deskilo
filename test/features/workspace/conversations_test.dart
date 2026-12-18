@@ -261,7 +261,7 @@ void main() {
   });
 
   // #5153 (was #5159) -- the search page of #687 had no caller since the legacy conversation list left lib/; it is gone.
-  // The inbox's own search finds older messages: test/features/directory/unified_inbox_test.dart.
+  // The inbox's own search finds older messages: test/features/directory/inbox_message_search_test.dart.
 
   group('messages are not notifications any more', () {
     test('the bell is a SHORTCUT onto the alerts face, not a screen (#707)',

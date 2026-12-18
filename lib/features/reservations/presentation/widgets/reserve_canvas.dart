@@ -153,8 +153,7 @@ class ReserveCanvas extends ConsumerWidget {
           onlineWindow: ref.watch(directoryWindowsProvider).onlineWindow,
         ),
         deskOpacity:
-            (ref.watch(currentWorkspaceProvider).value?.deskOpacity ?? 100) /
-            100,
+            ref.watch(currentWorkspaceProvider).value?.deskOpacityFraction ?? 1,
         background: ref.watch(levelBackgroundProvider(level.id)).value,
         images: {
           for (final image in plan.images.where(isPhotoImage))

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3637 -- the words of the appointments' settings (the step between free times, the time kept free before and after,
-// how long a time is held while its deposit is paid, and the deposit's share of the price), read by
+// how long a time is held while its deposit is paid, the deposit's share of the price, and how a kept deposit is treated), read by
 // `settings_labels.dart`: a key that is not an appointment's goes on to [rest].
 import '../../../l10n/app_localizations.dart';
 
@@ -17,6 +17,7 @@ String appointmentSettingLabel(
   'sessions.appointment_hold_minutes' => l10n.settingLabelSessionsAppointmentHoldMinutes,
   'sessions.appointment_deposit_percent' => l10n.settingLabelSessionsAppointmentDepositPercent,
   'sessions.appointment_max_unpaid_deposits' => l10n.settingLabelSessionsAppointmentMaxUnpaidDeposits,
+  'sessions.kept_deposit_treatment' => l10n.settingLabelSessionsKeptDepositTreatment,
   _ => rest(l10n, key),
 };
 
@@ -32,5 +33,6 @@ String? appointmentSettingHint(
   'sessions.appointment_hold_minutes' => l10n.settingHintSessionsAppointmentHoldMinutes,
   'sessions.appointment_deposit_percent' => l10n.settingHintSessionsAppointmentDepositPercent,
   'sessions.appointment_max_unpaid_deposits' => l10n.settingHintSessionsAppointmentMaxUnpaidDeposits,
+  'sessions.kept_deposit_treatment' => l10n.settingHintSessionsKeptDepositTreatment,
   _ => rest(l10n, key),
 };

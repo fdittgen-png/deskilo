@@ -4,6 +4,7 @@
 // figure is, what it leaves out, and how it is computed.
 import 'package:intl/intl.dart';
 
+import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/time/workspace_time.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
@@ -46,7 +47,7 @@ BiModuleView _purchaseView(
     definition(l10n),
     if (_purchase(m) case final k?)
       l10n.biFinanceComputed(
-        DateFormat.yMd(format.locale).format(WorkspaceTime.wall(k.computedAt)),
+        format.dates(DateShape.date).format(WorkspaceTime.wall(k.computedAt)),
       ),
   ],
 );
@@ -88,7 +89,7 @@ BiModuleView _costView(
     definition(l10n),
     if (_cost(m) case final k?)
       l10n.biFinanceComputed(
-        DateFormat.yMd(format.locale).format(WorkspaceTime.wall(k.computedAt)),
+        format.dates(DateShape.date).format(WorkspaceTime.wall(k.computedAt)),
       ),
   ],
 );
@@ -133,7 +134,7 @@ final _allocationView = BiModuleView(
       ),
     if (_allocation(m) case final k?)
       l10n.biFinanceComputed(
-        DateFormat.yMd(format.locale).format(WorkspaceTime.wall(k.computedAt)),
+        format.dates(DateShape.date).format(WorkspaceTime.wall(k.computedAt)),
       ),
   ],
   action: (context) => const CostAllocationRulesButton(),

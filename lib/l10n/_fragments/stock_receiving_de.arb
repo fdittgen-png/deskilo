@@ -62,7 +62,7 @@
   "@stockPutAwayCostOrder": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayCostTotal": "Gesamtkosten (Nebeneinheit)",
+  "stockPutAwayCostTotal": "Gesamtkosten ohne MwSt.",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -147,7 +147,7 @@
   "@stockReasonExpiryMalformed": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe in Nebeneinheiten und ein Kurs nur für eine andere Währung.",
+  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe ist ein Betrag der Währung, und ein Kurs nur für eine andere Währung.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },

@@ -42,6 +42,7 @@
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { guard } from "../_shared/serve.ts";
+import { readBoundedText } from "../_shared/body.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { CORS, preflight } from "../_shared/cors.ts";
@@ -428,10 +429,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   if (delegated) return delegated;
   const authorization = req.headers.get("Authorization") ?? "";
   if (!authorization) return json({ error: "not signed in" }, 401);
-  const text = await req.text();
-  if (text.length > MAX_BODY_BYTES) {
-    return json({ error: "body too large" }, 400);
-  }
+  // #5160 — read no further than the limit, in UTF-8 bytes.
+  const text = await readBoundedText(req, MAX_BODY_BYTES);
+  if (text === null) return json({ error: "body too large" }, 400);
   let body: Record<string, unknown>;
   try {
     const parsed = JSON.parse(text);

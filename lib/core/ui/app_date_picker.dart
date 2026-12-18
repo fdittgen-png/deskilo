@@ -54,7 +54,7 @@ Future<DateTimeRange?> showAppDateRangePicker({
 
 /// The picker builder that puts [format]'s week under a framework picker.
 TransitionBuilder _weekStartBuilder(AppFormat format) {
-  final delegate = _WeekStartLocalizationsDelegate(weekStartOf(format));
+  final delegate = _WeekStartLocalizationsDelegate(weekStartOf(format), formatLocale: format.locale);
   return (context, child) => Localizations.override(
         context: context,
         delegates: [delegate],
@@ -66,9 +66,13 @@ TransitionBuilder _weekStartBuilder(AppFormat format) {
 /// of the week replaced by [firstWeekday] (an ISO weekday).
 class _WeekStartLocalizationsDelegate
     extends LocalizationsDelegate<MaterialLocalizations> {
-  const _WeekStartLocalizationsDelegate(this.firstWeekday);
+  const _WeekStartLocalizationsDelegate(this.firstWeekday, {this.formatLocale});
 
   final int firstWeekday;
+
+  /// #5002 -- the locale the page writes dates in: the picker's header and fields follow it, its words stay the
+  /// interface language's.
+  final String? formatLocale;
 
   @override
   bool isSupported(Locale locale) =>
@@ -77,19 +81,22 @@ class _WeekStartLocalizationsDelegate
   @override
   Future<MaterialLocalizations> load(Locale locale) async {
     final base = await GlobalMaterialLocalizations.delegate.load(locale);
-    final name = _intlName(locale);
-    if (name == null) return base;
+    final interface = _intlName(locale);
+    if (interface == null) return base;
+    final name = formatLocale != null && DateFormat.localeExists(formatLocale) ? formatLocale! : interface;
     final translation = getMaterialTranslation(
       locale,
       DateFormat.y(name),
       DateFormat.yMd(name),
       DateFormat.yMMMd(name),
       DateFormat.MMMEd(name),
-      _WeekStartDateFormat(DateFormat.yMMMMEEEEd(name), firstWeekday),
+      // the weekday letters over the grid are read from this format: they stay the interface language's
+      _WeekStartDateFormat(DateFormat.yMMMMEEEEd(interface), firstWeekday),
       DateFormat.yMMMM(name),
       DateFormat.MMMd(name),
-      NumberFormat.decimalPattern(name),
-      NumberFormat('00', name),
+      // the day numbers of the grid stay the interface's digits, as the app's own calendars write them
+      NumberFormat.decimalPattern(interface),
+      NumberFormat('00', interface),
     );
     return translation ?? base;
   }

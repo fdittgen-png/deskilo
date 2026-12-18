@@ -68,6 +68,9 @@ class PersonalCommitment {
   /// #3634 -- who gives it (a session's practitioner); empty when nobody is named.
   final String givenBy;
 
+  /// #3637 -- a booking of a session, a class or an appointment: checked in and detailed as a session is.
+  bool get ofSession => kind == CommitmentKind.session || kind == CommitmentKind.appointment;
+
   /// Still to come or under way: what "Next up" is made of.
   bool get stands =>
       state == CommitmentState.upcoming || state == CommitmentState.ongoing;

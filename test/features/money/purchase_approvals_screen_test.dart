@@ -48,6 +48,11 @@ Widget _app(Future<List<PurchaseSummary>> Function() read) => ProviderScope(
   ),
 );
 
+/// A waiting document: the table's row at the desk, its card on a phone (#4795).
+Finder _row(String id) => find.byWidgetPredicate(
+  (w) => w.key == ValueKey('approval-$id') || w.key == ValueKey('records-row-$id'),
+);
+
 void main() {
   testWidgets('lists only the documents waiting for a decision', (
     tester,
@@ -63,9 +68,9 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    expect(find.byKey(const ValueKey('approval-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey('approval-2')), findsNothing);
-    expect(find.byKey(const ValueKey('approval-3')), findsNothing);
+    expect(_row('1'), findsOneWidget);
+    expect(_row('2'), findsNothing);
+    expect(_row('3'), findsNothing);
   });
 
   testWidgets(
@@ -291,7 +296,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('approval-load-more')));
       await tester.pump();
       await tester.pump();
-      expect(find.byKey(const ValueKey('approval-2')), findsOneWidget);
+      expect(_row('2'), findsOneWidget);
       bad = true;
       ProviderScope.containerOf(
         tester.element(find.byType(PurchaseApprovalsView)),
@@ -305,7 +310,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('approvals-retry')));
       await tester.pump();
       await tester.pump();
-      expect(find.byKey(const ValueKey('approval-1')), findsOneWidget);
+      expect(_row('1'), findsOneWidget);
       expect(find.byKey(const ValueKey('approval-load-more')), findsOneWidget);
     },
   );

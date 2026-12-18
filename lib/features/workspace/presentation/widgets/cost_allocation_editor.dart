@@ -103,7 +103,7 @@ class CostAllocationRulesDialog extends ConsumerWidget {
                     [
                       l10n.allocationRuleSummary(
                         rule.basis,
-                        appFormatOf(context).dates(DateShape.numeric).format(rule.effectiveFrom),
+                        appFormatOf(context).dates(DateShape.date).format(rule.effectiveFrom),
                         '${rule.revision}',
                       ),
                       if (rule.retired) l10n.allocationRuleRetired,

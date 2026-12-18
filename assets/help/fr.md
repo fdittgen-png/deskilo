@@ -3757,11 +3757,11 @@ Avec les fonctions *Étiquettes* et *Lecture d'étiquettes* activées, une tâch
 
 **Public:** Membre
 
-Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce lot) : tous les emplacements qui le tiennent, avec la quantité, la variante et le lot. Les marchandises chargées pour un autre site disent de quel emplacement à quel emplacement. Ce qui est parti chez un client ou en perte, ou revenu, est montré à part avec le mouvement qui l'a déplacé. Les pièces d'un article suivi à la pièce sont listées avec leur emplacement, leur état et leurs étiquettes.
+Ouvrez une ligne du **Stock** pour voir **Où est-ce** pour cet article (ou ce lot) : tous les emplacements qui le tiennent, avec la quantité, la variante et le lot. Les marchandises chargées pour un autre site disent de quel emplacement à quel emplacement. Ce qui est parti chez un client ou en perte, ou revenu, est montré à part avec le mouvement qui l'a déplacé : chaque emplacement extérieur dit combien y est sorti ou en est entré. Les pièces d'un article suivi à la pièce sont listées avec leur emplacement, leur état et leurs étiquettes.
 
 - **Maintenant** est ce que le stock tient à cet instant ; **À une date…** montre ce qu'il tenait à la fin de ce jour, rejoué depuis les mouvements. Regarder ne change rien.
-- Les emplacements sur une étagère s'additionnent toujours à la quantité affichée en haut.
-- À un jour passé, les marchandises en route ne sont pas montrées ; les pièces le sont, depuis le jour où elles sont suivies (une pièce faite avant n'a pas d'historique avant).
+- La quantité en haut est ce qui est sur place : les emplacements de l'entreprise s'y additionnent. Les marchandises chargées pour un autre site comptent à part, en route, et une seule fois.
+- À un jour passé, les marchandises en route sont montrées en une seule quantité, sans les transferts qui les portent ; les pièces le sont, depuis le jour où elles sont suivies (une pièce faite avant n'a pas d'historique avant).
 - Touchez un emplacement qui tient un lot pour voir **Tous les mouvements** de ce lot, de la livraison par laquelle il est arrivé jusqu'à sa sortie ; le bouton chronologie d'une pièce montre **Tous les mouvements de cette pièce**. Un document que vous ne pouvez pas voir est nommé par son type, jamais omis.
 - **Retrouver un code de traçabilité** (le bouton code en haut du **Stock**) prend un code de lot tel que reçu, le code de l'étiquette d'un lot ou l'étiquette d'une pièce, saisi ou scanné. Il liste les lots et les pièces qui le portent et les ventes qui les ont pris. Touchez un lot ou une pièce pour tous ses mouvements ; touchez une vente pour voir ce que cette ligne de ticket a pris : chaque lot avec sa quantité, chaque pièce par son étiquette. Un ticket que vous ne pouvez pas voir est nommé par son type et ne s'ouvre pas. Si rien n'est trouvé, c'est dit ; une recherche refusée ou en échec le dit et peut être relancée.
 
@@ -4763,7 +4763,11 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
 - Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.
 - Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.
-- Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne ; vous l’annulez là, selon les règles du commerce.
+- Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne. Tant que dure l’annulation gratuite, **Déplacer** à côté ouvre les créneaux libres de la même prestation : choisissez-en un et touchez **Déplacer au**. Un acompte, payé ou encore réservé, et le prix suivent le rendez-vous, et l’ancien créneau redevient libre.
+- **Annuler** libère le créneau. Annulé à temps, un acompte payé est rendu par un avoir ; un acompte impayé est annulé par un avoir, comme à la fin de sa réservation. Annulé après l’annulation gratuite, ou si vous ne venez pas, les règles de la prestation peuvent conserver l’acompte : le commerce le traite comme son propriétaire l’a choisi.
+- Une fois le rendez-vous passé, le reste du prix (le prix moins l’acompte) vous est facturé, en citant la facture d’acompte ; les deux font le prix.
+- Pour le commerce : sur la page **Prestations**, **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
+- Dans **Moi**, un rendez-vous apparaît comme tel, à côté de vos cours et de vos places. Un assistant que vous avez connecté peut prendre un rendez-vous pour vous, selon les mêmes règles.
 
 ### Liste d'appel
 

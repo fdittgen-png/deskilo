@@ -207,7 +207,7 @@ class _PurchasesTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     // Net and VAT from a large window; below it the gross says the amount.
     final wide = WindowClass.of(context).index >= WindowClass.large.index;
     String figure(_Row r, int? minor) =>

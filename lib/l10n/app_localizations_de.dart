@@ -1315,6 +1315,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Nachricht wurde nicht gesendet. Ihr Entwurf bleibt erhalten; bitte versuchen Sie es erneut.';
 
   @override
+  String get applicationsColumnDate => 'Angefragt am';
+
+  @override
+  String get applicationsColumnWorkspace => 'Arbeitsbereich';
+
+  @override
   String get applicationsEmpty => 'Keine Arbeitsplatzanfragen.';
 
   @override
@@ -1341,6 +1347,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Reserviert bis $time: Bezahlen Sie die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
+
+  @override
+  String get appointmentMove => 'Verschieben';
+
+  @override
+  String get appointmentMoveTitle => 'Einen Termin verschieben';
+
+  @override
+  String appointmentMoveTo(String when) {
+    return 'Auf $when verschieben';
+  }
+
+  @override
+  String get appointmentMoved =>
+      'Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.';
 
   @override
   String get appointmentNextTimes => 'Nächste freie Zeiten';
@@ -1720,6 +1741,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Betrifft';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -3682,6 +3706,61 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen',
+      one: '$count Buchung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gutschriften',
+      one: '$count Gutschrift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kunden',
+      one: '$count Kunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Räume',
+      one: '$count Raum',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'nur bestätigte Werte';
 
   @override
@@ -3739,7 +3818,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'Die $top größten von $customers Kunden: $topNet von $net netto berechnet';
+    return 'Die $top größten von $customers: $topNet von $net netto berechnet';
   }
 
   @override
@@ -3766,7 +3845,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited in $notes Gutschriften, $writtenOff ausgebucht auf $offs Rechnungen';
+    return '$credited in $notes, $writtenOff ausgebucht auf $offs';
   }
 
   @override
@@ -5085,7 +5164,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return '$charges für $uses Buchungen berechnet, die Räume kosten $cost ($rooms Räume)';
+    return '$charges für $uses berechnet, die Räume kosten $cost ($rooms)';
   }
 
   @override
@@ -5099,7 +5178,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: berechnet $charges, Kosten $cost, $uses Buchungen';
+    return '$room: berechnet $charges, Kosten $cost, $uses';
   }
 
   @override
@@ -11479,6 +11558,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get documentLanguageTitle =>
       'Sprache von Schreiben und Benachrichtigungen';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'Zeile $number ist nicht vollständig';
+  }
 
   @override
   String get documentTermsCustomer => 'Bedingungen des Kunden';
@@ -22502,7 +22586,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupDeleted => 'Gruppe gelöscht.';
 
   @override
-  String get itemGroupDepositAmount => 'Pfandbetrag (kleinste Einheit)';
+  String get itemGroupDepositAmount => 'Pfandbetrag';
 
   @override
   String get itemGroupDepositItem => 'Pfandartikel';
@@ -23378,6 +23462,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String jpkKrPdGapUnreferencedCounterparty(String subject) {
     return 'der Geschäftspartner$subject wird von keinem Eintrag verwendet';
   }
+
+  @override
+  String get keptDepositAccountant =>
+      'Stimmen Sie diese Behandlung mit Ihrer Steuerberatung ab, bevor Sie sie wählen.';
+
+  @override
+  String get keptDepositBody =>
+      'Sagt eine Person einen Termin nach Ende der kostenlosen Stornierung ab oder kommt nicht, können die Regeln der Leistung die bezahlte Anzahlung einbehalten. Wählen Sie, wie eine einbehaltene Anzahlung behandelt wird. Solange Sie keine Wahl bestätigt haben, wird jede Anzahlung erstattet.';
+
+  @override
+  String keptDepositChosen(String choice) {
+    return 'Gewählt: $choice. Der Verlauf der Einstellungen hält fest, wer sie wann gewählt hat.';
+  }
+
+  @override
+  String get keptDepositConfirm => 'Diese Wahl bestätigen';
+
+  @override
+  String get keptDepositFailed =>
+      'Die Behandlung einbehaltener Anzahlungen wurde nicht gespeichert.';
+
+  @override
+  String get keptDepositNotChosen =>
+      'Noch nicht gewählt: eine einbehaltene Anzahlung wird erstattet.';
+
+  @override
+  String get keptDepositNote =>
+      'Auf der Seite der Leistungen nach Rücksprache mit der Steuerberatung gewählt';
+
+  @override
+  String keptDepositSuggested(String choice) {
+    return '$choice (für Ihr Land vorgeschlagen)';
+  }
+
+  @override
+  String get keptDepositTitle => 'Einbehaltene Anzahlungen bei später Absage';
 
   @override
   String get kioskBadgeConfirm => 'Bestätigen';
@@ -25007,6 +25127,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataVatDesc => 'Die Sätze, die Ihre Belege berechnen';
 
   @override
+  String get masterDataVatUndecided => 'Noch nicht gewählt';
+
+  @override
   String get masterListInUse => 'In Gebrauch';
 
   @override
@@ -25679,6 +25802,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpAvailability => 'Freie Plätze sehen';
 
   @override
+  String get mcpOpBookAppointment => 'Einen Termin für Sie buchen';
+
+  @override
   String get mcpOpBookSession => 'Einen Kurs oder Termin für Sie buchen';
 
   @override
@@ -26303,6 +26429,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String meCommitmentCancelBy(String time) {
     return 'Kostenlose Stornierung bis $time';
   }
+
+  @override
+  String get meCommitmentKindAppointment => 'Termin';
 
   @override
   String get meCommitmentKindSession => 'Kurs';
@@ -27937,20 +28066,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get messageRequestsTitle => 'Nachrichtenanfragen';
 
   @override
-  String get messageSearchGroups => 'Gruppen';
-
-  @override
-  String get messageSearchHint => 'Mitglieder, Gruppen, Nachrichten';
-
-  @override
   String get messageSearchNothing => 'Nichts gefunden.';
-
-  @override
-  String get messageSearchPeople => 'Mitglieder';
-
-  @override
-  String get messageSearchPrompt =>
-      'Suchen Sie nach Mitgliedern, Gruppen und Gesagtem.';
 
   @override
   String get messageSearchTitle => 'Suchen';
@@ -33239,6 +33355,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseApprovalChanged => 'Inzwischen geändert, nicht gesendet';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Die Belege und die Lieferantenrechnung dieses Einkaufs finden Sie auf der Seite Einkäufe.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Belege sind in dieser Ansicht nicht verfügbar. Bitten Sie eine Person mit Zugriff auf die Kaufdetails, diese zur Prüfung bereitzustellen.';
 
@@ -33598,6 +33718,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Höchstens sechs Nachkommastellen';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Wareneingang erfassen';
 
   @override
@@ -33615,6 +33740,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description: abgelehnt';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description: abgelehnt, in $unit';
   }
 
   @override
@@ -33734,6 +33864,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderVatRate => 'USt-Satz (%)';
 
   @override
+  String get purchaseOrderVatUndecided =>
+      'Wählen Sie einen MwSt.-Satz oder Keine MwSt.';
+
+  @override
   String get purchaseOrdersEmpty =>
       'Noch keine Bestellung. Eine neue Bestellung beginnt als Entwurf, den Sie bearbeiten, drucken und senden können.';
 
@@ -33778,6 +33912,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseSettlementNothingOwed => 'Nichts geschuldet';
+
+  @override
+  String get purchaseSettlementOnceApproved => 'Fällig nach Freigabe';
 
   @override
   String get purchaseSettlementPartly => 'Teilweise beglichen';
@@ -33835,6 +33972,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Erstattung';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Was geschuldet wird';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Zahlungen an den Lieferanten';
 
   @override
   String get purchasesCreditApplied =>
@@ -35467,12 +35610,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin ist für eine Person.';
 
   @override
+  String get refusalSessionAppointmentNotMovable =>
+      'Nur ein bevorstehender Termin kann verschoben werden.';
+
+  @override
   String get refusalSessionAppointmentNotTimetabled =>
       'Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.';
 
   @override
   String get refusalSessionAppointmentTaken =>
       'Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.';
+
+  @override
+  String get refusalSessionAppointmentTooLate =>
+      'Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -40417,6 +40568,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fiskalkasse vorgeschrieben';
 
   @override
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
+      'Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced =>
+      'Wie berechnet einbehalten';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentNone =>
+      'Noch nicht gewählt (erstattet)';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentReturned =>
+      'Per Gutschrift erstattet';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
 
   @override
@@ -40987,6 +41154,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsCheckInOpensMinutes =>
       'Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.';
+
+  @override
+  String get settingHintSessionsKeptDepositTreatment =>
+      'Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -41589,6 +41760,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Kurse: Erfassung öffnet (Minuten vorher)';
+
+  @override
+  String get settingLabelSessionsKeptDepositTreatment =>
+      'Termine: einbehaltene Anzahlung';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -46361,7 +46536,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Gesamtkosten (Nebeneinheit)';
+  String get stockPutAwayCostTotal => 'Gesamtkosten ohne MwSt.';
 
   @override
   String get stockPutAwayCostUnknown => 'Unbekannt';
@@ -46469,6 +46644,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPutAwayVariant => 'Variante';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity Stück',
+      one: '$quantity Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46501,7 +46687,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'Diese Kosten sind ungültig: eine Summe in Nebeneinheiten und ein Kurs nur für eine andere Währung.';
+      'Diese Kosten sind ungültig: eine Summe ist ein Betrag der Währung, und ein Kurs nur für eine andere Währung.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47702,7 +47888,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockValueUncostedTitle => 'Kosten unbekannt';
 
   @override
-  String get stockVariantPrice => 'Eigener Preis (Nebeneinheit, optional)';
+  String get stockVariantPrice => 'Eigener Preis (optional)';
 
   @override
   String get stockVariantsAdd => 'Variante hinzufügen';
@@ -47727,6 +47913,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockWhereIsAway => 'Abgegangen oder von außen gekommen';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity hereingekommen';
+  }
+
+  @override
   String get stockWhereIsNow => 'Jetzt';
 
   @override
@@ -47734,8 +47925,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'An diesem Datum liegt nichts davon an einem Platz.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity insgesamt';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity unterwegs';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity vor Ort';
   }
 
   @override
@@ -47765,6 +47961,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'Von $from nach $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity hinausgegangen';
   }
 
   @override
@@ -50064,15 +50265,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefCategory => 'EN-16931-Kategorie';
 
   @override
-  String get taxRefCents => 'Betrag (kleinste Einheit)';
+  String get taxRefCents => 'Betrag';
 
   @override
   String get taxRefChKmuKeys =>
       'Schweizer Journal (Format ch_kmu): Schlüssel ch_kmu/tax:<Gruppe> gibt den MWST-Code der Umsätze einer Satzgruppe, ch_kmu/input:<Gruppe> den ihrer Vorsteuer auf Material und Dienstleistungen (Ziffer 400), ch_kmu/asset:<Gruppe> den der Vorsteuer auf Investitionen (Ziffer 405) als Steuercode; der Code muss in der MWST-Tabelle der Banana-Datei stehen.';
 
   @override
-  String get taxRefChargeCents =>
-      'Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)';
+  String get taxRefChargeCents => 'Darüber fälliger Betrag (Stempelsteuer)';
 
   @override
   String get taxRefColumnKey => 'Schlüssel';

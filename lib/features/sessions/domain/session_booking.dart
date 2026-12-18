@@ -52,10 +52,14 @@ class BookableSession {
     this.practitionerId = '',
     this.serviceId = '',
     this.level = '',
+    this.appointment = false,
   });
 
   final String id;
   final String serviceName;
+
+  /// #3637 -- a session made for one person's appointment (origin `appointment`): it is moved, not only cancelled.
+  final bool appointment;
 
   /// #3634 -- the service it is a session of and the service's level ('' when it names none): Classes filters by them.
   final String serviceId;
@@ -95,6 +99,7 @@ class BookableSession {
     practitionerId: practitionerId,
     serviceId: serviceId,
     level: level,
+    appointment: appointment,
   );
 }
 

@@ -409,6 +409,27 @@ void main() {
     expect(find.byType(RecordRow<_Rec>), findsNothing);
   });
 
+  testWidgets('#4795 -- too short for its parts (the keyboard up), the table '
+      'scrolls as one rather than overflowing', (tester) async {
+    await _pump(
+      tester,
+      const Column(
+        children: [
+          SizedBox(height: 80, child: _Host(rows: [_a, _b, _c])),
+        ],
+      ),
+      size: const Size(320, 400),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      find.ancestor(
+        of: _k('records-card-a'),
+        matching: find.byType(SingleChildScrollView),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('rows are 36 with a mouse and 48 once touched', (tester) async {
     await connectMouse(tester);
     await _pump(tester, const _Host(rows: [_a]));

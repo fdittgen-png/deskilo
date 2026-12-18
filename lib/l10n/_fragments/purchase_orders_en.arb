@@ -116,6 +116,10 @@
   "@purchaseOrderBadVatRate": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderVatUndecided": "Choose a VAT rate, or No VAT.",
+  "@purchaseOrderVatUndecided": {
+    "description": "#5226 an order line whose VAT was not decided: a rate, or No VAT on purpose"
+  },
   "purchaseOrderBadEmail": "One e-mail address, or leave it empty to print",
   "@purchaseOrderBadEmail": {
     "description": "#3307 purchase orders"

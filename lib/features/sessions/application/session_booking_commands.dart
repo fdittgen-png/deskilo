@@ -86,6 +86,27 @@ class SessionBookingCommands {
     );
   }
 
+  /// #3637 -- the appointment [bookingId] moved to the free time starting at [startsAt] with [practitionerId] or, null,
+  /// anyone: one intent per booking and time. Refused with the next free times as a booking is.
+  Future<SessionCommandOutcome> rescheduleAppointment(
+    String workspaceId, {
+    required String bookingId,
+    String? practitionerId,
+    required DateTime startsAt,
+  }) {
+    final port = (_appointments ?? (throw StateError('no appointment port')))();
+    return _run(
+      'move:$bookingId:${practitionerId ?? ''}:${startsAt.toUtc().toIso8601String()}',
+      (id) async => (await port.reschedule(
+        workspaceId,
+        requestId: id,
+        bookingId: bookingId,
+        practitionerId: practitionerId,
+        startsAt: startsAt,
+      )).booking,
+    );
+  }
+
   Future<SessionCommandOutcome> cancel(String workspaceId, {required String bookingId}) =>
       _run('cancel:$bookingId', (id) => _port.cancel(workspaceId, requestId: id, bookingId: bookingId));
 

@@ -86,7 +86,7 @@ class DocumentsTable extends StatelessWidget {
       ],
     ];
     String added(WorkspaceDocument d) => switch (d.system.createdAt) {
-      final at? => format.dates(DateShape.numeric).format(at),
+      final at? => format.dates(DateShape.date).format(at),
       null => '',
     };
     return RecordsTable<WorkspaceDocument>(

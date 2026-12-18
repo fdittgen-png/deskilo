@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accountant_handoff.dart';
 
-String _amount(int minor, String currency) =>
-    '${Currencies.toMajor(minor, currency).toStringAsFixed(Currencies.minorDigits(currency))} $currency';
+/// #5002 -- an amount as every money page writes it, in [currency].
+String _amount(BuildContext context, int minor, String currency) =>
+    appFormatOf(context).moneyIn(currency).formatMinor(minor);
 
 String _handoffFindingLabel(AppLocalizations l10n, HandoffFinding f) =>
     switch (f.kind) {
@@ -60,15 +61,15 @@ Future<bool> showAccountantHandoffPreflight(
               l.key == HandoffTotals.voided ? l10n.handoffVoided : l10n.handoffIssued,
               '${l.value.count}',
             ),
-            _amount(l.value.grossMinor, c.key),
+            _amount(context, l.value.grossMinor, c.key),
           ),
         ),
       if (report.payments[c.key] case final p?)
         Text(
           key: ValueKey('handoff-payments-${c.key}'),
           l10n.handoffPayments(
-                _amount(p.confirmedMinor, c.key),
-                _amount(p.pendingMinor, c.key),
+                _amount(context, p.confirmedMinor, c.key),
+                _amount(context, p.pendingMinor, c.key),
               ),
         ),
     ],

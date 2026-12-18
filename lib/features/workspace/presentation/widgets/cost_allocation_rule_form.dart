@@ -234,7 +234,7 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
                 key: const ValueKey('allocation-from'),
                 contentPadding: EdgeInsets.zero,
                 title: Text(l10n.allocationRuleFrom),
-                subtitle: Text(appFormatOf(context).dates(DateShape.numeric).format(_from)),
+                subtitle: Text(appFormatOf(context).dates(DateShape.date).format(_from)),
                 trailing: const Icon(Icons.event),
                 onTap: () async {
                   final day = await showAppDatePicker(

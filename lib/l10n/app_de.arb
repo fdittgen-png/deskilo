@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Angefragt am",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Arbeitsbereich",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "Keine Arbeitsplatzanfragen.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -634,6 +642,10 @@
   "appointmentConfirmAt": "{service} am {when} buchen",
   "appointmentDay": "Tag",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
+  "appointmentMove": "Verschieben",
+  "appointmentMoveTitle": "Einen Termin verschieben",
+  "appointmentMoveTo": "Auf {when} verschieben",
+  "appointmentMoved": "Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.",
   "appointmentNextTimes": "Nächste freie Zeiten",
   "appointmentNoServices": "Hier wird noch nichts als Termin gebucht.",
   "appointmentNoTimes": "An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.",
@@ -731,6 +743,10 @@
   "attentionAdmit": "{count, plural, one{1 Beitrittsanfrage annehmen} other{{count} Beitrittsanfragen annehmen}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Betrifft",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Die Sprache der Dokumente bestätigen",
   "attentionDecide": "Entscheiden: {subject}",
@@ -1601,6 +1617,11 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{{count} Buchung} other{{count} Buchungen}}",
+  "biCountCreditNotes": "{count, plural, one{{count} Gutschrift} other{{count} Gutschriften}}",
+  "biCountCustomers": "{count, plural, one{{count} Kunde} other{{count} Kunden}}",
+  "biCountInvoices": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}}",
+  "biCountRooms": "{count, plural, one{{count} Raum} other{{count} Räume}}",
   "biCoverageConfirmedValues": "nur bestätigte Werte",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -1627,11 +1648,11 @@
   "biCustomerCohortUndated": "Ohne Zahlungsdatum beglichen",
   "biCustomerCohortUnknownDue": "Ohne Fälligkeit",
   "biCustomerCohortWrittenOff": "Ausgebucht",
-  "biCustomerConcentrationBasis": "Die {top} größten von {customers} Kunden: {topNet} von {net} netto berechnet",
+  "biCustomerConcentrationBasis": "Die {top} größten von {customers}: {topNet} von {net} netto berechnet",
   "biCustomerConcentrationDefinition": "Der Anteil des im Zeitraum netto Berechneten (abzüglich Gutschriften), den die größten Kunden ausmachen, und ihr Anteil an dem, was heute offen ist.",
   "biCustomerConcentrationOpen": "Die {top} größten von {debtors} Schuldnern schulden {topOpen} der heute offenen {open}, gleich wann berechnet wurde.",
   "biCustomerConcentrationTitle": "Kundenkonzentration",
-  "biCustomerCreditBasis": "{credited} in {notes} Gutschriften, {writtenOff} ausgebucht auf {offs} Rechnungen",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} ausgebucht auf {offs}",
   "biCustomerCreditDefinition": "Nach dem Monat der Rechnung, netto: die Gutschriften und was von einer Rechnung ausgebucht wurde (ihr Betrag abzüglich des Bezahlten), anteilig zu ihrem Nettobetrag.",
   "biCustomerCreditTitle": "Gutschriften und Ausbuchungen",
   "biCustomerDebtorLine": "{name}: {amount} offen",
@@ -2916,9 +2937,9 @@
   "biSalesKindTitle": "Umsatz nach Art",
   "biSalesNetUnknown": "{count, plural, one{1 Verkaufsposition hat keinen lesbaren Mehrwertsteuersatz: Ihr Netto ist unbekannt und bleibt aus dem Netto heraus} other{{count} Verkaufspositionen haben keinen lesbaren Mehrwertsteuersatz: Ihr Netto ist unbekannt und bleibt aus dem Netto heraus}}",
   "biSalesNoDescription": "Ohne Bezeichnung",
-  "biSalesRoomBasis": "{charges} für {uses} Buchungen berechnet, die Räume kosten {cost} ({rooms} Räume)",
+  "biSalesRoomBasis": "{charges} für {uses} berechnet, die Räume kosten {cost} ({rooms})",
   "biSalesRoomDefinition": "Für jeden Raum, den der Space anmietet: was seine Buchungen netto eingebracht haben, abzüglich der eigenen Kosten des Raums (seine im Zeitraum fällige Miete oder seine Kosten je Nutzung mal die Nutzungen). Weitere Kosten werden dem Raum nicht zugerechnet: Das ist eine Marge, kein Gewinn.",
-  "biSalesRoomLine": "{room}: berechnet {charges}, Kosten {cost}, {uses} Buchungen",
+  "biSalesRoomLine": "{room}: berechnet {charges}, Kosten {cost}, {uses}",
   "biSalesRoomTitle": "Marge der angemieteten Räume",
   "biSalesRoomsOff": "Der Space mietet keine Räume an: Aktivieren Sie angemietete Räume, um ihre Marge zu sehen",
   "biSalesServiceBasis": "{count, plural, one{1 Leistung und Paket} other{{count} Leistungen und Pakete}}",
@@ -6250,6 +6271,7 @@
   "documentLanguageFollows": "Folgt der Sprache der App",
   "documentLanguageHint": "Erinnerungen, Dokumente und Push-Nachrichten werden in dieser Sprache verfasst. Sobald Sie eine wählen, ändert ein Wechsel der App-Sprache sie nicht mehr.",
   "documentLanguageTitle": "Sprache von Schreiben und Benachrichtigungen",
+  "documentLineIncomplete": "Zeile {number} ist nicht vollständig",
   "documentTermsCustomer": "Bedingungen des Kunden",
   "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.",
   "documentTermsLabel": "Zahlungsbedingungen",
@@ -13054,7 +13076,7 @@
   "itemGroupCountEvery": "Zählen alle (Tage)",
   "itemGroupDelete": "Gruppe löschen",
   "itemGroupDeleted": "Gruppe gelöscht.",
-  "itemGroupDepositAmount": "Pfandbetrag (kleinste Einheit)",
+  "itemGroupDepositAmount": "Pfandbetrag",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -13533,6 +13555,15 @@
   "jpkKrPdGapTurnoverPrecision": "der Umsatz des Kontos{subject} überschreitet die Schemagenauigkeit",
   "jpkKrPdGapUnbalanced": "die Buchung{subject} ist nicht ausgeglichen",
   "jpkKrPdGapUnreferencedCounterparty": "der Geschäftspartner{subject} wird von keinem Eintrag verwendet",
+  "keptDepositAccountant": "Stimmen Sie diese Behandlung mit Ihrer Steuerberatung ab, bevor Sie sie wählen.",
+  "keptDepositBody": "Sagt eine Person einen Termin nach Ende der kostenlosen Stornierung ab oder kommt nicht, können die Regeln der Leistung die bezahlte Anzahlung einbehalten. Wählen Sie, wie eine einbehaltene Anzahlung behandelt wird. Solange Sie keine Wahl bestätigt haben, wird jede Anzahlung erstattet.",
+  "keptDepositChosen": "Gewählt: {choice}. Der Verlauf der Einstellungen hält fest, wer sie wann gewählt hat.",
+  "keptDepositConfirm": "Diese Wahl bestätigen",
+  "keptDepositFailed": "Die Behandlung einbehaltener Anzahlungen wurde nicht gespeichert.",
+  "keptDepositNotChosen": "Noch nicht gewählt: eine einbehaltene Anzahlung wird erstattet.",
+  "keptDepositNote": "Auf der Seite der Leistungen nach Rücksprache mit der Steuerberatung gewählt",
+  "keptDepositSuggested": "{choice} (für Ihr Land vorgeschlagen)",
+  "keptDepositTitle": "Einbehaltene Anzahlungen bei später Absage",
   "kioskBadgeConfirm": "Bestätigen",
   "kioskBadgeFieldLabel": "Badge-Code",
   "kioskBadgeHint": "Scannen Sie den QR Ihres Badges oder tippen Sie seinen Code ein.",
@@ -14759,6 +14790,7 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Die Sätze, die Ihre Belege berechnen",
+  "masterDataVatUndecided": "Noch nicht gewählt",
   "masterListInUse": "In Gebrauch",
   "masterListPlace": "Platz",
   "masterListState": "Status",
@@ -14935,6 +14967,7 @@
   "mcpNextSignInGoogle": "Assistenten verwenden Ihre Google-Anmeldung. Melden Sie sich mit Google an, um fortzufahren.",
   "mcpNextUnavailable": "Der Server konnte nicht antworten. Es wird nichts angenommen; versuchen Sie es später erneut.",
   "mcpOpAvailability": "Freie Plätze sehen",
+  "mcpOpBookAppointment": "Einen Termin für Sie buchen",
   "mcpOpBookSession": "Einen Kurs oder Termin für Sie buchen",
   "mcpOpCancelReservation": "Ihre noch nicht begonnenen Buchungen stornieren",
   "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
@@ -15175,6 +15208,7 @@
   "meCommandOpenDay": "Der Kalender am {date}",
   "meCommitmentBooked": "Gebucht",
   "meCommitmentCancelBy": "Kostenlose Stornierung bis {time}",
+  "meCommitmentKindAppointment": "Termin",
   "meCommitmentKindSession": "Kurs",
   "meContextPersonal": "Persönlich",
   "meCreateSpace": "Betrieb gründen",
@@ -15869,24 +15903,8 @@
   },
   "messageRequestsHint": "Diese Personen gehören nicht zu denen, von denen Sie erreichbar sein wollten. Sie erfahren Ihre Entscheidung nicht.",
   "messageRequestsTitle": "Nachrichtenanfragen",
-  "messageSearchGroups": "Gruppen",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Mitglieder, Gruppen, Nachrichten",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nichts gefunden.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Mitglieder",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Suchen Sie nach Mitgliedern, Gruppen und Gesagtem.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Suchen",
@@ -18381,6 +18399,7 @@
   "publicProfileTitle": "Öffentliches Profil",
   "purchaseApprovalApplied": "Freigegeben",
   "purchaseApprovalChanged": "Inzwischen geändert, nicht gesendet",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Die Belege und die Lieferantenrechnung dieses Einkaufs finden Sie auf der Seite Einkäufe.",
   "purchaseApprovalEvidenceUnavailable": "Belege sind in dieser Ansicht nicht verfügbar. Bitten Sie eine Person mit Zugriff auf die Kaufdetails, diese zur Prüfung bereitzustellen.",
   "purchaseApprovalFxSame": "Die Rechnung lautet auf die Währung des Arbeitsbereichs.",
   "purchaseApprovalFxUnavailable": "Der Wechselkurs ist in dieser Ansicht nicht verfügbar.",
@@ -18503,11 +18522,13 @@
   },
   "purchaseOrderPrint": "Drucken",
   "purchaseOrderQuantityDecimals": "Höchstens sechs Nachkommastellen",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Wareneingang erfassen",
   "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
   "purchaseOrderReceiveRejected": "{description}: abgelehnt",
+  "purchaseOrderReceiveRejectedIn": "{description}: abgelehnt, in {unit}",
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
@@ -18549,6 +18570,7 @@
   "purchaseOrderUnit": "Einheit (z. B. Karton)",
   "purchaseOrderUnitPrice": "Stückpreis netto",
   "purchaseOrderVatRate": "USt-Satz (%)",
+  "purchaseOrderVatUndecided": "Wählen Sie einen MwSt.-Satz oder Keine MwSt.",
   "purchaseOrdersEmpty": "Noch keine Bestellung. Eine neue Bestellung beginnt als Entwurf, den Sie bearbeiten, drucken und senden können.",
   "purchaseOrdersTitle": "Bestellungen",
   "purchaseQualified": "Buchhaltung qualifiziert",
@@ -18562,6 +18584,7 @@
   "purchaseReceiptSubmit": "Beleg einreichen",
   "purchaseReceiptSubmitted": "Beleg eingereicht: Er wartet auf die Genehmigung.",
   "purchaseSettlementNothingOwed": "Nichts geschuldet",
+  "purchaseSettlementOnceApproved": "Fällig nach Freigabe",
   "purchaseSettlementPartly": "Teilweise beglichen",
   "purchaseSettlementSettled": "Beglichen",
   "purchaseSettlementUnpaid": "Unbezahlt",
@@ -18623,6 +18646,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Was geschuldet wird",
+  "purchasesClaimsTitleSupplier": "Zahlungen an den Lieferanten",
   "purchasesCreditApplied": "Angewendet: die Verbindlichkeit sinkt um die Gutschrift",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
@@ -19669,8 +19694,10 @@
   "refusalSession": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.",
   "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
+  "refusalSessionAppointmentNotMovable": "Nur ein bevorstehender Termin kann verschoben werden.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionAppointmentTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.",
+  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
   "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
@@ -23022,6 +23049,10 @@
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
   "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
+  "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung",
+  "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Wie berechnet einbehalten",
+  "settingChoiceSessionsKeptDepositTreatmentNone": "Noch nicht gewählt (erstattet)",
+  "settingChoiceSessionsKeptDepositTreatmentReturned": "Per Gutschrift erstattet",
   "settingChoiceStockRepeatedScanAddOne": "Eins mehr hinzufügen",
   "settingChoiceStockRepeatedScanAskQuantity": "Die Menge erfragen",
   "settingCouldNotSave": "Die Einstellung konnte nicht gespeichert werden",
@@ -23385,6 +23416,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingHintSessionsCheckInOpensMinutes": "Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.",
+  "settingHintSessionsKeptDepositTreatment": "Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.",
   "settingHintSessionsLateCancelCost": "credit: die genutzte Sitzung bleibt verbraucht; nothing: sie kommt zurück.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -23729,6 +23761,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
+  "settingLabelSessionsKeptDepositTreatment": "Termine: einbehaltene Anzahlung",
   "settingLabelSessionsLateCancelCost": "Kurse: was eine späte Stornierung kostet",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -26178,7 +26211,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Gesamtkosten (Nebeneinheit)",
+  "stockPutAwayCostTotal": "Gesamtkosten ohne MwSt.",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -26263,6 +26296,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",
   "stockReasonCodeDuplicate": "Dieser Code wird schon verwendet.",
@@ -26289,7 +26323,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe in Nebeneinheiten und ein Kurs nur für eine andere Währung.",
+  "stockReasonCostInvalid": "Diese Kosten sind ungültig: eine Summe ist ein Betrag der Währung, und ein Kurs nur für eine andere Währung.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -26947,7 +26981,7 @@
   "stockValueUncostedNoCost": "die Charge hat keine Kosten",
   "stockValueUncostedNoLot": "keine Charge",
   "stockValueUncostedTitle": "Kosten unbekannt",
-  "stockVariantPrice": "Eigener Preis (Nebeneinheit, optional)",
+  "stockVariantPrice": "Eigener Preis (optional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -26974,9 +27008,11 @@
   },
   "stockWhenLabel": "Wann",
   "stockWhereIsAway": "Abgegangen oder von außen gekommen",
+  "stockWhereIsCameIn": "{quantity} hereingekommen",
   "stockWhereIsNow": "Jetzt",
   "stockWhereIsNowhere": "An diesem Datum liegt nichts davon an einem Platz.",
-  "stockWhereIsOnHand": "{quantity} insgesamt",
+  "stockWhereIsOnRoad": "{quantity} unterwegs",
+  "stockWhereIsOnSite": "{quantity} vor Ort",
   "stockWhereIsOpen": "Wo ist es",
   "stockWhereIsPickDate": "An einem Tag…",
   "stockWhereIsPieces": "Stücke",
@@ -26985,6 +27021,7 @@
   "stockWhereIsTitle": "Wo ist es",
   "stockWhereIsTransit": "Unterwegs",
   "stockWhereIsTransitLine": "Von {from} nach {to}",
+  "stockWhereIsWentOut": "{quantity} hinausgegangen",
   "subprocessAttendance": "Anwesenheit und Nutzung",
   "subprocessAttendanceDesc": "Anwesenheit erfassen und Check-ins am Tagesende abschließen.",
   "subprocessAvailability": "Öffnungstage und Zeiten",
@@ -28271,12 +28308,12 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Betrag (kleinste Einheit)",
+  "taxRefCents": "Betrag",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Schweizer Journal (Format ch_kmu): Schlüssel ch_kmu/tax:<Gruppe> gibt den MWST-Code der Umsätze einer Satzgruppe, ch_kmu/input:<Gruppe> den ihrer Vorsteuer auf Material und Dienstleistungen (Ziffer 400), ch_kmu/asset:<Gruppe> den der Vorsteuer auf Investitionen (Ziffer 405) als Steuercode; der Code muss in der MWST-Tabelle der Banana-Datei stehen.",
-  "taxRefChargeCents": "Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)",
+  "taxRefChargeCents": "Darüber fälliger Betrag (Stempelsteuer)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

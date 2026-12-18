@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3307 — the purchase order form's state and fields: the supplier, the
-// expected delivery, a note, where it is e-mailed, and its lines (a
-// catalogue item or free text, the quantity, the unit, the unit price before
-// VAT and the VAT rate). The draft is checked first
-// (`PurchaseOrderDraft.problems`), each problem under its field; a retry of
-// the same entries sends the same request id, so it never saves twice.
+// #3307 — the purchase order form's state and fields: the supplier, the expected delivery, a note, where it is e-mailed, and its
+// lines (a catalogue item or free text, the quantity, the unit, the unit price before VAT and the VAT rate, which a new line
+// leaves undecided until a rate or "No VAT" is picked, #5226). The draft is checked first (`PurchaseOrderDraft.problems`), each
+// problem under its field; a retry of the same entries sends the same request id, so it never saves twice.
 // #3608 — the order is a long task (purchase_order_page.dart); the summary
 // beside its form follows what is typed ([PurchaseOrderForm.changes]).
 import 'dart:async';
@@ -86,7 +84,7 @@ class PurchaseOrderForm {
   String? recipientFrom;
 
   /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
-  late final PurchaseOrderStarts starts = PurchaseOrderStarts(lines);
+  late final PurchaseOrderStarts starts = PurchaseOrderStarts(lines, stored: order != null);
   DateTime? expectedOn;
   DateInputProblem? expectedProblem;
   int lines;
@@ -182,6 +180,7 @@ class PurchaseOrderForm {
               -1,
           vatRatePercent: vatPercents[i],
           vatRateId: vatRateIds[i],
+          vatDecided: starts[i].vatDecided,
         ),
     ],
   );
@@ -203,12 +202,8 @@ class PurchaseOrderForm {
     if (expectedProblem case final problem?) {
       out['expected'] = dateInputProblemText(l10n, problem);
     }
-    if (d.problems.contains(PurchaseOrderProblem.noSupplier)) {
-      out['supplier'] = l10n.purchaseOrderNeedsSupplier;
-    }
-    if (d.problems.contains(PurchaseOrderProblem.recipientEmail)) {
-      out['email'] = l10n.purchaseOrderBadEmail;
-    }
+    if (d.problems.contains(PurchaseOrderProblem.noSupplier)) out['supplier'] = l10n.purchaseOrderNeedsSupplier;
+    if (d.problems.contains(PurchaseOrderProblem.recipientEmail)) out['email'] = l10n.purchaseOrderBadEmail;
     for (final (i, l) in d.lines.indexed) {
       final one = PurchaseOrderDraft(supplierId: 'x', lines: [l]).problems;
       if (one.contains(PurchaseOrderProblem.lineDescription)) {
@@ -224,6 +219,8 @@ class PurchaseOrderForm {
       }
       if (one.contains(PurchaseOrderProblem.lineVatRate)) {
         out['vat-$i'] = l10n.purchaseOrderBadVatRate;
+      } else if (one.contains(PurchaseOrderProblem.lineVatUndecided)) {
+        out['vat-$i'] = l10n.purchaseOrderVatUndecided; // #5226 -- "No VAT" is a choice, never what an untouched line means
       } else if (_ratesOffered case final rates? when !vatRateIsListed(rates, l.vatRateId, l.vatRatePercent)) {
         out['vat-$i'] = l10n.masterDataUnlisted;
       }
@@ -361,15 +358,23 @@ class PurchaseOrderForm {
   }
 
   /// A line that names an item starts from the supplier's article, then in the unit and under the purchase rate the item is bought with.
+  /// #5226 -- and is described as the item, unless the person typed a description: a description given from the item before
+  /// gives way to the new item's; a rate or "No VAT" picked on purpose is kept.
   Future<void> _startLine(BuildContext context, WidgetRef ref, int i, String itemId, VoidCallback refresh) async {
+    final desc = fields['desc-$i'];
+    final given = desc.text.isEmpty || desc.text == starts[i].description;
+    if (given) desc.text = '';
     if (supplierId != null) await _propose(context, ref, refresh, order: true);
     if (!context.mounted) return;
     final start = await lineStartOf(ProviderScope.containerOf(context), workspaceId: workspaceId, supplierId: supplierId, itemId: itemId, unitNow: () => fields['unit-$i'].text);
     if (itemIds[i] != itemId) return;
+    if (given && desc.text.isEmpty) desc.text = items.where((s) => s.id == itemId).firstOrNull?.name ?? '';
+    if (given) starts[i] = starts[i].described(desc.text);
     if (start.unit case final unit?) fields['unit-$i'].text = unit;
-    if (start.rate case final rate? when vatRateIds[i] == null && vatPercents[i] == null) {
+    if (start.rate case final rate? when vatRateIds[i] == null && vatPercents[i] == null && !starts[i].vatDecided) {
       vatRateIds[i] = rate.id;
       vatPercents[i] = rate.percent;
+      starts[i] = starts[i].decided();
     }
     refresh();
   }
@@ -475,9 +480,12 @@ class PurchaseOrderForm {
       rateId: vatRateIds[i],
       percent: vatPercents[i],
       label: l10n.purchaseOrderVatRate,
+      fieldKey: 'vat-$i',
+      undecided: !starts[i].vatDecided,
       onChanged: (rate) {
         vatPercents[i] = rate?.percent;
         vatRateIds[i] = rate?.id;
+        starts[i] = starts[i].decided();
         _bump();
         refresh();
       },

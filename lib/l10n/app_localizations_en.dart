@@ -1306,6 +1306,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your message was not sent. Your draft is kept; please try again.';
 
   @override
+  String get applicationsColumnDate => 'Requested on';
+
+  @override
+  String get applicationsColumnWorkspace => 'Workspace';
+
+  @override
   String get applicationsEmpty => 'No workspace requests.';
 
   @override
@@ -1332,6 +1338,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
   }
+
+  @override
+  String get appointmentMove => 'Move';
+
+  @override
+  String get appointmentMoveTitle => 'Move an appointment';
+
+  @override
+  String appointmentMoveTo(String when) {
+    return 'Move to $when';
+  }
+
+  @override
+  String get appointmentMoved =>
+      'Your appointment has moved. Its deposit and its price follow it.';
 
   @override
   String get appointmentNextTimes => 'Next free times';
@@ -1706,6 +1727,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'About';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -3647,6 +3671,61 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '$count booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credit notes',
+      one: '$count credit note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers',
+      one: '$count customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms',
+      one: '$count room',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'confirmed values only';
 
   @override
@@ -3704,7 +3783,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'The largest $top of $customers customers: $topNet of $net invoiced net';
+    return 'The largest $top of $customers: $topNet of $net invoiced net';
   }
 
   @override
@@ -3731,7 +3810,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited in $notes credit notes, $writtenOff written off on $offs invoices';
+    return '$credited in $notes, $writtenOff written off on $offs';
   }
 
   @override
@@ -5040,7 +5119,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return 'Charged $charges for $uses bookings, the rooms cost $cost ($rooms rooms)';
+    return 'Charged $charges for $uses, the rooms cost $cost ($rooms)';
   }
 
   @override
@@ -5054,7 +5133,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: charged $charges, cost $cost, $uses bookings';
+    return '$room: charged $charges, cost $cost, $uses';
   }
 
   @override
@@ -11373,6 +11452,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentLanguageTitle => 'Language of letters and notifications';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'line $number is not complete';
+  }
 
   @override
   String get documentTermsCustomer => 'The customer\'s terms';
@@ -22273,7 +22357,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupDeleted => 'Group deleted.';
 
   @override
-  String get itemGroupDepositAmount => 'Deposit amount (minor units)';
+  String get itemGroupDepositAmount => 'Deposit amount';
 
   @override
   String get itemGroupDepositItem => 'Deposit item';
@@ -23145,6 +23229,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String jpkKrPdGapUnreferencedCounterparty(String subject) {
     return 'counterparty$subject is not referenced by any entry';
   }
+
+  @override
+  String get keptDepositAccountant =>
+      'Confirm this treatment with your accountant before you choose it.';
+
+  @override
+  String get keptDepositBody =>
+      'When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.';
+
+  @override
+  String keptDepositChosen(String choice) {
+    return 'Chosen: $choice. The settings\' history keeps who chose it and when.';
+  }
+
+  @override
+  String get keptDepositConfirm => 'Confirm this choice';
+
+  @override
+  String get keptDepositFailed =>
+      'The treatment of kept deposits was not saved.';
+
+  @override
+  String get keptDepositNotChosen =>
+      'Not chosen yet: a kept deposit is returned.';
+
+  @override
+  String get keptDepositNote =>
+      'Chosen on the services page after checking with the accountant';
+
+  @override
+  String keptDepositSuggested(String choice) {
+    return '$choice (suggested for your country)';
+  }
+
+  @override
+  String get keptDepositTitle => 'Deposits kept on a late cancellation';
 
   @override
   String get kioskBadgeConfirm => 'Confirm';
@@ -24756,6 +24876,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataVatDesc => 'The rates your documents charge';
 
   @override
+  String get masterDataVatUndecided => 'Not chosen yet';
+
+  @override
   String get masterListInUse => 'In use';
 
   @override
@@ -25419,6 +25542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpAvailability => 'See free places';
 
   @override
+  String get mcpOpBookAppointment => 'Book an appointment for you';
+
+  @override
   String get mcpOpBookSession => 'Book a class or an appointment for you';
 
   @override
@@ -26033,6 +26159,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String meCommitmentCancelBy(String time) {
     return 'Free cancellation until $time';
   }
+
+  @override
+  String get meCommitmentKindAppointment => 'Appointment';
 
   @override
   String get meCommitmentKindSession => 'Class';
@@ -27657,19 +27786,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageRequestsTitle => 'Message requests';
 
   @override
-  String get messageSearchGroups => 'Groups';
-
-  @override
-  String get messageSearchHint => 'People, groups, messages';
-
-  @override
   String get messageSearchNothing => 'Nothing matched.';
-
-  @override
-  String get messageSearchPeople => 'People';
-
-  @override
-  String get messageSearchPrompt => 'Search people, groups and what was said.';
 
   @override
   String get messageSearchTitle => 'Search';
@@ -32903,6 +33020,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseApprovalChanged => 'Changed meanwhile, not sent';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'The receipts and the supplier\'s invoice of this purchase are on the purchases page.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Source evidence is unavailable in this approval view. To review it, ask someone authorized to access the purchase details.';
 
@@ -33255,6 +33376,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderQuantityDecimals => 'At most six decimals';
 
   @override
+  String purchaseOrderQuantityInUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
   String get purchaseOrderReceive => 'Record a delivery';
 
   @override
@@ -33272,6 +33398,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String purchaseOrderReceiveRejected(String description) {
     return '$description: rejected';
+  }
+
+  @override
+  String purchaseOrderReceiveRejectedIn(String description, String unit) {
+    return '$description: rejected, in $unit';
   }
 
   @override
@@ -33391,6 +33522,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderVatRate => 'VAT rate (%)';
 
   @override
+  String get purchaseOrderVatUndecided => 'Choose a VAT rate, or No VAT.';
+
+  @override
   String get purchaseOrdersEmpty =>
       'No purchase order yet. A new order starts as a draft you can edit, print and send.';
 
@@ -33434,6 +33568,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseSettlementNothingOwed => 'Nothing owed';
+
+  @override
+  String get purchaseSettlementOnceApproved => 'Owed once approved';
 
   @override
   String get purchaseSettlementPartly => 'Partly settled';
@@ -33491,6 +33628,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Reimbursement';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'What is owed';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Payments to the supplier';
 
   @override
   String get purchasesCreditApplied =>
@@ -35106,12 +35249,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'An appointment is for one person.';
 
   @override
+  String get refusalSessionAppointmentNotMovable =>
+      'Only an appointment still to come can be moved.';
+
+  @override
   String get refusalSessionAppointmentNotTimetabled =>
       'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.';
 
   @override
   String get refusalSessionAppointmentTaken =>
       'This time is not free any more. Pick one of the next free times.';
+
+  @override
+  String get refusalSessionAppointmentTooLate =>
+      'Its free cancellation has ended: this appointment can no longer be moved.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -40002,6 +40153,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
+      'Credited, with a cancellation indemnity outside the scope of VAT';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced =>
+      'Kept as invoiced';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentNone =>
+      'Not chosen yet (returned)';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentReturned =>
+      'Returned by a credit note';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
 
   @override
@@ -40571,6 +40738,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsCheckInOpensMinutes =>
       'How many minutes before a session staff and the door can check people in.';
+
+  @override
+  String get settingHintSessionsKeptDepositTreatment =>
+      'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -41156,6 +41327,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Classes: check-in opens (minutes before)';
+
+  @override
+  String get settingLabelSessionsKeptDepositTreatment =>
+      'Appointments: a deposit kept';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -45863,7 +46038,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stockPutAwayCostTotal => 'Total cost (minor units)';
+  String get stockPutAwayCostTotal => 'Total cost before VAT';
 
   @override
   String get stockPutAwayCostUnknown => 'Not known';
@@ -45971,6 +46146,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPutAwayVariant => 'Variant';
 
   @override
+  String stockQuantityPieces(int count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity pieces',
+      one: '$quantity piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String stockQuantityWithUnit(String quantity, String unit) {
     return '$quantity $unit';
   }
@@ -46002,7 +46188,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonCostInvalid =>
-      'This cost is not valid: a total in minor units, and a rate only for another currency.';
+      'This cost is not valid: a total is an amount of the currency, and a rate only for another currency.';
 
   @override
   String get stockReasonCostRateMissing =>
@@ -47180,7 +47366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockValueUncostedTitle => 'Cost unknown';
 
   @override
-  String get stockVariantPrice => 'Own price (minor units, optional)';
+  String get stockVariantPrice => 'Own price (optional)';
 
   @override
   String get stockVariantsAdd => 'Add a variant';
@@ -47205,6 +47391,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockWhereIsAway => 'Left or came from outside';
 
   @override
+  String stockWhereIsCameIn(String quantity) {
+    return '$quantity came in';
+  }
+
+  @override
   String get stockWhereIsNow => 'Now';
 
   @override
@@ -47212,8 +47403,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'None of it is held at a place at this date.';
 
   @override
-  String stockWhereIsOnHand(String quantity) {
-    return '$quantity in all';
+  String stockWhereIsOnRoad(String quantity) {
+    return '$quantity on the road';
+  }
+
+  @override
+  String stockWhereIsOnSite(String quantity) {
+    return '$quantity on site';
   }
 
   @override
@@ -47242,6 +47438,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockWhereIsTransitLine(String from, String to) {
     return 'From $from to $to';
+  }
+
+  @override
+  String stockWhereIsWentOut(String quantity) {
+    return '$quantity went out';
   }
 
   @override
@@ -49500,15 +49701,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefCategory => 'EN 16931 category';
 
   @override
-  String get taxRefCents => 'Amount (minor units)';
+  String get taxRefCents => 'Amount';
 
   @override
   String get taxRefChKmuKeys =>
       'Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group\'s sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file\'s VAT table.';
 
   @override
-  String get taxRefChargeCents =>
-      'Charged once passed (minor units, stamp duty)';
+  String get taxRefChargeCents => 'Charged once passed (stamp duty)';
 
   @override
   String get taxRefColumnKey => 'Key';

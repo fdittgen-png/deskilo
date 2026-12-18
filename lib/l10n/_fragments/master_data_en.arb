@@ -18,5 +18,9 @@
   "masterDataNoVat": "No VAT",
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
+  },
+  "masterDataVatUndecided": "Not chosen yet",
+  "@masterDataVatUndecided": {
+    "description": "#5226 a VAT rate field no rate and no \"No VAT\" was chosen in yet"
   }
 }

@@ -25,6 +25,7 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/domain/personal_info.dart';
@@ -84,58 +85,92 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     // #3614 — who may read the sales sees them as records under the offers.
     final readsSales =
         held.contains('viewFinances') || held.contains('issueInvoices');
-    final offersPart = ListView(
+    final manages = held.contains('manageServices');
+    Widget edit(GuestPassOffer o) => IconButton(
+      key: ValueKey('guest-pass-edit-${o.id}'),
+      tooltip: l10n.guestPassEdit,
+      icon: const Icon(Icons.edit_outlined),
+      onPressed: () => _editOffer(workspace, currency, o),
+    );
+    // #4795 -- the offers are a records table (cards on a phone): a row opens its edit for who manages them.
+    final offersPart = Padding(
       key: const ValueKey('guest-passes'),
-      shrinkWrap: true,
       padding: AppSpacing.gutterAll,
-      children: [
-        // #3614 — words in a reading measure, beside the full-width table.
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
-            child: Text(l10n.guestPassesIntro),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // #3614 — words in a reading measure, beside the full-width table.
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+              child: Text(l10n.guestPassesIntro),
+            ),
           ),
-        ),
-        const FormGap(),
-        if (list.isEmpty) Text(l10n.guestPassesEmpty),
-        for (final o in list)
-          ListTile(
-            key: ValueKey('guest-pass-offer-${o.id}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(o.name),
-            subtitle: Text(_price(l10n, o, currency)),
-            trailing: held.contains('manageServices')
-                ? IconButton(
-                    key: ValueKey('guest-pass-edit-${o.id}'),
-                    tooltip: l10n.guestPassEdit,
-                    icon: const Icon(Icons.edit_outlined),
-                    onPressed: () => _editOffer(workspace, currency, o),
-                  )
-                : null,
+          const FormGap(),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              if (manages)
+                OutlinedButton.icon(
+                  key: const ValueKey('guest-pass-add'),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.guestPassAdd),
+                  onPressed: () => _editOffer(workspace, currency, null),
+                ),
+              if (held.contains('issueInvoices') && list.any((o) => o.active))
+                FilledButton.icon(
+                  key: const ValueKey('guest-pass-sell'),
+                  icon: const Icon(Icons.confirmation_number_outlined),
+                  label: Text(l10n.guestPassSell),
+                  onPressed: () => _startSale(list),
+                ),
+            ],
           ),
-        const FormGap(),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            if (held.contains('manageServices'))
-              OutlinedButton.icon(
-                key: const ValueKey('guest-pass-add'),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.guestPassAdd),
-                onPressed: () => _editOffer(workspace, currency, null),
+          const FormGap(),
+          Expanded(
+            child: RecordsTable<GuestPassOffer>(
+              tableId: 'guest-pass-offers',
+              rows: list,
+              keyOf: (o) => o.id,
+              searchText: (o) => o.name,
+              onOpen: (o) async {
+                if (manages) await _editOffer(workspace, currency, o);
+              },
+              empty: Text(l10n.guestPassesEmpty),
+              columns: [
+                RecordColumn(
+                  id: 'name',
+                  label: l10n.guestPassName,
+                  flex: 3,
+                  hideable: false,
+                  sortKey: (o) => o.name.toLowerCase(),
+                  cell: (_, o) => Text(
+                    o.name,
+                    key: ValueKey('guest-pass-offer-${o.id}'),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                RecordColumn(
+                  id: 'price',
+                  label: l10n.guestPassPrice,
+                  flex: 2,
+                  sortKey: (o) => o.priceCents,
+                  cell: (_, o) => Text(_price(l10n, o, currency)),
+                ),
+              ],
+              cardBuilder: (_, o) => ListTile(
+                key: ValueKey('guest-pass-offer-${o.id}'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(o.name),
+                subtitle: Text(_price(l10n, o, currency)),
+                trailing: manages ? edit(o) : null,
               ),
-            if (held.contains('issueInvoices') && list.any((o) => o.active))
-              FilledButton.icon(
-                key: const ValueKey('guest-pass-sell'),
-                icon: const Icon(Icons.confirmation_number_outlined),
-                label: Text(l10n.guestPassSell),
-                onPressed: () => _startSale(list),
-              ),
-          ],
-        ),
-      ],
+            ),
+          ),
+        ],
+      ),
     );
     if (!readsSales) return offersPart;
     return ShortcutScope(

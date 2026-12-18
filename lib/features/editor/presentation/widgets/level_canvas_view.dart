@@ -107,10 +107,11 @@ class LevelCanvasView extends ConsumerWidget {
               plan: plan,
               cellSize: PlanCanvasMetrics.cellSize,
               colorScheme: Theme.of(context).colorScheme,
-              deskOpacity:
-                  (ref.watch(currentWorkspaceProvider).value?.deskOpacity ??
-                      100) /
-                  100,
+              deskOpacity: ref
+                      .watch(currentWorkspaceProvider)
+                      .value
+                      ?.deskOpacityFraction ??
+                  1,
               semanticLabels: {for (final s in plan.seats) s.id: s.name},
               onSeatSemanticTap: (seat) => onObjectTap(seat.id),
               onObjectSemanticTap: onObjectTap,

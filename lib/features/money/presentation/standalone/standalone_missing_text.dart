@@ -76,3 +76,16 @@ String standaloneMissingList(AppLocalizations l, List<String> keys) => [for (fin
 /// The missing facts of a preview or a refusal, as one sentence.
 String standaloneMissingSentence(AppLocalizations l, List<String> keys) =>
     l.standaloneInvoiceMissing(standaloneMissingList(l, keys));
+
+/// #5002 -- what a quote or an order lacks, worded: a whole line, the document's own dates, and every fact an invoice
+/// draft names the same way. Never an identifier.
+String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
+  for (final k in keys)
+    switch ((SalesDocumentFact.fromWire(k), wholeLineMissing(k))) {
+      (SalesDocumentFact.validUntil, _) => l.quoteFieldValidUntil,
+      (SalesDocumentFact.requestedOn, _) => l.orderFieldRequestedOn,
+      (SalesDocumentFact.decidedOn, _) => l.quoteFieldDecidedOn,
+      (_, final line?) => l.documentLineIncomplete(line),
+      _ => _text(l, k),
+    },
+].join('; ');
