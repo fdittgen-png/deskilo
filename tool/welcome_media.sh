@@ -20,7 +20,6 @@ mkdir -p "$out"
 # keeps its "setup-" prefix.
 shots=(
   user-reserve-hub
-  user-reserve-day-view
   user-reservations-booking-sheet
   user-workspace-code
   user-money-statement--top
@@ -29,11 +28,6 @@ shots=(
   user-collaborate-contact
   user-me-home
   user-space-editor-seat
-  user-features-switches
-  setup-before-template
-  user-money-reports-editor
-  user-advanced-record
-  user-advanced-wizard
 )
 
 for shot in "${shots[@]}"; do

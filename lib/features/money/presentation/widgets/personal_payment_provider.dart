@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../profile/domain/personal_preferences.dart';
 import '../../../profile/providers/personal_preferences_providers.dart';
 import '../../domain/payment_provider.dart';
@@ -23,24 +24,13 @@ class PersonalPaymentProvider extends ConsumerWidget {
         preferences.value?.defaults[PersonalPreference.paymentProvider] ?? '';
     return Padding(
       padding: AppSpacing.mdAll,
-      child: DropdownButtonFormField<String>(
+      child: AppDropdownField<String>(
         key: ValueKey('personal-payment-$value'),
-        initialValue: value,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText:
-              l10n.accountPaymentPreference,
-        ),
+        value: value,
+        label: l10n.accountPaymentPreference,
         items: [
-          DropdownMenuItem(
-            value: '',
-            child: Text(l10n.accountPaymentAsk),
-          ),
-          for (final provider in PaymentProvider.values)
-            DropdownMenuItem(
-              value: provider.wireName,
-              child: Text(paymentProviderLabel(l10n, provider)),
-            ),
+          ('', l10n.accountPaymentAsk),
+          for (final provider in PaymentProvider.values) (provider.wireName, paymentProviderLabel(l10n, provider)),
         ],
         onChanged: preferences.hasValue
             ? (selected) {

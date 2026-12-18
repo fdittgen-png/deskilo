@@ -105,6 +105,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/workspace-code', PageKind.document, 'settings', 'workspace-code'),
   ('/members/managed', PageKind.task, 'people', 'managed'),
   ('/money/cash', PageKind.document, 'money', 'cash'),
+  ('/money/bank', PageKind.document, 'money', 'bank'), // #5136
   ('/vat-declarations', PageKind.document, 'money', 'vat-declarations'),
   ('/library', PageKind.document, 'reports', 'library'),
   // #4022 — the guide's own home, beside its steps.

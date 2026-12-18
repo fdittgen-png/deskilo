@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
@@ -377,16 +378,11 @@ class _BookingSheetState extends State<BookingSheet> {
                       '${appFormatOf(context).date(_until)}',
             );
 
-  Widget _memberPicker(AppLocalizations l10n) => DropdownButtonFormField<String>(
+  Widget _memberPicker(AppLocalizations l10n) => AppDropdownField<String>(
                 key: const ValueKey('booking-for-member'),
-                initialValue: _forMemberId,
-                decoration: InputDecoration(
-                  labelText: lexiconText(context, key: 'planBookForLabel', fallback: l10n.planBookForLabel),
-                ),
-                items: [
-                  for (final m in widget.members)
-                    DropdownMenuItem(value: m.id, child: Text(m.name)),
-                ],
+                label: lexiconText(context, key: 'planBookForLabel', fallback: l10n.planBookForLabel),
+                value: _forMemberId,
+                items: [for (final m in widget.members) (m.id, m.name)],
                 onChanged: (id) {
                   // #2016 — a walk-up is the actor sitting down; booking
                   // for someone else is a reservation.

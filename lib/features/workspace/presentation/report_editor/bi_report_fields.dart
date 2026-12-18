@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 
 /// An [AppTextField] showing [value]; [onChanged] reports what is typed. A
@@ -90,16 +91,12 @@ class BiChoiceField<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: DropdownButtonFormField<T>(
+    child: AppDropdownField<T>(
       // A value changed elsewhere (Undo) rebuilds the field with it.
       key: ValueKey('${(key as ValueKey<String>?)?.value}-$value'),
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: label),
-      items: [
-        for (final c in choices)
-          DropdownMenuItem(value: c, child: Text(name(c))),
-      ],
+      label: label,
+      value: value,
+      items: [for (final c in choices) (c, name(c))],
       onChanged: (v) {
         if (v != null || null is T) onChanged(v as T);
       },

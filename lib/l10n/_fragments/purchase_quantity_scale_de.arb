@@ -1,0 +1,5 @@
+{
+  "purchaseOrderQuantityDecimals": "Höchstens sechs Nachkommastellen",
+  "refusalQuantityDecimals": "Zeile {line}: Eine Menge hat höchstens sechs Nachkommastellen.",
+  "refusalReceiptLineTwice": "Zeile {line} steht zweimal in dieser Lieferung: Erfassen Sie sie nur einmal."
+}

@@ -12,6 +12,7 @@ import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/country/country_rows.dart';
 import 'package:deskilo/core/country/country_seed.g.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/presentation/widgets/tax_reference_gate_fields.dart';
 import 'package:deskilo/features/money/presentation/widgets/tax_reference_paper_fields.dart';
@@ -142,7 +143,7 @@ void main() {
     ) async {
       await pump(tester, 'CH');
       expect(find.text(_l10n.workspacePaperOnlySlip('A4')), findsOneWidget);
-      final field = tester.widget<DropdownButtonFormField<Paper?>>(
+      final field = tester.widget<AppDropdownField<Paper?>>(
         find.byKey(const Key('workspaceSettingsPaper')),
       );
       expect(field.onChanged, isNull);

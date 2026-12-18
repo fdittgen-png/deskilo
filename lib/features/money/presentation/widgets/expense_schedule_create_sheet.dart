@@ -15,6 +15,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../application/schedule_expense.dart';
@@ -229,17 +230,11 @@ List<Widget> _cadenceFields(
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: DropdownButtonFormField<ScheduleUnit>(
+          child: AppDropdownField<ScheduleUnit>(
             key: const ValueKey('schedule-unit'),
-            initialValue: draft.unit,
-            decoration: InputDecoration(labelText: l10n.scheduleUnitLabel),
-            items: [
-              for (final u in ScheduleUnit.values)
-                DropdownMenuItem(
-                  value: u,
-                  child: Text(scheduleUnitText(l10n, u)),
-                ),
-            ],
+            value: draft.unit,
+            label: l10n.scheduleUnitLabel,
+            items: [for (final u in ScheduleUnit.values) (u, scheduleUnitText(l10n, u))],
             onChanged: (v) => setSheetState(() => draft.unit = v ?? draft.unit),
           ),
         ),

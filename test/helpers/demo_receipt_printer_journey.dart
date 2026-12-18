@@ -16,7 +16,6 @@ import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/till_print_job.dart';
 import 'package:deskilo/features/money/domain/till_printer_settings.dart';
 import 'package:deskilo/features/money/domain/till_report_data.dart';
-import 'package:deskilo/features/money/presentation/till_receipt.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:deskilo/features/money/presentation/till_web_print.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -34,13 +33,10 @@ Future<bool> receiptPrinterJourney() async {
   const settings = TillPrinterSettings(host: 'demo-printer.local', drawer: true);
   final l10n = AppLocalizationsEn();
   const format = AppFormat(locale: 'en', currencyCode: 'EUR');
+  // the first print and every copy: the one builder, from the sale's frozen receipt (B6)
+  final doc = await till.receipt(ws, sold.receiptId);
   Uint8List job({int? copy, bool kick = false}) => tillPrintJob(
-    receipt: tillReceiptOf(
-      l10n: l10n,
-      fmt: format,
-      sale: (business: 'Demo', sold: sold, draft: s.draft!, lines: s.lines, at: DateTime(2026, 11, 25, 9), givenMinor: 500, changeMinor: s.change ?? 0),
-      copy: copy,
-    ),
+    receipt: counterReceiptPrint(l10n, format, doc, business: 'Demo', copy: copy),
     settings: settings,
     kickDrawer: kick,
   );
@@ -61,14 +57,7 @@ Future<bool> receiptPrinterJourney() async {
   final n2 = await till.copy(ws, requestId: 'demo-copy-2', receiptId: sold.receiptId);
   final roll = tillRollOf(const TillPrinterSettings(paperMm: 58));
   final page = resolveTillLayoutXml(InvoicePdfTemplate.empty, 'till_receipt', roll: roll) ?? '';
-  final data = tillReportData(
-    tillReceiptOf(
-      l10n: l10n,
-      fmt: format,
-      sale: (business: 'Demo', sold: sold, draft: s.draft!, lines: s.lines, at: DateTime(2026, 11, 25, 9), givenMinor: 500, changeMinor: s.change ?? 0),
-      copy: n2,
-    ),
-  );
+  final data = tillReportData(counterReceiptPrint(l10n, format, doc, business: 'Demo', copy: n2));
   final web = n2 == 2 && page.contains('page="Roll58"') && '${data['receipt_copy']}'.startsWith('COPY 2');
   return web && n == 1 && kicks && !original.contains('COPY') && copied.contains('COPY 1') && copied.contains(sold.number) && refused &&
       session.state.value.sold?.number == sold.number;

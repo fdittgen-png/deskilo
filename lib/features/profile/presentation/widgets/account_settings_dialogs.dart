@@ -158,25 +158,19 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
             // 0069 — what the e-invoice needs beyond the street: the
             // country, and the VAT id of a member who invoices as a
             // business.
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('address-country'),
-              initialValue: _countryCode,
-              isExpanded: true,
+              label: l10n.workspaceCountryLabel,
+              value: _countryCode,
               items: [
                 // The stored country is offered even when the catalogue does
                 // not list it: the field shows it and saves it unchanged.
                 for (final code in CountryCatalog.addressCodes(
                   stored: ref.read(myProfileProvider).value?.countryCode,
                 ))
-                  DropdownMenuItem(
-                    value: code,
-                    child: Text(localizedCountryName(l10n, code)),
-                  ),
+                  (code, localizedCountryName(l10n, code)),
               ],
               onChanged: (value) => setState(() => _countryCode = value),
-              decoration: InputDecoration(
-                labelText: l10n.workspaceCountryLabel,
-              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             AppTextField(

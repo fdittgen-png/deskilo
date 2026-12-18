@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -181,18 +182,11 @@ class _EInvoiceTestCardState extends ConsumerState<EInvoiceTestCard> {
       AsyncData(value: final overview) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          DropdownButtonFormField<String>(
+          AppDropdownField<String>(
             key: const ValueKey('einvoice-test-member'),
-            initialValue: _memberId,
-            isExpanded: true,
-            decoration: InputDecoration(labelText: l10n.einvoiceTestMember),
-            items: [
-              for (final entry in overview.toInvoice)
-                DropdownMenuItem(
-                  value: entry.memberId,
-                  child: Text(entry.name, overflow: TextOverflow.ellipsis),
-                ),
-            ],
+            value: _memberId,
+            label: l10n.einvoiceTestMember,
+            items: [for (final entry in overview.toInvoice) (entry.memberId, entry.name)],
             onChanged: (id) => setState(() => _memberId = id),
           ),
           const FormGap.small(),

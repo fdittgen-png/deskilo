@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/lease_commitment.dart';
@@ -219,23 +220,19 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('match-bill'),
-          initialValue: stale ? null : _purchaseId,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.leaseMatchBill),
+          value: stale ? null : _purchaseId,
+          label: l10n.leaseMatchBill,
           items: [
             for (final b in bills)
-              DropdownMenuItem(
-                value: b.id,
-                child: Text(
-                  [
-                    b.reference,
-                    if (b.originalDate ?? b.receivedOn case final on?) day.format(on),
-                    money.formatMinor(b.grossCents),
-                  ].join(' · '),
-                  overflow: TextOverflow.ellipsis,
-                ),
+              (
+                b.id,
+                [
+                  b.reference,
+                  if (b.originalDate ?? b.receivedOn case final on?) day.format(on),
+                  money.formatMinor(b.grossCents),
+                ].join(' · '),
               ),
           ],
           onChanged: _saving ? null : _pick,
@@ -266,21 +263,12 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         if (detail.lines.length > 1)
-          DropdownButtonFormField<int>(
+          AppDropdownField<int>(
             key: const ValueKey('match-line'),
-            initialValue: lineNo,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.leaseMatchLine,
-              helperText: lineNo == null ? l10n.leaseMatchLineChoose : null,
-            ),
-            items: [
-              for (final line in detail.lines)
-                DropdownMenuItem(
-                  value: line.lineNo,
-                  child: Text(lineText(line), overflow: TextOverflow.ellipsis),
-                ),
-            ],
+            value: lineNo,
+            label: l10n.leaseMatchLine,
+            helper: lineNo == null ? l10n.leaseMatchLineChoose : null,
+            items: [for (final line in detail.lines) (line.lineNo, lineText(line))],
             onChanged: _saving
                 ? null
                 : (v) {

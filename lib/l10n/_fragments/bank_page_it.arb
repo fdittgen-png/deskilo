@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "bankFileSaid": "{file}: {message}",
+  "bankFileUnreadable": "Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.",
+  "bankImportReadFailed": "Il file è stato letto, ma non è stato possibile caricare i conti bancari e le fatture aperte dell'azienda per confrontarlo. Non è stato importato nulla. Controlli la connessione, poi importi di nuovo il file.",
+  "bankPageLoadTitle": "1 · Caricare il file",
+  "bankPageLoadHint": "Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.",
+  "bankPageMapTitle": "2 · Assegnare i movimenti",
+  "bankPageMapHint": "Un'entrata salda una fattura. Un'uscita viene riconciliata con un pagamento registrato come eseguito. Nulla viene scritto finché Lei non conferma.",
+  "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
+  "bankPageStatements": "Estratti importati",
+  "bankNoticeMap": "Assegnare i suoi movimenti",
+  "bankPageBack": "Torna agli estratti"
+}

@@ -15,6 +15,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -133,15 +134,11 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
             child: Row(
             children: [
               Expanded(
-                child: DropdownButtonFormField<String>(
+                child: AppDropdownField<String>(
                   key: const ValueKey('status-from'),
-                  initialValue: _from,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: l10n.statusFrom),
-                  items: [
-                    for (final m in _months)
-                      DropdownMenuItem(value: m, child: Text(label(m))),
-                  ],
+                  label: l10n.statusFrom,
+                  value: _from,
+                  items: [for (final m in _months) (m, label(m))],
                   onChanged: (v) => setState(() {
                     _from = v ?? _from;
                     if (_from.compareTo(_to) > 0) _to = _from;
@@ -150,15 +147,11 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: DropdownButtonFormField<String>(
+                child: AppDropdownField<String>(
                   key: const ValueKey('status-to'),
-                  initialValue: _to,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: l10n.statusTo),
-                  items: [
-                    for (final m in _months)
-                      DropdownMenuItem(value: m, child: Text(label(m))),
-                  ],
+                  label: l10n.statusTo,
+                  value: _to,
+                  items: [for (final m in _months) (m, label(m))],
                   onChanged: (v) => setState(() {
                     _to = v ?? _to;
                     if (_from.compareTo(_to) > 0) _from = _to;

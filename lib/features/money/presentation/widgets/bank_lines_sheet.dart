@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -46,8 +47,14 @@ class BankLinesView extends ConsumerStatefulWidget {
     required this.canMatch,
     required this.canReconcile,
     this.panes = false,
+    this.onClose,
     super.key,
   });
+
+  /// #5136 -- on the bank page: the view fills the room it is given, and its
+  /// close button returns to the statements through this. Null in a sheet or
+  /// a dialog, which the close button leaves.
+  final VoidCallback? onClose;
 
   /// #3616 — at the desk: the movements on the left, the open invoices of
   /// the chosen one on the right; choosing one is a proposal confirmed in
@@ -88,7 +95,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
       context,
       domain: 'money',
       message: message,
-      errorText: context.l10n.bankMatchFailed,
+      errorText: causeUnknown(context.l10n, context.l10n.bankMatchFailed),
       action: send,
     );
     if (!mounted) return ok;
@@ -211,7 +218,10 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final work = ref.watch(bankWorkListProvider(_statementId));
-    final height = MediaQuery.sizeOf(context).height * _sheetHeightShare;
+    final onClose = widget.onClose;
+    final height = onClose == null
+        ? MediaQuery.sizeOf(context).height * _sheetHeightShare
+        : null;
     return SizedBox(
       height: height,
       child: Padding(
@@ -227,9 +237,21 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                const SheetCloseButton(key: ValueKey('sheet-close')),
+                if (onClose == null)
+                  const SheetCloseButton(key: ValueKey('sheet-close'))
+                else
+                  IconButton(
+                    key: const ValueKey('bank-lines-close'),
+                    tooltip: l10n.bankPageBack,
+                    icon: const Icon(Icons.close),
+                    onPressed: onClose,
+                  ),
               ],
             ),
+            if (onClose != null) ...[
+              Text(l10n.bankPageMapTitle, key: const ValueKey('bank-page-map'), style: Theme.of(context).textTheme.titleMedium),
+              Text(l10n.bankPageMapHint, style: Theme.of(context).textTheme.bodySmall),
+            ],
             // #3913 — the movements this version could not read, counted.
             UnreadableRowsNotice.area(bankLinesArea(widget.statement.id)),
             BankReconciliationButton(

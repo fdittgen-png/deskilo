@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "bankFileSaid": "{file} : {message}",
+  "bankFileUnreadable": "Le fichier n'a pas pu être ouvert : ce navigateur ou cet appareil ne l'a pas transmis. Rien n'a été importé. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis là.",
+  "bankImportReadFailed": "Le fichier a été lu, mais les comptes bancaires et les factures ouvertes de l'entreprise n'ont pas pu être chargés pour le comparer. Rien n'a été importé. Vérifiez la connexion, puis importez à nouveau le fichier.",
+  "bankPageLoadTitle": "1 · Charger le fichier",
+  "bankPageLoadHint": "Choisissez le fichier que produit votre banque (OFX, QFX, camt, MT940, CODA, CFONB, QIF ou CSV), ou déposez-le sur cette page. Vous voyez ce qui a été lu avant tout import.",
+  "bankPageMapTitle": "2 · Affecter les mouvements",
+  "bankPageMapHint": "Une entrée d'argent règle une facture. Une sortie est rapprochée d'un paiement enregistré comme effectué. Rien n'est écrit avant votre confirmation.",
+  "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",
+  "bankPageStatements": "Relevés importés",
+  "bankNoticeMap": "Affecter ses mouvements",
+  "bankPageBack": "Retour aux relevés"
+}

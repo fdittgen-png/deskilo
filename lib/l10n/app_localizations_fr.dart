@@ -2851,7 +2851,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankCsvValueDate => 'Colonne de la date de valeur';
 
   @override
+  String bankFileSaid(String file, String message) {
+    return '$file : $message';
+  }
+
+  @override
   String get bankFileTypeLabel => 'Relevé bancaire';
+
+  @override
+  String get bankFileUnreadable =>
+      'Le fichier n\'a pas pu être ouvert : ce navigateur ou cet appareil ne l\'a pas transmis. Rien n\'a été importé. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis là.';
 
   @override
   String get bankFormatCamt052 => 'Rapport de compte ISO 20022 (camt.052)';
@@ -2897,11 +2906,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankImportFailed =>
-      'Le relevé n\'a pas pu être importé. Rien n\'a été ajouté.';
+      'Le fichier a été lu, mais l\'enregistrement du relevé a échoué. Rien n\'a été ajouté. Importez à nouveau le même fichier : aucun mouvement n\'est importé deux fois.';
 
   @override
   String get bankImportNeedsAccount =>
       'Ajoutez d\'abord le compte bancaire, sous Réglages › Données de base › Comptes bancaires.';
+
+  @override
+  String get bankImportReadFailed =>
+      'Le fichier a été lu, mais les comptes bancaires et les factures ouvertes de l\'entreprise n\'ont pas pu être chargés pour le comparer. Rien n\'a été importé. Vérifiez la connexion, puis importez à nouveau le fichier.';
 
   @override
   String get bankImportRepeated =>
@@ -2922,6 +2935,11 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$known déjà connue',
     );
     return 'Importé : $_temp0, $_temp1, $review à vérifier.';
+  }
+
+  @override
+  String bankImportedOriginalLost(String imported) {
+    return '$imported Le fichier lui-même n\'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.';
   }
 
   @override
@@ -3000,11 +3018,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankNoticeMap => 'Affecter ses mouvements';
+
+  @override
   String get bankOutNone =>
       'Aucun paiement de ce montant n\'est enregistré comme effectué.';
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
+
+  @override
+  String get bankPageBack => 'Retour aux relevés';
+
+  @override
+  String get bankPageChoose =>
+      'Importez un fichier ou choisissez un relevé : ses mouvements s\'affichent ici pour être affectés.';
+
+  @override
+  String get bankPageLoadHint =>
+      'Choisissez le fichier que produit votre banque (OFX, QFX, camt, MT940, CODA, CFONB, QIF ou CSV), ou déposez-le sur cette page. Vous voyez ce qui a été lu avant tout import.';
+
+  @override
+  String get bankPageLoadTitle => '1 · Charger le fichier';
+
+  @override
+  String get bankPageMapHint =>
+      'Une entrée d\'argent règle une facture. Une sortie est rapprochée d\'un paiement enregistré comme effectué. Rien n\'est écrit avant votre confirmation.';
+
+  @override
+  String get bankPageMapTitle => '2 · Affecter les mouvements';
+
+  @override
+  String get bankPageStatements => 'Relevés importés';
 
   @override
   String get bankPreviewAccount => 'Compte bancaire';
@@ -3197,6 +3242,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankRefusedMissingAccount =>
       'Le fichier n\'indique aucun compte. Rien n\'a été importé.';
+
+  @override
+  String get bankRefusedSeveralAccounts =>
+      'Le fichier contient plusieurs comptes. Exportez un fichier par compte à la banque. Rien n\'a été importé.';
 
   @override
   String get bankRefusedTooLarge =>
@@ -11539,6 +11588,87 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Joint sans modification : $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Fermez d\'abord chaque caisse : une session de caisse de cette période est encore ouverte.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exporté en DSFinV-K $versions : $files fichiers, empreinte $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Du';
+
+  @override
+  String get dsfinvkIntro =>
+      'Les données de caisse d\'une période au format de l\'administration fiscale, chaque enregistrement dans la version DSFinV-K du jour où il a été enregistré. La transmission vous revient.';
+
+  @override
+  String get dsfinvkNotExported => 'L\'export n\'a pas été fait.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Choisissez une période d\'un an au plus qui ne finit pas avant de commencer.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'Certification de la TSE : $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copier';
+
+  @override
+  String get dsfinvkRegInUse => 'aujourd\'hui, encore en service';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Caisse $name : en service du $start au $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type) : en service du $start au $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Fiche de déclaration';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Ce que l\'entreprise déclare à l\'administration fiscale pour chaque caisse et chaque TSE (§ 146a(4) AO). Déclarez-le vous-même par ELSTER : il n\'y a pas de fichier à transmettre, copiez ce résumé.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Les mêmes octets qu\'un export antérieur de cette période.';
+
+  @override
+  String get dsfinvkTitle =>
+      'Données de caisse pour l\'administration fiscale (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Au';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistrements de jours sans clôture journalière.',
+      one: '$count enregistrement d\'un jour sans clôture journalière.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Relances automatiques';
 
   @override
@@ -14449,6 +14579,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failedPartNotShown =>
       'Cette partie n\'a pas pu être affichée. Revenez en arrière et ouvrez-la de nouveau.';
+
+  @override
+  String failureCauseUnknown(String what, String url, String email) {
+    return '$what L\'application n\'a pas pu en déterminer la cause. Si cela se reproduit, signalez-le sur $url ou écrivez à $email.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
@@ -24535,6 +24670,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedAccountsLinked => 'Lié';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Lier une autre connexion';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Connexions liées';
+
+  @override
   String get linkedAccountsTitle => 'Comptes liés';
 
   @override
@@ -32627,6 +32768,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'Vos espaces de travail';
+
+  @override
+  String get profilesSectionPlatform => 'Plateforme';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Site : $site';
   }
@@ -33400,6 +33547,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Imprimer';
+
+  @override
+  String get purchaseOrderQuantityDecimals => 'Six décimales au plus';
 
   @override
   String get purchaseOrderReceive => 'Enregistrer une réception';
@@ -35226,6 +35376,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien n\'a été enregistré : la politique de conservation ou le stockage de données n\'est pas un registre actif de cette entreprise, ou l\'une de ses valeurs a été refusée.';
 
   @override
+  String refusalQuantityDecimals(String line) {
+    return 'Ligne $line : une quantité a six décimales au plus.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'La ligne $line figure deux fois dans cette livraison : saisissez-la une seule fois.';
+  }
+
+  @override
   String refusalReceiptQuantities(String line) {
     return 'Ligne $line : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.';
   }
@@ -35234,6 +35394,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indiquez pourquoi les marchandises de la ligne $line sont refusées.';
   }
+
+  @override
+  String get refusalRequestOfAnother =>
+      'Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.';
 
   @override
   String get refusalRetentionHold =>
@@ -50908,6 +51072,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Export fiscal';
 
   @override
   String get tillDrawerFloat => 'Fond de caisse';

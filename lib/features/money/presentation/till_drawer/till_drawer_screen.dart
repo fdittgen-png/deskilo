@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/app_info.dart' show appVersionProvider;
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -26,6 +27,7 @@ import '../../domain/till_drawer.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../screens/till_board_cashier.dart';
 import 'drawer_text.dart';
+import 'dsfinvk_export_sheet.dart';
 import 'terminal_console.dart';
 import 'till_act.dart';
 import 'till_card.dart';
@@ -34,7 +36,7 @@ import 'tse_connection_sheet.dart';
 
 /// The drawer screen. [canManage] is whether the person may add and edit tills (the sites' managers).
 class TillDrawerScreen extends ConsumerWidget {
-  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false, this.showJournal = false, this.showConsole = false});
+  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false, this.showFiscalExport = false, this.showJournal = false, this.showConsole = false});
 
   /// The open business; null while it is being read.
   final String? workspaceId;
@@ -53,6 +55,9 @@ class TillDrawerScreen extends ConsumerWidget {
   /// #4369 -- whether the business's TSE connection is shown (Germany, to whom manages the sites), and whether the
   /// person connects it (the owner).
   final bool showTse;
+
+  /// #4370 -- the DSFinV-K export and the registration sheet, to whom may export where the German TSE is on.
+  final bool showFiscalExport;
   final bool ownsTse;
 
   /// #4371 -- the French till journal: its closes and archives, for whoever sees the finances where it is on.
@@ -70,6 +75,11 @@ class TillDrawerScreen extends ConsumerWidget {
       if (canCloseDay) (key: 'drawer-day-close', label: l10n.tillDayTitle, open: () => context.push('/till/day')),
       if (showJournal) (key: 'drawer-journal', label: l10n.tillDrawerJournal, open: () => context.push(Routes.tillJournal)),
       if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillDrawerTse, open: () => runTillAct(context, 'tse', () => _openTse(context, ref, workspaceId))),
+      if (showFiscalExport && workspaceId != null)
+        (key: 'drawer-dsfinvk', label: l10n.tillDrawerFiscalExport, open: () => runTillAct(context, 'dsfinvk', () async {
+          final release = await ref.read(appVersionProvider.future);
+          if (context.mounted) await showDsfinvkExportSheet(context, workspaceId: workspaceId, software: release);
+        })),
     ];
     // The doors are worded where the desk's crumbs carry the page's name; a narrower bar keeps its title whole and holds
     // them in one menu.

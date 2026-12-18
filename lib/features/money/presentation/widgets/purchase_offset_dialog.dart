@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase.dart';
@@ -163,22 +164,11 @@ class _OffsetDialogState extends ConsumerState<_OffsetDialog> {
             if (open.isEmpty)
               Text(l10n.purchasesOffsetNone, key: const ValueKey('offset-none'))
             else ...[
-              DropdownButtonFormField<String>(
+              AppDropdownField<String>(
                 key: const ValueKey('offset-invoice'),
-                initialValue: _invoiceId,
-                decoration: InputDecoration(
-                  labelText: l10n.invoicePdfTitle,
-                ),
-                items: [
-                  for (final o in open)
-                    DropdownMenuItem(
-                      value: o.invoice.id,
-                      child: Text(
-                        '${o.invoice.number} · '
-                        '${money.formatMinor(o.dueCents)}',
-                      ),
-                    ),
-                ],
+                label: l10n.invoicePdfTitle,
+                value: _invoiceId,
+                items: [for (final o in open) (o.invoice.id, '${o.invoice.number} · ${money.formatMinor(o.dueCents)}')],
                 onChanged: (v) {
                   final picked = open.where((o) => o.invoice.id == v);
                   if (picked.isNotEmpty) _pick(picked.first);

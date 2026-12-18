@@ -9,6 +9,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -167,17 +168,11 @@ class _PayDialogState extends ConsumerState<_PayDialog> {
               isRequired: true,
               showProblem: _invalid,
             ),
-            DropdownButtonFormField<PaymentMethod>(
+            AppDropdownField<PaymentMethod>(
               key: const ValueKey('pay-method'),
-              initialValue: _method,
-              decoration: InputDecoration(labelText: l10n.purchasesPayMethod),
-              items: [
-                for (final m in PaymentMethod.values)
-                  DropdownMenuItem(
-                    value: m,
-                    child: Text(paymentMethodLabel(l10n, m.wire)),
-                  ),
-              ],
+              label: l10n.purchasesPayMethod,
+              value: _method,
+              items: [for (final m in PaymentMethod.values) (m, paymentMethodLabel(l10n, m.wire))],
               onChanged: (v) => setState(() => _method = v ?? _method),
             ),
             AppTextField(

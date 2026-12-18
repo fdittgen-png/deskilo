@@ -157,7 +157,7 @@ delete from public.setting_values where key = 'stock.allow_negative' and workspa
 select is((pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '2', 'MAIN', 'LOSS')))::jsonb -> 'movements' -> 0 ->> 'quantity'), '2', 'goods consumed leave MAIN for the loss place');
 select is((pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '2', 'MAIN', 'LOSS')))::jsonb -> 'movements' -> 0 ->> 'id') = (select id::text from public.stock_movements where request_id = pg_temp.u(951) limit 1),
   true, 'the same request answers the same movement');
-select is(pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '3', 'MAIN', 'LOSS'))) like 'ERR P0001%', true, 'the same id with another body is refused');
+select is(pg_temp.cmd(1, 'stock_consume_v1', 951, pg_temp.arr(pg_temp.line(303, '3', 'MAIN', 'LOSS'))) like 'ERR DKG30%', true, 'the same id with another body is refused');
 select is(pg_temp.cmd(1, 'stock_consume_v1', 952, pg_temp.arr(pg_temp.line(302, '1', 'MAIN', 'LOSS', format(', "lot_id": "%s"', current_setting('t.old'))))),
   'ERR DKG11 {"field": "lines[0].lot_id", "reason": "lot_expired"}', 'an expired lot needs an explicit acknowledgement');
 select is((pg_temp.cmd(1, 'stock_consume_v1', 953, pg_temp.arr(pg_temp.line(302, '1', 'MAIN', 'LOSS', format(', "lot_id": "%s", "expired_ack": true', current_setting('t.old')))))::jsonb -> 'movements' -> 0 ->> 'lot_id'),

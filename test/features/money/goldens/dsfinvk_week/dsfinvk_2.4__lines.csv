@@ -1,0 +1,10 @@
+Z_KASSE_ID,Z_ERSTELLUNG,Z_NR,BON_ID,POS_ZEILE,GUTSCHEIN_NR,ARTIKELTEXT,POS_TERMINAL_ID,GV_TYP,GV_NAME,INHAUS,P_STORNO,AGENTUR_ID,ART_NR,GTIN,WARENGR_ID,WARENGR,MENGE,FAKTOR,EINHEIT,STK_BR
+"kasse-1",2026-12-01T20:00:00,1,"c1","1",,"Wechselgeld",,"Einzahlung",,"0","0",,,,,,1.00,1.00,"",50.00
+"kasse-1",2026-12-01T20:00:00,1,"r1","1",,"Brot",,"Umsatz",,"0","0",,,,,,1.00,1.00,"Stück",2.38
+"kasse-1",2026-12-01T20:00:00,1,"r1","2",,"Kaffee",,"Umsatz",,"0","0",,,,,,1.00,1.00,"Stück",3.00
+"kasse-1",2026-12-02T20:00:00,2,"r2","1",,"Torte",,"Umsatz",,"0","0",,,,,,1.00,1.00,"Stück",11.90
+"kasse-1",2026-12-02T20:00:00,2,"r3","1",,"Torte",,"Umsatz",,"0","0",,,,,,1.00,1.00,"Stück",-11.90
+"kasse-1",2026-12-02T20:00:00,2,"f1","1",,"K-00003",,"Auszahlung",,"0","0",,,,,,1.00,1.00,"",-1.90
+"kasse-1",2026-12-04T20:00:00,4,"r4","1",,"Forderungsauflösung",,"Forderungsaufloesung",,"0","0",,,,,,1.00,1.00,"",30.00
+"kasse-1",2026-12-04T20:00:00,4,"c2","1",,"Milch",,"Auszahlung",,"0","0",,,,,,1.00,1.00,"",-12.00
+"kasse-1",2026-12-05T20:00:00,5,"r5","1",,"Brötchen",,"Umsatz",,"0","0",,,,,,1.00,1.00,"Stück",1.19

@@ -366,8 +366,9 @@ class TillSession {
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'till sale not confirmed', error: e, stackTrace: st);
       final refusal = knownRefusalOf(e);
-      if (!serverAnswered(e)) {
-        // No answer (a timeout, a lost connection): the sale may have been made.
+      if (!serverAnswered(e) || requestHeldElsewhere(e)) {
+        // No answer (a timeout, a lost connection), or #4456 a request id that already holds a request whose answer
+        // this call does not get: the sale may have been made.
         _set(_now.copyWith(problem: () => e).withUnconfirmed(value: true));
         return;
       }

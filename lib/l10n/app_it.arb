@@ -1168,7 +1168,9 @@
   "bankCsvTitle": "Leggere il foglio di calcolo",
   "bankCsvTransactionId": "Colonna dell'identificativo bancario",
   "bankCsvValueDate": "Colonna della data valuta",
+  "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Estratto conto",
+  "bankFileUnreadable": "Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.",
   "bankFormatCamt052": "Rendiconto di conto ISO 20022 (camt.052)",
   "bankFormatCamt053": "Estratto ISO 20022 (camt.053)",
   "bankFormatCamt054": "Avviso ISO 20022 (camt.054)",
@@ -1183,10 +1185,12 @@
   "bankImportAccountPick": "Importarlo in questo conto",
   "bankImportAccountTitle": "Di quale conto è questo file?",
   "bankImportAction": "Importa un estratto",
-  "bankImportFailed": "Non è stato possibile importare l'estratto. Non è stato aggiunto nulla.",
+  "bankImportFailed": "Il file è stato letto, ma non è stato possibile salvare l'estratto. Non è stato aggiunto nulla. Importi di nuovo lo stesso file: nessun movimento viene importato due volte.",
   "bankImportNeedsAccount": "Aggiunga prima il conto bancario, in Impostazioni › Dati anagrafici › Conti bancari.",
+  "bankImportReadFailed": "Il file è stato letto, ma non è stato possibile caricare i conti bancari e le fatture aperte dell'azienda per confrontarlo. Non è stato importato nulla. Controlli la connessione, poi importi di nuovo il file.",
   "bankImportRepeated": "Questo file è già stato importato. Non è stato aggiunto nulla.",
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
+  "bankImportedOriginalLost": "{imported} Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.",
   "bankLineDuplicate": "Duplicato",
   "bankLineKindCard": "Pagamento con carta",
   "bankLineKindCashWithdrawal": "Prelievo di contanti",
@@ -1209,8 +1213,16 @@
   "bankMatchNoInvoice": "Nessuna fattura aperta in questa valuta.",
   "bankMatchPick": "La fattura che questo pagamento salda",
   "bankMatchTitle": "Abbinare {amount}",
+  "bankNoticeMap": "Assegnare i suoi movimenti",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutTitle": "Il pagamento registrato come effettuato",
+  "bankPageBack": "Torna agli estratti",
+  "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
+  "bankPageLoadHint": "Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.",
+  "bankPageLoadTitle": "1 · Caricare il file",
+  "bankPageMapHint": "Un'entrata salda una fattura. Un'uscita viene riconciliata con un pagamento registrato come eseguito. Nulla viene scritto finché Lei non conferma.",
+  "bankPageMapTitle": "2 · Assegnare i movimenti",
+  "bankPageStatements": "Estratti importati",
   "bankPreviewAccount": "Conto bancario",
   "bankPreviewAccountAddNew": "Aggiunga {account} come nuovo conto",
   "bankPreviewAccountFailed": "Non è stato possibile salvare il conto bancario. Non è stato importato nulla.",
@@ -1331,6 +1343,7 @@
   "bankRefusedEmpty": "Il file non contiene alcun movimento. Non è stato importato nulla.",
   "bankRefusedMalformed": "Il file non può essere letto come {format}. Non è stato importato nulla.",
   "bankRefusedMissingAccount": "Il file non indica alcun conto. Non è stato importato nulla.",
+  "bankRefusedSeveralAccounts": "Il file contiene più conti. Esporti un file per conto presso la banca. Non è stato importato nulla.",
   "bankRefusedTooLarge": "Il file supera la dimensione che questo server importa. Non è stato importato nulla.",
   "bankRefusedTooLong": "Un conto o un identificativo bancario del file è più lungo di quanto un estratto conserva. Non è stato importato nulla.",
   "bankRefusedTooManyLines": "{max, plural, one{Il file contiene più di {max} movimento. Lo suddivida per periodo presso la banca. Non è stato importato nulla.} other{Il file contiene più di {max} movimenti. Lo suddivida per periodo presso la banca. Non è stato importato nulla.}}",
@@ -6328,6 +6341,133 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "dsfinvkAttach": "Allegare l'esportazione del fornitore della TSE",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Allegato senza modifiche: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Chiudere prima ogni cassa: una sessione di cassa di questo periodo è ancora aperta.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkExported": "Esportato in DSFinV-K {versions}: {files} file, impronta {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkFrom": "Dal",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkIntro": "I dati di cassa di un periodo nel formato dell'amministrazione fiscale, ogni registrazione nella versione DSFinV-K del giorno in cui è stata registrata. L'invio spetta a lei.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkNotExported": "L'esportazione non è stata eseguita.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Scegliere un periodo di al massimo un anno che non termini prima di iniziare.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegCertification": "Certificazione della TSE: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Copia",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  },
+  "dsfinvkRegInUse": "oggi, ancora in uso",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegTill": "Cassa {name}: in uso dal {start} al {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): in uso dal {start} al {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegistration": "Scheda di comunicazione",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "Ciò che l'impresa comunica al fisco per ogni cassa e ogni TSE (§ 146a(4) AO). Lo comunichi lei tramite ELSTER: non c'è un file da inviare, copi questo riepilogo.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRepeated": "Gli stessi byte di un'esportazione precedente di questo periodo.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkTitle": "Dati di cassa per il fisco (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkTo": "Al",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{Una registrazione di un giorno senza chiusura giornaliera.} other{{count} registrazioni di giorni senza chiusura giornaliera.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dunningAutomatic": "Solleciti automatici",
   "dunningAutomaticHint": "Una volta al giorno, le fatture oltre la scadenza registrata passano da sole al livello di sollecito successivo — per l'importo ancora dovuto, mai mentre un pagamento è in attesa o la fattura è sospesa. Le fatture senza scadenza registrata restano a Lei. Disattivato: invia Lei ogni sollecito.",
   "dunningBetweenDays": "Giorni tra i solleciti",
@@ -8270,6 +8410,7 @@
   "exportValueNameW": "Ovest",
   "exportValueNameWorkspace": "Area di lavoro",
   "failedPartNotShown": "Questa parte non può essere mostrata. Torni indietro e la apra di nuovo.",
+  "failureCauseUnknown": "{what} L'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su {url} o scriva a {email}.",
   "favoriteKeptOnDeviceRefused": "Salvato solo su questo dispositivo: il Suo account non può salvare questo posto.",
   "favoriteKeptOnDeviceUnreachable": "Salvato solo su questo dispositivo: non è stato possibile raggiungere il Suo account. Riprovi più tardi.",
   "featureAccessorySupplements": "Supplementi accessori",
@@ -14407,6 +14548,8 @@
   "linkedAccountsLink": "Collega",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",
   "linkedAccountsLinked": "Collegato",
+  "linkedAccountsSectionAvailable": "Collega un altro accesso",
+  "linkedAccountsSectionLinked": "Accessi collegati",
   "linkedAccountsTitle": "Account collegati",
   "linkedAccountsUnlink": "Scollega",
   "listCoversSeats": "{count, plural, one{1 posto} other{{count} posti}}",
@@ -18053,6 +18196,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "I suoi spazi di lavoro",
+  "profilesSectionPlatform": "Piattaforma",
   "profilesSiteLine": "Sede: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -18338,6 +18483,7 @@
     }
   },
   "purchaseOrderPrint": "Stampa",
+  "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
   "purchaseOrderReceive": "Registra una consegna",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
@@ -19488,8 +19634,11 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Riga {line}: una quantità ha al massimo sei decimali.",
+  "refusalReceiptLineTwice": "La riga {line} compare due volte in questa consegna: inseritela una sola volta.",
   "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
   "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",
+  "refusalRequestOfAnother": "Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.",
   "refusalRetentionHold": "Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -28669,6 +28818,10 @@
   "tillDrawerExpected": "Contanti attesi: {amount}",
   "tillDrawerExpectedHidden": "I contanti attesi vengono mostrati dopo il conteggio del cassetto.",
   "tillDrawerFailed": "La cassa non è riuscita. Riprovare.",
+  "tillDrawerFiscalExport": "Esportazione fiscale",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
+  },
   "tillDrawerFloat": "Fondo cassa nel cassetto",
   "tillDrawerFloatHelp": "I contanti con cui inizia il cassetto, contati ora.",
   "tillDrawerJournal": "Giornale di cassa",

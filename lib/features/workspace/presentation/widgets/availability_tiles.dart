@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/booking_policies.dart';
 
@@ -110,17 +111,12 @@ class LimitTile extends StatelessWidget {
       leading: Icon(icon),
       title: Text(title),
       subtitle: Text(description),
-      trailing: DropdownButton<int>(
+      trailing: AppCompactDropdown<int>(
         key: ValueKey('policy-$keySuffix-dropdown'),
+        semanticLabel: title,
         value: value,
-        underline: const SizedBox.shrink(),
-        items: [
-          for (final option in items)
-            DropdownMenuItem(value: option, child: Text(format(option))),
-        ],
-        onChanged: (v) {
-          if (v != null && v != value) onChanged(v);
-        },
+        items: [for (final option in items) (option, format(option))],
+        onChanged: onChanged,
       ),
     );
   }
@@ -194,20 +190,12 @@ class HourCountTile extends StatelessWidget {
         key: ValueKey('work-hours-$keySuffix'),
         leading: const Icon(Icons.timelapse_outlined),
         title: Text(title),
-        trailing: DropdownButton<int>(
+        trailing: AppCompactDropdown<int>(
           key: const ValueKey('availability-tiles-hour-option'),
+          semanticLabel: title,
           value: value.clamp(1, 16),
-          underline: const SizedBox.shrink(),
-          items: [
-            for (var h = 1; h <= 16; h++)
-              DropdownMenuItem(
-                value: h,
-                child: Text(l10n.availabilityHourOption(h)),
-              ),
-          ],
-          onChanged: (v) {
-            if (v != null) onChanged(v);
-          },
+          items: [for (var h = 1; h <= 16; h++) (h, l10n.availabilityHourOption(h))],
+          onChanged: onChanged,
         ),
       );
   }
