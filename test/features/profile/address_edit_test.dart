@@ -7,6 +7,8 @@
 // the tile reflects the value afterwards.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
+import 'package:deskilo/core/ui/app_text_field.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
@@ -148,24 +150,18 @@ void main() {
     await openForm(tester);
 
     String text(String field) => tester
-        .widget<TextField>(
-          find.descendant(
-            of: find.byKey(ValueKey('personal-info-$field')),
-            matching: find.byType(TextField),
-            matchRoot: true,
-          ),
-        )
-        .controller!
+        .widget<AppTextField>(find.byKey(ValueKey('personal-info-$field')))
+        .controller
         .text;
     expect(text('first-name'), 'Anne');
     expect(text('last-name'), 'Dupont');
     expect(text('street'), '5 Place du Marché');
     expect(
       tester
-          .widget<DropdownButtonFormField<String>>(
+          .widget<AppDropdownField<String>>(
             find.byKey(const ValueKey('personal-info-country')),
           )
-          .initialValue,
+          .value,
       'DE',
     );
   });
@@ -190,8 +186,8 @@ void main() {
     await openForm(tester);
     expect(
       tester
-          .widget<DropdownButtonFormField<String>>(find.byKey(const ValueKey('personal-info-country')))
-          .initialValue,
+          .widget<AppDropdownField<String>>(find.byKey(const ValueKey('personal-info-country')))
+          .value,
       'BR',
     );
 

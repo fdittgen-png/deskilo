@@ -24,6 +24,7 @@ import '../domain/report_till_layouts.dart';
 import '../domain/till_printer_settings.dart';
 import '../domain/till_report_data.dart';
 import '../providers/money_providers.dart';
+import '../providers/till_providers.dart' show tillCustomersProvider;
 import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
 import 'till_drawer/day_report_view.dart' show dayTenderName;
@@ -104,20 +105,38 @@ Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
 /// #4583, #4873 -- the names a receipt prints: the member it was sold to and who made the sale; empty for none.
 typedef ReceiptPeople = ({String customer, String seller});
 
-/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- who it was sold to
-/// and #4873 who made it are [people].
+/// #4583, #4873 -- the name of the member [id] of [workspaceId] (the customer, or who made the sale), from the business's
+/// members; empty for nobody named or a member not read.
+String counterReceiptMemberName(WidgetRef ref, String workspaceId, String? id) {
+  if (id == null) return '';
+  final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const []; // empty-ok: unread members only leave the receipt unnamed
+  return members.where((m) => m.id == id).firstOrNull?.name ?? '';
+}
+
+/// What a frozen receipt carries of its fiscal record, as every way out of the counter says it (the print, the view, the
+/// share): a German sale's TSE values as returned, or its outage (#4369), and the QR code's data; none elsewhere.
+({List<String> lines, String qr}) counterReceiptFiscal(AppLocalizations l10n, CounterReceiptDocument doc) => (
+  lines: switch (doc.tse) { final tse? => tseReceiptLines(l10n, tse), null => const <String>[] },
+  qr: doc.tse?.qrCodeData ?? '',
+);
+
+/// The one receipt builder (B6): what the frozen receipt [doc] of [business] prints -- the first print right after the
+/// sale ([copy] null), and each copy under the number [copy] the server counted. The first print reads the same frozen
+/// document as the view, the share and the copies, so none of them can say less than another. #4583 -- who it was sold
+/// to and #4873 who made it are [people].
 ReceiptPrint counterReceiptPrint(
   AppLocalizations l10n,
   AppFormat fmt,
   CounterReceiptDocument doc, {
   required String business,
-  required int copy,
+  required int? copy,
   ReceiptPeople people = (customer: '', seller: ''),
 }) {
   final (:customer, :seller) = people;
   final money = fmt.moneyIn(doc.currency);
   final separator = decimalSeparatorOf(fmt.locale);
   final paid = counterReceiptPaid(l10n, fmt, doc);
+  final fiscal = counterReceiptFiscal(l10n, doc);
   return ReceiptPrint(
     business: business,
     title: l10n.tillReceiptNumber(doc.number),
@@ -146,13 +165,13 @@ ReceiptPrint counterReceiptPrint(
     tenders: paid.tenders,
     changeLabel: paid.change.isEmpty ? '' : l10n.tillReceiptChange,
     change: paid.change,
-    copyMark: l10n.tillReceiptCopy('$copy'),
+    copyMark: copy == null ? '' : l10n.tillReceiptCopy('$copy'),
     footer: l10n.tillReceiptThanks,
     note: doc.note,
     customer: customer.isEmpty ? '' : l10n.tillReceiptCustomer(customer),
     seller: seller.isEmpty ? '' : l10n.tillReceiptSeller(seller),
     // #4369 -- a German sale prints what its TSE signed, as returned, and its QR code; or the outage
-    fiscal: switch (doc.tse) { final tse? => tseReceiptLines(l10n, tse), null => const [] },
-    qr: doc.tse?.qrCodeData ?? '',
+    fiscal: fiscal.lines,
+    qr: fiscal.qr,
   );
 }

@@ -6,6 +6,8 @@
   "linkedAccountsLink": "Collega",
   "linkedAccountsUnlink": "Scollega",
   "linkedAccountsLinked": "Collegato",
+  "linkedAccountsSectionLinked": "Accessi collegati",
+  "linkedAccountsSectionAvailable": "Collega un altro accesso",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",
   "authLinkManualDisabled": "Il collegamento degli account è disattivato su questo server. Il suo amministratore deve attivare «Consenti collegamento manuale» nelle impostazioni di autenticazione.",
   "@authLinkManualDisabled": {

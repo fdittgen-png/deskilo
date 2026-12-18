@@ -27,6 +27,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/country_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -355,35 +356,16 @@ Widget _kindField(
           ref.read(clockProvider).now(),
           reference: reference,
         );
-    return DropdownButtonFormField<ExpenseVatKind>(
+    return AppDropdownField<ExpenseVatKind>(
       key: ValueKey('${choice.keyPrefix}-vat-kind'),
-      initialValue: choice.kind,
-      isExpanded: true,
-      decoration: InputDecoration(
-        labelText: words.expenseVatTreatment,
-        suffixIcon: HelpDot(
-          words.expenseVatTreatment,
-          anchor: MoneyHelpAnchor.moneyExpenseVat,
-        ),
-      ),
+      value: choice.kind,
+      label: words.expenseVatTreatment,
+      help: HelpDot(words.expenseVatTreatment, anchor: MoneyHelpAnchor.moneyExpenseVat),
       items: [
-        DropdownMenuItem(
-          value: ExpenseVatKind.none,
-          child: Text(words.expenseVatNone),
-        ),
-        DropdownMenuItem(
-          value: ExpenseVatKind.domestic,
-          child: Text(words.expenseVatTreatmentDomestic),
-        ),
-        if (acquisitions || choice.acquisition)
-          DropdownMenuItem(
-            value: ExpenseVatKind.acquisition,
-            child: Text(words.expenseVatAcquisition),
-          ),
-        DropdownMenuItem(
-          value: ExpenseVatKind.foreignCharged,
-          child: Text(words.expenseVatTreatmentForeign),
-        ),
+        (ExpenseVatKind.none, words.expenseVatNone),
+        (ExpenseVatKind.domestic, words.expenseVatTreatmentDomestic),
+        if (acquisitions || choice.acquisition) (ExpenseVatKind.acquisition, words.expenseVatAcquisition),
+        (ExpenseVatKind.foreignCharged, words.expenseVatTreatmentForeign),
       ],
       onChanged: (v) {
         choice.kind = v ?? choice.kind;
@@ -458,24 +440,12 @@ Widget _rateField(
   VoidCallback refresh,
 ) {
   final words = vatWords(l10n);
-  return DropdownButtonFormField<VatRate?>(
+  return AppDropdownField<VatRate?>(
     key: ValueKey('${choice.keyPrefix}-vat-rate'),
-    initialValue: choice.rate,
-    isExpanded: true,
-    decoration: InputDecoration(
-      labelText: words.expenseVatRate,
-      suffixIcon: HelpDot(
-        words.expenseVatRate,
-        anchor: MoneyHelpAnchor.moneyExpenseVat,
-      ),
-    ),
-    items: [
-      for (final r in rates)
-        DropdownMenuItem<VatRate?>(
-          value: r,
-          child: Text('${r.label} · ${_percentLabel(currency, r.percent)}'),
-        ),
-    ],
+    value: choice.rate,
+    label: words.expenseVatRate,
+    help: HelpDot(words.expenseVatRate, anchor: MoneyHelpAnchor.moneyExpenseVat),
+    items: [for (final r in rates) (r, '${r.label} · ${_percentLabel(currency, r.percent)}')],
     onChanged: (v) {
       choice.rate = v;
       refresh();

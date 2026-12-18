@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/asset_valuation.dart';
@@ -87,21 +88,11 @@ class _ManualDialogState extends State<_ManualDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _field('valuation-manual-asset', _asset, l10n.valuationManualAsset),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('valuation-manual-basis'),
-              isExpanded: true,
-              initialValue: _basis,
-              decoration: InputDecoration(labelText: l10n.valuationManualBasis),
-              items: [
-                DropdownMenuItem(
-                  value: 'book',
-                  child: Text(l10n.valuationBasisBook),
-                ),
-                DropdownMenuItem(
-                  value: 'tax',
-                  child: Text(l10n.valuationBasisTax),
-                ),
-              ],
+              label: l10n.valuationManualBasis,
+              value: _basis,
+              items: [('book', l10n.valuationBasisBook), ('tax', l10n.valuationBasisTax)],
               onChanged: (v) => setState(() => _basis = v ?? _basis),
             ),
             _field('valuation-manual-from', _from, l10n.valuationManualFrom),

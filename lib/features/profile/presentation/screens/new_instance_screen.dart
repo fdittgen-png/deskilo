@@ -19,6 +19,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/wizard_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -431,18 +432,11 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
           label: l10n.instanceProjectName,
         ),
         const SizedBox(height: AppSpacing.sm),
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('instance-region'),
-          isExpanded: true,
-          initialValue: _region,
-          decoration: InputDecoration(
-            labelText: l10n.instanceRegion,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final r in supabaseRegions)
-              DropdownMenuItem(value: r.code, child: Text(r.label)),
-          ],
+          label: l10n.instanceRegion,
+          value: _region,
+          items: [for (final r in supabaseRegions) (r.code, r.label)],
           onChanged: (v) => setState(() => _region = v ?? _region),
         ),
         const SizedBox(height: AppSpacing.sm),

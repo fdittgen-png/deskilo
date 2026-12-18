@@ -1168,7 +1168,9 @@
   "bankCsvTitle": "Tabelle lesen",
   "bankCsvTransactionId": "Spalte Bank-Transaktionskennung",
   "bankCsvValueDate": "Spalte Valutadatum",
+  "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Kontoauszug",
+  "bankFileUnreadable": "Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde importiert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.",
   "bankFormatCamt052": "ISO-20022-Kontobericht (camt.052)",
   "bankFormatCamt053": "ISO-20022-Kontoauszug (camt.053)",
   "bankFormatCamt054": "ISO-20022-Avis (camt.054)",
@@ -1183,10 +1185,12 @@
   "bankImportAccountPick": "In dieses Konto einlesen",
   "bankImportAccountTitle": "Zu welchem Konto gehört diese Datei?",
   "bankImportAction": "Auszug importieren",
-  "bankImportFailed": "Der Auszug konnte nicht importiert werden. Nichts wurde hinzugefügt.",
+  "bankImportFailed": "Die Datei wurde gelesen, aber der Auszug konnte nicht gespeichert werden. Nichts wurde hinzugefügt. Importieren Sie dieselbe Datei erneut: Keine Bewegung wird doppelt importiert.",
   "bankImportNeedsAccount": "Legen Sie zuerst das Bankkonto an, unter Einstellungen › Stammdaten › Bankkonten.",
+  "bankImportReadFailed": "Die Datei wurde gelesen, aber die Bankkonten und offenen Rechnungen des Betriebs konnten für den Abgleich nicht geladen werden. Nichts wurde importiert. Prüfen Sie die Verbindung und importieren Sie die Datei erneut.",
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
+  "bankImportedOriginalLost": "{imported} Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.",
   "bankLineDuplicate": "Duplikat",
   "bankLineKindCard": "Kartenzahlung",
   "bankLineKindCashWithdrawal": "Barabhebung",
@@ -1209,8 +1213,16 @@
   "bankMatchNoInvoice": "Keine offene Rechnung in dieser Währung.",
   "bankMatchPick": "Die Rechnung, die diese Zahlung begleicht",
   "bankMatchTitle": "{amount} zuordnen",
+  "bankNoticeMap": "Bewegungen zuordnen",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankOutTitle": "Die als geleistet erfasste Zahlung",
+  "bankPageBack": "Zurück zu den Auszügen",
+  "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
+  "bankPageLoadHint": "Wählen Sie die Datei, die Ihre Bank erstellt (OFX, QFX, camt, MT940, CODA, CFONB, QIF oder CSV), oder ziehen Sie sie auf diese Seite. Sie sehen, was gelesen wurde, bevor etwas importiert wird.",
+  "bankPageLoadTitle": "1 · Datei laden",
+  "bankPageMapHint": "Ein Geldeingang begleicht eine Rechnung. Ein Geldausgang wird mit einer als ausgeführt erfassten Zahlung abgeglichen. Nichts wird geschrieben, bevor Sie bestätigen.",
+  "bankPageMapTitle": "2 · Bewegungen zuordnen",
+  "bankPageStatements": "Importierte Auszüge",
   "bankPreviewAccount": "Bankkonto",
   "bankPreviewAccountAddNew": "{account} als neues Konto anlegen",
   "bankPreviewAccountFailed": "Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.",
@@ -1331,6 +1343,7 @@
   "bankRefusedEmpty": "Die Datei enthält keine Bewegung. Nichts wurde importiert.",
   "bankRefusedMalformed": "Die Datei kann nicht als {format} gelesen werden. Nichts wurde importiert.",
   "bankRefusedMissingAccount": "Die Datei nennt kein Konto. Nichts wurde importiert.",
+  "bankRefusedSeveralAccounts": "Die Datei enthält mehrere Konten. Exportieren Sie bei der Bank eine Datei pro Konto. Nichts wurde importiert.",
   "bankRefusedTooLarge": "Die Datei ist größer, als dieser Server importiert. Nichts wurde importiert.",
   "bankRefusedTooLong": "Ein Konto oder eine Bank-Transaktionskennung in der Datei ist länger, als ein Auszug speichert. Nichts wurde importiert.",
   "bankRefusedTooManyLines": "{max, plural, one{Die Datei enthält mehr als {max} Bewegung. Teilen Sie sie bei der Bank nach Zeitraum auf. Nichts wurde importiert.} other{Die Datei enthält mehr als {max} Bewegungen. Teilen Sie sie bei der Bank nach Zeitraum auf. Nichts wurde importiert.}}",
@@ -6328,6 +6341,133 @@
     "description": "Workspace document library (#500)"
   },
   "dotPair": "{first} · {second}",
+  "dsfinvkAttach": "Export des TSE-Anbieters beifügen",
+  "@dsfinvkAttach": {
+    "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
+  },
+  "dsfinvkAttached": "Unverändert beigefügt: {name}",
+  "@dsfinvkAttached": {
+    "description": "#4370 the DSFinV-K export sheet: the provider's file attached, by name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkCloseTills": "Schließen Sie zuerst jede Kasse: Eine Kassensitzung dieses Zeitraums ist noch offen.",
+  "@dsfinvkCloseTills": {
+    "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
+  },
+  "dsfinvkExported": "Exportiert in DSFinV-K {versions}: {files} Dateien, Prüfsumme {sha}",
+  "@dsfinvkExported": {
+    "description": "#4370 the DSFinV-K export sheet: what was written",
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "sha": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkFrom": "Von",
+  "@dsfinvkFrom": {
+    "description": "#4370 the DSFinV-K export sheet: the first day of the period"
+  },
+  "dsfinvkIntro": "Die Kassendaten eines Zeitraums im Format der Finanzverwaltung, jeder Datensatz in der DSFinV-K-Version des Tages seiner Aufzeichnung. Die Übermittlung nehmen Sie selbst vor.",
+  "@dsfinvkIntro": {
+    "description": "#4370 the DSFinV-K export sheet: what it does"
+  },
+  "dsfinvkNotExported": "Der Export wurde nicht erstellt.",
+  "@dsfinvkNotExported": {
+    "description": "#4370 the DSFinV-K export sheet: the export failed"
+  },
+  "dsfinvkPeriodInvalid": "Wählen Sie einen Zeitraum von höchstens einem Jahr, der nicht vor seinem Beginn endet.",
+  "@dsfinvkPeriodInvalid": {
+    "description": "#4370 the DSFinV-K export sheet: the period is not one the export takes"
+  },
+  "dsfinvkRegCertification": "TSE-Zertifizierung: {reference}",
+  "@dsfinvkRegCertification": {
+    "description": "#4370 the registration sheet: a TSE certification reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegCopy": "Kopieren",
+  "@dsfinvkRegCopy": {
+    "description": "#4370 the registration sheet: copies its summary"
+  },
+  "dsfinvkRegInUse": "heute, noch in Gebrauch",
+  "@dsfinvkRegInUse": {
+    "description": "#4370 the registration sheet: the end of use of a till or TSE still in use"
+  },
+  "dsfinvkRegTill": "Kasse {name}: in Gebrauch von {start} bis {end}",
+  "@dsfinvkRegTill": {
+    "description": "#4370 the registration sheet: one till, its name and its use",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegTse": "TSE {serial} ({type}): in Gebrauch von {start} bis {end}",
+  "@dsfinvkRegTse": {
+    "description": "#4370 the registration sheet: one TSE, its serial, its type and its use",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dsfinvkRegistration": "Mitteilungsbogen",
+  "@dsfinvkRegistration": {
+    "description": "#4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)"
+  },
+  "dsfinvkRegistrationIntro": "Was das Unternehmen dem Finanzamt für jede Kasse und jede TSE mitteilt (§ 146a Abs. 4 AO). Teilen Sie es selbst über ELSTER mit: Es gibt keine Datei zum Übermitteln, kopieren Sie diese Übersicht.",
+  "@dsfinvkRegistrationIntro": {
+    "description": "#4370 the registration sheet: what it is and that the operator reports it"
+  },
+  "dsfinvkRepeated": "Dieselben Bytes wie ein früherer Export dieses Zeitraums.",
+  "@dsfinvkRepeated": {
+    "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
+  },
+  "dsfinvkTitle": "Kassendaten für das Finanzamt (DSFinV-K)",
+  "@dsfinvkTitle": {
+    "description": "#4370 the DSFinV-K export sheet: its title"
+  },
+  "dsfinvkTo": "Bis",
+  "@dsfinvkTo": {
+    "description": "#4370 the DSFinV-K export sheet: the last day of the period"
+  },
+  "dsfinvkUnclosed": "{count, plural, one{Ein Datensatz eines Tages ohne Tagesabschluss.} other{{count} Datensätze von Tagen ohne Tagesabschluss.}}",
+  "@dsfinvkUnclosed": {
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dunningAutomatic": "Automatische Mahnungen",
   "dunningAutomaticHint": "Einmal täglich erhalten Rechnungen, deren erfasste Zahlungsfrist abgelaufen ist, von selbst die nächste Mahnstufe — für den noch offenen Betrag, nie während eine Zahlung geprüft wird oder die Rechnung angehalten ist. Rechnungen ohne erfasste Frist bleiben Ihnen überlassen. Aus: Sie versenden jede Mahnung selbst.",
   "dunningBetweenDays": "Tage zwischen den Mahnungen",
@@ -8270,6 +8410,7 @@
   "exportValueNameW": "West",
   "exportValueNameWorkspace": "Arbeitsbereich",
   "failedPartNotShown": "Dieser Teil konnte nicht angezeigt werden. Gehen Sie zurück und öffnen Sie ihn erneut.",
+  "failureCauseUnknown": "{what} Die App konnte die Ursache nicht feststellen. Tritt es erneut auf, melden Sie es unter {url} oder schreiben Sie an {email}.",
   "favoriteKeptOnDeviceRefused": "Nur auf diesem Gerät gespeichert: Ihr Konto kann diesen Ort nicht speichern.",
   "favoriteKeptOnDeviceUnreachable": "Nur auf diesem Gerät gespeichert: Ihr Konto war nicht erreichbar. Versuchen Sie es später erneut.",
   "featureAccessorySupplements": "Zubehör-Aufpreise",
@@ -14393,6 +14534,8 @@
   "linkedAccountsLink": "Verknüpfen",
   "linkedAccountsLinkStarted": "Fahre im Browser fort, um die Verknüpfung abzuschließen.",
   "linkedAccountsLinked": "Verknüpft",
+  "linkedAccountsSectionAvailable": "Weitere Anmeldung verknüpfen",
+  "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
   "linkedAccountsTitle": "Verknüpfte Konten",
   "linkedAccountsUnlink": "Trennen",
   "listCoversSeats": "{count, plural, one{1 Platz} other{{count} Plätze}}",
@@ -18039,6 +18182,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Ihre Arbeitsbereiche",
+  "profilesSectionPlatform": "Plattform",
   "profilesSiteLine": "Standort: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -28614,6 +28759,10 @@
   "tillDrawerExpected": "Erwartetes Bargeld: {amount}",
   "tillDrawerExpectedHidden": "Das erwartete Bargeld wird nach dem Zählen der Schublade angezeigt.",
   "tillDrawerFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
+  "tillDrawerFiscalExport": "Steuerexport",
+  "@tillDrawerFiscalExport": {
+    "description": "#4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)"
+  },
   "tillDrawerFloat": "Wechselgeld in der Schublade",
   "tillDrawerFloatHelp": "Das Bargeld, mit dem die Schublade beginnt, jetzt gezählt.",
   "tillDrawerJournal": "Kassenjournal",

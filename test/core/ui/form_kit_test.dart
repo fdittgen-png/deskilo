@@ -9,6 +9,7 @@
 // clears a field's problem as soon as that field is edited.
 import 'dart:async';
 
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -108,6 +109,38 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('save')));
     await tester.pumpAndSettle();
     expect(find.text('New thing'), findsNothing, reason: 'closed on success');
+  });
+
+  testWidgets('#5136 — a save that throws ends the wait: the sheet says it '
+      'failed and can be sent again', (tester) async {
+    var calls = 0;
+    await _openSheet(tester, () async {
+      calls++;
+      if (calls == 1) throw StateError('no answer (test)');
+      return null;
+    });
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
+    // The cause is not known: the sentence says so, and where to report it.
+    expect(
+      find.text(
+        'Not saved. Try again. The app could not determine the cause. If it happens again, report it at '
+        '${ProblemReport.issuesUrl} or write to ${ProblemReport.contact}.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('New thing'), findsOneWidget, reason: 'still open');
+    expect(
+      tester.widget<FilledButton>(find.byKey(const ValueKey('save'))).onPressed,
+      isNotNull,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('save')));
+    await tester.pump();
+    expect(calls, 2, reason: 'sent again');
   });
 
   testWidgets('saving cannot be pressed twice, and the sheet disposes what '

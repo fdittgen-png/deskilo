@@ -7,6 +7,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/accounting_format.dart' show accountingTargets;
 
 /// The list the book's external software is chosen from, with "Other…"
@@ -44,20 +45,15 @@ class BookSoftwareField extends StatelessWidget {
     final selected = other
         ? _otherChoice
         : choices.contains(value) ? value : null;
-    return DropdownButtonFormField<String>(
+    return AppDropdownField<String>(
       key: const ValueKey('book-external'),
-      initialValue: selected,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: context.l10n.bookExternalSystem),
+      value: selected,
+      label: context.l10n.bookExternalSystem,
       items: [
-        for (final name in choices)
-          DropdownMenuItem(value: name, child: Text(name)),
-        DropdownMenuItem(
-          key: const ValueKey('book-external-choice-other'),
-          value: _otherChoice,
-          child: Text(context.l10n.bookExternalOther),
-        ),
+        for (final name in choices) (name, name),
+        (_otherChoice, context.l10n.bookExternalOther),
       ],
+      itemKey: (v) => v == _otherChoice ? const ValueKey('book-external-choice-other') : null,
       onChanged: (v) => onChanged(v == _otherChoice ? null : v),
     );
   }

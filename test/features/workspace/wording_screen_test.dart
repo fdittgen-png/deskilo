@@ -11,6 +11,7 @@
 //     would freeze that word against every future rewording — the server
 //     takes null for exactly this, and the screen must send null.
 import 'package:deskilo/core/l10n/lexicon.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/kind_words.dart';
 import 'package:deskilo/features/workspace/presentation/screens/wording_screen.dart';
@@ -55,7 +56,7 @@ void main() {
     // A workspace that declared no language must not open in German
     // merely because `de` sorts first among the supported locales.
     await pump(tester);
-    final dropdown = tester.widget<DropdownButton<String>>(
+    final dropdown = tester.widget<AppCompactDropdown<String>>(
       find.byKey(const ValueKey('wording-locale')),
     );
     expect(dropdown.value, 'en',

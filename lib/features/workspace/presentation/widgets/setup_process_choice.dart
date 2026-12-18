@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/demo/presentation/demo_environment.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_level_demo.dart';
 import '../../domain/setup_levels.dart';
@@ -61,19 +62,14 @@ class SetupProcessChoice extends ConsumerWidget {
               ),
           ],
         ),
-        DropdownButton<String>(
-          isExpanded: true,
+        AppCompactDropdown<String>(
           key: ValueKey('setup-level-${process.name}'),
+          expanded: true,
+          semanticLabel: l10n.setupProcessName(process.name),
           value: level,
-          onChanged: (v) => v == null ? null : onChanged(v),
-          items: [
-            for (final l in setupLevels[process]!)
-              DropdownMenuItem(
-                key: ValueKey('setup-level-${process.name}-${l.id}'),
-                value: l.id,
-                child: Text(l10n.setupLevelName('${process.name}_${l.id}')),
-              ),
-          ],
+          onChanged: onChanged,
+          items: [for (final l in setupLevels[process]!) (l.id, l10n.setupLevelName('${process.name}_${l.id}'))],
+          itemKey: (id) => ValueKey('setup-level-${process.name}-$id'),
         ),
         const SizedBox(height: AppSpacing.md),
       ],

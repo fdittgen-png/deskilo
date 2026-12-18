@@ -147,7 +147,7 @@ void main() {
         () => _read(
           '$_text:20:NEXT\r\n:25:CH9300762011623852957\r\n:60F:C260122EUR1155,50\r\n',
         ),
-        _refused(BankFileProblem.malformed),
+        _refused(BankFileProblem.severalAccounts),
       );
     });
     test('no movement', () {

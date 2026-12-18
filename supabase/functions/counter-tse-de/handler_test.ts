@@ -292,3 +292,27 @@ Deno.test("a transfer without its request or a known kind is refused before the 
     assertEquals(db.asked, []);
   }
 });
+
+// #5016 -- a till payment of an invoice is signed as its own transaction: a receipt settling a receivable
+const PAYMENT = {
+  request_id: "8b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+  call: {
+    kind: "invoice_payment",
+    session_id: "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+    invoice_id: "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+    amount_minor: 3000,
+    tenders: [{ kind: "cash", amount_minor: 1000 }, { kind: "card", amount_minor: 2000 }],
+  },
+};
+
+Deno.test("a till payment of an invoice is asked with the payment, then signed at the TSE like a sale", async () => {
+  const f = fiskaly();
+  const db = database(begun("requested"));
+  const out = await (await handle(sign("cashier-token", { workspace_id: WS, transfer: PAYMENT }), db.deps(f.fetchImpl))).json();
+  assertEquals(out.state, "signed");
+  assertEquals(db.asked, [{
+    fn: "counter_tse_transfer_begin_v1",
+    args: { p_workspace_id: WS, p_request_id: PAYMENT.request_id, p_call: PAYMENT.call },
+  }]);
+  assertEquals(recorded(db.rpcs), ["signed"]);
+});

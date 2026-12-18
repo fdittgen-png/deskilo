@@ -65,7 +65,7 @@ BankStatement readCfonb120(String text) {
         '$bank/$branch/$number';
     if (account != null && named != account) {
       throw BankFileException(
-        BankFileProblem.malformed,
+        BankFileProblem.severalAccounts,
         line: at,
         detail: 'several accounts in one file',
       );

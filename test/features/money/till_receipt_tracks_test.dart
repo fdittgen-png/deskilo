@@ -1,15 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4436 -- a sold line of traced goods names the track IDs it took on the till's receipt: as the sale is printed (from
-// what the finalize answered) and as a copy is reprinted (from the frozen receipt), on the receipt printer's roll and in
+// #4436 -- a sold line of traced goods names the track IDs it took on the till's receipt: as the sale is printed and as a
+// copy is reprinted, both from the frozen receipt (B6), on the receipt printer's roll and in
 // the receipt's document data. A page without the × sign prints a plain x, never a question mark; an untraced line
 // prints as before.
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
-import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/escpos_receipt.dart';
 import 'package:deskilo/features/money/domain/till_report_data.dart';
-import 'package:deskilo/features/money/presentation/till_receipt.dart';
 import 'package:deskilo/features/money/presentation/till_web_print.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -81,50 +79,7 @@ void main() {
     });
   });
 
-  test('a sale as printed names what each goods line took, from the finalize\'s answer', () {
-    const sold = TillSold(
-      receiptId: 'r-1',
-      number: 'R-00002',
-      totals: TillTotals(netMinor: 1500, taxMinor: 300, grossMinor: 1800, currency: 'EUR'),
-      lines: [
-        TillSoldLine(lineNo: 1, tracks: [
-          TillTrack(kind: 'lot', code: 'LOT-7', quantity: '2'),
-          TillTrack(kind: 'lot', code: 'LOT-9', quantity: '1'),
-          TillTrack(kind: 'mystery', code: 'X'),
-          TillTrack(kind: 'lot', code: ''),
-        ]),
-      ],
-    );
-    const draft = TillDraft(
-      receiptId: 'r-1',
-      revision: 1,
-      totals: TillTotals(netMinor: 1500, taxMinor: 300, grossMinor: 1800, currency: 'EUR'),
-      lines: [TillPricedLine(label: 'Honey', grossMinor: 1800, quantity: '3'), TillPricedLine(label: 'Bag', grossMinor: 0, quantity: '1')],
-      issueReceipt: 'supported',
-    );
-    final receipt = tillReceiptOf(
-      l10n: _en,
-      fmt: _format,
-      sale: (
-        business: 'Épicerie',
-        sold: sold,
-        draft: draft,
-        lines: const [
-          TillLine(itemId: 'honey', name: 'Honey', quantity: '3', unit: 'jar'),
-          TillLine(itemId: 'bag', name: 'Bag', quantity: '1', unit: ''),
-        ],
-        at: DateTime(2026, 11, 22, 10),
-        givenMinor: 1800,
-        changeMinor: 0,
-      ),
-      copy: null,
-    );
-    expect(receipt.lines[0].tracks.map((t) => t.text), ['LOT-7 ×2', 'LOT-9 ×1'], reason: 'what cannot be read is left out');
-    expect(receipt.lines[1].tracks, isEmpty);
-    expect((tillReportData(receipt)['lines']! as List).first, containsPair('track_ids', 'LOT-7 ×2, LOT-9 ×1'));
-  });
-
-  test('a copy reprinted from the frozen receipt names the same track IDs; a line without them names none', () {
+  test('the first print and a copy, both from the frozen receipt, name the same track IDs; a line without them names none', () {
     final doc = CounterReceiptDocument.decode({
       'version': 1,
       'number': 'R-00002',
@@ -147,8 +102,11 @@ void main() {
     });
     expect(doc.lines[0].tracks.map((t) => t.text), ['LOT-7 ×2', 'TAG-0042']);
     expect(doc.lines[1].tracks, isEmpty);
-    final copy = counterReceiptPrint(_en, _format, doc, business: 'Épicerie', copy: 1);
-    expect(copy.lines[0].tracks, doc.lines[0].tracks);
-    expect(copy.lines[1].tracks, isEmpty);
+    for (final copy in [null, 1]) {
+      final print = counterReceiptPrint(_en, _format, doc, business: 'Épicerie', copy: copy);
+      expect(print.lines[0].tracks, doc.lines[0].tracks);
+      expect(print.lines[1].tracks, isEmpty);
+      expect((tillReportData(print)['lines']! as List).first, containsPair('track_ids', 'LOT-7 ×2, TAG-0042'));
+    }
   });
 }

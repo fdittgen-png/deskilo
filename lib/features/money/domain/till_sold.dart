@@ -2,8 +2,6 @@
 //
 // #4436 -- a sale made, as the till's finalize answers it: its number and totals, and the track IDs (lots, pieces) each
 // goods line took, as the receipt froze them. Split from counter_till.dart (#4812's batch), which exports it.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
-    show LineTrack, lineTracksOf;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'counter_till.dart' show TillTotals;
@@ -52,13 +50,6 @@ class TillSoldLine {
     );
   }
 }
-
-/// #4436 -- [tracks] as a document's line names them (the shared reader of every document): what cannot be read, an
-/// unknown kind or a track without a code, is left out, never guessed.
-List<LineTrack> lineTracksOfSale(List<TillTrack> tracks) => lineTracksOf([
-  for (final t in tracks)
-    {'kind': t.kind, 'code': t.code, 'quantity': t.quantity ?? ''},
-]);
 
 /// A sale made: its number and totals.
 class TillSold {

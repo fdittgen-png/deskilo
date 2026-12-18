@@ -19,9 +19,9 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
+import '../domain/escpos_receipt.dart' show ReceiptPrint;
 import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
 import '../domain/till_drawer_transport.dart' show printerOpensDrawer;
 import '../domain/till_offline.dart';
@@ -36,16 +36,13 @@ import 'till_web_print.dart';
 enum _Print { idle, printing, printed, failed }
 
 class TillPrintPanel extends ConsumerStatefulWidget {
-  const TillPrintPanel({super.key, required this.sold, required TillDraft this.draft, required this.lines, required this.changeMinor, this.cash = true, this.offer, this.drawer, this.onShare, this.customer = ''})
+  const TillPrintPanel({super.key, required this.sold, this.cash = true, this.offer, this.drawer, this.onShare, this.customer = ''})
     : offline = null;
 
   /// #4373 -- the receipt of [offline], a cash sale recorded on this device while the connection was lost. The till's
   /// [offer] holds offline too; such a sale has no document to share until the server has it, so it has no [onShare].
-  TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer, this.drawer})
-    : draft = null,
-      lines = const [],
-      changeMinor = offline.changeMinor,
-      cash = true,
+  const TillPrintPanel.offline({super.key, required this.sold, required OfflineSale this.offline, this.offer, this.drawer})
+    : cash = true,
       onShare = null,
       customer = ''; // a sale recorded offline keeps no customer
 
@@ -64,13 +61,8 @@ class TillPrintPanel extends ConsumerStatefulWidget {
 
   final TillSold sold;
 
-  /// What the server priced; null for a sale recorded offline.
-  final TillDraft? draft;
-
   /// The sale as the device recorded it offline; null for a sale the server made.
   final OfflineSale? offline;
-  final List<TillLine> lines;
-  final int changeMinor;
 
   /// #4583 -- the name of the member the sale was made to; empty for nobody named.
   final String customer;
@@ -150,25 +142,13 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
       }
       if (!mounted) return;
     }
-    final business = ref.read(tillBusinessProvider).name;
-    final receipt = offline != null
-        ? offlineReceiptOf(l10n: l10n, fmt: format, till: (business: business, currency: widget.sold.totals.currency), sale: offline, copy: copy)
-        : tillReceiptOf(
-      l10n: l10n,
-      fmt: format,
-      sale: (
-        business: business,
-        sold: widget.sold,
-        draft: widget.draft!,
-        lines: widget.lines,
-        at: ref.read(clockProvider).now(),
-        givenMinor: widget.sold.totals.grossMinor + widget.changeMinor,
-        changeMinor: widget.changeMinor,
-      ),
-      copy: copy,
-      customer: widget.customer,
-    );
+    final business = ref.read(tillBusinessProvider);
     try {
+      // B6 -- a sale the server made prints from its frozen document, through the one builder of the view, the share and
+      // the copies: what the TSE signed and its QR code are on the first print too
+      final receipt = offline != null
+          ? offlineReceiptOf(l10n: l10n, fmt: format, till: (business: business.name, currency: widget.sold.totals.currency), sale: offline, copy: copy)
+          : await _frozenReceipt(business, copy);
       if (web) {
         await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
       } else {
@@ -183,6 +163,19 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
       _sent++;
       if (mounted) setState(() => _state = _Print.failed);
     }
+  }
+
+  /// The receipt of the sale as its frozen document says it, named as the receipt view names it.
+  Future<ReceiptPrint> _frozenReceipt(({String id, String name}) business, int? copy) async {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final doc = await ref.read(tillPortProvider).receipt(business.id, widget.sold.receiptId);
+    if (!mounted) throw StateError('the till left before the receipt was read');
+    final customer = counterReceiptMemberName(ref, business.id, doc.customerId);
+    return counterReceiptPrint(l10n, format, doc, business: business.name, copy: copy, people: (
+      customer: customer.isEmpty ? widget.customer : customer,
+      seller: counterReceiptMemberName(ref, business.id, doc.sellerId),
+    ));
   }
 
   @override
