@@ -93,21 +93,39 @@ DemoTillRow? demoTillRowFor(String country) {
   return null;
 }
 
-/// What the server answers for [country]'s readiness; [ready] false makes every operation unavailable.
-TillReadiness demoTillReadiness(String country, {required bool ready}) {
+/// #5230 -- the server's note on a row of the declared case `register_required` (0893): no fiscal adapter exists.
+const demoTillRegisterNote = 'A fiscal register obligation applies in this case and no fiscal adapter exists: '
+    'nothing is numbered and no tender is taken.';
+
+/// What the server answers for [country]'s readiness under [declaration] (`counter.fiscal_obligation`, the one the
+/// business's settings hold); [ready] false makes every operation unavailable. The Demo's registry carries the case
+/// `none`; under `register_required` every operation is unavailable with the server's note, as no fiscal adapter
+/// runs in the Demo; a declaration the server does not know names no row.
+TillReadiness demoTillReadiness(String country, {required bool ready, String declaration = 'none'}) {
   final row = demoTillRowFor(country);
-  if (row == null) {
+  if (row == null || (declaration != 'none' && declaration != 'register_required')) {
     return TillReadiness(
       country: country,
-      fiscalObligation: 'none',
+      fiscalObligation: declaration,
       ready: false,
       operations: const [],
+    );
+  }
+  if (declaration == 'register_required') {
+    return TillReadiness(
+      country: country,
+      fiscalObligation: declaration,
+      ready: false,
+      operations: [
+        for (final op in _supportedOps)
+          TillOperation(operation: op, outcome: 'unavailable', reason: 'unavailable', note: demoTillRegisterNote),
+      ],
     );
   }
   final ok = ready && row.supported;
   return TillReadiness(
     country: country,
-    fiscalObligation: 'none',
+    fiscalObligation: declaration,
     ready: ok,
     operations: [
       for (final op in _supportedOps)

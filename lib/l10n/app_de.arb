@@ -22777,6 +22777,8 @@
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
+  "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
+  "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
   "settingChoiceStockRepeatedScanAddOne": "Eins mehr hinzufügen",
   "settingChoiceStockRepeatedScanAskQuantity": "Die Menge erfragen",
   "settingCouldNotSave": "Die Einstellung konnte nicht gespeichert werden",
@@ -22799,6 +22801,7 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditOf": "{setting} ändern",
   "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -23212,6 +23215,7 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
+  "settingHistoryOf": "Verlauf von {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Zugesagt auf F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Zugesagt auf Google Play",
   "settingLabelAppsPromisesIos": "Zugesagt im App Store",
@@ -28520,6 +28524,7 @@
   "tillDayToday": "Abzuschließender Tag: {date}",
   "tillDeclarationNone": "keine Pflicht zu einer Fiskalkasse",
   "tillDeclarationRegister": "eine Fiskalkasse ist vorgeschrieben",
+  "tillDeclarationUnknown": "eine Erklärung, die diese App nicht kennt ({value}): Dafür wird nichts behauptet",
   "tillDepositLine": "Pfand",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -29354,16 +29359,20 @@
   "tillQuantityRefused": "Geben Sie eine Menge über null mit höchstens sechs Dezimalstellen ein.",
   "tillQuantityTitle": "Verkaufte Menge",
   "tillReadinessAdapterMissing": "Das Register erlaubt es, aber noch trägt nichts in der App es.",
+  "tillReadinessBlocked": "Nicht bereit: Die Kasse verkauft erst, wenn die Prüfungen unten erfüllt sind.",
   "tillReadinessCase": "Land {country}, erklärter Fall: {declaration}",
   "tillReadinessConfirmed": "Von einer Steuerberatung bestätigt.",
   "tillReadinessEvidence": "Nachweis: {evidence}",
+  "tillReadinessEvidenceTitle": "Rechtsgrundlage und Nachweis",
   "tillReadinessNotCertified": "Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Ein Verkauf braucht eine Verbindung: Die Kasse verkauft nicht offline, und ein Verkauf, dessen Antwort verloren ging, wartet auf seine Bestätigung.",
   "tillReadinessOpen": "Kassenbereitschaft und Einstellungen",
+  "tillReadinessSells": "Bereit: Die Kasse darf verkaufen.",
   "tillReadinessSettings": "Kasseneinstellungen",
+  "tillReadinessSettingsScope": "Diese Einstellungen gelten für den ganzen Betrieb: jede Kasse und jeden Standort.",
   "tillReadinessSpecification": "Grundlage: {specification} ({version}), gültig seit {date}",
   "tillReadinessSupported": "Unterstützt",
   "tillReadinessTitle": "Kassenbereitschaft",

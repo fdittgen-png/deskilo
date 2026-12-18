@@ -40055,6 +40055,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Nur warnen';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'Keine Pflicht zu einer Fiskalkasse';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Fiskalkasse vorgeschrieben';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
 
   @override
@@ -40071,6 +40079,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingEdit => 'Ändern';
+
+  @override
+  String settingEditOf(String setting) {
+    return '$setting ändern';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40755,6 +40768,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Keine gespeicherte Version: Der Standardwert gilt.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'Verlauf von $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Zugesagt auf F-Droid';
@@ -50550,6 +50568,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDeclarationRegister => 'eine Fiskalkasse ist vorgeschrieben';
 
   @override
+  String tillDeclarationUnknown(String value) {
+    return 'eine Erklärung, die diese App nicht kennt ($value): Dafür wird nichts behauptet';
+  }
+
+  @override
   String get tillDepositLine => 'Pfand';
 
   @override
@@ -52017,6 +52040,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Register erlaubt es, aber noch trägt nichts in der App es.';
 
   @override
+  String get tillReadinessBlocked =>
+      'Nicht bereit: Die Kasse verkauft erst, wenn die Prüfungen unten erfüllt sind.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'Land $country, erklärter Fall: $declaration';
   }
@@ -52030,6 +52057,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Rechtsgrundlage und Nachweis';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).';
 
@@ -52041,7 +52071,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillReadinessOpen => 'Kassenbereitschaft und Einstellungen';
 
   @override
+  String get tillReadinessSells => 'Bereit: Die Kasse darf verkaufen.';
+
+  @override
   String get tillReadinessSettings => 'Kasseneinstellungen';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'Diese Einstellungen gelten für den ganzen Betrieb: jede Kasse und jeden Standort.';
 
   @override
   String tillReadinessSpecification(

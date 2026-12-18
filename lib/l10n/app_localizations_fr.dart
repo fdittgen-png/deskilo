@@ -40108,6 +40108,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Avertir seulement';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'Aucune obligation de caisse fiscale';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Caisse fiscale obligatoire';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
 
   @override
@@ -40124,6 +40132,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingEdit => 'Modifier';
+
+  @override
+  String settingEditOf(String setting) {
+    return 'Modifier $setting';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40808,6 +40821,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Aucune version enregistrée : la valeur par défaut s\'applique.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'Historique de $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Promise sur F-Droid';
@@ -50600,6 +50618,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDeclarationRegister => 'une caisse fiscale est obligatoire';
 
   @override
+  String tillDeclarationUnknown(String value) {
+    return 'une déclaration que l\'application ne connaît pas ($value) : rien n\'est affirmé pour elle';
+  }
+
+  @override
   String get tillDepositLine => 'consigne';
 
   @override
@@ -52074,6 +52097,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le registre l\'autorise, mais rien dans l\'application ne le prend encore en charge.';
 
   @override
+  String get tillReadinessBlocked =>
+      'Pas prête : la caisse ne vend pas tant que les contrôles ci-dessous ne sont pas remplis.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'Pays $country, cas déclaré : $declaration';
   }
@@ -52088,6 +52115,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Base légale et preuve';
+
+  @override
   String get tillReadinessNotCertified =>
       'Conditions techniques d\'un journal de caisse inaltérable (France) : les enregistrements sont chaînés, signés et clôturés par période. Non certifié : aucun certificat (NF 525 ou équivalent) n\'existe pour ce logiciel.';
 
@@ -52099,7 +52129,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillReadinessOpen => 'Disponibilité et réglages de la caisse';
 
   @override
+  String get tillReadinessSells => 'Prête : la caisse peut vendre.';
+
+  @override
   String get tillReadinessSettings => 'Réglages de la caisse';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'Ces réglages valent pour toute l\'entreprise : chaque caisse et chaque site.';
 
   @override
   String tillReadinessSpecification(

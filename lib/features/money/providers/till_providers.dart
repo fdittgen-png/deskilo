@@ -135,7 +135,24 @@ final counterDocumentChannelProvider = Provider.family<String, String>((ref, wor
 
 /// #4184 -- the editor of the counter's settings (`counter.*`), shown beside the readiness: the registry editor every setting is
 /// changed in. The app wires it (`counterSettingsEditorFromApp`), so the money feature does not import the workspace.
-final counterSettingsEditorProvider = Provider<Widget Function(String workspaceId)>((ref) => (_) => const SizedBox.shrink());
+/// #5229 -- [hidden] are the settings that do not apply to the business's country ([counterSettingsNotFor]).
+final counterSettingsEditorProvider =
+    Provider<Widget Function(String workspaceId, Set<String> hidden)>((ref) => (_, _) => const SizedBox.shrink());
+
+/// #5229 -- the counter's settings that apply in one country only, by that country: the German TSE's outage cutoff, the
+/// French journal's fiscal year.
+const counterSettingCountries = {
+  'counter.tse_outage_cutoff_hours': 'DE',
+  'counter.fiscal_year_start_month': 'FR',
+};
+
+/// #5229 -- the counter's settings of another country than [country]: not shown to its business. A country not yet
+/// read hides nothing.
+Set<String> counterSettingsNotFor(String? country) => {
+  if (country != null && country.isNotEmpty)
+    for (final MapEntry(:key, :value) in counterSettingCountries.entries)
+      if (value != country.toUpperCase()) key,
+};
 
 /// #4583 -- the members a counter sale may be made to, by name: what the till's customer picker offers. The app wires them
 /// from the business's members (`tillCustomersFromApp`); nobody stands where nothing is wired.

@@ -215,5 +215,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingHistoryOf": "Cronologia di {setting}",
+  "settingEditOf": "Modifica {setting}"
 }
