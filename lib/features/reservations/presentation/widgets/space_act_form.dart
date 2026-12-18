@@ -7,6 +7,7 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
@@ -367,7 +368,7 @@ class SpaceActFormState extends State<SpaceActForm> {
             ),
           if (refusal case final refusal?)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: KitMetrics.chipInset),
               child: Row(
                 key: ValueKey('$prefix-gate-refusal'),
                 crossAxisAlignment: CrossAxisAlignment.start,

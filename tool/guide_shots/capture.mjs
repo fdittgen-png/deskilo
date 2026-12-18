@@ -88,7 +88,9 @@ for (const lang of langs) {
     await sleep(page, 9000);
     await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
     await sleep(page, 1200);
-    await click(t('demoEntryStart'));
+    // The demo page opens on its door (demoEntryAction), which enters the demo; an older build asks again
+    // in a sheet (demoEntryStart).
+    try { await click(t('demoEntryAction')); } catch { await click(t('demoEntryStart')); }
     await sleep(page, 4500);
     persona = 'owner';
   }
@@ -164,7 +166,10 @@ for (const lang of langs) {
     let bottom = 0;
     for (const k of ['demoSessionLeave', 'demoSessionReset']) {
       const loc = page.locator(ROLES).filter({ hasText: new RegExp(esc(t(k)), 'i') });
-      if (await loc.count()) { const r = await loc.first().boundingBox(); if (r) bottom = Math.max(bottom, r.y + r.height); }
+      // The banner's own control, never a container that holds the whole page with it (the wide window).
+      for (const r of await Promise.all((await loc.all()).map(l => l.boundingBox()))) {
+        if (r && r.height < 120) bottom = Math.max(bottom, r.y + r.height);
+      }
     }
     return bottom ? Math.ceil(bottom) + 8 : 0;
   }
@@ -174,8 +179,13 @@ for (const lang of langs) {
       for (let i = 0; i < 8; i++) {
         const loc = page.locator(ROLES).filter({ hasText: new RegExp(esc(label), 'i') });
         if (await loc.count() === 0) break;
-        const box = await loc.first().boundingBox().catch(() => null);
-        if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        // The tip's own button: the smallest control that says it, never a container that holds the tip with the
+        // rest of the page (at the desk the first match is the whole frame, and its middle is another control).
+        const boxes = (await Promise.all((await loc.all()).map(l => l.boundingBox().catch(() => null))))
+          .filter(Boolean).sort((a, b) => a.width * a.height - b.width * b.height);
+        const box = boxes[0];
+        if (!box) break;
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         await sleep(page, 500);
       }
     }

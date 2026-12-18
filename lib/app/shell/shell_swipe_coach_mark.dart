@@ -7,6 +7,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/ui/kit/kit_metrics.dart';
 
 /// Teaches the swipe-away gesture, once (#1173).
 ///
@@ -191,7 +192,7 @@ class _ShellSwipeCoachMarkState extends State<ShellSwipeCoachMark>
                   elevation: 6,
                   shadowColor: Colors.black.withValues(alpha: 0.4),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 10, AppSpacing.sm, 10),
+                    padding: const EdgeInsets.fromLTRB(KitMetrics.cardPadding, KitMetrics.gap, AppSpacing.sm, KitMetrics.gap),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

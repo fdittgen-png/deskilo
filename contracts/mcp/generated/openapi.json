@@ -3315,9 +3315,11 @@
               "credit_note",
               "vat_declaration",
               "member",
-              "payment"
+              "payment",
+              "quote",
+              "order"
             ],
-            "description": "The series to change.",
+            "description": "The series to change. quote (quotations) and order (sales orders) are there while the business makes those documents.",
             "examples": [
               "invoice"
             ]

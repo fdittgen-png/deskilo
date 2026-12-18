@@ -12,6 +12,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -307,7 +308,7 @@ class _DayCell extends StatelessWidget {
                         border: Border.all(color: scheme.primary, width: 1.5),
                       )
                     : null,
-                padding: const EdgeInsets.all(3),
+                padding: const EdgeInsets.all(KitMetrics.nudge),
                 child: Text(
                   '${day.day}',
                   style: theme.textTheme.labelMedium?.copyWith(

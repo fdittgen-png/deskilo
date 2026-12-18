@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import 'day_timeline.dart';
 
 /// Geometry of the 24h timeline axis (#187). Pinned by test — treat these
@@ -210,7 +211,7 @@ class TimelineEmptyHint extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 48),
+          padding: const EdgeInsets.only(top: KitMetrics.emptyStateTop),
           child: EmptyState(icon: Icons.view_timeline_outlined, title: hint),
         ),
       ],

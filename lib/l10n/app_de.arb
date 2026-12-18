@@ -1173,12 +1173,15 @@
   "bankCsvTransactionId": "Spalte Bank-Transaktionskennung",
   "bankCsvValueDate": "Spalte Valutadatum",
   "bankFileTypeLabel": "Kontoauszug",
+  "bankFormatCamt052": "ISO-20022-Kontobericht (camt.052)",
   "bankFormatCamt053": "ISO-20022-Kontoauszug (camt.053)",
   "bankFormatCamt054": "ISO-20022-Avis (camt.054)",
+  "bankFormatCfonb120": "Französischer Kontoauszug (CFONB 120)",
   "bankFormatCoda": "CODA (Belgien)",
   "bankFormatCsv": "Tabelle (CSV)",
   "bankFormatMt940": "SWIFT MT940",
   "bankFormatOfx": "OFX / QFX",
+  "bankFormatQif": "Quicken (QIF)",
   "bankFormatRead": "Lesen",
   "bankFormatTitle": "Welche Datei ist das?",
   "bankImportAccountPick": "In dieses Konto einlesen",
@@ -1189,6 +1192,14 @@
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
   "bankLineDuplicate": "Duplikat",
+  "bankLineKindCard": "Kartenzahlung",
+  "bankLineKindCashWithdrawal": "Barabhebung",
+  "bankLineKindCheque": "Scheck",
+  "bankLineKindDirectDebit": "Lastschrift",
+  "bankLineKindFee": "Bankgebühr",
+  "bankLineKindInstantTransfer": "Echtzeitüberweisung",
+  "bankLineKindReturnedDirectDebit": "Rücklastschrift",
+  "bankLineKindTransfer": "Überweisung",
   "bankLineMatched": "Begleicht {number}",
   "bankLineMoneyOut": "Ausgang, abzugleichen",
   "bankLineOpen": "Zuzuordnen",
@@ -1204,6 +1215,22 @@
   "bankMatchTitle": "{amount} zuordnen",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankOutTitle": "Die als geleistet erfasste Zahlung",
+  "bankPreviewAccount": "Bankkonto",
+  "bankPreviewAccountAddNew": "{account} als neues Konto anlegen",
+  "bankPreviewAccountFailed": "Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.",
+  "bankPreviewAccountUnknown": "Kein Bankkonto dieses Betriebs ist als {account} bekannt. Legen Sie es an oder wählen Sie das Konto, zu dem diese Datei gehört.",
+  "bankPreviewAlreadyImported": "Bereits importiert",
+  "bankPreviewClosing": "Endsaldo",
+  "bankPreviewFormat": "Dateiformat",
+  "bankPreviewImport": "{count, plural, =0{Importieren (nichts Neues)} one{1 Umsatz importieren} other{{count} Umsätze importieren}}",
+  "bankPreviewNoProposal": "Kein Vorschlag",
+  "bankPreviewNotStated": "Nicht in der Datei",
+  "bankPreviewOpening": "Anfangssaldo",
+  "bankPreviewOpeningDerived": "{amount}, aus dem Endsaldo errechnet",
+  "bankPreviewPeriod": "Zeitraum",
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "bankPreviewProposed": "Vorschlag: Rechnung {number}, {member}",
+  "bankPreviewTitle": "Kontoauszug importieren",
   "bankReconAccount": "Konto",
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
@@ -15970,8 +15997,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Vorgänge",
+  "navBookClass": "Kurs buchen",
   "navLevelSetup": "Einrichtung",
+  "navPartThisSpace": "Dieser Space",
   "navPurchasesGroup": "Einkäufe und Lieferanten",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -19389,6 +19417,7 @@
   "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
   "refusalCounterInvoiceNothingDue": "Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.",
   "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
+  "refusalCounterKept": "Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.",
   "refusalCounterNotOpen": "Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.",
   "refusalCounterOfflineConflict": "Ein von der Kasse unter dieser Nummer gesendeter Verkauf wurde bereits mit anderem Inhalt empfangen. Es wurde nichts erneut erfasst; sehen Sie in der Liste der Offline-Verkäufe nach.",
   "@refusalCounterOfflineConflict": {
@@ -22937,6 +22966,10 @@
   "settingHintCounterCustomerlessSales": "Erlaubt: Ein Verkauf kann ohne Kundennamen erfolgen. Abgelehnt: Jeder Verkauf nennt einen Kunden. Ein Verkauf ohne Kunden legt nie ein Konto, ein Mitglied oder ein Abonnement an.",
   "settingHintCounterDocumentChannel": "Geteilt (Nachricht oder Mail), gedruckt oder beides. Der Beleg ist in jedem Fall dasselbe unveränderliche Dokument.",
   "settingHintCounterFiscalObligation": "Was Sie zu den steuerlichen Vorgaben für einen Verkauf an der Kasse erklären: keine bedeutet, dass für Ihren Betrieb keine Kassenpflicht gilt (Ihre eigene Erklärung, auf jedem Beleg festgehalten); Kasse erforderlich bedeutet, dass eine gilt. Ein Beleg wird nur ausgestellt, wo der Vorgang Ihres Landes für den erklärten Fall unterstützt wird.",
+  "settingHintCounterFiscalYearStartMonth": "Das Kassenjournal schließt ein Geschäftsjahr über zwölf Monate ab dem Ersten dieses Monats (1 = Januar), benannt nach dem Jahr, in dem es beginnt. Eine Änderung gilt ab dem nächsten noch nicht abgeschlossenen Jahr: Ein Jahr, das sich mit einem abgeschlossenen überschneidet, wird abgelehnt.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "Ein Kassierer darf die Tasten einer Kasse auf seinem eigenen Gerät umordnen, ohne das veröffentlichte Layout zu ändern.",
   "settingHintCounterLayoutMaxCells": "Die meisten Zellen, die ein Kassenlayout über alle Seiten und Größen haben darf. Ein größeres Layout wird beim Speichern abgelehnt.",
   "settingHintCounterMaxDiscount": "Der größte Rabatt in Prozent, den eine Kassiererin oder ein Kassierer auf eine Kassenzeile geben darf. 0 heißt: kein Rabatt an der Kasse.",
@@ -23277,6 +23310,10 @@
   "settingLabelCounterCustomerlessSales": "Verkäufe ohne genannten Kunden",
   "settingLabelCounterDocumentChannel": "Wie ein Kassenbeleg die Kasse verlässt",
   "settingLabelCounterFiscalObligation": "Steuerliche Vorgaben für Kassenverkäufe",
+  "settingLabelCounterFiscalYearStartMonth": "Monat, in dem das Geschäftsjahr beginnt",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingLabelCounterLayoutCashierReorder": "Kassierer ordnen die Tasten",
   "settingLabelCounterLayoutMaxCells": "Größe des Kassenlayouts",
   "settingLabelCounterMaxDiscount": "Größter Rabatt an der Kasse",
@@ -28775,9 +28812,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{Eine Kassensitzung dieses Monats ist noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihren Tag zuerst.} other{{sessions} Kassensitzungen dieses Monats sind noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihre Tage zuerst.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Kein steuerlicher Nachweis: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Steuerlicher Nachweis: vollständig. Der Abschluss ist signiert und nennt genau diesen Zeitraum, seine Einträge und seine Summen, und jeder Eintrag ist mit einem Schlüssel signiert, den das Unternehmen führt.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "eine Signatur hält mit den Schlüsseln des Unternehmens nicht.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "die Einträge oder die Summen sind nicht der Zeitraum, den der signierte Abschluss nennt.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "der Abschluss nennt die Grenzen seines Zeitraums nicht (ein Abschluss von vor ihrer Angabe).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "das Archiv selbst hält nicht zusammen.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "ein Eintrag oder der Abschluss wartet noch auf seine Signatur.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{Ein Monat dieses Geschäftsjahres ist noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.} other{{months} Monate dieses Geschäftsjahres sind noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "Noch kein Monat und kein Jahr ist abgeschlossen.",
   "@tillJournalNoClose": {
@@ -28815,6 +28903,10 @@
   "tillJournalWaitsSignature": "Wartet auf die Signatur",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "Dieses Geschäftsjahr würde sich mit einem bereits abgeschlossenen überschneiden. Ein geänderter Beginn des Geschäftsjahres gilt ab dem nächsten noch nicht abgeschlossenen Jahr.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeyPrice": "{amount} pro {unit}",

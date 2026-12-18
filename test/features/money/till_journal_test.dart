@@ -177,8 +177,9 @@ void main() {
     test('the same entries are the same bytes', () {
       final bytes = buildTillJournalArchive(entries: day, period: '2026-12');
       expect(buildTillJournalArchive(entries: day, period: '2026-12'), bytes);
-      // Golden: a change to the format or the zip layout changes this digest. Move it with the format version.
-      expect(sha256.convert(bytes).toString(), 'eaae4a1a68e7fe6f38cd5147642157cf5668fd06188e6dbc30fc96e1f59bd1ae');
+      // Golden: a change to the format, the notice or the zip layout changes this digest. Move it with the format version
+      // (format 2 and notice 1, #4930).
+      expect(sha256.convert(bytes).toString(), '07feac671077dfe8dc97efddd02c0dc6f57677638ff0200889ef9865dc01d979');
     });
 
     test('a journal edited inside the archive is a digest mismatch and a changed entry', () {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4371 -- the French till journal's periods: a month or a year is closed once,
-// after it ended and with every entry of it signed (counter_period_close_v1);
+// after it ended, complete and with every entry of it signed (counter_period_close_v1, #4929);
 // a closed period is kept as an archive the app writes and verifies
 // (counter_journal_archive_v1, till_journal_archive.dart).
 import 'dart:convert';
@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader,
 
 import 'till_journal.dart';
 import 'till_journal_archive.dart';
+import 'till_journal_manifest.dart';
 
 /// What a close covers. The wire word is [wire]; the journal's entry kind is `<wire>_close`.
 enum TillPeriodKind {
@@ -27,10 +28,11 @@ enum TillPeriodKind {
   /// The period's label as the server reads it: `YYYY-MM` for a month, `YYYY` for a year.
   String periodOf(DateTime day) => this == month ? yearMonth(day.year, day.month) : '${day.year}';
 
-  /// The period of this kind just before the one [today] is in: last month, or last year.
-  String periodBefore(DateTime today) => this == month
+  /// The period of this kind just before the one [today] is in: last month, or the last fiscal year, named by the year
+  /// it starts in on the first of [fiscalStartMonth] (`counter.fiscal_year_start_month`).
+  String periodBefore(DateTime today, {int fiscalStartMonth = 1}) => this == month
       ? (today.month == 1 ? yearMonth(today.year - 1, 12) : yearMonth(today.year, today.month - 1))
-      : '${today.year - 1}';
+      : '${(today.month >= fiscalStartMonth ? today.year : today.year - 1) - 1}';
 
   static TillPeriodKind? ofEntry(String kind) =>
       switch (TillJournalKind.fromWire(kind)) {
@@ -96,13 +98,19 @@ class TillPeriodClose {
   final bool replayed;
 }
 
-/// What counter_journal_archive_v1 answers: the entries of a closed period, where each stream starts, and the key.
+/// What counter_journal_archive_v1 answers: the entries of a closed period, where each stream starts, the bounds the
+/// close froze, the close itself and every public key of the business.
 class TillJournalArchiveData {
   const TillJournalArchiveData({
     required this.period,
     required this.entries,
     this.startsAt = const {},
     this.publicKey = '',
+    this.keys = const [],
+    this.close,
+    this.streams = const {},
+    this.statesBounds = false,
+    this.kind = '',
   });
 
   factory TillJournalArchiveData.fromAnswer(Object? answer) {
@@ -111,6 +119,11 @@ class TillJournalArchiveData {
     return TillJournalArchiveData(
       period: r.string('period'),
       publicKey: r.stringOr('public_key'),
+      kind: r.stringOr('kind'),
+      keys: [for (final k in r.list('keys')) TillJournalKey.fromJson(k)],
+      close: TillJournalCloseRef.fromJson(r.raw('close')),
+      streams: tillJournalBoundsOf(r.objectOrEmpty('streams')),
+      statesBounds: r.boolOr('states_bounds', fallback: false),
       entries: [
         for (final e in r.list('entries'))
           TillJournalEntry.fromJson(
@@ -135,8 +148,17 @@ class TillJournalArchiveData {
 
   final String period;
   final List<TillJournalEntry> entries;
-  final Map<String, ({int position, String hash})> startsAt;
+  final Map<String, TillJournalPoint> startsAt;
   final String publicKey;
+  final List<TillJournalKey> keys;
+  final TillJournalCloseRef? close;
+  final Map<String, TillJournalBounds> streams;
+
+  /// Whether the close states its bounds (one sealed before they were stated is read from its dates).
+  final bool statesBounds;
+
+  /// `month_close` or `year_close`.
+  final String kind;
 
   /// The archive's bytes, as the business keeps them.
   Uint8List toBytes() => buildTillJournalArchive(
@@ -144,6 +166,13 @@ class TillJournalArchiveData {
     period: period,
     startsAt: startsAt,
     publicKey: publicKey,
+    facts: TillJournalCloseFacts(
+      keys: keys,
+      close: close,
+      streams: streams,
+      statesBounds: statesBounds,
+      kind: kind,
+    ),
   );
 }
 
@@ -165,4 +194,7 @@ abstract interface class TillJournalPort {
     String workspaceId,
     String closeEntryId,
   );
+
+  /// The fingerprints of every public key of the business, read apart from any archive: what a verification trusts.
+  Future<Set<String>> keyFingerprints(String workspaceId);
 }

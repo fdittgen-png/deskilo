@@ -24,6 +24,7 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     super.vatPercent,
     super.currency,
     required super.clock,
+    super.drawNumber,
   });
 
   late final _seeds = DemoQuoteSeeds(this);

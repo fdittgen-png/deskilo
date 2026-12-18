@@ -11,10 +11,14 @@ import 'package:xml/xml.dart';
 import 'bank_statement.dart';
 import 'bank_values.dart';
 import 'camt.dart';
+import 'cfonb.dart';
 import 'coda.dart';
 import 'csv_statement.dart';
 import 'mt940.dart';
 import 'ofx.dart';
+import 'qif.dart';
+
+export 'qif.dart' show BankQifReading;
 
 /// The statement [bytes] carry as [format], read under [limits]; a CSV
 /// needs its [csv] mapping.
@@ -23,6 +27,7 @@ BankStatement parseBankFile(
   required BankFileFormat format,
   required BankFileLimits limits,
   BankCsvMapping? csv,
+  BankQifReading? qif,
 }) {
   if (bytes.length > limits.maxBytes) {
     throw BankFileException(
@@ -30,16 +35,26 @@ BankStatement parseBankFile(
       detail: '${bytes.length} bytes',
     );
   }
-  final text = bankText(
-    bytes,
-    latin1Fallback:
-        format == BankFileFormat.coda ||
-        format == BankFileFormat.mt940 ||
-        format == BankFileFormat.csv,
-  );
+  // #5067 -- an OFX is read by the charset it declares; a CFONB file or a QIF, never declaring one, as UTF-8 or else
+  // the Windows-1252 older bank software writes
+  final text = format == BankFileFormat.ofx || format == BankFileFormat.cfonb120 || format == BankFileFormat.qif
+      ? ofxText(bytes)
+      : bankText(
+          bytes,
+          latin1Fallback:
+              format == BankFileFormat.coda ||
+              format == BankFileFormat.mt940 ||
+              format == BankFileFormat.csv,
+        );
   final statement = switch (format) {
     BankFileFormat.camt053 ||
-    BankFileFormat.camt054 => readCamt(_xmlOf(text), format),
+    BankFileFormat.camt054 ||
+    BankFileFormat.camt052 => readCamt(_xmlOf(text), format),
+    BankFileFormat.cfonb120 => readCfonb120(text),
+    BankFileFormat.qif => readQif(
+      text,
+      qif ?? (throw const BankFileException(BankFileProblem.malformed, detail: 'a QIF needs the account it is of')),
+    ),
     BankFileFormat.mt940 => readMt940(text),
     BankFileFormat.coda => readCoda(text),
     BankFileFormat.ofx => readOfx(text),
@@ -68,7 +83,11 @@ BankFileFormat? detectBankFormat(List<int> bytes) {
     if (RegExp(r'<(\w+:)?BkToCstmrDbtCdtNtfctn[\s>]').hasMatch(text)) {
       return BankFileFormat.camt054;
     }
+    if (RegExp(r'<(\w+:)?BkToCstmrAcctRpt[\s>]').hasMatch(text)) {
+      return BankFileFormat.camt052;
+    }
   }
+  if (RegExp(r'^!Type:', caseSensitive: false).hasMatch(head)) return BankFileFormat.qif;
   if (head.startsWith('OFXHEADER') ||
       RegExp('<OFX>', caseSensitive: false).hasMatch(text)) {
     return BankFileFormat.ofx;
@@ -77,6 +96,11 @@ BankFileFormat? detectBankFormat(List<int> bytes) {
     return BankFileFormat.mt940;
   }
   final first = head.split(RegExp(r'\r?\n')).first.trimRight();
+  // #5067 -- CFONB 120: records of 120 characters, the first an old balance (01)
+  if (first.startsWith('01') && first.length <= cfonbRecordLength && RegExp(r'^01\d{5}').hasMatch(first) &&
+      head.split(RegExp(r'\r?\n')).where((l) => l.trim().isNotEmpty).every((l) => RegExp(r'^0[1457]').hasMatch(l))) {
+    return BankFileFormat.cfonb120;
+  }
   if (first.length <= _codaRecordLength &&
       RegExp(r'^0{5}\d{6}').hasMatch(first)) {
     return BankFileFormat.coda;

@@ -30,9 +30,11 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../money/presentation/widgets/session_holdings_button.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
+import '../../workspace/providers/workspace_providers.dart'
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, myMemberProvider, myPermissionsProvider;
 import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
+import '../domain/studio_pages.dart';
 import '../providers/session_booking_providers.dart';
 import 'appointment_book_button.dart';
 import 'session_booking_act.dart';
@@ -51,9 +53,11 @@ class SessionBookingScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final memberId = ref.watch(myMemberProvider).value?.id;
+    // #4836 -- where the studio's pages show, the page is named as its row: the breadcrumb reads the studio's path.
+    final studio = studioPagesShown(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider));
     return Scaffold(
       appBar: AppBar(
-        title: PageTitle(l10n.sessionBookingTitle),
+        title: PageTitle(studio ? l10n.navBookClass : l10n.sessionBookingTitle),
         actions: [
           IconButton(
             key: const ValueKey('session-booking-calendar'),

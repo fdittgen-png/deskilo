@@ -13,6 +13,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/kit/choice_menu.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
@@ -117,13 +118,14 @@ class _TagsDialogState extends ConsumerState<_TagsDialog> {
         leading: Icon(t.isUhf ? Icons.sensors : Icons.nfc),
         title: Text(title ?? t.code),
         subtitle: Text(title == null ? (t.isUhf ? l10n.stockTagKindUhf : l10n.stockTagKindNfc) : '${t.code} · ${t.isUhf ? l10n.stockTagKindUhf : l10n.stockTagKindNfc}'),
-        trailing: PopupMenuButton<String>(
+        trailing: ChoiceMenuButton<String>(
           key: ValueKey('stock-tag-retire-${t.code}'),
           tooltip: l10n.stockTagsRetireWhy,
           icon: const Icon(Icons.link_off),
           onSelected: (reason) => _retire(t, reason),
-          itemBuilder: (_) => [
-            for (final reason in stockTagRetireReasons) PopupMenuItem(value: reason, child: Text(_reasonLabel(l10n, reason))),
+          choices: () => [
+            for (final reason in stockTagRetireReasons)
+              MenuChoice(key: ValueKey('stock-tag-retire-${t.code}-$reason'), value: reason, label: _reasonLabel(l10n, reason)),
           ],
         ),
     );

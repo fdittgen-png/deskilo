@@ -116,7 +116,7 @@ begin
   v_result := jsonb_build_object('receipt_id', v_rec.id, 'revision', v_rec.revision, 'state', 'draft',
     'currency', v_cur, 'price_basis', v_basis, 'note', coalesce(v_note, ''), 'totals', v_calc -> 'totals',
     'lines', (select jsonb_agg(x -> 'line') from jsonb_array_elements(v_calc -> 'lines') x),
-    'issue_receipt', v_state, 'replayed', false);
+    'issue_receipt', v_state, 'replayed', false) || public.counter_tse_lifecycle_touch(p_workspace_id, v_rec.id);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_draft', v_digest, v_result);
 end;
 $function$

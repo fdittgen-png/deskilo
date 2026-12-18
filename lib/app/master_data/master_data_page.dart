@@ -246,11 +246,10 @@ class _Card extends ConsumerWidget {
           ),
           if (failed)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                KitMetrics.cardPadding,
-                0,
-                KitMetrics.cardPadding,
-                KitMetrics.cardPadding,
+              padding: const EdgeInsets.only(
+                left: KitMetrics.cardPadding,
+                right: KitMetrics.cardPadding,
+                bottom: KitMetrics.cardPadding,
               ),
               child: ReadFailureBanner(
                 error: failure,

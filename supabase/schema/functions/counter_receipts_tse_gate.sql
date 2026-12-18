@@ -33,6 +33,13 @@ begin
     perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_unsigned', 'operation', 'sign_fiscal', 'country', v_country),
       'a German sale is final once the TSE signed it, or with its outage recorded');
   end if;
+  -- a signature is not the whole lifecycle: no other transaction of this sale may still be open
+  if exists (select 1 from public.counter_tse_transactions t
+              where t.workspace_id = new.workspace_id and t.receipt_id = new.id and t.id <> v_tx.id
+                and t.state in ('requested', 'unknown') and t.close_reason is null) then
+    perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_open', 'operation', 'sign_fiscal', 'country', v_country),
+      'another TSE transaction of this sale is still open');
+  end if;
   -- a failure is the outage procedure until its cutoff: the receipt carries the failure and when the outage started
   if v_tx.state = 'failed' then
     select * into v_outage from public.counter_tse_outages o where o.workspace_id = new.workspace_id and o.id = v_tx.outage_id;

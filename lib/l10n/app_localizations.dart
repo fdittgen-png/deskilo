@@ -4609,6 +4609,12 @@ abstract class AppLocalizations {
   /// **'Bank statement'**
   String get bankFileTypeLabel;
 
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 20022 account report (camt.052)'**
+  String get bankFormatCamt052;
+
   /// #2380 Format: ISO 20022 end-of-day statement.
   ///
   /// In en, this message translates to:
@@ -4620,6 +4626,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ISO 20022 notification (camt.054)'**
   String get bankFormatCamt054;
+
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'French bank statement (CFONB 120)'**
+  String get bankFormatCfonb120;
 
   /// #2380 Format: Belgian CODA.
   ///
@@ -4644,6 +4656,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OFX / QFX'**
   String get bankFormatOfx;
+
+  /// #5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Quicken (QIF)'**
+  String get bankFormatQif;
 
   /// #2380 Format dialog and CSV sheet: read the file.
   ///
@@ -4704,6 +4722,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duplicate'**
   String get bankLineDuplicate;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment'**
+  String get bankLineKindCard;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash withdrawal'**
+  String get bankLineKindCashWithdrawal;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get bankLineKindCheque;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct debit'**
+  String get bankLineKindDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankLineKindFee;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant transfer'**
+  String get bankLineKindInstantTransfer;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned direct debit'**
+  String get bankLineKindReturnedDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get bankLineKindTransfer;
 
   /// #2380 Movement status: matched to an invoice.
   ///
@@ -4794,6 +4860,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5067 Bank import preview: the bank account the file lands on, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get bankPreviewAccount;
+
+  /// #5067 Bank import preview: a choice in the account list: add the file's account as a new bank account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {account} as a new account'**
+  String bankPreviewAccountAddNew(String account);
+
+  /// #5067 Bank import preview: the new account could not be added or the file's account recorded on the chosen one.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account could not be saved. Nothing was imported.'**
+  String get bankPreviewAccountFailed;
+
+  /// #5067 Bank import preview: no account of the business is known by the file's account name or IBAN.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank account of this business is known as {account}. Add it, or choose the account this file is of.'**
+  String bankPreviewAccountUnknown(String account);
+
+  /// #5067 Bank import preview: a movement an earlier statement already holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Already imported'**
+  String get bankPreviewAlreadyImported;
+
+  /// #5067 Bank import preview: the balance after the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get bankPreviewClosing;
+
+  /// #5067 Bank import preview: the file's detected format, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get bankPreviewFormat;
+
+  /// #5067 Bank import preview: the import button with the number of movements it adds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}'**
+  String bankPreviewImport(int count);
+
+  /// #5067 Bank import preview: a movement nothing is proposed for.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing proposed'**
+  String get bankPreviewNoProposal;
+
+  /// #5067 Bank import preview: a balance the file does not state.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the file'**
+  String get bankPreviewNotStated;
+
+  /// #5067 Bank import preview: the balance before the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get bankPreviewOpening;
+
+  /// #5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, worked out from the closing balance'**
+  String bankPreviewOpeningDerived(String amount);
+
+  /// #5067 Bank import preview: the first and last day of the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get bankPreviewPeriod;
+
+  /// #5067 Bank import preview: the period: first – last day.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String bankPreviewPeriodValue(String from, String to);
+
+  /// #5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: invoice {number}, {member}'**
+  String bankPreviewProposed(String number, String member);
+
+  /// #5067 Bank import preview: the import preview's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a bank statement'**
+  String get bankPreviewTitle;
 
   /// #2380 partial bank reconciliation report: bankReconAccount.
   ///
@@ -44763,17 +44925,23 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
-  /// The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day
+  /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
-  String get navLevelOperations;
+  /// **'Book a class'**
+  String get navBookClass;
 
-  /// The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
+  /// The second-level fold inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
   ///
   /// In en, this message translates to:
   /// **'Setup'**
   String get navLevelSetup;
+
+  /// #4836 the label over the last part of the business menu (drawer, sidebar): the task wizard, the document library, privacy and the settings, which belong to the space rather than to a module; not a control
+  ///
+  /// In en, this message translates to:
+  /// **'This space'**
+  String get navPartThisSpace;
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///
@@ -55194,6 +55362,12 @@ abstract class AppLocalizations {
   /// **'This invoice is not one of this business. Nothing was taken.'**
   String get refusalCounterInvoiceOther;
 
+  /// #4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)
+  ///
+  /// In en, this message translates to:
+  /// **'This is kept as it was recorded and cannot be changed now.'**
+  String get refusalCounterKept;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -63177,6 +63351,12 @@ abstract class AppLocalizations {
   /// **'What you declare about the fiscal rules for a sale at the counter: none means no fiscal cash-register obligation applies to your business (your own declaration, recorded on each receipt); register required means one does. A receipt is issued only where your country\'s operation is supported under the case you declare.'**
   String get settingHintCounterFiscalObligation;
 
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.'**
+  String get settingHintCounterFiscalYearStartMonth;
+
   /// #4448 a till layout setting
   ///
   /// In en, this message translates to:
@@ -64136,6 +64316,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal rules for counter sales'**
   String get settingLabelCounterFiscalObligation;
+
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'Month the fiscal year starts in'**
+  String get settingLabelCounterFiscalYearStartMonth;
 
   /// #4448 a till layout setting
   ///
@@ -80639,11 +80825,65 @@ abstract class AppLocalizations {
   /// **'Closed periods'**
   String get tillJournalClosesTitle;
 
+  /// #4929 a month that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{A till session of this month is still open or not yet in a day close. Close it and its day first.} other{{sessions} till sessions of this month are still open or not yet in a day close. Close them and their days first.}}'**
+  String tillJournalDayOpen(int sessions);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not fiscal evidence: {reason}'**
+  String tillJournalEvidenceFails(String reason);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.'**
+  String get tillJournalEvidenceHolds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'a signature does not hold with the keys the business lists.'**
+  String get tillJournalEvidenceKeys;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the entries or the totals are not the period the signed close states.'**
+  String get tillJournalEvidenceMismatch;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the close does not state the bounds of its period (a close made before they were stated).'**
+  String get tillJournalEvidenceNoBounds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the archive itself does not hold together.'**
+  String get tillJournalEvidenceStructure;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'an entry or the close still waits for its signature.'**
+  String get tillJournalEvidenceUnsigned;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
   /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
   String get tillJournalKept;
+
+  /// #4929 a fiscal year that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{One month of this fiscal year is not closed yet. Close each month first.} other{{months} months of this fiscal year are not closed yet. Close each month first.}}'**
+  String tillJournalMonthsOpen(int months);
 
   /// #4371 the till journal screen
   ///
@@ -80692,6 +80932,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waits for its signature'**
   String get tillJournalWaitsSignature;
+
+  /// #4929 a fiscal year that overlaps one already closed
+  ///
+  /// In en, this message translates to:
+  /// **'This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.'**
+  String get tillJournalYearOverlap;
 
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///

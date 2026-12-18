@@ -163,11 +163,16 @@ class _PlatformHttp extends io.HttpOverrides {}
 /// memory), whatever an earlier file of the bundle installed.
 final SharedPreferencesStorePlatform _prefsAtStart = SharedPreferencesStorePlatform.instance;
 
+/// Whether a push shows in the router's location, as the bundle started: the app's router turns it on for the whole
+/// process (#3065), so a file that builds it leaves every later router reporting the pushed route.
+final bool _urlReflectsAtStart = GoRouter.optionURLReflectsImperativeAPIs;
+
 /// [file]'s tests, declared as alone: under the platform's own HTTP, and after it the process state a file may change
 /// (the view, the stored preferences, the workspace clock and hours) put back as a file starts with it, so the next
 /// file of the bundle starts as it would alone. What a file left changed is named as that file's.
 void _alone(String file, void Function() declare) {
   _prefsAtStart; // read before any file can install a mock
+  _urlReflectsAtStart; // and before any file builds the app's router
   io.HttpOverrides.runWithHttpOverrides(declare, _PlatformHttp());
   tearDownAll(() => _putBack(file));
 }
@@ -177,8 +182,10 @@ void _putBack(String file) {
     if (WorkspaceTime.installedName != null) 'the workspace time zone (${WorkspaceTime.installedName})',
     if (WorkHours.current != WorkHours.defaults) 'the work hours',
     if (!identical(SharedPreferencesStorePlatform.instance, _prefsAtStart)) 'the stored preferences',
+    if (GoRouter.optionURLReflectsImperativeAPIs != _urlReflectsAtStart) 'the router option that shows a push in the location',
     if (BindingBase.debugBindingType() != null) ..._viewLeft(),
   ];
+  GoRouter.optionURLReflectsImperativeAPIs = _urlReflectsAtStart;
   WorkspaceTime.reset();
   WorkHours.reset();
   SharedPreferencesStorePlatform.instance = _prefsAtStart;
@@ -221,6 +228,7 @@ String bundleSource(String bundlePath, List<String> files, {String? config}) {
     ..writeln("import 'package:deskilo/core/time/workspace_time.dart';")
     ..writeln("import 'package:flutter/foundation.dart' show BindingBase;")
     ..writeln("import 'package:flutter_test/flutter_test.dart';")
+    ..writeln("import 'package:go_router/go_router.dart' show GoRouter;")
     ..writeln("import 'package:shared_preferences/shared_preferences.dart';")
     ..writeln(
       "import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';",

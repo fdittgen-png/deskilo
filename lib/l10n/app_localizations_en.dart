@@ -2832,10 +2832,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankFileTypeLabel => 'Bank statement';
 
   @override
+  String get bankFormatCamt052 => 'ISO 20022 account report (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'ISO 20022 statement (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'ISO 20022 notification (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'French bank statement (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Belgium)';
@@ -2848,6 +2854,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Read';
@@ -2895,6 +2904,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineDuplicate => 'Duplicate';
+
+  @override
+  String get bankLineKindCard => 'Card payment';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Cash withdrawal';
+
+  @override
+  String get bankLineKindCheque => 'Cheque';
+
+  @override
+  String get bankLineKindDirectDebit => 'Direct debit';
+
+  @override
+  String get bankLineKindFee => 'Bank fee';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Instant transfer';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Returned direct debit';
+
+  @override
+  String get bankLineKindTransfer => 'Transfer';
 
   @override
   String bankLineMatched(String number) {
@@ -2949,6 +2982,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankPreviewAccount => 'Bank account';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Add $account as a new account';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'The bank account could not be saved. Nothing was imported.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'No bank account of this business is known as $account. Add it, or choose the account this file is of.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Already imported';
+
+  @override
+  String get bankPreviewClosing => 'Closing balance';
+
+  @override
+  String get bankPreviewFormat => 'Format';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count movements',
+      one: 'Import 1 movement',
+      zero: 'Import (nothing new)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Nothing proposed';
+
+  @override
+  String get bankPreviewNotStated => 'Not in the file';
+
+  @override
+  String get bankPreviewOpening => 'Opening balance';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, worked out from the closing balance';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Period';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposed: invoice $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Import a bank statement';
 
   @override
   String get bankReconAccount => 'Account';
@@ -28187,10 +28288,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
-  String get navLevelOperations => 'Operations';
+  String get navBookClass => 'Book a class';
 
   @override
   String get navLevelSetup => 'Setup';
+
+  @override
+  String get navPartThisSpace => 'This space';
 
   @override
   String get navPurchasesGroup => 'Purchases & suppliers';
@@ -34669,6 +34773,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This invoice is not one of this business. Nothing was taken.';
 
   @override
+  String get refusalCounterKept =>
+      'This is kept as it was recorded and cannot be changed now.';
+
+  @override
   String get refusalCounterNotOpen =>
       'This receipt is no longer an open draft, or a receipt was already issued for the same sale.';
 
@@ -39825,6 +39933,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you declare about the fiscal rules for a sale at the counter: none means no fiscal cash-register obligation applies to your business (your own declaration, recorded on each receipt); register required means one does. A receipt is issued only where your country\'s operation is supported under the case you declare.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'A cashier may reorder a till\'s keys on their own device without changing the published layout.';
 
@@ -40434,6 +40546,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Fiscal rules for counter sales';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Month the fiscal year starts in';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -50546,8 +50662,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillJournalClosesTitle => 'Closed periods';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions till sessions of this month are still open or not yet in a day close. Close them and their days first.',
+      one: 'A till session of this month is still open or not yet in a day close. Close it and its day first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Not fiscal evidence: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'a signature does not hold with the keys the business lists.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'the entries or the totals are not the period the signed close states.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'the close does not state the bounds of its period (a close made before they were stated).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'the archive itself does not hold together.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'an entry or the close still waits for its signature.';
+
+  @override
   String get tillJournalKept =>
       'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months months of this fiscal year are not closed yet. Close each month first.',
+      one: 'One month of this fiscal year is not closed yet. Close each month first.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'No month or year is closed yet.';
@@ -50583,6 +50752,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Waits for its signature';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.';
 
   @override
   String tillKeyInStock(String quantity) {

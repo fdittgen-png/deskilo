@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../domain/bi_report_definition.dart';
 
@@ -126,18 +127,14 @@ class BiReportAddMenu extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
+  Widget build(BuildContext context) => ChoiceMenuButton<String>(
     key: ValueKey('$keyPrefix-menu'),
     enabled: enabled && modules.isNotEmpty,
     tooltip: label,
     onSelected: onSelected,
-    itemBuilder: (_) => [
+    choices: () => [
       for (final id in modules)
-        PopupMenuItem(
-          key: ValueKey('$keyPrefix-$id'),
-          value: id,
-          child: Text(title(id)),
-        ),
+        MenuChoice(key: ValueKey('$keyPrefix-$id'), value: id, label: title(id)),
     ],
     child: ReadOnlyChip(avatar: Icon(icon), label: label),
   );

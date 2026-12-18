@@ -2858,10 +2858,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankFileTypeLabel => 'Extracto bancario';
 
   @override
+  String get bankFormatCamt052 => 'Informe de cuenta ISO 20022 (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'Extracto ISO 20022 (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'Aviso ISO 20022 (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Extracto bancario francés (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Bélgica)';
@@ -2874,6 +2880,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Leer';
@@ -2921,6 +2930,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankLineDuplicate => 'Duplicado';
+
+  @override
+  String get bankLineKindCard => 'Pago con tarjeta';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Retirada de efectivo';
+
+  @override
+  String get bankLineKindCheque => 'Cheque bancario';
+
+  @override
+  String get bankLineKindDirectDebit => 'Adeudo directo';
+
+  @override
+  String get bankLineKindFee => 'Comisión bancaria';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Transferencia inmediata';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Adeudo devuelto';
+
+  @override
+  String get bankLineKindTransfer => 'Transferencia';
 
   @override
   String bankLineMatched(String number) {
@@ -2977,6 +3010,74 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'El pago registrado como realizado';
+
+  @override
+  String get bankPreviewAccount => 'Cuenta bancaria';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Añadir $account como cuenta nueva';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'No se pudo guardar la cuenta bancaria. No se importó nada.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'Ninguna cuenta bancaria de este negocio se conoce como $account. Añádala o elija la cuenta de la que es este archivo.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Ya importado';
+
+  @override
+  String get bankPreviewClosing => 'Saldo final';
+
+  @override
+  String get bankPreviewFormat => 'Formato';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $count movimientos',
+      one: 'Importar 1 movimiento',
+      zero: 'Importar (nada nuevo)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Ninguna propuesta';
+
+  @override
+  String get bankPreviewNotStated => 'No figura en el archivo';
+
+  @override
+  String get bankPreviewOpening => 'Saldo inicial';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, calculado a partir del saldo final';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Periodo';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Propuesta: factura $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Importar un extracto bancario';
 
   @override
   String get bankReconAccount => 'Cuenta';
@@ -28388,10 +28489,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myVisitsTitle => 'Mis visitas';
 
   @override
-  String get navLevelOperations => 'Operaciones';
+  String get navBookClass => 'Reservar una clase';
 
   @override
   String get navLevelSetup => 'Configuración';
+
+  @override
+  String get navPartThisSpace => 'Este espacio';
 
   @override
   String get navPurchasesGroup => 'Compras y proveedores';
@@ -34925,6 +35029,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta factura no es de esta empresa. No se ha cobrado nada.';
 
   @override
+  String get refusalCounterKept =>
+      'Esto queda tal como se registró y ahora no se puede cambiar.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.';
 
@@ -40116,6 +40224,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que declara sobre las normas fiscales de una venta en mostrador: ninguna significa que no se aplica ninguna obligación fiscal de caja a su negocio (su propia declaración, anotada en cada ticket); caja obligatoria significa que sí se aplica. Solo se emite un ticket donde la operación de su país está soportada en el caso que declara.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'El diario de caja cierra un ejercicio de doce meses desde el primer día de este mes (1 = enero), nombrado por el año en que empieza. Un cambio se aplica desde el próximo ejercicio aún no cerrado: un ejercicio que se solape con uno ya cerrado se rechaza.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Un cajero puede reordenar las teclas de una caja en su propio dispositivo sin cambiar el diseño publicado.';
 
@@ -40737,6 +40849,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Normas fiscales de las ventas en mostrador';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Mes en que empieza el ejercicio';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -50953,8 +51069,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillJournalClosesTitle => 'Periodos cerrados';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions sesiones de caja de este mes siguen abiertas o aún no están en un cierre diario. Ciérrelas a ellas y sus días primero.',
+      one: 'Una sesión de caja de este mes sigue abierta o aún no está en un cierre diario. Ciérrela a ella y su día primero.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'No es una prueba fiscal: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Prueba fiscal: completa. El cierre está firmado y declara exactamente este periodo, sus asientos y sus totales, y cada asiento está firmado con una clave que la empresa publica.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'una firma no se sostiene con las claves que publica la empresa.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'los asientos o los totales no son el periodo que declara el cierre firmado.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'el cierre no declara los límites de su periodo (un cierre anterior a que se declararan).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'el propio archivo no se sostiene.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'un asiento o el cierre aún espera su firma.';
+
+  @override
   String get tillJournalKept =>
       'El diario de caja se conserva tal como se escribió: nada en él se cambia ni se borra.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months meses de este ejercicio aún no están cerrados. Cierre primero cada mes.',
+      one: 'Un mes de este ejercicio aún no está cerrado. Cierre primero cada mes.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'Aún no hay ningún mes ni año cerrado.';
@@ -50990,6 +51159,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Espera su firma';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Este ejercicio se solaparía con uno ya cerrado. Un nuevo inicio del ejercicio se aplica desde el próximo ejercicio aún no cerrado.';
 
   @override
   String tillKeyInStock(String quantity) {

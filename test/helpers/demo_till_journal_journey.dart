@@ -59,8 +59,10 @@ Future<bool> tillJournalJourney() =>
           again.entryId == close.entryId &&
           check.verified &&
           check.signed &&
+          check.evidence.holds &&
           check.entries.length == 7 &&
           check.period == lastMonth &&
           !tampered.verified &&
+          !tampered.evidence.holds &&
           DemoTillJournal.publicKey.isNotEmpty;
     });

@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -25,10 +27,11 @@ import '../../providers/bank_statement_providers.dart';
 import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_csv_mapping_sheet.dart';
+import 'bank_import_preview_flow.dart';
 
 /// The file name endings the bank formats are delivered with.
 const List<String> _bankFileExtensions = [
-  'xml', 'camt', 'sta', 'mt940', 'txt', 'cod', 'coda', 'ofx', 'qfx', 'csv',
+  'xml', 'camt', 'sta', 'mt940', 'txt', 'cod', 'coda', 'ofx', 'qfx', 'csv', 'cfonb', 'dat', 'qif',
 ];
 
 /// Picks, reads and imports one bank file into [workspaceId]; a
@@ -64,11 +67,37 @@ class BankImportFlow {
     }
     final bytes = await file.readAsBytes();
     if (!context.mounted) return;
-    final format = await showAppDialog<BankFileFormat>(
-      context: context,
-      builder: (_) => _BankFormatDialog(detected: detectBankFormat(bytes)),
-    );
+    // #5067 -- a recognised file goes straight to its preview; a spreadsheet or an unknown one asks its format
+    final detected = detectBankFormat(bytes);
+    final format = detected ??
+        await showAppDialog<BankFileFormat>(
+          context: context,
+          builder: (_) => const _BankFormatDialog(detected: null),
+        );
     if (format == null || !context.mounted) return;
+    if (format != BankFileFormat.csv && format != BankFileFormat.qif) {
+      await BankImportPreviewFlow(_ref, workspaceId: workspaceId).run(context, bytes: bytes, fileName: file.name, format: format);
+      return;
+    }
+    if (format == BankFileFormat.qif) {
+      // #5067 -- a QIF names no account: it is of the one the person picks, in its currency, its dates read in the
+      // person's order unless the file says which
+      final qifAccount = await _pickAccount(context);
+      if (qifAccount == null || !context.mounted) return;
+      final pattern = appFormatOf(context).dates(DateShape.numeric).pattern ?? '';
+      await BankImportPreviewFlow(_ref, workspaceId: workspaceId).run(
+        context,
+        bytes: bytes,
+        fileName: file.name,
+        format: format,
+        qif: (
+          account: qifAccount.iban.isNotEmpty ? qifAccount.iban : qifAccount.name,
+          currency: qifAccount.currency,
+          dayFirst: !pattern.startsWith('M'),
+        ),
+      );
+      return;
+    }
     // #4496 -- every statement is imported into one of the business's bank accounts
     final account = await _pickAccount(context);
     if (account == null || !context.mounted) return;
@@ -91,7 +120,7 @@ class BankImportFlow {
             fileName: file.name,
             format: format,
             settings: settings,
-            into: (bankAccountId: account.id, csv: csv),
+            into: (bankAccountId: account.id, csv: csv, qif: null),
           ),
     );
     if (!ok || !context.mounted) return;
