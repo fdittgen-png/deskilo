@@ -49,6 +49,12 @@ Future<void> _type(WidgetTester tester, String text) async {
   await tester.pump();
 }
 
+/// A tap, and the page settled after it.
+Future<void> _tapped(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('unchanged, the page leaves without a question', (tester) async {
     await _open(tester);
@@ -63,19 +69,16 @@ void main() {
     await _type(tester, 'Our new words');
     await _back(tester);
     expect(find.byKey(_dialog), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
-    await tester.pumpAndSettle();
+    await _tapped(tester, find.byKey(const ValueKey('unsaved-changes-keep')));
     expect(find.text('Our new words'), findsOneWidget);
     await _back(tester);
-    await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
-    await tester.pumpAndSettle();
+    await _tapped(tester, find.byKey(const ValueKey('unsaved-changes-discard')));
     expect(find.byKey(_save), findsNothing);
   });
 
   testWidgets('the published switch alone is an edit too', (tester) async {
     await _open(tester);
-    await tester.tap(find.byKey(const ValueKey('public-page-editor-portal-published')));
-    await tester.pumpAndSettle();
+    await _tapped(tester, find.byKey(const ValueKey('public-page-editor-portal-published')));
     await _back(tester);
     expect(find.byKey(_dialog), findsOneWidget);
   });
@@ -84,10 +87,9 @@ void main() {
     await _open(tester);
     await _type(tester, 'Our new words');
     GoRouter.of(tester.element(find.byKey(_save))).go('/settings');
-    await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
     expect(find.byKey(_dialog), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
-    await tester.pumpAndSettle();
+    await _tapped(tester, find.byKey(const ValueKey('unsaved-changes-keep')));
     expect(find.text('Our new words'), findsOneWidget);
   });
 
@@ -95,8 +97,7 @@ void main() {
     final directory = await _open(tester);
     await _type(tester, 'Our new words');
     await tester.ensureVisible(find.byKey(_save));
-    await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _tapped(tester, find.byKey(_save));
     expect((directory.pages['ws-1']!['document'] as Map)['description'], 'Our new words');
     // The routed preview of the saved page, then back on the editor.
     await tester.pageBack();

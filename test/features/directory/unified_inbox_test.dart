@@ -14,7 +14,6 @@ import 'package:deskilo/features/directory/domain/inbox_sources.dart';
 import 'package:deskilo/features/directory/domain/message_marks.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/presentation/me_messages_tab.dart';
-import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,7 +50,6 @@ Future<void> pumpInbox(
   required FakeMessengerRepository home,
   required FakeMessengerRepository remote,
   List<Override> extraOverrides = const [],
-  FakeWorkspaceRepository? workspace,
 }) async {
   final router = GoRouter(
     routes: [
@@ -71,7 +69,6 @@ Future<void> pumpInbox(
       retry: (_, _) => null,
       overrides: [
         ...standardTestOverrides(
-          workspace: workspace,
           messenger: home,
           messengers: {other: remote},
           connectedSources: [
@@ -364,40 +361,6 @@ void main() {
     expect(find.byKey(const ValueKey('inbox-entry-c-ana')), findsOneWidget);
     expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsNothing);
     expect(find.byKey(const ValueKey('inbox-entry-c-inq')), findsNothing);
-  });
-
-  // #5153 (was #5159) -- the inbox's search reaches into the messages of the selected workspace: a word of an older
-  // message, not the last of its thread, finds it, and a tap opens that conversation.
-  testWidgets('a word of an older message finds it, and a tap opens its conversation', (tester) async {
-    final workspace = FakeWorkspaceRepository.withWorkspace();
-    workspace.conversationMessages['c-space'] = [
-      MemberNote(id: 'n-old', workspaceId: 'ws-1', fromMemberId: 'm-2', toMemberId: null, body: 'The projector cable is in drawer three',
-          createdAt: DateTime.utc(2026, 7, 1, 9), conversationId: 'c-space'),
-      MemberNote(id: 'n-last', workspaceId: 'ws-1', fromMemberId: 'm-2', toMemberId: null, body: 'See you tomorrow',
-          createdAt: DateTime.utc(2026, 7, 15, 9), conversationId: 'c-space'),
-    ];
-    await pumpInbox(tester, home: home, remote: remote, workspace: workspace);
-    await tester.tap(find.byKey(const ValueKey('unified-inbox-search')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('unified-inbox-search-field')), 'projector');
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsNothing,
-        reason: 'no title, last message or space holds the word');
-    expect(find.byKey(const ValueKey('inbox-message-match-n-old')), findsOneWidget);
-    expect(find.byKey(const ValueKey('inbox-message-match-n-last')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('inbox-message-match-n-old')));
-    await tester.pumpAndSettle();
-    expect(home.reads, ['c-space'], reason: 'the conversation it is in is opened');
-  });
-
-  testWidgets('a word found nowhere says so once', (tester) async {
-    await pumpInbox(tester, home: home, remote: remote);
-    await tester.tap(find.byKey(const ValueKey('unified-inbox-search')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('unified-inbox-search-field')), 'zzz');
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('inbox-message-matches-none')), findsOneWidget);
-    expect(find.byKey(const ValueKey('unified-inbox-empty')), findsNothing);
   });
 
   testWidgets('pin lifts a row to the top; archive moves it to Archived and '

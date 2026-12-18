@@ -141,7 +141,11 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       },
     );
     if (!mounted) return;
-    setState(() => _busy = false);
+    // #5148 -- booked: nothing is left to lose, so the leave question is down before the wizard closes.
+    setState(() {
+      _busy = false;
+      _booked = ok && !notBooked;
+    });
     // `RepartitionNotBooked` is a refusal, not a crash: the rule could
     // not be saved and NOTHING was distributed, so the sheet stays open
     // on the same amounts and Book can simply be pressed again.
@@ -152,8 +156,6 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       return;
     }
     if (ok) {
-      // #5148 -- booked: nothing is left to lose, so the leave question is down before the wizard closes.
-      setState(() => _booked = true);
       ref.invalidate(repartitionRuleProvider);
       AppSnack.success(context, l10n.repartitionBooked);
       WidgetsBinding.instance.addPostFrameCallback((_) {

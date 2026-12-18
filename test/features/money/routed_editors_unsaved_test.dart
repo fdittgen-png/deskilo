@@ -56,6 +56,12 @@ Future<void> _type(WidgetTester tester, Key field, String text) async {
   await tester.pump();
 }
 
+/// A tap, and the page settled after it.
+Future<void> _tapped(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   group('the e-invoice platform', () {
     const endpoint = ValueKey('einvoice-endpoint');
@@ -72,12 +78,10 @@ void main() {
       await _type(tester, endpoint, 'https://pa.example.com/upload');
       await _back(tester, endpoint);
       expect(find.byKey(_dialog), findsOneWidget);
-      await tester.tap(find.byKey(_keep));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_keep));
       expect(find.text('https://pa.example.com/upload'), findsOneWidget);
       await _back(tester, endpoint);
-      await tester.tap(find.byKey(_discard));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_discard));
       expect(find.byKey(endpoint), findsNothing);
     });
 
@@ -86,8 +90,7 @@ void main() {
       await _type(tester, endpoint, 'https://pa.example.com/upload');
       await _type(tester, const ValueKey('einvoice-token'), 'Bearer s3cret');
       await tester.ensureVisible(find.byKey(const ValueKey('einvoice-save')));
-      await tester.tap(find.byKey(const ValueKey('einvoice-save')));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(const ValueKey('einvoice-save')));
       expect(money.einvoiceConfig['endpoint'], 'https://pa.example.com/upload');
       await _back(tester, endpoint);
       expect(find.byKey(_dialog), findsNothing);
@@ -110,14 +113,12 @@ void main() {
       await _type(tester, field, 'sk_test_123');
       await _back(tester, field);
       expect(find.byKey(_dialog), findsOneWidget);
-      await tester.tap(find.byKey(_keep));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_keep));
       expect(find.byKey(field), findsOneWidget);
       expect(tester.widget<TextField>(find.descendant(of: find.byKey(field), matching: find.byType(TextField))).controller!.text,
           'sk_test_123');
       await _back(tester, field);
-      await tester.tap(find.byKey(_discard));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_discard));
       expect(find.byKey(field), findsNothing);
     });
 
@@ -125,8 +126,7 @@ void main() {
       await _open(tester, '/payment-config');
       await _type(tester, field, 'sk_test_123');
       await tester.ensureVisible(find.byKey(const ValueKey('pay-save-stripe')));
-      await tester.tap(find.byKey(const ValueKey('pay-save-stripe')));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(const ValueKey('pay-save-stripe')));
       await _back(tester, field);
       expect(find.byKey(_dialog), findsNothing);
       expect(find.byKey(field), findsNothing);
@@ -148,12 +148,10 @@ void main() {
       await _type(tester, title, 'Internet');
       await _back(tester, title);
       expect(find.byKey(_dialog), findsOneWidget);
-      await tester.tap(find.byKey(_keep));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_keep));
       expect(find.text('Internet'), findsOneWidget);
       await _back(tester, title);
-      await tester.tap(find.byKey(_discard));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_discard));
       expect(find.byKey(title), findsNothing);
     });
 
@@ -163,8 +161,7 @@ void main() {
       GoRouter.of(tester.element(find.byKey(title))).go('/money');
       await tester.pumpAndSettle();
       expect(find.byKey(_dialog), findsOneWidget);
-      await tester.tap(find.byKey(_keep));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.byKey(_keep));
       expect(find.text('Internet'), findsOneWidget);
     });
 
@@ -173,12 +170,9 @@ void main() {
       await _type(tester, title, 'Internet');
       await _type(tester, const ValueKey('wizard-amount'), '100');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('wizard-book')));
-      await tester.pumpAndSettle();
+      await _tapped(tester, find.text('Next'));
+      await _tapped(tester, find.text('Next'));
+      await _tapped(tester, find.byKey(const ValueKey('wizard-book')));
       expect(money.repartitions, hasLength(1));
       expect(find.byKey(_dialog), findsNothing);
       expect(find.byKey(title), findsNothing);

@@ -497,7 +497,6 @@ class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRe
       });
 
   @override
-  // #5153 -- the same request twice is one message.
   Future<void> sendSpaceMessage(String conversation, String body, {String? requestId}) =>
       sendConversationOnce((name, params) => _rpc<void>(name, params),
           conversationId: conversation, body: body, requestId: requestId);

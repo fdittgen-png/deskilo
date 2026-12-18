@@ -331,6 +331,31 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
     }
   }
 
+  /// Who hosts the public page: an association, a company or a person.
+  Widget _hostField(AppLocalizations l) => DropdownButtonFormField<String>(
+      isExpanded: true,
+      key: ValueKey('public-page-host-$_host'),
+      initialValue: _host,
+      items: [
+        for (final type in PublicHostType.values)
+          DropdownMenuItem(
+            value: type.wire,
+            child: Text(switch (type) {
+              PublicHostType.association => l.portalAssociation,
+              PublicHostType.company => l.portalCompany,
+              PublicHostType.person => l.portalPerson,
+            }),
+          ),
+      ],
+      onChanged: _busy
+          ? null
+          : (v) {
+              if (v == null || v == _host) return;
+              _override(publicHostField);
+              setState(() => _host = v);
+            },
+    );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -384,29 +409,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
                       : (v) => setState(() => _published = v),
                   title: Text(l.portalPublished),
                 ),
-                DropdownButtonFormField<String>(
-                  isExpanded: true,
-                  key: ValueKey('public-page-host-$_host'),
-                  initialValue: _host,
-                  items: [
-                    for (final type in PublicHostType.values)
-                      DropdownMenuItem(
-                        value: type.wire,
-                        child: Text(switch (type) {
-                          PublicHostType.association => l.portalAssociation,
-                          PublicHostType.company => l.portalCompany,
-                          PublicHostType.person => l.portalPerson,
-                        }),
-                      ),
-                  ],
-                  onChanged: _busy
-                      ? null
-                      : (v) {
-                          if (v == null || v == _host) return;
-                          _override(publicHostField);
-                          setState(() => _host = v);
-                        },
-                ),
+                _hostField(l),
                 _inheritance(publicHostField, l),
                 for (final field in _fields)
                   _textField(field, labels[field]!),

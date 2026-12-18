@@ -182,7 +182,7 @@ void main() {
     ]);
     final held = await resources.saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 8, place: (kind: 'office', id: 'of-1')));
     ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(sessionRoomsProvider('ws-1'));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await _tap(tester, _key('session-room-open-${held.id}'));
     expect(_key('read-failure'), findsOneWidget);
     expect(_key('session-room-places-retry'), findsOneWidget);

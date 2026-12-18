@@ -136,4 +136,12 @@ void main() {
     expect(ConversationPages.landed(full, [...full.skip(1), all[200]]), isTrue, reason: 'the page kept its length');
     expect(ConversationPages.landed(full, full), isFalse);
   });
+
+  test('the Demo writes a request once, as send_conversation_message_v2 does', () async {
+    final repository = FakeWorkspaceRepository.withWorkspace();
+    await repository.sendConversationMessage('conv-1', 'See you at nine', requestId: 'r-1');
+    await repository.sendConversationMessage('conv-1', 'See you at nine', requestId: 'r-1');
+    await repository.sendConversationMessage('conv-1', 'See you at nine', requestId: 'r-2');
+    expect(repository.sentMessages, hasLength(2), reason: 'the same id is one message, another id another');
+  });
 }

@@ -43,6 +43,17 @@ class _Workspace extends FakeWorkspaceRepository {
   _Workspace() : super.withWorkspace();
   bool failEarlier = false;
 
+  /// The sends that failed before reaching the server, while true.
+  bool failSend = false;
+  final List<String?> requestIds = [];
+
+  @override
+  Future<void> sendConversationMessage(String conversationId, String body, {String? requestId}) async {
+    requestIds.add(requestId);
+    if (failSend) throw StateError('answer lost');
+    return super.sendConversationMessage(conversationId, body, requestId: requestId);
+  }
+
   @override
   Future<List<MemberNote>> fetchConversationMessages(String conversationId,
       {int limit = 200, DateTime? before, String? beforeId}) async {
@@ -172,5 +183,32 @@ void main() {
     await tester.dragUntilVisible(find.text('message 1'), find.byKey(const ValueKey('conversation-thread')),
         const Offset(0, 600));
     expect(find.text('message 1'), findsOneWidget, reason: 'Try again read the earlier page');
+  });
+
+  // #5153 -- a send repeated after a lost answer carries the same request id; a sent message frees it.
+  testWidgets('a send that failed goes again with the same request id, the next message with its own', (tester) async {
+    final workspace = await _open(tester, 1)..failSend = true;
+    Future<void> send(String body) async {
+      await tester.enterText(find.byKey(const ValueKey('member-note-body')), body);
+      await tester.tap(find.byKey(const ValueKey('member-note-send')));
+      await tester.pumpAndSettle();
+    }
+
+    await send('See you at nine');
+    // The failure is said in a snack over the composer; it is put away before the second try.
+    for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+      m.removeCurrentSnackBar();
+    }
+    await tester.pumpAndSettle();
+    workspace.failSend = false;
+    await send('See you at nine');
+    await send('Bring the key');
+    expect(workspace.requestIds, hasLength(3), reason: 'three sends reached the repository');
+    final [first, again, next] = workspace.requestIds;
+    expect(first, isNotNull);
+    expect(again, first, reason: 'the same draft sent again is the same request');
+    expect(next, isNot(first), reason: 'a sent message is done: the next one is another request');
+    expect([for (final n in workspace.conversationMessages['conv-ana']!) n.body].where((b) => b == 'See you at nine'),
+        hasLength(1));
   });
 }
