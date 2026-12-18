@@ -5,9 +5,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
+import '../../../core/i18n/app_format.dart';
+import '../../../core/time/personal_day.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
+import '../domain/me_calendar_zone.dart';
 import 'kit/me_tokens.dart';
 
 /// How strongly a date is tinted by its business's colour.
@@ -75,3 +78,26 @@ List<MeCalendarItem> meCalendarShown(
         (group == null || meCalendarGroupOf(i.kind) == group))
       i,
 ];
+
+/// #5224 -- what a date of a business on another clock adds: its time there ("1:00 PM – 9:00 PM in New York"); null
+/// when that business keeps the person's clock.
+String? meCalendarSiteTimeText(AppLocalizations l10n, AppFormat format, MeCalendarItem item, Map<String, String> zones) {
+  final site = meSiteTime(item.at, item.until, zones[item.businessId]);
+  if (site == null) return null;
+  final until = site.until;
+  final times = until == null ? format.time(site.from) : '${format.time(site.from)} – ${format.time(until)}';
+  return l10n.meCalendarSiteTime(times, site.place);
+}
+
+/// #5224 -- a date read out whole: its day, its hours on the person's clock, what it is, its business, and its time
+/// on its business's clock when that differs.
+String meCalendarSpokenLabel(AppLocalizations l10n, AppFormat format, MeCalendarItem item, String? siteTime) {
+  final until = item.until;
+  return [
+    format.dates(DateShape.weekdayDate).format(deviceWall(item.at)),
+    if (until == null) format.time(item.at) else '${format.time(item.at)} – ${format.time(until)}',
+    meCalendarTitleOf(l10n, item),
+    if (item.business.isNotEmpty) item.business,
+    ?siteTime,
+  ].join(', ');
+}

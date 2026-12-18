@@ -22,6 +22,12 @@ class MeCommand {
     this.detail,
   });
 
+  /// #5236 -- a row that only says something (a date that does not exist): it cannot be picked, the bar stays open
+  /// and keeps what was typed.
+  const MeCommand.note({required this.id, required this.group, required this.icon, required this.label})
+      : run = null,
+        detail = null;
+
   /// Names its row: `me-command-<id>`.
   final String id;
 
@@ -31,8 +37,8 @@ class MeCommand {
   final String label;
   final String? detail;
 
-  /// Does it, once the bar has closed.
-  final VoidCallback run;
+  /// Does it, once the bar has closed; null for a note.
+  final VoidCallback? run;
 }
 
 abstract final class MeCommandBar {
@@ -47,7 +53,7 @@ abstract final class MeCommandBar {
       context: context,
       builder: (_) => _Bar(find: find, hint: hint, none: none),
     );
-    picked?.run();
+    picked?.run?.call();
   }
 }
 
@@ -85,7 +91,7 @@ class _BarState extends State<_Bar> {
 
   void _do([MeCommand? command]) {
     final picked = command ?? (_found.isEmpty ? null : _found[_chosen]);
-    if (picked != null) Navigator.of(context).pop(picked);
+    if (picked != null && picked.run != null) Navigator.of(context).pop(picked);
   }
 
   @override
@@ -187,7 +193,7 @@ class _BarState extends State<_Bar> {
               ),
             ),
           // recorder-key-exempt: the row's own tile carries `me-command-<id>`
-          _Row(command: c, chosen: i == _chosen, onTap: () => _do(c)),
+          _Row(command: c, chosen: i == _chosen, onTap: c.run == null ? null : () => _do(c)),
         ],
       ],
     );
@@ -203,7 +209,7 @@ class _Row extends StatelessWidget {
 
   final MeCommand command;
   final bool chosen;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
