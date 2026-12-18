@@ -1,0 +1,27 @@
+{
+  "debt": {
+    "lib/features/stock/presentation/handling_unit_sheets.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/item_group_assign_dialog.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/item_group_sheet.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/purchase_order_putaway.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/scanned_place_choice.dart::showAppSheet>inline": 1,
+    "lib/features/stock/presentation/stock_camera_scan.dart::showAppDialog>_CameraDialog": 1,
+    "lib/features/stock/presentation/stock_count_task_screen.dart::showAppDialog>inline": 1,
+    "lib/features/stock/presentation/stock_count_task_screen.dart::showScopedFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_count_task_screen.dart::showTask>StockBulkReadSheet": 1,
+    "lib/features/stock/presentation/stock_counts_screen.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_cycle_plan_sheet.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_home_sheet.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_item_add.dart::showAppDialog>inline": 1,
+    "lib/features/stock/presentation/stock_mapping_editor.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_move_sheets.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_place_editor.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_reorder_point_sheet.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_reversal_sheet.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_transfers_screen.dart::showAppFormSheet>inline": 1,
+    "lib/features/stock/presentation/stock_units_screen.dart::showAppSheet>_UnitSheet": 1,
+    "lib/features/stock/presentation/stock_variants_editor.dart::showAppFormSheet>inline": 2,
+    "lib/features/stock/presentation/stock_variants_editor.dart::showTask>_DimensionsSheet": 1
+  },
+  "excluded": {}
+}

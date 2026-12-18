@@ -1,0 +1,15 @@
+{
+  "debt": {
+    "lib/core/demo/presentation/demo_entry_sheet.dart::showAppSheet>inline": 1,
+    "lib/core/demo/presentation/demo_provider_page.dart::showAppSheet>inline": 1,
+    "lib/core/shortcuts/shortcut_scope.dart::showAppDialog>inline": 1,
+    "lib/core/ui/calendar/calendar_kind_chips.dart::showAppSheet>inline": 1,
+    "lib/core/ui/date_field.dart::showAppDatePicker>inline": 2,
+    "lib/core/ui/kit/choice_menu.dart::showChoiceMenu>inline": 1,
+    "lib/core/ui/kit/row_menu.dart::showMenu>inline": 1,
+    "lib/core/ui/lock_confirm.dart::showAppDialog>inline": 1,
+    "lib/core/ui/unsaved_changes_guard.dart::showAppDialog>inline": 1,
+    "lib/core/ui/wizard_navigation.dart::showAppDialog>inline": 1
+  },
+  "excluded": {}
+}
