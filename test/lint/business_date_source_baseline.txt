@@ -8,7 +8,6 @@ lib/features/money/domain/einvoice_mandates.dart: 1
 lib/features/money/domain/invoicing_wizard.dart: 3
 lib/features/money/presentation/customer_statement_period_print.dart: 2
 lib/features/money/presentation/invoicing/invoicing_home_screen.dart: 2
-lib/features/money/presentation/screens/guest_passes_screen.dart: 2
 lib/features/money/presentation/screens/money_payment_forms.dart: 5
 lib/features/money/presentation/screens/money_screen.dart: 2
 lib/features/money/presentation/screens/recorded_payments_screen.dart: 5

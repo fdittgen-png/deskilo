@@ -13330,6 +13330,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryPreparing": "Opening the demo…",
+  "@demoEntryPreparing": {
+    "description": "#5218 said while the demo is being opened, after the visitor chose to start it"
+  },
   "demoEntrySignIn": "Sign in",
   "@demoEntrySignIn": {
     "description": "#3235 demo visit: demoEntrySignIn"
@@ -22868,6 +22872,14 @@
   "@guestPassDays": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassDaysLess": "One day fewer",
+  "@guestPassDaysLess": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassDaysMore": "One day more",
+  "@guestPassDaysMore": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassEdit": "Edit the pass",
   "@guestPassEdit": {
     "description": "#3308 guest passes sold at the desk"
@@ -22902,6 +22914,10 @@
       }
     }
   },
+  "guestPassMethod": "Payment method",
+  "@guestPassMethod": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassName": "Name",
   "@guestPassName": {
     "description": "#3308 guest passes sold at the desk"
@@ -22917,6 +22933,14 @@
   "guestPassPaid": "Paid at the desk",
   "@guestPassPaid": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassPaymentOpen": "No payment is recorded: the invoice stays open.",
+  "@guestPassPaymentOpen": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassPaymentRecorded": "The payment is recorded with the sale.",
+  "@guestPassPaymentRecorded": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassPerDay": "{price} per day",
   "@guestPassPerDay": {
@@ -22944,6 +22968,10 @@
   "@guestPassPriceInvalid": {
     "description": "#3308 guest passes sold at the desk"
   },
+  "guestPassProblemBeforeToday": "The pass starts before today. Choose another first day.",
+  "@guestPassProblemBeforeToday": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
   "guestPassProblemDays": "A pass lasts 1 to 31 days.",
   "@guestPassProblemDays": {
     "description": "#3308 guest passes sold at the desk"
@@ -22951,6 +22979,15 @@
   "guestPassProblemEndBeforeStart": "The end is before the start.",
   "@guestPassProblemEndBeforeStart": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemHorizon": "Bookings are open until {last}: the pass must end by then.",
+  "@guestPassProblemHorizon": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
   },
   "guestPassProblemHourlyOneDay": "An hourly pass is for one day.",
   "@guestPassProblemHourlyOneDay": {
@@ -22963,6 +23000,14 @@
   "guestPassProblemNoSeat": "Choose a place.",
   "@guestPassProblemNoSeat": {
     "description": "#3308 guest passes sold at the desk"
+  },
+  "guestPassProblemOfferUnavailable": "This pass is no longer on sale. Choose another pass.",
+  "@guestPassProblemOfferUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
+  },
+  "guestPassProblemSeatUnavailable": "This place can no longer be booked. Choose another place.",
+  "@guestPassProblemSeatUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
   "guestPassRevokeCancelled": "{count, plural, =0{No booking cancelled} one{{count} booking cancelled} other{{count} bookings cancelled}}",
   "@guestPassRevokeCancelled": {
@@ -23060,6 +23105,30 @@
   "@guestPassState": {
     "description": "the records table's state column (#3829)"
   },
+  "guestPassSummary": "{days, plural, one{{days} day: {first}, {from}–{to} ({zone})} other{{days} days: {first} to {last}, {from}–{to} each day ({zone})}}",
+  "@guestPassSummary": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "guestPassTo": "To",
   "@guestPassTo": {
     "description": "#3308 guest passes sold at the desk"
@@ -23075,6 +23144,15 @@
         "type": "String"
       },
       "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPassUnavailable": "{name} (unavailable)",
+  "@guestPassUnavailable": {
+    "description": "#5237 guest pass sale: days of the pass, its payment and its summary",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
