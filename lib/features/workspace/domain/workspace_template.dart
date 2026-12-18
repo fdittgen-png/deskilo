@@ -85,8 +85,6 @@ class WorkspaceTemplate implements SystemStamped {
   /// More than a floor plan: hours, prices, rules or features travel too.
   bool get carriesConfiguration => entities.any((e) => e != 'floor_plan');
 
-  bool get isBuiltin => visibility == TemplateVisibility.builtin;
-
   /// Owned by [workspaceId]'s owners — the rows they may edit and share.
   bool ownedBy(String? workspaceId) =>
       ownerWorkspaceId != null && ownerWorkspaceId == workspaceId;

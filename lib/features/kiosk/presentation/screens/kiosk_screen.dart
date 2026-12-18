@@ -384,7 +384,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
             Expanded(
               child: switch (planAsync) {
                 AsyncData(value: final plan) =>
-                  _planView(plan, level, workspace?.deskOpacity, wall),
+                  _planView(plan, level, workspace?.deskOpacityFraction, wall),
                 AsyncError(:final error) => ReadFailureBanner(
                   error: error,
                   onRetry: () => ref.invalidate(floorPlanProvider(level.id)),
@@ -502,7 +502,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
 
   /// The live wall plan of [level].
   Widget _planView(
-      FloorPlan plan, Level level, int? deskOpacity, _WallInputs wall) {
+      FloorPlan plan, Level level, double? deskOpacity, _WallInputs wall) {
     final (now, reservations, names) = (wall.now, wall.reservations, wall.names);
     return SeatPhotoLoader(
                   seatUserIds:
@@ -556,7 +556,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
                       window: (from: now, to: null, now: now),
                       onlineWindow: ref.watch(directoryWindowsProvider).onlineWindow,
                     ),
-                    deskOpacity: (deskOpacity ?? 100) / 100,
+                    deskOpacity: deskOpacity ?? 1,
                     background:
                         ref.watch(levelBackgroundProvider(level.id)).value,
                     images: {

@@ -107,10 +107,6 @@ enum ReportDocument {
     return unknown;
   }
 
-  /// #2376 -- the books as an accountant reads them.
-  bool get isBook =>
-      this == generalLedger || this == trialBalance || this == journals;
-
   /// The two documents of an invoice itself: the invoice and its proforma.
   bool get isInvoiceDocument => this == invoice || this == proforma;
 }

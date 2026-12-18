@@ -3,20 +3,15 @@
 // #4365 -- the Épicerie du Marché as the repositories hold it: a shop without places to book. Its floor plan is
 // empty and nothing is booked; its goods ledger is the Demo's stock providers' (kept per business), and its
 // money is empty beside it.
-import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
-import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/plan_resource_repository.dart';
-import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
-import 'data/workspace_roles_repository.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
@@ -24,7 +19,7 @@ import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'seed/demo_shop_seed.dart';
 
-class DemoShopData implements DemoSpaceParts {
+class DemoShopData with DemoOwnStores {
   DemoShopData._({
     required this.workspaces,
     required this.reservations,
@@ -108,18 +103,4 @@ class DemoShopData implements DemoSpaceParts {
   final FakeCalendarRepository calendar;
   @override
   final DemoMoney money;
-
-  /// What a shop does not have stays empty.
-  @override
-  final credits = FakeCreditRepository();
-  @override
-  final accessories = FakeAccessoryRepository();
-  @override
-  final chargingStations = FakeChargingStationRepository();
-  @override
-  final fields = FakeWorkspaceFields();
-  @override
-  final roles = FakeWorkspaceRoles();
-  @override
-  late final planResources = FakePlanResourceRepository(floorPlan);
 }
