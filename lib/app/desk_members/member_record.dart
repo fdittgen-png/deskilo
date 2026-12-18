@@ -174,7 +174,7 @@ class _Bookings extends ConsumerWidget {
       return Center(
         child: Text(
           l.memberBookingsNone(
-            format.dates(DateShape.numeric).format(visits.since),
+            format.dates(DateShape.date).format(visits.since),
           ),
           key: const ValueKey('member-bookings-none'),
         ),

@@ -68,7 +68,7 @@ class GuestPassRecords extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = ref.watch(guestPassesSoldProvider(workspaceId));
-    final dates = appFormatOf(context).dates(DateShape.numeric);
+    final dates = appFormatOf(context).dates(DateShape.date);
     final names = ref.watch(memberLabelsProvider);
     final now = ref.watch(clockProvider).now();
     // The business's calendar day of an instant: the window's days.

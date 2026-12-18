@@ -1605,6 +1605,11 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{{count} prenotazione} other{{count} prenotazioni}}",
+  "biCountCreditNotes": "{count, plural, one{{count} nota di credito} other{{count} note di credito}}",
+  "biCountCustomers": "{count, plural, one{{count} cliente} other{{count} clienti}}",
+  "biCountInvoices": "{count, plural, one{{count} fattura} other{{count} fatture}}",
+  "biCountRooms": "{count, plural, one{{count} sala} other{{count} sale}}",
   "biCoverageConfirmedValues": "solo valori confermati",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -1631,11 +1636,11 @@
   "biCustomerCohortUndated": "Saldate senza data di pagamento",
   "biCustomerCohortUnknownDue": "Senza scadenza",
   "biCustomerCohortWrittenOff": "Stralciate",
-  "biCustomerConcentrationBasis": "I {top} maggiori di {customers} clienti: {topNet} su {net} fatturati al netto",
+  "biCustomerConcentrationBasis": "I {top} maggiori di {customers}: {topNet} su {net} fatturati al netto",
   "biCustomerConcentrationDefinition": "La quota del fatturato netto nel periodo (note di credito dedotte) che rappresentano i clienti maggiori, e la quota di ciò che devono oggi.",
   "biCustomerConcentrationOpen": "I {top} maggiori di {debtors} debitori devono {topOpen} dei {open} dovuti oggi, qualunque sia la data di fatturazione.",
   "biCustomerConcentrationTitle": "Concentrazione dei clienti",
-  "biCustomerCreditBasis": "{credited} in {notes} note di credito, {writtenOff} stralciati su {offs} fatture",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} stralciati su {offs}",
   "biCustomerCreditDefinition": "Per mese della fattura, al netto dell’IVA: le note di credito e quanto stralciato da una fattura (il totale meno quanto pagato), in proporzione al suo imponibile.",
   "biCustomerCreditTitle": "Note di credito e stralci",
   "biCustomerDebtorLine": "{name}: {amount} dovuti",
@@ -2920,9 +2925,9 @@
   "biSalesKindTitle": "Vendite per tipo",
   "biSalesNetUnknown": "{count, plural, one{1 riga di vendita non ha un’aliquota IVA leggibile: il suo netto è ignoto e resta fuori dal netto} other{{count} righe di vendita non hanno un’aliquota IVA leggibile: il loro netto è ignoto e resta fuori dal netto}}",
   "biSalesNoDescription": "Senza descrizione",
-  "biSalesRoomBasis": "{charges} addebitati per {uses} prenotazioni, le sale costano {cost} ({rooms} sale)",
+  "biSalesRoomBasis": "{charges} addebitati per {uses}, le sale costano {cost} ({rooms})",
   "biSalesRoomDefinition": "Per ogni sala presa in affitto dallo spazio: quanto è stato addebitato per le sue prenotazioni, al netto, meno il costo proprio della sala (il canone in scadenza nel periodo, o il costo per uso per gli usi). Nessun altro costo viene imputato alla sala: è un margine, non un utile.",
-  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses} prenotazioni",
+  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses}",
   "biSalesRoomTitle": "Margine delle sale prese in affitto",
   "biSalesRoomsOff": "Lo spazio non affitta sale: attiva le sale prese in affitto per vederne il margine",
   "biSalesServiceBasis": "{count, plural, one{1 servizio e pacchetto} other{{count} servizi e pacchetti}}",
@@ -6287,6 +6292,7 @@
   "documentLanguageFollows": "Segue la lingua dell'app",
   "documentLanguageHint": "Promemoria, documenti e messaggi push sono redatti in questa lingua. Una volta che ne sceglie una, cambiare la lingua dell'app non la modifica più.",
   "documentLanguageTitle": "Lingua di lettere e notifiche",
+  "documentLineIncomplete": "la riga {number} non è completa",
   "documentTermsCustomer": "Condizioni del cliente",
   "documentTermsCustomerHelp": "Il profilo di condizioni di pagamento del cliente, altrimenti quello predefinito dell'azienda.",
   "documentTermsLabel": "Condizioni di pagamento",
@@ -18441,6 +18447,7 @@
   "publicProfileTitle": "Profilo pubblico",
   "purchaseApprovalApplied": "Approvato",
   "purchaseApprovalChanged": "Modificato nel frattempo, non inviato",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Le ricevute e la fattura del fornitore di questo acquisto si trovano nella pagina degli acquisti.",
   "purchaseApprovalEvidenceUnavailable": "I documenti giustificativi non sono disponibili in questa vista. Per esaminarli, contatti una persona autorizzata ad accedere ai dettagli dell’acquisto.",
   "purchaseApprovalFxSame": "La fattura è nella valuta dello spazio.",
   "purchaseApprovalFxUnavailable": "Il tasso di cambio non è disponibile in questa vista.",
@@ -18625,6 +18632,7 @@
   "purchaseReceiptSubmit": "Presentare la ricevuta",
   "purchaseReceiptSubmitted": "Ricevuta presentata: è in attesa di approvazione.",
   "purchaseSettlementNothingOwed": "Nulla di dovuto",
+  "purchaseSettlementOnceApproved": "Dovuto una volta approvato",
   "purchaseSettlementPartly": "Saldato in parte",
   "purchaseSettlementSettled": "Saldato",
   "purchaseSettlementUnpaid": "Non pagato",
@@ -18686,6 +18694,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Quanto è dovuto",
+  "purchasesClaimsTitleSupplier": "Pagamenti al fornitore",
   "purchasesCreditApplied": "Applicata: il debito si riduce della nota di credito",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"

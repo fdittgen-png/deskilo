@@ -119,9 +119,9 @@ final customerModuleViews = <String, BiModuleView>{
     basis: (m, l10n, locale) => m.unknown ? '' : switch (_kpi(m)) {
       final k? => l10n.biCustomerCreditBasis(
         biMoneyCell(k.creditedMinor, locale, k.currency),
-        '${k.creditNotes}',
+        l10n.biCountCreditNotes(k.creditNotes),
         biMoneyCell(k.writtenOffMinor, locale, k.currency),
-        '${k.writeOffs}',
+        l10n.biCountInvoices(k.writeOffs),
       ),
       null => '',
     },
@@ -139,8 +139,9 @@ final customerModuleViews = <String, BiModuleView>{
     value: biPercentCell,
     basis: (m, l10n, locale) => m.unknown ? '' : switch (_kpi(m)) {
       final k? => l10n.biCustomerConcentrationBasis(
-        '${k.topCount}',
-        '${k.customerCount}',
+        // #5002 -- never more of the largest than there are customers
+        '${k.topCount < k.customerCount ? k.topCount : k.customerCount}',
+        l10n.biCountCustomers(k.customerCount),
         biMoneyCell(k.topNetMinor, locale, k.currency),
         biMoneyCell(k.netMinor, locale, k.currency),
       ),

@@ -87,7 +87,7 @@ VatDeclaration _declaration(String id, DateTime start, String status) =>
       createdAt: start,
     );
 
-final _dates = DateFormat.yMd('en');
+final _dates = DateFormat.yMMMd('en'); // #5002 -- one long date on every page
 
 Future<void> _pump(
   WidgetTester tester, {
