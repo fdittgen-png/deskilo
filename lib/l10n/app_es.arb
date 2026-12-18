@@ -18466,6 +18466,7 @@
     }
   },
   "purchaseOrderPrint": "Imprimir",
+  "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
   "purchaseOrderReceive": "Registrar una entrega",
   "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
   "purchaseOrderReceiveNote": "Nota (opcional)",
@@ -19616,6 +19617,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Línea {line}: una cantidad tiene seis decimales como máximo.",
+  "refusalReceiptLineTwice": "La línea {line} aparece dos veces en esta entrega: introdúzcala una sola vez.",
   "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
   "refusalReceiptRejectionReason": "Indique por qué se rechazan las mercancías de la línea {line}.",
   "refusalRequestOfAnother": "Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.",

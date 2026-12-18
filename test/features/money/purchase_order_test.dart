@@ -114,6 +114,11 @@ void main() {
         expect(_draft(quantity: 0).problems, {
           PurchaseOrderProblem.lineQuantity,
         });
+        // #4973: six decimals at most, as the server keeps them; a binary float's noise is not six decimals
+        expect(_draft(quantity: 0.123456).problems, isEmpty);
+        for (final q in [0.1234567, 0.19999999999999998, 999999.0000001]) {
+          expect(_draft(quantity: q).problems, {PurchaseOrderProblem.lineQuantityDecimals}, reason: '$q');
+        }
         expect(_draft(email: 'orders@alpha.test\nBcc: x@y.z').problems, {
           PurchaseOrderProblem.recipientEmail,
         });

@@ -1,0 +1,5 @@
+{
+  "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
+  "refusalQuantityDecimals": "Línea {line}: una cantidad tiene seis decimales como máximo.",
+  "refusalReceiptLineTwice": "La línea {line} aparece dos veces en esta entrega: introdúzcala una sola vez."
+}

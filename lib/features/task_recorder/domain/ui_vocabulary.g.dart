@@ -16126,6 +16126,7 @@ const Set<String> uiLabelKeys = {
   'purchaseOrderNote',
   'purchaseOrderPickDate',
   'purchaseOrderPrint',
+  'purchaseOrderQuantityDecimals',
   'purchaseOrderReceive',
   'purchaseOrderReceiveNote',
   'purchaseOrderReceiveNothing',
