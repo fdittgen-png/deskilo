@@ -39026,6 +39026,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingTakePlace => 'Prendre la place';
 
   @override
+  String get sessionBookingTeacherNotNamed => 'Non communiqué';
+
+  @override
   String get sessionBookingTitle => 'Cours';
 
   @override
@@ -40004,6 +40007,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionTimetableNoPractitionerGives =>
       'Aucun intervenant ne donne encore ce cours : ajoutez-le d\'abord aux prestations d\'un intervenant.';
+
+  @override
+  String get sessionTimetableOpenCalendar => 'Ouvrir le calendrier des cours';
 
   @override
   String sessionTimetableOutsideHours(String name) {

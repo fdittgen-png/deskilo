@@ -10,6 +10,10 @@
 //
 // #4816 -- the places column keeps the count once the person booked (their place is a line under it), and the act's
 // column is wide enough for its longest word on one line. The act itself: session_booking_act.dart.
+//
+// #5233 -- the time, room and teacher columns are as wide as their longest value: a time range is never broken, a room
+// is named whole (its full name also on hover, focus and long press), and a class with no teacher named says so. The
+// places bar is drawn only: the places are said in words, and the act is the row's one named control.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -164,6 +168,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     }
     final days = counts.keys.toList()..sort();
     final selected = counts.containsKey(_day) ? _day : null;
+    String timeOf(BookableSession s) => '${format.time(s.startsAt)}–${format.time(s.endsAt)}';
     SessionBookingAct act(BookableSession s) => SessionBookingAct(
       session: s,
       mine: mine[s.id],
@@ -240,7 +245,8 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 id: 'time',
                 label: l10n.sessionBookingColumnTime,
                 flex: 2,
-                cell: (_, s) => Text('${format.time(s.startsAt)}–${format.time(s.endsAt)}'),
+                sample: _widest(sessions.map(timeOf)),
+                cell: (_, s) => Text(timeOf(s), key: ValueKey('session-time-${s.id}'), maxLines: 1, softWrap: false),
               ),
               RecordColumn(
                 id: 'class',
@@ -257,18 +263,32 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 flex: 2,
                 shownFrom: WindowClass.expanded,
                 sortKey: (s) => s.roomName.toLowerCase(),
-                cell: (_, s) => Text(s.roomName, overflow: TextOverflow.ellipsis),
+                sample: _widest(sessions.map((s) => s.roomName)),
+                cell: (_, s) => Tooltip(
+                  message: s.roomName,
+                  excludeFromSemantics: true,
+                  child: Text(s.roomName, key: ValueKey('session-room-${s.id}'), maxLines: 2, overflow: TextOverflow.ellipsis),
+                ),
               ),
               RecordColumn(
                 id: 'teacher',
                 label: l10n.sessionTimetablePractitioner,
                 flex: 2,
                 shownFrom: WindowClass.expanded,
-                cell: (_, s) => Text(
-                  teachers[s.practitionerId] ?? '',
-                  key: ValueKey('session-teacher-${s.id}'),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                sample: _widest([...teachers.values, l10n.sessionBookingTeacherNotNamed]),
+                cell: (context, s) => switch (teachers[s.practitionerId]) {
+                  final String name when name.isNotEmpty => Text(
+                    name,
+                    key: ValueKey('session-teacher-${s.id}'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  _ => Text(
+                    l10n.sessionBookingTeacherNotNamed,
+                    key: ValueKey('session-teacher-${s.id}'),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                },
               ),
               RecordColumn(
                 id: 'places',
@@ -283,6 +303,10 @@ class _SessionsState extends ConsumerState<_Sessions> {
       ],
     );
   }
+
+  /// #5233 -- the longest of [values], the sample its column is measured by; null when there is none.
+  static String? _widest(Iterable<String> values) =>
+      values.fold<String?>(null, (widest, v) => v.length > (widest?.length ?? 0) ? v : widest);
 
   /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
   static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine) => Column(
@@ -303,7 +327,9 @@ class _SessionsState extends ConsumerState<_Sessions> {
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodySmall,
         ),
-      if (s.capacity > 0) LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
+      // #5233 -- drawn only: the line above says the places, and a row is not announced as a progress bar
+      if (s.capacity > 0)
+        ExcludeSemantics(child: LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble())),
     ],
   );
 

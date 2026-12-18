@@ -22356,6 +22356,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingTeacherNotNamed": "Non communiqué",
   "sessionBookingTitle": "Cours",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -22747,6 +22748,7 @@
   "sessionTimetableNew": "Nouvelle ligne de l'emploi du temps",
   "sessionTimetableNoClasses": "Aucune prestation n'est encore proposée en cours collectif : choisissez-le dans sa fiche.",
   "sessionTimetableNoPractitionerGives": "Aucun intervenant ne donne encore ce cours : ajoutez-le d'abord aux prestations d'un intervenant.",
+  "sessionTimetableOpenCalendar": "Ouvrir le calendrier des cours",
   "sessionTimetableOutsideHours": "Cet horaire est en dehors des heures hebdomadaires de {name}.",
   "sessionTimetablePlaces": "{count, plural, one{{count} place} other{{count} places}}",
   "sessionTimetablePractitioner": "Intervenant",
