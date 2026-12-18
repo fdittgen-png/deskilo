@@ -874,4 +874,4 @@ revoke execute on function public.save_stock_item_v1(uuid, uuid, integer, uuid, 
 grant execute on function public.save_stock_item_v1(uuid, uuid, integer, uuid, jsonb) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1199);
+select public.set_deskilo_schema_version(1197);

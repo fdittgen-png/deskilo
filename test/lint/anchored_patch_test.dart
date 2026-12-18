@@ -29,16 +29,16 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // #4454: 1199 restates save_supplier_item_mapping_v1 (0837, patched by 0856 and 1007), save_stock_location_v1 (0836,
+  // #4454: 1197 restates save_supplier_item_mapping_v1 (0837, patched by 0856 and 1007), save_stock_location_v1 (0836,
   // patched by 0847 and 0855) and save_stock_item_v1 (0836, patched eight times through 1035) from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every one of those patches; against
   // those bodies the change is the request store read and written through request_begin and request_finish (5 lines of
   // each, migration_share), and in save_stock_item_v1 the two factor casts' catch-alls named (invalid_text_representation
   // or numeric_value_out_of_range, the only errors a text-to-bigint cast raises; 7 lines). pgTAP 902 runs each; 487, 488
   // and 498 keep their answers.
-  'save_supplier_item_mapping_v1@1199',
-  'save_stock_location_v1@1199',
-  'save_stock_item_v1@1199',
+  'save_supplier_item_mapping_v1@1197',
+  'save_stock_location_v1@1197',
+  'save_stock_item_v1@1197',
   // #4932: 1185 restates counter_readiness_v1 and counter_require_operation from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry 1072's patch (the adapter switch,
   // counter_adapter_on); against those bodies the change is the mandatory operations and the commissioning (readiness) and
