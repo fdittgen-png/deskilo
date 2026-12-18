@@ -13760,18 +13760,6 @@
   "@leaseMatchBillGone": {
     "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
   },
-  "leaseMatchBillsFailed": "Non è stato possibile leggere le fatture.",
-  "@leaseMatchBillsFailed": {
-    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
-  },
-  "leaseMatchBillsLoading": "Lettura delle fatture del locatore…",
-  "@leaseMatchBillsLoading": {
-    "description": "#5235 While the lessor’s bills are read in the match dialog."
-  },
-  "leaseMatchDetailFailed": "Non è stato possibile leggere questa fattura.",
-  "@leaseMatchDetailFailed": {
-    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
-  },
   "leaseMatchDone": "Abbinato",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"

@@ -137,10 +137,8 @@ void submitScheduleEntries(
   required String amount,
   required String currency,
   required VoidCallback onUnread,
-  bool cadenceRead = true,
 }) {
   final unread =
-      !cadenceRead ||
       starts.date == null ||
       ends.problem != null ||
       appFormatOf(context)

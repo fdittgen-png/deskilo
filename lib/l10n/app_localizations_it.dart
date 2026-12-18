@@ -23633,17 +23633,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa fattura non può più essere abbinata: scegline un’altra.';
 
   @override
-  String get leaseMatchBillsFailed =>
-      'Non è stato possibile leggere le fatture.';
-
-  @override
-  String get leaseMatchBillsLoading => 'Lettura delle fatture del locatore…';
-
-  @override
-  String get leaseMatchDetailFailed =>
-      'Non è stato possibile leggere questa fattura.';
-
-  @override
   String get leaseMatchDone => 'Abbinato';
 
   @override

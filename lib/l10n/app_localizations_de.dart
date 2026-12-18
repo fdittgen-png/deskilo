@@ -23678,18 +23678,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Rechnung kann nicht mehr zugeordnet werden: Wählen Sie eine andere.';
 
   @override
-  String get leaseMatchBillsFailed =>
-      'Die Rechnungen konnten nicht gelesen werden.';
-
-  @override
-  String get leaseMatchBillsLoading =>
-      'Rechnungen des Vermieters werden gelesen…';
-
-  @override
-  String get leaseMatchDetailFailed =>
-      'Diese Rechnung konnte nicht gelesen werden.';
-
-  @override
   String get leaseMatchDone => 'Zugeordnet';
 
   @override

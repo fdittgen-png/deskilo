@@ -110,8 +110,9 @@ Future<void> _open(WidgetTester tester, _Commitments commitments, _Purchases pur
 
 FilledButton _save(WidgetTester tester) => tester.widget<FilledButton>(find.byKey(const ValueKey('match-save')));
 
-Future<void> _pickBill(WidgetTester tester, String text) async {
-  await tester.tap(find.byKey(const ValueKey('match-bill')));
+/// Opens the dropdown [key] and chooses the item reading [text].
+Future<void> _choose(WidgetTester tester, String key, String text) async {
+  await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
   await tester.tap(find.textContaining(text).last);
   await tester.pumpAndSettle();
@@ -152,19 +153,13 @@ void main() {
         ..add(_bill('b-other', supplier: 'other', reference: 'X-OTHER'));
       await _open(tester, commitments, purchases, width);
 
-      await tester.tap(find.byKey(const ValueKey('match-bill')));
-      await tester.pumpAndSettle();
+      await _choose(tester, 'match-bill', 'Feb 2, 2026');
       expect(find.textContaining('X-OTHER'), findsNothing, reason: 'another supplier\'s bill is never offered');
-      expect(find.textContaining('Jan 2, 2026'), findsWidgets, reason: 'two R-JAN bills read apart by their date');
-      await tester.tap(find.textContaining('Feb 2, 2026').last);
-      await tester.pumpAndSettle();
+      expect(find.textContaining('R-JAN · Feb 2, 2026'), findsWidgets, reason: 'two R-JAN bills read apart by their date');
 
       expect(find.byKey(const ValueKey('match-bill-supplier')), findsOneWidget);
       expect(_save(tester).onPressed, isNull, reason: 'a bill of two lines waits for its line');
-      await tester.tap(find.byKey(const ValueKey('match-line')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('7 · Charges').last);
-      await tester.pumpAndSettle();
+      await _choose(tester, 'match-line', '7 · Charges');
       await tester.tap(find.byKey(const ValueKey('match-save')));
       await tester.pumpAndSettle();
 
@@ -181,7 +176,7 @@ void main() {
       ..failing = true
       ..add(_bill('b-jan', supplier: 'lessor'));
     await _open(tester, commitments, purchases, 390);
-    expect(find.byKey(const ValueKey('match-bills-failed')), findsOneWidget);
+    expect(find.byKey(const ValueKey('match-bills-retry')), findsOneWidget, reason: 'the failure, with Try again');
     expect(find.byKey(const ValueKey('match-no-bills')), findsNothing, reason: 'a failure is never "no bills"');
     expect(_save(tester).onPressed, isNull);
 
@@ -195,7 +190,7 @@ void main() {
     final commitments = _Commitments()..gate = Completer<void>();
     final purchases = _Purchases()..add(_bill('b-jan', supplier: 'lessor'));
     await _open(tester, commitments, purchases, 1366);
-    await _pickBill(tester, 'R-JAN');
+    await _choose(tester, 'match-bill', 'R-JAN');
     expect(find.byKey(const ValueKey('match-line-single')), findsOneWidget, reason: 'the only line is named');
 
     await tester.tap(find.byKey(const ValueKey('match-save')));

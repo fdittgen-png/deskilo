@@ -284,18 +284,23 @@ List<Widget> _cadenceFields(
     const SizedBox(height: AppSpacing.md),
     FilledButton(
       key: const ValueKey('schedule-submit'),
-      onPressed: () => submitScheduleEntries(
-        context,
-        starts: draft.starts,
-        ends: draft.ends,
-        amount: draft.amount.text,
-        currency: currency.code,
-        cadenceRead: draft.cadenceRead,
-        onUnread: () {
+      onPressed: () {
+        void unread() {
           setSheetState(() => draft.invalid = true);
           draft.focusCadenceProblem();
-        },
-      ),
+        }
+
+        // #5217 -- a malformed interval or count keeps the draft open, its reason under its field
+        if (!draft.cadenceRead) return unread();
+        submitScheduleEntries(
+          context,
+          starts: draft.starts,
+          ends: draft.ends,
+          amount: draft.amount.text,
+          currency: currency.code,
+          onUnread: unread,
+        );
+      },
       child: Text(l10n.scheduleSubmit),
     ),
   ];

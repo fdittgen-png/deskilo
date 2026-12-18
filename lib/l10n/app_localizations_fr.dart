@@ -23716,15 +23716,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette facture ne peut plus être rapprochée : choisissez-en une autre.';
 
   @override
-  String get leaseMatchBillsFailed => 'Les factures n’ont pas pu être lues.';
-
-  @override
-  String get leaseMatchBillsLoading => 'Lecture des factures du bailleur…';
-
-  @override
-  String get leaseMatchDetailFailed => 'Cette facture n’a pas pu être lue.';
-
-  @override
   String get leaseMatchDone => 'Rapproché';
 
   @override

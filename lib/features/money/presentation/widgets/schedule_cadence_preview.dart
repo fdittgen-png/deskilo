@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/expense_schedule.dart';
 import '../../domain/schedule_cadence.dart';
@@ -53,12 +54,15 @@ class ScheduleCadencePreview extends StatelessWidget {
       null when ends != null => l10n.scheduleStopsOn(dates.format(ends)),
       null => l10n.scheduleRunsUntilEnded,
     };
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Text(
-        '${l10n.scheduleNextDates(first.map(dates.format).join(', '))}\n$stops',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          '${l10n.scheduleNextDates(first.map(dates.format).join(', '))}\n$stops',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
     );
   }
 }

@@ -92,6 +92,12 @@ class ScheduleDetails {
   final String? supplierId;
 }
 
+/// A schedule the command writes: a name, an amount above zero, and (#5217) an interval and a count inside the
+/// server's bounds, refused here before anything is written.
+bool _writable(String title, int? amountCents, int every, int? repeatCount) =>
+    isSchedulable(title: title, amountCents: amountCents) &&
+    isScheduleCadence(every: every, repeatCount: repeatCount);
+
 /// Recurring expenses, as the decisions behind them.
 class ExpenseSchedules {
   const ExpenseSchedules(this._money);
@@ -111,9 +117,7 @@ class ExpenseSchedules {
     DateTime? endsOn,
     ScheduleDetails details = const ScheduleDetails(),
   }) async {
-    if (!isSchedulable(title: title, amountCents: amountCents)) return false;
-    // #5217 -- an interval or a count outside the server's bounds is refused here, before anything is written
-    if (!isScheduleCadence(every: every, repeatCount: repeatCount)) return false;
+    if (!_writable(title, amountCents, every, repeatCount)) return false;
     final id = await _money.createExpenseSchedule(
       workspaceId: workspaceId,
       title: title.trim(),

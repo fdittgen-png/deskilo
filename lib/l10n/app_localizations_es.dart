@@ -23608,15 +23608,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta factura ya no se puede conciliar: elija otra.';
 
   @override
-  String get leaseMatchBillsFailed => 'No se pudieron leer las facturas.';
-
-  @override
-  String get leaseMatchBillsLoading => 'Leyendo las facturas del arrendador…';
-
-  @override
-  String get leaseMatchDetailFailed => 'No se pudo leer esta factura.';
-
-  @override
   String get leaseMatchDone => 'Conciliado';
 
   @override

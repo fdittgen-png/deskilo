@@ -1,20 +1,8 @@
 {
   "@@locale": "it",
-  "leaseMatchBillsLoading": "Lettura delle fatture del locatore…",
-  "@leaseMatchBillsLoading": {
-    "description": "#5235 While the lessor’s bills are read in the match dialog."
-  },
-  "leaseMatchBillsFailed": "Non è stato possibile leggere le fatture.",
-  "@leaseMatchBillsFailed": {
-    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
-  },
   "leaseMatchBillGone": "Questa fattura non può più essere abbinata: scegline un’altra.",
   "@leaseMatchBillGone": {
     "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
-  },
-  "leaseMatchDetailFailed": "Non è stato possibile leggere questa fattura.",
-  "@leaseMatchDetailFailed": {
-    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
   },
   "leaseMatchLineChoose": "Scegli la riga della fattura che paga questo mese.",
   "@leaseMatchLineChoose": {

@@ -37072,24 +37072,6 @@ abstract class AppLocalizations {
   /// **'This bill can no longer be matched: choose another.'**
   String get leaseMatchBillGone;
 
-  /// #5235 The bills of the match dialog could not be read; a Try again button follows.
-  ///
-  /// In en, this message translates to:
-  /// **'The bills could not be read.'**
-  String get leaseMatchBillsFailed;
-
-  /// #5235 While the lessor’s bills are read in the match dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading the lessor’s bills…'**
-  String get leaseMatchBillsLoading;
-
-  /// #5235 The chosen bill’s lines could not be read; a Try again button follows.
-  ///
-  /// In en, this message translates to:
-  /// **'This bill could not be read.'**
-  String get leaseMatchDetailFailed;
-
   /// #2575 commitment matching
   ///
   /// In en, this message translates to:

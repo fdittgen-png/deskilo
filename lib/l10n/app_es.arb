@@ -13760,18 +13760,6 @@
   "@leaseMatchBillGone": {
     "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
   },
-  "leaseMatchBillsFailed": "No se pudieron leer las facturas.",
-  "@leaseMatchBillsFailed": {
-    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
-  },
-  "leaseMatchBillsLoading": "Leyendo las facturas del arrendador…",
-  "@leaseMatchBillsLoading": {
-    "description": "#5235 While the lessor’s bills are read in the match dialog."
-  },
-  "leaseMatchDetailFailed": "No se pudo leer esta factura.",
-  "@leaseMatchDetailFailed": {
-    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
-  },
   "leaseMatchDone": "Conciliado",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"

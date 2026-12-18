@@ -1,20 +1,8 @@
 {
   "@@locale": "en",
-  "leaseMatchBillsLoading": "Reading the lessor’s bills…",
-  "@leaseMatchBillsLoading": {
-    "description": "#5235 While the lessor’s bills are read in the match dialog."
-  },
-  "leaseMatchBillsFailed": "The bills could not be read.",
-  "@leaseMatchBillsFailed": {
-    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
-  },
   "leaseMatchBillGone": "This bill can no longer be matched: choose another.",
   "@leaseMatchBillGone": {
     "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
-  },
-  "leaseMatchDetailFailed": "This bill could not be read.",
-  "@leaseMatchDetailFailed": {
-    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
   },
   "leaseMatchLineChoose": "Choose the line of the bill that pays this month.",
   "@leaseMatchLineChoose": {

@@ -1,20 +1,8 @@
 {
   "@@locale": "es",
-  "leaseMatchBillsLoading": "Leyendo las facturas del arrendador…",
-  "@leaseMatchBillsLoading": {
-    "description": "#5235 While the lessor’s bills are read in the match dialog."
-  },
-  "leaseMatchBillsFailed": "No se pudieron leer las facturas.",
-  "@leaseMatchBillsFailed": {
-    "description": "#5235 The bills of the match dialog could not be read; a Try again button follows."
-  },
   "leaseMatchBillGone": "Esta factura ya no se puede conciliar: elija otra.",
   "@leaseMatchBillGone": {
     "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
-  },
-  "leaseMatchDetailFailed": "No se pudo leer esta factura.",
-  "@leaseMatchDetailFailed": {
-    "description": "#5235 The chosen bill’s lines could not be read; a Try again button follows."
   },
   "leaseMatchLineChoose": "Elija la línea de la factura que paga este mes.",
   "@leaseMatchLineChoose": {

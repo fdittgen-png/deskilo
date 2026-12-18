@@ -8,6 +8,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/lease_commitment.dart';
@@ -152,23 +153,17 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final money = appFormatOf(context).moneyIn(widget.currencyCode);
-    final day = appFormatOf(context).dates(DateShape.date);
     final billsRead = ref.watch(purchasesProvider(widget.workspaceId));
-    final read = billsRead.value;
-    final bills = read == null
-        ? null
-        : eligibleLeaseBills(
-            read,
-            currency: widget.currencyCode,
-            lessorSupplierId: widget.lessorSupplierId,
-          );
+    final bills = switch (billsRead.value) {
+      final all? => eligibleLeaseBills(all, currency: widget.currencyCode, lessorSupplierId: widget.lessorSupplierId),
+      null => null,
+    };
     final chosen = _purchaseId;
     final stale = chosen != null && bills != null && !bills.any((b) => b.id == chosen);
-    final detailRead = chosen == null || stale
-        ? null
-        : ref.watch(purchaseDetailProvider(_detailKey(chosen)));
+    final detailRead = chosen == null || stale ? null : ref.watch(purchaseDetailProvider(_detailKey(chosen)));
     final detail = detailRead?.value;
     final lineNo = detail == null ? null : leaseMatchLine(detail.lines, _lineNo);
+    final ready = detail != null && lineNo != null && !stale && !_saving;
     return AlertDialog(
       title: Text(l10n.leaseMatchTitle),
       content: SingleChildScrollView(
@@ -177,122 +172,23 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.leaseMatchHint(
-                money.formatMinor(widget.occurrence.remainingCents),
-              ),
+              l10n.leaseMatchHint(money.formatMinor(widget.occurrence.remainingCents)),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: AppSpacing.sm),
-            if (bills == null && billsRead.hasError)
-              _ReadFailed(
-                key: const ValueKey('match-bills-failed'),
-                text: l10n.leaseMatchBillsFailed,
-                retryKey: 'match-bills-retry',
-                onRetry: () => ref.invalidate(purchasesProvider(widget.workspaceId)),
-              )
-            else if (bills == null)
-              _Reading(key: const ValueKey('match-bills-loading'), text: l10n.leaseMatchBillsLoading)
-            else if (bills.isEmpty)
-              Text(
-                l10n.leaseMatchNoBills,
-                key: const ValueKey('match-no-bills'),
-              )
-            else
-              DropdownButtonFormField<String>(
-                key: const ValueKey('match-bill'),
-                initialValue: stale ? null : chosen,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.leaseMatchBill),
-                items: [
-                  for (final b in bills)
-                    DropdownMenuItem(
-                      value: b.id,
-                      child: Text(
-                        [
-                          b.reference,
-                          if (b.originalDate ?? b.receivedOn case final on?) day.format(on),
-                          money.formatMinor(b.grossCents),
-                        ].join(' · '),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-                onChanged: _saving ? null : _pick,
-              ),
-            if (stale)
-              Text(
-                l10n.leaseMatchBillGone,
-                key: const ValueKey('match-bill-stale'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            if (detailRead != null && detail == null && detailRead.hasError)
-              _ReadFailed(
-                key: const ValueKey('match-detail-failed'),
-                text: l10n.leaseMatchDetailFailed,
-                retryKey: 'match-detail-retry',
+            // #5235 -- a read in flight or failed says so, with Try again in place; never "no bills"
+            AsyncReadBody<List<PurchaseSummary>>.part(
+              value: billsRead,
+              onRetry: () => ref.invalidate(purchasesProvider(widget.workspaceId)),
+              retryKey: const ValueKey('match-bills-retry'),
+              data: (_) => _billPicker(context, bills ?? const [], stale: stale),
+            ),
+            if (detailRead != null)
+              AsyncReadBody<PurchaseDetail>.part(
+                value: detailRead,
                 onRetry: () => ref.invalidate(purchaseDetailProvider(_detailKey(chosen!))),
-              )
-            else if (detailRead != null && detail == null)
-              const _Reading(key: ValueKey('match-detail-loading'), text: ''),
-            if (detail?.supplierName case final supplier?)
-              Text(
-                l10n.leaseMatchFrom(supplier),
-                key: const ValueKey('match-bill-supplier'),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            if (detail != null && detail.lines.length > 1)
-              DropdownButtonFormField<int>(
-                key: const ValueKey('match-line'),
-                initialValue: lineNo,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: l10n.leaseMatchLine,
-                  helperText: lineNo == null ? l10n.leaseMatchLineChoose : null,
-                ),
-                items: [
-                  for (final line in detail.lines)
-                    DropdownMenuItem(
-                      value: line.lineNo,
-                      child: Text(
-                        '${line.lineNo} · ${line.description} · '
-                        '${money.formatMinor(line.grossCents)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-                onChanged: _saving
-                    ? null
-                    : (v) {
-                        final line = detail.lines.where((l) => l.lineNo == v).firstOrNull;
-                        if (line != null) _pickLine(line);
-                      },
-              )
-            else if (detail != null && detail.lines.length == 1)
-              Text(
-                '${detail.lines.single.lineNo} · ${detail.lines.single.description} · '
-                '${money.formatMinor(detail.lines.single.grossCents)}',
-                key: const ValueKey('match-line-single'),
-              ),
-            if (detail != null)
-              AppAmountField(
-                key: const ValueKey('match-amount'),
-                controller: _amount,
-                label: l10n.leaseMatchAmount,
-                currency: widget.currencyCode,
-                allowNegative: false,
-                isRequired: true,
-                showProblem: _invalid,
-              ),
-            if (_invalid)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: Text(
-                  l10n.leaseMatchInvalid(
-                    money.formatMinor(widget.occurrence.remainingCents),
-                  ),
-                  key: const ValueKey('match-invalid'),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
+                retryKey: const ValueKey('match-detail-retry'),
+                data: (d) => _lineAndAmount(context, d, lineNo),
               ),
           ],
         ),
@@ -306,48 +202,113 @@ class _MatchDialogState extends ConsumerState<_MatchDialog> {
         ),
         FilledButton(
           key: const ValueKey('match-save'),
-          onPressed: detail == null || lineNo == null || stale || _saving
-              ? null
-              : () => _save(detail, lineNo),
+          onPressed: ready ? () => _save(detail, lineNo) : null,
           child: Text(l10n.leaseMatchSave),
         ),
       ],
     );
   }
-}
 
-/// A read in progress.
-class _Reading extends StatelessWidget {
-  const _Reading({required this.text, super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-    child: Row(
+  /// The lessor's bills to choose from, each told by its reference, date and total; a choice no longer offered
+  /// says so.
+  Widget _billPicker(BuildContext context, List<PurchaseSummary> bills, {required bool stale}) {
+    final l10n = context.l10n;
+    if (bills.isEmpty) return Text(l10n.leaseMatchNoBills, key: const ValueKey('match-no-bills'));
+    final money = appFormatOf(context).moneyIn(widget.currencyCode);
+    final day = appFormatOf(context).dates(DateShape.date);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(child: Text(text)),
+        DropdownButtonFormField<String>(
+          key: const ValueKey('match-bill'),
+          initialValue: stale ? null : _purchaseId,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: l10n.leaseMatchBill),
+          items: [
+            for (final b in bills)
+              DropdownMenuItem(
+                value: b.id,
+                child: Text(
+                  [
+                    b.reference,
+                    if (b.originalDate ?? b.receivedOn case final on?) day.format(on),
+                    money.formatMinor(b.grossCents),
+                  ].join(' · '),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+          onChanged: _saving ? null : _pick,
+        ),
+        if (stale)
+          Text(
+            l10n.leaseMatchBillGone,
+            key: const ValueKey('match-bill-stale'),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
       ],
-    ),
-  );
-}
+    );
+  }
 
-/// A read that failed: what failed, and Try again in place.
-class _ReadFailed extends StatelessWidget {
-  const _ReadFailed({required this.text, required this.retryKey, required this.onRetry, super.key});
-
-  final String text;
-  final String retryKey;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.error))),
-      TextButton(key: ValueKey(retryKey), onPressed: onRetry, child: Text(context.l10n.commonRetry)),
-    ],
-  );
+  /// The chosen bill's supplier, its line (chosen when it has several, named when it has one) and the amount.
+  Widget _lineAndAmount(BuildContext context, PurchaseDetail detail, int? lineNo) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(widget.currencyCode);
+    String lineText(PurchaseLine line) =>
+        '${line.lineNo} · ${line.description} · ${money.formatMinor(line.grossCents)}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (detail.supplierName case final supplier?)
+          Text(
+            l10n.leaseMatchFrom(supplier),
+            key: const ValueKey('match-bill-supplier'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        if (detail.lines.length > 1)
+          DropdownButtonFormField<int>(
+            key: const ValueKey('match-line'),
+            initialValue: lineNo,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.leaseMatchLine,
+              helperText: lineNo == null ? l10n.leaseMatchLineChoose : null,
+            ),
+            items: [
+              for (final line in detail.lines)
+                DropdownMenuItem(
+                  value: line.lineNo,
+                  child: Text(lineText(line), overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: _saving
+                ? null
+                : (v) {
+                    final line = detail.lines.where((l) => l.lineNo == v).firstOrNull;
+                    if (line != null) _pickLine(line);
+                  },
+          )
+        else if (detail.lines.isNotEmpty)
+          Text(lineText(detail.lines.single), key: const ValueKey('match-line-single')),
+        AppAmountField(
+          key: const ValueKey('match-amount'),
+          controller: _amount,
+          label: l10n.leaseMatchAmount,
+          currency: widget.currencyCode,
+          allowNegative: false,
+          isRequired: true,
+          showProblem: _invalid,
+        ),
+        if (_invalid)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Text(
+              l10n.leaseMatchInvalid(money.formatMinor(widget.occurrence.remainingCents)),
+              key: const ValueKey('match-invalid'),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+      ],
+    );
+  }
 }
