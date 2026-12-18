@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/report_template_assembly.dart';
 import '../report_defaults.dart';
 import '../report_design_actions.dart';
@@ -41,7 +44,7 @@ class ReportTemplateLanguageChips extends StatelessWidget {
       child: Row(
         children: [
           Padding(
-            padding: const EdgeInsets.only(right: 6),
+            padding: const EdgeInsets.only(right: KitMetrics.chipInset),
             child: ChoiceChip(
               key: const ValueKey('invoice-template-lang-default'),
               label: Text(
@@ -53,7 +56,7 @@ class ReportTemplateLanguageChips extends StatelessWidget {
           ),
           for (final lang in reportTemplateLanguages)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsets.only(right: KitMetrics.chipInset),
               child: ChoiceChip(
                 key: ValueKey('invoice-template-lang-$lang'),
                 // #1191 — the chip's own tick would land on the dot.
@@ -110,7 +113,7 @@ class ReportTemplateDocChips extends StatelessWidget {
       children: [
         for (final (doc, label) in docs)
           Padding(
-            padding: const EdgeInsets.only(right: 6),
+            padding: const EdgeInsets.only(right: KitMetrics.chipInset),
             child: ChoiceChip(
               key: ValueKey('invoice-template-doc-$doc'),
               label: Text(label),
@@ -147,18 +150,14 @@ class ReportMarkupBands extends StatelessWidget {
       int minLines = 3,
     }) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: TextField(
+      child: AppTextField(
         key: ValueKey(key),
         controller: controller,
+        label: label,
         onTap: () => onFocus(controller),
         minLines: minLines,
         maxLines: 14,
-        style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
-        decoration: InputDecoration(
-          labelText: label,
-          alignLabelWithHint: true,
-          border: const OutlineInputBorder(),
-        ),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
       ),
     );
     return Column(
@@ -223,16 +222,16 @@ class ReportTemplateActions extends StatelessWidget {
       runSpacing: AppSpacing.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        PopupMenuButton<ReportPreset>(
+        ChoiceMenuButton<ReportPreset>(
           key: const ValueKey('invoice-template-presets'),
           enabled: !busy,
           onSelected: onPreset,
-          itemBuilder: (context) => [
+          choices: () => [
             for (final preset in presetsForDoc(doc, l10n))
-              PopupMenuItem(
+              MenuChoice(
                 key: ValueKey('invoice-template-preset-${preset.id}'),
                 value: preset,
-                child: Text(preset.name),
+                label: preset.name,
               ),
           ],
           child: TextButton.icon(
@@ -254,20 +253,20 @@ class ReportTemplateActions extends StatelessWidget {
           label: Text(l10n.invoiceTemplateQuickPreview),
           onPressed: busy ? null : onQuickPreview,
         ),
-        PopupMenuButton<bool>(
+        ChoiceMenuButton<bool>(
           key: const ValueKey('invoice-template-pdf'),
           enabled: !busy,
           onSelected: onPdf,
-          itemBuilder: (context) => [
-            PopupMenuItem(
+          choices: () => [
+            MenuChoice(
               key: const ValueKey('invoice-template-download'),
               value: true,
-              child: Text(l10n.invoiceTemplateDownload),
+              label: l10n.invoiceTemplateDownload,
             ),
-            PopupMenuItem(
+            MenuChoice(
               key: const ValueKey('invoice-template-share'),
               value: false,
-              child: Text(l10n.invoiceTemplateShare),
+              label: l10n.invoiceTemplateShare,
             ),
           ],
           child: OutlinedButton.icon(

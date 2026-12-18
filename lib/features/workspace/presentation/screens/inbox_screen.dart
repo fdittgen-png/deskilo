@@ -104,7 +104,7 @@ class _AlertsHeader extends ConsumerWidget {
         : (l10n.tabEvents);
     return Padding(
       key: const ValueKey('inbox-tab-alerts'),
-      padding: const EdgeInsets.fromLTRB(AppSpacing.sm, 0, AppSpacing.md, 0),
+      padding: const EdgeInsets.only(left: AppSpacing.sm, right: AppSpacing.md),
       child: Row(
         children: [
           Flexible(

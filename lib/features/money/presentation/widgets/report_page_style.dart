@@ -20,7 +20,7 @@ abstract final class ReportPage {
   static const double width = 595.27559;
   static const double height = 841.88976;
 
-  /// `invoice_pdf.dart`: `margin: EdgeInsets.fromLTRB(48, 44, 48, 44)`.
+  /// `invoice_pdf.dart` once drew 48 × 44 pt margins.
   // #873 — 20 mm all round, the one number the engine also uses.
   static const EdgeInsets margins = EdgeInsets.all(pageMargin);
 

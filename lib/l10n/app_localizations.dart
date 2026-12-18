@@ -2246,6 +2246,12 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.'**
+  String appointmentHeldForDeposit(String amount, String time, String number);
+
   /// #3637 the next free times a refusal names
   ///
   /// In en, this message translates to:
@@ -2263,6 +2269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No free time that day. Try another day or anyone.'**
   String get appointmentNoTimes;
+
+  /// #3637 the action that opens the person's finances to pay a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get appointmentPayDeposit;
 
   /// #3637 the practitioner picked
   ///
@@ -4573,6 +4585,12 @@ abstract class AppLocalizations {
   /// **'Bank statement'**
   String get bankFileTypeLabel;
 
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 20022 account report (camt.052)'**
+  String get bankFormatCamt052;
+
   /// #2380 Format: ISO 20022 end-of-day statement.
   ///
   /// In en, this message translates to:
@@ -4584,6 +4602,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ISO 20022 notification (camt.054)'**
   String get bankFormatCamt054;
+
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'French bank statement (CFONB 120)'**
+  String get bankFormatCfonb120;
 
   /// #2380 Format: Belgian CODA.
   ///
@@ -4608,6 +4632,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OFX / QFX'**
   String get bankFormatOfx;
+
+  /// #5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Quicken (QIF)'**
+  String get bankFormatQif;
 
   /// #2380 Format dialog and CSV sheet: read the file.
   ///
@@ -4668,6 +4698,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duplicate'**
   String get bankLineDuplicate;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment'**
+  String get bankLineKindCard;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash withdrawal'**
+  String get bankLineKindCashWithdrawal;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get bankLineKindCheque;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct debit'**
+  String get bankLineKindDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankLineKindFee;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant transfer'**
+  String get bankLineKindInstantTransfer;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned direct debit'**
+  String get bankLineKindReturnedDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get bankLineKindTransfer;
 
   /// #2380 Movement status: matched to an invoice.
   ///
@@ -4758,6 +4836,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5067 Bank import preview: the bank account the file lands on, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get bankPreviewAccount;
+
+  /// #5067 Bank import preview: a choice in the account list: add the file's account as a new bank account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {account} as a new account'**
+  String bankPreviewAccountAddNew(String account);
+
+  /// #5067 Bank import preview: the new account could not be added or the file's account recorded on the chosen one.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account could not be saved. Nothing was imported.'**
+  String get bankPreviewAccountFailed;
+
+  /// #5067 Bank import preview: no account of the business is known by the file's account name or IBAN.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank account of this business is known as {account}. Add it, or choose the account this file is of.'**
+  String bankPreviewAccountUnknown(String account);
+
+  /// #5067 Bank import preview: a movement an earlier statement already holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Already imported'**
+  String get bankPreviewAlreadyImported;
+
+  /// #5067 Bank import preview: the balance after the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get bankPreviewClosing;
+
+  /// #5067 Bank import preview: the file's detected format, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get bankPreviewFormat;
+
+  /// #5067 Bank import preview: the import button with the number of movements it adds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}'**
+  String bankPreviewImport(int count);
+
+  /// #5067 Bank import preview: a movement nothing is proposed for.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing proposed'**
+  String get bankPreviewNoProposal;
+
+  /// #5067 Bank import preview: a balance the file does not state.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the file'**
+  String get bankPreviewNotStated;
+
+  /// #5067 Bank import preview: the balance before the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get bankPreviewOpening;
+
+  /// #5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, worked out from the closing balance'**
+  String bankPreviewOpeningDerived(String amount);
+
+  /// #5067 Bank import preview: the first and last day of the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get bankPreviewPeriod;
+
+  /// #5067 Bank import preview: the period: first – last day.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String bankPreviewPeriodValue(String from, String to);
+
+  /// #5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: invoice {number}, {member}'**
+  String bankPreviewProposed(String number, String member);
+
+  /// #5067 Bank import preview: the import preview's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a bank statement'**
+  String get bankPreviewTitle;
 
   /// #2380 partial bank reconciliation report: bankReconAccount.
   ///
@@ -36616,6 +36790,54 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageTitle;
 
+  /// #3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'{late} received for the deposit {number} of {deposit}'**
+  String lateDepositAmounts(String late, String number, String deposit);
+
+  /// #3637 settle: the money is kept as the customer's credit
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as credit'**
+  String get lateDepositKeptAsCredit;
+
+  /// #3637 one late deposit: who, what and when
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {service} · {date}'**
+  String lateDepositLine(String name, String service, String date);
+
+  /// #3637 settling a late deposit failed
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be noted. Try again.'**
+  String get lateDepositNotSettled;
+
+  /// #3637 settle: the money was refunded
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get lateDepositRefunded;
+
+  /// #3637 after settling a late deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Noted'**
+  String get lateDepositSettled;
+
+  /// #3637 what the card says
+  ///
+  /// In en, this message translates to:
+  /// **'These appointments were not kept: the money stays the customer\'s credit until you say whether it was refunded or is kept as credit.'**
+  String get lateDepositsIntro;
+
+  /// #3637 the card of deposits paid after their hold ended
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits paid after their hold ended'**
+  String get lateDepositsTitle;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -44613,17 +44835,23 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
-  /// The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day
+  /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
-  String get navLevelOperations;
+  /// **'Book a class'**
+  String get navBookClass;
 
-  /// The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
+  /// The second-level fold inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
   ///
   /// In en, this message translates to:
   /// **'Setup'**
   String get navLevelSetup;
+
+  /// #4836 the label over the last part of the business menu (drawer, sidebar): the task wizard, the document library, privacy and the settings, which belong to the space rather than to a module; not a control
+  ///
+  /// In en, this message translates to:
+  /// **'This space'**
+  String get navPartThisSpace;
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///
@@ -55050,6 +55278,12 @@ abstract class AppLocalizations {
   /// **'This invoice is not one of this business. Nothing was taken.'**
   String get refusalCounterInvoiceOther;
 
+  /// #4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)
+  ///
+  /// In en, this message translates to:
+  /// **'This is kept as it was recorded and cannot be changed now.'**
+  String get refusalCounterKept;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -55325,6 +55559,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A course is put on the timetable as its series.'**
   String get refusalSessionCourseSeriesRequired;
+
+  /// #3637 a booking refused: the person holds as many unpaid deposits as the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'You already hold {n, plural, one{1 appointment} other{{n} appointments}} with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.'**
+  String refusalSessionDepositPending(int n);
+
+  /// #3637 a booking refused: the free cancellation ends before the deposit's hold would
+  ///
+  /// In en, this message translates to:
+  /// **'This time is too close to pay its deposit before the free cancellation ends. Pick a later time.'**
+  String get refusalSessionDepositTooLate;
+
+  /// #3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
+  String get refusalSessionDepositUnsupported;
 
   /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
   ///
@@ -60748,6 +61000,30 @@ abstract class AppLocalizations {
   /// **'{name} (retired)'**
   String servicesCategoryRetired(String name);
 
+  /// #3637 the helper under the deposit field
+  ///
+  /// In en, this message translates to:
+  /// **'Empty follows the business\'s setting; 0 asks none'**
+  String get servicesDepositHelp;
+
+  /// #3637 the service sheet: the share of the price asked as a deposit for an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit (% of the price)'**
+  String get servicesDepositPercent;
+
+  /// #3637 the deposit field when its share is above the bound
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit is at most {max} of the price'**
+  String servicesDepositRange(String max);
+
+  /// #3637 the deposit field where the country invoices no deposit
+  ///
+  /// In en, this message translates to:
+  /// **'No deposit is invoiced in {country} yet: an appointment here asks none.'**
+  String servicesDepositUnavailable(String country);
+
   /// #3552 the service editor: what a stranger reads about the service
   ///
   /// In en, this message translates to:
@@ -62955,6 +63231,12 @@ abstract class AppLocalizations {
   /// **'What you declare about the fiscal rules for a sale at the counter: none means no fiscal cash-register obligation applies to your business (your own declaration, recorded on each receipt); register required means one does. A receipt is issued only where your country\'s operation is supported under the case you declare.'**
   String get settingHintCounterFiscalObligation;
 
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.'**
+  String get settingHintCounterFiscalYearStartMonth;
+
   /// #4448 a till layout setting
   ///
   /// In en, this message translates to:
@@ -63429,6 +63711,24 @@ abstract class AppLocalizations {
   /// **'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.'**
   String get settingHintSessionsAppointmentBufferBeforeMinutes;
 
+  /// #3637 the hint of the deposit share
+  ///
+  /// In en, this message translates to:
+  /// **'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business\'s country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.'**
+  String get settingHintSessionsAppointmentDepositPercent;
+
+  /// #3637 the hint of the hold length
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.'**
+  String get settingHintSessionsAppointmentHoldMinutes;
+
+  /// #3637 the hint of the unpaid deposit limit
+  ///
+  /// In en, this message translates to:
+  /// **'How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.'**
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits;
+
   /// #3637 the setting's hint
   ///
   /// In en, this message translates to:
@@ -63890,6 +64190,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal rules for counter sales'**
   String get settingLabelCounterFiscalObligation;
+
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'Month the fiscal year starts in'**
+  String get settingLabelCounterFiscalYearStartMonth;
 
   /// #4448 a till layout setting
   ///
@@ -64364,6 +64670,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointments: time kept free before'**
   String get settingLabelSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting: the share of the price asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: deposit (% of the price)'**
+  String get settingLabelSessionsAppointmentDepositPercent;
+
+  /// #3637 the setting: how long a time is held while its deposit is paid
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time held while the deposit is paid'**
+  String get settingLabelSessionsAppointmentHoldMinutes;
+
+  /// #3637 the setting: how many unpaid deposits a person may hold at once
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: unpaid deposits a person may hold'**
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits;
 
   /// #3637 the setting: the step between two free times
   ///
@@ -80369,11 +80693,65 @@ abstract class AppLocalizations {
   /// **'Closed periods'**
   String get tillJournalClosesTitle;
 
+  /// #4929 a month that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{A till session of this month is still open or not yet in a day close. Close it and its day first.} other{{sessions} till sessions of this month are still open or not yet in a day close. Close them and their days first.}}'**
+  String tillJournalDayOpen(int sessions);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not fiscal evidence: {reason}'**
+  String tillJournalEvidenceFails(String reason);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.'**
+  String get tillJournalEvidenceHolds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'a signature does not hold with the keys the business lists.'**
+  String get tillJournalEvidenceKeys;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the entries or the totals are not the period the signed close states.'**
+  String get tillJournalEvidenceMismatch;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the close does not state the bounds of its period (a close made before they were stated).'**
+  String get tillJournalEvidenceNoBounds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the archive itself does not hold together.'**
+  String get tillJournalEvidenceStructure;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'an entry or the close still waits for its signature.'**
+  String get tillJournalEvidenceUnsigned;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
   /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
   String get tillJournalKept;
+
+  /// #4929 a fiscal year that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{One month of this fiscal year is not closed yet. Close each month first.} other{{months} months of this fiscal year are not closed yet. Close each month first.}}'**
+  String tillJournalMonthsOpen(int months);
 
   /// #4371 the till journal screen
   ///
@@ -80422,6 +80800,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waits for its signature'**
   String get tillJournalWaitsSignature;
+
+  /// #4929 a fiscal year that overlaps one already closed
+  ///
+  /// In en, this message translates to:
+  /// **'This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.'**
+  String get tillJournalYearOverlap;
 
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///

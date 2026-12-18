@@ -80,7 +80,7 @@ void main() {
       expect(repo.sent, [(id: 'request-one', body: 'Is October available?')]);
       expect(
         tester
-            .widget<TextField>(find.byKey(const ValueKey('application-reply')))
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('application-reply')), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         isEmpty,
@@ -105,7 +105,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<TextField>(find.byKey(const ValueKey('application-reply')))
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('application-reply')), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         'Please reconsider.',

@@ -17,6 +17,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -220,15 +221,13 @@ class _ColoursScreenState extends ConsumerState<ColoursScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('colours-hex'),
             controller: _field,
             enabled: !_busy,
-            decoration: InputDecoration(
-              labelText: l10n.coloursHexLabel,
-              hintText: '#C2410C',
-              helperText: l10n.coloursHexHint,
-            ),
+            label: l10n.coloursHexLabel,
+            hint: '#C2410C',
+            helper: l10n.coloursHexHint,
             onChanged: (_) => setState(() {}),
           ),
           if (refusals.isNotEmpty) ...[

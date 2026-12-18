@@ -38,9 +38,7 @@ void main() {
 
     expect(
         find.byKey(const ValueKey('conversation-thread')), findsOneWidget);
-    final composer = tester.widget<TextField>(
-      find.byKey(const ValueKey('member-note-body')),
-    );
+    final composer = tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('member-note-body')), matching: find.byType(TextField), matchRoot: true));
     expect(composer.controller!.text, startsWith('[res:res-foreign|'));
   });
 
@@ -85,9 +83,7 @@ void main() {
 
     expect(
         find.byKey(const ValueKey('conversation-thread')), findsOneWidget);
-    final composer = tester.widget<TextField>(
-      find.byKey(const ValueKey('member-note-body')),
-    );
+    final composer = tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('member-note-body')), matching: find.byType(TextField), matchRoot: true));
     expect(composer.controller!.text, contains('[res:res-foreign|'));
   });
 }

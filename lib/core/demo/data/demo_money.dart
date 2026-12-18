@@ -71,12 +71,13 @@ const demoStudioClass = ServiceItem(
         offeredAs: ServiceOffer.klass, usualCapacity: 12, roomKind: 'Studio', delivery: ServiceDelivery.onSite));
 
 /// #3637 -- the reference business's appointment: a massage of an hour in a cabin, a quarter of an hour
-/// kept after it to tidy up, offered every half hour, added with the class.
+/// kept after it to tidy up, offered every half hour, a quarter of its price asked as a deposit.
 const demoStudioMassageId = 'demo-service-massage';
 const demoStudioMassage = ServiceItem(
     id: demoStudioMassageId, workspaceId: 'ws-1', name: 'Massage', priceCents: 6000, active: true, durationMinutes: 60,
     session: ServiceSessionFacts(offeredAs: ServiceOffer.appointment, usualCapacity: 1, roomKind: 'Cabine',
-        delivery: ServiceDelivery.onSite, appointment: AppointmentTimes(bufferAfter: 15, step: 30)));
+        delivery: ServiceDelivery.onSite,
+        appointment: AppointmentTimes(bufferAfter: 15, step: 30, depositPercent: 25)));
 
 /// #3631 -- Studio Brighton's two classes, in pence: Yoga Flow for twelve, Pilates Mat for eight, in a studio room.
 const demoStudioYogaFlowId = 'demo-studio-yoga-flow';

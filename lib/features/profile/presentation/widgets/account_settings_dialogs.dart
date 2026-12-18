@@ -147,14 +147,13 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(
+            AppTextField(
               key: const ValueKey('address-field'),
               controller: _controller,
               maxLines: 3,
               maxLength: TextLimits.profileAddress,
-              decoration: InputDecoration(
-                labelText: l10n.addressTitle,
-              ),
+              autofillHints: const [AutofillHints.fullStreetAddress],
+              label: l10n.addressTitle,
             ),
             // 0069 — what the e-invoice needs beyond the street: the
             // country, and the VAT id of a member who invoices as a
@@ -180,16 +179,14 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppTextField(
               key: const ValueKey('address-vat-id'),
               controller: _vatId,
               textCapitalization: TextCapitalization.characters,
-              decoration: InputDecoration(
-                labelText: l10n.addressVatIdLabel,
-                suffixIcon: HelpDot(
-                  l10n.helpTopicSettings,
-                  anchor: HelpAnchor.profileVatId,
-                ),
+              label: l10n.addressVatIdLabel,
+              help: HelpDot(
+                l10n.helpTopicSettings,
+                anchor: HelpAnchor.profileVatId,
               ),
             ),
           ],

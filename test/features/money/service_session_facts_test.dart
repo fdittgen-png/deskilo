@@ -15,7 +15,7 @@ void main() {
     expect(facts.toRow(), {
       'offered_as': 'class', 'usual_capacity': 12, 'level': 'Beginners', 'room_kind': 'yoga', 'delivery': 'on_site',
       // #3637 -- a class keeps no appointment times of its own
-      'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null,
+      'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null, 'session_deposit_percent': null,
     });
   });
 
@@ -25,7 +25,7 @@ void main() {
     expect(facts.offered, isFalse);
     expect(const ServiceSessionFacts(level: 'x', usualCapacity: 3).toRow(),
         {'offered_as': null, 'usual_capacity': null, 'level': null, 'room_kind': null, 'delivery': null,
-         'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null});
+         'session_buffer_before_minutes': null, 'session_buffer_after_minutes': null, 'session_step_minutes': null, 'session_deposit_percent': null});
   });
 
   test('an offer or a delivery a newer server sends reads as unknown and is never written back', () {

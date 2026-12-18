@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/expense_schedule.dart';
 import '../../providers/expense_schedule_providers.dart';
@@ -99,31 +100,27 @@ class _ExpenseOccurrenceCardState extends ConsumerState<ExpenseOccurrenceCard> {
                 ),
               ),
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppTextField(
               key: ValueKey('occurrence-amount-${o.id}'),
               controller: _amount,
-              decoration: InputDecoration(
-                labelText: l10n.moneyAmountLabel,
-                suffixText: widget.currency.currencyName,
-                helperText: scheduled == null
-                    ? null
-                    : (l10n.occurrenceScheduledAmount(
-                        widget.currency.formatMinor(scheduled),
-                      )),
-              ),
+              label: l10n.moneyAmountLabel,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
               onChanged: (_) => setState(() {}),
+              suffixText: widget.currency.currencyName,
+              helper: scheduled == null
+                    ? null
+                    : (l10n.occurrenceScheduledAmount(
+                        widget.currency.formatMinor(scheduled),
+                      )),
             ),
             if (explain) ...[
               const SizedBox(height: AppSpacing.sm),
-              TextField(
+              AppTextField(
                 key: ValueKey('occurrence-reason-${o.id}'),
                 controller: _reason,
-                decoration: InputDecoration(
-                  labelText: l10n.occurrenceReasonLabel,
-                ),
+                label: l10n.occurrenceReasonLabel,
               ),
             ],
             const SizedBox(height: AppSpacing.sm),

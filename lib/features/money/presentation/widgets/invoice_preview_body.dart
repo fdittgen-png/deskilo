@@ -71,7 +71,7 @@ class InvoicePreviewBody extends ConsumerWidget {
   }
 
   Widget _lineRow(BuildContext context, int index, InvoiceLine line) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 2),
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
     child: Row(
       key: ValueKey('invoice-preview-line-$index'),
       children: [
@@ -111,7 +111,7 @@ class InvoicePreviewBody extends ConsumerWidget {
         if (total.vatCents > 0)
           Padding(
             key: ValueKey('invoice-preview-vat-${total.percent}'),
-            padding: const EdgeInsets.symmetric(vertical: 2),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
             child: Row(
               children: [
                 Expanded(

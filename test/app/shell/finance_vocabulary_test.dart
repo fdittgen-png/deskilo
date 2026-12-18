@@ -81,7 +81,6 @@ void main() {
       final labels = <String, String>{
         'group sales': l.uxNavSales,
         'group cash': l.uxNavFinance,
-        'level operations': l.navLevelOperations,
         'level reports': l.uxReportsTitle,
         'level setup': l.navLevelSetup,
         'accounting': l.hubAccountingTitle,

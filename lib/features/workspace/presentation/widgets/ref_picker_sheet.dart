@@ -21,6 +21,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'ref_picker_chips.dart';
 import 'ref_picker_filter.dart';
@@ -195,18 +197,13 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: TextField(
+                      child: AppSearchField(
                         key: Key('${widget.keyPrefix}-filter'),
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.search),
-                          isDense: true,
-                          border: const OutlineInputBorder(),
-                          labelText: l10n.noteRefFilterLabel,
-                          helperText:
-                              l10n.noteRefFilterCount(
-                                visible.length,
-                                widget.candidates.length,
-                              ),
+                        dense: true,
+                        label: l10n.noteRefFilterLabel,
+                        helper: l10n.noteRefFilterCount(
+                          visible.length,
+                          widget.candidates.length,
                         ),
                         onChanged: (value) => setState(
                           () => _filter = _filter.copyWith(query: value),
@@ -256,17 +253,16 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
                 child: Row(
                   children: [
                     if (sortable)
-                      PopupMenuButton<RefSort>(
+                      ChoiceMenuButton<RefSort>(
                         key: Key('${widget.keyPrefix}-sort'),
                         tooltip: l10n.meSortTooltip,
-                        initialValue: _filter.sort,
                         onSelected: (s) =>
                             setState(() => _filter = _filter.copyWith(sort: s)),
-                        itemBuilder: (_) => [
+                        choices: () => [
                           for (final s in RefSort.values)
-                            PopupMenuItem(
-                              value: s,
-                              child: Text(_sortLabel(l10n, s)),
+                            MenuChoice(
+                              key: ValueKey('${widget.keyPrefix}-sort-${s.name}'),
+                              value: s, checked: s == _filter.sort, label: _sortLabel(l10n, s),
                             ),
                         ],
                         child: Padding(

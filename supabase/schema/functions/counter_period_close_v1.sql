@@ -13,9 +13,13 @@ declare
   v_from date;
   v_to date;
   v_tz text;
+  v_from_at timestamptz;
+  v_to_at timestamptz;
+  v_start_month int;
   v_close public.counter_journal_entries;
+  v_streams jsonb;
+  v_open bigint;
   v_unsigned bigint;
-  v_sales jsonb;
   v_result jsonb;
 begin
   v_me := public.counter_finance_actor(p_workspace_id);
@@ -26,7 +30,9 @@ begin
   if not public.feature_effective(p_workspace_id, 'counterIscaFr') then
     perform public.refuse('DKL14', jsonb_build_object('reason', 'journal_off'));
   end if;
-  v_from := case p_kind when 'month' then (p_period || '-01')::date else (p_period || '-01-01')::date end;
+  -- a fiscal year starts on the first of its configured month and is named by the year it starts in
+  v_start_month := coalesce((public.setting_value(p_workspace_id, 'counter.fiscal_year_start_month') #>> '{}')::int, 1);
+  v_from := case p_kind when 'month' then (p_period || '-01')::date else make_date(p_period::int, v_start_month, 1) end;
   v_to := case p_kind when 'month' then (v_from + make_interval(months => 1))::date else (v_from + make_interval(years => 1))::date end;
   if v_to > public.workspace_today(p_workspace_id) then
     perform public.refuse('DKL14', jsonb_build_object('reason', 'future'));
@@ -43,25 +49,47 @@ begin
      and e.body::jsonb ->> 'period' = p_period;
   if v_close.id is null then
     select coalesce(w.timezone, 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
+    v_from_at := v_from::timestamp at time zone v_tz;
+    v_to_at := v_to::timestamp at time zone v_tz;
+    if p_kind = 'year' then
+      -- two closes never cover one day: a year starting elsewhere than a closed year it overlaps is refused
+      if exists (select 1 from public.counter_journal_entries e
+                  where e.workspace_id = p_workspace_id and e.stream = 'business' and e.kind = 'year_close'
+                    and (e.body::jsonb ->> 'from')::date < v_to and (e.body::jsonb ->> 'to')::date > v_from) then
+        perform public.refuse('DKL14', jsonb_build_object('reason', 'year_overlap'));
+      end if;
+      select count(*) into v_open from generate_series(v_from, v_to - 1, make_interval(months => 1)) m(d)
+       where not exists (select 1 from public.counter_journal_entries e
+                          where e.workspace_id = p_workspace_id and e.stream = 'business' and e.kind = 'month_close'
+                            and e.body::jsonb ->> 'period' = to_char(m.d, 'YYYY-MM'));
+      if v_open > 0 then
+        perform public.refuse('DKL14', jsonb_build_object('reason', 'months_open', 'months', v_open));
+      end if;
+    else
+      -- each day of the month is closed first: no session it opened is still open or outside a day close
+      select count(*) into v_open from public.counter_till_sessions s
+       where s.workspace_id = p_workspace_id and s.opened_at >= v_from_at and s.opened_at < v_to_at
+         and (s.state <> 'closed' or s.day_close_id is null);
+      if v_open > 0 then
+        perform public.refuse('DKL14', jsonb_build_object('reason', 'day_open', 'sessions', v_open));
+      end if;
+    end if;
+    v_streams := public.counter_journal_bounds(p_workspace_id, v_from_at, v_to_at);
+    -- every entry up to the period's end is signed, and the business stream up to the close
     select count(*) into v_unsigned from public.counter_journal_entries e
-     where e.workspace_id = p_workspace_id and e.signature = '' and (e.occurred_at at time zone v_tz)::date < v_to;
+      left join jsonb_each(v_streams) b on b.key = e.stream
+     where e.workspace_id = p_workspace_id and e.signature = ''
+       and (e.stream = 'business' or e.position <= (b.value #>> '{end,position}')::bigint);
     if v_unsigned > 0 then
       perform public.refuse('DKL14', jsonb_build_object('reason', 'unsigned', 'entries', v_unsigned));
     end if;
-    select coalesce(jsonb_agg(jsonb_build_object('currency', s.currency, 'sales_minor', s.sales, 'corrections_minor', s.corrections,
-                                                 'receipts', s.receipts) order by s.currency), '[]'::jsonb)
-      into v_sales
-      from (select b ->> 'currency' currency,
-                   sum(case when e.kind = 'receipt' then greatest((b ->> 'total_minor')::bigint, 0) else 0 end) sales,
-                   sum(case when e.kind = 'correction' then abs((b ->> 'total_minor')::bigint) else 0 end) corrections,
-                   count(*) receipts
-              from public.counter_journal_entries e, lateral (select e.body::jsonb b) x
-             where e.workspace_id = p_workspace_id and e.kind in ('receipt', 'correction')
-               and (e.occurred_at at time zone v_tz)::date >= v_from and (e.occurred_at at time zone v_tz)::date < v_to
-             group by 1) s;
     v_close := public.counter_journal_append(p_workspace_id, 'business', p_kind || '_close', null, jsonb_build_object(
-      'period', p_period, 'from', v_from, 'to', v_to, 'closed_by_member_id', v_me, 'period_totals', v_sales,
-      'grand_totals', public.counter_journal_totals(p_workspace_id), 'heads', public.counter_journal_heads(p_workspace_id)));
+      'period', p_period, 'from', v_from, 'to', v_to, 'closed_by_member_id', v_me,
+      'period_totals', public.counter_journal_period_totals(p_workspace_id, v_streams),
+      'grand_totals', public.counter_journal_totals(p_workspace_id), 'heads', public.counter_journal_heads(p_workspace_id),
+      'bounds_format', 1, 'time_zone', v_tz, 'from_at', v_from_at, 'to_at', v_to_at, 'streams', v_streams,
+      'grand_totals_as_of', public.counter_journal_totals_as_of(p_workspace_id, v_streams))
+      || case when p_kind = 'year' then jsonb_build_object('fiscal_year_start_month', v_start_month) else '{}'::jsonb end);
   end if;
   v_result := jsonb_build_object('entry_id', v_close.id, 'position', v_close.position, 'hash', v_close.hash,
                                  'body', v_close.body::jsonb, 'replayed', false);

@@ -2605,40 +2605,40 @@
   {
    "id": "user-start-navigation",
    "lang": "fr",
-   "file": "user-start-navigation.fr.b8fa17aa9.jpg",
+   "file": "user-start-navigation.fr.bb6f8a2ed.jpg",
    "parts": [
-    "user-start-navigation--menu.fr.b8fa17aa9.jpg",
-    "user-start-navigation--groups.fr.b8fa17aa9.jpg"
+    "user-start-navigation--menu.fr.bb6f8a2ed.jpg",
+    "user-start-navigation--groups.fr.bb6f8a2ed.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "b6f8a2ed",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the menu opened from the hamburger"
   },
   {
    "id": "user-start-navigation--header",
    "lang": "fr",
-   "file": "user-start-navigation--header.fr.b8fa17aa9.jpg",
+   "file": "user-start-navigation--header.fr.bb6f8a2ed.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "b6f8a2ed",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the title bar buttons"
   },
   {
    "id": "user-start-navigation--sidebar",
    "lang": "fr",
-   "file": "user-start-navigation--sidebar.fr.b8fa17aa9.jpg",
+   "file": "user-start-navigation--sidebar.fr.b5d6c3db6.jpg",
    "parts": [],
    "persona": "owner",
    "view": "desktop",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "5d6c3db6",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the permanent sidebar on a wide window"
   },
   {

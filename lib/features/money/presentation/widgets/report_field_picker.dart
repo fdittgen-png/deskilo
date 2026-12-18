@@ -5,6 +5,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_placeholder.dart';
@@ -250,16 +251,12 @@ class _FieldPickerSheetState extends State<_FieldPickerSheet> {
             Text(l10n.reportDesignerFields,
                 style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppSearchField(
               key: const ValueKey('report-fields-search'),
               autofocus: true,
               onChanged: (v) => setState(() => _query = v),
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText:
-                    l10n.reportDesignerFieldsSearch,
-                isDense: true,
-              ),
+              hint: l10n.reportDesignerFieldsSearch,
+              dense: true,
             ),
             const SizedBox(height: AppSpacing.sm),
             Flexible(

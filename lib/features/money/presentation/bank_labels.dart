@@ -12,6 +12,9 @@ import '../domain/bank/csv_statement.dart';
 String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
   BankFileFormat.camt053 => l10n.bankFormatCamt053,
   BankFileFormat.camt054 => l10n.bankFormatCamt054,
+  BankFileFormat.camt052 => l10n.bankFormatCamt052,
+  BankFileFormat.cfonb120 => l10n.bankFormatCfonb120,
+  BankFileFormat.qif => l10n.bankFormatQif,
   BankFileFormat.mt940 => l10n.bankFormatMt940,
   BankFileFormat.coda => l10n.bankFormatCoda,
   BankFileFormat.ofx => l10n.bankFormatOfx,

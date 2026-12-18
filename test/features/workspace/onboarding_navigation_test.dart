@@ -44,7 +44,7 @@ void main() {
     await tester.pump();
     await router.routeInformationProvider.didPushRouteInformation(RouteInformation(uri: Uri.parse('/')));
     await tester.pump();
-    expect(tester.widget<TextFormField>(name).controller!.text, 'Browser draft');
+    expect(tester.widget<TextField>(find.descendant(of: name, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Browser draft');
     unawaited(router.routeInformationProvider.didPushRouteInformation(RouteInformation(uri: Uri.parse('/'))));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
@@ -72,7 +72,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    expect(tester.widget<TextFormField>(name).controller!.text, 'Draft to keep');
+    expect(tester.widget<TextField>(find.descendant(of: name, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Draft to keep');
     expect(find.byType(AlertDialog), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();
@@ -80,7 +80,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('wizard-keep-draft')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    expect(tester.widget<TextFormField>(name).controller!.text, 'Draft to keep');
+    expect(tester.widget<TextField>(find.descendant(of: name, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Draft to keep');
     await tester.tap(find.byType(BackButton));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));

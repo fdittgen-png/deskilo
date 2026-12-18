@@ -12,6 +12,8 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import 'ref_picker_filter.dart';
 
 /// Shows the panel; returns the filter the person settled on, or null when
@@ -168,15 +170,11 @@ class _PanelState<T extends RefFilterable> extends State<_Panel<T>> {
           if (refFacetOptions(widget.all, _filter, facet.key).length >=
               _searchableFrom)
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: TextField(
+              padding: const EdgeInsets.only(bottom: KitMetrics.chipInset),
+              child: AppSearchField(
                 key: Key('${widget.keyPrefix}-facet-${facet.key}-search'),
-                decoration: InputDecoration(
-                  isDense: true,
-                  prefixIcon: const Icon(Icons.search, size: 20),
-                  border: const OutlineInputBorder(),
-                  hintText: l10n.refFilterFindIn(facet.label),
-                ),
+                dense: true,
+                hint: l10n.refFilterFindIn(facet.label),
                 onChanged: (v) => setState(() => _search[facet.key] = v),
               ),
             ),

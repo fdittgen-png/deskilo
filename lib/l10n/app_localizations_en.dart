@@ -1329,6 +1329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentDay => 'Day';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Next free times';
 
   @override
@@ -1338,6 +1343,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'No free time that day. Try another day or anyone.';
+
+  @override
+  String get appointmentPayDeposit => 'Pay';
 
   @override
   String get appointmentPractitioner => 'With whom';
@@ -2809,10 +2817,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankFileTypeLabel => 'Bank statement';
 
   @override
+  String get bankFormatCamt052 => 'ISO 20022 account report (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'ISO 20022 statement (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'ISO 20022 notification (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'French bank statement (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Belgium)';
@@ -2825,6 +2839,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Read';
@@ -2872,6 +2889,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineDuplicate => 'Duplicate';
+
+  @override
+  String get bankLineKindCard => 'Card payment';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Cash withdrawal';
+
+  @override
+  String get bankLineKindCheque => 'Cheque';
+
+  @override
+  String get bankLineKindDirectDebit => 'Direct debit';
+
+  @override
+  String get bankLineKindFee => 'Bank fee';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Instant transfer';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Returned direct debit';
+
+  @override
+  String get bankLineKindTransfer => 'Transfer';
 
   @override
   String bankLineMatched(String number) {
@@ -2926,6 +2967,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankPreviewAccount => 'Bank account';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Add $account as a new account';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'The bank account could not be saved. Nothing was imported.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'No bank account of this business is known as $account. Add it, or choose the account this file is of.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Already imported';
+
+  @override
+  String get bankPreviewClosing => 'Closing balance';
+
+  @override
+  String get bankPreviewFormat => 'Format';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count movements',
+      one: 'Import 1 movement',
+      zero: 'Import (nothing new)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Nothing proposed';
+
+  @override
+  String get bankPreviewNotStated => 'Not in the file';
+
+  @override
+  String get bankPreviewOpening => 'Opening balance';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, worked out from the closing balance';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Period';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposed: invoice $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Import a bank statement';
 
   @override
   String get bankReconAccount => 'Account';
@@ -23169,6 +23278,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageTitle => 'Language';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late received for the deposit $number of $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Kept as credit';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled => 'This could not be noted. Try again.';
+
+  @override
+  String get lateDepositRefunded => 'Refunded';
+
+  @override
+  String get lateDepositSettled => 'Noted';
+
+  @override
+  String get lateDepositsIntro =>
+      'These appointments were not kept: the money stays the customer\'s credit until you say whether it was refunded or is kept as credit.';
+
+  @override
+  String get lateDepositsTitle => 'Deposits paid after their hold ended';
+
+  @override
   String get leaseAdd => 'Add a lease';
 
   @override
@@ -28093,10 +28231,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myVisitsTitle => 'My visits';
 
   @override
-  String get navLevelOperations => 'Operations';
+  String get navBookClass => 'Book a class';
 
   @override
   String get navLevelSetup => 'Setup';
+
+  @override
+  String get navPartThisSpace => 'This space';
 
   @override
   String get navPurchasesGroup => 'Purchases & suppliers';
@@ -34578,6 +34719,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This invoice is not one of this business. Nothing was taken.';
 
   @override
+  String get refusalCounterKept =>
+      'This is kept as it was recorded and cannot be changed now.';
+
+  @override
   String get refusalCounterNotOpen =>
       'This receipt is no longer an open draft, or a receipt was already issued for the same sale.';
 
@@ -34762,6 +34907,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionCourseSeriesRequired =>
       'A course is put on the timetable as its series.';
+
+  @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n appointments',
+      one: '1 appointment',
+    );
+    return 'You already hold $_temp0 with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'This time is too close to pay its deposit before the free cancellation ends. Pick a later time.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
 
   @override
   String get refusalSessionEngagementDates =>
@@ -38135,6 +38299,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Empty follows the business\'s setting; 0 asks none';
+
+  @override
+  String get servicesDepositPercent => 'Deposit (% of the price)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'A deposit is at most $max of the price';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'No deposit is invoiced in $country yet: an appointment here asks none.';
+  }
+
+  @override
   String get servicesDescription => 'Description';
 
   @override
@@ -39674,6 +39855,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you declare about the fiscal rules for a sale at the counter: none means no fiscal cash-register obligation applies to your business (your own declaration, recorded on each receipt); register required means one does. A receipt is issued only where your country\'s operation is supported under the case you declare.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'A cashier may reorder a till\'s keys on their own device without changing the published layout.';
 
@@ -39990,6 +40175,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business\'s country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.';
 
@@ -40267,6 +40464,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Fiscal rules for counter sales';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Month the fiscal year starts in';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -40552,6 +40753,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Appointments: time kept free before';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Appointments: deposit (% of the price)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Appointments: time held while the deposit is paid';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Appointments: unpaid deposits a person may hold';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>
@@ -50363,8 +50576,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillJournalClosesTitle => 'Closed periods';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions till sessions of this month are still open or not yet in a day close. Close them and their days first.',
+      one: 'A till session of this month is still open or not yet in a day close. Close it and its day first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Not fiscal evidence: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'a signature does not hold with the keys the business lists.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'the entries or the totals are not the period the signed close states.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'the close does not state the bounds of its period (a close made before they were stated).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'the archive itself does not hold together.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'an entry or the close still waits for its signature.';
+
+  @override
   String get tillJournalKept =>
       'The till journal is kept as it was written: nothing in it is changed or deleted.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months months of this fiscal year are not closed yet. Close each month first.',
+      one: 'One month of this fiscal year is not closed yet. Close each month first.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'No month or year is closed yet.';
@@ -50400,6 +50666,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Waits for its signature';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.';
 
   @override
   String tillKeyInStock(String quantity) {

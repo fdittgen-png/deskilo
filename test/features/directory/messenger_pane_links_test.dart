@@ -180,7 +180,7 @@ Future<void> _frames(WidgetTester tester) async {
 
 /// The text of the open thread's composer.
 String _field(WidgetTester tester) =>
-    tester.widget<TextField>(_key('member-note-body')).controller!.text;
+    tester.widget<TextField>(find.descendant(of: _key('member-note-body'), matching: find.byType(TextField), matchRoot: true)).controller!.text;
 
 Future<void> _type(WidgetTester tester, String text) async {
   await tester.enterText(_key('member-note-body'), text);

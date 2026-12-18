@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/context_l10n.dart';
 import '../time/clock.dart';
+import '../ui/form_kit.dart';
 import 'money_format.dart';
 import 'time_zone_picker.dart';
 import 'time_zones.dart';
@@ -91,9 +92,10 @@ class WorkspaceLocaleFields extends ConsumerWidget {
       // installs from. `Europe/Pairs` used to save fine and
       // silently fall every booking window back to the
       // device clock.
-      TextFormField(
+      AppTextField(
         key: const Key('workspaceSettingsTimezone'),
         controller: timezone,
+        label: l10n.workspaceTimezoneLabel,
         enabled: enabled,
         readOnly: true, // field-locked: the zone is picked from the list, never typed
         onTap: () async {
@@ -104,10 +106,7 @@ class WorkspaceLocaleFields extends ConsumerWidget {
           );
           if (picked != null) onTimezonePicked(picked);
         },
-        decoration: InputDecoration(
-          labelText: l10n.workspaceTimezoneLabel,
-          suffixIcon: const Icon(Icons.search),
-        ),
+        action: const Icon(Icons.search),
         validator: (value) => TimeZones.isKnown(value?.trim() ?? '')
             ? null
             : (l10n.workspaceTimezoneUnknown),

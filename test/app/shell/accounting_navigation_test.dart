@@ -3,10 +3,10 @@
 // Accounting navigation follows each destination's own rights and feature,
 // in both the drawer and the permanent sidebar. No unrelated administration
 // entry may be required to reach an authorized financial destination. The
-// doors sit in Cash & accounting under its second levels: the books and the
-// VAT declarations under Operations, the export under Reports, the VAT
-// rates and the legal identity under Setup; a person the group shows one
-// level only finds its entries directly in the group.
+// doors sit in Cash & accounting: the books and the VAT declarations directly
+// among its daily pages (#4836), the export under Reports, the VAT rates and
+// the legal identity under Setup; a person the group shows one kind of page
+// only finds its entries directly in the group.
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
@@ -45,8 +45,8 @@ const _movedRoutes = {
 
 /// The second level each door belongs to.
 const _levels = {
-  'drawer-accounting': 'finance-operations',
-  'drawer-vat-declarations': 'finance-operations',
+  'drawer-accounting': 'finance',
+  'drawer-vat-declarations': 'finance',
   'drawer-accounting-export': 'finance-reports',
   'drawer-book-chart': 'finance-setup',
   'drawer-vat': 'finance-setup',

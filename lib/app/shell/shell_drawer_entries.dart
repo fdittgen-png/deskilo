@@ -122,7 +122,7 @@ class DrawerEntries {
       (also == null || features.contains(also));
 
   /// #4620 — search on a narrow window, the main activities (shell_main_entries.dart),
-  /// then the other destinations; a main activity is never also in its group.
+  /// then the other destinations; a main activity is also in its group (#4836).
   List<DrawerEntry> navigation({MainActivityLead lead = MainActivityLead.none}) {
     final destinations = _destinations();
     final main = mainActivityEntries(destinations, lead: lead);
@@ -170,16 +170,6 @@ class DrawerEntries {
           Icons.notifications_outlined,
           lexiconText(context, key: 'tabEvents', fallback: l10n.tabEvents),
           () => go('/events', push: false),
-        ),
-      // The task wizard — recordings, guides and tools — after Finance and
-      // Events (it used to hide behind Help's icons).
-      if (features.contains(WorkspaceFeature.taskRecorder))
-        DrawerEntry(
-          'drawer-task-wizard',
-          Icons.assistant_navigation,
-          l10n.taskWizardTitle,
-          () => go(businessTaskWizardRoute),
-          route: businessTaskWizardRoute,
         ),
     ];
   }
@@ -456,8 +446,19 @@ class DrawerEntries {
     ];
   }
 
+  /// #4836 — "This space": what belongs to the space rather than to a module.
   List<DrawerEntry> account() {
     return <DrawerEntry>[
+      // The task wizard — recordings, guides and tools (it used to hide
+      // behind Help's icons).
+      if (features.contains(WorkspaceFeature.taskRecorder))
+        DrawerEntry(
+          'drawer-task-wizard',
+          Icons.assistant_navigation,
+          l10n.taskWizardTitle,
+          () => go(businessTaskWizardRoute),
+          route: businessTaskWizardRoute,
+        ),
       if (features.contains(WorkspaceFeature.documents) &&
           (may(WorkspacePermission.viewDocuments) ||
               may(WorkspacePermission.manageDocuments)))

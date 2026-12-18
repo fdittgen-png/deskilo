@@ -12,6 +12,7 @@ import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/generate_public_holidays.dart';
@@ -323,11 +324,11 @@ class ReasonDialogState extends State<ReasonDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(l10n.availabilityAddClosure),
-      content: TextField(
+      content: AppTextField(
         controller: _reason,
         autofocus: true,
         maxLength: TextLimits.closureReason,
-        decoration: InputDecoration(labelText: l10n.reservationDeleteReasonLabel),
+        label: l10n.reservationDeleteReasonLabel,
       ),
       actions: [
         TextButton(

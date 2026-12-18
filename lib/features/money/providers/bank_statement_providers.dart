@@ -8,6 +8,7 @@ import '../../../core/data/unreadable_rows.dart';
 import '../../../core/settings/active_settings.dart';
 import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
+import '../application/bank_import_preview.dart';
 import '../application/bank_reconciliation_reader.dart';
 import '../data/supabase_bank_account_repository.dart';
 import '../data/supabase_bank_statement_repository.dart';
@@ -20,7 +21,8 @@ import 'money_providers.dart';
 // Shared workspace context needed by bank report consumers.
 export '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 export '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, myMemberProvider, myPermissionsProvider;
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, mayManageBillingProvider,
+        myMemberProvider, myPermissionsProvider, readyWorkspaceContextProvider;
 
 part 'bank_statement_providers.g.dart';
 
@@ -99,4 +101,10 @@ final unattachedBankNamesProvider = FutureProvider.autoDispose.family<List<Unatt
 final bankAccountCommandsProvider = Provider<BankAccountCommands>(
   (ref) => BankAccountCommands(ref.watch(bankAccountRepositoryProvider)),
   name: 'bankAccountCommandsProvider',
+);
+
+/// #5067 -- what a bank file's preview reads and decides.
+final bankImportPreviewCommandsProvider = Provider<BankImportPreviewCommands>(
+  (ref) => BankImportPreviewCommands(ref.watch(bankStatementRepositoryProvider), ref.watch(bankAccountRepositoryProvider)),
+  name: 'bankImportPreviewCommandsProvider',
 );

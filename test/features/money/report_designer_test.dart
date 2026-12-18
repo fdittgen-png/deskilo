@@ -36,7 +36,7 @@ Future<String> markupOf(WidgetTester tester, String band) async {
   await tester.tap(find.text('Markup'));
   await tester.pumpAndSettle();
   final text = tester
-      .widget<TextField>(find.byKey(ValueKey('invoice-template-$band')))
+      .widget<TextField>(find.descendant(of: find.byKey(ValueKey('invoice-template-$band')), matching: find.byType(TextField), matchRoot: true))
       .controller!
       .text;
   await tester.ensureVisible(find.text('Visual'));
@@ -172,7 +172,7 @@ void main() {
         findsOneWidget);
     expect(
       tester
-          .widget<PopupMenuItem<VoidCallback?>>(
+          .widget<ListTile>(
               find.byKey(const ValueKey('report-designer-undo-item')))
           .enabled,
       isFalse,
@@ -222,7 +222,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('visual-header-line-1')));
     await tester.pumpAndSettle();
     final field = tester
-        .widget<TextField>(find.byKey(const ValueKey('visual-header-field-1')));
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-1')), matching: find.byType(TextField), matchRoot: true));
     expect(field.style?.fontSize, ReportPage.heading.fontSize);
     expect(field.style?.fontFamily, ReportPage.fontFamily);
 

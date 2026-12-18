@@ -1342,6 +1342,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentDay => 'Jour';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Réservé jusqu’à $time : payez l’acompte de $amount (facture $number) pour le confirmer.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Créneaux libres suivants';
 
   @override
@@ -1351,6 +1356,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.';
+
+  @override
+  String get appointmentPayDeposit => 'Payer';
 
   @override
   String get appointmentPractitioner => 'Avec qui';
@@ -2846,10 +2854,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankFileTypeLabel => 'Relevé bancaire';
 
   @override
+  String get bankFormatCamt052 => 'Rapport de compte ISO 20022 (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'Relevé ISO 20022 (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'Avis ISO 20022 (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Relevé bancaire CFONB 120';
 
   @override
   String get bankFormatCoda => 'CODA (Belgique)';
@@ -2862,6 +2876,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Lire';
@@ -2909,6 +2926,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankLineDuplicate => 'Doublon';
+
+  @override
+  String get bankLineKindCard => 'Paiement par carte';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Retrait d\'espèces';
+
+  @override
+  String get bankLineKindCheque => 'Chèque';
+
+  @override
+  String get bankLineKindDirectDebit => 'Prélèvement';
+
+  @override
+  String get bankLineKindFee => 'Frais bancaires';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Virement instantané';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Prélèvement impayé';
+
+  @override
+  String get bankLineKindTransfer => 'Virement';
 
   @override
   String bankLineMatched(String number) {
@@ -2964,6 +3005,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
+
+  @override
+  String get bankPreviewAccount => 'Compte bancaire';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Ajouter $account comme nouveau compte';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'Le compte bancaire n\'a pas pu être enregistré. Rien n\'a été importé.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'Aucun compte bancaire de cette activité n\'est connu sous $account. Ajoutez-le, ou choisissez le compte dont ce fichier est le relevé.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Déjà importé';
+
+  @override
+  String get bankPreviewClosing => 'Solde final';
+
+  @override
+  String get bankPreviewFormat => 'Format du fichier';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importer $count mouvements',
+      one: 'Importer 1 mouvement',
+      zero: 'Importer (rien de nouveau)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Aucune proposition';
+
+  @override
+  String get bankPreviewNotStated => 'Absent du fichier';
+
+  @override
+  String get bankPreviewOpening => 'Solde initial';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, calculé à partir du solde final';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Période';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposé : facture $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Importer un relevé bancaire';
 
   @override
   String get bankReconAccount => 'Compte';
@@ -23444,6 +23553,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get languageTitle => 'Langue';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late reçus pour l’acompte $number de $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Gardé en crédit';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled => 'Impossible de l’enregistrer. Réessayez.';
+
+  @override
+  String get lateDepositRefunded => 'Remboursé';
+
+  @override
+  String get lateDepositSettled => 'Noté';
+
+  @override
+  String get lateDepositsIntro =>
+      'Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.';
+
+  @override
+  String get lateDepositsTitle =>
+      'Acomptes payés après la fin de leur réservation';
+
+  @override
   String get leaseAdd => 'Ajouter un bail';
 
   @override
@@ -28426,10 +28565,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myVisitsTitle => 'Mes visites';
 
   @override
-  String get navLevelOperations => 'Opérations';
+  String get navBookClass => 'Réserver un cours';
 
   @override
   String get navLevelSetup => 'Paramétrage';
+
+  @override
+  String get navPartThisSpace => 'Cet espace';
 
   @override
   String get navPurchasesGroup => 'Achats et fournisseurs';
@@ -34981,6 +35123,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette facture n\'est pas de cette entreprise. Rien n\'a été encaissé.';
 
   @override
+  String get refusalCounterKept =>
+      'Ceci reste tel qu\'il a été enregistré et ne peut pas être modifié maintenant.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Ce ticket n\'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.';
 
@@ -35165,6 +35311,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionCourseSeriesRequired =>
       'Un cycle se met à l\'emploi du temps avec sa série.';
+
+  @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rendez-vous',
+      one: '$n rendez-vous',
+    );
+    return 'Vous avez déjà $_temp0 dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.';
 
   @override
   String get refusalSessionEngagementDates =>
@@ -38587,6 +38752,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Vide : le réglage de l’entreprise ; 0 n’en demande aucun';
+
+  @override
+  String get servicesDepositPercent => 'Acompte (% du prix)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'Un acompte est d’au plus $max du prix';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'Aucun acompte n’est encore facturé en $country : un rendez-vous n’en demande donc pas ici.';
+  }
+
+  @override
   String get servicesDescription => 'Description';
 
   @override
@@ -40140,6 +40322,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que vous déclarez sur les règles fiscales d\'une vente au comptoir : aucune signifie qu\'aucune obligation fiscale de caisse ne s\'applique à votre entreprise (votre propre déclaration, inscrite sur chaque ticket) ; caisse requise signifie qu\'une obligation s\'applique. Un ticket n\'est émis que là où l\'opération de votre pays est prise en charge dans le cas que vous déclarez.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'Le journal de caisse ferme un exercice sur douze mois à partir du premier jour de ce mois (1 = janvier), nommé par l\'année où il commence. Un changement s\'applique à partir du prochain exercice non clôturé : un exercice qui en chevauche un déjà clôturé est refusé.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Un caissier peut réordonner les touches d\'une caisse sur son propre appareil sans changer la disposition publiée.';
 
@@ -40456,6 +40642,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'Le nombre de minutes pendant lesquelles un rendez-vous qui demande un acompte reste réservé le temps que la personne le paie. S’il n’est pas payé d’ici là, le créneau redevient libre et la facture d’acompte est annulée par un avoir. La réservation se termine avant la fin de l’annulation gratuite.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'Le nombre de rendez-vous dont l’acompte n’est pas encore payé qu’une même personne peut avoir en même temps. Un autre est refusé tant que l’un n’est pas payé ou que sa réservation n’est pas terminée.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'Les minutes entre deux créneaux proposés : 15 propose 9:00, 9:15, 9:30. Une prestation peut fixer le sien.';
 
@@ -40742,6 +40940,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Règles fiscales des ventes au comptoir';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Mois de début de l\'exercice';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -41046,6 +41248,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Rendez-vous : temps gardé libre avant';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Rendez-vous : acompte (% du prix)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Rendez-vous : durée de réservation le temps de payer l’acompte';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Rendez-vous : acomptes impayés qu’une personne peut avoir';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>
@@ -50992,8 +51206,63 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillJournalClosesTitle => 'Périodes clôturées';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions sessions de caisse de ce mois sont encore ouvertes ou pas encore dans une clôture journalière. Clôturez-les, puis leurs journées.',
+      one:
+          '$sessions session de caisse de ce mois est encore ouverte ou pas encore dans une clôture journalière. Clôturez-la, puis sa journée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Pas une preuve fiscale : $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Preuve fiscale : complète. La clôture est signée et déclare exactement cette période, ses écritures et ses totaux, et chaque écriture est signée par une clé que l\'entreprise publie.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'une signature ne tient pas avec les clés que l\'entreprise publie.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'les écritures ou les totaux ne sont pas la période que déclare la clôture signée.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'la clôture ne déclare pas les bornes de sa période (une clôture faite avant qu\'elles ne soient déclarées).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'l\'archive elle-même ne tient pas.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'une écriture ou la clôture attend encore sa signature.';
+
+  @override
   String get tillJournalKept =>
       'Le journal de caisse est conservé tel qu\'il a été écrit : rien n\'y est modifié ni supprimé.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months mois de cet exercice ne sont pas encore clôturés. Clôturez d\'abord chaque mois.',
+      one:
+          '$months mois de cet exercice n\'est pas encore clôturé. Clôturez d\'abord chaque mois.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose =>
@@ -51031,6 +51300,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Attend sa signature';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Cet exercice chevaucherait un exercice déjà clôturé. Un nouveau début d\'exercice s\'applique à partir du prochain exercice non clôturé.';
 
   @override
   String tillKeyInStock(String quantity) {

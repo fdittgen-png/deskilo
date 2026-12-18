@@ -80,6 +80,8 @@ abstract final class SettingDefaults {
   static const String counterDocumentChannel = 'share';
   /// `counter.fiscal_obligation`
   static const String counterFiscalObligation = 'register_required';
+  /// `counter.fiscal_year_start_month`
+  static const int counterFiscalYearStartMonth = 1;
   /// `counter.layout_cashier_reorder`
   static const bool counterLayoutCashierReorder = false;
   /// `counter.layout_max_cells`
@@ -238,6 +240,12 @@ abstract final class SettingDefaults {
   static const int sessionsAppointmentBufferAfterMinutes = 0;
   /// `sessions.appointment_buffer_before_minutes`
   static const int sessionsAppointmentBufferBeforeMinutes = 0;
+  /// `sessions.appointment_deposit_percent`
+  static const int sessionsAppointmentDepositPercent = 0;
+  /// `sessions.appointment_hold_minutes`
+  static const int sessionsAppointmentHoldMinutes = 30;
+  /// `sessions.appointment_max_unpaid_deposits`
+  static const int sessionsAppointmentMaxUnpaidDeposits = 1;
   /// `sessions.appointment_step_minutes`
   static const int sessionsAppointmentStepMinutes = 15;
   /// `sessions.attendance_close_minutes`

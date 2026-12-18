@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../application/creation_intent.dart';
 import '../../application/start_workspace.dart';
@@ -245,9 +246,10 @@ class PlaceFields extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           // The zone is picked from the IANA database the clock installs from
           // (search by city or zone id), never typed (#3563).
-          TextFormField(
+          AppTextField(
             key: const ValueKey('onboarding-timezone'),
             controller: timezone,
+            label: l10n.workspaceTimezoneLabel,
             focusNode: timezoneFocus,
             readOnly: true, // field-locked: the zone is picked from the list, never typed
             onTap: () async {
@@ -258,10 +260,7 @@ class PlaceFields extends ConsumerWidget {
               );
               if (picked != null) timezone.text = picked;
             },
-            decoration: InputDecoration(
-              labelText: l10n.workspaceTimezoneLabel,
-              suffixIcon: const Icon(Icons.search),
-            ),
+            action: const Icon(Icons.search),
             validator: (v) => TimeZones.isKnown(v?.trim() ?? '')
                 ? null
                 : (l10n.workspaceTimezoneUnknown),

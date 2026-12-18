@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3637 -- booking an appointment that asks a deposit: the person is told the time is held until when, what to pay and
+// on which invoice, with Pay opening their finances; a booking refused because the person holds as many unpaid
+// deposits as the business allows says how many; one where no deposit is invoiced says so.
+import 'dart:async';
+
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/sessions/domain/appointments.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/mock_providers.dart';
+
+final _start = kTestNow.add(const Duration(days: 1)).toUtc();
+
+class _Port implements AppointmentPort {
+  _Port({this.refusal});
+
+  /// The detail the booking is refused with; null books it, held for its deposit.
+  final String? refusal;
+
+  @override
+  Future<List<AppointmentService>> services(String workspaceId) async => const [
+    AppointmentService(id: 'svc-massage', name: 'Massage', durationMinutes: 60),
+  ];
+
+  @override
+  Future<List<FreeTime>> freeTimes(String workspaceId, {required String serviceId, String? practitionerId,
+      required DateTime day}) async =>
+      [FreeTime(practitionerId: 'p-lea', startsAt: _start, endsAt: _start.add(const Duration(hours: 1)))];
+
+  @override
+  Future<AppointmentAnswer> book(String workspaceId, {required String requestId, required String serviceId,
+      String? practitionerId, required DateTime startsAt, required String memberId}) async {
+    if (refusal case final detail?) {
+      throw PostgrestException(message: 'refused', code: DkCode.dko08, details: detail);
+    }
+    return AppointmentAnswer(
+      booking: SessionBookingAnswer(
+        bookingId: 'b-1',
+        state: SessionBookingState.held,
+        heldUntil: kTestNow.add(const Duration(minutes: 30)),
+        deposit: const DepositDue(invoiceId: 'i-1', number: 'F-ACPT-7', amountMinor: 1500, currency: 'EUR'),
+      ),
+      sessionId: 's-1',
+      practitionerId: 'p-lea',
+      startsAt: startsAt,
+      endsAt: startsAt.add(const Duration(hours: 1)),
+    );
+  }
+}
+
+Future<void> _book(WidgetTester tester, _Port port) async {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        appointmentPortProvider.overrideWithValue(port),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/book'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('appointment-open')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('appointment-day-1')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byWidgetPredicate(
+      (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('appointment-time-')).first);
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.byKey(const ValueKey('appointment-confirm')));
+  await tester.tap(find.byKey(const ValueKey('appointment-confirm')));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+void main() {
+  testWidgets('a held appointment says until when, what to pay and on which invoice, and offers to pay', (tester) async {
+    await _book(tester, _Port());
+    expect(find.textContaining('F-ACPT-7'), findsOneWidget);
+    expect(find.textContaining('15'), findsWidgets);
+    expect(find.byKey(const ValueKey('appointment-pay-deposit')), findsOneWidget);
+  });
+
+  testWidgets('a person at the business\'s limit of unpaid deposits is told the limit', (tester) async {
+    await _book(tester, _Port(refusal: '{"reason": "deposit_pending", "max": 2}'));
+    expect(find.textContaining('2 appointments'), findsOneWidget);
+  });
+
+  testWidgets('where no deposit is invoiced, the refusal says so', (tester) async {
+    await _book(tester, _Port(refusal: '{"reason": "deposit_unsupported", "missing": "country"}'));
+    expect(find.textContaining('no deposit can be invoiced here'), findsOneWidget);
+  });
+}

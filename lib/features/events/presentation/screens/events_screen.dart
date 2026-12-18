@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/payment_method.dart';
@@ -140,11 +141,10 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     Map<String, String> names,
   ) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xs,
-        AppSpacing.xs,
-        AppSpacing.lg,
-        0,
+      padding: const EdgeInsets.only(
+        left: AppSpacing.xs,
+        top: AppSpacing.xs,
+        right: AppSpacing.lg,
       ),
       child: Row(
         children: [
@@ -319,7 +319,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 48),
+                      padding: const EdgeInsets.only(top: KitMetrics.emptyStateTop),
                       child: EmptyState(
                         icon: Icons.notifications_none_outlined,
                         title: l10n.eventsEmpty,

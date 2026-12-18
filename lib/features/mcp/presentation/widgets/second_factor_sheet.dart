@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../auth/domain/second_factor.dart';
 import '../../application/eligibility_review.dart';
 import '../../domain/mcp_context.dart';
@@ -124,19 +125,17 @@ class _SecondFactorSheetState extends State<SecondFactorSheet> {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          TextField(
+          AppTextField(
             key: const ValueKey('mfa-code'),
             controller: _code,
+            label: l10n.mfaCode,
             keyboardType: TextInputType.number,
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
               LengthLimitingTextInputFormatter(6),
             ],
-            decoration: InputDecoration(
-              labelText: l10n.mfaCode,
-              errorText: _failed ? (l10n.mfaWrong) : null,
-            ),
             onSubmitted: (_) => _verify(),
+            error: _failed ? (l10n.mfaWrong) : null,
           ),
           const SizedBox(height: AppSpacing.md),
           FilledButton(

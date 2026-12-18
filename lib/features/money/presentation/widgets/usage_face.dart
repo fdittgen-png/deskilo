@@ -24,6 +24,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -162,7 +163,7 @@ class UsageRecordCard extends ConsumerWidget {
             // one line people dispute and the rule is not obvious.
             if (record.isNoShow)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
                 child: Text(
                   l10n.usageNoShow,
                   key: ValueKey('usage-noshow-${record.id}'),
@@ -174,7 +175,7 @@ class UsageRecordCard extends ConsumerWidget {
             // the audit trail, not decoration.
             if (record.isCorrected)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
                 child: Text(
                   l10n.titleDashDetail(
                     l10n.usageCorrected,
@@ -232,12 +233,10 @@ class UsageRecordCard extends ConsumerWidget {
                   usageDuration(record.reducibleMinutes),
                 )),
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppTextField(
               key: const ValueKey('usage-ask-reason'),
               controller: controller,
-              decoration: InputDecoration(
-                labelText: l10n.usageReasonLabel,
-              ),
+              label: l10n.usageReasonLabel,
             ),
           ],
         ),

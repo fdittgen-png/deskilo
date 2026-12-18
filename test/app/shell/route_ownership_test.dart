@@ -103,11 +103,14 @@ void main() {
       'under it (Stammdaten from Kurse)', (tester) async {
     final router = await _pump(tester);
     await _tap(tester, 'drawer-nav-classes');
-    expect(_crumbs(tester), ['Classes']);
+    // #4836 — beside the studio's group the row says what it does, the page
+    // is named as its row, and the breadcrumb is the studio's path.
+    expect(_crumbs(tester), ['Classes and appointments', 'Book a class']);
     unawaited(router.push('/settings/master-data'));
     await _settle(tester);
     await _rebuildTitles(tester);
     expect(_crumbs(tester), isNot(contains('Classes')));
+    expect(_crumbs(tester), isNot(contains('Book a class')));
     expect(_crumbs(tester).last, 'Master data');
     expect(_windowTitle(tester), startsWith('Master data'));
   });

@@ -18,6 +18,7 @@ import '../domain/till_attempt.dart';
 import '../domain/till_basket.dart';
 import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
+import '../domain/till_sale_cancel.dart';
 import 'till_card_flow.dart';
 import 'till_offline_controller.dart';
 import 'till_offline_mode.dart';
@@ -228,7 +229,7 @@ class TillSession {
     _finalAttempt = null;
     if (lines.isEmpty) {
       _draftAttempt = null;
-      _last = null;
+      _letGo();
       return;
     }
     // selling offline: the device prices the basket from what it holds, until the connection is back -- #4939 only a basket it
@@ -388,6 +389,15 @@ class TillSession {
     }
   }
 
+  /// #4931 -- the sale priced so far is let go before its tender: the server is told, so its TSE transaction ends
+  /// cancelled now rather than at the close of the session.
+  void _letGo() {
+    final receiptId = _last?.receiptId;
+    _last = null;
+    final Object cancels = port;
+    if (receiptId != null && cancels is TillSaleCancelPort) unawaited(cancels.emptied(workspaceId, receiptId));
+  }
+
   /// The till's own refusal of what was typed, said on the screen: [problem] is the sentence.
   void reject(String problem) => _set(_now.copyWith(problem: () => problem));
 
@@ -398,6 +408,7 @@ class TillSession {
     _finalAttempt = null;
     _card.clear();
     _tenders = null;
+    if (_now.sold == null) _letGo();
     _last = null;
     _offlineMode.clearSale();
     if (!_disposed) {

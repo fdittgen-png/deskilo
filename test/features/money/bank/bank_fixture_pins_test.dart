@@ -66,6 +66,30 @@ const Map<String, (String, String, String)> _manifest = {
     'OFX 2.2 specification (XML)',
     _synthetic,
   ),
+  // #5067 -- invented account, names and amounts in the CFONB 120 record layout (relevé AFB, 120 characters)
+  'cfonb120_statement.txt': (
+    'd6daa9e13584e17a4042e8945dfff307eca69583c94f4fa2ff53770c52c27c55',
+    'CFONB 120 (relevé de compte AFB), French bank statement record layout',
+    _synthetic,
+  ),
+  // #5067 -- invented names and amounts in the Quicken Interchange Format, French style (day first, comma radix)
+  'qif_statement.qif': (
+    'a7516eab208dbacfc92beaa99d8c5febc905d6be455f72d149e0e30777f0db7b',
+    'Quicken Interchange Format (QIF)',
+    _synthetic,
+  ),
+  // #5067 -- camt053_statement.xml as a BankToCustomerAccountReport: the same entries under the camt.052 root
+  'camt052_report.xml': (
+    'fd8188fc56bea9d60559901994ae889059c91a3dfbed3fb9fbc8e93664cf6032',
+    'ISO 20022 camt.052 (derived from camt053_statement.xml)',
+    _synthetic,
+  ),
+  // #5067 -- invented account, names and amounts in the structure of a French bank's OFX 1.02 export (CHARSET:1252)
+  'ofx_french_1252.ofx': (
+    '81e16cc05e45c58a32b86c79104c236801f76631a0a9291408a8b9b1e6c360d3',
+    'OFX 1.0.2 specification (SGML), French bank export structure',
+    _synthetic,
+  ),
   'csv_statement.csv': (
     'facc6a80be09f4b92a22f808e475c055c3beb400c51afa5fad5dc66adf77afd1',
     'RFC 4180, with a German bank export layout',
