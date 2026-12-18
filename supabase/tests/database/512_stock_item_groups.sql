@@ -136,7 +136,7 @@ select is((select string_agg(shelf_life_days::text, ',' order by name) from publ
   '10,10,21,10,10', 'it reached the inheriting items and not the one with its own value');
 select is(pg_temp.f(pg_temp.sv(1, 932, 501, 1, '{"parameters": {"shelf_life_days": 10}}'), 'revision'), '2',
   'the same request again answers the same result');
-select is(pg_temp.sv(1, 932, 501, 1, '{"parameters": {"shelf_life_days": 11}}'), 'ERR P0001', 'other content under its request id is refused');
+select is(pg_temp.sv(1, 932, 501, 1, '{"parameters": {"shelf_life_days": 11}}'), 'ERR DKG30', 'other content under its request id is refused');
 select is((select count(*)::int from public.item_group_history where group_id = pg_temp.u(501) and parameter = 'shelf_life_days'), 2,
   'and wrote its history once');
 select is(pg_temp.f(pg_temp.ovr(1, 933, 304, pg_temp.rev(304), 'shelf_life_days', 'inherit'), 'revision') is not null, true,

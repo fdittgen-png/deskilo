@@ -14531,6 +14531,8 @@
   "linkedAccountsLink": "Vincular",
   "linkedAccountsLinkStarted": "Continúe en el navegador para terminar la vinculación.",
   "linkedAccountsLinked": "Vinculada",
+  "linkedAccountsSectionAvailable": "Vincular otro inicio de sesión",
+  "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
   "linkedAccountsTitle": "Cuentas vinculadas",
   "linkedAccountsUnlink": "Desvincular",
   "listCoversSeats": "{count, plural, one{1 puesto} other{{count} puestos}}",
@@ -18177,6 +18179,8 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Sus espacios de trabajo",
+  "profilesSectionPlatform": "Plataforma",
   "profilesSiteLine": "Sede: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -18462,6 +18466,7 @@
     }
   },
   "purchaseOrderPrint": "Imprimir",
+  "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
   "purchaseOrderReceive": "Registrar una entrega",
   "purchaseOrderReceiveLine": "{description} ({left} por llegar)",
   "purchaseOrderReceiveNote": "Nota (opcional)",
@@ -19612,8 +19617,11 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Línea {line}: una cantidad tiene seis decimales como máximo.",
+  "refusalReceiptLineTwice": "La línea {line} aparece dos veces en esta entrega: introdúzcala una sola vez.",
   "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
   "refusalReceiptRejectionReason": "Indique por qué se rechazan las mercancías de la línea {line}.",
+  "refusalRequestOfAnother": "Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.",
   "refusalRetentionHold": "Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"

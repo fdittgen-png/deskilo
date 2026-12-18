@@ -32206,6 +32206,14 @@
   "@linkedAccountsLinked": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedAccountsSectionAvailable": "Link another sign-in",
+  "@linkedAccountsSectionAvailable": {
+    "description": "The name of the linked accounts page's section offering the providers not linked yet (auth)."
+  },
+  "linkedAccountsSectionLinked": "Linked sign-ins",
+  "@linkedAccountsSectionLinked": {
+    "description": "The name of the linked accounts page's section listing the sign-ins already linked (auth)."
+  },
   "linkedAccountsTitle": "Linked accounts",
   "@linkedAccountsTitle": {
     "description": "Shown as the title in linked accounts screen (auth), and 1 other place."
@@ -42564,6 +42572,14 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Your workspaces",
+  "@profilesSectionMine": {
+    "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
+  },
+  "profilesSectionPlatform": "Platform",
+  "@profilesSectionPlatform": {
+    "description": "The name of the profiles page's section with the platform owner's tools and every workspace (#4795)."
+  },
   "profilesSiteLine": "Site: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",
@@ -43617,6 +43633,10 @@
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderQuantityDecimals": "At most six decimals",
+  "@purchaseOrderQuantityDecimals": {
+    "description": "#4973 purchase order form: the error under a line's quantity typed with more than six decimals"
   },
   "purchaseOrderReceive": "Record a delivery",
   "@purchaseOrderReceive": {
@@ -45993,6 +46013,24 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Line {line}: a quantity has at most six decimals.",
+  "@refusalQuantityDecimals": {
+    "description": "#4973 refusal: a delivery or an order line names a quantity with more than six decimals",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceiptLineTwice": "Line {line} is named twice in this delivery: enter it once.",
+  "@refusalReceiptLineTwice": {
+    "description": "#4973 refusal: one delivery names the same order line twice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "refusalReceiptQuantities": "Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.",
   "@refusalReceiptQuantities": {
     "description": "#4968 purchase controls",
@@ -46010,6 +46048,10 @@
         "type": "String"
       }
     }
+  },
+  "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
+  "@refusalRequestOfAnother": {
+    "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
   },
   "refusalRetentionHold": "This hold was not placed: its issuer, its class of record or its reason was refused.",
   "@refusalRetentionHold": {

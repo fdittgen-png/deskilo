@@ -27,5 +27,9 @@
   "refusalCalendarRange": "The calendar shows a shorter period at once. Choose fewer days.",
   "@refusalCalendarRange": {
     "description": "#3636 DKO12: the calendar was asked for more days than it shows at once"
+  },
+  "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
+  "@refusalRequestOfAnother": {
+    "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
   }
 }

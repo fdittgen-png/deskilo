@@ -24572,6 +24572,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedAccountsLinked => 'Collegato';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Collega un altro accesso';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Accessi collegati';
+
+  @override
   String get linkedAccountsTitle => 'Account collegati';
 
   @override
@@ -32648,6 +32654,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'I suoi spazi di lavoro';
+
+  @override
+  String get profilesSectionPlatform => 'Piattaforma';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Sede: $site';
   }
@@ -33420,6 +33432,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Stampa';
+
+  @override
+  String get purchaseOrderQuantityDecimals => 'Al massimo sei decimali';
 
   @override
   String get purchaseOrderReceive => 'Registra una consegna';
@@ -35242,6 +35257,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato salvato nulla: la politica di conservazione o l\'archivio di dati non è un registro attivo di questa attività, oppure uno dei suoi valori è stato rifiutato.';
 
   @override
+  String refusalQuantityDecimals(String line) {
+    return 'Riga $line: una quantità ha al massimo sei decimali.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'La riga $line compare due volte in questa consegna: inseritela una sola volta.';
+  }
+
+  @override
   String refusalReceiptQuantities(String line) {
     return 'Riga $line: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.';
   }
@@ -35250,6 +35275,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indicate perché la merce della riga $line è respinta.';
   }
+
+  @override
+  String get refusalRequestOfAnother =>
+      'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
 
   @override
   String get refusalRetentionHold =>

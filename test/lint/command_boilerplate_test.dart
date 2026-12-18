@@ -20,13 +20,36 @@ final _idempotency = RegExp(
   caseSensitive: false,
 );
 
+/// The helpers themselves: the request store is read in their bodies and nowhere else, so a migration that restates
+/// one of them (as 1192 binds a request id to its sender) is not a copy.
+final _helperDefinition = RegExp(
+  r'create\s+or\s+replace\s+function\s+(?:public\.)?(?:request_begin|request_finish|purchase_request_begin|purchase_request_end)\s*\(',
+  caseSensitive: false,
+);
+
+/// [code] without the bodies of the helpers it defines: from each definition to the end of its dollar-quoted body.
+String _withoutHelperBodies(String code) {
+  var out = code;
+  for (var m = _helperDefinition.firstMatch(out); m != null; m = _helperDefinition.firstMatch(out)) {
+    final open = RegExp(r'\$[A-Za-z_]*\$').firstMatch(out.substring(m.end));
+    if (open == null) break;
+    final tag = open.group(0)!;
+    final bodyStart = m.end + open.end;
+    final close = out.indexOf(tag, bodyStart);
+    if (close < 0) break;
+    out = out.replaceRange(m.start, close + tag.length, '');
+  }
+  return out;
+}
+
 /// `NNNN: <what>` for each migration after [after] that writes the inline prelude or the inline idempotency block.
-/// [sources] maps a migration's four-digit number to its text; comments are not code and are not read.
+/// [sources] maps a migration's four-digit number to its text; comments are not code and are not read, and neither are
+/// the bodies of the helpers a migration restates.
 List<String> inlineBoilerplate(Map<String, String> sources, {String after = _lastCopy}) {
   final found = <String>[];
   for (final MapEntry(key: number, value: text) in sources.entries) {
     if (number.compareTo(after) <= 0) continue;
-    final code = text.replaceAll(RegExp(r'--[^\n]*'), '');
+    final code = _withoutHelperBodies(text.replaceAll(RegExp(r'--[^\n]*'), ''));
     if (_prelude.hasMatch(code)) found.add('$number: the inline actor prelude (use command_actor)');
     if (_idempotency.hasMatch(code)) found.add('$number: the inline idempotency block (use request_begin / request_finish)');
   }
@@ -64,5 +87,15 @@ end \$fn\$;''';
     expect(inlineBoilerplate({'0949': prelude, '0950': block}).length, 2);
     expect(inlineBoilerplate({'0951': clean}), isEmpty);
     expect(inlineBoilerplate({'0948': prelude + block, '0836': prelude}), isEmpty, reason: 'up to 0948 the copies stay');
+    // a helper restated in its own body reads the store; the same block in another function is still a copy
+    const helper = '''
+create or replace function public.purchase_request_begin(p_workspace_id uuid, p_request_id uuid) returns jsonb
+language plpgsql as \$fn\$
+begin
+$block
+  return null;
+end \$fn\$;''';
+    expect(inlineBoilerplate({'1192': helper}), isEmpty, reason: 'the helper itself is where the store is read');
+    expect(inlineBoilerplate({'1193': '$helper\n$block'}), ['1193: the inline idempotency block (use request_begin / request_finish)']);
   });
 }

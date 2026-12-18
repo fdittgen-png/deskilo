@@ -2,9 +2,9 @@
 -- #4399 (0948): `command_actor` answers the acting member and refuses as the stock helpers do (the same answer, the
 -- same code, the same words as `stock_ops_actor`); `request_begin` / `request_finish` store a command's answer once:
 -- a replay answers the stored result, another digest or another operation under the same request id is refused, and
--- another business is independent. Rolled back.
+-- another business is independent; another person sending the same request id is refused (#4456). Rolled back.
 begin;
-select plan(16);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004399' || lpad(n::text, 4, '0'))::uuid;
@@ -64,6 +64,11 @@ select is(pg_temp.finish(101, 901, 'op_a', 'd1', '{"ok": 1}'), '{"ok": 1}', 'fin
 select is(pg_temp.begin(101, 901, 'op_a', 'd1'), '{"ok": 1}', 'a replay answers the stored result');
 select is(pg_temp.begin(101, 901, 'op_a', 'd2'), 'ERR DKG07 this request id was already used for a different request', 'another digest under the same request id is refused');
 select is(left(pg_temp.begin(101, 901, 'op_b', 'd1'), 11), 'ERR DKG07 t', 'so is another operation');
+-- #4456: a request id answers only who sent it; a call with nobody signed in is the server's own
+select is(pg_temp.as_user(2, format($q$select public.request_begin(%L, %L, 'op_a', 'd1')::text$q$, pg_temp.u(101), pg_temp.u(901))),
+  'ERR DKG31 this request id was sent by someone else', 'another person sending the same request id is refused and gets no answer');
+select is(pg_temp.as_user(null, format($q$select public.request_begin(%L, %L, 'op_a', 'd1')::text$q$, pg_temp.u(101), pg_temp.u(901))),
+  '{"ok": 1}', 'the server''s own call is answered the stored result');
 select is(pg_temp.begin(102, 901, 'op_a', 'd1'), 'null', 'another business is independent');
 select is(left(pg_temp.begin(101, 902, 'op_a', ''), 11), 'ERR DKG07 a', 'a command without a digest is refused before it can be stored');
 

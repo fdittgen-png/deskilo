@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/federation_handoff_controller.dart';
 import '../../domain/auth_outcome.dart';
@@ -137,23 +138,32 @@ class _LinkedAccountsScreenState
       for (final i in identities ?? const <LinkedIdentity>[])
         SocialProvider.fromWire(i.provider),
     };
+    final available = [
+      for (final provider in ref.watch(availableSocialProvidersProvider).value ?? const <SocialProvider>[])
+        if (!linkedProviders.contains(provider)) provider,
+    ];
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.linkedAccountsTitle,
       ),
       body: identities == null
           ? const LoadingView()
-          : ListView(
-              padding: AppSpacing.gutterAll,
-              children: [
+          // #4795 -- what is linked and what can be, each a section with its name beside it at the desk.
+          : SectionedPage(
+              id: 'linked-accounts',
+              header: [
                 Text(
                   l10n.linkedAccountsIntro,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
-                const SizedBox(height: AppSpacing.md),
-                for (final identity in identities)
-                  Card(
-                    child: ListTile(
+              ],
+              sections: [
+                PageSection(
+                  id: 'linked',
+                  title: l10n.linkedAccountsSectionLinked,
+                  children: [
+                    for (final identity in identities)
+                    ListTile(
                       leading: const Icon(Icons.verified_user_outlined),
                       title: Text(
                         SocialProvider.fromWire(identity.provider)?.label ??
@@ -172,21 +182,22 @@ class _LinkedAccountsScreenState
                             )
                           : null,
                     ),
-                  ),
-                const SizedBox(height: AppSpacing.sm),
-                for (final provider in ref.watch(availableSocialProvidersProvider).value ?? const <SocialProvider>[])
-                  if (!linkedProviders.contains(provider))
+                  ],
+                ),
+                if (available.isNotEmpty)
+                  PageSection(
+                    id: 'available',
+                    title: l10n.linkedAccountsSectionAvailable,
+                    children: [
+                      for (final provider in available)
                     if (provider == SocialProvider.deskilo &&
                         ref.watch(federationHandoffAvailableProvider))
-                      const Card(
-                        child: Padding(
-                          padding: AppSpacing.gutterAll,
-                          child: FederationHandoffSection(link: true),
-                        ),
+                      const Padding(
+                        padding: AppSpacing.gutterAll,
+                        child: FederationHandoffSection(link: true),
                       )
                     else
-                    Card(
-                      child: ListTile(
+                      ListTile(
                         leading: const Icon(Icons.person_add_alt),
                         title: Text(provider.label),
                         trailing: FilledButton.tonal(
@@ -197,7 +208,8 @@ class _LinkedAccountsScreenState
                           ),
                         ),
                       ),
-                    ),
+                    ],
+                  ),
               ],
             ),
     );

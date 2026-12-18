@@ -9,6 +9,8 @@
 // Pure Dart: no Flutter, no l10n.
 library;
 
+import 'dart:math' as math;
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'purchase_match.dart';
 import 'purchase_order_mail_settings.dart';
@@ -255,11 +257,20 @@ abstract final class PurchaseOrderLimits {
   static const int maxQuantity = 1000000;
 }
 
+/// Whether [quantity] has at most the six decimals an order line keeps (the stock ledger's scale): it is its own
+/// rounding to six decimals. 0.123456 is; 0.1234567 and a binary float's noise, 0.19999999999999998, are not.
+bool _withinQuantityScale(double quantity) => (quantity * _micro).roundToDouble() / _micro == quantity;
+
+final double _micro = math.pow(10, exactQuantityScale).toDouble();
+
 enum PurchaseOrderProblem {
   noSupplier,
   noLines,
   lineDescription,
   lineQuantity,
+
+  /// A quantity with more than the six decimals the server keeps (DKX12 'scale').
+  lineQuantityDecimals,
   linePrice,
   lineVatRate,
   recipientEmail,
@@ -302,7 +313,9 @@ class PurchaseOrderDraft {
       if (l.serviceId == null && l.description.trim().isEmpty)
         PurchaseOrderProblem.lineDescription,
       if (l.quantity <= 0 || l.quantity > PurchaseOrderLimits.maxQuantity)
-        PurchaseOrderProblem.lineQuantity,
+        PurchaseOrderProblem.lineQuantity
+      else if (!_withinQuantityScale(l.quantity))
+        PurchaseOrderProblem.lineQuantityDecimals,
       if (l.unitPriceCents < 0) PurchaseOrderProblem.linePrice,
       if (l.vatRatePercent case final r? when r < 0 || r >= 100)
         PurchaseOrderProblem.lineVatRate,

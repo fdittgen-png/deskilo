@@ -101,7 +101,7 @@ select is((select state || ' ' || (frozen ->> 'version') || ' ' || (frozen #>> '
              from public.counter_receipts r where id = current_setting('t.r1')::uuid), 'finalized 1 counter_receipt_v1 1', 'it is frozen with the operation it was issued under, and its tender is recorded');
 select is(pg_temp.f(pg_temp.fin(1, 101, 913, current_setting('t.r1')::uuid, 2, '[{"kind": "cash", "amount_minor": 1200}]'), 'number') || ' ' || pg_temp.seq(),
   pg_temp.f(current_setting('t.f1'), 'number') || ' 2', 'a lost answer retried under the same request id answers the same receipt and draws no second number');
-select is(left(pg_temp.fin(1, 101, 913, current_setting('t.r1')::uuid, 2, '[{"kind": "other", "amount_minor": 1200}]'), 9), 'ERR P0001', 'the same id with other content is refused');
+select is(left(pg_temp.fin(1, 101, 913, current_setting('t.r1')::uuid, 2, '[{"kind": "other", "amount_minor": 1200}]'), 9), 'ERR DKG30', 'the same id with other content is refused');
 select is(left(pg_temp.fin(1, 101, 914, current_setting('t.r1')::uuid, 2, '[{"kind": "cash", "amount_minor": 1200}]'), 9), 'ERR DKL04', 'a second operator finalizing the same receipt is refused, with its number not drawn again');
 select set_config('t.d2', pg_temp.draft(1, 101, 915, null, null, '{"source_ref": "order-1", "lines": [' || pg_temp.line('Haircut', '1', '12.00') || ']}'), false);
 select is(left(pg_temp.fin(1, 101, 916, pg_temp.f(current_setting('t.d2'), 'receipt_id')::uuid, 1, '[{"kind": "cash", "amount_minor": 1200}]'), 9), 'ERR DKL04', 'the same source cannot be issued twice under another request id');

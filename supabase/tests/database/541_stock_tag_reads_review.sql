@@ -102,7 +102,7 @@ select is((select string_agg(x ->> 'reason', ',' order by x ->> 'reason') from j
 select is((pg_temp.f(pg_temp.resolve(3, array['E28068940000401561D68F01', '', repeat('B', 201)]), 'invalid'))::jsonb -> 0 ->> 'reason', 'invalid', 'the resolution reports an unreadable code as well');
 
 -- ── the replay belongs to its caller, and a lowered limit does not refuse the retry of a lost answer ──
-select is(left(pg_temp.cnt(3, 940, current_setting('t.task')::uuid, array['E28068940000401561D68F01']), 9), 'ERR P0001', 'another member sending the same request id is not handed the answer');
+select is(left(pg_temp.cnt(3, 940, current_setting('t.task')::uuid, array['E28068940000401561D68F01']), 9), 'ERR DKG31', 'another member sending the same request id is not handed the answer');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'stock.tag_read_max_tags', '1'::jsonb);
 select is(pg_temp.f(pg_temp.cnt(2, 940, current_setting('t.task')::uuid, array['E28068940000401561D68F01']), 'replayed'), 'true', 'the retry of a lost answer is a replay even when the limit was lowered since');
 
@@ -116,7 +116,7 @@ delete from public.setting_values where key = 'stock.tag_read_max_tags';
 -- ── the refusals of the count read ──
 select is(left(pg_temp.cnt(3, 944, pg_temp.u(999), array['E28068940000401561D68F04']), 9), 'ERR DKG04', 'a task that is not this business''s is refused (DKG04)');
 select is(left(pg_temp.cnt(3, 945, current_setting('t.task')::uuid, array['E28068940000401561D68F04'], true), 9), 'ERR DKN01', 'an assistant session does not count by bulk read');
-select is(left(pg_temp.cnt(2, 941, current_setting('t.task')::uuid, array['E28068940000401561D68F03']), 9), 'ERR P0001', 'the same request id with another set of codes is refused, not answered with the first');
+select is(left(pg_temp.cnt(2, 941, current_setting('t.task')::uuid, array['E28068940000401561D68F03']), 9), 'ERR DKG30', 'the same request id with another set of codes is refused, not answered with the first');
 select is(left(pg_temp.resolve(2, array['E28068940000401561D68F01']), 9), 'ERR DKN01', 'a counter with only the counting right is refused by the resolution first, with its own right named');
 
 -- ── a piece is missing once, whatever its tags; a task whose lines are all counted is closed ──

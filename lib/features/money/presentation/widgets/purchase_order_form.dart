@@ -216,6 +216,8 @@ class PurchaseOrderForm {
       }
       if (one.contains(PurchaseOrderProblem.lineQuantity)) {
         out['qty-$i'] = l10n.purchaseOrderNeedsQuantity;
+      } else if (one.contains(PurchaseOrderProblem.lineQuantityDecimals)) {
+        out['qty-$i'] = l10n.purchaseOrderQuantityDecimals;
       }
       if (one.contains(PurchaseOrderProblem.linePrice)) {
         out['price-$i'] = l10n.purchaseOrderNeedsPrice;

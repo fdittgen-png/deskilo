@@ -74,6 +74,7 @@ class AppDropdownField<T> extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         errorText: shown,
+        errorMaxLines: 4,
         helperText: helper,
         helperMaxLines: 5,
         suffixIcon: help,

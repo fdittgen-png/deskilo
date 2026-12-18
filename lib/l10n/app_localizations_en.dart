@@ -24372,6 +24372,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsLinked => 'Linked';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Link another sign-in';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Linked sign-ins';
+
+  @override
   String get linkedAccountsTitle => 'Linked accounts';
 
   @override
@@ -32370,6 +32376,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'Your workspaces';
+
+  @override
+  String get profilesSectionPlatform => 'Platform';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Site: $site';
   }
@@ -33134,6 +33146,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Print';
+
+  @override
+  String get purchaseOrderQuantityDecimals => 'At most six decimals';
 
   @override
   String get purchaseOrderReceive => 'Record a delivery';
@@ -34943,6 +34958,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
 
   @override
+  String refusalQuantityDecimals(String line) {
+    return 'Line $line: a quantity has at most six decimals.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'Line $line is named twice in this delivery: enter it once.';
+  }
+
+  @override
   String refusalReceiptQuantities(String line) {
     return 'Line $line: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.';
   }
@@ -34951,6 +34976,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Say why the goods of line $line are rejected.';
   }
+
+  @override
+  String get refusalRequestOfAnother =>
+      'This request was sent by someone else. Nothing was changed; start it again yourself.';
 
   @override
   String get refusalRetentionHold =>

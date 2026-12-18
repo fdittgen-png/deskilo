@@ -6,6 +6,8 @@
   "linkedAccountsLink": "Verknüpfen",
   "linkedAccountsUnlink": "Trennen",
   "linkedAccountsLinked": "Verknüpft",
+  "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
+  "linkedAccountsSectionAvailable": "Weitere Anmeldung verknüpfen",
   "linkedAccountsLinkStarted": "Fahre im Browser fort, um die Verknüpfung abzuschließen.",
   "authLinkManualDisabled": "Das Verknüpfen von Konten ist auf diesem Server ausgeschaltet. Der Administrator muss „Manuelles Verknüpfen zulassen“ in den Authentifizierungs-Einstellungen aktivieren.",
   "@authLinkManualDisabled": {

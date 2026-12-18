@@ -38565,6 +38565,18 @@ abstract class AppLocalizations {
   /// **'Linked'**
   String get linkedAccountsLinked;
 
+  /// The name of the linked accounts page's section offering the providers not linked yet (auth).
+  ///
+  /// In en, this message translates to:
+  /// **'Link another sign-in'**
+  String get linkedAccountsSectionAvailable;
+
+  /// The name of the linked accounts page's section listing the sign-ins already linked (auth).
+  ///
+  /// In en, this message translates to:
+  /// **'Linked sign-ins'**
+  String get linkedAccountsSectionLinked;
+
   /// Shown as the title in linked accounts screen (auth), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -51391,6 +51403,18 @@ abstract class AppLocalizations {
   /// **'PROD'**
   String get profilesPairProd;
 
+  /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Your workspaces'**
+  String get profilesSectionMine;
+
+  /// The name of the profiles page's section with the platform owner's tools and every workspace (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get profilesSectionPlatform;
+
   /// #974 profiles site: profilesSiteLine
   ///
   /// In en, this message translates to:
@@ -52613,6 +52637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print'**
   String get purchaseOrderPrint;
+
+  /// #4973 purchase order form: the error under a line's quantity typed with more than six decimals
+  ///
+  /// In en, this message translates to:
+  /// **'At most six decimals'**
+  String get purchaseOrderQuantityDecimals;
 
   /// #3307 goods receipts
   ///
@@ -55608,6 +55638,18 @@ abstract class AppLocalizations {
   /// **'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.'**
   String get refusalPrivacyRecord;
 
+  /// #4973 refusal: a delivery or an order line names a quantity with more than six decimals
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}: a quantity has at most six decimals.'**
+  String refusalQuantityDecimals(String line);
+
+  /// #4973 refusal: one delivery names the same order line twice
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} is named twice in this delivery: enter it once.'**
+  String refusalReceiptLineTwice(String line);
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
@@ -55619,6 +55661,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say why the goods of line {line} are rejected.'**
   String refusalReceiptRejectionReason(String line);
+
+  /// #4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened
+  ///
+  /// In en, this message translates to:
+  /// **'This request was sent by someone else. Nothing was changed; start it again yourself.'**
+  String get refusalRequestOfAnother;
 
   /// #4534 privacy records: refusalRetentionHold
   ///
