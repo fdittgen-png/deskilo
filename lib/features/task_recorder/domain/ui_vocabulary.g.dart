@@ -4567,6 +4567,7 @@ const Set<String> uiKeys = {
   'session-room-kind',
   'session-room-name',
   'session-room-place',
+  'session-room-place-field',
   'session-room-place-notice',
   'session-room-places-retry',
   'session-room-save',

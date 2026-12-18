@@ -135,6 +135,7 @@ abstract final class _Editor {
             ),
           ),
           SessionRoomPlaceField(
+            key: const ValueKey('session-room-place-field'),
             place: () => place,
             onChanged: (chosen) {
               place = chosen;

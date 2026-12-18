@@ -78,4 +78,4 @@ $fn$;
 revoke execute on function public.send_conversation_message_v2(uuid, text, uuid) from public, anon;
 grant execute on function public.send_conversation_message_v2(uuid, text, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1196);
+select public.set_deskilo_schema_version(1200);

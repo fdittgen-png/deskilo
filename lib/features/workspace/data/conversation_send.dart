@@ -2,7 +2,7 @@
 //
 // #5153 -- a workspace conversation message is sent with its request id, so
 // a send repeated after a lost answer is written once
-// (send_conversation_message_v2, 1196). A server from before 1196 has no such
+// (send_conversation_message_v2, 1200). A server from before 1200 has no such
 // function: the message then goes as released apps send it, without the id.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -24,7 +24,7 @@ Future<void> sendConversationOnce(
     await rpc('send_conversation_message_v2', {...released, 'p_request_id': requestId});
   } on Object catch (e, st) {
     if (e is! PostgrestException || !isMissingFunction(e)) rethrow;
-    TraceLogger.instance.log(TraceLevel.info, 'messaging', 'server before 1196: message sent without its request id',
+    TraceLogger.instance.log(TraceLevel.info, 'messaging', 'server before 1200: message sent without its request id',
         stackTrace: st);
     await rpc('send_conversation_message', released);
   }

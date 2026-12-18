@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5153 -- a conversation message goes with its request id to
-// send_conversation_message_v2; a server from before 1196 takes it as
+// send_conversation_message_v2; a server from before 1200 takes it as
 // released apps send it; any other refusal is said, never sent twice.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
@@ -34,7 +34,7 @@ void main() {
     expect(calls.single.$1, 'send_conversation_message');
   });
 
-  test('a server before 1196 takes the message without its id', () async {
+  test('a server before 1200 takes the message without its id', () async {
     refuseV2 = const PostgrestException(message: 'Could not find the function', code: PgCode.pgrstFunctionNotFound);
     await sendConversationOnce(rpc, conversationId: 'c-1', body: 'Hi', requestId: 'r-1');
     expect([for (final c in calls) c.$1], ['send_conversation_message_v2', 'send_conversation_message']);
