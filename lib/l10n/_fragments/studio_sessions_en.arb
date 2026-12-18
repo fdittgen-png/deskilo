@@ -405,6 +405,14 @@
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
   },
+  "sessionTimetableOpenCalendar": "Open the classes calendar",
+  "@sessionTimetableOpenCalendar": {
+    "description": "#5216 the timetable: the tooltip of the button that opens the calendar on its classes board"
+  },
+  "sessionBookingTeacherNotNamed": "Not named",
+  "@sessionBookingTeacherNotNamed": {
+    "description": "#5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)"
+  },
   "sessionTimetableNew": "New timetable entry",
   "@sessionTimetableNew": {
     "description": "#3631 the timetable: sessionTimetableNew"

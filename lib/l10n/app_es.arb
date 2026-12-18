@@ -22505,6 +22505,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingTeacherNotNamed": "No indicado",
   "sessionBookingTitle": "Clases",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -22896,6 +22897,7 @@
   "sessionTimetableNew": "Nueva entrada del horario",
   "sessionTimetableNoClasses": "Ningún servicio se ofrece aún como clase: elíjalo en su ficha.",
   "sessionTimetableNoPractitionerGives": "Ningún profesional imparte aún esta clase: añádala primero a los servicios de un profesional.",
+  "sessionTimetableOpenCalendar": "Abrir el calendario de clases",
   "sessionTimetableOutsideHours": "Esta hora está fuera del horario semanal de {name}.",
   "sessionTimetablePlaces": "{count, plural, one{1 plaza} other{{count} plazas}}",
   "sessionTimetablePractitioner": "Profesional",

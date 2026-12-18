@@ -61630,6 +61630,12 @@ abstract class AppLocalizations {
   /// **'Take the place'**
   String get sessionBookingTakePlace;
 
+  /// #5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)
+  ///
+  /// In en, this message translates to:
+  /// **'Not named'**
+  String get sessionBookingTeacherNotNamed;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -63014,6 +63020,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No practitioner gives this class yet: add it to a practitioner\'s services first.'**
   String get sessionTimetableNoPractitionerGives;
+
+  /// #5216 the timetable: the tooltip of the button that opens the calendar on its classes board
+  ///
+  /// In en, this message translates to:
+  /// **'Open the classes calendar'**
+  String get sessionTimetableOpenCalendar;
 
   /// #4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)
   ///

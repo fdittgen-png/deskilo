@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.save_item_variants_v1(p_workspace_id uuid, p_i
 AS $function$
 declare
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_item public.services;
   e jsonb;
   i int := 0;
@@ -30,15 +30,9 @@ begin
     perform public.stock_config_refuse('request', 'malformed');
   end if;
   v_digest := md5('item_variants_save|' || p_item_id::text || '|' || p_expected_revision::text || '|' || p_variants::text);
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'item_variants_save' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'item_variants_save', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
   select * into v_item from public.services where id = p_item_id and workspace_id = p_workspace_id for update;
   if v_item.id is null then raise exception 'not an item of this business' using errcode = 'DKG04'; end if;
@@ -133,8 +127,7 @@ begin
    where item_id = p_item_id and not (id = any (v_ids));
   update public.services set stock_revision = stock_revision + 1 where id = p_item_id;
   v_result := jsonb_build_object('item_id', p_item_id, 'revision', p_expected_revision + 1, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'item_variants_save', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'item_variants_save', v_digest, v_result);
   return v_result;
 end;
 $function$

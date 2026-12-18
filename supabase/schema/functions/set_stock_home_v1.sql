@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.set_stock_home_v1(p_workspace_id uuid, p_item_
 AS $function$
 declare
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_result jsonb;
 begin
   perform public.stock_config_actor(p_workspace_id);
@@ -17,15 +17,9 @@ begin
   end if;
   v_digest := md5('stock_home_set|' || p_item_id::text || '|' || coalesce(p_variant_id::text, '') || '|'
                   || coalesce(p_location_id::text, ''));
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'stock_home_set' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_home_set', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
   if not exists (select 1 from public.services s
                   where s.id = p_item_id and s.workspace_id = p_workspace_id and s.stockable) then
@@ -44,8 +38,7 @@ begin
   end if;
   v_result := jsonb_build_object('item_id', p_item_id, 'variant_id', p_variant_id,
                                  'home_location_id', p_location_id, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'stock_home_set', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'stock_home_set', v_digest, v_result);
   return v_result;
 end;
 $function$
