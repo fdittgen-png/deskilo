@@ -21,6 +21,9 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/supplier_providers.dart';
 
+/// The form's fields: its controllers' keys and the keys of their problems.
+const _holder = 'holder', _iban = 'iban', _bic = 'bic';
+
 /// The bank-detail revisions of [supplier] and the form for the next one: the
 /// revision the server recorded, or null when cancelled.
 Future<int?> showSupplierBankDialog(
@@ -42,8 +45,8 @@ Future<int?> showSupplierBankDialog(
       submitKey: const ValueKey('supplier-bank-save'),
       onDispose: fields.dispose,
       // a blank IBAN is a mistake, not a removal: removing is the switch
-      validate: () => !clearing && fields.text('iban').isEmpty
-          ? {'iban': l10n.suppliersBankIbanNeeded}
+      validate: () => !clearing && fields.text(_iban).isEmpty
+          ? {_iban: l10n.suppliersBankIbanNeeded}
           : const {},
       onSubmit: () => guardSave(
         domain: 'money',
@@ -54,9 +57,9 @@ Future<int?> showSupplierBankDialog(
               .read(supplierCommandProvider)
               .changeBank(
                 supplier.id,
-                accountHolder: clearing ? '' : fields.text('holder'),
-                iban: clearing ? '' : fields.text('iban'),
-                bic: clearing ? '' : fields.text('bic'),
+                accountHolder: clearing ? '' : fields.text(_holder),
+                iban: clearing ? '' : fields.text(_iban),
+                bic: clearing ? '' : fields.text(_bic),
               );
           ref.invalidate(supplierBankHistoryProvider(key));
         },
@@ -83,8 +86,8 @@ Future<int?> showSupplierBankDialog(
         else ...[
           AppTextField(
             key: const ValueKey('supplier-bank-holder'),
-            controller: fields['holder'],
-            fieldKey: 'holder',
+            controller: fields[_holder],
+            fieldKey: _holder,
             label: l10n.suppliersBankHolder,
             maxLength: TextLimits.bankAccountHolder,
             autofillHints: const [AutofillHints.name],
@@ -92,8 +95,8 @@ Future<int?> showSupplierBankDialog(
           const FormGap(),
           AppTextField(
             key: const ValueKey('supplier-bank-iban'),
-            controller: fields['iban'],
-            fieldKey: 'iban',
+            controller: fields[_iban],
+            fieldKey: _iban,
             label: l10n.suppliersBankIban,
             maxLength: TextLimits.bankIban,
             autocorrect: false,
@@ -102,8 +105,8 @@ Future<int?> showSupplierBankDialog(
           const FormGap(),
           AppTextField(
             key: const ValueKey('supplier-bank-bic'),
-            controller: fields['bic'],
-            fieldKey: 'bic',
+            controller: fields[_bic],
+            fieldKey: _bic,
             label: l10n.suppliersBankBic,
             maxLength: TextLimits.bankBic,
             autocorrect: false,
