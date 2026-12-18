@@ -14,6 +14,13 @@ import 'tax_reference.dart';
 /// #3637 -- the key of the issuing gate that says whether an appointment's deposit is invoiced in a country.
 const _depositGateKey = 'appointment_deposit';
 
+/// #3637 -- the issuing gates that name the treatment a country suggests for a paid deposit kept on a late
+/// cancellation or a no-show, by the treatment's wire name.
+const _keptDepositGateKeys = {
+  'appointment_deposit_kept_invoiced': 'kept_invoiced',
+  'appointment_deposit_kept_indemnity': 'indemnity',
+};
+
 extension TaxReferenceQueries on TaxReferenceSet {
   TaxReferenceSet resolved(String? asOf) {
     if (asOf != null) return on(asOf);
@@ -187,4 +194,14 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// such row asks no deposit (the server refuses one, `deposit_unsupported`).
   bool depositInvoiceSupported(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
       .any((r) => r.key == _depositGateKey && (r.value as IssuingGateValue).supported);
+
+  /// #3637 -- the treatment [country] suggests for a paid appointment deposit kept on a late cancellation or a no-show:
+  /// `kept_invoiced` or `indemnity` where an issuing gate in force names it, `returned` everywhere else. Only a
+  /// suggestion: the owner chooses, and until then the deposit is returned.
+  String keptDepositSuggestion(String country, {String? asOf}) =>
+      ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+          .where((r) => _keptDepositGateKeys.containsKey(r.key) && (r.value as IssuingGateValue).supported)
+          .map((r) => _keptDepositGateKeys[r.key]!)
+          .firstOrNull ??
+      'returned';
 }

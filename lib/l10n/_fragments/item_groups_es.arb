@@ -122,7 +122,7 @@
   "@itemGroupDepositItem": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupDepositAmount": "Importe del depósito (céntimos)",
+  "itemGroupDepositAmount": "Importe del depósito",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },

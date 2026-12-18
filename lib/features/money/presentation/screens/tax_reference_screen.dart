@@ -83,7 +83,7 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
           });
         String id(TaxReferenceRow r) => '${r.domain.wire}-${r.country}-${r.key}';
         String value(TaxReferenceRow r) {
-          final summary = taxValueSummary(l10n, r.value, format.locale);
+          final summary = taxValueSummary(l10n, r.value, format);
           return summary.isEmpty ? r.country : summary;
         }
 

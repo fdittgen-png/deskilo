@@ -2252,6 +2252,30 @@ abstract class AppLocalizations {
   /// **'Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.'**
   String appointmentHeldForDeposit(String amount, String time, String number);
 
+  /// #3637 the button that moves an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get appointmentMove;
+
+  /// #3637 the page title while moving
+  ///
+  /// In en, this message translates to:
+  /// **'Move an appointment'**
+  String get appointmentMoveTitle;
+
+  /// #3637 the confirm button while moving
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {when}'**
+  String appointmentMoveTo(String when);
+
+  /// #3637 the message after a person moved their appointment to another free time
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment has moved. Its deposit and its price follow it.'**
+  String get appointmentMoved;
+
   /// #3637 the next free times a refusal names
   ///
   /// In en, this message translates to:
@@ -5821,6 +5845,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 line nobody classified is left out.} other{{count} lines nobody classified are left out.}}'**
   String biCostsUnresolved(int count);
 
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} booking} other{{count} bookings}}'**
+  String biCountBookings(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} credit note} other{{count} credit notes}}'**
+  String biCountCreditNotes(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} customer} other{{count} customers}}'**
+  String biCountCustomers(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}}'**
+  String biCountInvoices(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} room} other{{count} rooms}}'**
+  String biCountRooms(int count);
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -5905,10 +5959,10 @@ abstract class AppLocalizations {
   /// **'Written off'**
   String get biCustomerCohortWrittenOff;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'The largest {top} of {customers} customers: {topNet} of {net} invoiced net'**
+  /// **'The largest {top} of {customers}: {topNet} of {net} invoiced net'**
   String biCustomerConcentrationBasis(
     String top,
     String customers,
@@ -5939,10 +5993,10 @@ abstract class AppLocalizations {
   /// **'Customer concentration'**
   String get biCustomerConcentrationTitle;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices'**
+  /// **'{credited} in {notes}, {writtenOff} written off on {offs}'**
   String biCustomerCreditBasis(
     String credited,
     String notes,
@@ -8020,10 +8074,10 @@ abstract class AppLocalizations {
   /// **'No description'**
   String get biSalesNoDescription;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)'**
+  /// **'Charged {charges} for {uses}, the rooms cost {cost} ({rooms})'**
   String biSalesRoomBasis(
     String charges,
     String cost,
@@ -8037,10 +8091,10 @@ abstract class AppLocalizations {
   /// **'For each room the space rents: what its bookings were charged, net, minus the room’s own cost (its rent falling due in the period, or its cost per use times the uses). No other cost is allocated to the room: this is a margin, not a profit.'**
   String get biSalesRoomDefinition;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{room}: charged {charges}, cost {cost}, {uses} bookings'**
+  /// **'{room}: charged {charges}, cost {cost}, {uses}'**
   String biSalesRoomLine(String room, String charges, String cost, String uses);
 
   /// #3294 step 3 sales analytics
@@ -17893,6 +17947,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language of letters and notifications'**
   String get documentLanguageTitle;
+
+  /// #5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position, a reference (not a formatted number).
+  ///
+  /// In en, this message translates to:
+  /// **'line {number} is not complete'**
+  String documentLineIncomplete(String number);
 
   /// #4712: the picker's first choice: the document names no profile and follows the customer's.
   ///
@@ -35254,7 +35314,7 @@ abstract class AppLocalizations {
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
-  /// **'Deposit amount (minor units)'**
+  /// **'Deposit amount'**
   String get itemGroupDepositAmount;
 
   /// #4366 item groups: the till parameters
@@ -36532,6 +36592,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'counterparty{subject} is not referenced by any entry'**
   String jpkKrPdGapUnreferencedCounterparty(String subject);
+
+  /// #3637 the notice to check with the accountant
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this treatment with your accountant before you choose it.'**
+  String get keptDepositAccountant;
+
+  /// #3637 the card's text
+  ///
+  /// In en, this message translates to:
+  /// **'When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.'**
+  String get keptDepositBody;
+
+  /// #3637 status: the treatment chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {choice}. The settings\' history keeps who chose it and when.'**
+  String keptDepositChosen(String choice);
+
+  /// #3637 the button that saves the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this choice'**
+  String get keptDepositConfirm;
+
+  /// #3637 saving the choice failed
+  ///
+  /// In en, this message translates to:
+  /// **'The treatment of kept deposits was not saved.'**
+  String get keptDepositFailed;
+
+  /// #3637 status: nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet: a kept deposit is returned.'**
+  String get keptDepositNotChosen;
+
+  /// #3637 the note stored with the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen on the services page after checking with the accountant'**
+  String get keptDepositNote;
+
+  /// #3637 the choice the business's country suggests
+  ///
+  /// In en, this message translates to:
+  /// **'{choice} (suggested for your country)'**
+  String keptDepositSuggested(String choice);
+
+  /// #3637 the card's title on the services page
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits kept on a late cancellation'**
+  String get keptDepositTitle;
 
   /// Submit button of the badge prompt
   ///
@@ -39196,6 +39310,12 @@ abstract class AppLocalizations {
   /// **'The rates your documents charge'**
   String get masterDataVatDesc;
 
+  /// #5226 a VAT rate field no rate and no "No VAT" was chosen in yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get masterDataVatUndecided;
+
   /// #4795 master-data lists: the chip keeping the names still in use (not retired)
   ///
   /// In en, this message translates to:
@@ -40251,6 +40371,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See free places'**
   String get mcpOpAvailability;
+
+  /// #2394 generated from contracts/mcp/operations.json (book_appointment)
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for you'**
+  String get mcpOpBookAppointment;
 
   /// #2394 generated from contracts/mcp/operations.json (book_session)
   ///
@@ -41355,6 +41481,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free cancellation until {time}'**
   String meCommitmentCancelBy(String time);
+
+  /// #3637 Me: what an appointment commitment is
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get meCommitmentKindAppointment;
 
   /// #3634 Me Next up: the kind word of a class the person holds a place in, before its teacher and business
   ///
@@ -52272,6 +52404,12 @@ abstract class AppLocalizations {
   /// **'Changed meanwhile, not sent'**
   String get purchaseApprovalChanged;
 
+  /// #5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipts and the supplier\'s invoice of this purchase are on the purchases page.'**
+  String get purchaseApprovalEvidenceOnPurchasesPage;
+
   /// Shown as the text in purchases sheet (money).
   ///
   /// In en, this message translates to:
@@ -52813,6 +52951,12 @@ abstract class AppLocalizations {
   /// **'At most six decimals'**
   String get purchaseOrderQuantityDecimals;
 
+  /// #5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit}'**
+  String purchaseOrderQuantityInUnit(String quantity, String unit);
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -52842,6 +52986,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{description}: rejected'**
   String purchaseOrderReceiveRejected(String description);
+
+  /// #5226 the field of what a delivery line rejects, with the line's unit
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: rejected, in {unit}'**
+  String purchaseOrderReceiveRejectedIn(String description, String unit);
 
   /// #4968 purchase controls
   ///
@@ -53023,6 +53173,12 @@ abstract class AppLocalizations {
   /// **'VAT rate (%)'**
   String get purchaseOrderVatRate;
 
+  /// #5226 an order line whose VAT was not decided: a rate, or No VAT on purpose
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate, or No VAT.'**
+  String get purchaseOrderVatUndecided;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -53100,6 +53256,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing owed'**
   String get purchaseSettlementNothingOwed;
+
+  /// #5002 Purchases: the settlement chip of a draft or a document waiting for its decision.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed once approved'**
+  String get purchaseSettlementOnceApproved;
 
   /// #2577 the three status chips of a purchase document
   ///
@@ -53196,6 +53358,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reimbursement'**
   String get purchasesClaimsTitle;
+
+  /// #5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'What is owed'**
+  String get purchasesClaimsTitleMixed;
+
+  /// #5002 Purchases: the payments section of a supplier's bill (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'Payments to the supplier'**
+  String get purchasesClaimsTitleSupplier;
 
   /// #2574 supplier credit notes
   ///
@@ -55867,6 +56041,12 @@ abstract class AppLocalizations {
   /// **'An appointment is for one person.'**
   String get refusalSessionAppointmentCapacity;
 
+  /// #3637 a move refused: not an appointment to come
+  ///
+  /// In en, this message translates to:
+  /// **'Only an appointment still to come can be moved.'**
+  String get refusalSessionAppointmentNotMovable;
+
   /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
   ///
   /// In en, this message translates to:
@@ -55878,6 +56058,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This time is not free any more. Pick one of the next free times.'**
   String get refusalSessionAppointmentTaken;
+
+  /// #3637 a move refused: too late
+  ///
+  /// In en, this message translates to:
+  /// **'Its free cancellation has ended: this appointment can no longer be moved.'**
+  String get refusalSessionAppointmentTooLate;
 
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
   ///
@@ -63400,6 +63586,30 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// #3637 choice: credit note and indemnity
+  ///
+  /// In en, this message translates to:
+  /// **'Credited, with a cancellation indemnity outside the scope of VAT'**
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity;
+
+  /// #3637 choice: kept as invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as invoiced'**
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced;
+
+  /// #3637 choice: nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet (returned)'**
+  String get settingChoiceSessionsKeptDepositTreatmentNone;
+
+  /// #3637 choice: returned
+  ///
+  /// In en, this message translates to:
+  /// **'Returned by a credit note'**
+  String get settingChoiceSessionsKeptDepositTreatmentReturned;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -64281,6 +64491,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How many minutes before a session staff and the door can check people in.'**
   String get settingHintSessionsCheckInOpensMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.'**
+  String get settingHintSessionsKeptDepositTreatment;
 
   /// #3632 a booking rule in the settings
   ///
@@ -65247,6 +65463,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: check-in opens (minutes before)'**
   String get settingLabelSessionsCheckInOpensMinutes;
+
+  /// #3637 the setting: how a kept deposit is treated
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: a deposit kept'**
+  String get settingLabelSessionsKeptDepositTreatment;
 
   /// #3632 a booking rule in the settings
   ///
@@ -72816,7 +73038,7 @@ abstract class AppLocalizations {
   /// #4171 receiving into stock: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Total cost (minor units)'**
+  /// **'Total cost before VAT'**
   String get stockPutAwayCostTotal;
 
   /// #4171 receiving into stock: a label or message
@@ -72933,6 +73155,12 @@ abstract class AppLocalizations {
   /// **'Variant'**
   String get stockPutAwayVariant;
 
+  /// #5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{quantity} piece} other{{quantity} pieces}}'**
+  String stockQuantityPieces(int count, String quantity);
+
   /// #4161 an exact quantity and its inventory unit
   ///
   /// In en, this message translates to:
@@ -72984,7 +73212,7 @@ abstract class AppLocalizations {
   /// #4171 receiving into stock: a text under a field the server refused
   ///
   /// In en, this message translates to:
-  /// **'This cost is not valid: a total in minor units, and a rate only for another currency.'**
+  /// **'This cost is not valid: a total is an amount of the currency, and a rate only for another currency.'**
   String get stockReasonCostInvalid;
 
   /// #4171 receiving into stock: a text under a field the server refused
@@ -74879,7 +75107,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Own price (minor units, optional)'**
+  /// **'Own price (optional)'**
   String get stockVariantPrice;
 
   /// #4169 the stock editors: a label or message
@@ -74918,6 +75146,12 @@ abstract class AppLocalizations {
   /// **'Left or came from outside'**
   String get stockWhereIsAway;
 
+  /// #5225 where is it: what came in from a place outside (a supplier); quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} came in'**
+  String stockWhereIsCameIn(String quantity);
+
   /// #4434 where is it
   ///
   /// In en, this message translates to:
@@ -74930,11 +75164,17 @@ abstract class AppLocalizations {
   /// **'None of it is held at a place at this date.'**
   String get stockWhereIsNowhere;
 
-  /// #4434 where is it
+  /// #5225 where is it: what is loaded and not yet received; quantity arrives formatted with its unit
   ///
   /// In en, this message translates to:
-  /// **'{quantity} in all'**
-  String stockWhereIsOnHand(String quantity);
+  /// **'{quantity} on the road'**
+  String stockWhereIsOnRoad(String quantity);
+
+  /// #5225 where is it: what the business holds on site; quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} on site'**
+  String stockWhereIsOnSite(String quantity);
 
   /// #4434 where is it
   ///
@@ -74983,6 +75223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {from} to {to}'**
   String stockWhereIsTransitLine(String from, String to);
+
+  /// #5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} went out'**
+  String stockWhereIsWentOut(String quantity);
 
   /// Shown as the title in process names (workspace).
   ///
@@ -78872,10 +79118,10 @@ abstract class AppLocalizations {
   /// **'EN 16931 category'**
   String get taxRefCategory;
 
-  /// #2479 tax reference: Field: the threshold in minor units of the currency.
+  /// #2479 tax reference: Field: the threshold, an amount of the row's currency (#5227).
   ///
   /// In en, this message translates to:
-  /// **'Amount (minor units)'**
+  /// **'Amount'**
   String get taxRefCents;
 
   /// #2377 Tax reference editor: the keys of the Swiss journal's MWST code rows.
@@ -78887,7 +79133,7 @@ abstract class AppLocalizations {
   /// #2363 tax reference editor: taxRefChargeCents
   ///
   /// In en, this message translates to:
-  /// **'Charged once passed (minor units, stamp duty)'**
+  /// **'Charged once passed (stamp duty)'**
   String get taxRefChargeCents;
 
   /// #4795 the tax reference table: the value's key

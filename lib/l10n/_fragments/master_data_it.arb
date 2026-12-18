@@ -12,5 +12,6 @@
   "masterDataNoVat": "Senza IVA",
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
-  }
+  },
+  "masterDataVatUndecided": "Non ancora scelto"
 }

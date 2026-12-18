@@ -14,7 +14,6 @@
 // after another (#840) labels the steps instead of numbering a list.
 import 'package:flutter/material.dart';
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -145,7 +144,10 @@ class _TrailEntry extends StatelessWidget {
         ? (l10n.eventSystemDecider)
         : (names[decision.memberId] ?? '');
     final when =
-        appFormatOf(context).datesAndTime(DateShape.monthDay, decision.decidedAt);
+        appFormatOf(context).stamp(
+          decision.decidedAt,
+          now: appNowOf(context, orElse: decision.decidedAt),
+        );
     final color = decision.accept
         ? AppStatusColors.successOf(theme.brightness)
         : theme.colorScheme.error;

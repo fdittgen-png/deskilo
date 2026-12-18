@@ -18,9 +18,10 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../../workspace/presentation/widgets/kept_deposit_card.dart';
 import '../../domain/public_page.dart';
 import '../../domain/service_item.dart';
+import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_catalogue_providers.dart';
 import '../vat_price_label.dart';
@@ -95,6 +96,7 @@ class ServicesScreen extends ConsumerWidget {
           ListView(
             children: [
               _PublicPageNotice(services: services),
+              const KeptDeposits(),
               for (final group in groupServicesByCategory(services))
                 FormSection(
                   title: group.category.isEmpty
@@ -121,10 +123,20 @@ class ServicesScreen extends ConsumerWidget {
           ),
         // #3614 — a records table from a medium window; a service opens
         // in a side panel beside it.
-        AsyncData(value: final services) => Column(
+        // #3637 — the notice and the kept-deposit card above it take at most a third of the page, scrolled within
+        // it, so the table keeps the rest of the height.
+        AsyncData(value: final services) => LayoutBuilder(builder: (context, page) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _PublicPageNotice(services: services),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: page.maxHeight / 3),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [_PublicPageNotice(services: services), const KeptDeposits()],
+                ),
+              ),
+            ),
             Expanded(
               child: RecordsTable<ServiceItem>(
               tableId: 'services',
@@ -163,7 +175,7 @@ class ServicesScreen extends ConsumerWidget {
               ),
             ),
           ],
-        ),
+        )),
         AsyncError(:final error) => ReadFailureBanner(
             error: error,
             onRetry: () => ref.invalidate(allServicesProvider),

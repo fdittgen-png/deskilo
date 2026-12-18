@@ -322,7 +322,7 @@
   "@itemGroupDepositItem": {
     "description": "#4366 item groups: the till parameters"
   },
-  "itemGroupDepositAmount": "Deposit amount (minor units)",
+  "itemGroupDepositAmount": "Deposit amount",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },

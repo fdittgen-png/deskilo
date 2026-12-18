@@ -286,7 +286,7 @@
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantPrice": "Precio propio (unidades menores, opcional)",
+  "stockVariantPrice": "Precio propio (opcional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },

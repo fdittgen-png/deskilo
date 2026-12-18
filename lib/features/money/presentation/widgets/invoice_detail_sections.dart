@@ -128,7 +128,7 @@ class InvoiceDetailSections {
                     ),
                     // #4162 -- an issued commercial line's exact measure; #5221 any other line of several units
                     // states its quantity and unit price, as the PDF prints them
-                    if (invoiceLineMeasureText(l10n, position) ??
+                    if (invoiceLineMeasureText(l10n, position, appFormatOf(context)) ??
                             (_severalUnits(position)
                                 ? l10n.commercialLineMeasure(
                                     position.printedQuantity,

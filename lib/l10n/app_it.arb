@@ -634,6 +634,10 @@
   "appointmentConfirmAt": "Prenota {service} il {when}",
   "appointmentDay": "Giorno",
   "appointmentHeldForDeposit": "Riservato fino alle {time}: paghi l’acconto di {amount} (fattura {number}) per confermarlo.",
+  "appointmentMove": "Spostare",
+  "appointmentMoveTitle": "Spostare un appuntamento",
+  "appointmentMoveTo": "Spostare a {when}",
+  "appointmentMoved": "Il suo appuntamento è stato spostato. Il suo acconto e il suo prezzo lo seguono.",
   "appointmentNextTimes": "Orari liberi successivi",
   "appointmentNoServices": "Qui non si prenota ancora nulla come appuntamento.",
   "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
@@ -1601,6 +1605,11 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{{count} prenotazione} other{{count} prenotazioni}}",
+  "biCountCreditNotes": "{count, plural, one{{count} nota di credito} other{{count} note di credito}}",
+  "biCountCustomers": "{count, plural, one{{count} cliente} other{{count} clienti}}",
+  "biCountInvoices": "{count, plural, one{{count} fattura} other{{count} fatture}}",
+  "biCountRooms": "{count, plural, one{{count} sala} other{{count} sale}}",
   "biCoverageConfirmedValues": "solo valori confermati",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -1627,11 +1636,11 @@
   "biCustomerCohortUndated": "Saldate senza data di pagamento",
   "biCustomerCohortUnknownDue": "Senza scadenza",
   "biCustomerCohortWrittenOff": "Stralciate",
-  "biCustomerConcentrationBasis": "I {top} maggiori di {customers} clienti: {topNet} su {net} fatturati al netto",
+  "biCustomerConcentrationBasis": "I {top} maggiori di {customers}: {topNet} su {net} fatturati al netto",
   "biCustomerConcentrationDefinition": "La quota del fatturato netto nel periodo (note di credito dedotte) che rappresentano i clienti maggiori, e la quota di ciò che devono oggi.",
   "biCustomerConcentrationOpen": "I {top} maggiori di {debtors} debitori devono {topOpen} dei {open} dovuti oggi, qualunque sia la data di fatturazione.",
   "biCustomerConcentrationTitle": "Concentrazione dei clienti",
-  "biCustomerCreditBasis": "{credited} in {notes} note di credito, {writtenOff} stralciati su {offs} fatture",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} stralciati su {offs}",
   "biCustomerCreditDefinition": "Per mese della fattura, al netto dell’IVA: le note di credito e quanto stralciato da una fattura (il totale meno quanto pagato), in proporzione al suo imponibile.",
   "biCustomerCreditTitle": "Note di credito e stralci",
   "biCustomerDebtorLine": "{name}: {amount} dovuti",
@@ -2916,9 +2925,9 @@
   "biSalesKindTitle": "Vendite per tipo",
   "biSalesNetUnknown": "{count, plural, one{1 riga di vendita non ha un’aliquota IVA leggibile: il suo netto è ignoto e resta fuori dal netto} other{{count} righe di vendita non hanno un’aliquota IVA leggibile: il loro netto è ignoto e resta fuori dal netto}}",
   "biSalesNoDescription": "Senza descrizione",
-  "biSalesRoomBasis": "{charges} addebitati per {uses} prenotazioni, le sale costano {cost} ({rooms} sale)",
+  "biSalesRoomBasis": "{charges} addebitati per {uses}, le sale costano {cost} ({rooms})",
   "biSalesRoomDefinition": "Per ogni sala presa in affitto dallo spazio: quanto è stato addebitato per le sue prenotazioni, al netto, meno il costo proprio della sala (il canone in scadenza nel periodo, o il costo per uso per gli usi). Nessun altro costo viene imputato alla sala: è un margine, non un utile.",
-  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses} prenotazioni",
+  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses}",
   "biSalesRoomTitle": "Margine delle sale prese in affitto",
   "biSalesRoomsOff": "Lo spazio non affitta sale: attiva le sale prese in affitto per vederne il margine",
   "biSalesServiceBasis": "{count, plural, one{1 servizio e pacchetto} other{{count} servizi e pacchetti}}",
@@ -6259,6 +6268,7 @@
   "documentLanguageFollows": "Segue la lingua dell'app",
   "documentLanguageHint": "Promemoria, documenti e messaggi push sono redatti in questa lingua. Una volta che ne sceglie una, cambiare la lingua dell'app non la modifica più.",
   "documentLanguageTitle": "Lingua di lettere e notifiche",
+  "documentLineIncomplete": "la riga {number} non è completa",
   "documentTermsCustomer": "Condizioni del cliente",
   "documentTermsCustomerHelp": "Il profilo di condizioni di pagamento del cliente, altrimenti quello predefinito dell'azienda.",
   "documentTermsLabel": "Condizioni di pagamento",
@@ -13084,7 +13094,7 @@
   "itemGroupCountEvery": "Conta ogni (giorni)",
   "itemGroupDelete": "Elimina il gruppo",
   "itemGroupDeleted": "Gruppo eliminato.",
-  "itemGroupDepositAmount": "Importo della cauzione (centesimi)",
+  "itemGroupDepositAmount": "Importo della cauzione",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -13563,6 +13573,15 @@
   "jpkKrPdGapTurnoverPrecision": "il movimento del conto{subject} supera la precisione dello schema",
   "jpkKrPdGapUnbalanced": "la registrazione{subject} non è bilanciata",
   "jpkKrPdGapUnreferencedCounterparty": "la controparte{subject} non è usata da nessuna registrazione",
+  "keptDepositAccountant": "Confermi questo trattamento con il suo commercialista prima di sceglierlo.",
+  "keptDepositBody": "Quando una persona annulla un appuntamento dopo la cancellazione gratuita, o non si presenta, le regole del servizio possono trattenere l’acconto pagato. Scelga come viene trattato un acconto trattenuto. Finché non conferma una scelta, ogni acconto viene restituito.",
+  "keptDepositChosen": "Scelto: {choice}. La cronologia delle impostazioni conserva chi l’ha scelto e quando.",
+  "keptDepositConfirm": "Confermare questa scelta",
+  "keptDepositFailed": "Il trattamento degli acconti trattenuti non è stato salvato.",
+  "keptDepositNotChosen": "Non ancora scelto: un acconto trattenuto viene restituito.",
+  "keptDepositNote": "Scelto nella pagina dei servizi dopo averne parlato con il commercialista",
+  "keptDepositSuggested": "{choice} (suggerito per il suo paese)",
+  "keptDepositTitle": "Acconti trattenuti su una cancellazione tardiva",
   "kioskBadgeConfirm": "Conferma",
   "kioskBadgeFieldLabel": "Codice badge",
   "kioskBadgeHint": "Scansioni il QR del badge o digiti il suo codice.",
@@ -14789,6 +14808,7 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Le aliquote applicate dai documenti",
+  "masterDataVatUndecided": "Non ancora scelto",
   "masterListInUse": "In uso",
   "masterListPlace": "Posizione",
   "masterListState": "Stato",
@@ -14965,6 +14985,7 @@
   "mcpNextSignInGoogle": "Gli assistenti usano il suo accesso Google. Acceda con Google per continuare.",
   "mcpNextUnavailable": "Il server non ha potuto rispondere. Non si presume nulla; riprovi più tardi.",
   "mcpOpAvailability": "Vedere i posti liberi",
+  "mcpOpBookAppointment": "Prenotare un appuntamento per lei",
   "mcpOpBookSession": "Prenotare un corso o un appuntamento per lei",
   "mcpOpCancelReservation": "Annullare le sue prenotazioni non ancora iniziate",
   "mcpOpCancelSessionBooking": "Annullare la sua prenotazione di un corso o di un appuntamento",
@@ -15205,6 +15226,7 @@
   "meCommandOpenDay": "Il calendario al {date}",
   "meCommitmentBooked": "Prenotata",
   "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
+  "meCommitmentKindAppointment": "Appuntamento",
   "meCommitmentKindSession": "Lezione",
   "meContextPersonal": "Personale",
   "meCreateSpace": "Crea un'attività",
@@ -18411,6 +18433,7 @@
   "publicProfileTitle": "Profilo pubblico",
   "purchaseApprovalApplied": "Approvato",
   "purchaseApprovalChanged": "Modificato nel frattempo, non inviato",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Le ricevute e la fattura del fornitore di questo acquisto si trovano nella pagina degli acquisti.",
   "purchaseApprovalEvidenceUnavailable": "I documenti giustificativi non sono disponibili in questa vista. Per esaminarli, contatti una persona autorizzata ad accedere ai dettagli dell’acquisto.",
   "purchaseApprovalFxSame": "La fattura è nella valuta dello spazio.",
   "purchaseApprovalFxUnavailable": "Il tasso di cambio non è disponibile in questa vista.",
@@ -18533,11 +18556,13 @@
   },
   "purchaseOrderPrint": "Stampa",
   "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registra una consegna",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
   "purchaseOrderReceiveNothing": "Indica cosa è arrivato di almeno una riga",
   "purchaseOrderReceiveRejected": "{description}: respinti",
+  "purchaseOrderReceiveRejectedIn": "{description}: rifiutato, in {unit}",
   "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
   "purchaseOrderReceiveTitle": "Consegna di {reference}",
@@ -18579,6 +18604,7 @@
   "purchaseOrderUnit": "Unità (es. scatola)",
   "purchaseOrderUnitPrice": "Prezzo unitario IVA esclusa",
   "purchaseOrderVatRate": "Aliquota IVA (%)",
+  "purchaseOrderVatUndecided": "Scelga un’aliquota IVA, o Senza IVA.",
   "purchaseOrdersEmpty": "Ancora nessun ordine. Un nuovo ordine inizia come bozza da modificare, stampare e inviare.",
   "purchaseOrdersTitle": "Ordini di acquisto",
   "purchaseQualified": "Contabilità qualificata",
@@ -18592,6 +18618,7 @@
   "purchaseReceiptSubmit": "Presentare la ricevuta",
   "purchaseReceiptSubmitted": "Ricevuta presentata: è in attesa di approvazione.",
   "purchaseSettlementNothingOwed": "Nulla di dovuto",
+  "purchaseSettlementOnceApproved": "Dovuto una volta approvato",
   "purchaseSettlementPartly": "Saldato in parte",
   "purchaseSettlementSettled": "Saldato",
   "purchaseSettlementUnpaid": "Non pagato",
@@ -18653,6 +18680,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Quanto è dovuto",
+  "purchasesClaimsTitleSupplier": "Pagamenti al fornitore",
   "purchasesCreditApplied": "Applicata: il debito si riduce della nota di credito",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"
@@ -19699,8 +19728,10 @@
   "refusalSession": "La sua sessione è scaduta. Acceda di nuovo, poi riprovi.",
   "refusalSessionAlreadyCopied": "Questa lezione è già stata copiata in quel giorno.",
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
+  "refusalSessionAppointmentNotMovable": "Si può spostare solo un appuntamento ancora da venire.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
   "refusalSessionAppointmentTaken": "Questo orario non è più libero. Scelga uno degli orari liberi successivi.",
+  "refusalSessionAppointmentTooLate": "La cancellazione gratuita è terminata: questo appuntamento non può più essere spostato.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
   "refusalSessionBookedMoveRemoved": "Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.",
   "refusalSessionBookedUnknown": "Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.",
@@ -23052,6 +23083,10 @@
   "settingChoiceCounterCommissioningModeWarn": "Solo avvisare",
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
+  "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Stornato con una nota di credito, con un indennizzo di cancellazione fuori campo IVA",
+  "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Trattenuto come fatturato",
+  "settingChoiceSessionsKeptDepositTreatmentNone": "Non ancora scelto (restituito)",
+  "settingChoiceSessionsKeptDepositTreatmentReturned": "Restituito con una nota di credito",
   "settingChoiceStockRepeatedScanAddOne": "Aggiungere uno",
   "settingChoiceStockRepeatedScanAskQuantity": "Chiedere la quantità",
   "settingCouldNotSave": "Impossibile salvare l'impostazione",
@@ -23415,6 +23450,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingHintSessionsCheckInOpensMinutes": "Quanti minuti prima di una sessione il personale e l'ingresso possono registrare le persone.",
+  "settingHintSessionsKeptDepositTreatment": "Come viene trattato un acconto pagato quando l’appuntamento è annullato dopo la cancellazione gratuita o la persona non si presenta: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Finché non sceglie, viene restituito. Confermi la scelta con il suo commercialista.",
   "settingHintSessionsLateCancelCost": "credit: la sessione usata resta consumata; nothing: viene restituita.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -23759,6 +23795,7 @@
     "description": "#3632 a booking rule in the settings"
   },
   "settingLabelSessionsCheckInOpensMinutes": "Lezioni: apertura delle presenze (minuti prima)",
+  "settingLabelSessionsKeptDepositTreatment": "Appuntamenti: acconto trattenuto",
   "settingLabelSessionsLateCancelCost": "Lezioni: costo di un annullamento tardivo",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -26208,7 +26245,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Costo totale (unità minori)",
+  "stockPutAwayCostTotal": "Costo totale IVA esclusa",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -26293,6 +26330,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} pezzo} other{{quantity} pezzi}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "Non è stato possibile leggere il magazzino. Nulla viene mostrato come vuoto: riprovi.",
   "stockReasonCodeDuplicate": "Questo codice è già in uso.",
@@ -26319,7 +26357,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Questo costo non è valido: un totale in unità minori e un tasso solo per un’altra valuta.",
+  "stockReasonCostInvalid": "Questo costo non è valido: un totale è un importo della valuta e un tasso solo per un’altra valuta.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -26977,7 +27015,7 @@
   "stockValueUncostedNoCost": "il lotto non ha costo",
   "stockValueUncostedNoLot": "senza lotto",
   "stockValueUncostedTitle": "Costo ignoto",
-  "stockVariantPrice": "Prezzo proprio (unità minori, facoltativo)",
+  "stockVariantPrice": "Prezzo proprio (facoltativo)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -27004,9 +27042,11 @@
   },
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",
+  "stockWhereIsCameIn": "{quantity} entrato/i",
   "stockWhereIsNow": "Adesso",
   "stockWhereIsNowhere": "In questa data nulla è tenuto in un luogo.",
-  "stockWhereIsOnHand": "{quantity} in tutto",
+  "stockWhereIsOnRoad": "{quantity} in viaggio",
+  "stockWhereIsOnSite": "{quantity} in sede",
   "stockWhereIsOpen": "Dov'è",
   "stockWhereIsPickDate": "In un giorno…",
   "stockWhereIsPieces": "Pezzi",
@@ -27015,6 +27055,7 @@
   "stockWhereIsTitle": "Dov'è",
   "stockWhereIsTransit": "In viaggio",
   "stockWhereIsTransitLine": "Da {from} a {to}",
+  "stockWhereIsWentOut": "{quantity} uscito/i",
   "subprocessAttendance": "Presenze e utilizzo",
   "subprocessAttendanceDesc": "Registrare presenze e chiudere gli ingressi a fine giornata.",
   "subprocessAvailability": "Giorni e orari di apertura",
@@ -28301,12 +28342,12 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Importo (unità minore)",
+  "taxRefCents": "Importo",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Giornale svizzero (formato ch_kmu): la chiave ch_kmu/tax:<gruppo> dà il codice IVA delle vendite di un gruppo di aliquote, ch_kmu/input:<gruppo> quello della sua imposta precedente su materiale e prestazioni (cifra 400), ch_kmu/asset:<gruppo> quello dell'imposta precedente su investimenti (cifra 405), come codice d'imposta; il codice deve esistere nella tabella IVA del file Banana.",
-  "taxRefChargeCents": "Importo dovuto oltre la soglia (unità minore, imposta di bollo)",
+  "taxRefChargeCents": "Importo dovuto oltre la soglia (imposta di bollo)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

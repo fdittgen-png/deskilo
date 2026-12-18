@@ -62,7 +62,7 @@
   "@stockPutAwayCostOrder": {
     "description": "#4171 receiving into stock: a label or message"
   },
-  "stockPutAwayCostTotal": "Coste total (unidades menores)",
+  "stockPutAwayCostTotal": "Coste total sin IVA",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -147,7 +147,7 @@
   "@stockReasonExpiryMalformed": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Este coste no es válido: un total en unidades menores y un tipo solo para otra moneda.",
+  "stockReasonCostInvalid": "Este coste no es válido: un total es un importe de la moneda y un tipo solo para otra moneda.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
