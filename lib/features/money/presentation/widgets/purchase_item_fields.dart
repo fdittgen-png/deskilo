@@ -10,6 +10,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/money_providers.dart';
 import 'line_unit_picker.dart';
@@ -68,16 +69,11 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
       spacing: AppSpacing.md,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<String?>(
+        AppDropdownField<String?>(
           key: const ValueKey('purchase-item'),
-          initialValue: _itemId,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.purchasesItem),
-          items: [
-            DropdownMenuItem<String?>(child: Text(l10n.purchasesNoItem)),
-            for (final i in items)
-              DropdownMenuItem<String?>(value: i.id, child: Text(i.name)),
-          ],
+          label: l10n.purchasesItem,
+          value: _itemId,
+          items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
           onChanged: (v) {
             setState(() => _itemId = v);
             _report();

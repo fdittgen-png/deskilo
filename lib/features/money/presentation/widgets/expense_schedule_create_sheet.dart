@@ -15,6 +15,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../application/schedule_expense.dart';
@@ -130,11 +131,11 @@ Future<bool> showCreateExpenseScheduleSheet(
               anchor: HelpAnchor.expenseSchedule,
             ),
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('schedule-title'),
             controller: draft.title,
+            label: l10n.scheduleTitleLabel,
             autofocus: true,
-            decoration: InputDecoration(labelText: l10n.scheduleTitleLabel),
           ),
           const SizedBox(height: AppSpacing.md),
           AppAmountField(
@@ -146,9 +147,9 @@ Future<bool> showCreateExpenseScheduleSheet(
             showProblem: draft.invalid,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             controller: draft.description,
-            decoration: InputDecoration(labelText: l10n.moneyDescriptionLabel),
+            label: l10n.moneyDescriptionLabel,
           ),
           ...expenseVatFields(
             l10n: l10n,
@@ -196,36 +197,30 @@ List<Widget> _cadenceFields(
     Row(
       children: [
         Expanded(
-          child: TextField(
+          child: AppTextField(
             key: const ValueKey('schedule-every'),
             controller: draft.every,
-            decoration: InputDecoration(labelText: l10n.scheduleEveryLabel),
+            label: l10n.scheduleEveryLabel,
             keyboardType: TextInputType.number,
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: DropdownButtonFormField<ScheduleUnit>(
+          child: AppDropdownField<ScheduleUnit>(
             key: const ValueKey('schedule-unit'),
-            initialValue: draft.unit,
-            decoration: InputDecoration(labelText: l10n.scheduleUnitLabel),
-            items: [
-              for (final u in ScheduleUnit.values)
-                DropdownMenuItem(
-                  value: u,
-                  child: Text(scheduleUnitText(l10n, u)),
-                ),
-            ],
+            value: draft.unit,
+            label: l10n.scheduleUnitLabel,
+            items: [for (final u in ScheduleUnit.values) (u, scheduleUnitText(l10n, u))],
             onChanged: (v) => setSheetState(() => draft.unit = v ?? draft.unit),
           ),
         ),
       ],
     ),
     const SizedBox(height: AppSpacing.md),
-    TextField(
+    AppTextField(
       key: const ValueKey('schedule-times'),
       controller: draft.times,
-      decoration: InputDecoration(labelText: l10n.scheduleTimesLabel),
+      label: l10n.scheduleTimesLabel,
       keyboardType: TextInputType.number,
     ),
     ScheduleEndsTile(

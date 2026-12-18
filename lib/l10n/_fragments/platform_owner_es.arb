@@ -1,5 +1,7 @@
 {
   "@@locale": "es",
+  "profilesSectionMine": "Sus espacios de trabajo",
+  "profilesSectionPlatform": "Plataforma",
   "profilesAllWorkspaces": "Todos los espacios (operador de la plataforma)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"

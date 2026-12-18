@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/auth_providers.dart';
 
@@ -249,16 +250,13 @@ class _BadgePinSheetState extends ConsumerState<_BadgePinSheet> {
     required TextEditingController controller,
     required String label,
   }) =>
-      TextField(
+      AppTextField(
         key: key,
         controller: controller,
+        label: label,
         obscureText: true,
         enabled: !_busy,
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-        ),
       );
 }

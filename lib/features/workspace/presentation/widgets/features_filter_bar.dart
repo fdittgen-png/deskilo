@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import 'feature_maturity_badge.dart';
 
 /// The Features screen's filter line (#1190). #3999 — the controls a
@@ -61,28 +62,13 @@ class FeaturesFilterLine extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: TextField(
+                child: AppSearchField(
                   key: const ValueKey('features-search'),
                   controller: controller,
                   onChanged: onQuery,
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    prefixIcon: const Icon(Icons.search),
-                    labelText: l10n.featuresSearchLabel,
-                    suffixIcon: controller.text.isEmpty
-                        ? null
-                        : IconButton(
-                            key: const ValueKey('features-search-clear'),
-                            tooltip: MaterialLocalizations.of(context)
-                                .deleteButtonTooltip,
-                            icon: const Icon(Icons.clear),
-                            onPressed: () {
-                              controller.clear();
-                              onQuery('');
-                            },
-                          ),
-                  ),
+                  dense: true,
+                  label: l10n.featuresSearchLabel,
+                  clearKey: const ValueKey('features-search-clear'),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),

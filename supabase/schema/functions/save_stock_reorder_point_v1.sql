@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.save_stock_reorder_point_v1(p_workspace_id uui
 AS $function$
 declare
   v_digest text;
-  v_done public.purchase_requests;
+  v_done jsonb;
   v_old public.stock_reorder_points;
   v_item uuid;
   v_variant uuid;
@@ -31,15 +31,9 @@ begin
   end if;
   v_digest := md5('stock_reorder_point_save|' || coalesce(p_point_id::text, '') || '|'
                   || coalesce(p_expected_revision::text, '') || '|' || p_point::text);
-  perform pg_advisory_xact_lock(
-    hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
-  if v_done.id is not null then
-    if v_done.operation <> 'stock_reorder_point_save' or v_done.digest <> v_digest then
-      raise exception 'this request id was already used for a different request' using errcode = 'DKG07';
-    end if;
-    return v_done.result || jsonb_build_object('replayed', true);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_reorder_point_save', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
   end if;
   if p_point_id is not null then
     select * into v_old from public.stock_reorder_points
@@ -99,8 +93,7 @@ begin
   -- the point may already be crossed (or no longer be): the alert follows
   perform public.stock_reorder_check(v_id);
   v_result := jsonb_build_object('point_id', v_id, 'revision', v_rev, 'replayed', false);
-  insert into public.purchase_requests (workspace_id, request_id, operation, digest, result)
-  values (p_workspace_id, p_request_id, 'stock_reorder_point_save', v_digest, v_result);
+  perform public.request_finish(p_workspace_id, p_request_id, 'stock_reorder_point_save', v_digest, v_result);
   return v_result;
 end;
 $function$

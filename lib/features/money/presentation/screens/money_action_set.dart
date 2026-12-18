@@ -13,8 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/accounting_connection.dart'
     show accountingTransferReaders;
-import '../../domain/bank/bank_records.dart'
-    show bankMatchPermission, bankReconcilePermission, bankStatementReaders;
+import '../../domain/bank/bank_records.dart' show bankStatementReaders;
 import '../../domain/premises_lease.dart' show leaseManagePermission;
 import '../../domain/purchase.dart' show
         purchaseDecidePermission,
@@ -471,13 +470,7 @@ class MoneyActionSet {
     final owner = data.member?.isOwner ?? false;
     final held = {for (final p in ref.read(myPermissionsProvider)) p.wireName};
     if (!owner && held.intersection(bankStatementReaders).isEmpty) return null;
-    return bankStatementsDoor(
-      context,
-      workspaceId: workspace.id,
-      currency: workspace.currencyCode,
-      canMatch: owner || held.contains(bankMatchPermission),
-      canReconcile: owner || held.contains(bankReconcilePermission),
-    );
+    return bankStatementsDoor(context);
   }
 
   /// The bank statements' door, or null while the flag is off or the
@@ -489,11 +482,6 @@ class MoneyActionSet {
     final owner = data.member?.isOwner ?? false;
     final held = {for (final p in ref.read(myPermissionsProvider)) p.wireName};
     if (!owner && held.intersection(bankStatementReaders).isEmpty) return null;
-    return BankStatementsButton(
-      workspaceId: workspace.id,
-      currency: workspace.currencyCode,
-      canMatch: owner || held.contains(bankMatchPermission),
-      canReconcile: owner || held.contains(bankReconcilePermission),
-    );
+    return const BankStatementsButton();
   }
 }

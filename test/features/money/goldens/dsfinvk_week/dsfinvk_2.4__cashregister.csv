@@ -1,0 +1,5 @@
+Z_KASSE_ID,Z_ERSTELLUNG,Z_NR,KASSE_BRAND,KASSE_MODELL,KASSE_SERIENNR,KASSE_SW_BRAND,KASSE_SW_VERSION,KASSE_BASISWAEH_CODE,KEINE_UST_ZUORDNUNG
+"kasse-1",2026-12-01T20:00:00,1,"DesKilo","DesKilo Kasse","kasse-1","DesKilo","3.0.0","EUR","0"
+"kasse-1",2026-12-02T20:00:00,2,"DesKilo","DesKilo Kasse","kasse-1","DesKilo","3.0.0","EUR","0"
+"kasse-1",2026-12-04T20:00:00,4,"DesKilo","DesKilo Kasse","kasse-1","DesKilo","3.0.0","EUR","0"
+"kasse-1",2026-12-05T20:00:00,5,"DesKilo","DesKilo Kasse","kasse-1","DesKilo","3.0.0","EUR","0"

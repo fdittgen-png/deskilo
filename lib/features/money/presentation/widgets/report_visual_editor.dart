@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/invoice_pdf_template.dart';
@@ -121,16 +122,16 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
           if (line.kind == ReportLineKind.image)
             visualImageControls(index, line)
           else if (line.hasContent)
-            TextField(
+            AppTextField(
               key: ValueKey('${widget.bandKey}-field-$index'),
               controller: visualEditController,
+              label: '',
               autofocus: true,
               maxLines: null,
               onChanged: (_) => visualCommitEditing(),
               // #822 — edited in the element's OWN typography.
               style: reportLineEditStyle(line.kind),
-              decoration: const InputDecoration(
-                  isDense: true, border: InputBorder.none),
+              bare: true,
             )
           else
             Text(reportLineName(line.kind, l10n),

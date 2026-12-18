@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
 
@@ -34,27 +34,13 @@ class PurchasePlaceField extends ConsumerWidget {
         const <PurchasePlace>[];
     // A space without sites or a plan has nothing to choose from.
     if (places.isEmpty) return const SizedBox.shrink();
-    return DropdownButtonFormField<PurchasePlace?>(
+    return AppDropdownField<PurchasePlace?>(
       key: ValueKey(fieldKey),
-      initialValue: places.contains(value) ? value : null,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: l10n.purchasesPlace),
+      value: places.contains(value) ? value : null,
+      label: l10n.purchasesPlace,
       items: [
-        DropdownMenuItem<PurchasePlace?>(child: Text(l10n.purchasesPlaceNone)),
-        for (final p in places)
-          DropdownMenuItem<PurchasePlace?>(
-            value: p,
-            child: Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: switch (p.placeKind) {
-                  PurchasePlaceKind.level => AppSpacing.md,
-                  PurchasePlaceKind.office => AppSpacing.lg + AppSpacing.md,
-                  PurchasePlaceKind.site || null => 0,
-                },
-              ),
-              child: Text(p.name, overflow: TextOverflow.ellipsis),
-            ),
-          ),
+        (null, l10n.purchasesPlaceNone),
+        for (final p in places) (p, p.name),
       ],
       onChanged: onChanged,
     );

@@ -13,8 +13,8 @@ begin
     raise exception 'a command names its business, its request id, its operation and its digest' using errcode = 'DKG07';
   end if;
   perform pg_advisory_xact_lock(hashtextextended('purchase_request:' || p_workspace_id::text || p_request_id::text, 0));
-  select * into v_done from public.purchase_requests
-   where workspace_id = p_workspace_id and request_id = p_request_id;
+  -- the sender first (request_stored): another person learns nothing of the request, not even whether it differs
+  v_done := public.request_stored(p_workspace_id, p_request_id);
   if v_done.id is null then
     return null;
   end if;

@@ -12,6 +12,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../events/providers/event_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -64,16 +65,13 @@ Future<void> settleCreditInvoiceDialog(
                 ),
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('invoice-refund-note'),
             controller: noteController,
+            label: l10n.reservationDeleteReasonLabel,
             maxLength: TextLimits.refundNote,
             maxLines: 2,
-            decoration: InputDecoration(
-              labelText:
-                  l10n.reservationDeleteReasonLabel,
-              counterText: '',
-            ),
+            counter: false,
           ),
         ],
       ),

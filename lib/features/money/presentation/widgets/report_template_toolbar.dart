@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/report_template_assembly.dart';
@@ -149,18 +150,14 @@ class ReportMarkupBands extends StatelessWidget {
       int minLines = 3,
     }) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: TextField(
+      child: AppTextField(
         key: ValueKey(key),
         controller: controller,
+        label: label,
         onTap: () => onFocus(controller),
         minLines: minLines,
         maxLines: 14,
-        style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
-        decoration: InputDecoration(
-          labelText: label,
-          alignLabelWithHint: true,
-          border: const OutlineInputBorder(),
-        ),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
       ),
     );
     return Column(

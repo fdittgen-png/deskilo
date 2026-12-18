@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/site.dart';
 
 /// What the dialog decided: the site to save, or that it is to be deleted.
@@ -110,11 +111,8 @@ class _SiteEditDialogState extends State<SiteEditDialog> {
     Navigator.of(context).pop<SiteEditResult>((delete: false, draft: draft));
   }
 
-  Widget _field(String key, TextEditingController c, String label) => TextField(
-    key: ValueKey(key),
-    controller: c,
-    decoration: InputDecoration(labelText: label),
-  );
+  Widget _field(String key, TextEditingController c, String label) =>
+      AppTextField(key: ValueKey(key), controller: c, label: label);
 
   @override
   Widget build(BuildContext context) {

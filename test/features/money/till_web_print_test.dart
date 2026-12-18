@@ -113,9 +113,6 @@ Future<TillSession> _sale(
   final s = session.state.value;
   host.value = TillPrintPanel(
     sold: s.sold!,
-    draft: s.draft!,
-    lines: s.lines,
-    changeMinor: s.change ?? 0,
     cash: s.soldCash,
   );
   await _settle(tester);

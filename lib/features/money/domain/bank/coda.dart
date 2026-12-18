@@ -55,7 +55,7 @@ BankStatement readCoda(String text) {
         final (number, ccy) = _accountOf(r, line);
         if (account != null && number != account) {
           throw BankFileException(
-            BankFileProblem.malformed,
+            BankFileProblem.severalAccounts,
             line: line,
             detail: 'several accounts in one file',
           );

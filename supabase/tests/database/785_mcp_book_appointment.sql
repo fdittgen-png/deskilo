@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3637 (1191): a person's assistant books an appointment for that person, as the app books it (the same core): a free
+-- #3637 (1196): a person's assistant books an appointment for that person, as the app books it (the same core): a free
 -- time is booked and a replay answers the same booking; a time no longer free is refused as taken with the next free
 -- times; a service that is not an appointment is refused with the services that are; a connection whose consent does
 -- not name book_appointment is refused it; with the appointments off the operation is refused. Rolled back.

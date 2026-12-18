@@ -192,11 +192,10 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     isRequired: true,
                     onChanged: (read) => setState(() => _paidOn = read),
                   ),
-                  TextField(
+                  AppTextField(
                     key: const ValueKey('register-payment-note'),
                     controller: _note,
-                    decoration: InputDecoration(
-                        labelText: l10n.invoiceMatchNoteLabel),
+                    label: l10n.invoiceMatchNoteLabel,
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   FilledButton(

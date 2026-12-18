@@ -21,6 +21,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/lock_confirm.dart';
 import '../../../../core/ui/setup_draft_form.dart';
 import '../../../../core/ui/setup_step_layout.dart';
@@ -258,24 +259,12 @@ class _BasicsForm extends StatelessWidget {
         // and a declined change must show the stored country again.
         ValueListenableBuilder<String>(
           valueListenable: country,
-          builder: (context, code, _) => DropdownButtonFormField<String>(
+          builder: (context, code, _) => AppDropdownField<String>(
             key: ValueKey('setup-basics-country-$code'),
-            isExpanded: true,
-            initialValue: CountryCatalog.countries.any((c) => c.code == code)
-                ? code
-                : null,
-            decoration: InputDecoration(
-              labelText: l10n.workspaceCountryLabel,
-              helperMaxLines: 4,
-              helperText: lockReason,
-            ),
-            items: [
-              for (final c in CountryCatalog.countries)
-                DropdownMenuItem(
-                  value: c.code,
-                  child: Text(localizedCountryName(l10n, c.code)),
-                ),
-            ],
+            label: l10n.workspaceCountryLabel,
+            helper: lockReason,
+            value: CountryCatalog.countries.any((c) => c.code == code) ? code : null,
+            items: [for (final c in CountryCatalog.countries) (c.code, localizedCountryName(l10n, c.code))],
             onChanged: busy ? null : onCountry,
           ),
         ),
@@ -294,24 +283,16 @@ class _BasicsForm extends StatelessWidget {
           valueListenable: language,
           builder: (context, current, _) => KeyedSubtree(
             key: ValueKey('setup-basics-language-$current'),
-            child: DropdownButtonFormField<String>(
-          key: const ValueKey('setup-basics-language'),
-          isExpanded: true,
-          initialValue: inviteLanguages.containsKey(current) ? current : '',
-          decoration: InputDecoration(
-            labelText: l10n.workspaceLanguageLabel,
-            helperMaxLines: 3,
-            helperText: l10n.workspaceLanguageHelper,
-          ),
-          items: [
-            DropdownMenuItem(
-              value: '',
-              child: Text(l10n.workspaceLanguageUnset),
-            ),
-            for (final entry in inviteLanguages.entries)
-              DropdownMenuItem(value: entry.key, child: Text(entry.value)),
-          ],
-          onChanged: busy ? null : (value) => language.value = value ?? '',
+            child: AppDropdownField<String>(
+              key: const ValueKey('setup-basics-language'),
+              label: l10n.workspaceLanguageLabel,
+              helper: l10n.workspaceLanguageHelper,
+              value: inviteLanguages.containsKey(current) ? current : '',
+              items: [
+                ('', l10n.workspaceLanguageUnset),
+                for (final entry in inviteLanguages.entries) (entry.key, entry.value),
+              ],
+              onChanged: busy ? null : (value) => language.value = value ?? '',
             ),
           ),
         ),

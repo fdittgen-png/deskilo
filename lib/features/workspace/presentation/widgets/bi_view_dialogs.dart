@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/bi_saved_view.dart';
 
 class BiNameDialog extends StatefulWidget {
@@ -29,12 +30,12 @@ class _NameDialogState extends State<BiNameDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     return AlertDialog(
-      content: TextField(
+      content: AppTextField(
         key: const ValueKey('bi-views-name'),
         controller: _name,
         autofocus: true,
         maxLength: BiSavedView.maxName,
-        decoration: InputDecoration(labelText: l10n.biViewName),
+        label: l10n.biViewName,
       ),
       actions: [
         TextButton(

@@ -53,7 +53,7 @@ BankStatement readMt940(String text) {
             : raw;
         if (account != null && number != account) {
           throw BankFileException(
-            BankFileProblem.malformed,
+            BankFileProblem.severalAccounts,
             line: f.line,
             detail: 'several accounts in one file',
           );

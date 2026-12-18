@@ -15,6 +15,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -299,47 +300,41 @@ Future<void> showPriceNegotiationSheet(
             onChanged: readOnly ? null : (v) => setSheetState(() => pct = v),
           ),
           const SizedBox(height: AppSpacing.sm),
-          TextField(
+          AppTextField(
             key: const ValueKey('negotiation-fee'),
-            readOnly: readOnly,
             controller: fee,
+            label: l10n.negotiationFee,
+            readOnly: readOnly,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l10n.negotiationFee,
-              hintText: currency.formatMinor(current.defaultFeeCents),
-              suffixText: currency.currencyName,
-            ),
+            hint: currency.formatMinor(current.defaultFeeCents),
+            suffixText: currency.currencyName,
           ),
           const SizedBox(height: AppSpacing.sm),
-          TextField(
+          AppTextField(
             key: const ValueKey('negotiation-overage'),
-            readOnly: readOnly,
             controller: overage,
+            label: l10n.negotiationOverage,
+            readOnly: readOnly,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l10n.negotiationOverage,
-              hintText: currency.formatMinor(current.defaultOverageFeeCents),
-              suffixText: currency.currencyName,
-            ),
+            hint: currency.formatMinor(current.defaultOverageFeeCents),
+            suffixText: currency.currencyName,
           ),
           const SizedBox(height: AppSpacing.sm),
-          TextField(
+          AppTextField(
             key: const ValueKey('negotiation-discount'),
-            readOnly: readOnly,
             controller: discount,
+            label: l10n.negotiationDiscount,
+            readOnly: readOnly,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l10n.negotiationDiscount,
-              hintText: '0',
-              suffixText: '%',
-            ),
+            hint: '0',
+            suffixText: '%',
           ),
           const SizedBox(height: AppSpacing.sm),
-          TextField(
+          AppTextField(
             key: const ValueKey('negotiation-note'),
-            readOnly: readOnly,
             controller: note,
-            decoration: InputDecoration(labelText: l10n.invoiceMatchNoteLabel),
+            label: l10n.invoiceMatchNoteLabel,
+            readOnly: readOnly,
           ),
           if (services.isNotEmpty || packages.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
@@ -350,30 +345,26 @@ Future<void> showPriceNegotiationSheet(
               style: Theme.of(sheetContext).textTheme.bodySmall,
             ),
             for (final s in services)
-              TextField(
+              AppTextField(
                 key: ValueKey('negotiation-item-services-${s.id}'),
+                controller: itemCtl['services:${s.id}']!,
+                label: s.name,
                 readOnly: readOnly,
-                controller: itemCtl['services:${s.id}'],
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  labelText: s.name,
-                  hintText: currency.formatMinor(s.priceCents),
-                  suffixText: currency.currencyName,
-                ),
+                hint: currency.formatMinor(s.priceCents),
+                suffixText: currency.currencyName,
               ),
             for (final p in packages)
-              TextField(
+              AppTextField(
                 key: ValueKey('negotiation-item-packages-${p.id}'),
+                controller: itemCtl['packages:${p.id}']!,
+                label: p.name,
                 readOnly: readOnly,
-                controller: itemCtl['packages:${p.id}'],
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  labelText: p.name,
-                  hintText: currency.formatMinor(p.priceCents),
-                  suffixText: currency.currencyName,
-                ),
+                hint: currency.formatMinor(p.priceCents),
+                suffixText: currency.currencyName,
               ),
           ],
           const SizedBox(height: AppSpacing.lg),

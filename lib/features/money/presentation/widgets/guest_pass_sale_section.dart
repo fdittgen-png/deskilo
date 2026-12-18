@@ -9,6 +9,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_date_picker.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -88,29 +89,20 @@ class GuestPassSaleSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('guest-pass-offer'),
-          initialValue: offer?.id,
-          decoration: InputDecoration(labelText: l10n.guestPassChoose),
-          items: [
-            for (final o in offers.where((o) => o.active))
-              DropdownMenuItem(
-                value: o.id,
-                child: Text('${o.name} · ${_price(l10n, o)}'),
-              ),
-          ],
+          label: l10n.guestPassChoose,
+          value: offer?.id,
+          items: [for (final o in offers.where((o) => o.active)) (o.id, '${o.name} · ${_price(l10n, o)}')],
           onChanged: (id) =>
               onChanged(_with(offer: offers.firstWhere((o) => o.id == id))),
         ),
         const FormGap(),
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('guest-pass-seat'),
-          initialValue: draft.seatId,
-          decoration: InputDecoration(labelText: l10n.guestPassSeat),
-          items: [
-            for (final p in places)
-              DropdownMenuItem(value: p.seatId, child: Text(p.label)),
-          ],
+          label: l10n.guestPassSeat,
+          value: draft.seatId,
+          items: [for (final p in places) (p.seatId, p.label)],
           onChanged: (id) => onChanged(_with(seatId: id)),
         ),
         const FormGap(),
@@ -183,19 +175,11 @@ class GuestPassSaleSection extends StatelessWidget {
           onChanged: (v) => onChanged(_with(paid: v)),
         ),
         if (draft.paid)
-          DropdownButtonFormField<PaymentMethod>(
+          AppDropdownField<PaymentMethod>(
             key: const ValueKey('guest-pass-method'),
-            initialValue: PaymentMethod.values
-                .where((m) => m.wireName == draft.method)
-                .firstOrNull,
-            decoration: InputDecoration(labelText: l10n.guestPassPaid),
-            items: [
-              for (final m in PaymentMethod.displayOrder)
-                DropdownMenuItem(
-                  value: m,
-                  child: Text(paymentMethodLabel(l10n, m)),
-                ),
-            ],
+            label: l10n.guestPassPaid,
+            value: PaymentMethod.values.where((m) => m.wireName == draft.method).firstOrNull,
+            items: [for (final m in PaymentMethod.displayOrder) (m, paymentMethodLabel(l10n, m))],
             onChanged: (m) => onChanged(_with(method: m?.wireName ?? '')),
           ),
         const FormGap(),

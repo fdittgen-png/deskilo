@@ -19,6 +19,7 @@ import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
+import '../features/money/data/supabase_dsfinvk.dart';
 import '../features/money/data/supabase_till_commissioning.dart';
 import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_invoice_payment.dart';
@@ -74,6 +75,9 @@ final Override tillTagReaderFromApp = tillTagReaderProvider.overrideWith((ref) {
 final Override tseConnectionPortFromApp = tseConnectionPortProvider.overrideWith(
   (ref) => SupabaseTseConnection(ref.watch(selectedWorkspaceClientProvider)),
 );
+
+/// #4370 -- the DSFinV-K export and the registration facts, on the same server.
+final Override dsfinvkPortFromApp = dsfinvkPortProvider.overrideWith((ref) => SupabaseDsfinvk(ref.watch(selectedWorkspaceClientProvider)));
 
 /// #4932 -- the owner's commissioning acts, on the same server.
 final Override tillCommissioningPortFromApp = tillCommissioningPortProvider.overrideWith(

@@ -2,6 +2,7 @@
 //
 // #934 — the guided repartition proposes shares by subscription
 // percentage that add up to the cost exactly, and remembers the rule.
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/presentation/screens/repartition_wizard_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -81,11 +82,11 @@ void main() {
     await tester.tap(find.text(RepartitionMethod.custom.name).last);
     await tester.pumpAndSettle();
     final weight = find.byWidgetPredicate((w) =>
-        w is TextField &&
+        w is AppTextField &&
         w.key is ValueKey<String> &&
         (w.key! as ValueKey<String>).value.startsWith('wizard-weight-'));
     expect(weight, findsWidgets);
-    final id = (tester.widget<TextField>(weight.first).key! as ValueKey<String>)
+    final id = (tester.widget<AppTextField>(weight.first).key! as ValueKey<String>)
         .value
         .substring('wizard-weight-'.length);
     await tester.enterText(weight.first, '0,5');

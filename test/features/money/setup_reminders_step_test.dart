@@ -12,6 +12,7 @@
 import 'package:deskilo/app/routes/setup_grow_pages.dart';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/report_data_sample.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
@@ -60,7 +61,7 @@ String _text(WidgetTester tester, String key) =>
     tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
 int _dropdown(WidgetTester tester, String key) =>
-    tester.widget<DropdownButton<int>>(find.byKey(ValueKey(key))).value!;
+    tester.widget<AppCompactDropdown<int>>(find.byKey(ValueKey(key))).value;
 
 void main() {
   testWidgets('the stored rules prefilled; the preview is the message for a '

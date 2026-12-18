@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/invite_uri.dart';
 
 /// Join presentation; commands and pending state belong to the entry flow.
@@ -27,13 +28,10 @@ class OnboardingJoinForm extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextFormField(
+            AppTextField(
               controller: code,
-              decoration: InputDecoration(
-                labelText: l10n.workspaceInviteCodeLabel,
-                helperText: l10n.workspaceInvitePasteHint,
-                helperMaxLines: 2,
-              ),
+              label: l10n.workspaceInviteCodeLabel,
+              helper: l10n.workspaceInvitePasteHint,
               maxLines: null,
               textCapitalization: TextCapitalization.characters,
               key: const ValueKey('invitation-input'),

@@ -168,8 +168,7 @@ void main() {
       ));
       await tester.tap(find.byKey(const ValueKey('report-texts-expand')));
       await tester.pumpAndSettle();
-      final field = tester.widget<TextField>(
-          find.byKey(const ValueKey('report-text-greeting')));
+      final field = tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('report-text-greeting')), matching: find.byType(TextField), matchRoot: true));
       expect(field.decoration?.hintText, 'Merci');
       expect(field.decoration?.helperText, 'Default language');
     });

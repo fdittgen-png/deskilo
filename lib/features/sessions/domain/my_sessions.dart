@@ -62,7 +62,7 @@ class MySessionItem implements HostRow {
       waitingPosition: r.intOrNull('waiting_position'),
       offeredUntil: r.dateTimeOrNull('offered_until')?.toUtc(),
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
-      // 1191: the session's origin; a host before it names none, and its sessions read as classes.
+      // 1196: the session's origin; a host before it names none, and its sessions read as classes.
       appointment: r.stringOrNull('origin') == 'appointment',
     );
   }

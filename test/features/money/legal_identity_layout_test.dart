@@ -10,6 +10,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/address_window.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:flutter/material.dart';
@@ -97,7 +98,7 @@ Future<void> _push(WidgetTester tester) async {
 
 /// The window the control shows: '' follows the country.
 String? _shown(WidgetTester tester) =>
-    tester.state<FormFieldState<String>>(find.byKey(_choice)).value;
+    tester.widget<AppDropdownField<String>>(find.byKey(_choice)).value;
 
 void main() {
   // A press that lands beside its control would prove nothing here.

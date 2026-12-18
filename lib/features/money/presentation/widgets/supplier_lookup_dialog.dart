@@ -18,6 +18,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -327,24 +328,12 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
               ),
             ),
             const FormGap(),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('supplier-lookup-country'),
-              isExpanded: true,
-              initialValue: countries.contains(_country) ? _country : null,
-              decoration: InputDecoration(
-                labelText: l10n.workspaceCountryLabel,
-                errorText: _countryError,
-              ),
-              items: [
-                for (final code in countries)
-                  DropdownMenuItem(
-                    value: code,
-                    child: Text(
-                      localizedCountryName(l10n, code),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-              ],
+              value: countries.contains(_country) ? _country : null,
+              label: l10n.workspaceCountryLabel,
+              error: _countryError,
+              items: [for (final code in countries) (code, localizedCountryName(l10n, code))],
               onChanged: _busy ? null : (v) => setState(() => _country = v),
             ),
             const FormGap(),

@@ -15,6 +15,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
@@ -208,16 +209,13 @@ class _RequestSheetState extends ConsumerState<_RequestSheet> {
           String hint) =>
       Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: TextField(
+        child: AppTextField(
           key: ValueKey('payment-terms-$keySuffix'),
           controller: c,
+          label: label,
           maxLines: null,
           enabled: !_busy,
-          decoration: InputDecoration(
-            labelText: label,
-            hintText: hint.isEmpty ? null : hint,
-            border: const OutlineInputBorder(),
-          ),
+          hint: hint.isEmpty ? null : hint,
         ),
       );
 

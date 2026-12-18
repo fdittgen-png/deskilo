@@ -65,6 +65,10 @@ String? _purchaseControlWords(AppLocalizations l10n, String code, String? detail
   _ => null,
 };
 
-String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => d.receiptLine == ReceiptLineProblem.reason
-    ? l10n.refusalReceiptRejectionReason(d.lineNo)
-    : l10n.refusalReceiptQuantities(d.lineNo);
+String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => switch (d.receiptLine) {
+  ReceiptLineProblem.reason => l10n.refusalReceiptRejectionReason(d.lineNo),
+  // a delivery's quantity or an order line's: the same six decimals
+  ReceiptLineProblem.scale => l10n.refusalQuantityDecimals(d.lineNo),
+  ReceiptLineProblem.duplicate => l10n.refusalReceiptLineTwice(d.lineNo),
+  _ => l10n.refusalReceiptQuantities(d.lineNo),
+};

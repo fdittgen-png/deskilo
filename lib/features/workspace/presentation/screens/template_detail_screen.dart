@@ -6,6 +6,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/search_field.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
@@ -101,17 +103,15 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
             ));
           }
           final sections = rows.keys.toList()..sort();
-          return ListView(
+          // #4795 -- each part of the template a section, its name beside its values at the desk.
+          return KeyedSubtree(
             key: const ValueKey('template-detail'),
-            padding: AppSpacing.gutterAll,
-            children: [
-              TextField(
+            child: SectionedPage(
+            id: 'template-detail',
+            header: [
+              AppSearchField(
                 key: const ValueKey('template-detail-search'),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText:
-                      l10n.templateDetailSearch,
-                ),
+                hint: l10n.templateDetailSearch,
                 onChanged: (v) => setState(() => _filter = v),
               ),
               if (sections.isEmpty)
@@ -122,25 +122,24 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
                     l10n.templateDetailNone,
                   ),
                 ),
-              for (final section in sections) ...[
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
-                  child: Text(
-                    section,
-                    key: ValueKey('template-detail-section-$section'),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                for (final (path, label, value) in rows[section]!)
-                  ListTile(
-                    key: ValueKey('template-detail-row-$path'),
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(label),
-                    trailing: Text(value),
-                  ),
-              ],
             ],
+            sections: [
+              for (final section in sections)
+                PageSection(
+                  id: section,
+                  title: section,
+                  children: [
+                    for (final (path, label, value) in rows[section]!)
+                      ListTile(
+                        key: ValueKey('template-detail-row-$path'),
+                        dense: true,
+                        title: Text(label),
+                        trailing: Text(value),
+                      ),
+                  ],
+                ),
+            ],
+            ),
           );
         },
       ),

@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 
 /// What the properties sheet hands back when saved.
 typedef SpaceProperties = ({String name, bool bookable, int priceCents});
@@ -51,10 +52,10 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
           children: [
             Text(title, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: AppSpacing.md),
-            TextField(
+            AppTextField(
               key: ValueKey('$keyPrefix-name-field'),
               controller: nameField,
-              decoration: InputDecoration(labelText: nameLabel),
+              label: nameLabel,
             ),
             AppSwitchRow(
               key: ValueKey('$keyPrefix-bookable-switch'),
@@ -78,15 +79,12 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
               child: isBookable
                   ? Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.xs),
-                      child: TextField(
+                      child: AppTextField(
                         key: ValueKey('$keyPrefix-price-field'),
                         controller: price,
+                        label: l10n.levelPriceLabel,
                         keyboardType: const TextInputType.numberWithOptions(
                             decimal: true),
-                        decoration: InputDecoration(
-                          labelText:
-                              l10n.levelPriceLabel,
-                        ),
                       ),
                     )
                   : const SizedBox(width: double.infinity),

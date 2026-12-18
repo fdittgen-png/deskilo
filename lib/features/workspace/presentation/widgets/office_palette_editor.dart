@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/office_colors.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/workspace_branding.dart';
 
 class OfficePaletteEditor extends StatelessWidget {
@@ -162,15 +163,13 @@ class _AddFillState extends State<_AddFill> {
       child: Row(
         children: [
           Expanded(
-            child: TextField(
+            child: AppTextField(
               key: const ValueKey('colours-room-hex'),
               controller: _field,
               enabled: widget.enabled,
-              decoration: InputDecoration(
-                isDense: true,
-                labelText: l10n.coloursRoomsAdd,
-                hintText: '#EBDCC9',
-              ),
+              dense: true,
+              label: l10n.coloursRoomsAdd,
+              hint: '#EBDCC9',
               onChanged: (_) => setState(() {}),
             ),
           ),

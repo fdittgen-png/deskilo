@@ -291,11 +291,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('#4709 on a phone the classes are the list by day, added from the floating button', (tester) async {
+  testWidgets('#4709 on a phone the classes are the list by day, added from the footer below it (#5216)', (tester) async {
     await _pump(tester, size: const Size(390, 844), entries: [entry('e-sun', 'yoga', 7, 9 * 60)]);
     expect(_key('session-timetable-column-7'), findsNothing);
     expect(_key('session-timetable-entry-e-sun'), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(_key('session-timetable-add'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

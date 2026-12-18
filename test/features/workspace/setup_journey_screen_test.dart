@@ -12,6 +12,7 @@ import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_demo.dart';
@@ -122,7 +123,7 @@ void main() {
       await _pump(tester, local, workspace);
       expect(
         tester
-            .widget<DropdownButton<String>>(
+            .widget<AppCompactDropdown<String>>(
               find.byKey(const ValueKey('setup-level-bookings')),
             )
             .value,
