@@ -165,4 +165,4 @@ revoke execute on function public.purchase_quantity_scale_repair() from public, 
 select public.purchase_quantity_scale_repair();
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1189);
+select public.set_deskilo_schema_version(1193);

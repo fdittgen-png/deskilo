@@ -3651,6 +3651,10 @@
   "@bankFileTypeLabel": {
     "description": "#2380 File picker: the kind of file asked for."
   },
+  "bankFormatCamt052": "ISO 20022 account report (camt.052)",
+  "@bankFormatCamt052": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
+  },
   "bankFormatCamt053": "ISO 20022 statement (camt.053)",
   "@bankFormatCamt053": {
     "description": "#2380 Format: ISO 20022 end-of-day statement."
@@ -3658,6 +3662,10 @@
   "bankFormatCamt054": "ISO 20022 notification (camt.054)",
   "@bankFormatCamt054": {
     "description": "#2380 Format: ISO 20022 debit/credit notification."
+  },
+  "bankFormatCfonb120": "French bank statement (CFONB 120)",
+  "@bankFormatCfonb120": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
   },
   "bankFormatCoda": "CODA (Belgium)",
   "@bankFormatCoda": {
@@ -3674,6 +3682,10 @@
   "bankFormatOfx": "OFX / QFX",
   "@bankFormatOfx": {
     "description": "#2380 Format: OFX or QFX."
+  },
+  "bankFormatQif": "Quicken (QIF)",
+  "@bankFormatQif": {
+    "description": "#5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language."
   },
   "bankFormatRead": "Read",
   "@bankFormatRead": {

@@ -7,6 +7,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatm
 
 import 'data/fake_billing_customers.dart';
 import 'data/fake_customer_quotes.dart';
+import 'data/money/demo_document_numbering.dart';
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
@@ -29,16 +30,20 @@ FakeCustomerQuoteRepository demoSpaceQuotes(
       null => null,
     };
   final categoryOf = tax.categoryOf;
+  // #4996 -- numbered from the space's own quotation series, as its series page previews it
+  final money = fixture.space(key).money;
+  String draw(String journal) => demoDrawNumber(money, journal);
   return switch (key) {
     DemoSpaceKey.home => seedDemoCustomerQuotes(
       demoFirstSpaceId,
       now: fixture.seededAt,
       vatCategoryOf: categoryOf,
+      drawNumber: draw,
     ),
     // #4168 — the freelancer's accepted quote; its conversion issues the real
     // invoice into the business's own money.
-    DemoSpaceKey.freelancer => seedFreelancerQuotes(fixture.seededAt, commands),
-    _ => FakeCustomerQuoteRepository(clock: () => fixture.seededAt),
+    DemoSpaceKey.freelancer => seedFreelancerQuotes(fixture.seededAt, commands, drawNumber: draw),
+    _ => FakeCustomerQuoteRepository(clock: () => fixture.seededAt, drawNumber: draw),
   }
     ..vatCategoryOf = categoryOf
     ..invoicing ??= commands;

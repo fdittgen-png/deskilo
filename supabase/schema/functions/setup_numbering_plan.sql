@@ -13,8 +13,14 @@ declare
   v_changes jsonb := '[]'::jsonb;
   k text;
 begin
-  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment'])) then
-    raise exception 'unknown journal' using errcode = '22023';
+  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order'])) then
+    perform public.refuse('DKS02', jsonb_build_object('reason', 'journal_unknown', 'journal', p_args->>'journal'), 'unknown journal');
+  end if;
+  -- the series of quotations and of sales orders exist while the business makes those documents, as on the series page
+  if (p_args->>'journal' = 'quote' and not public.feature_effective(p_workspace_id, 'customerQuotes'))
+     or (p_args->>'journal' = 'order' and not public.feature_effective(p_workspace_id, 'salesOrders')) then
+    perform public.refuse('DKS02', jsonb_build_object('reason', 'journal_off', 'journal', p_args->>'journal'),
+      'this business makes no such documents');
   end if;
   select * into v_seq from public.number_sequences
    where workspace_id = p_workspace_id and journal = p_args->>'journal';
@@ -31,15 +37,16 @@ begin
     if p_args ? k then v_new := jsonb_set(v_new, array[k], p_args->k); end if;
   end loop;
   if (v_new->>'next_value')::bigint < v_seq.next_value then
-    raise exception 'a sequence never goes backwards' using errcode = '22023';
+    perform public.refuse('DKS02', '{"reason": "next_value_backwards"}'::jsonb, 'a sequence never goes backwards');
   end if;
   if not public.number_sequence_pair_valid(v_new->>'date_part', v_new->>'reset') then
-    raise exception 'a number series cannot restart more often than it prints its date' using errcode = '22023';
+    perform public.refuse('DKS02', '{"reason": "reset_more_often_than_date"}'::jsonb,
+      'a number series cannot restart more often than it prints its date');
   end if;
   if public.number_sequence_date_rank(v_new->>'date_part') < public.number_sequence_date_rank(v_seq.date_part)
      and v_seq.next_value > 1 and v_new->>'prefix' = v_seq.prefix and v_new->>'suffix' = v_seq.suffix then
-    raise exception 'removing the date from a series that issued numbers needs a new prefix or suffix'
-      using errcode = '22023';
+    perform public.refuse('DKS02', '{"reason": "date_removed_needs_new_affix"}'::jsonb,
+      'removing the date from a series that issued numbers needs a new prefix or suffix');
   end if;
   foreach k in array array['prefix', 'suffix', 'date_part', 'digits', 'reset', 'next_value'] loop
     if v_new->k <> v_now->k then

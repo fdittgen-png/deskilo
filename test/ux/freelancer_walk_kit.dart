@@ -74,7 +74,9 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   await open('quotes', '/money/quotes');
   // #4492 — one card on a phone, two columns of the records table on a desk
   expect(
-    _text('QUO-0001 · Domaine des Aires') || (_text('QUO-0001') && _text('Domaine des Aires')),
+    // #4996 -- numbered from the business's own quotation series (QUO-<year>-0001)
+    find.textContaining(RegExp(r'QUO-\d{4}-0001'), skipOffstage: false).evaluate().isNotEmpty &&
+        _text('Domaine des Aires'),
     isTrue,
   );
   expect(_text('€642.00'), isTrue, reason: 'the accepted revision 2, VAT included');
