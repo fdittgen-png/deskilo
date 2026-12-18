@@ -55,7 +55,11 @@ void main() {
     expect(
       tester
           .widget<TextField>(
-            find.byKey(const ValueKey('number-sequence-prefix-invoice')),
+            find.descendant(
+              of: find.byKey(const ValueKey('number-sequence-prefix-invoice')),
+              matching: find.byType(TextField),
+              matchRoot: true,
+            ),
           )
           .controller!
           .text,

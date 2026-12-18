@@ -6,6 +6,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
@@ -105,13 +106,9 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
             key: const ValueKey('template-detail'),
             padding: AppSpacing.gutterAll,
             children: [
-              TextField(
+              AppSearchField(
                 key: const ValueKey('template-detail-search'),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText:
-                      l10n.templateDetailSearch,
-                ),
+                hint: l10n.templateDetailSearch,
                 onChanged: (v) => setState(() => _filter = v),
               ),
               if (sections.isEmpty)

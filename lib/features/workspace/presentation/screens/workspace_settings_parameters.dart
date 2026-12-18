@@ -162,16 +162,14 @@ class WorkspaceParameterTiles {
                   const FormGap(),
                   // 0060 — the postal address printed as the invoice
                   // letterhead. Lives with the other identity basics.
-                  TextFormField(
+                  AppTextField(
                     key: const Key('workspaceSettingsAddress'),
                     controller: form.workspaceAddress,
                     enabled: !busy,
                     maxLines: 2,
-                    decoration: InputDecoration(
-                      labelText: l10n.workspaceAddressLabel,
-                      suffixIcon: HelpDot(helpTopic,
-                        anchor: HelpAnchor.workspaceAddress,
-                      ),
+                    label: l10n.workspaceAddressLabel,
+                    help: HelpDot(helpTopic,
+                      anchor: HelpAnchor.workspaceAddress,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
@@ -225,16 +223,14 @@ class WorkspaceParameterTiles {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  TextFormField(
+                  AppTextField(
                     key: const Key('workspaceSettingsWhatsappGroup'),
                     controller: form.whatsappGroup,
                     enabled: !busy,
                     keyboardType: TextInputType.url,
-                    decoration: InputDecoration(
-                      labelText: l10n.workspaceWhatsappGroupLabel,
-                      suffixIcon: HelpDot(helpTopic,
-                        anchor: HelpAnchor.workspaceWhatsappGroup,
-                      ),
+                    label: l10n.workspaceWhatsappGroupLabel,
+                    help: HelpDot(helpTopic,
+                      anchor: HelpAnchor.workspaceWhatsappGroup,
                     ),
                     // Same prefix check as the 0029 column constraint
                     // (WhatsappGroupRules cross-pins both); empty is
@@ -319,17 +315,15 @@ class WorkspaceParameterTiles {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  TextFormField(
+                  AppTextField(
                     key: const Key('workspaceSettingsInvitationTemplate'),
                     controller: form.invitationTemplate,
                     enabled: !busy,
                     minLines: 3,
                     maxLines: 8,
                     maxLength: invitationTemplateMaxLength,
-                    decoration: InputDecoration(
-                      labelText: l10n.invitationTemplateTitle,
-                      hintText: l10n.invitationTemplateHint,
-                    ),
+                    label: l10n.invitationTemplateTitle,
+                    hint: l10n.invitationTemplateHint,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   ]);

@@ -182,20 +182,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(
         tester
-            .widget<TextField>(
-              find.descendant(
+            .widget<TextField>(find.descendant(of: find.descendant(
                 of: find.byKey(const ValueKey('onboarding-currency')),
                 matching: find.byType(TextField),
-              ),
-            )
+              ), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         'CHF',
         reason: 'the owner typed it');
     expect(
         tester
-            .widget<TextFormField>(
-                find.byKey(const ValueKey('onboarding-timezone')))
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('onboarding-timezone')), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         'Europe/Paris',
@@ -213,12 +210,10 @@ void main() {
     // picker (#3563), so there is no wrong zone to refuse.
     expect(
       tester
-          .widget<TextField>(
-            find.descendant(
+          .widget<TextField>(find.descendant(of: find.descendant(
               of: find.byKey(const ValueKey('onboarding-timezone')),
               matching: find.byType(TextField),
-            ),
-          )
+            ), matching: find.byType(TextField), matchRoot: true))
           .readOnly,
       isTrue,
     );

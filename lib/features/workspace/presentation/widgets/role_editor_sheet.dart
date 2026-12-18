@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/workspace_permission.dart';
 import '../../domain/workspace_role.dart';
 import '../screens/roles_screen_labels.dart';
@@ -121,28 +122,22 @@ class _RoleEditorSheetState extends State<RoleEditorSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.initial == null)
-                TextField(
+                AppTextField(
                   key: RoleEditorSheet.keyFieldKey,
                   controller: _key,
                   autocorrect: false,
-                  decoration: InputDecoration(
-                    labelText: l10n.repartitionWeight,
-                    helperText: l10n.roleEditorKeyHelp,
-                    helperMaxLines: 3,
-                  ),
+                  label: l10n.repartitionWeight,
+                  helper: l10n.roleEditorKeyHelp,
                   onChanged: (_) => setState(() {}),
                 ),
               const SizedBox(height: AppSpacing.md),
               for (final locale in _locales)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: TextField(
+                  child: AppTextField(
                     key: RoleEditorSheet.nameKeyFor(locale),
-                    controller: _names[locale],
-                    decoration: InputDecoration(
-                      labelText:
-                          l10n.roleEditorNameFor(locale),
-                    ),
+                    controller: _names[locale]!,
+                    label: l10n.roleEditorNameFor(locale),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),

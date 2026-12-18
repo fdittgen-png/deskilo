@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/instance_responsibles.dart';
@@ -293,16 +294,12 @@ class _InstanceOwnerSheetState extends ConsumerState<InstanceOwnerSheet> {
               ],
               if (info.isOwner) ...[
                 const SizedBox(height: AppSpacing.sm),
-                TextField(
+                AppTextField(
                   key: const ValueKey('instance-delegate-email'),
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
                   autofillHints: const [AutofillHints.email],
-                  decoration: InputDecoration(
-                    labelText:
-                        l10n.instanceDelegateFieldLabel,
-                    border: const OutlineInputBorder(),
-                  ),
+                  label: l10n.instanceDelegateFieldLabel,
                   onSubmitted: (_) => _busy ? null : _delegate(),
                 ),
                 const SizedBox(height: AppSpacing.sm),

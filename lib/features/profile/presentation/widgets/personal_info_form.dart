@@ -15,6 +15,7 @@ import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_info.dart';
@@ -215,7 +216,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     List<String>? autofill,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: TextField(
+    child: AppTextField(
       key: ValueKey('personal-info-$keySuffix'),
       controller: controller,
       enabled: !widget.saving,
@@ -223,10 +224,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       autofillHints: autofill,
       textCapitalization: capitalization,
       autocorrect: autocorrect,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-      ),
+      label: label,
     ),
   );
 

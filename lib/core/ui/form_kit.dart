@@ -26,7 +26,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../theme/app_spacing.dart';
 import 'adaptive/long_task_page.dart' show LongTaskLayout;
@@ -36,6 +35,7 @@ import 'form_submit_keys.dart';
 import 'inline_banner.dart';
 
 export 'amount_field.dart';
+export 'app_text_field.dart';
 export 'date_field.dart';
 export 'form_controllers.dart';
 export 'scoped_form_sheet.dart';
@@ -106,127 +106,6 @@ class FormSection extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// One text field of a form, styled by the theme.
-///
-/// [error] is shown under the field; without one, a field with a
-/// [fieldKey] shows the enclosing form's error for that key
-/// ([FormErrorsScope]). [help] (usually a `HelpDot`) sits at the end of
-/// the field. E-mail, name, phone and address fields pass [autofillHints].
-class AppTextField extends StatelessWidget {
-  const AppTextField({
-    super.key,
-    required this.controller,
-    required this.label,
-    this.fieldKey,
-    this.helper,
-    this.error,
-    this.suffixText,
-    this.keyboardType,
-    this.textInputAction,
-    this.autofillHints,
-    this.maxLines = 1,
-    this.maxLength,
-    this.obscureText = false,
-    this.autofocus = false,
-    this.enabled = true,
-    this.onChanged,
-    this.onSubmitted,
-    this.help,
-    this.readOnly = false,
-    this.onTap,
-    this.hint,
-    this.prefixIcon,
-    this.filled = false,
-    this.focusNode,
-    this.inputFormatters,
-    this.textCapitalization = TextCapitalization.none,
-    this.minLines,
-    this.counter = true,
-  });
-
-  final TextEditingController controller;
-  final String label;
-
-  /// The key this field's problems are reported under in [FieldErrors].
-  final String? fieldKey;
-  final String? helper, error, suffixText;
-  final TextInputType? keyboardType;
-  final TextInputAction? textInputAction;
-  final Iterable<String>? autofillHints;
-  final int? maxLines;
-  final int? maxLength;
-  final bool obscureText, autofocus, enabled;
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onSubmitted;
-  final Widget? help;
-
-  /// A field that only opens something (a search that leads to another
-  /// screen): it shows [hint] and a [prefixIcon], and [onTap] is the way on.
-  final bool readOnly, filled;
-  final VoidCallback? onTap;
-  final String? hint;
-  final Widget? prefixIcon;
-  /// For a field a composite control owns (the master-data lookup).
-  final FocusNode? focusNode;
-
-  /// What the field lets through (digits only for a count).
-  final List<TextInputFormatter>? inputFormatters;
-
-  /// #4648 -- capitals for a code typed in capitals (an IBAN, a BIC).
-  final TextCapitalization textCapitalization;
-
-  /// #4662 -- the lines a field starts with when it may grow to [maxLines].
-  final int? minLines;
-
-  /// #4662 -- whether a field with a [maxLength] shows its count; false where the cap is a safety net, not a guide.
-  final bool counter;
-
-  @override
-  Widget build(BuildContext context) {
-    final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
-    final shown = error ?? scope?.errors[fieldKey];
-    return TextField(
-      controller: controller,
-      readOnly: readOnly,
-      onTap: onTap,
-      focusNode: focusNode ??
-          (fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!)),
-      enabled: enabled,
-      autofocus: autofocus,
-      obscureText: obscureText,
-      keyboardType: keyboardType,
-      inputFormatters: inputFormatters,
-      textCapitalization: textCapitalization,
-      textInputAction: textInputAction,
-      autofillHints: autofillHints,
-      maxLines: obscureText ? 1 : maxLines,
-      minLines: obscureText ? null : minLines,
-      maxLength: maxLength,
-      onChanged: (value) {
-        if (scope != null && shown != null && error == null) {
-          scope.onEdit(fieldKey!);
-        }
-        onChanged?.call(value);
-      },
-      onSubmitted: onSubmitted,
-      decoration: InputDecoration(
-        labelText: label.isEmpty ? null : label,
-        hintText: hint,
-        hintMaxLines: 2,
-        prefixIcon: prefixIcon,
-        filled: filled ? true : null,
-        helperText: helper,
-        helperMaxLines: 3,
-        errorText: shown,
-        errorMaxLines: 3,
-        counterText: counter ? null : '',
-        suffixText: suffixText,
-        suffixIcon: help,
-      ),
-    );
-  }
 }
 
 /// A modal form sheet: a title, the fields (scrolling when the keyboard

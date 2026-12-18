@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/theme/app_spacing.dart';
+import '../../../../../core/ui/form_kit.dart';
 
 class OnboardingNameStep extends StatelessWidget {
   const OnboardingNameStep({
@@ -34,11 +35,11 @@ class OnboardingNameStep extends StatelessWidget {
       children: [
         header,
         const SizedBox(height: AppSpacing.xl),
-        TextFormField(
+        AppTextField(
           key: const ValueKey('onboarding-name'),
           controller: name.controller,
           focusNode: name.focus,
-          decoration: InputDecoration(labelText: l10n.workspaceNameLabel),
+          label: l10n.workspaceNameLabel,
           onChanged: (_) => onEdited(),
           validator: (v) => (v == null || v.trim().isEmpty) ? (l10n.taxRefRequired) : null,
         ),
