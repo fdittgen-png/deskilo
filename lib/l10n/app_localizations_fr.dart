@@ -20181,6 +20181,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'La réponse n’est pas arrivée : on ne sait pas si l’avoir a été émis. Cherchez-le d’abord. Renvoyer les mêmes lignes ne crédite jamais deux fois.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Les prix incluent la TVA';
+
+  @override
+  String get invoiceDetailTotalGross => 'Total de la facture, TVA comprise';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'dont TVA $rate';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Inclure l\'annexe détaillée (présences, services, paiements)';
 
@@ -37070,6 +37081,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Ajuster à la largeur';
+
+  @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Aperçu rapide — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Aperçu rapide — $period';
+  }
 
   @override
   String get reportPreviewSimulated => 'Aperçu rapide — données d\'exemple';

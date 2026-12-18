@@ -20149,6 +20149,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Antwort ist nicht angekommen, daher ist unbekannt, ob die Gutschrift ausgestellt wurde. Suchen Sie sie zuerst. Dieselben Positionen erneut zu senden, schreibt nie doppelt gut.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Die Preise enthalten die MwSt.';
+
+  @override
+  String get invoiceDetailTotalGross => 'Rechnungsbetrag inkl. MwSt.';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'darin MwSt. $rate';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Detaillierten Anhang aufnehmen (Check-ins, Services, Zahlungen)';
 
@@ -37027,6 +37038,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'An die Breite anpassen';
+
+  @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Schnellvorschau — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Schnellvorschau — $period';
+  }
 
   @override
   String get reportPreviewSimulated => 'Schnellvorschau — Beispieldaten';

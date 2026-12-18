@@ -20100,6 +20100,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'I prezzi includono l\'IVA';
+
+  @override
+  String get invoiceDetailTotalGross => 'Totale fattura, IVA inclusa';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'di cui IVA $rate';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Includi l\'allegato dettagliato (presenze, servizi, pagamenti)';
 
@@ -36960,6 +36971,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Adatta alla larghezza';
+
+  @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Anteprima rapida — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Anteprima rapida — $period';
+  }
 
   @override
   String get reportPreviewSimulated => 'Anteprima rapida — dati di esempio';

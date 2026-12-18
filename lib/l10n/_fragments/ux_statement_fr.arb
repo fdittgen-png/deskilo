@@ -5,5 +5,10 @@
   "statementDeskAccountCovered": "Votre avoir couvre les factures ouvertes",
   "statementDeskAccountInFavour": "Ce montant est en votre faveur",
   "statementDeskAccountSettled": "Rien n'est ouvert",
-  "statementDeskAccountUnknown": "Pas encore lu : ce mois seul ne dit rien des factures antérieures"
+  "statementDeskAccountUnknown": "Pas encore lu : ce mois seul ne dit rien des factures antérieures",
+  "reportPreviewOfInvoice": "Aperçu rapide — {number}, {period}",
+  "reportPreviewOfPeriod": "Aperçu rapide — {period}",
+  "invoiceDetailPricesIncludeVat": "Les prix incluent la TVA",
+  "invoiceDetailVatIncluded": "dont TVA {rate}",
+  "invoiceDetailTotalGross": "Total de la facture, TVA comprise"
 }

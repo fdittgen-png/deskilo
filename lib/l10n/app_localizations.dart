@@ -31734,6 +31734,24 @@ abstract class AppLocalizations {
   /// **'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.'**
   String get invoiceCreditNoteUnknown;
 
+  /// #5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include VAT'**
+  String get invoiceDetailPricesIncludeVat;
+
+  /// #5221 Label of the invoice total when its prices include VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice total, VAT included'**
+  String get invoiceDetailTotalGross;
+
+  /// #5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate} included'**
+  String invoiceDetailVatIncluded(String rate);
+
   /// Issue form switch (0064): snapshot the annex into the invoice
   ///
   /// In en, this message translates to:
@@ -58403,6 +58421,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fit the width'**
   String get reportPreviewFit;
+
+  /// #5221 Title of the quick preview of one invoice: its number and the period it covers, as chosen (never the newest by default).
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {number}, {period}'**
+  String reportPreviewOfInvoice(String number, String period);
+
+  /// #5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick preview — {period}'**
+  String reportPreviewOfPeriod(String period);
 
   /// Report UX: presets, quick preview, download (#474)
   ///

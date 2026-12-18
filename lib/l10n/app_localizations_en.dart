@@ -19939,6 +19939,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Prices include VAT';
+
+  @override
+  String get invoiceDetailTotalGross => 'Invoice total, VAT included';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'VAT $rate included';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Include the detailed annex (check-ins, services, payments)';
 
@@ -36643,6 +36654,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Fit the width';
+
+  @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Quick preview — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Quick preview — $period';
+  }
 
   @override
   String get reportPreviewSimulated => 'Quick preview — sample data';

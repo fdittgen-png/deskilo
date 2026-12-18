@@ -132,6 +132,9 @@ Future<void> showReportQuickPreview(
   // #3853 — what the preview of an invoice that keeps its original says it
   // is, and the download of that original it offers
   ({String title, VoidCallback download})? ofOriginal,
+  // #5221 — the document shown, named by its caller; without one a preview of
+  // real data is a quick view of nothing in particular, never "your newest invoice"
+  String? title,
 }) =>
     showAppDialog<void>(
       context: context,
@@ -153,9 +156,10 @@ Future<void> showReportQuickPreview(
                   ),
                   child: Text(
                     ofOriginal?.title ??
+                        title ??
                         (simulated
                             ? l10n.reportPreviewSimulated
-                            : l10n.reportPreviewTitle),
+                            : l10n.reportQuickView),
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                 ),

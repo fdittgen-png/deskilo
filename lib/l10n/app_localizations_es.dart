@@ -20086,6 +20086,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'La respuesta no llegó, así que no se sabe si la rectificativa se emitió. Búsquela primero. Enviar de nuevo las mismas líneas nunca abona dos veces.';
 
   @override
+  String get invoiceDetailPricesIncludeVat => 'Los precios incluyen el IVA';
+
+  @override
+  String get invoiceDetailTotalGross => 'Total de la factura, IVA incluido';
+
+  @override
+  String invoiceDetailVatIncluded(String rate) {
+    return 'IVA $rate incluido';
+  }
+
+  @override
   String get invoiceDetailedToggle =>
       'Incluir el anexo detallado (asistencias, servicios, pagos)';
 
@@ -36913,6 +36924,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Ajustar al ancho';
+
+  @override
+  String reportPreviewOfInvoice(String number, String period) {
+    return 'Vista rápida — $number, $period';
+  }
+
+  @override
+  String reportPreviewOfPeriod(String period) {
+    return 'Vista rápida — $period';
+  }
 
   @override
   String get reportPreviewSimulated => 'Vista rápida — datos de ejemplo';

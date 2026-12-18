@@ -26205,6 +26205,23 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Prices include VAT",
+  "@invoiceDetailPricesIncludeVat": {
+    "description": "#5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross."
+  },
+  "invoiceDetailTotalGross": "Invoice total, VAT included",
+  "@invoiceDetailTotalGross": {
+    "description": "#5221 Label of the invoice total when its prices include VAT."
+  },
+  "invoiceDetailVatIncluded": "VAT {rate} included",
+  "@invoiceDetailVatIncluded": {
+    "description": "#5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceDetailedToggle": "Include the detailed annex (check-ins, services, payments)",
   "@invoiceDetailedToggle": {
     "description": "Issue form switch (0064): snapshot the annex into the invoice"
@@ -47960,6 +47977,27 @@
   "reportPreviewFit": "Fit the width",
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"
+  },
+  "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
+  "@reportPreviewOfInvoice": {
+    "description": "#5221 Title of the quick preview of one invoice: its number and the period it covers, as chosen (never the newest by default).",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPreviewOfPeriod": "Quick preview — {period}",
+  "@reportPreviewOfPeriod": {
+    "description": "#5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
   },
   "reportPreviewSimulated": "Quick preview — sample data",
   "@reportPreviewSimulated": {

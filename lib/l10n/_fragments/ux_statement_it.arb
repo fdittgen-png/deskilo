@@ -5,5 +5,10 @@
   "statementDeskAccountCovered": "Il suo credito copre le fatture aperte",
   "statementDeskAccountInFavour": "Questo importo è a suo favore",
   "statementDeskAccountSettled": "Non c'è nulla di aperto",
-  "statementDeskAccountUnknown": "Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti"
+  "statementDeskAccountUnknown": "Non ancora letto: questo mese da solo non dice nulla delle fatture precedenti",
+  "reportPreviewOfInvoice": "Anteprima rapida — {number}, {period}",
+  "reportPreviewOfPeriod": "Anteprima rapida — {period}",
+  "invoiceDetailPricesIncludeVat": "I prezzi includono l'IVA",
+  "invoiceDetailVatIncluded": "di cui IVA {rate}",
+  "invoiceDetailTotalGross": "Totale fattura, IVA inclusa"
 }

@@ -30,6 +30,7 @@ import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxRef
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_original_document.dart';
+import 'period_label.dart';
 import 'report_defaults.dart';
 import 'report_layout_actions.dart';
 import 'widgets/report_preview.dart';
@@ -211,6 +212,8 @@ Future<void> quickViewInvoice(
         copy: rendersCopy(ref),
         workspace: ref.read(currentWorkspaceProvider).value,
         reference: reference,
+        // #5220 -- the due date the PDF prints, so the preview states the same deadline
+        dueAt: invoiceDueAt(ref, invoice),
       ),
       // #4892 — what is still owed, as the PDF prints it; a proforma owes its total.
       if (!proforma)
@@ -247,6 +250,7 @@ Future<void> quickViewInvoice(
             copy: rendersCopy(ref),
             workspace: ref.read(currentWorkspaceProvider).value,
             reference: reference,
+            dueAt: invoiceDueAt(ref, source),
           ),
           template.texts,
         ),
@@ -261,6 +265,10 @@ Future<void> quickViewInvoice(
     final keeps = invoice.keepsOriginal && !proforma;
     await showReportQuickPreview(context, annexes: annexReports, report: report,
       simulated: false, images: images,
+      // #5221 -- the invoice chosen, by its number and its period: never "your newest"
+      title: invoice.number.isEmpty
+          ? l10n.reportPreviewOfPeriod(invoicePeriodLabel(context, invoice))
+          : l10n.reportPreviewOfInvoice(invoice.number, invoicePeriodLabel(context, invoice)),
       ofOriginal: keeps ? (title: l10n.invoiceQuickViewIsPreview,
           download: () => downloadInvoicePdf(context, ref, invoice)) : null);
     }, refresh: () => ref.invalidate(invoicesProvider));

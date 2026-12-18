@@ -11171,6 +11171,9 @@
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceDetailPricesIncludeVat": "Los precios incluyen el IVA",
+  "invoiceDetailTotalGross": "Total de la factura, IVA incluido",
+  "invoiceDetailVatIncluded": "IVA {rate} incluido",
   "invoiceDetailedToggle": "Incluir el anexo detallado (asistencias, servicios, pagos)",
   "invoiceDownload": "Descargar PDF",
   "invoiceEInvoiceAction": "Factura electrónica (XML)",
@@ -20921,6 +20924,8 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajustar al ancho",
+  "reportPreviewOfInvoice": "Vista rápida — {number}, {period}",
+  "reportPreviewOfPeriod": "Vista rápida — {period}",
   "reportPreviewSimulated": "Vista rápida — datos de ejemplo",
   "reportPreviewTitle": "Vista rápida — su factura más reciente",
   "reportPreviewZoomIn": "Acercar",

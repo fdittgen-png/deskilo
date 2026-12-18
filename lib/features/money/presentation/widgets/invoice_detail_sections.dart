@@ -11,6 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_rules.dart';
 import '../../domain/einvoice_gateway.dart';
 import '../../domain/invoice_line_text.dart';
+import '../../domain/invoice_sales_tax.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
@@ -82,10 +83,33 @@ class InvoiceDetailSections {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final currency = appFormatOf(context).moneyIn(invoice.currency);
+    // #5221 -- a VAT document's prices include the tax: said once above the lines, then the net, the tax by rate and
+    // the gross, each figure read with its label
+    final grossPrices = !invoice.isSalesTax && invoice.vatCents != 0;
+    Widget figure(String label, String value, {Key? key, Key? valueKey, TextStyle? style, TextStyle? valueStyle}) =>
+        MergeSemantics(
+          key: key,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
+            child: Row(
+              children: [
+                Expanded(child: Text(label, style: style)),
+                Text(value, key: valueKey, style: valueStyle ?? style),
+              ],
+            ),
+          ),
+        );
     return [
+      if (grossPrices)
+        Text(
+          l10n.invoiceDetailPricesIncludeVat,
+          key: const ValueKey('invoice-detail-gross-basis'),
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
+        ),
       // The positions, exactly as the PDF prints them.
       for (final (i, position) in invoice.lines.indexed)
-        Padding(
+        MergeSemantics(
+          child: Padding(
           key: ValueKey('invoice-detail-line-$i'),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
           child: Row(
@@ -102,8 +126,16 @@ class InvoiceDetailSections {
                         period: invoice.period,
                       ),
                     ),
-                    // #4162 -- an issued commercial line's exact measure.
-                    if (invoiceLineMeasureText(l10n, position) case final measure?)
+                    // #4162 -- an issued commercial line's exact measure; #5221 any other line of several units
+                    // states its quantity and unit price, as the PDF prints them
+                    if (invoiceLineMeasureText(l10n, position) ??
+                            (position.quantity > 1
+                                ? l10n.commercialLineMeasure(
+                                    position.printedQuantity,
+                                    position.printedUnitPrice ??
+                                        currency.formatMinor(invoice.quotedCents(position) ~/ position.quantity))
+                                : null)
+                        case final measure?)
                       Text(
                         measure,
                         key: ValueKey('invoice-detail-line-measure-$i'),
@@ -124,47 +156,31 @@ class InvoiceDetailSections {
             ],
           ),
         ),
+        ),
       const Divider(),
+      if (grossPrices)
+        figure(l10n.vatPdfNet, currency.formatMinor(invoice.netCents),
+            key: const ValueKey('invoice-detail-net'), style: TextStyle(color: theme.hintColor)),
       // What of the charges is tax (0072). Shown as an explanation
       // of the amount, never as an addition to it: the prices the
       // member agreed to already include it. #4859 a credit note's tax is
       // negative, and stated as its invoice's is.
       for (final total in invoice.vatTotals)
         if (total.vatCents != 0)
-          Padding(
+          figure(
+            grossPrices
+                ? l10n.invoiceDetailVatIncluded(appFormatOf(context).ratePercent(total.percent))
+                : l10n.vatPdfVatRate(appFormatOf(context).ratePercent(total.percent)),
+            currency.formatMinor(total.vatCents),
             key: ValueKey('invoice-detail-vat-${total.percent}'),
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.vatPdfVatRate(appFormatOf(context).ratePercent(total.percent)),
-                    style: TextStyle(color: theme.hintColor),
-                  ),
-                ),
-                Text(
-                  currency.formatMinor(total.vatCents),
-                  style: TextStyle(color: theme.hintColor),
-                ),
-              ],
-            ),
+            style: TextStyle(color: theme.hintColor),
           ),
-      Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.billInvoiceTotal,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-          Text(
-            currency.formatMinor(invoice.totalCents),
-            key: const ValueKey('invoice-detail-total'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
+      figure(
+        grossPrices ? l10n.invoiceDetailTotalGross : l10n.billInvoiceTotal,
+        currency.formatMinor(invoice.totalCents),
+        valueKey: const ValueKey('invoice-detail-total'),
+        style: const TextStyle(fontWeight: FontWeight.bold),
+        valueStyle: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
       ),
       if (balance case final balance?)
         ...invoiceBalanceLines(l10n, balance, currency.formatMinor),

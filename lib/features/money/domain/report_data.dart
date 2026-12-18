@@ -19,9 +19,10 @@ import 'package:meta/meta.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
-import '../../profile/domain/personal_info.dart';
 import '../../workspace/domain/payment_instructions.dart';
 import '../../workspace/domain/workspace.dart';
+import 'invoice_client_block.dart';
+import 'invoice_due_terms.dart';
 import 'invoice_line_text.dart';
 import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
@@ -63,6 +64,9 @@ Map<String, Object?> legalMentionData(
   bool legacy = false,
   /// #1916 — the member's own stated capacity (wire), live documents.
   String? memberCapacity,
+  /// #5220 — the invoice's issue and due days: the default terms state that delay.
+  DateTime? issuedAt,
+  DateTime? dueAt,
 }) {
   final legal = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {});
   final terms = PaymentTerms.ofLegal(legal).mergedWith(memberTerms);
@@ -138,46 +142,13 @@ Map<String, Object?> legalMentionData(
     'payment_terms_source': frozen?.termsSource ??
         PaymentTerms.sourceOf(memberTerms),
     // #1916 — qualified per transaction, never by the reader's language.
-    'payment_terms': clauses.paymentTerms.text,
+    'payment_terms': coherentPaymentTerms(strings, clauses.paymentTerms, issuedAt: issuedAt, dueAt: dueAt),
     'late_penalty': clauses.latePenalty.text,
     'recovery_indemnity': clauses.recoveryIndemnity.text,
     'escompte': clauses.escompte.text,
     'insurance': frozen?.insurance ?? legal.insurance,
     'special_mentions': frozen?.specialMentions ?? legal.specialMentions,
   };
-}
-
-/// The client's postal block as the document prints it — one line per
-/// element, the same renderer as the profile form and the SQL twin
-/// (#886) — from the frozen buyer party (0069) or the flat snapshot on
-/// legacy invoices.
-String clientAddressOf(
-    Invoice invoice, Workspace? workspace, ReportStrings strings) {
-  final buyer = invoice.buyerParty;
-  if (buyer == null) return invoice.memberAddress;
-  final person = buyer.person.trim();
-  return PersonalInfo(
-    company: buyer.company,
-    // #912 — the person inside the organisation, rebuilt into the two
-    // halves the block renders from. Only the rendering cares which is
-    // which, and the frozen party keeps the name whole.
-    firstName: person,
-    street: buyer.street,
-    postalCode: buyer.postalCode,
-    city: buyer.city,
-    subdivision: buyer.subdivision,
-    countryCode: buyer.country,
-  ).postalBlock(
-    workspaceCountry: workspace?.countryCode ?? '',
-    // #910 — the name the document prints above this block. When the
-    // client IS the company, the block drops it rather than saying it
-    // twice; when a person is named, the company stays where it belongs.
-    nameAbove: clientNameOf(invoice),
-    // #912 — in the reader's language, from the code the party froze.
-    courtesyWord: strings.courtesyWord(Courtesy.fromWire(buyer.courtesy)),
-    // #3649 -- a client abroad is named in the reader's language.
-    countryName: strings.countryName,
-  );
 }
 
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
@@ -190,6 +161,7 @@ Map<String, Object?> _invoiceLegalMentionData(
   required TaxReferenceSet reference,
   PaymentTerms? memberTerms,
   String? memberCapacity,
+  DateTime? dueAt,
 }) {
   final rateReasons = {
     for (final t in invoice.vatTotals)
@@ -222,6 +194,8 @@ Map<String, Object?> _invoiceLegalMentionData(
       frozen: invoice.legalClauses,
       legacy: isLegacyInvoice(invoice),
       memberCapacity: memberCapacity,
+      issuedAt: invoice.issuedAt,
+      dueAt: dueAt,
     ),
     ...statutory,
     if (stamp != null)
@@ -231,10 +205,6 @@ Map<String, Object?> _invoiceLegalMentionData(
           .join('\n'),
   };
 }
-
-/// The client's full name: the frozen buyer party, else the snapshot,
-/// else the frozen company (#910).
-String clientNameOf(Invoice invoice) => invoice.clientName;
 
 String _rateText(ReportStrings strings, double percent) =>
     ratePercentText(percent, locale: strings.formatLocale);
@@ -308,7 +278,7 @@ Map<String, Object?> invoiceReportData(
   );
   final legalData = _invoiceLegalMentionData(strings, invoice, workspace,
       reference: reference,
-      memberTerms: memberTerms, memberCapacity: memberCapacity);
+      memberTerms: memberTerms, memberCapacity: memberCapacity, dueAt: dueAt);
   // #2356 — what the seller's own law adds (IT stamp duty, ES correcting
   // invoice, FR category of the operation), after the owner's mentions.
   final national = nationalMentionsOf(

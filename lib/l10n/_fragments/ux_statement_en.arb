@@ -28,5 +28,43 @@
   "statementDeskAccountUnknown": "Not read yet: this month alone says nothing about earlier invoices",
   "@statementDeskAccountUnknown": {
     "description": "#5222 Note under the across-months tile while the account has not been read: never read as settled."
+  },
+  "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
+  "@reportPreviewOfInvoice": {
+    "description": "#5221 Title of the quick preview of one invoice: its number and the period it covers, as chosen (never the newest by default).",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPreviewOfPeriod": "Quick preview — {period}",
+  "@reportPreviewOfPeriod": {
+    "description": "#5221 Title of the quick preview of an invoice without a number yet (a draft or a proforma): the period it covers.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceDetailPricesIncludeVat": "Prices include VAT",
+  "@invoiceDetailPricesIncludeVat": {
+    "description": "#5221 Said once above the positions of an invoice whose prices include VAT: the amounts shown are gross."
+  },
+  "invoiceDetailVatIncluded": "VAT {rate} included",
+  "@invoiceDetailVatIncluded": {
+    "description": "#5221 Label of the VAT contained in the gross prices, one per rate; rate is a percentage already formatted.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceDetailTotalGross": "Invoice total, VAT included",
+  "@invoiceDetailTotalGross": {
+    "description": "#5221 Label of the invoice total when its prices include VAT."
   }
 }

@@ -5,5 +5,10 @@
   "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",
   "statementDeskAccountInFavour": "Dieser Betrag steht Ihnen zu",
   "statementDeskAccountSettled": "Nichts ist offen",
-  "statementDeskAccountUnknown": "Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen"
+  "statementDeskAccountUnknown": "Noch nicht gelesen: dieser Monat allein sagt nichts über frühere Rechnungen",
+  "reportPreviewOfInvoice": "Schnellvorschau — {number}, {period}",
+  "reportPreviewOfPeriod": "Schnellvorschau — {period}",
+  "invoiceDetailPricesIncludeVat": "Die Preise enthalten die MwSt.",
+  "invoiceDetailVatIncluded": "darin MwSt. {rate}",
+  "invoiceDetailTotalGross": "Rechnungsbetrag inkl. MwSt."
 }
