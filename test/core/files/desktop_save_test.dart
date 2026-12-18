@@ -6,6 +6,7 @@
 // after a delivered save. Phones and the web keep the saver they had.
 import 'dart:io';
 
+import 'package:deskilo/core/files/chosen_place_recovery.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -273,7 +274,9 @@ void main() {
           bytes,
           atomic: siblingRefused,
           direct: halfWrite,
-          keep: (file, before) => keepIn(recovery, before),
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+          ),
         ),
       );
       expect(
@@ -307,9 +310,11 @@ void main() {
           bytes,
           atomic: siblingRefused,
           direct: halfWrite,
-          keep: (file, before) => keepIn(recovery, before),
-          restore: (file, before) async =>
-              throw FileSystemException('device gone', file.path),
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+            restore: (file, before) async =>
+                throw FileSystemException('device gone', file.path),
+          ),
         ),
       );
       final kept = '${recovery.path}/invoice.pdf';
@@ -341,8 +346,10 @@ void main() {
           bytes,
           atomic: siblingRefused,
           direct: (file, bytes) async => direct++,
-          keep: (file, before) async =>
-              throw FileSystemException('no space', file.path),
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) async =>
+                throw FileSystemException('no space', file.path),
+          ),
         ),
       );
       expect(
@@ -369,7 +376,9 @@ void main() {
           file,
           bytes,
           atomic: siblingRefused,
-          keep: (file, before) => keepIn(recovery, before),
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+          ),
         ),
       );
       expect(outcome, isA<SavedFile>());
@@ -391,8 +400,10 @@ void main() {
           bytes,
           atomic: siblingRefused,
           direct: (file, bytes) async => direct++,
-          existing: (file) async =>
-              throw FileSystemException('Permission denied', file.path),
+          recovery: ChosenPlaceRecovery(
+            existing: (file) async =>
+                throw FileSystemException('Permission denied', file.path),
+          ),
         ),
       );
       expect(outcome, isA<SaveFailed>());

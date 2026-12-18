@@ -7,8 +7,8 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../ids/request_id.dart';
 import '../trace/trace_logger.dart';
+import 'chosen_place_recovery.dart';
 import 'file_types.dart';
 import 'save_folder_store.dart';
 
@@ -192,12 +192,12 @@ class _TemporaryFileRefused extends FileSystemException {
 /// made beside it: the complete bytes are written to the chosen path itself
 /// in one write with flush ([direct]). That way is NOT atomic, so a file the
 /// person chose to replace is read first and copied to a recovery file in
-/// the app's own folder ([keep]) before a byte is written; a copy that
+/// the app's own folder ([ChosenPlaceRecovery.keep]) before a byte is written; a copy that
 /// cannot be made stops the save with nothing written. When the write fails
-/// part-way, the earlier bytes are written back ([restore]) and the copy is
+/// part-way, the earlier bytes are written back and the copy is
 /// removed; a target that did not exist before is deleted (the chosen path
 /// is granted). When the earlier bytes cannot be written back, the failure
-/// is [_ReplacedFileNotRestored], naming the copy. Neither way leaves a
+/// is [ReplacedFileNotRestored], naming the copy. Neither way leaves a
 /// temporary file behind.
 @visibleForTesting
 Future<String> writeToChosenPlace(
@@ -206,9 +206,7 @@ Future<String> writeToChosenPlace(
   Future<String> Function(File target, List<int> bytes) atomic =
       writeFileAtomically,
   Future<void> Function(File target, List<int> bytes) direct = _writeDirect,
-  Future<List<int>?> Function(File target) existing = _existingBytes,
-  Future<File> Function(File target, List<int> before) keep = _keepRecovery,
-  Future<void> Function(File target, List<int> before) restore = _writeBack,
+  ChosenPlaceRecovery recovery = const ChosenPlaceRecovery(),
 }) async {
   try {
     return await atomic(target, bytes);
@@ -217,7 +215,7 @@ Future<String> writeToChosenPlace(
     // it at once, so it is read before a byte is written.
     final List<int>? before;
     try {
-      before = await existing(target);
+      before = await recovery.existing(target);
     } on FileSystemException catch (e, st) {
       // A file that is there and cannot be read cannot be given back:
       // nothing is written, so nothing is truncated.
@@ -227,7 +225,7 @@ Future<String> writeToChosenPlace(
     }
     // Kept outside memory before the truncating write: a copy that cannot
     // be made stops the save here, with nothing written.
-    final kept = before == null ? null : await keep(target, before);
+    final kept = before == null ? null : await recovery.keep(target, before);
     try {
       await direct(target, bytes);
     } on Object catch (e, st) {
@@ -237,66 +235,14 @@ Future<String> writeToChosenPlace(
         await _discard(target);
         rethrow;
       }
-      await _giveBack(target, before, kept, restore);
+      await recovery.giveBack(target, before, kept);
+      await _discard(kept);
       rethrow;
     }
     if (kept != null) await _discard(kept);
     return target.path;
   }
 }
-
-/// After a failed direct write over [target]: [before] is written back and
-/// the recovery copy [kept] removed. When it cannot be written back, the
-/// copy stays and [_ReplacedFileNotRestored] names it.
-Future<void> _giveBack(
-  File target,
-  List<int> before,
-  File kept,
-  Future<void> Function(File target, List<int> before) restore,
-) async {
-  try {
-    await restore(target, before);
-  } on Object catch (e, st) {
-    TraceLogger.instance.error('files', 'replaced file not given back',
-        error: e, stackTrace: st);
-    Error.throwWithStackTrace(_ReplacedFileNotRestored(kept.path), st);
-  }
-  TraceLogger.instance.warn('files', 'replaced file given back');
-  await _discard(kept);
-}
-
-/// A failed direct write whose target held a file the person chose to
-/// replace, and that file could not be written back: its earlier content is
-/// at [recoveryPath], in the app's own folder.
-class _ReplacedFileNotRestored implements Exception {
-  const _ReplacedFileNotRestored(this.recoveryPath);
-
-  final String recoveryPath;
-
-  @override
-  String toString() => '_ReplacedFileNotRestored($recoveryPath)';
-}
-
-/// The bytes of the file at [target], or null when there is none; a file
-/// that is there and cannot be read throws.
-Future<List<int>?> _existingBytes(File target) async =>
-    target.existsSync() ? await target.readAsBytes() : null;
-
-/// Copies [before] to a file of its own in the app's support folder, under
-/// [target]'s name, and answers it.
-Future<File> _keepRecovery(File target, List<int> before) async {
-  final folder = Directory(
-    '${(await getApplicationSupportDirectory()).path}/recovered/${newRequestId()}',
-  );
-  await folder.create(recursive: true);
-  final name = target.uri.pathSegments.last;
-  final copy = File('${folder.path}/$name');
-  await copy.writeAsBytes(before, flush: true);
-  return copy;
-}
-
-Future<void> _writeBack(File target, List<int> before) =>
-    target.writeAsBytes(before, flush: true);
 
 Future<void> _writeDirect(File target, List<int> bytes) =>
     target.writeAsBytes(bytes, flush: true);
@@ -376,7 +322,7 @@ Future<SaveOutcome> saveAtChosenPlace({
     final path = await write(target, bytes);
     await _remember(folders, target.parent.path);
     return SavedFile(path, atChosenPlace: true);
-  } on _ReplacedFileNotRestored catch (e, st) {
+  } on ReplacedFileNotRestored catch (e, st) {
     TraceLogger.instance.error('files', 'chosen place refused, earlier file '
         'kept aside', error: e, stackTrace: st);
     return SaveFailed.earlierFileKept(e.recoveryPath);

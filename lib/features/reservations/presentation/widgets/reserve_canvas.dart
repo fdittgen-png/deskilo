@@ -101,8 +101,7 @@ class ReserveCanvas extends ConsumerWidget {
                     )?.memberId
                     case final occupantMemberId?)
                   if (memberUserIds[occupantMemberId] case final userId?)
-                    if (memberProfiles[userId]?.avatarPath
-                        case final path? when path.isNotEmpty)
+                    if (memberProfiles[userId]?.avatarPath case final path? when path.isNotEmpty)
                       seat.id: path,
             },
       builder: (context, seatPhotos) => PlanCanvas(
