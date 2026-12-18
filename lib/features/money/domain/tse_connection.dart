@@ -5,6 +5,9 @@
 // open -- and the owner's two acts, connecting and disconnecting. The secrets go to the server once and never come back.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+// #4370 -- the TSE's tax export and registration facts
+export 'dsfinvk/dsfinvk_port.dart';
+
 /// The TSS's environment: a test TSS or the live one.
 enum TseEnvironment {
   test('test'),

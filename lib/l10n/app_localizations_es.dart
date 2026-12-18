@@ -11478,6 +11478,86 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Adjuntar la exportación del proveedor de la TSE';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Adjuntado sin cambios: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Cierre primero todas las cajas: una sesión de caja de este periodo sigue abierta.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exportado en DSFinV-K $versions: $files archivos, huella $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Desde';
+
+  @override
+  String get dsfinvkIntro =>
+      'Los datos de caja de un periodo en el formato de la administración tributaria, cada registro en la versión DSFinV-K del día en que se registró. El envío le corresponde a usted.';
+
+  @override
+  String get dsfinvkNotExported => 'No se realizó la exportación.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Elija un periodo de un año como máximo que no termine antes de empezar.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'Certificación de la TSE: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copiar';
+
+  @override
+  String get dsfinvkRegInUse => 'hoy, aún en uso';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Caja $name: en uso desde $start hasta $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): en uso desde $start hasta $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Hoja de comunicación';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Lo que la empresa comunica a Hacienda por cada caja y cada TSE (§ 146a(4) AO). Comuníquelo usted mismo por ELSTER: no hay archivo que enviar, copie este resumen.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Los mismos bytes que una exportación anterior de este periodo.';
+
+  @override
+  String get dsfinvkTitle => 'Datos de caja para Hacienda (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Hasta';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros de días sin cierre diario.',
+      one: 'Un registro de un día sin cierre diario.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Recordatorios automáticos';
 
   @override
@@ -50641,6 +50721,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Exportación fiscal';
 
   @override
   String get tillDrawerFloat => 'Fondo del cajón';
