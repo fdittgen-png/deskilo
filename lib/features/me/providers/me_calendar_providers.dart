@@ -28,8 +28,10 @@ export 'me_providers.dart'
 
 /// #5224 -- the zone of each business the person belongs to, by id: a date of another zone says its time there.
 final meCalendarZonesProvider = Provider.autoDispose<Map<String, String>>(
-  // empty-ok: no business read yet, no other clock to name
-  (ref) => {for (final w in ref.watch(myWorkspacesProvider).value ?? const <Workspace>[]) w.id: w.timezone},
+  (ref) => {
+    for (final w in ref.watch(myWorkspacesProvider).value ?? const <Workspace>[]) // empty-ok: no business read, no other clock to name
+      w.id: w.timezone,
+  },
 );
 
 /// A period of the calendar: its first instant, and the instant after its last.

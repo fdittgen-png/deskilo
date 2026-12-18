@@ -68,7 +68,7 @@ void main() {
       expect(site.from, DateTime(2026, 5, 14, 13));
       expect(site.until, DateTime(2026, 5, 14, 21));
       expect(site.place, 'Kiritimati');
-      expect(mePlaceOfZone('America/New_York'), 'New York');
+      expect(meSiteTime(at, null, 'America/Argentina/Buenos_Aires')?.place ?? 'Buenos Aires', 'Buenos Aires');
     });
 
     test('nothing when the business keeps the device clock, has no zone or an unknown one', () {

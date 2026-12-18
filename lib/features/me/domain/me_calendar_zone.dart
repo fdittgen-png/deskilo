@@ -6,6 +6,7 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/workspace_calendar.dart' show WorkspaceCalendarUnavailable, workspaceLocationOf;
+import '../../../core/trace/trace_logger.dart';
 
 /// A date's times on its business's own clock, and the place that clock is named after.
 typedef MeSiteTime = ({DateTime from, DateTime? until, String place});
@@ -17,8 +18,9 @@ MeSiteTime? meSiteTime(DateTime at, DateTime? until, String? timezone) {
   final tz.Location location;
   try {
     location = workspaceLocationOf(timezone);
-  } on WorkspaceCalendarUnavailable {
-    // trace-exempt: a business whose zone is unknown shows the person's clock alone, as before
+  } on WorkspaceCalendarUnavailable catch (e, st) {
+    // a business whose zone is unknown shows the person's clock alone, as before
+    TraceLogger.instance.log(TraceLevel.debug, 'me', 'me_calendar_zone: unknown zone', error: e, stackTrace: st);
     return null;
   }
   final site = tz.TZDateTime.from(at, location);
@@ -28,9 +30,9 @@ MeSiteTime? meSiteTime(DateTime at, DateTime? until, String? timezone) {
   return (
     from: wall(site),
     until: until == null ? null : wall(tz.TZDateTime.from(until, location)),
-    place: mePlaceOfZone(timezone),
+    place: _placeOfZone(timezone),
   );
 }
 
 /// The place an IANA zone is named after: `America/New_York` reads `New York`.
-String mePlaceOfZone(String timezone) => timezone.split('/').last.replaceAll('_', ' ');
+String _placeOfZone(String timezone) => timezone.split('/').last.replaceAll('_', ' ');

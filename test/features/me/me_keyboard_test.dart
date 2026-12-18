@@ -128,9 +128,11 @@ void main() {
     expect(_key('me-command-day-impossible'), findsOneWidget);
     expect(find.textContaining('“2026-02-31” is not a day of the calendar'), findsOneWidget);
     await tester.testTextInput.receiveAction(TextInputAction.go);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(_key('me-command-day-impossible'), warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(_key('me-command-bar'), findsOneWidget, reason: 'Enter and a tap leave the bar open');
     expect(find.text('2026-02-31'), findsOneWidget, reason: 'the text stays to be corrected');
     expect(router.state.uri.toString(), before);
@@ -139,7 +141,8 @@ void main() {
   testWidgets('#5236 an address naming a day that does not exist opens the calendar on no other day', (tester) async {
     final router = await _pump(tester);
     await goTo(tester, router, '/me/calendar?day=2026-02-31');
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('March 3'), findsNothing);
     expect(find.textContaining('Mar 3'), findsNothing);
   });
