@@ -280,6 +280,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
                     layout: layout,
                     page: _edit.page,
                     size: _edit.size,
+                    turnedUnsaved: _edit.turnedUnsaved,
                     selected: _edit.selected,
                     onPage: _edit.showPage,
                     onSize: _edit.showSize,
@@ -331,6 +332,7 @@ class _Editor extends StatelessWidget {
     required this.layout,
     required this.page,
     required this.size,
+    required this.turnedUnsaved,
     required this.selected,
     required this.onPage,
     required this.onSize,
@@ -347,6 +349,7 @@ class _Editor extends StatelessWidget {
   final TillLayout layout;
   final int page;
   final TillLayoutSize size;
+  final bool turnedUnsaved;
   final int? selected;
   final ValueChanged<int> onPage;
   final ValueChanged<TillLayoutSize> onSize;
@@ -392,7 +395,7 @@ class _Editor extends StatelessWidget {
             HelpDot(l10n.tillLayoutCanvasHelp, anchor: MoneyHelpAnchor.moneyTillLayoutCanvas),
           ],
         ),
-        if (size != size.base && layout.pages[page].grids[size] == null)
+        if (turnedUnsaved)
           Text(
             l10n.tillLayoutTurnedNote(tillSizeName(l10n, size.base)),
             key: const ValueKey('till-layout-turned-note'),

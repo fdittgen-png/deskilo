@@ -49,7 +49,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     return RecordsTable<PurchaseSummary>(
       tableId: 'purchase-approvals',
       rows: docs,
@@ -108,10 +108,11 @@ class PurchaseApprovalsTable extends ConsumerWidget {
         ),
       ],
       cardBuilder: (context, p) => ListTile(
+        key: ValueKey('approval-${p.id}'),
         title: Text(
-          p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : p.reference,
+          p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : '${purchaseKindLabel(l, p.kind)} · ${p.reference}',
         ),
-        subtitle: Text(p.category),
+        subtitle: p.category.isEmpty ? null : Text(p.category),
         trailing: Text(format.moneyIn(p.currency).formatMinor(p.grossCents)),
       ),
     );

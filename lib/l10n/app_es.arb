@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Solicitado el",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Espacio de trabajo",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No hay solicitudes de acceso.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -738,6 +746,10 @@
   "attentionAdmit": "{count, plural, one{Admitir a 1 persona que pide unirse} other{Admitir a {count} personas que piden unirse}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Asunto",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirmar el idioma de los documentos",
   "attentionDecide": "Decidir: {subject}",
@@ -1608,6 +1620,11 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{{count} reserva} other{{count} reservas}}",
+  "biCountCreditNotes": "{count, plural, one{{count} abono} other{{count} abonos}}",
+  "biCountCustomers": "{count, plural, one{{count} cliente} other{{count} clientes}}",
+  "biCountInvoices": "{count, plural, one{{count} factura} other{{count} facturas}}",
+  "biCountRooms": "{count, plural, one{{count} sala} other{{count} salas}}",
   "biCoverageConfirmedValues": "solo valores confirmados",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -1634,11 +1651,11 @@
   "biCustomerCohortUndated": "Saldadas sin fecha de pago",
   "biCustomerCohortUnknownDue": "Sin vencimiento",
   "biCustomerCohortWrittenOff": "Dadas de baja",
-  "biCustomerConcentrationBasis": "Los {top} mayores de {customers} clientes: {topNet} de {net} facturados sin IVA",
+  "biCustomerConcentrationBasis": "Los {top} mayores de {customers}: {topNet} de {net} facturados sin IVA",
   "biCustomerConcentrationDefinition": "La parte de lo facturado sin IVA en el periodo (abonos deducidos) que suponen los mayores clientes, y su parte de lo que deben hoy.",
   "biCustomerConcentrationOpen": "Los {top} mayores de {debtors} deudores deben {topOpen} de los {open} adeudados hoy, sea cual sea la fecha de la factura.",
   "biCustomerConcentrationTitle": "Concentración de clientes",
-  "biCustomerCreditBasis": "{credited} en {notes} abonos, {writtenOff} dados de baja en {offs} facturas",
+  "biCustomerCreditBasis": "{credited} en {notes}, {writtenOff} dados de baja en {offs}",
   "biCustomerCreditDefinition": "Por mes de la factura, sin IVA: los abonos y lo dado de baja de una factura (su total menos lo pagado), en proporción a su base imponible.",
   "biCustomerCreditTitle": "Abonos y bajas",
   "biCustomerDebtorLine": "{name}: {amount} adeudados",
@@ -2923,9 +2940,9 @@
   "biSalesKindTitle": "Ventas por tipo",
   "biSalesNetUnknown": "{count, plural, one{1 línea de venta no tiene un tipo de IVA legible: su neto es desconocido y queda fuera del neto} other{{count} líneas de venta no tienen un tipo de IVA legible: su neto es desconocido y queda fuera del neto}}",
   "biSalesNoDescription": "Sin descripción",
-  "biSalesRoomBasis": "{charges} cobrados por {uses} reservas, las salas cuestan {cost} ({rooms} salas)",
+  "biSalesRoomBasis": "{charges} cobrados por {uses}, las salas cuestan {cost} ({rooms})",
   "biSalesRoomDefinition": "Para cada sala que alquila el espacio: lo que se cobró por sus reservas, sin impuestos, menos el coste propio de la sala (su alquiler con vencimiento en el periodo, o su coste por uso por los usos). No se le imputa ningún otro coste: es un margen, no un beneficio.",
-  "biSalesRoomLine": "{room}: cobrado {charges}, coste {cost}, {uses} reservas",
+  "biSalesRoomLine": "{room}: cobrado {charges}, coste {cost}, {uses}",
   "biSalesRoomTitle": "Margen de las salas alquiladas",
   "biSalesRoomsOff": "El espacio no alquila salas: active las salas alquiladas para ver su margen",
   "biSalesServiceBasis": "{count, plural, one{1 servicio y paquete} other{{count} servicios y paquetes}}",
@@ -6257,6 +6274,7 @@
   "documentLanguageFollows": "Sigue el idioma de la aplicación",
   "documentLanguageHint": "Los recordatorios, los documentos y los mensajes push se redactan en este idioma. Una vez que elija uno, cambiar el idioma de la aplicación ya no lo modifica.",
   "documentLanguageTitle": "Idioma de cartas y notificaciones",
+  "documentLineIncomplete": "la línea {number} no está completa",
   "documentTermsCustomer": "Condiciones del cliente",
   "documentTermsCustomerHelp": "El perfil de condiciones de pago del cliente o, si no tiene, el predeterminado de la empresa.",
   "documentTermsLabel": "Condiciones de pago",
@@ -15888,6 +15906,10 @@
   },
   "messageRequestsHint": "Estas personas no están entre quienes eligió para poder contactarle. No se les avisa de su decisión.",
   "messageRequestsTitle": "Solicitudes de mensaje",
+  "messageSearchColumnFound": "Resultado",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Grupos",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"
@@ -18402,6 +18424,7 @@
   "publicProfileTitle": "Perfil público",
   "purchaseApprovalApplied": "Aprobado",
   "purchaseApprovalChanged": "Cambiado entretanto, no enviado",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Los justificantes y la factura del proveedor de esta compra están en la página de compras.",
   "purchaseApprovalEvidenceUnavailable": "Los justificantes no están disponibles en esta vista. Para revisarlos, contacte con una persona autorizada a acceder a los detalles de la compra.",
   "purchaseApprovalFxSame": "La factura está en la moneda del espacio.",
   "purchaseApprovalFxUnavailable": "El tipo de cambio no está disponible en esta vista.",
@@ -18586,6 +18609,7 @@
   "purchaseReceiptSubmit": "Presentar el justificante",
   "purchaseReceiptSubmitted": "Justificante presentado: espera su aprobación.",
   "purchaseSettlementNothingOwed": "Nada adeudado",
+  "purchaseSettlementOnceApproved": "Se deberá una vez aprobado",
   "purchaseSettlementPartly": "Saldado en parte",
   "purchaseSettlementSettled": "Saldado",
   "purchaseSettlementUnpaid": "Sin pagar",
@@ -18647,6 +18671,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Lo que se debe",
+  "purchasesClaimsTitleSupplier": "Pagos al proveedor",
   "purchasesCreditApplied": "Aplicado: la deuda se reduce con la nota de crédito",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"

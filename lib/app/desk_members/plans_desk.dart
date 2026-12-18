@@ -209,7 +209,7 @@ class PlanRecord extends ConsumerWidget {
                       '${memberStatusLabel(l, m.status)}',
                     ),
                     trailing: Text(switch (m.joinedAt) {
-                      final at? => format.dates(DateShape.numeric).format(at),
+                      final at? => format.dates(DateShape.date).format(at),
                       null => '',
                     }),
                     onTap: () => context.go('$membersPath/${m.id}'),

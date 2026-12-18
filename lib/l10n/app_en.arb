@@ -1719,6 +1719,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Requested on",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Workspace",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No workspace requests.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -2282,6 +2290,10 @@
         "type": "int"
       }
     }
+  },
+  "attentionColumnAbout": "About",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirm the language of the documents",
   "@attentionConfirmDocumentLanguage": {
@@ -4750,6 +4762,51 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{{count} booking} other{{count} bookings}}",
+  "@biCountBookings": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountCreditNotes": "{count, plural, one{{count} credit note} other{{count} credit notes}}",
+  "@biCountCreditNotes": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountCustomers": "{count, plural, one{{count} customer} other{{count} customers}}",
+  "@biCountCustomers": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountInvoices": "{count, plural, one{{count} invoice} other{{count} invoices}}",
+  "@biCountInvoices": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountRooms": "{count, plural, one{{count} room} other{{count} rooms}}",
+  "@biCountRooms": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "biCoverageConfirmedValues": "confirmed values only",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -4817,9 +4874,9 @@
   "@biCustomerCohortWrittenOff": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerConcentrationBasis": "The largest {top} of {customers} customers: {topNet} of {net} invoiced net",
+  "biCustomerConcentrationBasis": "The largest {top} of {customers}: {topNet} of {net} invoiced net",
   "@biCustomerConcentrationBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "top": {
         "type": "String"
@@ -4861,9 +4918,9 @@
   "@biCustomerConcentrationTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerCreditBasis": "{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} written off on {offs}",
   "@biCustomerCreditBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "credited": {
         "type": "String"
@@ -6619,9 +6676,9 @@
   "@biSalesNoDescription": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomBasis": "Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)",
+  "biSalesRoomBasis": "Charged {charges} for {uses}, the rooms cost {cost} ({rooms})",
   "@biSalesRoomBasis": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "charges": {
         "type": "String"
@@ -6641,9 +6698,9 @@
   "@biSalesRoomDefinition": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses} bookings",
+  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses}",
   "@biSalesRoomLine": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "room": {
         "type": "String"
@@ -15066,6 +15123,15 @@
   "documentLanguageTitle": "Language of letters and notifications",
   "@documentLanguageTitle": {
     "description": "Title of the setting (Region & formats) for the language reminders, documents and push messages are written in"
+  },
+  "documentLineIncomplete": "line {number} is not complete",
+  "@documentLineIncomplete": {
+    "description": "#5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position, a reference (not a formatted number).",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "documentTermsCustomer": "The customer's terms",
   "@documentTermsCustomer": {
@@ -36652,6 +36718,10 @@
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "messageSearchColumnFound": "Result",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Groups",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"
@@ -43411,6 +43481,10 @@
   "@purchaseApprovalChanged": {
     "description": "#3615 outcome: the document changed since it was shown; nothing was sent"
   },
+  "purchaseApprovalEvidenceOnPurchasesPage": "The receipts and the supplier's invoice of this purchase are on the purchases page.",
+  "@purchaseApprovalEvidenceOnPurchasesPage": {
+    "description": "#5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is."
+  },
   "purchaseApprovalEvidenceUnavailable": "Source evidence is unavailable in this approval view. To review it, ask someone authorized to access the purchase details.",
   "@purchaseApprovalEvidenceUnavailable": {
     "description": "Shown as the text in purchases sheet (money)."
@@ -44178,6 +44252,10 @@
   "@purchaseSettlementNothingOwed": {
     "description": "#2577 the three status chips of a purchase document"
   },
+  "purchaseSettlementOnceApproved": "Owed once approved",
+  "@purchaseSettlementOnceApproved": {
+    "description": "#5002 Purchases: the settlement chip of a draft or a document waiting for its decision."
+  },
   "purchaseSettlementPartly": "Partly settled",
   "@purchaseSettlementPartly": {
     "description": "#2577 the three status chips of a purchase document"
@@ -44261,6 +44339,14 @@
   "purchasesClaimsTitle": "Reimbursement",
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
+  },
+  "purchasesClaimsTitleMixed": "What is owed",
+  "@purchasesClaimsTitleMixed": {
+    "description": "#5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays \"Reimbursement\")."
+  },
+  "purchasesClaimsTitleSupplier": "Payments to the supplier",
+  "@purchasesClaimsTitleSupplier": {
+    "description": "#5002 Purchases: the payments section of a supplier's bill (a member's claim stays \"Reimbursement\")."
   },
   "purchasesCreditApplied": "Applied: the payable is lowered by the credit note",
   "@purchasesCreditApplied": {

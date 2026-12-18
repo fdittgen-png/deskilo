@@ -22,6 +22,7 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/customer_quote_commands.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -184,8 +185,8 @@ void main() {
     expect(facts.unit.unEceCode, 'HUR');
     expect(consulting.authoritativeNetCents, 13500);
     expect(
-      invoiceLineMeasureText(AppLocalizationsEn(), consulting),
-      '1.5 h at 90 EUR',
+      invoiceLineMeasureText(AppLocalizationsEn(), consulting, const AppFormat(locale: 'en', currencyCode: 'EUR')),
+      '1.5 h at 90.00 EUR',
     );
     expect(
       {for (final l in invoice.lines) l.exactFacts!.lineId}.length,

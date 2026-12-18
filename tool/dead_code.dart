@@ -5,6 +5,7 @@
 //
 //   dart run tool/dead_code.dart
 //   dart run tool/dead_code.dart --surface   # #2384: own-file-only symbols
+//   dart run tool/dead_code.dart --reach     # #5161: files main.dart never reaches
 //
 // The gate is `test/lint/dead_code_test.dart`, which holds the reviewed
 // exceptions; this tool lists everything the scan sees, so a reviewer can
@@ -14,6 +15,14 @@ import 'dart:io';
 import 'dead_code/scan.dart';
 
 void main(List<String> args) {
+  if (args.contains('--reach')) {
+    final unreached = scanUnreachedFiles(Directory.current.path);
+    stdout.writeln('unreached: ${unreached.length}');
+    for (final path in unreached) {
+      stdout.writeln('  $path');
+    }
+    return;
+  }
   if (args.contains('--surface')) {
     final surface = scanPublicSurface(Directory.current.path);
     for (final kind in SurfaceKind.values) {

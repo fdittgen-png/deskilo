@@ -4,6 +4,7 @@
 // counts apart, and that a past period gets today's value.
 import 'package:intl/intl.dart';
 
+import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/time/workspace_time.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_overview.dart';
@@ -25,7 +26,7 @@ final overviewModuleViews = <String, BiModuleView>{
       l10n.overviewMembershipsDefinition,
       if (_figure(m) case final f?)
         l10n.biFinanceComputed(
-          DateFormat.yMd(format.locale).format(WorkspaceTime.wall(f.computedAt)),
+          format.dates(DateShape.date).format(WorkspaceTime.wall(f.computedAt)),
         ),
     ],
   ),
@@ -41,7 +42,7 @@ final overviewModuleViews = <String, BiModuleView>{
       l10n.overviewPendingActionsDefinition,
       if (_figure(m) case final f?)
         l10n.biFinanceComputed(
-          DateFormat.yMd(format.locale).format(WorkspaceTime.wall(f.computedAt)),
+          format.dates(DateShape.date).format(WorkspaceTime.wall(f.computedAt)),
         ),
     ],
   ),
@@ -65,7 +66,7 @@ final overviewModuleViews = <String, BiModuleView>{
       l10n.overviewOverdueDefinition,
       if (_figure(m) case final f?)
         l10n.biFinanceComputed(
-          DateFormat.yMd(format.locale).format(WorkspaceTime.wall(f.computedAt)),
+          format.dates(DateShape.date).format(WorkspaceTime.wall(f.computedAt)),
         ),
     ],
   ),

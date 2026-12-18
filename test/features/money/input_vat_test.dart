@@ -311,6 +311,6 @@ void main() {
 
     expect(find.textContaining('Deductible VAT · 20%'), findsOneWidget);
     expect(find.byKey(const ValueKey('vat-decl-balance-sep')), findsOneWidget);
-    expect(find.textContaining('VAT credit: 10 EUR'), findsOneWidget);
+    expect(find.textContaining('VAT credit: €10.00'), findsOneWidget);
   });
 }

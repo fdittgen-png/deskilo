@@ -25,7 +25,7 @@ These rules are version-controlled so a fresh clone sees them. They mirror the s
 - All timestamps stored UTC; recurring series recur in workspace-local time.
 - No third-party tracking, no GPL dependencies (ADR 0009). FCM is the push transport (ADR 0011).
 - A comment states the invariant the code keeps, not the ticket that asked for it: the issue number goes in the commit message, where blame finds it. A reader should learn what a condition means without opening the tracker. New code follows this from the merge of this rule; existing comments are not swept.
-- A public top-level declaration in `lib/` has a reader outside its file; otherwise it is `_private`, or `@visibleForTesting` when tests read it (`test/lint/public_surface_test.dart`, #2384). Nothing in `lib/` is dead or read only by tests (`test/lint/dead_code_test.dart`, #2383). `dart run tool/dead_code.dart [--surface]` lists the findings.
+- A public top-level declaration in `lib/` has a reader outside its file; otherwise it is `_private`, or `@visibleForTesting` when tests read it (`test/lint/public_surface_test.dart`, #2384). Nothing in `lib/` is dead or read only by tests (`test/lint/dead_code_test.dart`, #2383), and every file of `lib/` is reached from `lib/main.dart` or named with who reads it (`test/lint/unreached_files_test.dart`, #5161). `dart run tool/dead_code.dart [--surface|--reach]` lists the findings.
 
 ## No hardcoded values — every configurable value has a UI point (#2476)
 

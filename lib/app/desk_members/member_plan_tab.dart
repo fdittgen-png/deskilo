@@ -41,7 +41,7 @@ class MemberPlanTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     final isSelf = ref.watch(myMemberProvider).value?.id == member.id;
     final currency =
         ref.watch(currentWorkspaceProvider).value?.currencyCode ??
@@ -179,7 +179,7 @@ class _Estimate extends ConsumerWidget {
             format
                 .dates(DateShape.monthYear)
                 .format(DateTime.parse('${e.period}-01')),
-            format.dates(DateShape.numeric).format(now),
+            format.dates(DateShape.date).format(now),
           ),
           style: theme.textTheme.bodySmall,
         ),

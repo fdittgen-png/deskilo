@@ -30,7 +30,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/attention.dart';
@@ -76,24 +78,55 @@ class AttentionScreen extends ConsumerWidget {
               title: l10n.decisionSurfaceEmpty,
               subtitle: l10n.decisionSurfaceEmptyDetail,
             )
-          : ListView.builder(
+          // #4795 -- the decisions in a table at the desk, as lines on a phone; the ranked order stands.
+          : RecordsTable<Attention>(
               key: listKey,
-              padding: AppSpacing.gutterAll,
-              itemCount: list.length,
-              itemBuilder: (context, index) =>
-                  AttentionRow(key: rowKeyFor(index), item: list[index]),
+              tableId: 'attention',
+              rows: list,
+              keyOf: (item) => '${list.indexOf(item)}',
+              searchText: (item) => _attentionTitle(l10n, item),
+              onOpen: (item) => context.push(attentionRoute(item)),
+              empty: const SizedBox.shrink(),
+              columns: [
+                RecordColumn(
+                  id: 'decision',
+                  label: l10n.featureDecisionSurfaceTitle,
+                  flex: 3,
+                  hideable: false,
+                  cell: (_, item) => Text(
+                    _attentionTitle(l10n, item),
+                    key: rowKeyFor(list.indexOf(item)),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                RecordColumn(
+                  id: 'about',
+                  label: l10n.attentionColumnAbout,
+                  flex: 3,
+                  cell: (_, item) => AttentionAbout(item: item),
+                ),
+              ],
+              cardBuilder: (_, item) => AttentionRow(
+                key: rowKeyFor(list.indexOf(item)),
+                item: item,
+                inTable: true,
+              ),
             ),
     );
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.featureDecisionSurfaceTitle,
       ),
-      body: setup == null
-          ? body
-          : Column(children: [
-              Padding(padding: AppSpacing.gutterAll, child: setup),
-              Expanded(child: body),
-            ]),
+      body: Padding(
+        padding: AppSpacing.gutterAll,
+        child: setup == null
+            ? body
+            : Column(children: [
+                setup,
+                const FormGap(),
+                Expanded(child: body),
+              ]),
+      ),
     );
   }
 }
@@ -104,15 +137,47 @@ class AttentionScreen extends ConsumerWidget {
 /// The line IS the button — the design forbids a detail page between a
 /// person and the decision — so a tap opens the screen where it is made.
 /// #2583 — the overview shows the same lines.
-class AttentionRow extends ConsumerWidget {
-  const AttentionRow({super.key, required this.item});
+class AttentionRow extends StatelessWidget {
+  const AttentionRow({super.key, required this.item, this.inTable = false});
+
+  final Attention item;
+
+  /// A card of the records table, which opens the decision itself.
+  final bool inTable;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // English only where no localization is installed (a bare test app).
+    final l10n = context.l10n;
+    return ListTile(
+      key: inTable ? null : const ValueKey('attention-chevron-right'),
+      contentPadding: inTable ? null : EdgeInsets.zero,
+      leading: Icon(_iconFor(item.kind)),
+      title: Text(_attentionTitle(l10n, item), style: theme.textTheme.bodyLarge),
+      subtitle: AttentionAbout(item: item),
+      trailing: inTable ? null : const Icon(Icons.chevron_right),
+      onTap: inTable ? null : () => context.push(attentionRoute(item)),
+    );
+  }
+
+  static IconData _iconFor(AttentionKind kind) => switch (kind) {
+        AttentionKind.money => Icons.payments_outlined,
+        AttentionKind.person => Icons.person_outline,
+        AttentionKind.month => Icons.receipt_long_outlined,
+        AttentionKind.instance => Icons.dns_outlined,
+        AttentionKind.configuration => Icons.tune_outlined,
+      };
+}
+
+/// What a decision is about and since when: who, how much, which day.
+class AttentionAbout extends ConsumerWidget {
+  const AttentionAbout({super.key, required this.item});
 
   final Attention item;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    // English only where no localization is installed (a bare test app).
     final l10n = context.l10n;
     final since = appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(item.waitingSince));
     // #4825 -- a decision names its subject: who, how much, which day.
@@ -128,24 +193,8 @@ class AttentionRow extends ConsumerWidget {
             if (about.on case final on?) format.dates(DateShape.date).format(format.wall(on)),
             waiting,
           ].where((part) => part.isNotEmpty).join(' · ');
-    return ListTile(
-      key: const ValueKey('attention-chevron-right'),
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(_iconFor(item.kind)),
-      title: Text(_attentionTitle(l10n, item), style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(attentionRoute(item)),
-    );
+    return Text(subtitle);
   }
-
-  static IconData _iconFor(AttentionKind kind) => switch (kind) {
-        AttentionKind.money => Icons.payments_outlined,
-        AttentionKind.person => Icons.person_outline,
-        AttentionKind.month => Icons.receipt_long_outlined,
-        AttentionKind.instance => Icons.dns_outlined,
-        AttentionKind.configuration => Icons.tune_outlined,
-      };
 }
 
 /// The sentence a line reads, in the reader's language.

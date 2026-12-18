@@ -2204,6 +2204,18 @@ abstract class AppLocalizations {
   /// **'Your message was not sent. Your draft is kept; please try again.'**
   String get applicationReplyFailed;
 
+  /// Column of the day a workspace request was sent (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on'**
+  String get applicationsColumnDate;
+
+  /// Column of the workspace a request was sent to (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get applicationsColumnWorkspace;
+
   /// Workspace admission history and discussion (#1791)
   ///
   /// In en, this message translates to:
@@ -2863,6 +2875,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Admit 1 person asking to join} other{Admit {count} people asking to join}}'**
   String attentionAdmit(int count);
+
+  /// Column of what a pending decision is about and since when (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get attentionColumnAbout;
 
   /// #3850 the to-do of a business whose document language waits for confirmation
   ///
@@ -5863,6 +5881,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 line nobody classified is left out.} other{{count} lines nobody classified are left out.}}'**
   String biCostsUnresolved(int count);
 
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} booking} other{{count} bookings}}'**
+  String biCountBookings(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} credit note} other{{count} credit notes}}'**
+  String biCountCreditNotes(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} customer} other{{count} customers}}'**
+  String biCountCustomers(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}}'**
+  String biCountInvoices(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} room} other{{count} rooms}}'**
+  String biCountRooms(int count);
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -5947,10 +5995,10 @@ abstract class AppLocalizations {
   /// **'Written off'**
   String get biCustomerCohortWrittenOff;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'The largest {top} of {customers} customers: {topNet} of {net} invoiced net'**
+  /// **'The largest {top} of {customers}: {topNet} of {net} invoiced net'**
   String biCustomerConcentrationBasis(
     String top,
     String customers,
@@ -5981,10 +6029,10 @@ abstract class AppLocalizations {
   /// **'Customer concentration'**
   String get biCustomerConcentrationTitle;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices'**
+  /// **'{credited} in {notes}, {writtenOff} written off on {offs}'**
   String biCustomerCreditBasis(
     String credited,
     String notes,
@@ -8062,10 +8110,10 @@ abstract class AppLocalizations {
   /// **'No description'**
   String get biSalesNoDescription;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)'**
+  /// **'Charged {charges} for {uses}, the rooms cost {cost} ({rooms})'**
   String biSalesRoomBasis(
     String charges,
     String cost,
@@ -8079,10 +8127,10 @@ abstract class AppLocalizations {
   /// **'For each room the space rents: what its bookings were charged, net, minus the room’s own cost (its rent falling due in the period, or its cost per use times the uses). No other cost is allocated to the room: this is a margin, not a profit.'**
   String get biSalesRoomDefinition;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{room}: charged {charges}, cost {cost}, {uses} bookings'**
+  /// **'{room}: charged {charges}, cost {cost}, {uses}'**
   String biSalesRoomLine(String room, String charges, String cost, String uses);
 
   /// #3294 step 3 sales analytics
@@ -17929,6 +17977,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language of letters and notifications'**
   String get documentLanguageTitle;
+
+  /// #5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position, a reference (not a formatted number).
+  ///
+  /// In en, this message translates to:
+  /// **'line {number} is not complete'**
+  String documentLineIncomplete(String number);
 
   /// #4712: the picker's first choice: the document names no profile and follows the customer's.
   ///
@@ -44026,6 +44080,12 @@ abstract class AppLocalizations {
   /// **'Message requests'**
   String get messageRequestsTitle;
 
+  /// Column of what the messaging search found: a person, a group or a message (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get messageSearchColumnFound;
+
   /// #687 - messaging search
   ///
   /// In en, this message translates to:
@@ -52368,6 +52428,12 @@ abstract class AppLocalizations {
   /// **'Changed meanwhile, not sent'**
   String get purchaseApprovalChanged;
 
+  /// #5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipts and the supplier\'s invoice of this purchase are on the purchases page.'**
+  String get purchaseApprovalEvidenceOnPurchasesPage;
+
   /// Shown as the text in purchases sheet (money).
   ///
   /// In en, this message translates to:
@@ -53215,6 +53281,12 @@ abstract class AppLocalizations {
   /// **'Nothing owed'**
   String get purchaseSettlementNothingOwed;
 
+  /// #5002 Purchases: the settlement chip of a draft or a document waiting for its decision.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed once approved'**
+  String get purchaseSettlementOnceApproved;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
@@ -53310,6 +53382,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reimbursement'**
   String get purchasesClaimsTitle;
+
+  /// #5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'What is owed'**
+  String get purchasesClaimsTitleMixed;
+
+  /// #5002 Purchases: the payments section of a supplier's bill (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'Payments to the supplier'**
+  String get purchasesClaimsTitleSupplier;
 
   /// #2574 supplier credit notes
   ///

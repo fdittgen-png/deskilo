@@ -75,11 +75,6 @@ class DeployableEntity {
   final List<String> workspaceKeys;
   final List<String> tables;
 
-  bool get isMasterData => kind == 'master_data';
-
-  /// #998 — the document designs: every report kind, preset, language.
-  bool get isReports => kind == 'reports';
-
   factory DeployableEntity.fromJson(Map<dynamic, dynamic> json) {
     final r = JsonReader.of(json, context: 'deployable_entity');
     return DeployableEntity(

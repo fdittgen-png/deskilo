@@ -293,8 +293,9 @@ void main() {
     test('a message with NO conversation is not tappable', () {
       // Pre-0125 notes and admin broadcasts have no thread to open, and
       // a dead tap is worse than none.
-      expect(screen, contains('enabled: note.conversationId != null'));
-      expect(screen, contains('note.conversationId == null\n                            ? null'));
+      // #4795 -- such a result opens nothing and its line is shown disabled.
+      expect(screen, contains('open: note.conversationId == null'));
+      expect(screen, contains('enabled: h.open != null'));
     });
 
     test('finding a PERSON opens a thread, creating it if new', () {

@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -264,8 +265,8 @@ void main() {
       ],
     );
     expect(
-      invoiceLineMeasureText(AppLocalizationsEn(), sold),
-      '1.5 h at 80 EUR',
+      invoiceLineMeasureText(AppLocalizationsEn(), sold, const AppFormat(locale: 'en', currencyCode: 'EUR')),
+      '1.5 h at 80.00 EUR',
     );
 
     // ── 3. the PDF: its data states the measure and the amounts, and it prints ──

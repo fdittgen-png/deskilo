@@ -169,7 +169,8 @@ sealed class Workspace with _$Workspace implements SystemStamped, SpaceSide {
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Workspace;
 
-  /// Desk fill opacity as a 0..1 fraction for the painter.
+  /// Desk fill opacity as a 0..1 fraction for the painter; a missing
+  /// workspace is drawn at 1 (the default of 100) by the callers.
   double get deskOpacityFraction => deskOpacity / 100;
 
   /// The group link as a launchable https URI for the directory (#232),

@@ -28,15 +28,6 @@ import '../widgets/documents_table.dart';
 class DocumentsScreen extends ConsumerWidget {
   const DocumentsScreen({super.key});
 
-  static IconData providerIcon(String provider) => switch (DocumentProvider.fromWire(provider)) {
-        DocumentProvider.gdrive => Icons.add_to_drive_outlined,
-        DocumentProvider.onedrive => Icons.cloud_outlined,
-        DocumentProvider.sharepoint => Icons.groups_2_outlined,
-        DocumentProvider.dropbox => Icons.inventory_2_outlined,
-        DocumentProvider.nextcloud => Icons.cloud_sync_outlined,
-        DocumentProvider.link => Icons.link_outlined,
-      };
-
   static String providerName(String provider) => switch (DocumentProvider.fromWire(provider)) {
         // Product names — proper nouns, identical in every locale.
         DocumentProvider.gdrive => 'Google Drive',

@@ -1306,6 +1306,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your message was not sent. Your draft is kept; please try again.';
 
   @override
+  String get applicationsColumnDate => 'Requested on';
+
+  @override
+  String get applicationsColumnWorkspace => 'Workspace';
+
+  @override
   String get applicationsEmpty => 'No workspace requests.';
 
   @override
@@ -1733,6 +1739,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'About';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -3674,6 +3683,61 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '$count booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credit notes',
+      one: '$count credit note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers',
+      one: '$count customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms',
+      one: '$count room',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'confirmed values only';
 
   @override
@@ -3731,7 +3795,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'The largest $top of $customers customers: $topNet of $net invoiced net';
+    return 'The largest $top of $customers: $topNet of $net invoiced net';
   }
 
   @override
@@ -3758,7 +3822,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited in $notes credit notes, $writtenOff written off on $offs invoices';
+    return '$credited in $notes, $writtenOff written off on $offs';
   }
 
   @override
@@ -5067,7 +5131,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return 'Charged $charges for $uses bookings, the rooms cost $cost ($rooms rooms)';
+    return 'Charged $charges for $uses, the rooms cost $cost ($rooms)';
   }
 
   @override
@@ -5081,7 +5145,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: charged $charges, cost $cost, $uses bookings';
+    return '$room: charged $charges, cost $cost, $uses';
   }
 
   @override
@@ -11400,6 +11464,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentLanguageTitle => 'Language of letters and notifications';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'line $number is not complete';
+  }
 
   @override
   String get documentTermsCustomer => 'The customer\'s terms';
@@ -27729,6 +27798,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageRequestsTitle => 'Message requests';
 
   @override
+  String get messageSearchColumnFound => 'Result';
+
+  @override
   String get messageSearchGroups => 'Groups';
 
   @override
@@ -32982,6 +33054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseApprovalChanged => 'Changed meanwhile, not sent';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'The receipts and the supplier\'s invoice of this purchase are on the purchases page.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Source evidence is unavailable in this approval view. To review it, ask someone authorized to access the purchase details.';
 
@@ -33528,6 +33604,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nothing owed';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Owed once approved';
+
+  @override
   String get purchaseSettlementPartly => 'Partly settled';
 
   @override
@@ -33583,6 +33662,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Reimbursement';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'What is owed';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Payments to the supplier';
 
   @override
   String get purchasesCreditApplied =>

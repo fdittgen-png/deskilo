@@ -14,6 +14,7 @@ import 'purchase_labels.dart';
 
 String _settlement(AppLocalizations l10n, PurchaseSettlement s) => switch (s) {
   PurchaseSettlement.nothingOwed => l10n.purchaseSettlementNothingOwed,
+  PurchaseSettlement.owedOnceApproved => l10n.purchaseSettlementOnceApproved,
   PurchaseSettlement.unpaid => l10n.purchaseSettlementUnpaid,
   PurchaseSettlement.partlySettled => l10n.purchaseSettlementPartly,
   PurchaseSettlement.settled => l10n.purchaseSettlementSettled,

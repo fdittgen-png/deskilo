@@ -6,7 +6,6 @@
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -38,6 +37,8 @@ class VatDeclarationCard extends StatelessWidget {
     final theme = Theme.of(context);
     final dateFormat = appFormatOf(context).dates(DateShape.date);
     final declaration = row.declaration;
+    // #5002 -- amounts as every money page writes them, in the declaration's currency
+    final money = appFormatOf(context).moneyIn(declaration.currency);
     return Card(
   key: ValueKey(
       'vat-decl-${declaration.id}'),
@@ -78,9 +79,9 @@ class VatDeclarationCard extends StatelessWidget {
               '${VatDeclarationRow.percentLabel(line.percent, appFormatOf(context).locale)}'
                   '${line.category.isEmpty ? '' : ' ${line.category}'}',
               l10n.vatDeclNetAmount(
-                  '${centsToMajor(line.netCents)} ${declaration.currency}'),
+                  money.formatMinor(line.netCents)),
               l10n.vatDeclVatAmount(
-                  '${centsToMajor(line.vatCents)} ${declaration.currency}'),
+                  money.formatMinor(line.vatCents)),
             ]),
             style:
                 theme.textTheme.bodySmall,
@@ -93,8 +94,8 @@ class VatDeclarationCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           l10n.vatDeclTotalsLine(
-            '${centsToMajor(declaration.totalNetCents)} ${declaration.currency}',
-            '${centsToMajor(declaration.totalVatCents)} ${declaration.currency}',
+            money.formatMinor(declaration.totalNetCents),
+            money.formatMinor(declaration.totalVatCents),
             declaration.invoiceCount,
           ),
           style: theme.textTheme.bodyMedium
@@ -109,7 +110,7 @@ class VatDeclarationCard extends StatelessWidget {
             key: ValueKey(
                 'vat-decl-balance-${declaration.id}'),
             '${row.payable ? vatWords(l10n).vatDeclPayable : vatWords(l10n).vatDeclCredit}: '
-            '${centsToMajor(row.balanceCents)} ${declaration.currency}',
+            '${money.formatMinor(row.balanceCents)}',
             style: theme.textTheme.bodyMedium,
           ),
         if (row.filedLine case final filed?)
