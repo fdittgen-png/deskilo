@@ -84,6 +84,7 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, room) {
+            // content-fit: the statements and the movements each keep a readable column
             final beside = room.maxWidth >= _besideFrom;
             final list = BankStatementsView(
               workspaceId: workspace.id,
@@ -101,6 +102,7 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
                     statement: chosen,
                     canMatch: canMatch,
                     canReconcile: canReconcile,
+                    // content-fit: the movements' own two panes beside the statements
                     panes: room.maxWidth >= _panesFrom,
                     onClose: () => _choose(null),
                   );

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/app_info.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/guide_site.dart';
+import '../../../../core/links/external_hosts.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -15,9 +16,8 @@ import '../../../auth/providers/sign_out.dart';
 // UI language — consts like the endonyms, not l10n keys.
 const _appName = 'DesKilo';
 const _authorName = 'Florian DITTGEN';
-const _repoUrl = 'https://github.com/fdittgen-png/deskilo';
-const _privacyUrl =
-    'https://github.com/fdittgen-png/deskilo/blob/master/PRIVACY.md';
+const _repoUrl = ExternalHosts.repository;
+const _privacyUrl = '${ExternalHosts.repository}/blob/master/PRIVACY.md';
 const _paypalName = 'PayPal';
 const _paypalHandle = 'paypal.me/FlorianDITTGEN';
 const _revolutName = 'Revolut';
