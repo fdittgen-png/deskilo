@@ -168,7 +168,11 @@ void main() {
         expect(find.text(_en.stockReasonOutOfRange), findsOneWidget);
         expect((await w.groups('ws-1')).where((g) => g.name == 'Beverages'), isEmpty);
         await tester.enterText(find.byKey(const ValueKey('item-group-key-colour')), '#1E88E5');
-        await tester.enterText(find.byKey(const ValueKey('item-group-deposit-minor')), '25');
+        // #5227 -- the deposit is an amount of the business's currency, never its minor units: 0.255 is refused, 0.25 is 25 cents
+        await tester.enterText(find.byKey(const ValueKey('item-group-deposit-minor')), '0.255');
+        await _tap(tester, 'item-group-save');
+        expect(find.text(_en.amountFieldTooManyDecimals(2, 'EUR')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('item-group-deposit-minor')), '0.25');
         // #4523 -- the label format is chosen from the formats, never typed
         await _choose(tester, 'item-group-label-template', _en.labelWithValue(_en.printLabelsFormatShelf2x7, _en.printLabelsMediumSheet));
         await _tap(tester, 'item-group-save');

@@ -203,7 +203,6 @@ stockUnitLoose quantity
 stockValueKnownTotal amount
 stockValueLine amount
 stockValueLine quantity
-stockWhereIsOnHand quantity
 suppliersHeld amount
 suppliersOutstanding amount
 suppliersStanding amount

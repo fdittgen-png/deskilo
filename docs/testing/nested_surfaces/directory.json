@@ -1,0 +1,22 @@
+{
+  "debt": {
+    "lib/features/directory/presentation/availability_search_screen.dart::showAppDateRangePicker>inline": 1,
+    "lib/features/directory/presentation/connect_with_identity_sheet.dart::showAppSheet>ConnectWithIdentitySheet": 1,
+    "lib/features/directory/presentation/discovery_facet_filters.dart::showAppSheet>_FacetSheet": 1,
+    "lib/features/directory/presentation/map_disclosure_dialog.dart::showAppDialog>MapDisclosureDialog": 1,
+    "lib/features/directory/presentation/messenger/account_group_reach_sheet.dart::showAppSheet>_GroupReach": 1,
+    "lib/features/directory/presentation/messenger/account_group_sheet.dart::showAppDialog>inline": 2,
+    "lib/features/directory/presentation/messenger/account_group_sheet.dart::showTask>_GroupSheet": 1,
+    "lib/features/directory/presentation/messenger/account_group_sheet.dart::showTask>_PeoplePicker": 1,
+    "lib/features/directory/presentation/messenger/block_person.dart::showAppDialog>inline": 1,
+    "lib/features/directory/presentation/messenger/context_thread_screen.dart::showAppDialog>MessageDeleteDialog": 1,
+    "lib/features/directory/presentation/messenger/edit_message_dialog.dart::showAppDialog>inline": 1,
+    "lib/features/directory/presentation/messenger/forward_target_sheet.dart::showAppSheet>_ForwardTargetSheet": 1,
+    "lib/features/directory/presentation/messenger/inquiry_sheet.dart::showTask>_InquirySheet": 1,
+    "lib/features/directory/presentation/messenger/message_actions_sheet.dart::showAppSheet>_actionsBody": 1,
+    "lib/features/directory/presentation/messenger/message_history_sheet.dart::showAppSheet>_MessageHistorySheet": 1,
+    "lib/features/directory/presentation/public_page_editor.dart::showAppDialog>inline": 1,
+    "lib/features/directory/presentation/public_workspace_view.dart::showAppDialog>inline": 1
+  },
+  "excluded": {}
+}

@@ -27,6 +27,7 @@
   "purchaseOrderNeedsQuantity": "Eine Menge über null",
   "purchaseOrderNeedsPrice": "Ein Stückpreis, 0 oder mehr",
   "purchaseOrderBadVatRate": "Ein USt-Satz von 0 bis 99",
+  "purchaseOrderVatUndecided": "Wählen Sie einen MwSt.-Satz oder Keine MwSt.",
   "purchaseOrderBadEmail": "Eine E-Mail-Adresse, oder leer lassen zum Drucken",
   "purchaseOrderStateSent": "Gesendet",
   "purchaseOrderStatePartlyReceived": "Teilweise erhalten",

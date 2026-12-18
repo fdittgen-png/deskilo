@@ -29250,7 +29250,7 @@
   "@itemGroupDeleted": {
     "description": "#4361 G12 item groups: itemGroupDeleted"
   },
-  "itemGroupDepositAmount": "Deposit amount (minor units)",
+  "itemGroupDepositAmount": "Deposit amount",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -32671,6 +32671,10 @@
   "masterDataVatDesc": "The rates your documents charge",
   "@masterDataVatDesc": {
     "description": "#4485 one line under the VAT rates card"
+  },
+  "masterDataVatUndecided": "Not chosen yet",
+  "@masterDataVatUndecided": {
+    "description": "#5226 a VAT rate field no rate and no \"No VAT\" was chosen in yet"
   },
   "masterListInUse": "In use",
   "@masterListInUse": {
@@ -43802,6 +43806,18 @@
   "@purchaseOrderQuantityDecimals": {
     "description": "#4973 purchase order form: the error under a line's quantity typed with more than six decimals"
   },
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
+  "@purchaseOrderQuantityInUnit": {
+    "description": "#5226 a quantity of an order line with the line's unit; quantity arrives formatted, unit is the unit's word",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceive": "Record a delivery",
   "@purchaseOrderReceive": {
     "description": "#3307 goods receipts"
@@ -43831,6 +43847,18 @@
     "description": "#4968 purchase controls",
     "placeholders": {
       "description": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectedIn": "{description}: rejected, in {unit}",
+  "@purchaseOrderReceiveRejectedIn": {
+    "description": "#5226 the field of what a delivery line rejects, with the line's unit",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "unit": {
         "type": "String"
       }
     }
@@ -43992,6 +44020,10 @@
   "purchaseOrderVatRate": "VAT rate (%)",
   "@purchaseOrderVatRate": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderVatUndecided": "Choose a VAT rate, or No VAT.",
+  "@purchaseOrderVatUndecided": {
+    "description": "#5226 an order line whose VAT was not decided: a rate, or No VAT on purpose"
   },
   "purchaseOrdersEmpty": "No purchase order yet. A new order starts as a draft you can edit, print and send.",
   "@purchaseOrdersEmpty": {
@@ -59645,7 +59677,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Total cost (minor units)",
+  "stockPutAwayCostTotal": "Total cost before VAT",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -59785,6 +59817,18 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
+  "@stockQuantityPieces": {
+    "description": "#5225 a quantity of pieces with the plural of the reader: count is 1 for exactly one piece, else 2; quantity arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockQuantityWithUnit": "{quantity} {unit}",
   "@stockQuantityWithUnit": {
     "description": "#4161 an exact quantity and its inventory unit",
@@ -59825,7 +59869,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "This cost is not valid: a total in minor units, and a rate only for another currency.",
+  "stockReasonCostInvalid": "This cost is not valid: a total is an amount of the currency, and a rate only for another currency.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -61436,7 +61480,7 @@
   "@stockValueUncostedTitle": {
     "description": "#4173 the goods trace and the stock value"
   },
-  "stockVariantPrice": "Own price (minor units, optional)",
+  "stockVariantPrice": "Own price (optional)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -61469,6 +61513,15 @@
   "@stockWhereIsAway": {
     "description": "#4434 where is it"
   },
+  "stockWhereIsCameIn": "{quantity} came in",
+  "@stockWhereIsCameIn": {
+    "description": "#5225 where is it: what came in from a place outside (a supplier); quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockWhereIsNow": "Now",
   "@stockWhereIsNow": {
     "description": "#4434 where is it"
@@ -61477,9 +61530,18 @@
   "@stockWhereIsNowhere": {
     "description": "#4434 where is it"
   },
-  "stockWhereIsOnHand": "{quantity} in all",
-  "@stockWhereIsOnHand": {
-    "description": "#4434 where is it",
+  "stockWhereIsOnRoad": "{quantity} on the road",
+  "@stockWhereIsOnRoad": {
+    "description": "#5225 where is it: what is loaded and not yet received; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsOnSite": "{quantity} on site",
+  "@stockWhereIsOnSite": {
+    "description": "#5225 where is it: what the business holds on site; quantity arrives formatted with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -61527,6 +61589,15 @@
         "type": "String"
       },
       "to": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWhereIsWentOut": "{quantity} went out",
+  "@stockWhereIsWentOut": {
+    "description": "#5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
         "type": "String"
       }
     }
@@ -64399,15 +64470,15 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Amount (minor units)",
+  "taxRefCents": "Amount",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Swiss journal (format ch_kmu): key ch_kmu/tax:<group> gives the MWST code of a rate group's sales, ch_kmu/input:<group> of its input tax on material and services (Ziffer 400), ch_kmu/asset:<group> of the input tax on an investment (Ziffer 405), as tax code; the code must exist in the Banana file's VAT table.",
   "@taxRefChKmuKeys": {
     "description": "#2377 Tax reference editor: the keys of the Swiss journal's MWST code rows."
   },
-  "taxRefChargeCents": "Charged once passed (minor units, stamp duty)",
+  "taxRefChargeCents": "Charged once passed (stamp duty)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

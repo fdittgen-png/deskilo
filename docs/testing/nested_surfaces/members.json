@@ -1,0 +1,8 @@
+{
+  "debt": {
+    "lib/features/members/presentation/widgets/member_profile_sheet.dart::showAppSheet>_MemberProfileSheet": 1,
+    "lib/features/members/presentation/widgets/privacy_admin_sheets.dart::showAppDatePicker>inline": 1,
+    "lib/features/members/presentation/widgets/privacy_admin_sheets.dart::showAppFormSheet>inline": 5
+  },
+  "excluded": {}
+}

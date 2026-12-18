@@ -5,7 +5,7 @@
 // or partly received order — the day it arrived (today by default, never
 // later), how much of each line (what is left by default) and a note. The
 // server records it and moves the order (0684). #4968: a line also rejects
-// goods with a reason; they are not received, put away or charged.
+// goods with a reason; they are not received, put away or charged. #5226: every quantity says its unit.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,7 +25,12 @@ import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../purchase_order_stock_seam.dart';
+import '../standalone/line_unit_text.dart';
 import 'purchase_labels.dart';
+
+/// #5226 -- a quantity of a line with the line's unit ("6 kg"); a line stored without a unit shows the number alone.
+String _inUnit(AppLocalizations l10n, String shown, String unit) =>
+    unit.isEmpty ? shown : l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
 
 /// #4963 -- what a field that is not a quantity reads as: below zero, so the line is refused as too many.
 final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
@@ -58,10 +63,10 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
               [
                 l10n.purchaseOrderLineReceived(
                   l.description,
-                  format.quantity(l.receivedQuantity),
-                  format.quantity(l.ordered),
+                  _inUnit(l10n, format.quantity(l.receivedQuantity), l.unit),
+                  _inUnit(l10n, format.quantity(l.ordered), l.unit),
                 ),
-                if (l.rejectedQuantity > ExactQuantity.zero) l10n.purchaseOrderLineRejected(format.quantity(l.rejectedQuantity)),
+                if (l.rejectedQuantity > ExactQuantity.zero) l10n.purchaseOrderLineRejected(_inUnit(l10n, format.quantity(l.rejectedQuantity), l.unit)),
               ].join(' · '),
               key: ValueKey(
                 'purchase-order-received-${order.reference}-${l.lineNo}',
@@ -243,7 +248,7 @@ class _ReceiptSheet {
               fieldKey: 'line-${l.lineNo}',
               label: l10n.purchaseOrderReceiveLine(
                 l.description,
-                format.quantity(l.remaining),
+                _inUnit(l10n, format.quantity(l.remaining), l.unit),
               ),
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
@@ -299,7 +304,7 @@ List<Widget> _rejectionFields(AppLocalizations l10n, FormControllers fields, Pur
     key: ValueKey('purchase-order-receive-rejected-${l.lineNo}'),
     controller: fields['rejected-${l.lineNo}'],
     fieldKey: 'rejected-${l.lineNo}',
-    label: l10n.purchaseOrderReceiveRejected(l.description),
+    label: l.unit.isEmpty ? l10n.purchaseOrderReceiveRejected(l.description) : l10n.purchaseOrderReceiveRejectedIn(l.description, lineUnitName(l10n, code: l.unit)),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
   ),

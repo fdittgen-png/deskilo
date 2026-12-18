@@ -13054,7 +13054,7 @@
   "itemGroupCountEvery": "Compter tous les (jours)",
   "itemGroupDelete": "Supprimer le groupe",
   "itemGroupDeleted": "Groupe supprimé.",
-  "itemGroupDepositAmount": "Montant de la consigne (centimes)",
+  "itemGroupDepositAmount": "Montant de la consigne",
   "@itemGroupDepositAmount": {
     "description": "#4366 item groups: the till parameters"
   },
@@ -14759,6 +14759,7 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Les taux que vos documents appliquent",
+  "masterDataVatUndecided": "Pas encore choisi",
   "masterListInUse": "En usage",
   "masterListPlace": "Rang",
   "masterListState": "État",
@@ -18504,11 +18505,13 @@
   },
   "purchaseOrderPrint": "Imprimer",
   "purchaseOrderQuantityDecimals": "Six décimales au plus",
+  "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Enregistrer une réception",
   "purchaseOrderReceiveLine": "{description} ({left} à venir)",
   "purchaseOrderReceiveNote": "Note (facultative)",
   "purchaseOrderReceiveNothing": "Indiquez ce qui est arrivé d’au moins une ligne",
   "purchaseOrderReceiveRejected": "{description} : refusés",
+  "purchaseOrderReceiveRejectedIn": "{description} : refusé, en {unit}",
   "purchaseOrderReceiveRejectionReason": "Motif du refus",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
   "purchaseOrderReceiveTitle": "Réception de {reference}",
@@ -18550,6 +18553,7 @@
   "purchaseOrderUnit": "Unité (p. ex. carton)",
   "purchaseOrderUnitPrice": "Prix unitaire HT",
   "purchaseOrderVatRate": "Taux de TVA (%)",
+  "purchaseOrderVatUndecided": "Choisissez un taux de TVA, ou Sans TVA.",
   "purchaseOrdersEmpty": "Aucun bon de commande pour l’instant. Une nouvelle commande commence en brouillon, que vous pouvez modifier, imprimer et envoyer.",
   "purchaseOrdersTitle": "Bons de commande",
   "purchaseQualified": "Comptabilité qualifiée",
@@ -26179,7 +26183,7 @@
       }
     }
   },
-  "stockPutAwayCostTotal": "Coût total (unités mineures)",
+  "stockPutAwayCostTotal": "Coût total hors TVA",
   "@stockPutAwayCostTotal": {
     "description": "#4171 receiving into stock: a label or message"
   },
@@ -26264,6 +26268,7 @@
   "@stockPutAwayVariant": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockQuantityPieces": "{count, plural, =0{{quantity} pièce} one{{quantity} pièce} other{{quantity} pièces}}",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockReadFailed": "Le stock n’a pas pu être lu. Rien n’est affiché comme vide : réessayez.",
   "stockReasonCodeDuplicate": "Ce code est déjà utilisé.",
@@ -26290,7 +26295,7 @@
   "@stockReasonConversionUnknown": {
     "description": "#4479 the units of measure: a text under a field the server refused"
   },
-  "stockReasonCostInvalid": "Ce coût n’est pas valide : un total en unités mineures, et un taux seulement pour une autre devise.",
+  "stockReasonCostInvalid": "Ce coût n’est pas valide : un total est un montant de la devise, et un taux seulement pour une autre devise.",
   "@stockReasonCostInvalid": {
     "description": "#4171 receiving into stock: a text under a field the server refused"
   },
@@ -26948,7 +26953,7 @@
   "stockValueUncostedNoCost": "le lot n’a pas de coût",
   "stockValueUncostedNoLot": "sans lot",
   "stockValueUncostedTitle": "Coût inconnu",
-  "stockVariantPrice": "Prix propre (unités mineures, facultatif)",
+  "stockVariantPrice": "Prix propre (facultatif)",
   "@stockVariantPrice": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -26975,9 +26980,11 @@
   },
   "stockWhenLabel": "Quand",
   "stockWhereIsAway": "Sorti ou venu de l'extérieur",
+  "stockWhereIsCameIn": "{quantity} en entrée",
   "stockWhereIsNow": "Maintenant",
   "stockWhereIsNowhere": "Rien n'est tenu dans un emplacement à cette date.",
-  "stockWhereIsOnHand": "{quantity} en tout",
+  "stockWhereIsOnRoad": "{quantity} en route",
+  "stockWhereIsOnSite": "{quantity} sur place",
   "stockWhereIsOpen": "Où est-ce",
   "stockWhereIsPickDate": "À une date…",
   "stockWhereIsPieces": "Pièces",
@@ -26986,6 +26993,7 @@
   "stockWhereIsTitle": "Où est-ce",
   "stockWhereIsTransit": "En route",
   "stockWhereIsTransitLine": "De {from} à {to}",
+  "stockWhereIsWentOut": "{quantity} en sortie",
   "subprocessAttendance": "Présence et utilisation",
   "subprocessAttendanceDesc": "Enregistrer la présence et clôturer les pointages en fin de journée.",
   "subprocessAvailability": "Jours et heures d’ouverture",
@@ -28272,12 +28280,12 @@
   "@taxRefCategory": {
     "description": "#2477 tax reference: Field: VAT category code of a rate."
   },
-  "taxRefCents": "Montant (plus petite unité)",
+  "taxRefCents": "Montant",
   "@taxRefCents": {
-    "description": "#2479 tax reference: Field: the threshold in minor units of the currency."
+    "description": "#2479 tax reference: Field: the threshold, an amount of the row's currency (#5227)."
   },
   "taxRefChKmuKeys": "Journal suisse (format ch_kmu) : la clé ch_kmu/tax:<groupe> donne le code TVA des ventes d'un groupe de taux, ch_kmu/input:<groupe> celui de son impôt préalable sur matériel et prestations (chiffre 400), ch_kmu/asset:<groupe> celui de l'impôt préalable sur investissements (chiffre 405), comme code fiscal ; le code doit exister dans la table TVA du fichier Banana.",
-  "taxRefChargeCents": "Montant dû au-delà (plus petite unité, droit de timbre)",
+  "taxRefChargeCents": "Montant dû au-delà (droit de timbre)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },

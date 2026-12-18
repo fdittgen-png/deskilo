@@ -1,0 +1,9 @@
+{
+  "debt": {
+    "lib/features/plan/presentation/screens/accessories_screen.dart::showScopedFormSheet>VatRateField": 1,
+    "lib/features/plan/presentation/widgets/check_in_sheets.dart::showAppSheet>inline": 1,
+    "lib/features/plan/presentation/widgets/decor_palette_sheet.dart::showAppSheet>_DecorPalette": 1,
+    "lib/features/plan/presentation/widgets/resource_placement.dart::showAppDialog>inline": 2
+  },
+  "excluded": {}
+}

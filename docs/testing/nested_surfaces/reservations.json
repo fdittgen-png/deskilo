@@ -1,0 +1,27 @@
+{
+  "debt": {
+    "lib/features/reservations/presentation/screens/reserve_screen.dart::showAppDatePicker>inline": 1,
+    "lib/features/reservations/presentation/screens/reserve_screen.dart::showAppTimePicker>inline": 2,
+    "lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart::showAppSheet>BlockedSeatSheet": 1,
+    "lib/features/reservations/presentation/widgets/booking_sheet_parts.dart::showAppDatePicker>inline": 1,
+    "lib/features/reservations/presentation/widgets/booking_sheet_parts.dart::showAppTimePicker>inline": 1,
+    "lib/features/reservations/presentation/widgets/calendar_file_button.dart::showAppDialog>_CalendarFileDialog": 1,
+    "lib/features/reservations/presentation/widgets/message_reserver.dart::showAppSheet>inline": 1,
+    "lib/features/reservations/presentation/widgets/my_reservation_card.dart::showAppDialog>inline": 1,
+    "lib/features/reservations/presentation/widgets/my_reservation_card.dart::showAppSheet>_ViewSheet": 1,
+    "lib/features/reservations/presentation/widgets/my_reservations_body.dart::showAppDateRangePicker>inline": 1,
+    "lib/features/reservations/presentation/widgets/reservation_deletion_dialog.dart::showAppDialog>inline": 1,
+    "lib/features/reservations/presentation/widgets/reservation_detail_actions.dart::showAppSheet>inline": 1,
+    "lib/features/reservations/presentation/widgets/reservation_detail_actions.dart::showAppTimePicker>inline": 2,
+    "lib/features/reservations/presentation/widgets/reservation_detail_actions.dart::showTask>inline": 1,
+    "lib/features/reservations/presentation/widgets/reservation_edit_pickers.dart::showChoiceMenu>inline": 2,
+    "lib/features/reservations/presentation/widgets/reservation_time_picker.dart::showAppTimePicker>inline": 2,
+    "lib/features/reservations/presentation/widgets/series_result_dialog.dart::showAppDialog>inline": 1,
+    "lib/features/reservations/presentation/widgets/space_act_form.dart::showAppTimePicker>inline": 1,
+    "lib/features/reservations/presentation/widgets/space_act_sheet.dart::showAppSheet>_SpaceActSheet": 1,
+    "lib/features/reservations/presentation/widgets/space_rent_out.dart::showTask>inline": 1,
+    "lib/features/reservations/presentation/widgets/space_scan.dart::showAppSheet>_SpaceSheet": 1,
+    "lib/features/reservations/presentation/widgets/week_grid_cell_sheet.dart::showAppSheet>_WeekGridCellSheet": 1
+  },
+  "excluded": {}
+}

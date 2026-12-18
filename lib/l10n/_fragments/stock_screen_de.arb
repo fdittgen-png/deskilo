@@ -17,6 +17,7 @@
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",
   "stockMovementNotFound": "Diese Bewegung gibt es nicht, oder Sie dürfen sie nicht sehen.",
   "stockQuantityWithUnit": "{quantity} {unit}",
+  "stockQuantityPieces": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
   "stockLotTitle": "Charge",
   "stockPlaceLoss": "Verlust",
   "stockPlaceInTransit": "Unterwegs"
