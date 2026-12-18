@@ -23,6 +23,7 @@ import '../domain/session_timetable.dart';
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
 export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
+export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;

@@ -17548,8 +17548,6 @@ const Set<String> uiLabelKeys = {
   'sessionBookingWaitingUnnumbered',
   'sessionBookingYouAreIn',
   'sessionClientChange',
-  'sessionClientFirstName',
-  'sessionClientLastName',
   'sessionClientNameNeeded',
   'sessionClientNew',
   'sessionClientNewNote',

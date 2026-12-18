@@ -905,7 +905,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 <!-- anchor: user.sessions.book-for-client -->
 ### Reservar para un cliente
 
-**Público:** Profesional · Administrador/a · Propietario
+**Público:** Miembro · Administrador/a · Propietario
 
 Un profesional reserva una cita para un cliente desde el teléfono, en sus propias horas libres; el equipo reserva una con cualquier profesional.
 

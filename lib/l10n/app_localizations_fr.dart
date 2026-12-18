@@ -39515,12 +39515,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sessionClientFirstName => 'Prénom';
-
-  @override
-  String get sessionClientLastName => 'Nom';
-
-  @override
   String sessionClientLastWithMe(String date) {
     return 'Dernière séance avec vous : $date';
   }

@@ -39462,12 +39462,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get sessionClientFirstName => 'Vorname';
-
-  @override
-  String get sessionClientLastName => 'Nachname';
-
-  @override
   String sessionClientLastWithMe(String date) {
     return 'Zuletzt bei Ihnen: $date';
   }

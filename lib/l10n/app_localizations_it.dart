@@ -39397,12 +39397,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get sessionClientFirstName => 'Nome';
-
-  @override
-  String get sessionClientLastName => 'Cognome';
-
-  @override
   String sessionClientLastWithMe(String date) {
     return 'Ultima volta con Lei: $date';
   }

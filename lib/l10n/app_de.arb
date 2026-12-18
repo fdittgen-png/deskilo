@@ -22646,8 +22646,6 @@
   },
   "sessionClientChange": "Ändern",
   "sessionClientChosen": "Kunde: {name}",
-  "sessionClientFirstName": "Vorname",
-  "sessionClientLastName": "Nachname",
   "sessionClientLastWithMe": "Zuletzt bei Ihnen: {date}",
   "sessionClientNameNeeded": "Wählen Sie einen Kunden oder geben Sie den Namen eines neuen Kunden ein.",
   "sessionClientNew": "Neuer Kunde",

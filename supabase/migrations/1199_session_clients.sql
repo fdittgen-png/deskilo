@@ -263,7 +263,7 @@ grant execute on function public.appointment_book_for_client_v1(uuid, uuid, uuid
 -- booking window, with every other rule of the core (the places, the same hour, the most places, the payment).
 -- The places taken count the people already checked in: before, a place was free again once its person came in.
 drop function if exists public.session_book_core(uuid, uuid, uuid, boolean);
--- SHARE LINE
+-- restates 1078
 create or replace function public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid,
   p_may_wait boolean, p_at_door boolean default false)
 returns public.session_bookings language plpgsql security definer set search_path = public as $fn$

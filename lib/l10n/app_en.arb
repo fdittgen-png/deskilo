@@ -51094,14 +51094,6 @@
       }
     }
   },
-  "sessionClientFirstName": "First name",
-  "@sessionClientFirstName": {
-    "description": "#3635 #4356 the client picker: a new client's first name"
-  },
-  "sessionClientLastName": "Last name",
-  "@sessionClientLastName": {
-    "description": "#3635 #4356 the client picker: a new client's last name"
-  },
   "sessionClientLastWithMe": "Last with you: {date}",
   "@sessionClientLastWithMe": {
     "description": "#4356 the client picker: when the caller last had this client",

@@ -4796,7 +4796,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 ### Book for a client
 
-**Audience:** Practitioner · Administrator · Owner
+**Audience:** Member · Administrator · Owner
 
 A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
 

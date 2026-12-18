@@ -33,14 +33,6 @@
   "@sessionClientNew": {
     "description": "#3635 #4356 the client picker: add a new client with a name only"
   },
-  "sessionClientFirstName": "First name",
-  "@sessionClientFirstName": {
-    "description": "#3635 #4356 the client picker: a new client's first name"
-  },
-  "sessionClientLastName": "Last name",
-  "@sessionClientLastName": {
-    "description": "#3635 #4356 the client picker: a new client's last name"
-  },
   "sessionClientNewNote": "A new client is kept with a name only: no sign-in, no subscription, no membership.",
   "@sessionClientNewNote": {
     "description": "#3635 #4356 the client picker: what a new client is"

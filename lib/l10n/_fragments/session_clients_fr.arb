@@ -7,8 +7,6 @@
   "sessionClientNone": "Aucun client de ce nom.",
   "sessionClientLastWithMe": "Dernière séance avec vous : {date}",
   "sessionClientNew": "Nouveau client",
-  "sessionClientFirstName": "Prénom",
-  "sessionClientLastName": "Nom",
   "sessionClientNewNote": "Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.",
   "sessionClientNameNeeded": "Choisissez un client ou saisissez le nom d'un nouveau client.",
   "sessionClientChosen": "Client : {name}",

@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
+import 'package:deskilo/features/sessions/data/in_memory_session_clients.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,13 +23,15 @@ void main() {
   // Monday 14 December 2026, 09:00 in Paris; Friday is the 18th
   final now = DateTime.utc(2026, 12, 14, 8);
   final friday15 = demoAt(2026, 12, 18, 15);
-  late DemoSessionClients clients;
+  late InMemorySessionClients clients;
 
   setUp(() {
     final fixture = DemoFixture.build();
     final money = DemoMoney(clock: () => now)..services.add(demoStudioMassage);
     money.standaloneInvoiceCommands.business = fixture.space(DemoSpaceKey.home).workspaces;
-    clients = DemoSessionClients(DemoAppointments(money, DemoSessionBooking(() => now)), () => now);
+    clients = InMemorySessionClients(DemoAppointments(money, DemoSessionBooking(() => now)), returning: [
+      for (final c in demoReturningClients(now)) SessionClient(memberId: c.id, name: c.name, lastWithMe: c.lastWithMe),
+    ]);
   });
 
   Future<ClientAppointmentAnswer> book(String request, ClientChoice client, {DateTime? at}) => clients.bookForClient(

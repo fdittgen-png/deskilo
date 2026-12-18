@@ -62057,18 +62057,6 @@ abstract class AppLocalizations {
   /// **'Client: {name}'**
   String sessionClientChosen(String name);
 
-  /// #3635 #4356 the client picker: a new client's first name
-  ///
-  /// In en, this message translates to:
-  /// **'First name'**
-  String get sessionClientFirstName;
-
-  /// #3635 #4356 the client picker: a new client's last name
-  ///
-  /// In en, this message translates to:
-  /// **'Last name'**
-  String get sessionClientLastName;
-
   /// #4356 the client picker: when the caller last had this client
   ///
   /// In en, this message translates to:

@@ -905,7 +905,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 <!-- anchor: user.sessions.book-for-client -->
 ### Réserver pour un client
 
-**Public:** Praticien·ne · Administrateur·rice · Propriétaire
+**Public:** Membre · Administrateur·rice · Propriétaire
 
 Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans ses propres créneaux libres ; l'équipe en réserve un avec n'importe quel praticien.
 

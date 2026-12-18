@@ -13,6 +13,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/app_durations.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_clients.dart';
@@ -70,7 +71,7 @@ class ClientPickerController extends ChangeNotifier {
 }
 
 /// How long the search waits after the last letter before it asks.
-const Duration _searchPause = Duration(milliseconds: 300);
+const Duration _searchPause = AppDurations.searchDebounce;
 
 class SessionClientPicker extends ConsumerStatefulWidget {
   const SessionClientPicker({required this.workspaceId, required this.controller, super.key});
@@ -207,7 +208,7 @@ class _NewClient extends StatelessWidget {
         AppTextField(
           controller: controller.firstName,
           fieldKey: 'clientFirstName',
-          label: l10n.sessionClientFirstName,
+          label: l10n.personalInfoFirstName,
           autofillHints: const [AutofillHints.givenName],
           textCapitalization: TextCapitalization.words,
         ),
@@ -215,7 +216,7 @@ class _NewClient extends StatelessWidget {
         AppTextField(
           controller: controller.lastName,
           fieldKey: 'clientLastName',
-          label: l10n.sessionClientLastName,
+          label: l10n.billingCustomerLastName,
           autofillHints: const [AutofillHints.familyName],
           textCapitalization: TextCapitalization.words,
         ),

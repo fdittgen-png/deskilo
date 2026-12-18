@@ -4796,7 +4796,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 ### Prenotare per un cliente
 
-**Destinatari:** Professionista · Amministratore · Proprietario
+**Destinatari:** Membro · Amministratore · Proprietario
 
 Un professionista prenota dal telefono un appuntamento per un cliente nei propri orari liberi; il personale ne prenota uno con qualsiasi professionista.
 

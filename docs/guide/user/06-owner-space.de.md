@@ -905,7 +905,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 <!-- anchor: user.sessions.book-for-client -->
 ### Für einen Kunden buchen
 
-**Zielgruppe:** Behandler:in · Administrator:in · Inhaber
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
 Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eigenen freien Zeiten; das Team bucht einen mit jedem Behandler.
 
