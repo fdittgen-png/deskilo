@@ -27,6 +27,17 @@ Iterable<({String number, DateTime at})> _issued(DemoMoney m, String journal) =>
       _ => const [],
     };
 
+/// #4996 -- what a space does once before its series are first shown or drawn from: its quotes and orders are seeded,
+/// numbered from their series, so a series page never previews a number a seed then takes.
+final demoBeforeSeries = Expando<void Function()>('demo series realisation');
+
+void _realize(DemoMoney m) {
+  final f = demoBeforeSeries[m];
+  if (f == null) return;
+  demoBeforeSeries[m] = null;
+  f();
+}
+
 /// [s] counting on from [nextValue] in the period [periodKey] (copyWith keeps
 /// the period).
 NumberSequence _at(NumberSequence s, int nextValue, String periodKey) =>
@@ -96,16 +107,17 @@ class DemoDocumentNumbering implements DocumentNumbering {
   final DemoMoney _m;
 
   @override
-  Future<List<NumberSequence>> fetchNumberSequences(String workspaceId) async =>
-      [
-        for (final j in NumberSequence.journals) _seriesOf(_m, j),
-      ];
+  Future<List<NumberSequence>> fetchNumberSequences(String workspaceId) async {
+    _realize(_m);
+    return [for (final j in NumberSequence.journals) _seriesOf(_m, j)];
+  }
 
   @override
   Future<String> previewDocumentNumber(
     String workspaceId,
     String journal,
   ) async {
+    _realize(_m);
     final s = _seriesOf(_m, journal);
     return s.format(s.nextValue, _m.clock());
   }
