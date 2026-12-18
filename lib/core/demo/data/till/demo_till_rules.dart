@@ -94,7 +94,7 @@ DemoTillRow? demoTillRowFor(String country) {
 }
 
 /// #5230 -- the server's note on a row of the declared case `register_required` (0893): no fiscal adapter exists.
-const demoTillRegisterNote = 'A fiscal register obligation applies in this case and no fiscal adapter exists: '
+const _registerNote = 'A fiscal register obligation applies in this case and no fiscal adapter exists: '
     'nothing is numbered and no tender is taken.';
 
 /// What the server answers for [country]'s readiness under [declaration] (`counter.fiscal_obligation`, the one the
@@ -118,7 +118,7 @@ TillReadiness demoTillReadiness(String country, {required bool ready, String dec
       ready: false,
       operations: [
         for (final op in _supportedOps)
-          TillOperation(operation: op, outcome: 'unavailable', reason: 'unavailable', note: demoTillRegisterNote),
+          TillOperation(operation: op, outcome: 'unavailable', reason: 'unavailable', note: _registerNote),
       ],
     );
   }

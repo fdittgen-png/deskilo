@@ -21,7 +21,7 @@ import 'demo_space_routing_rules.dart';
 import 'demo_space_stock_kit.dart' show DemoStocks;
 
 /// #5230 -- the setting that holds a business's declaration of a fiscal register obligation.
-const demoFiscalObligationKey = 'counter.fiscal_obligation';
+const _fiscalObligationKey = 'counter.fiscal_obligation';
 
 /// #5230 -- each Demo business declares the case its till runs under, no fiscal register obligation, as its own
 /// setting value: the settings editor and the readiness read this one value (the registry default stays the cautious
@@ -31,7 +31,7 @@ final List<SettingVersion> demoTillDeclarationSeed = [
     SettingVersion(
       scope: SettingScope.workspace,
       workspaceId: key.id,
-      key: demoFiscalObligationKey,
+      key: _fiscalObligationKey,
       value: 'none',
       validFrom: 'v1',
     ),
@@ -46,7 +46,10 @@ List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills, DemoStocks stocks) 
     return demoPickSpace<DemoTill>(ref, tills)
       ..goods = (() => ledger)
       // #5230 -- the readiness reads the declaration the business's settings hold, as the server does
-      ..declaration = ((ws) async => '${(await settings.load(ws)).effective[demoFiscalObligationKey] ?? 'register_required'}');
+      ..declaration = ((ws) async {
+        final set = await settings.load(ws);
+        return '${set.effective[_fiscalObligationKey] ?? 'register_required'}';
+      });
   }),
   counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
   // #4367 — the drawer follows the business's settings and the person's rights, as the server does.

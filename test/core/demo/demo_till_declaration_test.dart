@@ -5,7 +5,6 @@
 // readiness says the same; a change to `register_required` is read on the next readiness, every operation unavailable
 // with the server's note, as no fiscal adapter runs in the Demo.
 import 'package:deskilo/core/demo/demo_space_ids.dart';
-import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart' show demoFiscalObligationKey;
 import 'package:deskilo/core/settings/settings.dart' show SettingOrigin;
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
@@ -13,6 +12,8 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_outbox_journeys.dart' show withDemoSession;
+
+const _key = 'counter.fiscal_obligation';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized(); // the registry is read from the app's bundled asset
@@ -22,8 +23,8 @@ void main() {
     final settings = c.read(settingsSourceProvider);
     for (final ws in [demoFirstSpaceId, demoShopSpaceId]) {
       final set = await settings.load(ws);
-      expect(set.effective[demoFiscalObligationKey], 'none', reason: ws);
-      expect(set.originOf(demoFiscalObligationKey), SettingOrigin.workspace, reason: '$ws declares it itself');
+      expect(set.effective[_key], 'none', reason: ws);
+      expect(set.originOf(_key), SettingOrigin.workspace, reason: '$ws declares it itself');
     }
 
     final till = c.read(tillPortProvider);
@@ -34,7 +35,7 @@ void main() {
 
     await c.read(settingsRepositoryProvider).setValue(
       workspaceId: demoFirstSpaceId,
-      key: demoFiscalObligationKey,
+      key: _key,
       value: 'register_required',
     );
     final after = await till.readiness(demoFirstSpaceId);

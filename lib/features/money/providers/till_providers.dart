@@ -141,7 +141,7 @@ final counterSettingsEditorProvider =
 
 /// #5229 -- the counter's settings that apply in one country only, by that country: the German TSE's outage cutoff, the
 /// French journal's fiscal year.
-const counterSettingCountries = {
+const _counterSettingCountries = {
   'counter.tse_outage_cutoff_hours': 'DE',
   'counter.fiscal_year_start_month': 'FR',
 };
@@ -150,7 +150,7 @@ const counterSettingCountries = {
 /// read hides nothing.
 Set<String> counterSettingsNotFor(String? country) => {
   if (country != null && country.isNotEmpty)
-    for (final MapEntry(:key, :value) in counterSettingCountries.entries)
+    for (final MapEntry(:key, :value) in _counterSettingCountries.entries)
       if (value != country.toUpperCase()) key,
 };
 

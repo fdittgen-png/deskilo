@@ -6,7 +6,8 @@
 // same request id. A country that is not ready is a Demo choice: [ready] false answers the server's `unavailable`.
 //
 // #4184 -- the readiness is the server's registry for the case the Demo's owners declared (no fiscal register
-// obligation; #5230: the declaration their settings hold, `counter.fiscal_obligation`): France, Germany and Spain are supported with the specification each row rests on, Italy is
+// obligation; #5230: the declaration their settings hold, `counter.fiscal_obligation`): France, Germany and Spain
+// are supported with the specification each row rests on, Italy is
 // unavailable, and a country the registry does not name has no operation at all. A sale freezes its version-1
 // document, read back through the same versioned reader as the server's.
 //
