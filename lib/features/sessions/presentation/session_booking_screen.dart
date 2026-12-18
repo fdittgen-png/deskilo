@@ -168,7 +168,6 @@ class _SessionsState extends ConsumerState<_Sessions> {
     }
     final days = counts.keys.toList()..sort();
     final selected = counts.containsKey(_day) ? _day : null;
-    String timeOf(BookableSession s) => '${format.time(s.startsAt)}–${format.time(s.endsAt)}';
     SessionBookingAct act(BookableSession s) => SessionBookingAct(
       session: s,
       mine: mine[s.id],
@@ -232,76 +231,90 @@ class _SessionsState extends ConsumerState<_Sessions> {
             cardAction: (_, s) => act(s),
             // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
             rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId])],
-            columns: [
-              RecordColumn(
-                id: 'day',
-                label: l10n.sessionBookingColumnDay,
-                flex: 3,
-                hideable: false,
-                sortKey: (s) => s.startsAt,
-                cell: (_, s) => Text(format.shortDate(s.startsAt), key: ValueKey('session-day-${s.id}')),
-              ),
-              RecordColumn(
-                id: 'time',
-                label: l10n.sessionBookingColumnTime,
-                flex: 2,
-                sample: _widest(sessions.map(timeOf)),
-                cell: (_, s) => Text(timeOf(s), key: ValueKey('session-time-${s.id}'), maxLines: 1, softWrap: false),
-              ),
-              RecordColumn(
-                id: 'class',
-                label: l10n.sessionBookingColumnClass,
-                flex: 3,
-                hideable: false,
-                sortKey: (s) => s.serviceName.toLowerCase(),
-                cell: (_, s) =>
-                    Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis),
-              ),
-              RecordColumn(
-                id: 'room',
-                label: l10n.sessionTimetableRoom,
-                flex: 2,
-                shownFrom: WindowClass.expanded,
-                sortKey: (s) => s.roomName.toLowerCase(),
-                sample: _widest(sessions.map((s) => s.roomName)),
-                cell: (_, s) => Tooltip(
-                  message: s.roomName,
-                  excludeFromSemantics: true,
-                  child: Text(s.roomName, key: ValueKey('session-room-${s.id}'), maxLines: 2, overflow: TextOverflow.ellipsis),
-                ),
-              ),
-              RecordColumn(
-                id: 'teacher',
-                label: l10n.sessionTimetablePractitioner,
-                flex: 2,
-                shownFrom: WindowClass.expanded,
-                sample: _widest([...teachers.values, l10n.sessionBookingTeacherNotNamed]),
-                cell: (context, s) => switch (teachers[s.practitionerId]) {
-                  final String name when name.isNotEmpty => Text(
-                    name,
-                    key: ValueKey('session-teacher-${s.id}'),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  _ => Text(
-                    l10n.sessionBookingTeacherNotNamed,
-                    key: ValueKey('session-teacher-${s.id}'),
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
-                },
-              ),
-              RecordColumn(
-                id: 'places',
-                label: l10n.sessionBookingColumnPlaces,
-                flex: 3,
-                cell: (context, s) => _placesCell(context, s, mine[s.id]),
-              ),
-              RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
-            ],
+            columns: _columns(context, sessions, mine, teachers, act),
           ),
         ),
       ],
     );
+  }
+
+  /// The table's columns (#5233: time, room and teacher measured by their longest value); [act] draws a class's act.
+  List<RecordColumn<BookableSession>> _columns(
+    BuildContext context,
+    List<BookableSession> sessions,
+    Map<String, MySessionBooking> mine,
+    Map<String, String> teachers,
+    Widget Function(BookableSession s) act,
+  ) {
+    final l10n = context.l10n;
+    final format = businessClockFormatOf(context);
+    String timeOf(BookableSession s) => '${format.time(s.startsAt)}–${format.time(s.endsAt)}';
+    return [
+          RecordColumn(
+            id: 'day',
+            label: l10n.sessionBookingColumnDay,
+            flex: 3,
+            hideable: false,
+            sortKey: (s) => s.startsAt,
+            cell: (_, s) => Text(format.shortDate(s.startsAt), key: ValueKey('session-day-${s.id}')),
+          ),
+          RecordColumn(
+            id: 'time',
+            label: l10n.sessionBookingColumnTime,
+            flex: 2,
+            sample: _widest(sessions.map(timeOf)),
+            cell: (_, s) => Text(timeOf(s), key: ValueKey('session-time-${s.id}'), maxLines: 1, softWrap: false),
+          ),
+          RecordColumn(
+            id: 'class',
+            label: l10n.sessionBookingColumnClass,
+            flex: 3,
+            hideable: false,
+            sortKey: (s) => s.serviceName.toLowerCase(),
+            cell: (_, s) =>
+                Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis),
+          ),
+          RecordColumn(
+            id: 'room',
+            label: l10n.sessionTimetableRoom,
+            flex: 2,
+            shownFrom: WindowClass.expanded,
+            sortKey: (s) => s.roomName.toLowerCase(),
+            sample: _widest(sessions.map((s) => s.roomName)),
+            cell: (_, s) => Tooltip(
+              message: s.roomName,
+              excludeFromSemantics: true,
+              child: Text(s.roomName, key: ValueKey('session-room-${s.id}'), maxLines: 2, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+          RecordColumn(
+            id: 'teacher',
+            label: l10n.sessionTimetablePractitioner,
+            flex: 2,
+            shownFrom: WindowClass.expanded,
+            sample: _widest([...teachers.values, l10n.sessionBookingTeacherNotNamed]),
+            cell: (context, s) => switch (teachers[s.practitionerId]) {
+              final String name when name.isNotEmpty => Text(
+                name,
+                key: ValueKey('session-teacher-${s.id}'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              _ => Text(
+                l10n.sessionBookingTeacherNotNamed,
+                key: ValueKey('session-teacher-${s.id}'),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            },
+          ),
+          RecordColumn(
+            id: 'places',
+            label: l10n.sessionBookingColumnPlaces,
+            flex: 3,
+            cell: (context, s) => _placesCell(context, s, mine[s.id]),
+          ),
+          RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
+    ];
   }
 
   /// #5233 -- the longest of [values], the sample its column is measured by; null when there is none.

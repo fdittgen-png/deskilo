@@ -174,10 +174,10 @@ class _AddFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    elevation: 3,
     child: SafeArea(
       top: false,
-      child: Padding(
+      child: Container(
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).dividerColor))),
         padding: AppSpacing.gutterAll,
         child: Center(
           heightFactor: 1,
