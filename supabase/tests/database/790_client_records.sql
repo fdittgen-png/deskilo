@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4182 (1194): a customer's client record. A practitioner reads a customer's operational notes around an appointment
+-- #4182 (1197): a customer's client record. A practitioner reads a customer's operational notes around an appointment
 -- with the customer that someone else booked, or that the customer attended; a booking the practitioner made themself,
 -- and nothing more, opens nothing. Outside the window only an assignment opens the record; a sensitive note is read only
 -- by its author, an assigned practitioner and the administrator. Every read is recorded with its path; a refusal says only
