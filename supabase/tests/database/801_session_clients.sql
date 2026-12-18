@@ -124,7 +124,7 @@ select is(pg_temp.run_as(4, format('select public.book_appointment_once(%L, %L, 
           'Dora asking online for the time Ana took is refused');
 select set_config('t.new', pg_temp.book(2, 905, 501, '10:00', null, '{"first_name": "Zoé", "last_name": "Neuve"}'), false);
 select is(pg_temp.f(current_setting('t.new'), 'client'), 'Zoé NEUVE', 'a new client with a name only is booked');
-select is((select format('%s %s %s %s', m.origin, m.status, m.user_id is null, m.subscription_pct) from public.members m
+select is((select format('%s %s %s %s', m.origin, m.status, (m.user_id is null)::text, m.subscription_pct) from public.members m
             where m.id = (current_setting('t.new')::jsonb ->> 'member_id')::uuid), 'guest active true 0',
           'as an accountless customer record: no sign-in, no subscription share');
 select is(pg_temp.f(pg_temp.book(2, 905, 501, '10:00', null, '{"first_name": "Zoé", "last_name": "Neuve"}'), 'replayed'),

@@ -27,6 +27,9 @@
 --   * A new client is the accountless customer record a guest pass makes (origin guest): a name, no sign-in, no
 --     subscription, no community membership. Two clients of one name stay two records; the screen offers the ones it
 --     finds before a new one is made.
+--   * The booking core counts a person checked in as holding their place (it counted only booked, held and offered
+--     places, so a class with people already in looked emptier than it was, at the door or when booking closes after
+--     the check-in opens).
 --   * Both commands answer again with their first answer for the same request id (session_requests).
 -- Refusals: DKN01 a right is missing or the feature is off; DKO08 own_only (another practitioner's appointment),
 -- client_name (no client and no name), not_allowed (a client who is not an active person of the business), and the
@@ -258,6 +261,7 @@ grant execute on function public.appointment_book_for_client_v1(uuid, uuid, uuid
 -- ── 7. a walk-in ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- The booking core gains [p_at_door] (false for every earlier caller): a person added at the door is booked past the
 -- booking window, with every other rule of the core (the places, the same hour, the most places, the payment).
+-- The places taken count the people already checked in: before, a place was free again once its person came in.
 drop function if exists public.session_book_core(uuid, uuid, uuid, boolean);
 -- SHARE LINE
 create or replace function public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid,
@@ -323,8 +327,9 @@ begin
   if coalesce(v_s.offered_price_minor, 0) > 0 and not public.feature_effective(p_workspace_id, 'sessionPasses') then
     perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb, 'this session is paid for and nothing here pays for it');
   end if;
+  -- a person checked in holds their place: once people come in (from the check-in's opening on), they count
   select count(*)::int into v_live from public.session_bookings b
-   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered');
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered', 'attended');
   if v_live >= v_s.capacity then
     if not p_may_wait or not (v_rules ->> 'waiting_list')::boolean then
       perform public.refuse('DKO08', '{"reason": "full"}'::jsonb, 'this session is full');
