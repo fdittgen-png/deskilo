@@ -39856,6 +39856,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Warn only';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'No fiscal register obligation';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Fiscal register required';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
 
   @override
@@ -39871,6 +39879,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingEdit => 'Change';
+
+  @override
+  String settingEditOf(String setting) {
+    return 'Change $setting';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40554,6 +40567,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHistoryEmpty => 'No stored version: the default applies.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'History of $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Promised on F-Droid';
@@ -50192,6 +50210,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDeclarationRegister => 'a fiscal register is required';
 
   @override
+  String tillDeclarationUnknown(String value) {
+    return 'a declaration this app does not know ($value): nothing is claimed for it';
+  }
+
+  @override
   String get tillDepositLine => 'deposit';
 
   @override
@@ -51644,6 +51667,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The registry allows it, but nothing in the app carries it yet.';
 
   @override
+  String get tillReadinessBlocked =>
+      'Not ready: the till does not sell until the checks below are met.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'Country $country, declared case: $declaration';
   }
@@ -51657,6 +51684,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Legal basis and proof';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
@@ -51668,7 +51698,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillReadinessOpen => 'Counter readiness and settings';
 
   @override
+  String get tillReadinessSells => 'Ready: the till may sell.';
+
+  @override
   String get tillReadinessSettings => 'Counter settings';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'These settings apply to the whole business: every till and every site.';
 
   @override
   String tillReadinessSpecification(

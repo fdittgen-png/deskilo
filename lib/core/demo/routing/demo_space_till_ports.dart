@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../settings/settings.dart' show SettingScope, SettingVersion;
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
@@ -19,12 +20,36 @@ import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
 import 'demo_space_stock_kit.dart' show DemoStocks;
 
+/// #5230 -- the setting that holds a business's declaration of a fiscal register obligation.
+const _fiscalObligationKey = 'counter.fiscal_obligation';
+
+/// #5230 -- each Demo business declares the case its till runs under, no fiscal register obligation, as its own
+/// setting value: the settings editor and the readiness read this one value (the registry default stays the cautious
+/// one, `register_required`).
+final List<SettingVersion> demoTillDeclarationSeed = [
+  for (final key in DemoSpaceKey.values)
+    SettingVersion(
+      scope: SettingScope.workspace,
+      workspaceId: key.id,
+      key: _fiscalObligationKey,
+      value: 'none',
+      validFrom: 'v1',
+    ),
+];
+
 /// The till ports of the space being looked at.
 List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills, DemoStocks stocks) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
     final ledger = stocks.of(ref).ledger;
-    return demoPickSpace<DemoTill>(ref, tills)..goods = (() => ledger);
+    final settings = ref.read(settingsSourceProvider);
+    return demoPickSpace<DemoTill>(ref, tills)
+      ..goods = (() => ledger)
+      // #5230 -- the readiness reads the declaration the business's settings hold, as the server does
+      ..declaration = ((ws) async {
+        final set = await settings.load(ws);
+        return '${set.effective[_fiscalObligationKey] ?? 'register_required'}';
+      });
   }),
   counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
   // #4367 — the drawer follows the business's settings and the person's rights, as the server does.

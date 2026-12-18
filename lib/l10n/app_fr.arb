@@ -22935,6 +22935,8 @@
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
+  "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
+  "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
   "settingChoiceStockRepeatedScanAddOne": "Ajouter un de plus",
   "settingChoiceStockRepeatedScanAskQuantity": "Demander la quantité",
   "settingCouldNotSave": "Le réglage n'a pas pu être enregistré",
@@ -22957,6 +22959,7 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditOf": "Modifier {setting}",
   "settingEditWithheld": "Modifié par qui détient le droit : {right}",
   "@settingEditWithheld": {
     "description": "#4655 settings: a setting the person may not change says which right changes it.",
@@ -23370,6 +23373,7 @@
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
   },
+  "settingHistoryOf": "Historique de {setting}",
   "settingLabelAppsPromisesAndroidFdroid": "Promise sur F-Droid",
   "settingLabelAppsPromisesAndroidPlay": "Promise sur Google Play",
   "settingLabelAppsPromisesIos": "Promise sur l'App Store",
@@ -28678,6 +28682,7 @@
   "tillDayToday": "Journée à clôturer : {date}",
   "tillDeclarationNone": "aucune obligation de caisse fiscale",
   "tillDeclarationRegister": "une caisse fiscale est obligatoire",
+  "tillDeclarationUnknown": "une déclaration que l'application ne connaît pas ({value}) : rien n'est affirmé pour elle",
   "tillDepositLine": "consigne",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -29516,16 +29521,20 @@
   "tillQuantityRefused": "Saisissez une quantité supérieure à zéro, avec au plus six décimales.",
   "tillQuantityTitle": "Quantité vendue",
   "tillReadinessAdapterMissing": "Le registre l'autorise, mais rien dans l'application ne le prend encore en charge.",
+  "tillReadinessBlocked": "Pas prête : la caisse ne vend pas tant que les contrôles ci-dessous ne sont pas remplis.",
   "tillReadinessCase": "Pays {country}, cas déclaré : {declaration}",
   "tillReadinessConfirmed": "Confirmé par un professionnel de la fiscalité.",
   "tillReadinessEvidence": "Preuve : {evidence}",
+  "tillReadinessEvidenceTitle": "Base légale et preuve",
   "tillReadinessNotCertified": "Conditions techniques d'un journal de caisse inaltérable (France) : les enregistrements sont chaînés, signés et clôturés par période. Non certifié : aucun certificat (NF 525 ou équivalent) n'existe pour ce logiciel.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Une vente demande une connexion : la caisse ne vend pas hors ligne, et une vente dont la réponse s'est perdue attend d'être confirmée.",
   "tillReadinessOpen": "Disponibilité et réglages de la caisse",
+  "tillReadinessSells": "Prête : la caisse peut vendre.",
   "tillReadinessSettings": "Réglages de la caisse",
+  "tillReadinessSettingsScope": "Ces réglages valent pour toute l'entreprise : chaque caisse et chaque site.",
   "tillReadinessSpecification": "Repose sur : {specification} ({version}), en vigueur depuis le {date}",
   "tillReadinessSupported": "Pris en charge",
   "tillReadinessTitle": "Disponibilité de la caisse",

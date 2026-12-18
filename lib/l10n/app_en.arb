@@ -52108,6 +52108,14 @@
   "@settingChoiceCounterCommissioningModeWarn": {
     "description": "#4932 till commissioning"
   },
+  "settingChoiceCounterFiscalObligationNone": "No fiscal register obligation",
+  "@settingChoiceCounterFiscalObligationNone": {
+    "description": "#5230 the counter.fiscal_obligation choice none"
+  },
+  "settingChoiceCounterFiscalObligationRegister": "Fiscal register required",
+  "@settingChoiceCounterFiscalObligationRegister": {
+    "description": "#5230 the counter.fiscal_obligation choice register_required"
+  },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
     "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
@@ -52135,6 +52143,15 @@
   "settingEdit": "Change",
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
+  },
+  "settingEditOf": "Change {setting}",
+  "@settingEditOf": {
+    "description": "#5229 settings: the accessible name of a setting's Change button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingEditWithheld": "Changed by whoever holds the right: {right}",
   "@settingEditWithheld": {
@@ -52848,6 +52865,15 @@
   "settingHistoryEmpty": "No stored version: the default applies.",
   "@settingHistoryEmpty": {
     "description": "#2484 settings: History empty."
+  },
+  "settingHistoryOf": "History of {setting}",
+  "@settingHistoryOf": {
+    "description": "#5229 settings: the accessible name of a setting's History button",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
   },
   "settingLabelAppsPromisesAndroidFdroid": "Promised on F-Droid",
   "@settingLabelAppsPromisesAndroidFdroid": {
@@ -65348,6 +65374,15 @@
   "@tillDeclarationRegister": {
     "description": "#4184 the counter readiness"
   },
+  "tillDeclarationUnknown": "a declaration this app does not know ({value}): nothing is claimed for it",
+  "@tillDeclarationUnknown": {
+    "description": "#5230 the counter readiness: a declaration value this app does not read, shown as stored",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "tillDepositLine": "deposit",
   "@tillDepositLine": {
     "description": "#4366 the till"
@@ -67249,6 +67284,10 @@
   "@tillReadinessAdapterMissing": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessBlocked": "Not ready: the till does not sell until the checks below are met.",
+  "@tillReadinessBlocked": {
+    "description": "#5229 the counter readiness: the summary when the till may not sell"
+  },
   "tillReadinessCase": "Country {country}, declared case: {declaration}",
   "@tillReadinessCase": {
     "description": "#4184 the counter readiness",
@@ -67274,6 +67313,10 @@
       }
     }
   },
+  "tillReadinessEvidenceTitle": "Legal basis and proof",
+  "@tillReadinessEvidenceTitle": {
+    "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
+  },
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
@@ -67286,9 +67329,17 @@
   "@tillReadinessOpen": {
     "description": "#4184 the counter readiness"
   },
+  "tillReadinessSells": "Ready: the till may sell.",
+  "@tillReadinessSells": {
+    "description": "#5229 the counter readiness: the summary when the till may sell"
+  },
   "tillReadinessSettings": "Counter settings",
   "@tillReadinessSettings": {
     "description": "#4184 the counter readiness"
+  },
+  "tillReadinessSettingsScope": "These settings apply to the whole business: every till and every site.",
+  "@tillReadinessSettingsScope": {
+    "description": "#5229 the counter readiness: the scope of the counter settings"
   },
   "tillReadinessSpecification": "Rests on: {specification} ({version}), in force since {date}",
   "@tillReadinessSpecification": {

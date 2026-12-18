@@ -24,5 +24,12 @@
   "tillReceiptIssuedUnder": "Emesso secondo: {specification} ({version})",
   "tillReceiptDisagrees": "Gli importi di questo scontrino non concordano tra loro. Viene mostrato così come è stato fissato; ne informi la Sua amministrazione.",
   "tillReceiptUnreadable": "Questo scontrino è stato scritto da una versione più recente di DesKilo: aggiorni l'app per leggerlo.",
-  "tillReceiptAgeChecked": "Età {age}+ verificata"
+  "tillReceiptAgeChecked": "Età {age}+ verificata",
+  "tillDeclarationUnknown": "una dichiarazione che questa app non conosce ({value}): non si afferma nulla per essa",
+  "tillReadinessSells": "Pronta: la cassa può vendere.",
+  "tillReadinessBlocked": "Non pronta: la cassa non vende finché i controlli qui sotto non sono soddisfatti.",
+  "tillReadinessEvidenceTitle": "Base giuridica e prova",
+  "tillReadinessSettingsScope": "Queste impostazioni valgono per tutta l'attività: ogni cassa e ogni sede.",
+  "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
+  "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio"
 }

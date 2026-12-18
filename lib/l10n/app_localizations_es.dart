@@ -40146,6 +40146,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingChoiceCounterCommissioningModeWarn => 'Solo avisar';
 
   @override
+  String get settingChoiceCounterFiscalObligationNone =>
+      'Ninguna obligación de caja fiscal';
+
+  @override
+  String get settingChoiceCounterFiscalObligationRegister =>
+      'Caja fiscal obligatoria';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Añadir uno más';
 
   @override
@@ -40162,6 +40170,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingEdit => 'Cambiar';
+
+  @override
+  String settingEditOf(String setting) {
+    return 'Cambiar $setting';
+  }
 
   @override
   String settingEditWithheld(String right) {
@@ -40846,6 +40859,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHistoryEmpty =>
       'Ninguna versión guardada: se aplica el valor por defecto.';
+
+  @override
+  String settingHistoryOf(String setting) {
+    return 'Historial de $setting';
+  }
 
   @override
   String get settingLabelAppsPromisesAndroidFdroid => 'Prometida en F-Droid';
@@ -50596,6 +50614,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDeclarationRegister => 'se exige una caja fiscal';
 
   @override
+  String tillDeclarationUnknown(String value) {
+    return 'una declaración que esta aplicación no conoce ($value): no se afirma nada para ella';
+  }
+
+  @override
   String get tillDepositLine => 'depósito';
 
   @override
@@ -52061,6 +52084,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El registro la permite, pero nada en la aplicación la lleva todavía.';
 
   @override
+  String get tillReadinessBlocked =>
+      'No lista: la caja no vende hasta que se cumplan las comprobaciones de abajo.';
+
+  @override
   String tillReadinessCase(String country, String declaration) {
     return 'País $country, caso declarado: $declaration';
   }
@@ -52074,6 +52101,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillReadinessEvidenceTitle => 'Base legal y prueba';
+
+  @override
   String get tillReadinessNotCertified =>
       'Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.';
 
@@ -52085,7 +52115,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillReadinessOpen => 'Disponibilidad y ajustes de la caja';
 
   @override
+  String get tillReadinessSells => 'Lista: la caja puede vender.';
+
+  @override
   String get tillReadinessSettings => 'Ajustes de la caja';
+
+  @override
+  String get tillReadinessSettingsScope =>
+      'Estos ajustes valen para todo el negocio: cada caja y cada sede.';
 
   @override
   String tillReadinessSpecification(

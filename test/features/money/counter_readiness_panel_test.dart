@@ -3,7 +3,9 @@
 // #4184 (CS1) -- the counter's readiness as the owner reads it shows the supported path and the unsupported one
 // honestly: a supported operation names its specification, version and proof; an unavailable one says why, the
 // registry's own note included; no row claims a confirmation that was not given; a country the registry does not
-// name says that nothing is supported; the offline limit is always stated. At 390 and 1440.
+// name says that nothing is supported; the offline limit is always stated. #5229: the specification, proof and
+// confirmation sit in one collapsed section under the summary. #5230: a declaration this app does not know is said so.
+// At 360, 390, 1366 and 1636, and at 390 with enlarged text.
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/counter_readiness_panel.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -34,15 +36,23 @@ const _export = TillOperation(
   note: 'A certified register is needed for this case.',
 );
 
-Future<void> _pump(WidgetTester tester, TillReadiness readiness, Size size) => pumpApp(
+Future<void> _pump(WidgetTester tester, TillReadiness readiness, Size size, {double? textScale}) => pumpApp(
       tester,
       Scaffold(body: SingleChildScrollView(child: CounterReadinessPanel(readiness: readiness))),
       size: size,
+      textScale: textScale,
       overrides: standardTestOverrides(),
     );
 
+/// #5229 -- opens the collapsed legal basis and proof.
+Future<void> _openEvidence(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('counter-readiness-evidence')));
+  await tester.tap(find.text(_en.tillReadinessEvidenceTitle));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+  for (final size in const [Size(360, 740), Size(390, 844), Size(1366, 768), Size(1636, 1000)]) {
     group('at ${size.width.toInt()}', () {
       testWidgets('a supported operation names its specification and proof; an unavailable one says why', (tester) async {
         await _pump(
@@ -52,6 +62,10 @@ void main() {
         );
 
         expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationNone)), findsOneWidget);
+        // #5229 the summary first; the proof collapsed until asked for
+        expect(find.byKey(const ValueKey('counter-readiness-summary-ready')), findsOneWidget);
+        expect(find.textContaining('pgTAP'), findsNothing);
+        await _openEvidence(tester);
         // supported, with what it rests on
         expect(find.byKey(const ValueKey('counter-readiness-issue_receipt-supported')), findsOneWidget);
         expect(find.textContaining('CGI art. 286 I 3° bis'), findsOneWidget);
@@ -105,8 +119,22 @@ void main() {
 
         expect(find.text(_en.tillReadinessCase('PT', _en.tillDeclarationRegister)), findsOneWidget);
         expect(find.text(_en.tillReadinessUnknownCountry('PT')), findsOneWidget);
+        expect(find.byKey(const ValueKey('counter-readiness-summary-blocked')), findsOneWidget);
+        expect(find.byKey(const ValueKey('counter-readiness-evidence')), findsNothing);
         expect(find.text(_en.tillReadinessSupported), findsNothing);
         expect(find.byKey(const ValueKey('counter-readiness-offline')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('#5230 a declaration this app does not know is shown as stored, never as a known case', (tester) async {
+        await _pump(
+          tester,
+          const TillReadiness(country: 'FR', fiscalObligation: 'register_optional', ready: false, operations: []),
+          size,
+        );
+        expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationUnknown('register_optional'))), findsOneWidget);
+        expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationRegister)), findsNothing);
+        expect(find.text(_en.tillReadinessCase('FR', _en.tillDeclarationNone)), findsNothing);
         expect(tester.takeException(), isNull);
       });
 
@@ -125,10 +153,24 @@ void main() {
           size,
         );
 
+        await _openEvidence(tester);
         expect(find.text(_en.tillReadinessConfirmed), findsOneWidget);
         expect(find.text(_en.tillReadinessUnconfirmed), findsNothing);
         expect(tester.takeException(), isNull);
       });
     });
   }
+
+  testWidgets('#5229 at 390 with enlarged text the summary, the operations and the proof lay out', (tester) async {
+    await _pump(
+      tester,
+      const TillReadiness(country: 'FR', fiscalObligation: 'none', ready: true, operations: [_issue, _sign, _export]),
+      const Size(390, 844),
+      textScale: 2,
+    );
+    expect(find.byKey(const ValueKey('counter-readiness-summary-ready')), findsOneWidget);
+    await _openEvidence(tester);
+    expect(find.text(_en.tillReadinessEvidence('pgTAP 520')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

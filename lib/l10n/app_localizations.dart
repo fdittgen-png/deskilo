@@ -63183,6 +63183,18 @@ abstract class AppLocalizations {
   /// **'Warn only'**
   String get settingChoiceCounterCommissioningModeWarn;
 
+  /// #5230 the counter.fiscal_obligation choice none
+  ///
+  /// In en, this message translates to:
+  /// **'No fiscal register obligation'**
+  String get settingChoiceCounterFiscalObligationNone;
+
+  /// #5230 the counter.fiscal_obligation choice register_required
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal register required'**
+  String get settingChoiceCounterFiscalObligationRegister;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -63212,6 +63224,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get settingEdit;
+
+  /// #5229 settings: the accessible name of a setting's Change button
+  ///
+  /// In en, this message translates to:
+  /// **'Change {setting}'**
+  String settingEditOf(String setting);
 
   /// #4655 settings: a setting the person may not change says which right changes it.
   ///
@@ -64262,6 +64280,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No stored version: the default applies.'**
   String get settingHistoryEmpty;
+
+  /// #5229 settings: the accessible name of a setting's History button
+  ///
+  /// In en, this message translates to:
+  /// **'History of {setting}'**
+  String settingHistoryOf(String setting);
 
   /// #3732 Platform setting apps.promises_android_fdroid: its name in the settings editor
   ///
@@ -80022,6 +80046,12 @@ abstract class AppLocalizations {
   /// **'a fiscal register is required'**
   String get tillDeclarationRegister;
 
+  /// #5230 the counter readiness: a declaration value this app does not read, shown as stored
+  ///
+  /// In en, this message translates to:
+  /// **'a declaration this app does not know ({value}): nothing is claimed for it'**
+  String tillDeclarationUnknown(String value);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -82331,6 +82361,12 @@ abstract class AppLocalizations {
   /// **'The registry allows it, but nothing in the app carries it yet.'**
   String get tillReadinessAdapterMissing;
 
+  /// #5229 the counter readiness: the summary when the till may not sell
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready: the till does not sell until the checks below are met.'**
+  String get tillReadinessBlocked;
+
   /// #4184 the counter readiness
   ///
   /// In en, this message translates to:
@@ -82348,6 +82384,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proof: {evidence}'**
   String tillReadinessEvidence(String evidence);
+
+  /// #5229 the counter readiness: the collapsed section with each operation's legal basis and test proof
+  ///
+  /// In en, this message translates to:
+  /// **'Legal basis and proof'**
+  String get tillReadinessEvidenceTitle;
 
   /// #4371 the French till journal
   ///
@@ -82367,11 +82409,23 @@ abstract class AppLocalizations {
   /// **'Counter readiness and settings'**
   String get tillReadinessOpen;
 
+  /// #5229 the counter readiness: the summary when the till may sell
+  ///
+  /// In en, this message translates to:
+  /// **'Ready: the till may sell.'**
+  String get tillReadinessSells;
+
   /// #4184 the counter readiness
   ///
   /// In en, this message translates to:
   /// **'Counter settings'**
   String get tillReadinessSettings;
+
+  /// #5229 the counter readiness: the scope of the counter settings
+  ///
+  /// In en, this message translates to:
+  /// **'These settings apply to the whole business: every till and every site.'**
+  String get tillReadinessSettingsScope;
 
   /// #4184 the counter readiness
   ///
