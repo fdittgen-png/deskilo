@@ -29192,6 +29192,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalMember => 'Soci';
 
   @override
+  String get numberSequenceJournalPurchaseOrder => 'Ordini di acquisto';
+
+  @override
   String get numberSequenceJournalQuote => 'Preventivi';
 
   @override
