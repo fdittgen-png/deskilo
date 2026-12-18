@@ -463,6 +463,65 @@ constraint class_teacher_opt_ins.class_teacher_opt_ins_workspace_id_member_id_fk
 constraint class_teacher_opt_ins.class_teacher_opt_ins_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
 constraint class_teacher_opt_ins.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint class_teacher_opt_ins.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_record_assignments.client_record_assignments_end CHECK (((ended_at IS NULL) = (ended_by_member_id IS NULL)))
+constraint client_record_assignments.client_record_assignments_pkey PRIMARY KEY (id)
+constraint client_record_assignments.client_record_assignments_workspace_id_assignee_member_id_fkey FOREIGN KEY (workspace_id, assignee_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_record_assignments.client_record_assignments_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_record_assignments.client_record_assignments_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_record_assignments.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_record_assignments.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_record_consents.client_record_consents_decision_check CHECK ((decision = ANY (ARRAY['given'::text, 'refused'::text, 'withdrawn'::text])))
+constraint client_record_consents.client_record_consents_document_version_check CHECK (((char_length(btrim(document_version)) >= 1) AND (char_length(btrim(document_version)) <= 100)))
+constraint client_record_consents.client_record_consents_evidence CHECK (((source = 'staff'::text) = (evidence IS NOT NULL)))
+constraint client_record_consents.client_record_consents_evidence_check CHECK (((evidence IS NULL) OR ((char_length(btrim(evidence)) >= 1) AND (char_length(btrim(evidence)) <= 500))))
+constraint client_record_consents.client_record_consents_pkey PRIMARY KEY (id)
+constraint client_record_consents.client_record_consents_purpose_check CHECK (((char_length(btrim(purpose)) >= 1) AND (char_length(btrim(purpose)) <= 200)))
+constraint client_record_consents.client_record_consents_source_check CHECK ((source = ANY (ARRAY['staff'::text, 'subject'::text])))
+constraint client_record_consents.client_record_consents_version_check CHECK ((version >= 1))
+constraint client_record_consents.client_record_consents_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_record_consents.client_record_consents_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_record_consents.client_record_consents_workspace_id_member_id_purpose_versi_key UNIQUE (workspace_id, member_id, purpose, version)
+constraint client_record_consents.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_record_consents.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_record_holds.client_record_holds_pkey PRIMARY KEY (id)
+constraint client_record_holds.client_record_holds_reason_check CHECK (((char_length(btrim(reason)) >= 1) AND (char_length(btrim(reason)) <= 500)))
+constraint client_record_holds.client_record_holds_release CHECK ((((released_at IS NULL) = (released_by_member_id IS NULL)) AND ((released_at IS NULL) = (release_reason IS NULL))))
+constraint client_record_holds.client_record_holds_release_reason_check CHECK (((release_reason IS NULL) OR ((char_length(btrim(release_reason)) >= 1) AND (char_length(btrim(release_reason)) <= 500))))
+constraint client_record_holds.client_record_holds_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_record_holds.client_record_holds_workspace_id_record_id_fkey FOREIGN KEY (workspace_id, record_id) REFERENCES client_records(workspace_id, id) ON DELETE CASCADE
+constraint client_record_holds.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_record_holds.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_record_note_revisions.client_record_note_revisions_body_check CHECK (((char_length(btrim(body)) >= 1) AND (char_length(btrim(body)) <= 20000)))
+constraint client_record_note_revisions.client_record_note_revisions_category_check CHECK ((category = ANY (ARRAY['operational'::text, 'sensitive'::text])))
+constraint client_record_note_revisions.client_record_note_revisions_corrects CHECK ((((revision = 1) = (corrects_revision IS NULL)) AND ((corrects_revision IS NULL) OR (corrects_revision = (revision - 1)))))
+constraint client_record_note_revisions.client_record_note_revisions_note_id_revision_key UNIQUE (note_id, revision)
+constraint client_record_note_revisions.client_record_note_revisions_pkey PRIMARY KEY (id)
+constraint client_record_note_revisions.client_record_note_revisions_revision_check CHECK ((revision >= 1))
+constraint client_record_note_revisions.client_record_note_revisions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_record_note_revisions.client_record_note_revisions_workspace_id_record_id_fkey FOREIGN KEY (workspace_id, record_id) REFERENCES client_records(workspace_id, id) ON DELETE CASCADE
+constraint client_record_note_revisions.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_record_note_revisions.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_record_reads.client_record_reads_pkey PRIMARY KEY (id)
+constraint client_record_reads.client_record_reads_reach_check CHECK ((reach = ANY (ARRAY['administrator'::text, 'author'::text, 'assignment'::text, 'appointment_upcoming'::text, 'appointment_window'::text, 'consent_staff'::text, 'subject'::text])))
+constraint client_record_reads.client_record_reads_read_kind_check CHECK ((read_kind = ANY (ARRAY['record'::text, 'records'::text, 'consents'::text])))
+constraint client_record_reads.client_record_reads_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_record_reads.client_record_reads_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_record_reads.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_record_reads.system_company_present CHECK ((company_id IS NOT NULL))
+constraint client_records.client_records_category_check CHECK ((category = ANY (ARRAY['operational'::text, 'sensitive'::text])))
+constraint client_records.client_records_pkey PRIMARY KEY (id)
+constraint client_records.client_records_policy_version CHECK (((retention_policy_id IS NULL) = (retention_policy_version IS NULL)))
+constraint client_records.client_records_purpose_check CHECK (((char_length(btrim(purpose)) >= 1) AND (char_length(btrim(purpose)) <= 200)))
+constraint client_records.client_records_retention_policy_id_fkey FOREIGN KEY (retention_policy_id) REFERENCES retention_policies(id)
+constraint client_records.client_records_revision_check CHECK ((revision >= 1))
+constraint client_records.client_records_sensitive_policy CHECK (((category = 'operational'::text) OR (retention_policy_id IS NOT NULL)))
+constraint client_records.client_records_state_check CHECK ((state = ANY (ARRAY['active'::text, 'archived'::text])))
+constraint client_records.client_records_workspace_id_author_member_id_fkey FOREIGN KEY (workspace_id, author_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_records.client_records_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint client_records.client_records_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint client_records.client_records_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint client_records.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint client_records.system_company_present CHECK ((company_id IS NOT NULL))
 constraint closure_days.closure_days_pkey PRIMARY KEY (id)
 constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, day)
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -2637,9 +2696,13 @@ constraint retention_holds.retention_holds_workspace_id_fkey FOREIGN KEY (worksp
 constraint retention_holds.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint retention_holds.system_company_present CHECK ((company_id IS NOT NULL))
 constraint retention_policies.retention_policies_basis_check CHECK (((char_length(btrim(basis)) >= 1) AND (char_length(btrim(basis)) <= 500)))
+constraint retention_policies.retention_policies_category_check CHECK ((category = ANY (ARRAY['operational'::text, 'sensitive'::text])))
+constraint retention_policies.retention_policies_clock_start_check CHECK ((clock_start = ANY (ARRAY['last_contact'::text, 'record_date'::text])))
+constraint retention_policies.retention_policies_end_action_check CHECK ((end_action = ANY (ARRAY['anonymise'::text, 'erase'::text, 'archive'::text])))
 constraint retention_policies.retention_policies_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
 constraint retention_policies.retention_policies_period_months_check CHECK (((period_months >= 1) AND (period_months <= 1200)))
 constraint retention_policies.retention_policies_pkey PRIMARY KEY (id)
+constraint retention_policies.retention_policies_version_check CHECK ((version >= 1))
 constraint retention_policies.retention_policies_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint retention_policies.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint retention_policies.system_company_present CHECK ((company_id IS NOT NULL))
@@ -4348,6 +4411,24 @@ routine public.clear_payment_provider(p_workspace_id uuid, p_provider text) -> v
 routine public.clear_readiness_acknowledgement(p_workspace_id uuid, p_section text) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:d3e2b466bbba
 routine public.clear_sample_data(p_workspace_id uuid, p_batch_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2cefebff1c3c
 routine public.clear_setup_step_acknowledgement(p_workspace_id uuid, p_step text) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:edfd887b014b
+routine public.client_consent_given(p_workspace_id uuid, p_member_id uuid, p_purpose text, p_document_version text) -> boolean | function | definer | stable | exec:service_role | body:7e5a447fc2d3
+routine public.client_consent_record_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_document_version text, p_decision text, p_expected_version integer, p_evidence text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:121d3786829e
+routine public.client_consents_of_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4cdf13bb400
+routine public.client_record_access(p_workspace_id uuid, p_member_id uuid, p_category text, p_author_member_id uuid) -> text | function | definer | stable | exec:service_role | body:c5b46450fb55
+routine public.client_record_assign_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_assignee_member_id uuid, p_ended boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d8fd485639e3
+routine public.client_record_closed() -> void | function | invoker | immutable | exec:service_role | body:7970c2a7dbb5
+routine public.client_record_create_v1(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_purpose text, p_category text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4bd762f88ac1
+routine public.client_record_customer(p_workspace_id uuid, p_member_id uuid) -> TABLE(id uuid, workspace_id uuid) | function | definer | stable | exec:service_role | body:22e8879992df
+routine public.client_record_held(p_workspace_id uuid, p_record_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7d0587b7acd3
+routine public.client_record_hold_place_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:483664e5a79e
+routine public.client_record_hold_release_v1(p_workspace_id uuid, p_request_id uuid, p_hold_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b6a9435e1892
+routine public.client_record_note_write_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_note_id uuid, p_expected_revision integer, p_category text, p_body text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ee2beb35ad20
+routine public.client_record_policy(p_workspace_id uuid, p_policy_id uuid, p_category text) -> retention_policies | function | definer | stable | exec:service_role | body:b76cec427e9c
+routine public.client_record_read_v1(p_workspace_id uuid, p_record_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f0466a5f0306
+routine public.client_record_reader(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:e5a2791eca79
+routine public.client_record_rules() -> trigger | function | invoker | volatile | exec:service_role | body:710570b47829
+routine public.client_record_update_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_expected_revision integer, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b675fac6d332
+routine public.client_records_of_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:56a109abca02
 routine public.close_book_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bff981765f59
 routine public.close_space_inquiry(p_inquiry uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:847119f0bdef
 routine public.command_actor(p_workspace_id uuid, p_permission text, p_feature text, p_refusal text, p_off_refusal text, p_off_code text) -> uuid | function | definer | stable | exec:service_role | body:03fd060d6b3c
@@ -5683,9 +5764,11 @@ routine public.retention_hold_writer(p_workspace_id uuid) -> void | function | d
 routine public.retention_holds(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6e366e7db3a
 routine public.retention_holds_json(p_hold retention_holds) -> jsonb | function | invoker | stable | exec:service_role | body:41abf05df9aa
 routine public.retention_member_records(p_workspace_id uuid, p_member_id uuid, p_store text) -> jsonb | function | definer | stable | exec:service_role | body:d4d8735ab24a
+routine public.retention_policies_version() -> trigger | function | invoker | volatile | exec:service_role | body:3b9470e4670f
 routine public.retention_policy_active(p_workspace_id uuid, p_policy_id uuid) -> void | function | invoker | stable | exec:service_role | body:478f821b92a9
 routine public.retention_policy_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e3577ba8e104
 routine public.retention_policy_save_v1(p_workspace_id uuid, p_request_id uuid, p_policy jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fca25ac0f2a8
+routine public.retention_policy_terms_v1(p_workspace_id uuid, p_request_id uuid, p_policy_id uuid, p_expected_version integer, p_terms jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a96e24a768c4
 routine public.retention_refuse_unless_eligible(p_what text, p_assessment jsonb) -> void | function | definer | stable | exec:service_role | body:c32504357756
 routine public.retention_rule(p_workspace_id uuid, p_class text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:74a6c55c8f47
 routine public.retention_rule_for(p_workspace_id uuid, p_class text) -> jsonb | function | definer | stable | exec:service_role | body:205606e2d87f
@@ -5717,7 +5800,7 @@ routine public.rights_due_on(p_received timestamp with time zone, p_timezone tex
 routine public.rights_outcome_valid(p_outcome jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:6f796d1ba736
 routine public.rights_requests_guard() -> trigger | function | invoker | volatile | exec:service_role | body:dbf713b357cb
 routine public.role_holds(ws uuid, p_role text, perm text) -> boolean | function | definer | stable | exec:service_role | body:f5ded1680290
-routine public.role_permission_catalog() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:3eba74f4cecf
+routine public.role_permission_catalog() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:b4e6f8391372
 routine public.rollback_deployment(p_deployment_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:c05549d60433
 routine public.room_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:586b028bb1cc
 routine public.room_audience_has(p_rental uuid, p_member uuid) -> boolean | function | definer | stable | exec:service_role | body:e7423e536921
@@ -6018,14 +6101,14 @@ routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | fu
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:caa600cbc954
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:c4edd58c51c3
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:53fb41e6c43a
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
 routine public.setup_numbering_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:50f23ff71d5a
 routine public.setup_sources_valid(p jsonb, p_allowed text[]) -> boolean | function | invoker | immutable | exec:service_role | body:a8346da5166e
 routine public.setup_step_acknowledge(p_workspace_id uuid, p_step text) -> readiness_acknowledgements | function | definer | volatile | exec:service_role | body:54d48a072d2e
-routine public.setup_step_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:dcc7c818d449
+routine public.setup_step_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:57b82c592027
 routine public.setup_step_drafts_step_known() -> trigger | function | invoker | volatile | exec:service_role | body:37c49c4ff5dc
 routine public.setup_step_holds_secret(p_step text) -> boolean | function | invoker | immutable | exec:service_role | body:a73e8cca762c
 routine public.setup_step_markable(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:service_role | body:5667dc2ba638
@@ -6564,6 +6647,18 @@ trigger class_guest_keys.zz_system_columns_stamp CREATE TRIGGER zz_system_column
 trigger class_listings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_listings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger class_public_workspaces.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_public_workspaces FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger class_teacher_opt_ins.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_teacher_opt_ins FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_record_assignments.client_record_assignments_rules CREATE TRIGGER client_record_assignments_rules BEFORE DELETE OR UPDATE ON public.client_record_assignments FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_assignments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_assignments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_record_consents.client_record_consents_rules CREATE TRIGGER client_record_consents_rules BEFORE DELETE OR UPDATE ON public.client_record_consents FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_consents.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_consents FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_record_holds.client_record_holds_rules CREATE TRIGGER client_record_holds_rules BEFORE DELETE OR UPDATE ON public.client_record_holds FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_holds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_holds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_record_note_revisions.client_record_note_revisions_rules CREATE TRIGGER client_record_note_revisions_rules BEFORE DELETE OR UPDATE ON public.client_record_note_revisions FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_note_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_note_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_record_reads.client_record_reads_rules CREATE TRIGGER client_record_reads_rules BEFORE DELETE OR UPDATE ON public.client_record_reads FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_reads.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_reads FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger client_records.client_records_rules CREATE TRIGGER client_records_rules BEFORE DELETE OR UPDATE ON public.client_records FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_records.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_records FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger closure_days.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.closure_days REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger closure_days.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.closure_days FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger command_request.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.command_request FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -7066,6 +7161,7 @@ trigger resource_ratings.customer_subject_refused CREATE TRIGGER customer_subjec
 trigger resource_ratings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.resource_ratings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retention_holds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retention_holds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retention_policies.retention_policies_rules CREATE TRIGGER retention_policies_rules BEFORE DELETE OR UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION privacy_records_guard()
+trigger retention_policies.retention_policies_version CREATE TRIGGER retention_policies_version BEFORE UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION retention_policies_version()
 trigger retention_policies.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retired_invite_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retired_invite_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger rights_requests.rights_requests_guard CREATE TRIGGER rights_requests_guard BEFORE UPDATE ON public.rights_requests FOR EACH ROW EXECUTE FUNCTION rights_requests_guard()

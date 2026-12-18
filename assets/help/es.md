@@ -4765,6 +4765,27 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - Si la conexión se corta mientras reserva, toque **Enviar de nuevo**: nunca se reserva dos veces.
 - Su cita aparece después en **Clases** como una clase de una persona; allí la cancela según las reglas del negocio.
 
+### Llevar el expediente de un cliente
+
+**Público:** Miembro · Administrador/a · Propietario
+
+El expediente de un cliente guarda notas sobre él para una finalidad, y los consentimientos que dio. Está en la ficha del miembro, pestaña **Expediente**, y en la ficha de un cliente de facturación, en **Expedientes de clientes**.
+
+**Pasos**
+
+1. Abra el cliente y luego **Expediente**.
+2. Toque **Nuevo expediente**, diga para qué es y toque **Guardar**.
+3. Abra el expediente y toque **Añadir una nota**; toque una nota para corregirla.
+4. Toque **Registrar un consentimiento**: la finalidad, la versión del documento, la decisión y, si lo registra por el cliente, dónde lo dio.
+
+**Conviene saber**
+
+- Un profesional lee el expediente de un cliente mientras haya una cita con él por venir, y algunos meses después de la última; el paso de configuración **Expedientes: plazo de lectura** fija cuántos. Una cita cuenta cuando otra persona la reservó, o cuando el cliente acudió.
+- Fuera de ese plazo, solo la asignación del administrador de expedientes abre el expediente. Una nota marcada como sensible solo la leen su autor, un profesional asignado y el administrador.
+- Una corrección nunca sobrescribe: cada versión queda. Si alguien cambió la nota desde que la abrió, se le avisa y la vuelve a abrir.
+- Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
+- Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
+
 ### Lista de asistencia
 
 **Público:** Administrador/a · Propietario

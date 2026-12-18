@@ -3063,6 +3063,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'The month the fiscal year starts in, on its first day (1 = January). The French till journal closes a year over twelve months from it, named by the year it starts in. A year that would overlap a year already closed is refused, so a change applies to the next year not yet closed.',
     ),
   ),
+  (
+    since: 'client_records',
+    row: (
+      key: 'client_records.access_window_months',
+      type: 'int',
+      defaultValue: 12,
+      min: 0,
+      max: 120,
+      unit: 'months',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'administerClientRecords',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'client records (#4182)',
+      note: 'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

@@ -4,6 +4,9 @@
 // quotes and orders), read by `settings_labels.dart`: a key that is not a quote's goes on to [rest].
 import '../../../l10n/app_localizations.dart';
 
+// the settings chain reads the client records' words through this file too
+export 'client_record_setting_words.dart';
+
 /// The name of the quote setting [key], else what [rest] says of it.
 String quoteSettingLabel(
   AppLocalizations l10n,

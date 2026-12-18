@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'workspace_feature.dart';
 
+export 'feature_manifest_records.dart';
+
 /// #4620, #4735 — the flags of the app's own menu and of the person's own layer, after the organisation's, in
 /// display order.
 const Map<WorkspaceFeature, FeatureManifestEntry> shellFeatureManifest = {

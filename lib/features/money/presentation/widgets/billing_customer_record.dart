@@ -12,6 +12,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -192,6 +193,19 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
           ],
         ),
+        // #4182 -- the customer's client records, for whoever may read them; the server decides the customer
+        if (ref.watch(clientRecordsOfferedProvider))
+          _Section(
+            title: l10n.featureClientRecordsTitle,
+            children: [
+              _door(
+                key: ValueKey('billing-customer-client-records-$id'),
+                icon: Icons.folder_shared_outlined,
+                label: l10n.clientRecordsOpen,
+                onPressed: () => openClientRecords(context, ref, workspaceId: workspaceId, memberId: id),
+              ),
+            ],
+          ),
         // #4690 step 4 -- the classes this business's people taught for the customer, when it shares them
         if (link case BillingPartyLink(state: BillingPartyLinkState.confirmed, :final targetWorkspaceId))
           HeldClassesCard(workspaceId: workspaceId, hostWorkspaceId: targetWorkspaceId),

@@ -8478,6 +8478,118 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consenti corsi pubblici per utenti registrati';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Registrato dallo staff per il cliente: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject => 'Registrato dal cliente nel suo account';
+
+  @override
+  String get clientConsentDocumentVersion => 'Versione del documento';
+
+  @override
+  String get clientConsentEvidence =>
+      'Dove è stato dato (modulo cartaceo, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Dica dove l’ha dato il cliente.';
+
+  @override
+  String get clientConsentGiven => 'Dato';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Si può revocare solo un consenso dato.';
+
+  @override
+  String get clientConsentRecord => 'Registra un consenso';
+
+  @override
+  String get clientConsentRefused => 'Rifiutato';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Indichi la finalità e la versione del documento.';
+
+  @override
+  String get clientConsentUnknown => 'Sconosciuto a questa versione dell’app';
+
+  @override
+  String get clientConsentWithdrawn => 'Revocato';
+
+  @override
+  String get clientConsentsNone => 'Nessun consenso registrato.';
+
+  @override
+  String get clientConsentsTitle => 'Consensi';
+
+  @override
+  String get clientRecordArchived => 'Archiviata';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Questa scheda è archiviata e non accetta nuove note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Qualcuno l’ha cambiato da quando l’ha aperto. Lo riapra per vedere la modifica.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Non salvato: la risposta non è arrivata. Salvi di nuovo: non viene mai registrato due volte.';
+
+  @override
+  String get clientRecordNoteBody => 'Nota';
+
+  @override
+  String get clientRecordNoteEdit => 'Correggi la nota';
+
+  @override
+  String get clientRecordNoteRequired => 'Scriva la nota.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Nota sensibile';
+
+  @override
+  String get clientRecordNotesNone => 'Ancora nessuna nota.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Una nota sensibile si conserva in una scheda sensibile, sotto la sua politica di conservazione.';
+
+  @override
+  String get clientRecordPurpose => 'Finalità';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Dica a cosa serve, in al massimo 200 caratteri.';
+
+  @override
+  String get clientRecordReviewNeeded =>
+      'Conservata senza politica: da rivedere';
+
+  @override
+  String get clientRecordSensitive => 'Sensibile';
+
+  @override
+  String get clientRecordsClosed => 'Questa pagina Le è chiusa.';
+
+  @override
+  String get clientRecordsEmpty => 'Ancora nessuna scheda cliente.';
+
+  @override
+  String get clientRecordsNew => 'Nuova scheda';
+
+  @override
+  String get clientRecordsOpen => 'Apri le schede clienti';
+
+  @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
 
   @override
@@ -14752,6 +14864,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureChangedMeanwhile =>
       'Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla. Controlli l\'elenco e riprovi.';
+
+  @override
+  String get featureClientRecordsDesc =>
+      'La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.';
+
+  @override
+  String get featureClientRecordsTitle => 'Schede clienti';
 
   @override
   String get featureCoOwner => 'Comproprietari';
@@ -27869,6 +27988,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get membersTabBookings => 'Prenotazioni';
 
   @override
+  String get membersTabClientRecord => 'Scheda cliente';
+
+  @override
   String get membersTabNotes => 'Note';
 
   @override
@@ -30571,8 +30693,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get permAccessProd => 'Entrare nello spazio di produzione';
 
   @override
+  String get permAdministerClientRecords => 'Amministrare le schede clienti';
+
+  @override
   String get permAllowsAccessProd =>
       'Entrare nella produzione di una coppia sviluppo e produzione.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30698,6 +30827,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Chiedere una modifica delle condizioni di pagamento di un membro; decide la convalida.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Registrare e annullare il pagamento a un membro per una richiesta approvata.';
 
@@ -30746,6 +30883,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Modificare l\'identità dello spazio, le regole di prenotazione e le funzioni.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Scrivere e correggere note nella scheda di un cliente, con lo stesso ambito della lettura.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30869,6 +31010,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Richiedere modifiche alle condizioni di pagamento';
 
   @override
+  String get permReadClientRecords => 'Leggere le schede clienti';
+
+  @override
+  String get permRecordClientConsent => 'Registrare i consensi';
+
+  @override
   String get permRecordOutgoingPayments => 'Registrare i pagamenti ai soci';
 
   @override
@@ -30907,6 +31054,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Modificare le impostazioni dello spazio';
+
+  @override
+  String get permWriteClientRecords => 'Scrivere nelle schede clienti';
 
   @override
   String get personalBirthday => 'Data di nascita';
@@ -40537,6 +40687,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla piattaforma: il periodo più lungo che una richiesta del calendario può chiedere. Delimita la richiesta.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.';
 
@@ -41161,6 +41315,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Periodo del calendario';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Schede clienti: mesi dopo l’ultimo appuntamento';
 
   @override
   String get settingLabelCounterBlindCount => 'Contare il cassetto alla cieca';
@@ -43763,6 +43921,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Come si chiama lo spazio e dove si trova: date, valuta e festività ne derivano.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli.';
+
+  @override
   String get setupStepHintDocuments =>
       'La sua intestazione su fatture e lettere.';
 
@@ -43926,6 +44088,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Nome, paese e fuso orario';
+
+  @override
+  String get setupStepTitleClientRecords =>
+      'Schede clienti: periodo di lettura';
 
   @override
   String get setupStepTitleDocuments => 'Aspetto delle fatture';

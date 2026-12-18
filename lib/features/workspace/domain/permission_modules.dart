@@ -33,7 +33,11 @@ PermissionModule _moduleOf(WorkspacePermission permission) =>
       WorkspacePermission.managePrivacy ||
       WorkspacePermission.viewNegotiations ||
       WorkspacePermission.manageNegotiations ||
-      WorkspacePermission.paymentTermsEdit => PermissionModule.people,
+      WorkspacePermission.paymentTermsEdit ||
+      WorkspacePermission.readClientRecords ||
+      WorkspacePermission.writeClientRecords ||
+      WorkspacePermission.recordClientConsent ||
+      WorkspacePermission.administerClientRecords => PermissionModule.people,
       WorkspacePermission.manageReservations ||
       WorkspacePermission.manageSites ||
       WorkspacePermission.operateKiosk ||

@@ -76,6 +76,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.sessionPasses => l10n.featureSessionPassesDesc,
       WorkspaceFeature.sessionNotices => l10n.featureSessionNoticesDesc,
       WorkspaceFeature.sessionAppointments => l10n.featureSessionAppointmentsDesc,
+      WorkspaceFeature.clientRecords => l10n.featureClientRecordsDesc,
       WorkspaceFeature.mainActivitiesOrder => l10n.featureMainActivitiesOrderDesc,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesDesc,
       WorkspaceFeature.validationChain => l10n.featureValidationChainDesc,
