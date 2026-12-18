@@ -90,7 +90,8 @@ class _WeekStartLocalizationsDelegate
       DateFormat.yMd(name),
       DateFormat.yMMMd(name),
       DateFormat.MMMEd(name),
-      _WeekStartDateFormat(DateFormat.yMMMMEEEEd(name), firstWeekday),
+      // the weekday letters over the grid are read from this format: they stay the interface language's
+      _WeekStartDateFormat(DateFormat.yMMMMEEEEd(interface), firstWeekday),
       DateFormat.yMMMM(name),
       DateFormat.MMMd(name),
       NumberFormat.decimalPattern(name),
