@@ -1,5 +1,10 @@
 {
   "seriesPreviewFailing": "Ces dates ne peuvent pas être réservées :",
   "seriesPreviewBookOthers": "{count, plural, =0{Réserver les {count} autres dates} one{Réserver l'autre date} other{Réserver les {count} autres dates}}",
-  "seriesPreviewNone": "Aucune de ces dates ne peut être réservée."
+  "seriesPreviewNone": "Aucune de ces dates ne peut être réservée.",
+  "seriesPreviewLoading": "Vérification des dates qui peuvent être réservées…",
+  "seriesPreviewUnavailable": "Les dates n’ont pas pu être vérifiées pour le moment. Elles seront vérifiées à nouveau lors de la réservation.",
+  "seriesPreviewCount": "{count, plural, =0{Aucune date ne sera réservée} one{1 date sera réservée} other{{count} dates seront réservées}}",
+  "seriesPreviewMonthAllowance": "{month} : {count, plural, =0{plus aucune demi-journée dans votre forfait} one{1 demi-journée restante dans votre forfait} other{{count} demi-journées restantes dans votre forfait}}",
+  "seriesPreviewAllowanceBasis": "Chaque date est décomptée du forfait de son propre mois."
 }

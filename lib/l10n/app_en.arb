@@ -22511,7 +22511,7 @@
   "@gettingStartedNotNow": {
     "description": "#1654 getting started card: gettingStartedNotNow"
   },
-  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.",
+  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.",
   "@gettingStartedReadyToBook": {
     "description": "#1654 getting started card: gettingStartedReadyToBook"
   },
@@ -40628,6 +40628,18 @@
   "@planEndBeforeStart": {
     "description": "Snackbar when the picked browse-window end is not after its start (#184)"
   },
+  "planFreeStretch": "Free {from}–{to}",
+  "@planFreeStretch": {
+    "description": "#5231 Reserve list: the part of the browsed window a partly taken seat still has free, after who holds it. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "planFromLabel": "From",
   "@planFromLabel": {
     "description": "Tooltip of the browse-window start time chip in the plan header (#184)"
@@ -40754,6 +40766,18 @@
   "planReserveButton": "Reserve",
   "@planReserveButton": {
     "description": "Confirm button when booking a future slot from the scroller"
+  },
+  "planReserveFreeStretch": "Reserve the free time, {from}–{to}",
+  "@planReserveFreeStretch": {
+    "description": "#5231 sheet on a seat another member holds for part of the window: opens the booking sheet for the free part. Placeholders: {from}, {to} (times).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "planReservedBy": "Reserved by {name}",
   "@planReservedBy": {
@@ -49953,9 +49977,22 @@
       }
     }
   },
+  "seriesPreviewAllowanceBasis": "Each date counts against the allowance of its own month.",
+  "@seriesPreviewAllowanceBasis": {
+    "description": "#5232 booking sheet: how a repeat uses the monthly allowance."
+  },
   "seriesPreviewBookOthers": "{count, plural, one{Book the other date} other{Book the other {count} dates}}",
   "@seriesPreviewBookOthers": {
     "description": "Shown as the text in series preview dialog (reservations). Placeholders: {count} (int).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesPreviewCount": "{count, plural, =0{No date will be booked} one{1 date will be booked} other{{count} dates will be booked}}",
+  "@seriesPreviewCount": {
+    "description": "#5232 booking sheet: how many dates of the repeat would book. Placeholders: {count} (int).",
     "placeholders": {
       "count": {
         "type": "int"
@@ -49966,9 +50003,29 @@
   "@seriesPreviewFailing": {
     "description": "Series preview (#2575): heading above the dates that would fail"
   },
+  "seriesPreviewLoading": "Checking which dates can be booked…",
+  "@seriesPreviewLoading": {
+    "description": "#5232 booking sheet: while the repeat's dates are being checked."
+  },
+  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}",
+  "@seriesPreviewMonthAllowance": {
+    "description": "#5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "seriesPreviewNone": "None of these dates can be booked.",
   "@seriesPreviewNone": {
     "description": "Shown as the text in series preview dialog (reservations)."
+  },
+  "seriesPreviewUnavailable": "The dates could not be checked right now. They are checked again when you reserve.",
+  "@seriesPreviewUnavailable": {
+    "description": "#5232 booking sheet: the repeat's dates could not be read; the submission checks them again."
   },
   "seriesSkippedTitle": "Skipped (already taken):",
   "@seriesSkippedTitle": {
@@ -68649,6 +68706,10 @@
   "uxBookingFor": "Booking for",
   "@uxBookingFor": {
     "description": "Shown as the text in booking review summary (reservations)."
+  },
+  "uxBookingModeDropsRepeat": "Check in now books the current window only; the repeat is not kept.",
+  "@uxBookingModeDropsRepeat": {
+    "description": "#5232 booking sheet: shown while a repeat is chosen — what switching to Check in now drops."
   },
   "uxBookingModesHelp": "Reserve keeps the selected window. Check in now switches to the current window and marks you present.",
   "@uxBookingModesHelp": {

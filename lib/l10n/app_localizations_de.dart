@@ -17207,7 +17207,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get gettingStartedReadyToBook =>
-      'Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz auf dem Plan — gebucht wird erst, wenn Sie bestätigen.';
+      'Der Workspace ist an diesem Tag geöffnet. Wählen Sie eine Zeit und einen Platz — gebucht wird erst, wenn Sie bestätigen.';
 
   @override
   String get gettingStartedReopen => 'Erste Schritte';
@@ -31133,6 +31133,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planEndBeforeStart => 'Das Ende muss nach dem Beginn liegen.';
 
   @override
+  String planFreeStretch(String from, String to) {
+    return 'Frei $from–$to';
+  }
+
+  @override
   String get planFromLabel => 'Von';
 
   @override
@@ -31217,6 +31222,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planReserveButton => 'Reservieren';
+
+  @override
+  String planReserveFreeStretch(String from, String to) {
+    return 'Die freie Zeit reservieren, $from–$to';
+  }
 
   @override
   String planReservedBy(String name) {
@@ -38591,6 +38601,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get seriesPreviewAllowanceBasis =>
+      'Jeder Termin wird auf das Kontingent seines Monats angerechnet.';
+
+  @override
   String seriesPreviewBookOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38602,11 +38616,43 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String seriesPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine werden gebucht',
+      one: '1 Termin wird gebucht',
+      zero: 'Kein Termin wird gebucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get seriesPreviewFailing =>
       'Diese Termine können nicht gebucht werden:';
 
   @override
+  String get seriesPreviewLoading =>
+      'Es wird geprüft, welche Termine gebucht werden können…';
+
+  @override
+  String seriesPreviewMonthAllowance(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage übrig in Ihrem Kontingent',
+      one: '1 halber Tag übrig in Ihrem Kontingent',
+      zero: 'kein halber Tag mehr in Ihrem Kontingent',
+    );
+    return '$month: $_temp0';
+  }
+
+  @override
   String get seriesPreviewNone => 'Keiner dieser Termine kann gebucht werden.';
+
+  @override
+  String get seriesPreviewUnavailable =>
+      'Die Termine konnten gerade nicht geprüft werden. Sie werden beim Reservieren erneut geprüft.';
 
   @override
   String get seriesSkippedTitle => 'Übersprungen (bereits belegt):';
@@ -53357,6 +53403,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get uxBookingFor => 'Buchung für';
+
+  @override
+  String get uxBookingModeDropsRepeat =>
+      'Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen.';
 
   @override
   String get uxBookingModesHelp =>

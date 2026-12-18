@@ -196,6 +196,19 @@ class SpaceSheetBooking {
         myMemberId: me?.id,
         allowSeries: allowSeries,
         maxSeriesDays: ref.read(bookingPoliciesProvider).value?.maxSeriesDays,
+        // #5232 — the same run the series submission makes, rolled back.
+        previewSeries: (draft) => ref.read(seriesPreviewerProvider).preview(
+          SeriesAsk(
+            workspaceId: workspace.id,
+            deskId: ids.deskId,
+            officeId: ids.officeId,
+            levelId: ids.levelId,
+            firstStart: draft.start,
+            firstEnd: draft.end,
+            pattern: draft.pattern,
+            until: draft.until,
+          ),
+        ),
       ),
     );
     if (choice == null || !context.mounted) return;

@@ -37,7 +37,7 @@
   "@gettingStartedStandingOwner": {
     "description": "#1654 getting started card: gettingStartedStandingOwner"
   },
-  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space on the plan — nothing is booked until you confirm.",
+  "gettingStartedReadyToBook": "The workspace is open on this day. Pick a time and a space — nothing is booked until you confirm.",
   "@gettingStartedReadyToBook": {
     "description": "#1654 getting started card: gettingStartedReadyToBook"
   },
