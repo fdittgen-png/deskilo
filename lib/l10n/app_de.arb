@@ -13897,9 +13897,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "Diese Rechnung kann nicht mehr zugeordnet werden: Wählen Sie eine andere.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Zugeordnet",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "Von {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "Dieser Monat erwartet noch {remaining}. Wählen Sie die Rechnung des Vermieters, die ihn deckt.",
   "@leaseMatchHint": {
@@ -13922,6 +13935,10 @@
   "leaseMatchLine": "Zeile der Rechnung",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Wählen Sie die Rechnungszeile, die diesen Monat bezahlt.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Rechnung {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -22045,24 +22062,73 @@
   "scheduleEveryDays": "{count, plural, one{jeden Tag} other{alle {count} Tage}}",
   "scheduleEveryLabel": "Alle",
   "scheduleEveryMonths": "{count, plural, one{jeden Monat} other{alle {count} Monate}}",
+  "scheduleEveryProblem": "Eine ganze Zahl von 1 bis {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{jede Woche} other{alle {count} Wochen}}",
   "scheduleMissingFields": "Name und Betrag sind nötig.",
   "scheduleMonthly": "monatlich",
   "scheduleNew": "Wiederkehrende Ausgabe planen",
+  "scheduleNextDates": "Nächste Fälligkeiten: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "nächste: {date}",
   "scheduleNoEnd": "Kein Enddatum",
   "scheduleNoSupplier": "Kein Lieferant",
   "schedulePaysSupplier": "zahlt an {supplier}",
   "schedulePending": "Geplant — wartet auf die Bestätigung der Validierer.",
+  "scheduleRunsUntilEnded": "Wiederholt sich, bis sie beendet wird",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
+  },
   "scheduleStartsOn": "Erste Fälligkeit",
   "scheduleStatusActive": "Aktiv",
   "scheduleStatusEnded": "Beendet",
   "scheduleStatusPending": "Wartet auf Validierung",
   "scheduleStatusRejected": "Abgelehnt",
+  "scheduleStopsAfter": "{count, plural, one{Endet nach {count} Mal} other{Endet nach {count} Malen}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Letzte Fälligkeit spätestens am {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Planen",
   "scheduleSupplierLabel": "Bezahlter Lieferant (optional)",
   "scheduleTimes": "{count, plural, one{1 Mal} other{{count} Mal}}",
   "scheduleTimesLabel": "Wiederholungen (leer = bis zum Enddatum)",
+  "scheduleTimesProblem": "Eine ganze Zahl von 1 bis {max} oder leer, um bis zum Enddatum zu wiederholen.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleTitleLabel": "Was (z. B. Internet)",
   "scheduleUnitDays": "Tage",
   "scheduleUnitLabel": "Einheit",

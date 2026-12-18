@@ -1,0 +1,20 @@
+{
+  "@@locale": "en",
+  "leaseMatchBillGone": "This bill can no longer be matched: choose another.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
+  "leaseMatchLineChoose": "Choose the line of the bill that pays this month.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
+  },
+  "leaseMatchFrom": "From {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -31119,9 +31119,22 @@
   "@leaseMatchBill": {
     "description": "#2575 commitment matching"
   },
+  "leaseMatchBillGone": "This bill can no longer be matched: choose another.",
+  "@leaseMatchBillGone": {
+    "description": "#5235 The chosen bill is no longer eligible (approved elsewhere, another currency, removed)."
+  },
   "leaseMatchDone": "Matched",
   "@leaseMatchDone": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchFrom": "From {supplier}",
+  "@leaseMatchFrom": {
+    "description": "#5235 The supplier of the chosen bill. supplier: its name",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
   },
   "leaseMatchHint": "This month still expects {remaining}. Pick the lessor’s bill that covers it.",
   "@leaseMatchHint": {
@@ -31144,6 +31157,10 @@
   "leaseMatchLine": "Line of the bill",
   "@leaseMatchLine": {
     "description": "#2575 commitment matching"
+  },
+  "leaseMatchLineChoose": "Choose the line of the bill that pays this month.",
+  "@leaseMatchLineChoose": {
+    "description": "#5235 Helper under the line picker of a bill with several lines."
   },
   "leaseMatchLineText": "Bill {reference} · {amount}",
   "@leaseMatchLineText": {
@@ -49682,6 +49699,15 @@
       }
     }
   },
+  "scheduleEveryProblem": "A whole number from 1 to {max}.",
+  "@scheduleEveryProblem": {
+    "description": "#5217 Shown under the interval field of a recurring expense when the entry is not taken. max: the largest interval, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEveryWeeks": "{count, plural, one{every week} other{every {count} weeks}}",
   "@scheduleEveryWeeks": {
     "description": "#3485 Schedule interval or repetition count (ICU plural).",
@@ -49703,6 +49729,15 @@
   "@scheduleNew": {
     "description": "Shown as a button or chip label in expense schedule sheet (money), and 1 other place."
   },
+  "scheduleNextDates": "Next due dates: {dates}",
+  "@scheduleNextDates": {
+    "description": "#5217 The first due dates a recurring expense will have, before it is sent. dates: formatted dates joined by commas",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleNextDue": "next: {date}",
   "@scheduleNextDue": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49722,6 +49757,10 @@
   "schedulePending": "Scheduled — waiting for the validators to confirm it.",
   "@schedulePending": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "scheduleRunsUntilEnded": "Repeats until it is ended",
+  "@scheduleRunsUntilEnded": {
+    "description": "#5217 When a recurring expense stops: never by itself."
   },
   "scheduleStartsOn": "First occurrence",
   "@scheduleStartsOn": {
@@ -49743,6 +49782,24 @@
   "@scheduleStatusRejected": {
     "description": "Shown as a text in expense schedule sheet (money)."
   },
+  "scheduleStopsAfter": "{count, plural, one{Stops after {count} time} other{Stops after {count} times}}",
+  "@scheduleStopsAfter": {
+    "description": "#5217 When a recurring expense stops: after a number of repetitions (ICU plural).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleStopsOn": "Last due date on or before {date}",
+  "@scheduleStopsOn": {
+    "description": "#5217 When a recurring expense stops: its end date. date: a formatted date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleSubmit": "Schedule it",
   "@scheduleSubmit": {
     "description": "Shown as a text in expense schedule sheet (money)."
@@ -49763,6 +49820,15 @@
   "scheduleTimesLabel": "Repetitions (empty = until the end date)",
   "@scheduleTimesLabel": {
     "description": "Shown as the label of a field in expense schedule sheet (money)."
+  },
+  "scheduleTimesProblem": "A whole number from 1 to {max}, or empty to repeat until the end date.",
+  "@scheduleTimesProblem": {
+    "description": "#5217 Shown under the repetitions field of a recurring expense when the entry is not taken. max: the largest count, a number shown as digits [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "scheduleTitleLabel": "What (e.g. Internet)",
   "@scheduleTitleLabel": {

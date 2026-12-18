@@ -23570,7 +23570,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaseMatchBill => 'Bill';
 
   @override
+  String get leaseMatchBillGone =>
+      'This bill can no longer be matched: choose another.';
+
+  @override
   String get leaseMatchDone => 'Matched';
+
+  @override
+  String leaseMatchFrom(String supplier) {
+    return 'From $supplier';
+  }
 
   @override
   String leaseMatchHint(String remaining) {
@@ -23584,6 +23593,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaseMatchLine => 'Line of the bill';
+
+  @override
+  String get leaseMatchLineChoose =>
+      'Choose the line of the bill that pays this month.';
 
   @override
   String leaseMatchLineText(String reference, String amount) {
@@ -37970,6 +37983,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scheduleEveryProblem(int max) {
+    return 'A whole number from 1 to $max.';
+  }
+
+  @override
   String scheduleEveryWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -37988,6 +38006,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleNew => 'Schedule a recurring expense';
+
+  @override
+  String scheduleNextDates(String dates) {
+    return 'Next due dates: $dates';
+  }
 
   @override
   String scheduleNextDue(Object date) {
@@ -38010,6 +38033,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scheduled — waiting for the validators to confirm it.';
 
   @override
+  String get scheduleRunsUntilEnded => 'Repeats until it is ended';
+
+  @override
   String get scheduleStartsOn => 'First occurrence';
 
   @override
@@ -38023,6 +38049,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleStatusRejected => 'Rejected';
+
+  @override
+  String scheduleStopsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stops after $count times',
+      one: 'Stops after $count time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleStopsOn(String date) {
+    return 'Last due date on or before $date';
+  }
 
   @override
   String get scheduleSubmit => 'Schedule it';
@@ -38043,6 +38085,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleTimesLabel => 'Repetitions (empty = until the end date)';
+
+  @override
+  String scheduleTimesProblem(int max) {
+    return 'A whole number from 1 to $max, or empty to repeat until the end date.';
+  }
 
   @override
   String get scheduleTitleLabel => 'What (e.g. Internet)';

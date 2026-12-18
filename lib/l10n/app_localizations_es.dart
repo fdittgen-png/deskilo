@@ -23738,7 +23738,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaseMatchBill => 'Factura';
 
   @override
+  String get leaseMatchBillGone =>
+      'Esta factura ya no se puede conciliar: elija otra.';
+
+  @override
   String get leaseMatchDone => 'Conciliado';
+
+  @override
+  String leaseMatchFrom(String supplier) {
+    return 'De $supplier';
+  }
 
   @override
   String leaseMatchHint(String remaining) {
@@ -23752,6 +23761,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaseMatchLine => 'Línea de la factura';
+
+  @override
+  String get leaseMatchLineChoose =>
+      'Elija la línea de la factura que paga este mes.';
 
   @override
   String leaseMatchLineText(String reference, String amount) {
@@ -38253,6 +38266,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String scheduleEveryProblem(int max) {
+    return 'Un número entero de 1 a $max.';
+  }
+
+  @override
   String scheduleEveryWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -38271,6 +38289,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleNew => 'Programar un gasto recurrente';
+
+  @override
+  String scheduleNextDates(String dates) {
+    return 'Próximos vencimientos: $dates';
+  }
 
   @override
   String scheduleNextDue(Object date) {
@@ -38293,6 +38316,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Programado — a la espera de la confirmación de los validadores.';
 
   @override
+  String get scheduleRunsUntilEnded => 'Se repite hasta que se finalice';
+
+  @override
   String get scheduleStartsOn => 'Primer vencimiento';
 
   @override
@@ -38306,6 +38332,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleStatusRejected => 'Rechazada';
+
+  @override
+  String scheduleStopsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Termina tras $count veces',
+      one: 'Termina tras $count vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduleStopsOn(String date) {
+    return 'Último vencimiento como muy tarde el $date';
+  }
 
   @override
   String get scheduleSubmit => 'Programar';
@@ -38327,6 +38369,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scheduleTimesLabel =>
       'Repeticiones (vacío = hasta la fecha de fin)';
+
+  @override
+  String scheduleTimesProblem(int max) {
+    return 'Un número entero de 1 a $max, o vacío para repetir hasta la fecha de fin.';
+  }
 
   @override
   String get scheduleTitleLabel => 'Qué (p. ej. Internet)';
