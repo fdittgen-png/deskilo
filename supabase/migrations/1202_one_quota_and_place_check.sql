@@ -1,0 +1,860 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: transforming
+-- apps: additive
+-- (two internal functions; assert_member_quota, member_quota_shortfall, member_statement, create_reservation, kiosk_act,
+-- create_series, admin_create_reservation_for and update_reservation patched at asserted anchors, their parameters and
+-- answers unchanged. An app of the last release books, edits and reads its statement as before; where a taken parent or
+-- child place used to come back from an edit, an administrator's booking or a series seat as the hierarchy guard's
+-- 23P01, it now comes back as DKK26, which that app already shows as the place being taken.)
+--
+-- #5157 -- one quota calculation. member_month_units answers, for a member and a month ('YYYY-MM'): the bounds of the
+-- month in the workspace's time zone, its open days, the units used (half-day slots, or by the hour the half-day
+-- equivalents of each day), the units included (the share of the period, the terms frozen by its invoice, a pause) and
+-- the units extended (quota_extensions). The booking guard (assert_member_quota), the credit shortfall
+-- (member_quota_shortfall) and the statement (member_statement) read it instead of their three copies; the set-based
+-- member_months_extra_half_days, read by the price preview, keeps its one-pass form and is held to the same figures by
+-- pgTAP 803. No refusal, amount or statement figure changes: DKK02 and its words, the shortfall gross of credits, the
+-- statement's keys, and a granted extension still raising what the guard allows without lowering the statement's extra
+-- half-days (the owner's question on the issue).
+--
+-- #5158 -- one place check and one refusal code. assert_place_free refuses, for a seat, a desk or an office over a period
+-- (leaving out one reservation, the booking itself on an edit): a blocked seat (assert_seat_not_blocked, DKK07), a taken
+-- parent (the seat's desk, the office, the level) and a taken child (a seat on the desk, a seat or a desk in the office),
+-- each with DKK26 and the words the paths used before. create_reservation and kiosk_act call it in place of their inline
+-- copies; create_series, admin_create_reservation_for and update_reservation, which tested the blocked seat only, now
+-- refuse a taken parent or child with DKK26 before the hierarchy guard (reservation_hierarchy_guard, 0325/0326) answers
+-- 23P01. The guard stays the authority and is not touched; booking_place_hidden stays where it was.
+
+-- ── #5157: the units of a member's month ─────────────────────────────────────
+create or replace function public.member_month_units(
+  p_member_id uuid,
+  p_period text,
+  out period_start timestamptz,
+  out period_end timestamptz,
+  out open_days int,
+  out used_units int,
+  out included_units int,
+  out extended_units int)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $fn$
+declare
+  v_member public.members;
+  v_tz text;
+  v_open int[];
+  v_rules jsonb;
+  v_gran text;
+  v_bound int;
+  v_half_minutes numeric;
+  v_month_first date;
+  v_pct int;
+begin
+  select * into v_member from public.members m where m.id = p_member_id;
+  select w.timezone,
+         coalesce((select array_agg(x::int)
+                     from jsonb_array_elements_text(w.booking_rules->'open_weekdays') x),
+                  array[1,2,3,4,5]),
+         w.booking_rules
+    into v_tz, v_open, v_rules
+    from public.workspaces w where w.id = v_member.workspace_id;
+  -- #446: the half-day boundary and the hours-mode equivalents, defaults like the client (WorkHours.fromRules)
+  v_gran := v_rules->>'granularity';
+  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
+  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
+  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
+
+  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+  period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
+  period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+
+  -- #3858: the share of the period; the included half-days of its open days
+  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
+  select count(*)::int into open_days
+    from generate_series(v_month_first,
+                         (v_month_first + interval '1 month' - interval '1 day')::date,
+                         interval '1 day') d
+   where extract(isodow from d)::int = any(v_open)
+     and not exists (select 1 from public.closure_days c
+                      where c.workspace_id = v_member.workspace_id and c.day = d::date);
+  included_units := ceil(open_days * 2 * v_pct / 100.0)::int;
+  -- #3858: the terms frozen by the period's invoice, else nothing while paused
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      included_units := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    included_units := 0;
+  end if;
+
+  select coalesce(sum(qe.half_days), 0)::int into extended_units
+    from public.quota_extensions qe
+   where qe.member_id = p_member_id and qe.period = p_period;
+
+  if v_gran = 'hours' then
+    -- #446: booked time per day in half-day equivalents: one per started half_day_hours block, at most two a day
+    select coalesce(sum(least(2, greatest(1, ceil(d.day_minutes / v_half_minutes)::int))), 0)::int
+      into used_units
+      from (
+        select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0) as day_minutes
+          from public.reservations r
+         where r.member_id = p_member_id
+           and r.status in ('reserved','checked_in','completed')
+           and r.starts_at >= period_start and r.starts_at < period_end
+           -- #624: outside-only bookings may be free or exempt
+           and public.reservation_counts_for_usage(r, v_rules, v_tz)
+           and public.reservation_uses_seat_quota(r)
+         group by 1
+      ) d;
+  else
+    -- the half-day slots: a day's morning and afternoon, split at the half-day boundary
+    select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))::int
+      into used_units
+      from public.reservations r
+      cross join lateral (
+        select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                    + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+               then 0 else 1 end as slot
+      ) s
+     where r.member_id = p_member_id
+       and r.status in ('reserved','checked_in','completed')
+       and r.starts_at >= period_start and r.starts_at < period_end
+       -- #624: outside-only bookings may be free or exempt
+       and public.reservation_counts_for_usage(r, v_rules, v_tz)
+       and public.reservation_uses_seat_quota(r);
+  end if;
+end;
+$fn$;
+revoke execute on function public.member_month_units(uuid, text) from public, anon, authenticated;
+
+-- ── #5158: one place check ──────────────────────────────────────────────────
+create or replace function public.assert_place_free(
+  p_seat_id uuid,
+  p_desk_id uuid,
+  p_office_id uuid,
+  p_starts_at timestamptz,
+  p_ends_at timestamptz,
+  p_except_id uuid default null)
+returns void
+language plpgsql
+stable
+security definer
+set search_path = public
+as $fn$
+declare
+  v_desk_id uuid;
+  v_office_id uuid;
+  v_level_id uuid;
+begin
+  if p_seat_id is not null then
+    perform public.assert_seat_not_blocked(p_seat_id, p_starts_at, p_ends_at);
+    select s.desk_id into v_desk_id from public.seats s where s.id = p_seat_id;
+    -- 0059: the seat's desk reserved as a whole blocks the seat
+    if exists (
+      select 1 from public.reservations r
+       where r.desk_id = v_desk_id and r.id is distinct from p_except_id
+         and r.status in ('reserved','checked_in')
+         and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+    ) then
+      raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
+    end if;
+    select d.office_id into v_office_id from public.desks d where d.id = v_desk_id;
+  elsif p_desk_id is not null then
+    if exists (
+      select 1 from public.reservations r
+      join public.seats s on s.id = r.seat_id
+       where s.desk_id = p_desk_id and r.id is distinct from p_except_id
+         and r.status in ('reserved','checked_in')
+         and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+    ) then
+      raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
+    end if;
+    select d.office_id into v_office_id from public.desks d where d.id = p_desk_id;
+  elsif p_office_id is not null then
+    if exists (
+      select 1 from public.reservations r
+      join public.seats s on s.id = r.seat_id
+      join public.desks d on d.id = s.desk_id
+       where d.office_id = p_office_id and r.id is distinct from p_except_id
+         and r.status in ('reserved','checked_in')
+         and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+    ) then
+      raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
+    end if;
+    -- 0059: a desk inside reserved as a whole blocks the office too
+    if exists (
+      select 1 from public.reservations r
+      join public.desks d on d.id = r.desk_id
+       where d.office_id = p_office_id and r.id is distinct from p_except_id
+         and r.status in ('reserved','checked_in')
+         and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+    ) then
+      raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
+    end if;
+    v_office_id := p_office_id;
+  else
+    -- a level's booking (or none): level_has_conflict and the hierarchy guard answer it
+    return;
+  end if;
+  if p_office_id is null and exists (
+    select 1 from public.reservations r
+     where r.office_id = v_office_id and r.id is distinct from p_except_id
+       and r.status in ('reserved','checked_in')
+       and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+  ) then
+    raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+  end if;
+  select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
+  if exists (
+    select 1 from public.reservations r
+     where r.level_id = v_level_id and r.id is distinct from p_except_id
+       and r.status in ('reserved','checked_in')
+       and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
+  ) then
+    raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+  end if;
+end;
+$fn$;
+revoke execute on function public.assert_place_free(uuid, uuid, uuid, timestamptz, timestamptz, uuid)
+  from public, anon, authenticated;
+
+-- ── the callers, each at asserted anchors of its body ───────────────────────
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text
+language plpgsql
+as $f$
+declare
+  v_pattern text;
+  v_out text;
+begin
+  if (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then
+    return replace(p_def, p_old, p_new);
+  end if;
+  if position(p_old in p_def) > 0 then
+    return null;
+  end if;
+  -- the hosted body and the replay from empty may wrap lines differently: every whitespace run is whitespace
+  v_pattern := regexp_replace(btrim(p_old, E' \t\n'), '([.^$*+?()\[\]{}|\\])', '\\\1', 'g');
+  v_pattern := regexp_replace(v_pattern, '\s+', '\\s*', 'g');
+  v_out := regexp_replace(p_def, v_pattern, replace(btrim(p_new, E' \t\n'), '\', '\\'));
+  return case when v_out = p_def then null else v_out end;
+end
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public;
+
+-- #5157: the booking guard and the shortfall read member_month_units
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.assert_member_quota(uuid, timestamp with time zone)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  select * into v_member from public.members where id = p_member_id;
+  select timezone,
+         coalesce((select array_agg(x::int)
+                     from jsonb_array_elements_text(booking_rules->'open_weekdays') x),
+                  array[1,2,3,4,5]),
+         booking_rules
+    into v_tz, v_open, v_rules
+    from public.workspaces where id = v_member.workspace_id;
+  -- #446: boundary + hours-mode equivalents, defaults like the client.
+  v_gran := v_rules->>'granularity';
+  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
+  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
+  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
+
+  v_period := to_char(p_at at time zone v_tz, 'YYYY-MM');
+  v_month_first := to_date(v_period || '-01', 'YYYY-MM-DD');
+  v_period_start := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
+  v_period_end := (to_timestamp(v_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+
+  -- #3858: the share of the period
+  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
+  select count(*) into v_open_days
+  from generate_series(v_month_first,
+                       (v_month_first + interval '1 month' - interval '1 day')::date,
+                       interval '1 day') d
+  where extract(isodow from d)::int = any(v_open)
+    and not exists (select 1 from public.closure_days c
+                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
+  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
+  -- #3858: the fee and the included half-days of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
+      null;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    v_included := 0;
+    null;
+  end if;
+
+  select coalesce(sum(half_days), 0) into v_ext from public.quota_extensions
+    where member_id = p_member_id and period = v_period;
+
+  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
+  into v_used
+  from public.reservations r
+  cross join lateral (
+    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+           then 0 else 1 end as slot
+  ) s
+  where r.member_id = p_member_id
+    and r.status in ('reserved','checked_in','completed')
+    and r.starts_at >= v_period_start and r.starts_at < v_period_end
+    -- #624: outside-only bookings may be free or exempt
+    and public.reservation_counts_for_usage(r, v_rules, v_tz)
+    and public.reservation_uses_seat_quota(r);
+
+  -- #446 hours granularity: same half-day-equivalent conversion as
+  -- member_statement, so the cap and the bill agree.
+  if v_gran = 'hours' then
+    select coalesce(sum(least(2, greatest(1,
+             ceil(d.day_minutes / v_half_minutes)::int))), 0)
+    into v_used
+    from (
+      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+               as day_minutes
+      from public.reservations r
+      where r.member_id = p_member_id
+        and r.status in ('reserved','checked_in','completed')
+        and r.starts_at >= v_period_start and r.starts_at < v_period_end
+        -- #624: outside-only bookings may be free or exempt
+        and public.reservation_counts_for_usage(r, v_rules, v_tz)
+        and public.reservation_uses_seat_quota(r)
+      group by 1
+    ) d;
+  end if;
+$o$,
+    $n$
+  select * into v_member from public.members where id = p_member_id;
+  -- #5157: the units used, included and extended of the month come from one calculation (member_month_units),
+  -- the one the statement reads too
+  v_period := to_char(p_at at time zone (select w.timezone from public.workspaces w where w.id = v_member.workspace_id),
+                      'YYYY-MM');
+  select q.period_start, q.period_end, q.included_units, q.extended_units, q.used_units
+    into v_period_start, v_period_end, v_included, v_ext, v_used
+    from public.member_month_units(p_member_id, v_period) q;
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 1 of assert_member_quota is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.member_quota_shortfall(uuid, timestamp with time zone)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  select * into v_member from public.members where id = p_member_id;
+  select timezone,
+         coalesce((select array_agg(x::int)
+                     from jsonb_array_elements_text(booking_rules->'open_weekdays') x),
+                  array[1,2,3,4,5]),
+         booking_rules
+    into v_tz, v_open, v_rules
+    from public.workspaces where id = v_member.workspace_id;
+  -- #446: boundary + hours-mode equivalents, defaults like the client.
+  v_gran := v_rules->>'granularity';
+  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
+  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
+  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
+
+  v_period := to_char(p_at at time zone v_tz, 'YYYY-MM');
+  v_month_first := to_date(v_period || '-01', 'YYYY-MM-DD');
+  v_period_start := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
+  v_period_end := (to_timestamp(v_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+
+  -- #3858: the share of the period
+  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
+  select count(*) into v_open_days
+  from generate_series(v_month_first,
+                       (v_month_first + interval '1 month' - interval '1 day')::date,
+                       interval '1 day') d
+  where extract(isodow from d)::int = any(v_open)
+    and not exists (select 1 from public.closure_days c
+                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
+  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
+  -- #3858: the fee and the included half-days of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
+      null;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    v_included := 0;
+    null;
+  end if;
+
+  select coalesce(sum(half_days), 0) into v_ext from public.quota_extensions
+    where member_id = p_member_id and period = v_period;
+
+  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
+  into v_used
+  from public.reservations r
+  cross join lateral (
+    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+           then 0 else 1 end as slot
+  ) s
+  where r.member_id = p_member_id
+    and r.status in ('reserved','checked_in','completed')
+    and r.starts_at >= v_period_start and r.starts_at < v_period_end
+    -- #624: outside-only bookings may be free or exempt
+    and public.reservation_counts_for_usage(r, v_rules, v_tz)
+    and public.reservation_uses_seat_quota(r);
+
+  -- #446 hours granularity: same half-day-equivalent conversion as
+  -- member_statement, so the cap and the bill agree.
+  if v_gran = 'hours' then
+    select coalesce(sum(least(2, greatest(1,
+             ceil(d.day_minutes / v_half_minutes)::int))), 0)
+    into v_used
+    from (
+      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+               as day_minutes
+      from public.reservations r
+      where r.member_id = p_member_id
+        and r.status in ('reserved','checked_in','completed')
+        and r.starts_at >= v_period_start and r.starts_at < v_period_end
+        -- #624: outside-only bookings may be free or exempt
+        and public.reservation_counts_for_usage(r, v_rules, v_tz)
+        and public.reservation_uses_seat_quota(r)
+      group by 1
+    ) d;
+  end if;
+$o$,
+    $n$
+  select * into v_member from public.members where id = p_member_id;
+  -- #5157: the units used, included and extended of the month come from one calculation (member_month_units),
+  -- the one the statement reads too
+  v_period := to_char(p_at at time zone (select w.timezone from public.workspaces w where w.id = v_member.workspace_id),
+                      'YYYY-MM');
+  select q.period_start, q.period_end, q.included_units, q.extended_units, q.used_units
+    into v_period_start, v_period_end, v_included, v_ext, v_used
+    from public.member_month_units(p_member_id, v_period) q;
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 1 of member_quota_shortfall is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- #5157: the statement reads member_month_units (its keys and figures unchanged)
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.member_statement(uuid, text)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  v_period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
+  v_period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+$o$,
+    $n$
+  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 1 of member_statement is not where expected' using errcode = 'P0001';
+  end if;
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  select count(*) into v_open_days
+  from generate_series(v_month_first,
+                       (v_month_first + interval '1 month' - interval '1 day')::date,
+                       interval '1 day') d
+  where extract(isodow from d)::int = any(v_open)
+    and not exists (select 1 from public.closure_days c
+                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
+  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
+  -- #3858: the fee and the included half-days of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
+      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    v_included := 0;
+    v_base := 0;
+  end if;
+$o$,
+    $n$
+  -- #5157: the open days and the units used, included and extended (granted) of the month come from one calculation,
+  -- the one the booking guard and the shortfall read
+  select q.period_start, q.period_end, q.open_days, q.included_units, q.used_units, q.extended_units
+    into v_period_start, v_period_end, v_open_days, v_included, v_used, v_granted
+    from public.member_month_units(p_member_id, p_period) q;
+  -- #3858: the fee of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    v_base := 0;
+  end if;
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 2 of member_statement is not where expected' using errcode = 'P0001';
+  end if;
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
+  into v_used
+  from public.reservations r
+  cross join lateral (
+    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+           then 0 else 1 end as slot
+  ) s
+  where r.member_id = p_member_id
+    and r.status in ('reserved','checked_in','completed')
+    and r.starts_at >= v_period_start and r.starts_at < v_period_end
+    -- #624: outside-only bookings may be free or exempt
+    and public.reservation_counts_for_usage(r, v_rules, v_tz)
+    and public.reservation_uses_seat_quota(r);
+
+  -- #446 hours granularity: booked time per day converts to half-day
+  -- equivalents — one half day per STARTED half_day_hours block,
+  -- capped at 2 (a full day is two halves).
+  if v_gran = 'hours' then
+    select coalesce(sum(least(2, greatest(1,
+             ceil(d.day_minutes / v_half_minutes)::int))), 0)
+    into v_used
+    from (
+      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+               as day_minutes
+      from unnest(v_month) r
+      where true
+        and r.starts_at >= v_period_start
+        and public.reservation_uses_seat_quota(r)
+      group by 1
+    ) d;
+  end if;
+$o$,
+    $n$
+  -- #5157: v_used is member_month_units' (above)
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 3 of member_statement is not where expected' using errcode = 'P0001';
+  end if;
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  select coalesce(sum(half_days), 0) into v_granted from public.quota_extensions
+    where member_id = p_member_id and period = p_period;
+$o$,
+    $n$
+  -- #5157: v_granted is member_month_units' extended units (above)
+$n$);
+  if v_def is null then
+    raise exception '#5157: anchor 4 of member_statement is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- #5158: every booking path checks the place through assert_place_free
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.create_reservation(uuid, uuid, uuid, timestamp with time zone, timestamp with time zone, boolean, uuid, uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+        if tstzrange(coalesce(v_seat.blocked_from, '-infinity'::timestamptz),
+                     coalesce(v_seat.blocked_to, 'infinity'::timestamptz))
+           && tstzrange(v_starts, v_ends)
+           and (v_seat.blocked_from is not null or v_seat.blocked_to is not null) then
+          raise exception 'seat is blocked in that period' using errcode = 'DKK07';
+        end if;
+        -- 0059: the seat's DESK reserved as a whole blocks the seat.
+        if exists (
+          select 1 from public.reservations r
+          where r.desk_id = v_seat.desk_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+        select d.office_id into v_office_id from public.desks d where d.id = v_seat.desk_id;
+        if exists (
+          select 1 from public.reservations r
+          where r.office_id = v_office_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+        select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
+        if exists (
+          select 1 from public.reservations r
+          where r.level_id = v_level_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+$o$,
+    $n$
+        -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+        perform public.assert_place_free(v_seat.id, null, null, v_starts, v_ends);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 1 of create_reservation is not where expected' using errcode = 'P0001';
+  end if;
+  v_def := pg_temp.anchor_replace(v_def, $o$
+        if exists (
+          select 1 from public.reservations r
+          join public.seats s on s.id = r.seat_id
+          where s.desk_id = p_desk_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
+        end if;
+        select d.office_id into v_office_id from public.desks d where d.id = p_desk_id;
+        if exists (
+          select 1 from public.reservations r
+          where r.office_id = v_office_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+        select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
+        if exists (
+          select 1 from public.reservations r
+          where r.level_id = v_level_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+$o$,
+    $n$
+        -- #5158: a seat on the desk, its office or level taken: one helper, one code (DKK26)
+        perform public.assert_place_free(null, p_desk_id, null, v_starts, v_ends);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 2 of create_reservation is not where expected' using errcode = 'P0001';
+  end if;
+  v_def := pg_temp.anchor_replace(v_def, $o$
+        if exists (
+          select 1 from public.reservations r
+          join public.seats s on s.id = r.seat_id
+          join public.desks d on d.id = s.desk_id
+          where d.office_id = p_office_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
+        end if;
+        -- 0059: a desk inside reserved as a whole blocks the office too.
+        if exists (
+          select 1 from public.reservations r
+          join public.desks d on d.id = r.desk_id
+          where d.office_id = p_office_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
+        end if;
+        select o.level_id into v_level_id from public.offices o where o.id = p_office_id;
+        if exists (
+          select 1 from public.reservations r
+          where r.level_id = v_level_id
+            and r.status in ('reserved','checked_in')
+            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+        ) then
+          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+        end if;
+$o$,
+    $n$
+        -- #5158: a seat or a desk in the office, its level taken: one helper, one code (DKK26)
+        perform public.assert_place_free(null, null, p_office_id, v_starts, v_ends);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 3 of create_reservation is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.kiosk_act(uuid, text, text, uuid, timestamp with time zone, timestamp with time zone, uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+      if tstzrange(coalesce(v_seat.blocked_from, '-infinity'::timestamptz),
+                   coalesce(v_seat.blocked_to, 'infinity'::timestamptz))
+         && tstzrange(v_starts, v_ends)
+         and (v_seat.blocked_from is not null or v_seat.blocked_to is not null) then
+        raise exception 'seat is blocked in that period' using errcode = 'DKK07';
+      end if;
+      -- 0059: the seat's DESK reserved as a whole blocks the walk-up too.
+      if exists (
+        select 1 from public.reservations r
+        where r.desk_id = v_seat.desk_id
+          and r.status in ('reserved','checked_in')
+          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+      ) then
+        raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
+      end if;
+      select d.office_id into v_office_id from public.desks d where d.id = v_seat.desk_id;
+      if exists (
+        select 1 from public.reservations r
+        where r.office_id = v_office_id
+          and r.status in ('reserved','checked_in')
+          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+      ) then
+        raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+      end if;
+      if exists (
+        select 1 from public.reservations r
+        where r.level_id = (select o.level_id from public.offices o where o.id = v_office_id)
+          and r.status in ('reserved','checked_in')
+          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
+      ) then
+        raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+      end if;
+$o$,
+    $n$
+      -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+      perform public.assert_place_free(v_seat.id, null, null, v_starts, v_ends);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 1 of kiosk_act is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.create_series(uuid, uuid, timestamp with time zone, timestamp with time zone, text, timestamp with time zone, uuid, uuid, uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+        if p_seat_id is not null then
+          -- blocked seats too (#161)
+          perform public.assert_seat_not_blocked(p_seat_id, v_start, v_end);
+        elsif p_desk_id is not null then
+          -- Cross-scale conflicts, desk scale (create_reservation v7).
+          if exists (
+            select 1 from public.reservations r
+            join public.seats s on s.id = r.seat_id
+            where s.desk_id = p_desk_id
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
+          end if;
+          if exists (
+            select 1 from public.reservations r
+            where r.office_id = v_office_of
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+          end if;
+          if exists (
+            select 1 from public.reservations r
+            where r.level_id = v_level_of
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+          end if;
+        elsif p_office_id is not null then
+          if exists (
+            select 1 from public.reservations r
+            join public.seats s on s.id = r.seat_id
+            join public.desks d on d.id = s.desk_id
+            where d.office_id = p_office_id
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
+          end if;
+          if exists (
+            select 1 from public.reservations r
+            join public.desks d on d.id = r.desk_id
+            where d.office_id = p_office_id
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
+          end if;
+          if exists (
+            select 1 from public.reservations r
+            where r.level_id = v_level_of
+              and r.status in ('reserved','checked_in')
+              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
+          ) then
+            raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+          end if;
+        else
+          if public.level_has_conflict(p_level_id, v_start, v_end) then
+            raise exception 'the level has reservations in that period' using errcode = 'DKK26';
+          end if;
+        end if;
+$o$,
+    $n$
+        if p_level_id is not null then
+          if public.level_has_conflict(p_level_id, v_start, v_end) then
+            raise exception 'the level has reservations in that period' using errcode = 'DKK26';
+          end if;
+        else
+          -- #5158: a blocked seat, a taken parent or child place: one helper, one code (DKK07, DKK26)
+          perform public.assert_place_free(p_seat_id, p_desk_id, p_office_id, v_start, v_end);
+        end if;
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 1 of create_series is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.admin_create_reservation_for(uuid, uuid, uuid, timestamp with time zone, timestamp with time zone, uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+    perform public.assert_seat_not_blocked(p_seat_id, p_starts_at, p_ends_at);
+$o$,
+    $n$
+    -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+    perform public.assert_place_free(p_seat_id, null, null, p_starts_at, p_ends_at);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 1 of admin_create_reservation_for is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.update_reservation(uuid, timestamp with time zone, timestamp with time zone)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$
+  if v_res.seat_id is not null then
+    perform public.assert_seat_not_blocked(
+      v_res.seat_id, p_starts_at, p_ends_at);
+  end if;
+$o$,
+    $n$
+  -- #5158: a blocked seat, a taken parent or child place at the new times, the booking itself left out: one helper,
+  -- one code (DKK07, DKK26); a level's booking is left to the hierarchy guard
+  perform public.assert_place_free(v_res.seat_id, v_res.desk_id, v_res.office_id, p_starts_at, p_ends_at, v_res.id);
+$n$);
+  if v_def is null then
+    raise exception '#5158: anchor 1 of update_reservation is not where expected' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+notify pgrst, 'reload schema';
+select public.set_deskilo_schema_version(1202);
