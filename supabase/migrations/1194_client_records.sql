@@ -102,7 +102,7 @@ on conflict (key) do nothing;
 -- audience: all row readers (the policy's terms, read with the policy by whoever reads the policies)
 -- every policy kept from before reads version 1, operational, clocked from the last contact, anonymised at its end; its
 -- name, period and basis stay as they were
--- BEGIN UPGRADE 1186_client_records.sql
+-- BEGIN UPGRADE 1194_client_records.sql
 alter table public.retention_policies
   add column version integer not null default 1 check (version >= 1),
   add column effective_from date,
@@ -1002,4 +1002,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 -- END PERSONAL EXPORT ROWS
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1186);
+select public.set_deskilo_schema_version(1194);

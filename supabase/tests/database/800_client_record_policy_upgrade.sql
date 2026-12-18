@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4182 (1186): the retention policies kept from before take the client records' terms. Policies in the shape before
--- (one with no period, one retired, two businesses' policies of the same name) go through 1186's own upgrade: each keeps
+-- #4182 (1194): the retention policies kept from before take the client records' terms. Policies in the shape before
+-- (one with no period, one retired, two businesses' policies of the same name) go through 1194's own upgrade: each keeps
 -- its name, period, basis and retirement, and reads version 1, operational, clocked from the last contact and anonymised
 -- at its end. A change of its terms afterwards raises its version; a save that changes none keeps it.
--- The block between the UPGRADE markers is 1186's own text. Rolled back.
+-- The block between the UPGRADE markers is 1194's own text. Rolled back.
 --
 -- Why the rows from before are written with the ordinary triggers off: this file writes them, changes the table's shape
 -- and updates them in ONE transaction, which no installation does. Within a transaction, system_columns_stamp (the
@@ -21,7 +21,7 @@ create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041821' || lpad(n::text, 4, '0'))::uuid;
 $$;
 
--- the shape before 1186
+-- the shape before 1194
 alter table public.retention_policies
   drop column version, drop column effective_from, drop column category, drop column clock_start, drop column end_action;
 
@@ -42,7 +42,7 @@ create temp table before_upgrade as
   select id, workspace_id, name, period_months, basis, retired_at from public.retention_policies
    where id in (pg_temp.u(201), pg_temp.u(202), pg_temp.u(203), pg_temp.u(204));
 
--- BEGIN UPGRADE 1186_client_records.sql
+-- BEGIN UPGRADE 1194_client_records.sql
 alter table public.retention_policies
   add column version integer not null default 1 check (version >= 1),
   add column effective_from date,
