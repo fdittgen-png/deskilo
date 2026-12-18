@@ -1319,6 +1319,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre message n’a pas été envoyé. Votre brouillon est conservé ; veuillez réessayer.';
 
   @override
+  String get applicationsColumnDate => 'Demandé le';
+
+  @override
+  String get applicationsColumnWorkspace => 'Espace de travail';
+
+  @override
   String get applicationsEmpty => 'Aucune demande d’accès.';
 
   @override
@@ -1726,6 +1732,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Objet';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -27988,6 +27997,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Demandes de message';
+
+  @override
+  String get messageSearchColumnFound => 'Résultat';
 
   @override
   String get messageSearchGroups => 'Groupes';

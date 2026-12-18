@@ -13,7 +13,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -175,9 +174,6 @@ class _PaymentsListState extends ConsumerState<_PaymentsList> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final rows = <Widget>[
-      for (final p in widget.first.items) _PaymentRow(payment: p),
-    ];
     // #3627 — the payments themselves, for the desk's table; [tail] what
     // follows them (a failed page, a page being read, the next page).
     final payments = [...widget.first.items];
@@ -189,7 +185,6 @@ class _PaymentsListState extends ConsumerState<_PaymentsList> {
       final value = ref.watch(provider);
       if (value.hasValue) {
         final page = value.requireValue;
-        rows.addAll([for (final p in page.items) _PaymentRow(payment: p)]);
         payments.addAll(page.items);
         next = page.nextCursor;
       } else if (value.hasError && !value.isLoading) {
@@ -221,22 +216,20 @@ class _PaymentsListState extends ConsumerState<_PaymentsList> {
         ),
       );
     }
-    if (WindowClass.of(context).index >= WindowClass.expanded.index) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: RecordedPaymentsTable(
-              payments: payments,
-              complete: complete,
-              cardBuilder: (_, p) => _PaymentRow(payment: p),
-            ),
+    // #4795 -- the one RecordsTable at every width: a table at the desk, the rows as cards on a phone.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: RecordedPaymentsTable(
+            payments: payments,
+            complete: complete,
+            cardBuilder: (_, p) => _PaymentRow(payment: p),
           ),
-          ...tail,
-        ],
-      );
-    }
-    return ListView(padding: AppSpacing.mdAll, children: [...rows, ...tail]);
+        ),
+        ...tail,
+      ],
+    );
   }
 }
 

@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../widgets/backend_candidate_form.dart';
@@ -65,81 +66,93 @@ class _BackendScreenState extends ConsumerState<BackendScreen> {
         title: l10n.backendServerTitle,
         actions: [HelpDot(topic, anchor: HelpAnchor.backendServer)],
       ),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
-        children: [
-          Card(
-            key: const ValueKey('backend-status'),
-            child: ListTile(
-              leading: Icon(
-                isDefault ? Icons.cloud_outlined : Icons.dns_outlined,
-                color: scheme.primary,
-              ),
-              title: Text(switchPending
-                  ? (l10n.backendPendingTitle)
-                  : (l10n.backendCurrentTitle)),
-              subtitle: Text(endpoint == null
-                  ? ''
-                  : isDefault
-                      ? (l10n.backendServerDefault(endpoint.host))
-                      : (l10n.backendServerCustom(endpoint.host))),
-              trailing: endpoint == null
-                  ? null
-                  : IconButton(
-                      key: const ValueKey('backend-share'),
-                      tooltip: l10n.backendShare,
-                      icon: const Icon(Icons.qr_code_2),
-                      onPressed: () => _share(endpoint),
-                    ),
-            ),
-          ),
-          if (switchPending) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Card(
-              key: const ValueKey('backend-pending'),
-              child: Padding(
-                padding: AppSpacing.mdAll,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(l10n.backendPendingBody(
-                            Uri.tryParse(booted)?.host ?? booted,
-                            endpoint.host)),
-                    if (pending != null) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton(
-                        key: const ValueKey('backend-pending-undo'),
-                        onPressed: _undo,
-                        child: Text(l10n.backendPendingUndo),
-                      ),
-                    ],
-                  ],
+      // #4795 -- a sectioned page: what this device uses, then the way to another server.
+      body: SectionedPage(
+        id: 'backend',
+        sections: [
+          PageSection(
+            id: 'current',
+            title: l10n.backendCurrentTitle,
+            card: false,
+            children: [
+              Card(
+                key: const ValueKey('backend-status'),
+                child: ListTile(
+                  leading: Icon(
+                    isDefault ? Icons.cloud_outlined : Icons.dns_outlined,
+                    color: scheme.primary,
+                  ),
+                  title: Text(switchPending ? l10n.backendPendingTitle : l10n.backendServerTitle),
+                  subtitle: Text(endpoint == null
+                      ? ''
+                      : isDefault
+                          ? (l10n.backendServerDefault(endpoint.host))
+                          : (l10n.backendServerCustom(endpoint.host))),
+                  trailing: endpoint == null
+                      ? null
+                      : IconButton(
+                          key: const ValueKey('backend-share'),
+                          tooltip: l10n.backendShare,
+                          icon: const Icon(Icons.qr_code_2),
+                          onPressed: () => _share(endpoint),
+                        ),
                 ),
               ),
-            ),
-          ],
-          if (endpoint != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            ServerFactsCard(
-              endpoint: endpoint,
-              isDefault: isDefault,
-              lastSuccessfulTest: _lastOk,
-            ),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          BackendCandidateForm(
-            topic: topic,
-            isDefault: isDefault,
-            initial: widget.candidate?.endpoint ?? (isDefault ? null : endpoint),
-            onApply: _apply,
-            onVerified: (at) => setState(() => _lastOk = at),
+              if (switchPending) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Card(
+                  key: const ValueKey('backend-pending'),
+                  child: Padding(
+                    padding: AppSpacing.mdAll,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l10n.backendPendingBody(
+                                Uri.tryParse(booted)?.host ?? booted,
+                                endpoint.host)),
+                        if (pending != null) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          OutlinedButton(
+                            key: const ValueKey('backend-pending-undo'),
+                            onPressed: _undo,
+                            child: Text(l10n.backendPendingUndo),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              if (endpoint != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                ServerFactsCard(
+                  endpoint: endpoint,
+                  isDefault: isDefault,
+                  lastSuccessfulTest: _lastOk,
+                ),
+              ],
+              if (!isDefault) ...[
+                const SizedBox(height: AppSpacing.sm),
+                ServerResetAction(onReset: () => _apply(null)),
+              ],
+            ],
           ),
-          const SizedBox(height: AppSpacing.sm),
-          BackendHowTo(topic: topic),
-          if (!isDefault) ...[
-            const SizedBox(height: AppSpacing.sm),
-            ServerResetAction(onReset: () => _apply(null)),
-          ],
+          PageSection(
+            id: 'own',
+            title: l10n.backendHowTitle,
+            card: false,
+            children: [
+              BackendCandidateForm(
+                topic: topic,
+                isDefault: isDefault,
+                initial: widget.candidate?.endpoint ?? (isDefault ? null : endpoint),
+                onApply: _apply,
+                onVerified: (at) => setState(() => _lastOk = at),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              BackendHowTo(topic: topic),
+            ],
+          ),
         ],
       ),
     );

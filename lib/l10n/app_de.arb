@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Angefragt am",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Arbeitsbereich",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "Keine Arbeitsplatzanfragen.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -731,6 +739,10 @@
   "attentionAdmit": "{count, plural, one{1 Beitrittsanfrage annehmen} other{{count} Beitrittsanfragen annehmen}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Betrifft",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Die Sprache der Dokumente bestätigen",
   "attentionDecide": "Entscheiden: {subject}",
@@ -15870,6 +15882,10 @@
   },
   "messageRequestsHint": "Diese Personen gehören nicht zu denen, von denen Sie erreichbar sein wollten. Sie erfahren Ihre Entscheidung nicht.",
   "messageRequestsTitle": "Nachrichtenanfragen",
+  "messageSearchColumnFound": "Ergebnis",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Gruppen",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"

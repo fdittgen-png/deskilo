@@ -1306,6 +1306,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your message was not sent. Your draft is kept; please try again.';
 
   @override
+  String get applicationsColumnDate => 'Requested on';
+
+  @override
+  String get applicationsColumnWorkspace => 'Workspace';
+
+  @override
   String get applicationsEmpty => 'No workspace requests.';
 
   @override
@@ -1706,6 +1712,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'About';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -27658,6 +27667,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Message requests';
+
+  @override
+  String get messageSearchColumnFound => 'Result';
 
   @override
   String get messageSearchGroups => 'Groups';
