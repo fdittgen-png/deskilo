@@ -1314,6 +1314,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su mensaje no se ha enviado. Se conserva el borrador; inténtelo de nuevo.';
 
   @override
+  String get applicationsColumnDate => 'Solicitado el';
+
+  @override
+  String get applicationsColumnWorkspace => 'Espacio de trabajo';
+
+  @override
   String get applicationsEmpty => 'No hay solicitudes de acceso.';
 
   @override
@@ -1734,6 +1740,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Asunto';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -27974,6 +27983,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Solicitudes de mensaje';
+
+  @override
+  String get messageSearchColumnFound => 'Resultado';
 
   @override
   String get messageSearchGroups => 'Grupos';

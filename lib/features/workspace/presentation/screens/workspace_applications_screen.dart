@@ -5,11 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/workspace_application.dart';
 import '../../providers/workspace_application_providers.dart';
@@ -27,6 +25,17 @@ class WorkspaceApplicationsScreen extends ConsumerStatefulWidget {
 class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
   String? _account;
   final _pages = <ApplicationCursor>[];
+
+  void _open(WorkspaceApplication application, String account) =>
+      showTask<void>(
+        context,
+        size: TaskSize.standard,
+        builder: (_) => WorkspaceApplicationThread(
+          application: application,
+          account: account,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final account = ref.watch(authStateProvider).value;
@@ -37,94 +46,105 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
     final l10n = context.l10n;
     final provider = workspaceApplicationsProvider(before: _pages.lastOrNull);
     final applications = ref.watch(provider);
-    return Scaffold(
-      appBar: pageBar(context,
-        title: l10n.applicationsTitle,
-        actions: [
-          IconButton(
-            key: const ValueKey('workspace-applications-pending-approval-refresh'),
-            tooltip: l10n.invoiceIssueCheckAgain,
-            onPressed: () => ref.invalidate(provider),
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
-      body: account == null
+    final rows = applications.recordRows;
+    final format = appFormatOf(context);
+    String date(WorkspaceApplication a) =>
+        format.dates(DateShape.date).format(format.wall(a.createdAt));
+    // #4795 -- a Records page: the person's requests in a table, each opening its thread on the task surface.
+    return MasterListPage(
+      title: l10n.applicationsTitle,
+      intro: l10n.applicationDiscussionHint,
+      actions: [
+        IconButton(
+          key: const ValueKey('workspace-applications-pending-approval-refresh'),
+          tooltip: l10n.invoiceIssueCheckAgain,
+          onPressed: () => ref.invalidate(provider),
+          icon: const Icon(Icons.refresh),
+        ),
+      ],
+      table: account == null
           ? const SizedBox.shrink()
-          : switch (applications) {
-              AsyncData(value: final rows) => ListView(
-                padding: AppSpacing.mdAll,
-                children: [
-                  Text(
-                    l10n.applicationDiscussionHint,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  if (rows.isEmpty)
-                    Text(l10n.applicationsEmpty),
-                  for (final application in rows)
-                    Card(
-                      child: ListTile(
-                        key: ValueKey('application-${application.id}'),
-                        leading: Icon(switch (application.outcome) {
-                          ApplicationOutcome.rejected =>
-                            Icons.person_off_outlined,
-                          ApplicationOutcome.confirmed =>
-                            Icons.how_to_reg_outlined,
-                          null => Icons.hourglass_top_outlined,
-                        }),
-                        title: Text(application.workspaceName),
-                        subtitle: Text(
-                          [
-                            if (!application.isApplicant)
-                              application.applicantName,
-                            applicationStatusLabel(l10n, application),
-                            appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(application.createdAt)),
-                          ].where((value) => value.isNotEmpty).join(' · '),
-                        ),
-                        trailing: const Icon(Icons.chat_bubble_outline),
-                        onTap: () => showTask<void>(
-                          context,
-                          size: TaskSize.standard,
-                          builder: (_) => WorkspaceApplicationThread(
-                            application: application,
-                            account: account,
-                          ),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: RecordsTable<WorkspaceApplication>(
+                    tableId: 'workspace-applications',
+                    rows: rows,
+                    state: applications.recordsState,
+                    error: applications.error,
+                    onRetry: () => ref.invalidate(provider),
+                    complete: rows.length < 50,
+                    keyOf: (a) => a.id,
+                    searchText: (a) =>
+                        '${a.workspaceName} ${a.applicantName} ${applicationStatusLabel(l10n, a)}',
+                    onOpen: (a) => _open(a, account),
+                    empty: Center(child: Text(l10n.applicationsEmpty)),
+                    columns: [
+                      RecordColumn(
+                        id: 'workspace',
+                        label: l10n.applicationsColumnWorkspace,
+                        flex: 3,
+                        hideable: false,
+                        sortKey: (a) => a.workspaceName.toLowerCase(),
+                        cell: (_, a) => Text(
+                          a.workspaceName,
+                          key: ValueKey('application-${a.id}'),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                    ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      IconButton(
-                        key: const ValueKey('workspace-applications-chevron-left'),
-                        tooltip: MaterialLocalizations.of(context)
-                            .previousPageTooltip,
-                        onPressed: _pages.isEmpty
-                            ? null
-                            : () => setState(_pages.removeLast),
-                        icon: const Icon(Icons.chevron_left),
+                      RecordColumn(
+                        id: 'state',
+                        label: l10n.masterListState,
+                        flex: 2,
+                        sortKey: (a) => applicationStatusLabel(l10n, a),
+                        cell: (_, a) => Text(applicationStatusLabel(l10n, a)),
                       ),
-                      IconButton(
-                        key: const ValueKey('workspace-applications-chevron-right'),
-                        tooltip: MaterialLocalizations.of(context)
-                            .nextPageTooltip,
-                        onPressed: rows.length < 50
-                            ? null
-                            : () =>
-                                  setState(() => _pages.add(rows.last.cursor)),
-                        icon: const Icon(Icons.chevron_right),
+                      RecordColumn(
+                        id: 'date',
+                        label: l10n.applicationsColumnDate,
+                        staysBeside: false,
+                        sortKey: (a) => a.createdAt,
+                        cell: (_, a) => Text(date(a)),
                       ),
                     ],
+                    cardBuilder: (context, a) =>
+                        RecordCard<WorkspaceApplication>(
+                          key: ValueKey('application-${a.id}'),
+                          row: a,
+                          title: a.workspaceName,
+                          subtitle: [
+                            if (!a.isApplicant) a.applicantName,
+                            applicationStatusLabel(l10n, a),
+                            date(a),
+                          ].where((value) => value.isNotEmpty).join(' · '),
+                        ),
                   ),
-                ],
-              ),
-              AsyncError(:final error) => ReadFailureBanner(
-                error: error,
-                retryKey: const ValueKey('workspace-applications-retry'),
-                onRetry: () => ref.invalidate(provider),
-              ),
-              _ => const LoadingView(),
-            },
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      key: const ValueKey('workspace-applications-chevron-left'),
+                      tooltip:
+                          MaterialLocalizations.of(context).previousPageTooltip,
+                      onPressed: _pages.isEmpty
+                          ? null
+                          : () => setState(_pages.removeLast),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    IconButton(
+                      key: const ValueKey('workspace-applications-chevron-right'),
+                      tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                      onPressed: rows.length < 50
+                          ? null
+                          : () => setState(() => _pages.add(rows.last.cursor)),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 }

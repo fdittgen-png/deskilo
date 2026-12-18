@@ -2204,6 +2204,18 @@ abstract class AppLocalizations {
   /// **'Your message was not sent. Your draft is kept; please try again.'**
   String get applicationReplyFailed;
 
+  /// Column of the day a workspace request was sent (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on'**
+  String get applicationsColumnDate;
+
+  /// Column of the workspace a request was sent to (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get applicationsColumnWorkspace;
+
   /// Workspace admission history and discussion (#1791)
   ///
   /// In en, this message translates to:
@@ -2845,6 +2857,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Admit 1 person asking to join} other{Admit {count} people asking to join}}'**
   String attentionAdmit(int count);
+
+  /// Column of what a pending decision is about and since when (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get attentionColumnAbout;
 
   /// #3850 the to-do of a business whose document language waits for confirmation
   ///
@@ -44043,6 +44061,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message requests'**
   String get messageRequestsTitle;
+
+  /// Column of what the messaging search found: a person, a group or a message (#4795)
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get messageSearchColumnFound;
 
   /// #687 - messaging search
   ///

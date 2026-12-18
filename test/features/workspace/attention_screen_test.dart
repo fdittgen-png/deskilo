@@ -43,8 +43,14 @@ Attention _item(AttentionKind kind, {int days = 0, int count = 1}) => Attention(
       count: count,
     );
 
-Future<void> _pump(WidgetTester tester, List<Attention> items) async {
-  tester.view.physicalSize = const Size(800, 1400);
+// A phone: the lines are the records table's cards (#4795); the desk's
+// table is read by its own test below.
+Future<void> _pump(
+  WidgetTester tester,
+  List<Attention> items, {
+  Size size = const Size(400, 1400),
+}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -150,8 +156,10 @@ void main() {
     ]);
 
     final texts = tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .expand((t) => [(t.title! as Text).data!, (t.subtitle! as Text).data!])
+        .widgetList<Text>(
+          find.descendant(of: find.byType(ListTile), matching: find.byType(Text)),
+        )
+        .map((t) => t.data!)
         .toList();
     expect(texts, contains('Admit 2 people asking to join'));
     expect(texts, contains('Invoice 3 members for the month'));
@@ -203,12 +211,36 @@ void main() {
     ]);
     final tile = tester.widget<ListTile>(find.byType(ListTile));
     expect((tile.title! as Text).data, 'Decide: Expense');
-    expect((tile.subtitle! as Text).data, contains('24.50'));
+    final about = tester.widget<Text>(
+      find.descendant(of: find.byType(AttentionAbout), matching: find.byType(Text)),
+    );
+    expect(about.data, contains('24.50'));
+  });
+
+  testWidgets('#4795 -- at the desk the decisions are a table in the ranked order', (
+    tester,
+  ) async {
+    await _pump(tester, [
+      _item(AttentionKind.configuration),
+      _item(AttentionKind.money),
+    ], size: const Size(1000, 1400));
+
+    expect(find.byType(ListTile), findsNothing);
+    final first = tester.getTopLeft(find.byKey(AttentionScreen.rowKeyFor(0)));
+    final second = tester.getTopLeft(find.byKey(AttentionScreen.rowKeyFor(1)));
+    expect(
+      tester.widget<Text>(find.byKey(AttentionScreen.rowKeyFor(0))).data,
+      'Decide: Service',
+    );
+    expect(first.dy, lessThan(second.dy));
   });
 
   testWidgets('a tap opens the screen where the decision is made', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final opened = <String>[];
     final router = GoRouter(
       initialLocation: '/attention',

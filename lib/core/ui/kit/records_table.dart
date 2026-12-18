@@ -21,6 +21,7 @@ import '../../storage/prefs_stores.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/window_class.dart';
 import '../mouse_presence.dart';
+import 'kit_metrics.dart';
 import 'list_detail_open.dart';
 import 'records_table_cells.dart';
 import 'records_table_model.dart';
@@ -227,7 +228,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             final selected = _c.selected;
             final room = WindowClass.ofWidth(box.maxWidth);
             widget.onShown?.call([for (final r in shown) widget.keyOf(r)]);
-            return Column(
+            final column = Column(
               children: [
                 RecordsToolbar<T>(
                   controller: _c,
@@ -253,6 +254,12 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                 const Divider(height: 1),
                 _footer(shown, room),
               ],
+            );
+            // #4795 -- too short for its filter, rows and footer (a phone with its keyboard up): one scroll.
+            final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
+            if (box.maxHeight >= floor) return column;
+            return SingleChildScrollView(
+              child: SizedBox(height: floor, child: column),
             );
           },
         ),

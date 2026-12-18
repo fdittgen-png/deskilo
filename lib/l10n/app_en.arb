@@ -1719,6 +1719,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Requested on",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Workspace",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No workspace requests.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -2265,6 +2273,10 @@
         "type": "int"
       }
     }
+  },
+  "attentionColumnAbout": "About",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirm the language of the documents",
   "@attentionConfirmDocumentLanguage": {
@@ -36688,6 +36700,10 @@
   "messageRequestsTitle": "Message requests",
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
+  },
+  "messageSearchColumnFound": "Result",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
   },
   "messageSearchGroups": "Groups",
   "@messageSearchGroups": {

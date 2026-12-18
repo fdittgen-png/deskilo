@@ -11,8 +11,9 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/debouncer.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/search_field.dart';
-import '../../../../core/ui/labeled_rows.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/conversation.dart';
 import '../../domain/member.dart';
 import '../../domain/member_note.dart';
@@ -21,6 +22,12 @@ import '../../providers/conversation_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/conversation_avatar.dart';
 import '../widgets/conversation_thread.dart';
+
+/// The three kinds of answer.
+enum _HitKind { person, group, message }
+
+/// One answer: what it is, what it reads, and what a tap opens (none for a message with no thread).
+typedef _Hit = ({_HitKind kind, String id, String title, String detail, Widget leading, VoidCallback? open});
 
 /// Searching the messaging centre (#687): people, groups and message
 /// text in one field.
@@ -131,79 +138,130 @@ class _MessageSearchScreenState extends ConsumerState<_MessageSearchScreen> {
                     style: theme.textTheme.bodySmall,
                   ),
                 )
-              : ListView(
-                  key: const ValueKey('message-search-results'),
-                  children: [
-                    if (people.isNotEmpty)
-                      _header(l10n.messageSearchPeople),
-                    for (final m in people)
-                      ListTile(
-                        key: ValueKey('search-person-${m.id}'),
-                        leading: MemberAvatarByMember(
-                          memberId: m.id,
-                          name: names[m.id] ?? '',
-                        ),
-                        title: Text(names[m.id] ?? ''),
-                        onTap: () => _openWith(m.id),
-                      ),
-                    if (groups.isNotEmpty)
-                      _header(l10n.messageSearchGroups),
-                    for (final c in groups)
-                      ListTile(
-                        key: ValueKey('search-group-${c.id}'),
-                        leading: ConversationAvatar(
-                          conversationId: c.id,
-                          title: c.title ?? '',
-                          avatarPath: c.avatarPath,
-                        ),
-                        title: Text(c.title ?? ''),
-                        subtitle: Text(
-                          l10n.conversationMemberCount(c.participantCount),
-                        ),
-                        onTap: () => _openConversation(c.id),
-                      ),
-                    if (messages.isNotEmpty)
-                      _header(l10n.messagesTitle),
-                    for (final note in messages)
-                      ListTile(
-                        key: ValueKey('search-message-${note.id}'),
-                        leading: const Icon(Icons.chat_bubble_outline),
-                        title: Text(
-                          // #821 — labels, never raw reference tokens.
-                          notePlainText(note.body),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        subtitle: Text(
-                          '${names[note.fromMemberId] ?? ''} · '
-                          '${appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(note.createdAt))}',
-                        ),
-                        // A message with no conversation is a pre-0125
-                        // note or an admin broadcast — it has no thread
-                        // to open, and a dead tap is worse than none.
-                        enabled: note.conversationId != null,
-                        onTap: note.conversationId == null
-                            ? null
-                            : () => _openConversation(note.conversationId!),
-                      ),
-                  ],
-                ),
+              : _results(l10n, people: people, groups: groups, messages: messages, names: names),
     );
   }
 
-  Widget _header(String text) => SectionHeading(
-        text,
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.md,
-          AppSpacing.lg,
-          AppSpacing.xs,
+  // #4795 -- the results in a records table: the kind is a column and a chip, so the three never blur; cards on a
+  // phone.
+  Widget _results(
+    AppLocalizations l10n, {
+    required List<Member> people,
+    required List<Conversation> groups,
+    required List<MemberNote> messages,
+    required Map<String, String> names,
+  }) => Padding(
+    padding: AppSpacing.gutterAll,
+    child: RecordsTable<_Hit>(
+      key: const ValueKey('message-search-results'),
+      tableId: 'message-search',
+      rows: [
+        for (final m in people)
+          (
+            kind: _HitKind.person,
+            id: m.id,
+            title: names[m.id] ?? '',
+            detail: '',
+            leading: MemberAvatarByMember(memberId: m.id, name: names[m.id] ?? ''),
+            open: () => _openWith(m.id),
+          ),
+        for (final c in groups)
+          (
+            kind: _HitKind.group,
+            id: c.id,
+            title: c.title ?? '',
+            detail: l10n.conversationMemberCount(c.participantCount),
+            leading: ConversationAvatar(
+              conversationId: c.id,
+              title: c.title ?? '',
+              avatarPath: c.avatarPath,
+            ),
+            open: () => _openConversation(c.id),
+          ),
+        for (final note in messages)
+          (
+            kind: _HitKind.message,
+            id: note.id,
+            // #821 — labels, never raw reference tokens.
+            title: notePlainText(note.body),
+            detail:
+                '${names[note.fromMemberId] ?? ''} · '
+                '${appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(note.createdAt))}',
+            leading: const Icon(Icons.chat_bubble_outline),
+            // A message with no conversation is a pre-0125 note or an admin broadcast — it has no
+            // thread to open, and a dead tap is worse than none: its line is shown disabled.
+            open: note.conversationId == null
+                ? null
+                : () => _openConversation(note.conversationId!),
+          ),
+      ],
+      keyOf: _keyOf,
+      searchText: (h) => '${h.title} ${h.detail}',
+      onOpen: (h) => h.open?.call(),
+      empty: const SizedBox.shrink(),
+      chips: [
+        for (final kind in _HitKind.values)
+          RecordChip(id: kind.name, label: _kindLabel(l10n, kind), keeps: (h) => h.kind == kind),
+      ],
+      columns: [
+        RecordColumn(
+          id: 'found',
+          label: l10n.messageSearchColumnFound,
+          flex: 4,
+          hideable: false,
+          cell: (_, h) => Row(
+            children: [
+              h.leading,
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  h.title,
+                  key: ValueKey(_keyOf(h)),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
-        style: Theme.of(context)
-            .textTheme
-            .labelMedium
-            ?.copyWith(color: Theme.of(context).colorScheme.primary),
-      );
+        RecordColumn(
+          id: 'kind',
+          label: l10n.myReservationsColumnKind,
+          sortKey: (h) => h.kind.index,
+          cell: (_, h) => Text(_kindLabel(l10n, h.kind)),
+        ),
+        RecordColumn(
+          id: 'detail',
+          label: l10n.exportColumnNameDetails,
+          flex: 2,
+          staysBeside: false,
+          cell: (_, h) => Text(h.detail, overflow: TextOverflow.ellipsis),
+        ),
+      ],
+      cardBuilder: (_, h) => ListTile(
+        key: ValueKey(_keyOf(h)),
+        leading: h.leading,
+        title: Text(h.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          [_kindLabel(l10n, h.kind), h.detail].where((part) => part.isNotEmpty).join(' · '),
+        ),
+        enabled: h.open != null,
+      ),
+    ),
+  );
+
+  /// The key of a result, by its kind: the recorder and the tests press it.
+  static String _keyOf(_Hit h) => switch (h.kind) {
+    _HitKind.person => 'search-person-${h.id}',
+    _HitKind.group => 'search-group-${h.id}',
+    _HitKind.message => 'search-message-${h.id}',
+  };
+
+  /// The label of a kind of result: the people, the groups, the messages.
+  static String _kindLabel(AppLocalizations l10n, _HitKind kind) => switch (kind) {
+    _HitKind.person => l10n.messageSearchPeople,
+    _HitKind.group => l10n.messageSearchGroups,
+    _HitKind.message => l10n.messagesTitle,
+  };
 
   /// A PERSON opens the thread with them, creating it if this is the
   /// first word — which is the whole point of finding them here.

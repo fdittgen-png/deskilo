@@ -42,5 +42,13 @@
   "applicationReplyFailed": "Su mensaje no se ha enviado. Se conserva el borrador; inténtelo de nuevo.",
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
+  },
+  "applicationsColumnWorkspace": "Espacio de trabajo",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
+  "applicationsColumnDate": "Solicitado el",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
   }
 }

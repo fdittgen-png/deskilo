@@ -1315,6 +1315,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Nachricht wurde nicht gesendet. Ihr Entwurf bleibt erhalten; bitte versuchen Sie es erneut.';
 
   @override
+  String get applicationsColumnDate => 'Angefragt am';
+
+  @override
+  String get applicationsColumnWorkspace => 'Arbeitsbereich';
+
+  @override
   String get applicationsEmpty => 'Keine Arbeitsplatzanfragen.';
 
   @override
@@ -1735,6 +1741,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Betrifft';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -28055,6 +28064,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Nachrichtenanfragen';
+
+  @override
+  String get messageSearchColumnFound => 'Ergebnis';
 
   @override
   String get messageSearchGroups => 'Gruppen';
