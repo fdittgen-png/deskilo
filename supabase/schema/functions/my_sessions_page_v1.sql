@@ -45,7 +45,7 @@ begin
     into v_rows
     from (
       select b.id, b.workspace_id, w.name as workspace_name, b.session_id, b.member_id,
-             s.service_id, coalesce(v.name, '') as service_name,
+             s.service_id, s.origin, coalesce(v.name, '') as service_name,
              coalesce(pr.display_name, '') as practitioner_name, coalesce(r.name, '') as room_name,
              s.starts_at, s.ends_at, b.state, b.waiting_position, b.offered_until, b.cancel_deadline,
              -- the window of session_check_in_me_v1: none while the business checks people in at the door only, from

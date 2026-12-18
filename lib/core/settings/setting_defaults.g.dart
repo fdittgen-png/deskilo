@@ -258,6 +258,8 @@ abstract final class SettingDefaults {
   static const int sessionsCancelDeadlineHours = 12;
   /// `sessions.check_in_opens_minutes`
   static const int sessionsCheckInOpensMinutes = 30;
+  /// `sessions.kept_deposit_treatment`
+  static const String sessionsKeptDepositTreatment = '';
   /// `sessions.late_cancel_cost`
   static const String sessionsLateCancelCost = 'credit';
   /// `sessions.max_places_per_person`

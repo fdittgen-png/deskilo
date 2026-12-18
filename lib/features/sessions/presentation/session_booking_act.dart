@@ -11,10 +11,12 @@
 // button keeps its short word, and keyboard focus comes back to the class's act once its answer is shown.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
@@ -23,6 +25,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
+import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
 
 /// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
 String sessionSpokenName(AppFormat format, BookableSession session, String? teacher) => [
@@ -223,12 +226,29 @@ class _SessionBookingActState extends ConsumerState<SessionBookingAct> {
       SessionActKind.cancel || SessionActKind.leaveList => ValueKey('session-cancel-${session.id}'),
     };
     void onPressed() => _act(kind, spoken);
-    return switch (kind) {
+    final button = switch (kind) {
       SessionActKind.cancel || SessionActKind.leaveList =>
         TextButton(key: key, focusNode: _focus, onPressed: onPressed, child: label),
       SessionActKind.takePlace => FilledButton(key: key, focusNode: _focus, onPressed: onPressed, child: label),
       _ => FilledButton.tonal(key: key, focusNode: _focus, onPressed: onPressed, child: label),
     };
+    final mine = widget.mine;
+    // #3637 -- an appointment is moved to another free time while its free cancellation lasts
+    if (session.appointment && mine?.state == SessionBookingState.booked &&
+        !mine!.lateAt(ref.watch(clockProvider).now())) {
+      return Wrap(children: [
+        TextButton(
+          key: ValueKey('session-move-${session.id}'),
+          onPressed: () => context.push(Uri(path: Routes.sessionAppointment, queryParameters: {
+            AppointmentBookingScreen.moveQuery: mine.id,
+            AppointmentBookingScreen.serviceQuery: session.serviceId,
+          }).toString()),
+          child: Text(l10n.appointmentMove, semanticsLabel: l10n.sessionActOn(l10n.appointmentMove, spoken)),
+        ),
+        button,
+      ]);
+    }
+    return button;
   }
 
   Future<void> _act(SessionActKind kind, String spoken) async {

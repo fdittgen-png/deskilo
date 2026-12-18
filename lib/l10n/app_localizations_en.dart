@@ -1334,6 +1334,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get appointmentMove => 'Move';
+
+  @override
+  String get appointmentMoveTitle => 'Move an appointment';
+
+  @override
+  String appointmentMoveTo(String when) {
+    return 'Move to $when';
+  }
+
+  @override
+  String get appointmentMoved =>
+      'Your appointment has moved. Its deposit and its price follow it.';
+
+  @override
   String get appointmentNextTimes => 'Next free times';
 
   @override
@@ -23147,6 +23162,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get keptDepositAccountant =>
+      'Confirm this treatment with your accountant before you choose it.';
+
+  @override
+  String get keptDepositBody =>
+      'When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.';
+
+  @override
+  String keptDepositChosen(String choice) {
+    return 'Chosen: $choice. The settings\' history keeps who chose it and when.';
+  }
+
+  @override
+  String get keptDepositConfirm => 'Confirm this choice';
+
+  @override
+  String get keptDepositFailed =>
+      'The treatment of kept deposits was not saved.';
+
+  @override
+  String get keptDepositNotChosen =>
+      'Not chosen yet: a kept deposit is returned.';
+
+  @override
+  String get keptDepositNote =>
+      'Chosen on the services page after checking with the accountant';
+
+  @override
+  String keptDepositSuggested(String choice) {
+    return '$choice (suggested for your country)';
+  }
+
+  @override
+  String get keptDepositTitle => 'Deposits kept on a late cancellation';
+
+  @override
   String get kioskBadgeConfirm => 'Confirm';
 
   @override
@@ -25422,6 +25473,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpAvailability => 'See free places';
 
   @override
+  String get mcpOpBookAppointment => 'Book an appointment for you';
+
+  @override
   String get mcpOpBookSession => 'Book a class or an appointment for you';
 
   @override
@@ -26036,6 +26090,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String meCommitmentCancelBy(String time) {
     return 'Free cancellation until $time';
   }
+
+  @override
+  String get meCommitmentKindAppointment => 'Appointment';
 
   @override
   String get meCommitmentKindSession => 'Class';
@@ -35122,12 +35179,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'An appointment is for one person.';
 
   @override
+  String get refusalSessionAppointmentNotMovable =>
+      'Only an appointment still to come can be moved.';
+
+  @override
   String get refusalSessionAppointmentNotTimetabled =>
       'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.';
 
   @override
   String get refusalSessionAppointmentTaken =>
       'This time is not free any more. Pick one of the next free times.';
+
+  @override
+  String get refusalSessionAppointmentTooLate =>
+      'Its free cancellation has ended: this appointment can no longer be moved.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -40018,6 +40083,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
+      'Credited, with a cancellation indemnity outside the scope of VAT';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced =>
+      'Kept as invoiced';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentNone =>
+      'Not chosen yet (returned)';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentReturned =>
+      'Returned by a credit note';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
 
   @override
@@ -40587,6 +40668,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsCheckInOpensMinutes =>
       'How many minutes before a session staff and the door can check people in.';
+
+  @override
+  String get settingHintSessionsKeptDepositTreatment =>
+      'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -41172,6 +41257,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Classes: check-in opens (minutes before)';
+
+  @override
+  String get settingLabelSessionsKeptDepositTreatment =>
+      'Appointments: a deposit kept';
 
   @override
   String get settingLabelSessionsLateCancelCost =>

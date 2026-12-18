@@ -24,4 +24,21 @@ void main() {
     expect(set.depositInvoiceSupported('ES'), isFalse, reason: 'a row that says no');
     expect(set.depositInvoiceSupported('IT', asOf: '2026-12-14'), isFalse, reason: 'a version no longer in force');
   });
+
+  test('#3637 the treatment a country suggests for a kept deposit, returned where none is named', () {
+    Map<String, Object?> row(String country, String key, {bool supported = true}) => {
+          'domain': 'issuing_gate', 'country': country, 'key': key, 'valid_from': '1900-01-01', 'valid_to': null,
+          'value': {'supported': supported, 'requires_tax_number': false, 'national_channel_required': false},
+          'source': 'test', 'confirmed': true,
+        };
+    final set = TaxReferenceSet.parse([
+      row('GB', 'appointment_deposit_kept_invoiced'),
+      row('FR', 'appointment_deposit_kept_indemnity'),
+      row('ES', 'appointment_deposit_kept_invoiced', supported: false),
+    ]);
+    expect(set.keptDepositSuggestion('GB'), 'kept_invoiced');
+    expect(set.keptDepositSuggestion('fr'), 'indemnity');
+    expect(set.keptDepositSuggestion('ES'), 'returned', reason: 'a row that says no suggests nothing');
+    expect(set.keptDepositSuggestion('DE'), 'returned', reason: 'no row: returned');
+  });
 }

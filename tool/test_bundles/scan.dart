@@ -50,9 +50,10 @@ String? unbundleableReason(
   if (_golden.hasMatch(source)) {
     return 'its goldens resolve against its own location';
   }
-  if (source.contains('loadRealFonts')) {
+  if (source.contains('loadRealFonts') || _sheetFontsAlways.hasMatch(source)) {
     // real fonts stay loaded in the engine for the rest of the isolate: every later file of the bundle measures its
-    // text with them and lays out differently (desk_filter_line at 1100 px after desk_booking_chip)
+    // text with them and lays out differently (desk_filter_line at 1100 px after desk_booking_chip; desk_guards'
+    // stretched sentence on one line after desk_guard_till, which loads them through loadSheetFonts(always: true))
     return 'it loads real fonts for the whole isolate';
   }
   if (_timeZones.hasMatch(source)) {
@@ -74,6 +75,7 @@ final _libraryAnnotation = RegExp(
   multiLine: true,
 );
 final _tags = RegExp(r'''\btags:\s*[\['"]''');
+final _sheetFontsAlways = RegExp(r'\bloadSheetFonts\(\s*always:\s*true');
 final _binding = RegExp(
   r'\b(LiveTestWidgetsFlutterBinding|IntegrationTestWidgetsFlutterBinding|'
   r'AutomatedTestWidgetsFlutterBinding)\b',

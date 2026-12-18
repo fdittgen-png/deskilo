@@ -21,6 +21,11 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('stock.group_default_tag_mode', 'per_batch') => l10n.itemGroupTagBatch,
   ('stock.group_default_tag_mode', 'per_unit') => l10n.itemGroupTagUnit,
   ('stock.price_rounding', 'none') => l10n.itemGroupRoundingNone,
+  // #3637
+  ('sessions.kept_deposit_treatment', '') => l10n.settingChoiceSessionsKeptDepositTreatmentNone,
+  ('sessions.kept_deposit_treatment', 'kept_invoiced') => l10n.settingChoiceSessionsKeptDepositTreatmentKeptInvoiced,
+  ('sessions.kept_deposit_treatment', 'indemnity') => l10n.settingChoiceSessionsKeptDepositTreatmentIndemnity,
+  ('sessions.kept_deposit_treatment', 'returned') => l10n.settingChoiceSessionsKeptDepositTreatmentReturned,
   ('counter.commissioning_mode', 'warn') => l10n.settingChoiceCounterCommissioningModeWarn, // #4932
   ('counter.commissioning_mode', 'enforce') => l10n.settingChoiceCounterCommissioningModeEnforce,
   ('counter.fiscal_obligation', 'none') => l10n.settingChoiceCounterFiscalObligationNone, // #5230

@@ -2,7 +2,7 @@
 //
 // #3637 (studio S8) -- appointments on the server: the services booked as appointments (`services`, offered_as) with the
 // practitioners who give them (`session_practitioner_services`) and may be named (the booking port's teachers), the free
-// times (`session_free_times_v1`) and the booking (`book_appointment_once`), 1176. A read is retried on a dropped
+// times (`session_free_times_v1`), the booking (`book_appointment_once`), 1176, and the move (`reschedule_appointment_once`), 1196. A read is retried on a dropped
 // connection; the booking never is here -- the commands resend it with the same request id.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -101,6 +101,23 @@ class SupabaseAppointments implements AppointmentPort {
       'p_practitioner_id': practitionerId,
       'p_starts_at': startsAt.toUtc().toIso8601String(),
       'p_member_id': memberId,
+    }),
+  );
+
+  @override
+  Future<AppointmentAnswer> reschedule(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    String? practitionerId,
+    required DateTime startsAt,
+  }) async => AppointmentAnswer.fromJson(
+    await _client.rpc<Object?>('reschedule_appointment_once', params: {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_booking_id': bookingId,
+      'p_practitioner_id': practitionerId,
+      'p_starts_at': startsAt.toUtc().toIso8601String(),
     }),
   );
 }

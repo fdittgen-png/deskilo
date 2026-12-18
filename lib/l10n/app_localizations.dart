@@ -2252,6 +2252,30 @@ abstract class AppLocalizations {
   /// **'Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.'**
   String appointmentHeldForDeposit(String amount, String time, String number);
 
+  /// #3637 the button that moves an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get appointmentMove;
+
+  /// #3637 the page title while moving
+  ///
+  /// In en, this message translates to:
+  /// **'Move an appointment'**
+  String get appointmentMoveTitle;
+
+  /// #3637 the confirm button while moving
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {when}'**
+  String appointmentMoveTo(String when);
+
+  /// #3637 the message after a person moved their appointment to another free time
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment has moved. Its deposit and its price follow it.'**
+  String get appointmentMoved;
+
   /// #3637 the next free times a refusal names
   ///
   /// In en, this message translates to:
@@ -36503,6 +36527,60 @@ abstract class AppLocalizations {
   /// **'counterparty{subject} is not referenced by any entry'**
   String jpkKrPdGapUnreferencedCounterparty(String subject);
 
+  /// #3637 the notice to check with the accountant
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this treatment with your accountant before you choose it.'**
+  String get keptDepositAccountant;
+
+  /// #3637 the card's text
+  ///
+  /// In en, this message translates to:
+  /// **'When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.'**
+  String get keptDepositBody;
+
+  /// #3637 status: the treatment chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {choice}. The settings\' history keeps who chose it and when.'**
+  String keptDepositChosen(String choice);
+
+  /// #3637 the button that saves the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this choice'**
+  String get keptDepositConfirm;
+
+  /// #3637 saving the choice failed
+  ///
+  /// In en, this message translates to:
+  /// **'The treatment of kept deposits was not saved.'**
+  String get keptDepositFailed;
+
+  /// #3637 status: nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet: a kept deposit is returned.'**
+  String get keptDepositNotChosen;
+
+  /// #3637 the note stored with the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen on the services page after checking with the accountant'**
+  String get keptDepositNote;
+
+  /// #3637 the choice the business's country suggests
+  ///
+  /// In en, this message translates to:
+  /// **'{choice} (suggested for your country)'**
+  String keptDepositSuggested(String choice);
+
+  /// #3637 the card's title on the services page
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits kept on a late cancellation'**
+  String get keptDepositTitle;
+
   /// Submit button of the badge prompt
   ///
   /// In en, this message translates to:
@@ -40228,6 +40306,12 @@ abstract class AppLocalizations {
   /// **'See free places'**
   String get mcpOpAvailability;
 
+  /// #2394 generated from contracts/mcp/operations.json (book_appointment)
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for you'**
+  String get mcpOpBookAppointment;
+
   /// #2394 generated from contracts/mcp/operations.json (book_session)
   ///
   /// In en, this message translates to:
@@ -41331,6 +41415,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free cancellation until {time}'**
   String meCommitmentCancelBy(String time);
+
+  /// #3637 Me: what an appointment commitment is
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get meCommitmentKindAppointment;
 
   /// #3634 Me Next up: the kind word of a class the person holds a place in, before its teacher and business
   ///
@@ -55861,6 +55951,12 @@ abstract class AppLocalizations {
   /// **'An appointment is for one person.'**
   String get refusalSessionAppointmentCapacity;
 
+  /// #3637 a move refused: not an appointment to come
+  ///
+  /// In en, this message translates to:
+  /// **'Only an appointment still to come can be moved.'**
+  String get refusalSessionAppointmentNotMovable;
+
   /// #3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled
   ///
   /// In en, this message translates to:
@@ -55872,6 +55968,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This time is not free any more. Pick one of the next free times.'**
   String get refusalSessionAppointmentTaken;
+
+  /// #3637 a move refused: too late
+  ///
+  /// In en, this message translates to:
+  /// **'Its free cancellation has ended: this appointment can no longer be moved.'**
+  String get refusalSessionAppointmentTooLate;
 
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
   ///
@@ -63394,6 +63496,30 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// #3637 choice: credit note and indemnity
+  ///
+  /// In en, this message translates to:
+  /// **'Credited, with a cancellation indemnity outside the scope of VAT'**
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity;
+
+  /// #3637 choice: kept as invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as invoiced'**
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced;
+
+  /// #3637 choice: nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet (returned)'**
+  String get settingChoiceSessionsKeptDepositTreatmentNone;
+
+  /// #3637 choice: returned
+  ///
+  /// In en, this message translates to:
+  /// **'Returned by a credit note'**
+  String get settingChoiceSessionsKeptDepositTreatmentReturned;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -64275,6 +64401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How many minutes before a session staff and the door can check people in.'**
   String get settingHintSessionsCheckInOpensMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.'**
+  String get settingHintSessionsKeptDepositTreatment;
 
   /// #3632 a booking rule in the settings
   ///
@@ -65241,6 +65373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: check-in opens (minutes before)'**
   String get settingLabelSessionsCheckInOpensMinutes;
+
+  /// #3637 the setting: how a kept deposit is treated
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: a deposit kept'**
+  String get settingLabelSessionsKeptDepositTreatment;
 
   /// #3632 a booking rule in the settings
   ///
