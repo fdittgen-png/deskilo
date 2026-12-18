@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/event_sources.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -132,7 +133,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                         CrossAxisAlignment.start,
                     children: [
                       // #4055 — the whole sentence, wrapped, never cut.
-                      Text(eventLine(l10n, event, names, targets, currency)),
+                      Text(eventLine(l10n, event, names, targets, currency, format: format)),
                       Text(
                         switch (eventQuorumProgress(
                           l10n,
@@ -141,8 +142,8 @@ class PendingDecisionsSection extends ConsumerWidget {
                           policies,
                         )) {
                           final progress? =>
-                            '${eventWhen(event, format)} · $progress',
-                          null => eventWhen(event, format),
+                            '${eventWhen(event, format, now: ref.read(clockProvider).now())} · $progress',
+                          null => eventWhen(event, format, now: ref.read(clockProvider).now()),
                         },
                         style: Theme.of(context)
                             .textTheme

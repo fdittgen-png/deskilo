@@ -519,7 +519,9 @@ void main() {
     // no line typed yet: the send is refused and says what is missing
     await tester.tap(find.byKey(const ValueKey('quote-send-now')));
     await _settle(tester);
-    expect(find.textContaining('line_1'), findsOneWidget);
+    // #5002 -- worded, never the identifier
+    expect(find.textContaining('line 1 is not complete'), findsOneWidget);
+    expect(find.textContaining('line_1'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('standalone-line-0-description')), 'Training');
     await tester.enterText(find.byKey(const ValueKey('standalone-line-0-quantity')), '2');
     await tester.enterText(find.byKey(const ValueKey('standalone-line-0-price')), '100');

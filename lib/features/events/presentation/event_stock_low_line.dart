@@ -5,12 +5,19 @@
 // are exact text from the ledger, shown as the stock screens show them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/i18n/app_format.dart' show AppFormat;
 import '../../../l10n/app_localizations.dart';
 import '../domain/workspace_event.dart';
 
+/// #5002 -- a quantity as the stock screens show it: at most [AppFormat.shownDecimals] decimals, rounded half away
+/// from zero (0.999999 l reads 1 l).
 String _quantity(AppLocalizations l10n, Object? text, String unit) {
   final parsed = text is String ? ExactQuantity.tryParse(text).value : null;
-  return parsed == null ? '' : l10n.stockQuantityWithUnit(parsed.text, unit);
+  if (parsed == null) return '';
+  final step = BigInt.from(10).pow(6 - AppFormat.shownDecimals);
+  final magnitude = (parsed.micro.abs() + step ~/ BigInt.two) ~/ step * step;
+  final shown = ExactQuantity.fromMicro(parsed.micro.isNegative ? -magnitude : magnitude);
+  return l10n.stockQuantityWithUnit(shown.text, unit);
 }
 
 /// The line of a `stock_low` [event]; [names] carries `item:`, `unit:` and `place:` keys.

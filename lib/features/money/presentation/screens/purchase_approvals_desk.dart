@@ -49,7 +49,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     return RecordsTable<PurchaseSummary>(
       tableId: 'purchase-approvals',
       rows: docs,

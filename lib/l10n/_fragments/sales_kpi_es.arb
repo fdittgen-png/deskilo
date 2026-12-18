@@ -17,9 +17,9 @@
   "biSalesServiceDefinition": "Las líneas de servicios y paquetes de las facturas del periodo, sin IVA, por la descripción con la que se vendieron.",
   "biSalesNoDescription": "Sin descripción",
   "biSalesRoomTitle": "Margen de las salas alquiladas",
-  "biSalesRoomBasis": "{charges} cobrados por {uses} reservas, las salas cuestan {cost} ({rooms} salas)",
+  "biSalesRoomBasis": "{charges} cobrados por {uses}, las salas cuestan {cost} ({rooms})",
   "biSalesRoomDefinition": "Para cada sala que alquila el espacio: lo que se cobró por sus reservas, sin impuestos, menos el coste propio de la sala (su alquiler con vencimiento en el periodo, o su coste por uso por los usos). No se le imputa ningún otro coste: es un margen, no un beneficio.",
-  "biSalesRoomLine": "{room}: cobrado {charges}, coste {cost}, {uses} reservas",
+  "biSalesRoomLine": "{room}: cobrado {charges}, coste {cost}, {uses}",
   "biSalesRoomsOff": "El espacio no alquila salas: active las salas alquiladas para ver su margen",
   "biSalesNetUnknown": "{count, plural, one{1 línea de venta no tiene un tipo de IVA legible: su neto es desconocido y queda fuera del neto} other{{count} líneas de venta no tienen un tipo de IVA legible: su neto es desconocido y queda fuera del neto}}"
 }

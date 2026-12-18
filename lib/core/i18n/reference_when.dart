@@ -15,9 +15,10 @@ import 'app_format.dart';
 ///
 /// With a [reader] the label is only for THIS person (a picker's row): the
 /// day in the locale's form, the time on the person's own clock.
+/// #5002 -- the day carries its year: a reference can name another year's booking.
 String referenceWhen(DateTime at, String? locale, {AppFormat? reader}) {
   final wall = at.toLocal();
-  if (reader == null) return DateFormat.MMMd(locale).add_jm().format(wall);
-  return '${DateFormat.MMMd(reader.locale).format(wall)}, '
+  if (reader == null) return DateFormat.yMMMd(locale).add_jm().format(wall);
+  return '${DateFormat.yMMMd(reader.locale).format(wall)}, '
       '${reader.wallTime(wall)}';
 }

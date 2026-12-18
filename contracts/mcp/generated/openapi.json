@@ -105,7 +105,8 @@
                           "deskilo_book_session",
                           "deskilo_cancel_session_booking",
                           "deskilo_list_my_session_bookings",
-                          "deskilo_list_my_session_holdings"
+                          "deskilo_list_my_session_holdings",
+                          "deskilo_book_appointment"
                         ]
                       },
                       "arguments": {
@@ -1249,7 +1250,8 @@
               "book_session",
               "cancel_session_booking",
               "list_my_session_bookings",
-              "list_my_session_holdings"
+              "list_my_session_holdings",
+              "book_appointment"
             ]
           },
           "workspace_id": {
@@ -3678,6 +3680,62 @@
           "workspace_id"
         ],
         "x-operation": "list_my_session_holdings",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "BookAppointmentInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The appointment service to book. A service_id that is not one is refused with the services that are.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          "practitioner_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who gives it; leave it out for anyone.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "The free time to book, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "service_id",
+          "starts_at"
+        ],
+        "x-operation": "book_appointment",
         "x-rpc": null,
         "x-handler": true
       }

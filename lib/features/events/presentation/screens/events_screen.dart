@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/empty_state.dart';
@@ -113,7 +114,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     Map<String, String> targets,
     MoneyFormat currency,
   ) =>
-      eventLine(l10n, event, names, targets, currency);
+      eventLine(l10n, event, names, targets, currency, format: ref.watch(appFormatProvider));
 
   String _groupTitle(
     AppLocalizations l10n,
@@ -242,8 +243,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     return l10n.eventAutoValidated;
   }
 
-  String _when(WorkspaceEvent event) =>
-      eventWhen(event, ref.watch(appFormatProvider));
+  String _when(WorkspaceEvent event) => eventWhen(event, ref.watch(appFormatProvider), now: ref.read(clockProvider).now());
 
   Widget _eventTile(
     BuildContext context,

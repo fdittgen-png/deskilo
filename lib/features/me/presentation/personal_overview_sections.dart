@@ -187,7 +187,7 @@ class _NextBody extends ConsumerWidget {
     // A place booking is checked in through its composer; #3635 -- a class on the host it was read from, as the
     // person's own check-in. Null when checked in, else the sentence that says why not.
     Future<String?> checkIn(PersonalCommitment c) async {
-      if (c.kind != CommitmentKind.session) {
+      if (!c.ofSession) {
         try {
           await composer.checkIn(c.source, c.id);
           return null;
@@ -410,7 +410,7 @@ class _NextActionState extends State<_NextAction> {
 
 /// Where a commitment's details are: a class's in the person's calendar, a place booking's in My reservations.
 String _detailsOf(PersonalCommitment c) =>
-    c.kind == CommitmentKind.session ? MeCalendarEntry.path : meDataRoute(view: MeDataView.reservations);
+    c.ofSession ? MeCalendarEntry.path : meDataRoute(view: MeDataView.reservations);
 
 /// #3635 -- the sentence a person's check-in to their own class ends with: null when checked in; a refusal in the
 /// sessions' words; an answer that never came said as safe to send again (the same request is resent).

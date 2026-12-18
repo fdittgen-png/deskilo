@@ -4,7 +4,7 @@
 // sent again is answered once (never a second appointment); a refusal ends the intent and carries the next free times.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
-import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
+import 'package:deskilo/core/demo/demo_clock.dart' show demoAt, demoDateOf;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
 import 'package:deskilo/core/trace/refusal_text.dart' show refusalCodeOf;
 import 'package:deskilo/features/money/domain/service_item.dart';
@@ -43,6 +43,19 @@ class _Dropping implements AppointmentPort {
 
   @override
   Future<List<AppointmentService>> services(String w) => inner.services(w);
+
+  @override
+  Future<AppointmentAnswer> reschedule(String w, {required String requestId, required String bookingId,
+      String? practitionerId, required DateTime startsAt}) async {
+    requestIds.add(requestId);
+    final a = await inner.reschedule(w, requestId: requestId, bookingId: bookingId, practitionerId: practitionerId,
+        startsAt: startsAt);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return a;
+  }
 }
 
 void main() {
@@ -88,5 +101,30 @@ void main() {
     expect(nextFreeTimesOf(refusalCodeOf(error).details), isNotEmpty);
     await commands.bookAppointment('ws-1', serviceId: demoStudioMassageId, startsAt: ten, memberId: 'm-2');
     expect(port.requestIds.toSet(), hasLength(3));
+  });
+
+  test('#3637 an appointment moved: the new time booked, the old one free again; a lost answer resent once', () async {
+    final booked = await commands.bookAppointment('ws-1', serviceId: demoStudioMassageId, startsAt: ten, memberId: 'm-1');
+    final bookingId = (booked as SessionCommandDone).answer.bookingId;
+    final noon = ten.add(const Duration(hours: 2));
+    port.drops = 1;
+    final lost = await commands.rescheduleAppointment('ws-1', bookingId: bookingId, startsAt: noon);
+    expect(lost, isA<SessionCommandLost>());
+    final again = await commands.rescheduleAppointment('ws-1', bookingId: bookingId, startsAt: noon);
+    expect((again as SessionCommandDone).answer.replayed, isTrue, reason: 'the same request answers once');
+    final day = await port.freeTimes('ws-1', serviceId: demoStudioMassageId, day: demoDateOf(ten));
+    expect(day.map((t) => t.startsAt), contains(ten), reason: 'the old time is free again');
+    expect(day.map((t) => t.startsAt), isNot(contains(noon)), reason: 'the new one is taken');
+  });
+
+  test('#3637 a move to a time that is not free is refused with the next free times, the old time kept', () async {
+    final first = await commands.bookAppointment('ws-1', serviceId: demoStudioMassageId, startsAt: ten, memberId: 'm-1');
+    final noon = ten.add(const Duration(hours: 2));
+    await commands.bookAppointment('ws-1', serviceId: demoStudioMassageId, startsAt: noon, memberId: 'm-2');
+    final refused = await commands.rescheduleAppointment('ws-1',
+        bookingId: (first as SessionCommandDone).answer.bookingId, startsAt: noon);
+    expect(nextFreeTimesOf(refusalCodeOf((refused as SessionCommandRefused).error).details), isNotEmpty);
+    final day = await port.freeTimes('ws-1', serviceId: demoStudioMassageId, day: demoDateOf(ten));
+    expect(day.map((t) => t.startsAt), isNot(contains(ten)), reason: 'the refused move gives the old time back');
   });
 }

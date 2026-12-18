@@ -4763,7 +4763,11 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
 - Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.
 - Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
-- Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulla secondo le regole dell’attività.
+- Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona. Finché dura la cancellazione gratuita, **Spostare** accanto apre gli orari liberi dello stesso servizio: ne scelga uno e tocchi **Spostare a**. Un acconto, pagato o ancora trattenuto, e il prezzo seguono l’appuntamento, e l’orario precedente torna libero.
+- **Annullare** libera l’orario. Annullato in tempo, un acconto pagato è restituito con una nota di credito; uno non pagato è stornato con una nota di credito, come alla fine della sua prenotazione. Annullato dopo la cancellazione gratuita, o se non si presenta, le regole del servizio possono trattenere l’acconto: l’attività lo tratta come ha scelto il titolare.
+- Quando l’appuntamento ha avuto luogo, Le viene fatturato il resto del prezzo (il prezzo meno l’acconto), citando la fattura di acconto; le due danno il prezzo.
+- Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
+- In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
 ### Elenco presenze
 

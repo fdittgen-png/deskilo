@@ -242,14 +242,15 @@ void main() {
       });
 
       // #4427 -- the date follows the member's format locale, not the interface language
-      testWidgets('an English screen with a German format shows the movement on 3.3.2026', (tester) async {
+      testWidgets('an English screen with a German format shows the movement on 3. März 2026', (tester) async {
         final stock = _Stock(movements: [_move('m-1')]);
         await _open(tester, stock, size,
             home: const StockScreen(tab: StockTab.movements), format: const AppFormat(locale: 'de_DE', currencyCode: 'EUR'));
         await tester.pumpAndSettle();
         expect(find.text(_en.stockTabMovements), findsWidgets, reason: 'the interface is English');
-        expect(find.textContaining('3.3.2026'), findsOneWidget);
-        expect(find.textContaining('3/3/2026'), findsNothing);
+        // #5002 -- one long date on every page, written in the format's language
+        expect(find.textContaining('3. März 2026'), findsOneWidget);
+        expect(find.textContaining('Mar 3, 2026'), findsNothing);
       });
     });
   }

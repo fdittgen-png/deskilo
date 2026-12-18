@@ -57,6 +57,10 @@ class _Port implements AppointmentPort {
       endsAt: startsAt.add(const Duration(hours: 1)),
     );
   }
+
+  @override
+  Future<AppointmentAnswer> reschedule(String workspaceId, {required String requestId, required String bookingId,
+      String? practitionerId, required DateTime startsAt}) => throw UnimplementedError('this page books, it moves nothing');
 }
 
 Future<void> _book(WidgetTester tester, _Port port) async {

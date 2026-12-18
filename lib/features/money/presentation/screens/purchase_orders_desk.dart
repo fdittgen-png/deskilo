@@ -104,7 +104,7 @@ class _OrdersTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     String total(PurchaseOrder o) =>
         format.moneyIn(o.currency).formatMinor(o.totalCents);
     return RecordsTable<PurchaseOrder>(

@@ -270,14 +270,18 @@ void main() {
   }) async {
     await tester.tap(find.byIcon(Icons.keyboard_outlined));
     await tester.pumpAndSettle();
-    final isPm = hour >= 12;
+    // #5002 -- the dial follows the person's clock: 12-hour with a meridiem, or 24-hour
+    final meridiem = find.text(hour >= 12 ? 'PM' : 'AM');
+    final twelveHour = meridiem.evaluate().isNotEmpty;
     var h12 = hour % 12;
     if (h12 == 0) h12 = 12;
     final fields = find.byType(TextFormField);
-    await tester.enterText(fields.first, '$h12');
+    await tester.enterText(fields.first, twelveHour ? '$h12' : '$hour');
     await tester.enterText(fields.last, minute);
-    await tester.tap(find.text(isPm ? 'PM' : 'AM'));
-    await tester.pump();
+    if (twelveHour) {
+      await tester.tap(meridiem);
+      await tester.pump();
+    }
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
   }

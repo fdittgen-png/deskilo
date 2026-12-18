@@ -11,11 +11,13 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../application/issue_invoice.dart';
+import '../../domain/invoice_line_text.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
 import '../period_label.dart';
+import '../report_strings_l10n.dart';
 import 'command_unknown_dialog.dart';
 import 'wizard_context.dart';
 
@@ -237,10 +239,8 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
                             ? _skipped.remove(item.memberId)
                             : _skipped.add(item.memberId)),
                     title: Text(item.memberName),
-                    subtitle: Text([
-                      for (final l in item.lines)
-                        if (l.label.isEmpty) l.kind else l.label,
-                    ].join(' · ')),
+                    // #5002 -- each line as an invoice words it, equal ones once with their count
+                    subtitle: Text(_linesText(context, item.lines, wiz.period)),
                     secondary: Text(wiz.currency.formatMinor(item.totalCents),
                         style: theme.textTheme.titleSmall),
                   ),
@@ -402,3 +402,17 @@ class _WizardRemindStepState extends ConsumerState<WizardRemindStep> {
 /// The invoice's own line for lists: number, member, amount.
 String invoiceLine(WizardContext wiz, Invoice invoice) =>
     '${invoice.number} · ${wiz.currency.formatMinor(invoice.totalCents)}';
+
+/// The lines of a member's invoice as the invoice words them; equal ones once, with how many (×2).
+String _linesText(BuildContext context, List<InvoiceLine> lines, String period) {
+  final words = reportStringsFor(context);
+  final counts = <String, int>{};
+  for (final l in lines) {
+    final text = invoiceLineText(words, l, period: period);
+    counts[text] = (counts[text] ?? 0) + 1;
+  }
+  return [
+    for (final MapEntry(key: text, value: n) in counts.entries)
+      if (n == 1) text else '$text ×$n',
+  ].join(' · ');
+}

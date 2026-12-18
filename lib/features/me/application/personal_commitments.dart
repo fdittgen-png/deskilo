@@ -89,7 +89,7 @@ PersonalCommitment? commitmentOfSession(
     id: item.id,
     businessId: item.workspaceId,
     businessName: item.workspaceName,
-    kind: CommitmentKind.session,
+    kind: item.appointment ? CommitmentKind.appointment : CommitmentKind.session,
     label: item.serviceName,
     startsAt: item.startsAt,
     endsAt: item.endsAt,

@@ -1343,6 +1343,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get appointmentMove => 'Verschieben';
+
+  @override
+  String get appointmentMoveTitle => 'Einen Termin verschieben';
+
+  @override
+  String appointmentMoveTo(String when) {
+    return 'Auf $when verschieben';
+  }
+
+  @override
+  String get appointmentMoved =>
+      'Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.';
+
+  @override
   String get appointmentNextTimes => 'Nächste freie Zeiten';
 
   @override
@@ -3682,6 +3697,61 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen',
+      one: '$count Buchung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gutschriften',
+      one: '$count Gutschrift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kunden',
+      one: '$count Kunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Räume',
+      one: '$count Raum',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'nur bestätigte Werte';
 
   @override
@@ -3739,7 +3809,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'Die $top größten von $customers Kunden: $topNet von $net netto berechnet';
+    return 'Die $top größten von $customers: $topNet von $net netto berechnet';
   }
 
   @override
@@ -3766,7 +3836,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited in $notes Gutschriften, $writtenOff ausgebucht auf $offs Rechnungen';
+    return '$credited in $notes, $writtenOff ausgebucht auf $offs';
   }
 
   @override
@@ -5085,7 +5155,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return '$charges für $uses Buchungen berechnet, die Räume kosten $cost ($rooms Räume)';
+    return '$charges für $uses berechnet, die Räume kosten $cost ($rooms)';
   }
 
   @override
@@ -5099,7 +5169,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: berechnet $charges, Kosten $cost, $uses Buchungen';
+    return '$room: berechnet $charges, Kosten $cost, $uses';
   }
 
   @override
@@ -11479,6 +11549,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get documentLanguageTitle =>
       'Sprache von Schreiben und Benachrichtigungen';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'Zeile $number ist nicht vollständig';
+  }
 
   @override
   String get documentTermsCustomer => 'Bedingungen des Kunden';
@@ -23380,6 +23455,42 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get keptDepositAccountant =>
+      'Stimmen Sie diese Behandlung mit Ihrer Steuerberatung ab, bevor Sie sie wählen.';
+
+  @override
+  String get keptDepositBody =>
+      'Sagt eine Person einen Termin nach Ende der kostenlosen Stornierung ab oder kommt nicht, können die Regeln der Leistung die bezahlte Anzahlung einbehalten. Wählen Sie, wie eine einbehaltene Anzahlung behandelt wird. Solange Sie keine Wahl bestätigt haben, wird jede Anzahlung erstattet.';
+
+  @override
+  String keptDepositChosen(String choice) {
+    return 'Gewählt: $choice. Der Verlauf der Einstellungen hält fest, wer sie wann gewählt hat.';
+  }
+
+  @override
+  String get keptDepositConfirm => 'Diese Wahl bestätigen';
+
+  @override
+  String get keptDepositFailed =>
+      'Die Behandlung einbehaltener Anzahlungen wurde nicht gespeichert.';
+
+  @override
+  String get keptDepositNotChosen =>
+      'Noch nicht gewählt: eine einbehaltene Anzahlung wird erstattet.';
+
+  @override
+  String get keptDepositNote =>
+      'Auf der Seite der Leistungen nach Rücksprache mit der Steuerberatung gewählt';
+
+  @override
+  String keptDepositSuggested(String choice) {
+    return '$choice (für Ihr Land vorgeschlagen)';
+  }
+
+  @override
+  String get keptDepositTitle => 'Einbehaltene Anzahlungen bei später Absage';
+
+  @override
   String get kioskBadgeConfirm => 'Bestätigen';
 
   @override
@@ -25682,6 +25793,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpAvailability => 'Freie Plätze sehen';
 
   @override
+  String get mcpOpBookAppointment => 'Einen Termin für Sie buchen';
+
+  @override
   String get mcpOpBookSession => 'Einen Kurs oder Termin für Sie buchen';
 
   @override
@@ -26306,6 +26420,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String meCommitmentCancelBy(String time) {
     return 'Kostenlose Stornierung bis $time';
   }
+
+  @override
+  String get meCommitmentKindAppointment => 'Termin';
 
   @override
   String get meCommitmentKindSession => 'Kurs';
@@ -33245,6 +33362,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseApprovalChanged => 'Inzwischen geändert, nicht gesendet';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Die Belege und die Lieferantenrechnung dieses Einkaufs finden Sie auf der Seite Einkäufe.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Belege sind in dieser Ansicht nicht verfügbar. Bitten Sie eine Person mit Zugriff auf die Kaufdetails, diese zur Prüfung bereitzustellen.';
 
@@ -33800,6 +33921,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nichts geschuldet';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Fällig nach Freigabe';
+
+  @override
   String get purchaseSettlementPartly => 'Teilweise beglichen';
 
   @override
@@ -33855,6 +33979,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Erstattung';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Was geschuldet wird';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Zahlungen an den Lieferanten';
 
   @override
   String get purchasesCreditApplied =>
@@ -35487,12 +35617,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin ist für eine Person.';
 
   @override
+  String get refusalSessionAppointmentNotMovable =>
+      'Nur ein bevorstehender Termin kann verschoben werden.';
+
+  @override
   String get refusalSessionAppointmentNotTimetabled =>
       'Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.';
 
   @override
   String get refusalSessionAppointmentTaken =>
       'Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.';
+
+  @override
+  String get refusalSessionAppointmentTooLate =>
+      'Die kostenlose Stornierung ist vorbei: dieser Termin kann nicht mehr verschoben werden.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -40437,6 +40575,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fiskalkasse vorgeschrieben';
 
   @override
+  String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
+      'Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentKeptInvoiced =>
+      'Wie berechnet einbehalten';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentNone =>
+      'Noch nicht gewählt (erstattet)';
+
+  @override
+  String get settingChoiceSessionsKeptDepositTreatmentReturned =>
+      'Per Gutschrift erstattet';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
 
   @override
@@ -41007,6 +41161,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsCheckInOpensMinutes =>
       'Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.';
+
+  @override
+  String get settingHintSessionsKeptDepositTreatment =>
+      'Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -41609,6 +41767,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Kurse: Erfassung öffnet (Minuten vorher)';
+
+  @override
+  String get settingLabelSessionsKeptDepositTreatment =>
+      'Termine: einbehaltene Anzahlung';
 
   @override
   String get settingLabelSessionsLateCancelCost =>

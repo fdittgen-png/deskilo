@@ -65,4 +65,5 @@ const Map<String, McpOperationSpec> mcpOperations = {
   'cancel_session_booking': mcpOpCancelSessionBooking,
   'list_my_session_bookings': mcpOpListMySessionBookings,
   'list_my_session_holdings': mcpOpListMySessionHoldings,
+  'book_appointment': mcpOpBookAppointment,
 };
