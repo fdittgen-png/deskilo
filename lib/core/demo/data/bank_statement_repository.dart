@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
+import 'bank_line_ends.dart';
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
 
@@ -22,10 +23,12 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 /// the invoice's member and is matched through the demo's own match, money
 /// out reconciles a reported payment, and that reconciliation is undone
 /// once, with a reason, giving the payment back to the candidates.
-class FakeBankStatementRepository implements BankStatementRepository {
+class FakeBankStatementRepository with DemoBankLineEnds implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
+  @override
   final DemoMoney money;
+  @override
   final DateTime today;
 
   /// The payments reported as made and not yet reconciled: what a movement
@@ -34,10 +37,12 @@ class FakeBankStatementRepository implements BankStatementRepository {
   final statements = <StoredBankStatement>[];
   final _lines = <String, List<StoredBankLine>>{};
   final _sources = <String, String>{};
-  final _payments = <String, String>{};
+  @override
+  final paymentsByLine = <String, String>{};
   var _next = 1;
 
-  String _id(String kind) => 'demo-$kind-${_next++}';
+  @override
+  String newId(String kind) => 'demo-$kind-${_next++}';
 
   /// The financial fields of a movement, without the account's name (0987's movement_hash).
   static String _hash(BankLine l) => sha256
@@ -83,24 +88,16 @@ class FakeBankStatementRepository implements BankStatementRepository {
       if (l.isMoneyIn || l.status != BankLineStatus.open) l else _withCandidates(l),
   ];
 
-  StoredBankLine _withCandidates(StoredBankLine l) => StoredBankLine(
-    id: l.id,
-    position: l.position,
-    bookingDate: l.bookingDate,
-    valueDate: l.valueDate,
-    amountCents: l.amountCents,
-    currency: l.currency,
-    status: l.status,
-    transactionId: l.transactionId,
-    counterpartyName: l.counterpartyName,
-    counterpartyIban: l.counterpartyIban,
-    reference: l.reference,
-    endToEndId: l.endToEndId,
-    remittance: l.remittance,
+  StoredBankLine _withCandidates(StoredBankLine l) => l.copyWith(
     outgoingCandidates: [
-      for (final r in reportedPayments)
+      for (final r in [...reportedPayments, ...unlinkedBillPayments])
         if (r.currency == l.currency && r.payment.amountCents == -l.amountCents)
           r.payment,
+    ],
+    // #5136 L5 -- the open bills of its currency of which at least the movement remains.
+    billCandidates: [
+      for (final b in bills?.openBills(l.currency) ?? const <BillCandidate>[])
+        if (b.remainingCents >= -l.amountCents) b,
     ],
   );
 
@@ -164,7 +161,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
         review: 0,
       );
     }
-    final id = _id('statement');
+    final id = newId('statement');
     final existing = [
       for (final s in statements)
         if (_accountOf[s.id] == scope) ...?_lines[s.id],
@@ -186,7 +183,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
       if (resembles) review++;
       final line = _stored(
         l,
-        _id('line'),
+        newId('line'),
         resembles ? BankLineStatus.review : BankLineStatus.open,
       );
       _hashes[line.id] = hash;
@@ -248,36 +245,33 @@ class FakeBankStatementRepository implements BankStatementRepository {
     throw StateError('unknown bank line');
   }
 
-  BankLineStatus _set(
+  @override
+  BankLineStatus setLine(
     String lineId,
     BankLineStatus status, {
-    String? invoiceId,
-    String? invoiceNumber,
-    bool clearInvoice = false,
+    ({String? id, String? number})? invoice,
+    ({String? memberId})? payment,
+    bool? billPayment,
   }) {
     final (statement, i) = _find(lineId);
-    final l = _lines[statement]![i];
-    _lines[statement]![i] = StoredBankLine(
-      id: l.id,
-      position: l.position,
-      bookingDate: l.bookingDate,
-      valueDate: l.valueDate,
-      amountCents: l.amountCents,
-      currency: l.currency,
+    final memberId = payment?.memberId;
+    _lines[statement]![i] = _lines[statement]![i].copyWith(
       status: status,
-      transactionId: l.transactionId,
-      counterpartyName: l.counterpartyName,
-      counterpartyIban: l.counterpartyIban,
-      reference: l.reference,
-      endToEndId: l.endToEndId,
-      remittance: l.remittance,
-      invoiceId: clearInvoice ? null : invoiceId ?? l.invoiceId,
-      invoiceNumber: clearInvoice ? null : invoiceNumber ?? l.invoiceNumber,
+      invoiceId: invoice?.id,
+      invoiceNumber: invoice?.number,
+      clearInvoice: invoice != null && invoice.id == null,
+      paymentMemberId: memberId,
+      paymentMemberName: memberId == null ? null : memberName(memberId),
+      clearPayment: payment != null && memberId == null,
+      billPayment: billPayment,
+      outgoingCandidates: const [],
+      billCandidates: const [],
     );
     return status;
   }
 
-  StoredBankLine _line(String lineId) {
+  @override
+  StoredBankLine lineOf(String lineId) {
     final (statement, i) = _find(lineId);
     return _lines[statement]![i];
   }
@@ -289,7 +283,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
     required MatchResolution resolution,
     required String note,
   }) async {
-    final line = _line(lineId);
+    final line = lineOf(lineId);
     if (!mayMatch(lineId)) {
       throw StateError('this movement already settles an invoice');
     }
@@ -310,8 +304,8 @@ class FakeBankStatementRepository implements BankStatementRepository {
     if (invoice.currency != line.currency) {
       throw StateError('the invoice is in another currency');
     }
-    final payment = _payments.putIfAbsent(lineId, () {
-      final id = _id('payment');
+    final payment = paymentsByLine.putIfAbsent(lineId, () {
+      final id = newId('payment');
       money.ledger.add(
         LedgerEntry(
           id: id,
@@ -339,15 +333,14 @@ class FakeBankStatementRepository implements BankStatementRepository {
     // As `bank_line_status`: pending while a part waits, matched once the
     // parts add up to the line, recorded while part of it is still free.
     final used = money.usedPaymentCents[payment] ?? 0;
-    return _set(
+    return setLine(
       lineId,
       pending
           ? BankLineStatus.pending
           : used >= line.amountCents
           ? BankLineStatus.matched
           : BankLineStatus.recorded,
-      invoiceId: invoiceId,
-      invoiceNumber: invoice.number,
+      invoice: (id: invoiceId, number: invoice.number),
     );
   }
 
@@ -356,10 +349,10 @@ class FakeBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required bool duplicate,
   }) async {
-    if (_line(lineId).status != BankLineStatus.review) {
+    if (lineOf(lineId).status != BankLineStatus.review) {
       throw StateError('this movement is not waiting for a review');
     }
-    return _set(
+    return setLine(
       lineId,
       duplicate ? BankLineStatus.duplicate : BankLineStatus.open,
     );
@@ -370,7 +363,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String outgoingPaymentId,
   }) async {
-    final line = _withCandidates(_line(lineId));
+    final line = _withCandidates(lineOf(lineId));
     if (line.isMoneyIn || line.status != BankLineStatus.open) {
       throw StateError('only open money out reconciles a payment');
     }
@@ -381,7 +374,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
       (r) => r.payment.id == outgoingPaymentId,
     );
     _reconciled[lineId] = reportedPayments.removeAt(i);
-    return _set(lineId, BankLineStatus.reconciled);
+    return setLine(lineId, BankLineStatus.reconciled);
   }
 
   /// The reported payment each reconciled movement out took.
@@ -390,6 +383,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
 
   /// The reconciliations undone, as the server records them: the line, the
   /// payment let go and why, by request id.
+  @override
   final unreconciliations =
       <String, ({String lineId, String paymentId, String reason})>{};
 
@@ -411,6 +405,7 @@ class FakeBankStatementRepository implements BankStatementRepository {
     if (reason.trim().isEmpty) {
       throw StateError('state why the reconciliation is undone');
     }
+    if (unlinkBill(lineId, requestId, reason.trim())) return setLine(lineId, BankLineStatus.open, billPayment: false);
     final payment = _reconciled.remove(lineId);
     if (payment == null) {
       throw StateError('this movement reconciles no payment');
@@ -421,12 +416,13 @@ class FakeBankStatementRepository implements BankStatementRepository {
       paymentId: payment.payment.id,
       reason: reason.trim(),
     );
-    return _set(lineId, BankLineStatus.open);
+    return setLine(lineId, BankLineStatus.open);
   }
 
   final unmatches = <String, DemoUnmatch>{}; // #2380, by request id
   DateTime? booksClosedThrough; // #2380, the last day the books are closed
   String Function() actingMemberId = () => 'member-1'; // the active persona
+  @override
   bool Function() mayUnmatch = () => true; // issueInvoices
 
   /// #4053 — whether [lineId] may be matched now: another hand may have
@@ -442,13 +438,14 @@ class FakeBankStatementRepository implements BankStatementRepository {
     final why = reason.trim();
     demoRequireIssueRight(allowed: mayUnmatch());
     if (demoUnmatchIsReplay(unmatches, requestId, lineId, why)) {
-      return _line(lineId).status;
+      return lineOf(lineId).status;
     }
-    final target = demoUnmatchTarget(money: money, line: _line(lineId),
-        paymentId: _payments[lineId], closedThrough: booksClosedThrough);
+    if (lineOf(lineId).isCustomerPayment) return takeBack(lineId, why, requestId); // #5136 L3
+    final target = demoUnmatchTarget(money: money, line: lineOf(lineId),
+        paymentId: paymentsByLine[lineId], closedThrough: booksClosedThrough);
     demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);
     unmatches[requestId] = (lineId: lineId, invoiceId: target.invoice.id,
         paymentId: target.payment.id, reason: why);
-    return _set(lineId, BankLineStatus.recorded, clearInvoice: true);
+    return setLine(lineId, BankLineStatus.recorded, invoice: (id: null, number: null));
   }
 }

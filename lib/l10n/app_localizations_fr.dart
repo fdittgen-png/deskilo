@@ -1348,6 +1348,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentDay => 'Jour';
 
   @override
+  String get appointmentForClientAction => 'Réserver pour un client';
+
+  @override
+  String appointmentForClientBooked(String name) {
+    return 'Le rendez-vous de $name est réservé.';
+  }
+
+  @override
+  String get appointmentForClientNoServices =>
+      'Aucune prestation ne peut être réservée par vous pour un client.';
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Réservé jusqu’à $time : payez l’acompte de $amount (facture $number) pour le confirmer.';
   }
@@ -2756,6 +2768,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankBillBasisIban => 'suggérée : IBAN du fournisseur';
+
+  @override
+  String get bankBillBasisName => 'suggérée : nom du fournisseur';
+
+  @override
   String get bankChooseMovement =>
       'Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.';
 
@@ -2967,6 +2985,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLineCustomerPayment(String name) {
+    return 'Paiement de $name, à affecter dans Factures';
+  }
+
+  @override
   String get bankLineDuplicate => 'Doublon';
 
   @override
@@ -3024,6 +3047,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankMatchAsPayment =>
+      'Pas encore de facture : paiement d\'un client';
+
+  @override
   String get bankMatchConfirm => 'Confirmer';
 
   @override
@@ -3045,8 +3072,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankNoticeMap => 'Affecter ses mouvements';
 
   @override
+  String bankOutBillDue(String day) {
+    return 'échéance $day';
+  }
+
+  @override
+  String bankOutBillLeft(String what, String amount) {
+    return '$what · reste $amount';
+  }
+
+  @override
+  String get bankOutBillsHeading => 'Factures ouvertes qu\'il règle';
+
+  @override
   String get bankOutNone =>
       'Aucun paiement de ce montant n\'est enregistré comme effectué.';
+
+  @override
+  String get bankOutPaymentsHeading => 'Paiements déclarés effectués';
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
@@ -3074,6 +3117,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Relevés importés';
+
+  @override
+  String get bankPayerBody =>
+      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.';
+
+  @override
+  String get bankPayerConfirm => 'Enregistrer le paiement';
+
+  @override
+  String get bankPayerRequired => 'Choisissez le client.';
+
+  @override
+  String get bankPayerTitle => 'À qui est ce paiement ?';
 
   @override
   String get bankPreviewAccount => 'Compte bancaire';
@@ -3238,6 +3294,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Date de valeur enregistrée (par défaut, date comptable)';
 
   @override
+  String bankRecordedBody(String amount, String name) {
+    return '$amount de $name attend dans Factures, À faire. Affectez-le là-bas, rapprochez-le ici d\'une facture, ou reprenez-le si ce n\'est pas l\'argent de ce client.';
+  }
+
+  @override
+  String get bankRecordedMatch => 'Rapprocher d\'une facture';
+
+  @override
+  String get bankRecordedOpenInvoices => 'Ouvrir Factures';
+
+  @override
+  String get bankRecordedTakeBack => 'Reprendre';
+
+  @override
   String bankRefusedAtLine(String reason, int line) {
     return '$reason (ligne $line)';
   }
@@ -3345,6 +3415,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankStatementsTitle => 'Relevés bancaires';
 
   @override
+  String get bankTakeBackBody =>
+      'Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.';
+
+  @override
+  String get bankTakeBackTitle => 'Reprendre ce paiement ?';
+
+  @override
   String get bankUnattachedAssign => 'Ajouter à un compte';
 
   @override
@@ -3378,6 +3455,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indiquez pourquoi le rapprochement est annulé.';
+
+  @override
+  String get bankUndoReverseBill =>
+      'Annuler aussi le paiement de la facture : la facture est de nouveau ouverte';
 
   @override
   String get bankUndoTitle => 'Annuler ce rapprochement ?';
@@ -31412,6 +31493,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
+  String get permAllowsBookOwnAppointments =>
+      'Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n\'est affiché.';
+
+  @override
   String get permAllowsCheckInSessions =>
       'Pointer une personne à une séance et marquer qui n\'est pas venu, jusqu\'à la clôture des présences.';
 
@@ -31595,6 +31680,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
+
+  @override
+  String get permBookOwnAppointments =>
+      'Réserver des rendez-vous pour mes clients';
 
   @override
   String get permCheckInSessions => 'Pointer les présences aux cours';
@@ -36357,6 +36446,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réservation ne peut pas être annulée ici.';
 
   @override
+  String get refusalSessionClientName => 'Un nouveau client doit avoir un nom.';
+
+  @override
   String get refusalSessionClosedDay => 'L\'entreprise est fermée ce jour-là.';
 
   @override
@@ -36433,6 +36525,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionOfferExpired =>
       'La place qui vous était réservée est passée à la personne suivante.';
+
+  @override
+  String get refusalSessionOwnOnly =>
+      'Vous ne pouvez réserver que vos propres rendez-vous.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -40187,6 +40283,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Vous avez une place';
 
   @override
+  String get sessionClientChange => 'Changer';
+
+  @override
+  String sessionClientChosen(String name) {
+    return 'Client : $name';
+  }
+
+  @override
+  String sessionClientLastWithMe(String date) {
+    return 'Dernière séance avec vous : $date';
+  }
+
+  @override
+  String get sessionClientNameNeeded =>
+      'Choisissez un client ou saisissez le nom d\'un nouveau client.';
+
+  @override
+  String get sessionClientNew => 'Nouveau client';
+
+  @override
+  String get sessionClientNewNote =>
+      'Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.';
+
+  @override
+  String get sessionClientNone => 'Aucun client de ce nom.';
+
+  @override
+  String get sessionClientSearch => 'Nom du client';
+
+  @override
+  String get sessionClientSearchHint => 'Saisissez au moins deux lettres.';
+
+  @override
   String get sessionEngagementAdd => 'Ajouter un engagement';
 
   @override
@@ -41244,6 +41373,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min à $max semaines.';
   }
+
+  @override
+  String get sessionWalkInAction => 'Ajouter une personne sur place';
+
+  @override
+  String sessionWalkInDone(String name) {
+    return '$name est ajouté(e) et pointé(e).';
+  }
+
+  @override
+  String get sessionWalkInSubmit => 'Ajouter et pointer';
 
   @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Imposer';
