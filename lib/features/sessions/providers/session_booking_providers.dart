@@ -9,8 +9,10 @@ import '../../workspace/providers/operation_context_providers.dart' show selecte
 import '../application/session_booking_commands.dart';
 import '../data/supabase_appointments.dart';
 import '../data/supabase_session_booking.dart';
+import '../data/supabase_session_clients.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_clients.dart';
 import 'session_providers.dart' show sessionWeeksAheadProvider;
 
 /// Where bookings are read and made. The Demo overrides it.
@@ -20,7 +22,11 @@ final sessionBookingPortProvider = Provider<SessionBookingPort>(
 
 /// The commands of the booking page: one per port, so a lost answer is recovered with the same request id.
 final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
-  (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider), appointments: () => ref.read(appointmentPortProvider)),
+  (ref) => SessionBookingCommands(
+    ref.watch(sessionBookingPortProvider),
+    appointments: () => ref.read(appointmentPortProvider),
+    clients: () => ref.read(sessionClientsPortProvider),
+  ),
 );
 
 /// #3637 -- where appointments are read and booked. The Demo overrides it.
@@ -40,6 +46,23 @@ final freeTimesProvider = FutureProvider.autoDispose
           .watch(appointmentPortProvider)
           .freeTimes(key.workspaceId, serviceId: key.serviceId, practitionerId: key.practitionerId, day: key.day),
     );
+
+/// #3635 #4356 -- where clients are found and an appointment is booked for one. The Demo overrides it.
+final sessionClientsPortProvider = Provider<SessionClientsPort>(
+  (ref) => SupabaseSessionClients(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #3635 #4356 -- the clients whose name holds [query]; none for fewer than [clientSearchMinLength] letters.
+final sessionClientSearchProvider = FutureProvider.autoDispose.family<List<SessionClient>, ({String workspaceId, String query})>(
+  (ref, key) async => key.query.trim().length < clientSearchMinLength
+      ? const <SessionClient>[]
+      : ref.watch(sessionClientsPortProvider).find(key.workspaceId, key.query.trim()),
+);
+
+/// #4356 -- the services the caller may book for a client, with the practitioners they may book with.
+final bookForClientOptionsProvider = FutureProvider.autoDispose.family<List<AppointmentService>, String>(
+  (ref, workspaceId) => ref.watch(sessionClientsPortProvider).options(workspaceId),
+);
 
 /// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
 /// two weeks hid the classes made for the weeks after).

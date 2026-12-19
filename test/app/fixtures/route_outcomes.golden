@@ -146,6 +146,7 @@ signed-out on  /server/new-instance -> (open)
 signed-out on  /server/new-instance/first-start -> /server
 signed-out on  /services -> /auth
 signed-out on  /sessions/appointment -> /auth
+signed-out on  /sessions/appointment/client -> /auth
 signed-out on  /sessions/book -> /auth
 signed-out on  /sessions/held -> /auth
 signed-out on  /sessions/practitioners -> /auth
@@ -367,6 +368,7 @@ signed-out off /server/new-instance -> (open)
 signed-out off /server/new-instance/first-start -> /server
 signed-out off /services -> /auth
 signed-out off /sessions/appointment -> /auth
+signed-out off /sessions/appointment/client -> /auth
 signed-out off /sessions/book -> /auth
 signed-out off /sessions/held -> /auth
 signed-out off /sessions/practitioners -> /auth
@@ -588,6 +590,7 @@ no-space on  /server/new-instance -> (open)
 no-space on  /server/new-instance/first-start -> /server
 no-space on  /services -> /me
 no-space on  /sessions/appointment -> /me
+no-space on  /sessions/appointment/client -> /me
 no-space on  /sessions/book -> /me
 no-space on  /sessions/held -> /me
 no-space on  /sessions/practitioners -> /me
@@ -809,6 +812,7 @@ no-space off /server/new-instance -> (open)
 no-space off /server/new-instance/first-start -> /server
 no-space off /services -> /me
 no-space off /sessions/appointment -> /me
+no-space off /sessions/appointment/client -> /me
 no-space off /sessions/book -> /me
 no-space off /sessions/held -> /me
 no-space off /sessions/practitioners -> /me
@@ -1030,6 +1034,7 @@ member on  /server/new-instance -> (open)
 member on  /server/new-instance/first-start -> /server
 member on  /services -> /reserve
 member on  /sessions/appointment -> /reserve
+member on  /sessions/appointment/client -> /reserve
 member on  /sessions/book -> /reserve
 member on  /sessions/held -> /reserve
 member on  /sessions/practitioners -> /reserve
@@ -1251,6 +1256,7 @@ member off /server/new-instance -> /server
 member off /server/new-instance/first-start -> /server
 member off /services -> /messages
 member off /sessions/appointment -> /messages
+member off /sessions/appointment/client -> /messages
 member off /sessions/book -> /messages
 member off /sessions/held -> /messages
 member off /sessions/practitioners -> /messages
@@ -1472,6 +1478,7 @@ admin on  /server/new-instance -> (open)
 admin on  /server/new-instance/first-start -> /server
 admin on  /services -> (open)
 admin on  /sessions/appointment -> /calendar
+admin on  /sessions/appointment/client -> /calendar
 admin on  /sessions/book -> /calendar
 admin on  /sessions/held -> /calendar
 admin on  /sessions/practitioners -> /calendar
@@ -1694,6 +1701,7 @@ admin off /server/new-instance -> /server
 admin off /server/new-instance/first-start -> /server
 admin off /services -> /messages
 admin off /sessions/appointment -> /messages
+admin off /sessions/appointment/client -> /messages
 admin off /sessions/book -> /messages
 admin off /sessions/held -> /messages
 admin off /sessions/practitioners -> /messages
@@ -1915,6 +1923,7 @@ owner on  /server/new-instance -> (open)
 owner on  /server/new-instance/first-start -> /server
 owner on  /services -> (open)
 owner on  /sessions/appointment -> /calendar
+owner on  /sessions/appointment/client -> /calendar
 owner on  /sessions/book -> /calendar
 owner on  /sessions/held -> /calendar
 owner on  /sessions/practitioners -> /calendar
@@ -2137,6 +2146,7 @@ owner off /server/new-instance -> /server
 owner off /server/new-instance/first-start -> /server
 owner off /services -> /messages
 owner off /sessions/appointment -> /messages
+owner off /sessions/appointment/client -> /messages
 owner off /sessions/book -> /messages
 owner off /sessions/held -> /messages
 owner off /sessions/practitioners -> /messages

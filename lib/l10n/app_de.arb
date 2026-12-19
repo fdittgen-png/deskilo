@@ -641,6 +641,9 @@
   "appointmentConfirm": "Buchen",
   "appointmentConfirmAt": "{service} am {when} buchen",
   "appointmentDay": "Tag",
+  "appointmentForClientAction": "Für einen Kunden buchen",
+  "appointmentForClientBooked": "Der Termin von {name} ist gebucht.",
+  "appointmentForClientNoServices": "Es gibt keine Leistung, die Sie für einen Kunden buchen können.",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentMove": "Verschieben",
   "appointmentMoveTitle": "Einen Termin verschieben",
@@ -17371,6 +17374,7 @@
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
+  "permAllowsBookOwnAppointments": "Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.",
   "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
   "permAllowsCountStock": "Die Zeilen einer Inventuraufgabe zählen, ohne zu sehen, was das Buch führt: die Aufgaben und das Zählen jeder Zeile, sonst nichts.",
@@ -17421,6 +17425,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Bestandskorrekturen genehmigen",
+  "permBookOwnAppointments": "Termine für meine Kunden buchen",
   "permCheckInSessions": "Anwesenheit in Kursen erfassen",
   "permConfigureTill": "Kassen gestalten",
   "permCountStock": "Bestand blind zählen",
@@ -19935,6 +19940,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Ein neuer Kunde braucht einen Namen.",
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
   "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
@@ -19956,6 +19962,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
   "refusalSessionPractitionerService": "Diese Fachkraft bietet diese Leistung nicht an.",
   "refusalSessionPractitionerTaken": "Die Fachkraft ist zu dieser Zeit schon belegt.",
   "refusalSessionRequestReused": "Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.",
@@ -22841,6 +22848,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Ändern",
+  "sessionClientChosen": "Kunde: {name}",
+  "sessionClientLastWithMe": "Zuletzt bei Ihnen: {date}",
+  "sessionClientNameNeeded": "Wählen Sie einen Kunden oder geben Sie den Namen eines neuen Kunden ein.",
+  "sessionClientNew": "Neuer Kunde",
+  "sessionClientNewNote": "Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.",
+  "sessionClientNone": "Kein Kunde mit diesem Namen.",
+  "sessionClientSearch": "Name des Kunden",
+  "sessionClientSearchHint": "Geben Sie mindestens zwei Buchstaben ein.",
   "sessionEngagementAdd": "Tätigkeitsverhältnis hinzufügen",
   "sessionEngagementAlsoEmployee": "Auch angestellt",
   "sessionEngagementAlsoSupplier": "Auch Lieferant",
@@ -23243,6 +23259,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
+  "sessionWalkInAction": "Spontanen Teilnehmer hinzufügen",
+  "sessionWalkInDone": "{name} ist hinzugefügt und erfasst.",
+  "sessionWalkInSubmit": "Hinzufügen und erfassen",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",

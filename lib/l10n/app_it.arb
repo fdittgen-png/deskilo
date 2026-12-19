@@ -641,6 +641,9 @@
   "appointmentConfirm": "Prenota",
   "appointmentConfirmAt": "Prenota {service} il {when}",
   "appointmentDay": "Giorno",
+  "appointmentForClientAction": "Prenotare per un cliente",
+  "appointmentForClientBooked": "L'appuntamento di {name} è prenotato.",
+  "appointmentForClientNoServices": "Non c'è alcun servizio che Lei possa prenotare per un cliente.",
   "appointmentHeldForDeposit": "Riservato fino alle {time}: paghi l’acconto di {amount} (fattura {number}) per confermarlo.",
   "appointmentMove": "Spostare",
   "appointmentMoveTitle": "Spostare un appuntamento",
@@ -17371,6 +17374,7 @@
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
+  "permAllowsBookOwnAppointments": "Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.",
   "permAllowsCheckInSessions": "Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
   "permAllowsCountStock": "Contare le righe di un compito di inventario ciclico senza vedere ciò che il registro contiene: i compiti e il conteggio di ogni riga, nient’altro.",
@@ -17421,6 +17425,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approvare le rettifiche di magazzino",
+  "permBookOwnAppointments": "Prenotare appuntamenti per i miei clienti",
   "permCheckInSessions": "Registrare le presenze alle lezioni",
   "permConfigureTill": "Organizzare le casse",
   "permCountStock": "Contare il magazzino alla cieca",
@@ -19935,6 +19940,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nuovo cliente deve avere un nome.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionConsent": "Solo il professionista può acconsentire a comparire nella pagina pubblica.",
   "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
@@ -19956,6 +19962,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Lei può prenotare solo i propri appuntamenti.",
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
   "refusalSessionRequestReused": "Questa richiesta è già stata inviata per altro. Ricominci.",
@@ -22841,6 +22848,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Cambia",
+  "sessionClientChosen": "Cliente: {name}",
+  "sessionClientLastWithMe": "Ultima volta con Lei: {date}",
+  "sessionClientNameNeeded": "Scelga un cliente o inserisca il nome di un nuovo cliente.",
+  "sessionClientNew": "Nuovo cliente",
+  "sessionClientNewNote": "Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.",
+  "sessionClientNone": "Nessun cliente con questo nome.",
+  "sessionClientSearch": "Nome del cliente",
+  "sessionClientSearchHint": "Digiti almeno due lettere.",
   "sessionEngagementAdd": "Aggiungi un rapporto",
   "sessionEngagementAlsoEmployee": "Anche dipendente",
   "sessionEngagementAlsoSupplier": "Anche fornitore",
@@ -23243,6 +23259,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Le sessioni si creano con 1 settimana di anticipo} other{Le sessioni si creano con {weeks} settimane di anticipo}}",
   "sessionTimetableWeeksLabel": "Settimane di anticipo",
   "sessionTimetableWeeksRange": "Da {min} a {max} settimane.",
+  "sessionWalkInAction": "Aggiungere una persona senza prenotazione",
+  "sessionWalkInDone": "{name} è stato aggiunto e la presenza è registrata.",
+  "sessionWalkInSubmit": "Aggiungere e registrare la presenza",
   "settingChoiceCounterCommissioningModeEnforce": "Imporre",
   "settingChoiceCounterCommissioningModeWarn": "Solo avvisare",
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",

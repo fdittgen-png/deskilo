@@ -1765,6 +1765,23 @@
   "@appointmentDay": {
     "description": "#3637 the day picked"
   },
+  "appointmentForClientAction": "Book for a client",
+  "@appointmentForClientAction": {
+    "description": "#4356 my day: book an appointment for a client"
+  },
+  "appointmentForClientBooked": "The appointment of {name} is booked.",
+  "@appointmentForClientBooked": {
+    "description": "#4356 an appointment booked for a client",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentForClientNoServices": "There is no service you can book for a client.",
+  "@appointmentForClientNoServices": {
+    "description": "#4356 no service the caller may book for a client"
+  },
   "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
   "@appointmentHeldForDeposit": {
     "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
@@ -40950,6 +40967,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsBookOwnAppointments": "Book an appointment for a client with oneself as the practitioner, and find one's clients by name. No balance and no client record is shown.",
+  "@permAllowsBookOwnAppointments": {
+    "description": "#4356 the roles page: what booking for one's clients allows"
+  },
   "permAllowsCheckInSessions": "Check a person in to a session and mark who did not come, until the attendance closes.",
   "@permAllowsCheckInSessions": {
     "description": "#3635 the roles page: what checking people in allows"
@@ -41137,6 +41158,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permBookOwnAppointments": "Book appointments for my clients",
+  "@permBookOwnAppointments": {
+    "description": "#4356 the roles page: the right to book appointments for one's clients"
   },
   "permCheckInSessions": "Check people in to classes",
   "@permCheckInSessions": {
@@ -47276,6 +47301,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "A new client needs a name.",
+  "@refusalSessionClientName": {
+    "description": "#3635 #4356 refusal: a new client without a name"
+  },
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
@@ -47353,6 +47382,10 @@
   "refusalSessionOfferExpired": "The place held for you has gone to the next person.",
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionOwnOnly": "You can book only your own appointments.",
+  "@refusalSessionOwnOnly": {
+    "description": "#4356 refusal: only one's own appointments"
   },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {
@@ -51920,6 +51953,52 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Change",
+  "@sessionClientChange": {
+    "description": "#3635 #4356 the client picker: choose another client"
+  },
+  "sessionClientChosen": "Client: {name}",
+  "@sessionClientChosen": {
+    "description": "#3635 #4356 the client picker: the client chosen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionClientLastWithMe": "Last with you: {date}",
+  "@sessionClientLastWithMe": {
+    "description": "#4356 the client picker: when the caller last had this client",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionClientNameNeeded": "Choose a client, or enter a new client's name.",
+  "@sessionClientNameNeeded": {
+    "description": "#3635 #4356 the client picker: no client chosen and no new name"
+  },
+  "sessionClientNew": "New client",
+  "@sessionClientNew": {
+    "description": "#3635 #4356 the client picker: add a new client with a name only"
+  },
+  "sessionClientNewNote": "A new client is kept with a name only: no sign-in, no subscription, no membership.",
+  "@sessionClientNewNote": {
+    "description": "#3635 #4356 the client picker: what a new client is"
+  },
+  "sessionClientNone": "No client of this name.",
+  "@sessionClientNone": {
+    "description": "#3635 #4356 the client picker: no client found"
+  },
+  "sessionClientSearch": "Client's name",
+  "@sessionClientSearch": {
+    "description": "#3635 #4356 the client picker: the search field"
+  },
+  "sessionClientSearchHint": "Type at least two letters.",
+  "@sessionClientSearchHint": {
+    "description": "#3635 #4356 the client picker: helper under the search field"
+  },
   "sessionEngagementAdd": "Add an engagement",
   "@sessionEngagementAdd": {
     "description": "#4352 practitioner engagements: the button that adds an engagement"
@@ -53292,6 +53371,23 @@
         "type": "String"
       }
     }
+  },
+  "sessionWalkInAction": "Add a walk-in",
+  "@sessionWalkInAction": {
+    "description": "#3635 the roster: add someone who walks in"
+  },
+  "sessionWalkInDone": "{name} is added and checked in.",
+  "@sessionWalkInDone": {
+    "description": "#3635 the roster: a walk-in added and checked in",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionWalkInSubmit": "Add and check in",
+  "@sessionWalkInSubmit": {
+    "description": "#3635 the walk-in sheet: book and check in"
   },
   "settingChoiceCounterCommissioningModeEnforce": "Enforce",
   "@settingChoiceCounterCommissioningModeEnforce": {

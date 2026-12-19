@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'session_clients.dart' show ClientChoice;
+
 /// The longest span a day list covers, as the server allows (session_my_day_v1).
 const Duration rosterDaySpan = Duration(days: 14);
 
@@ -283,5 +285,14 @@ abstract interface class SessionRosterPort {
     String workspaceId, {
     required String requestId,
     required String bookingId,
+  });
+
+  /// #3635 -- [client], who walks in, booked into [sessionId] and checked in in one step (`session_walk_in_v1`):
+  /// a client found, or a new one with a name only. A person already booked is checked in on their own place.
+  Future<RosterAnswer> walkIn(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required ClientChoice client,
   });
 }
