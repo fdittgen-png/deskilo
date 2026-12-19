@@ -14535,6 +14535,12 @@ abstract class AppLocalizations {
   /// **'The billing period must be a month (YYYY-MM). Nothing was recorded.'**
   String get consumptionRefusedPeriod;
 
+  /// A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies
+  ///
+  /// In en, this message translates to:
+  /// **'The price of this service is now {price}. Nothing was recorded: check it and record again.'**
+  String consumptionRefusedPrice(String price);
+
   /// #1449 consumption_refusals
   ///
   /// In en, this message translates to:
