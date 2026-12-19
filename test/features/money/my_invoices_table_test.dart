@@ -56,7 +56,7 @@ void main() {
     await face(tester, MoneyFace.payments);
   }
 
-  testWidgets('#4856 at the desk the Payments face shows the balance, what is overdue and how to pay beside the table',
+  testWidgets('#4856 at the desk the Payments face shows the balance, what is overdue and how to pay above the table',
       (tester) async {
     await deskPayments(tester, online: true);
     final owed = find.byKey(const ValueKey('money-payments-owed'));
@@ -64,7 +64,7 @@ void main() {
     expect(find.descendant(of: owed, matching: find.byKey(const ValueKey('money-overdue-banner'))), findsOneWidget);
     expect(find.descendant(of: owed, matching: find.text('Balance')), findsOneWidget);
     expect(find.descendant(of: owed, matching: find.byKey(const Key('pay-online-button'))), findsOneWidget);
-    expect(find.byType(MyCreditsTable), findsOneWidget, reason: 'the payments table stays beside it');
+    expect(find.byType(MyCreditsTable), findsOneWidget, reason: 'the payments table stays under it');
   });
 
   testWidgets('#4856 at the desk without online payments there is no Pay online, and the balance is still said',
