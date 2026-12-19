@@ -290,6 +290,16 @@ static int command(const char *op, cJSON *args) {
     return out;
 }
 
+// #4457 -- a command under the lease whose arguments are JSON text (the session's, session_net.c); -2 when they cannot be
+// read, so nothing was sent
+int api_command_json(const char *op, const char *args_json, const char **answer) {
+    cJSON *args = NULL;
+    if (args_json && !(args = cJSON_Parse(args_json))) return -2;
+    int st = command(op, args);
+    *answer = s_resp;
+    return st;
+}
+
 bool api_claim(const char *code, char *status, int status_cap, char *why, int cap) {
     device_t d;
     if (device_identity(&d) != ESP_OK) { say(why, cap, T(S_WHY_CLAIM), -1); return false; }

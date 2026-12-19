@@ -81,6 +81,11 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/sale_send_test.c" "$here/../../main/sale_send.c" "$here/../../main/basket.c" -o "$out/sale_send_test"
 "$out/sale_send_test"
+# #4457 -- the till's session: its states, the change kept before it is sent and asked again the same after a lost answer
+# (terminal_cash_recovery, the largest command and one byte over), and the guard that keeps the board's setup
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/session_test.c" "$here/../../main/session.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/session_test"
+"$out/session_test"
 # #4466 -- the networks a board tries in order and keeps, a board set up with one included
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
   "$here/wifi_order_test.c" "$here/../../main/wifi_order.c" "$here/../../main/cfg.c" "$here/../../main/server_url.c" "$here/stubs/nvs_host.c" -o "$out/wifi_order_test"

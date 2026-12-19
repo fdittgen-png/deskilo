@@ -35,6 +35,7 @@
 #include "strings.h"
 #include "basket.h"
 #include "sale_send.h"
+#include "session_run.h"
 #include "enroll.h"
 #include "serial_code.h"
 #include "esp_random.h"
@@ -50,6 +51,7 @@ static lv_indev_drv_t s_indev;
 // ---- state shared between the network task and the screen (guarded by s_lock; the screen copies it) ----
 static shared_t S;
 static SemaphoreHandle_t s_lock;
+static session_form_t s_form;   // #4457 -- the till drawer's form, handed to the network task
 static QueueHandle_t s_cmd;
 typedef struct { int kind; int index; int64_t value; } cmd_t;
 // #4508 -- the basket the screen shows at once (guarded by s_lock): the screen adds a key to it, the network task sends it
@@ -113,6 +115,11 @@ static int save_attempt(const void *a) {
     if (pending_save((const pending_t *)a) != ESP_OK) return 1;
     pending_report_changed(&s_report);
     return 0;
+}
+
+// #4457 -- the till's session as the screen shows it
+static void publish_session(const session_t *v) {
+    xSemaphoreTake(s_lock, portMAX_DELAY); S.sess = *v; S.sess_on = true; S.version++; xSemaphoreGive(s_lock);
 }
 
 // Sends the attempt under the cashier's lease. A lease that ended sends nothing: the attempt stays kept, and is sent again,
@@ -214,6 +221,13 @@ static void link_until_selling(void) {
                     trace("connected from the app: %s", status);
                     set_link(link_of_status(status));
                 }
+                continue;
+            }
+            // #4457 -- a board that keeps its till's session (open, or a change unsent) is not connected elsewhere
+            till_guard_why_t held = session_run_setup_guard();
+            if (held == TG_SESSION_OPEN || held == TG_SESSION_CHANGE || held == TG_UNSENT) {
+                set_status(session_run_guard_words(held));
+                trace("connection code not sent: the till's session is kept (%d)", (int)held);
                 continue;
             }
             char code[ENROLL_CODE_LEN + 1];
@@ -486,7 +500,7 @@ static void ota_guard(up_guard_t *g) {
     int phase = S.phase;
     xSemaphoreGive(s_lock);
     g->payment_in_flight = phase == PH_PAYING;
-    g->intent_unresolved = kept || phase == PH_UNCERTAIN || phase == PH_BLOCKED;
+    g->intent_unresolved = kept || phase == PH_UNCERTAIN || phase == PH_BLOCKED || session_run_kept();   // #4457
     g->ui_busy = phase != PH_SELL || s_local.n > 0;
     g->reconciled = !kept;
 }
@@ -542,11 +556,14 @@ static void net_task(void *arg) {
                 settle(&p);
             }
         }
+        // #4457 -- the till's session: a change kept from before asked again, then the session read and shown
+        static const session_run_port_t sport = {.publish = publish_session, .lease_held = lease_still_held};
+        session_run_start(&sport);
     } else set_status(T(S_ST_WAITING));
     for (;;) {
         cmd_t c;
         bool got = xQueueReceive(s_cmd, &c, strcmp(g_cfg.role, "roll") == 0 ? pdMS_TO_TICKS(1500) : pdMS_TO_TICKS(1000)) == pdTRUE;
-        if (!got && !strcmp(g_cfg.role, "till")) report_pending();
+        if (!got && !strcmp(g_cfg.role, "till")) { report_pending(); session_run_tick(); }
         static int idle;
         int phase_now;
         xSemaphoreTake(s_lock, portMAX_DELAY); phase_now = S.phase; xSemaphoreGive(s_lock);
@@ -557,6 +574,12 @@ static void net_task(void *arg) {
             continue;
         }
         if (got && c.kind == CMD_REPORT) { set_status(api_report(g_cfg.role, "till.traces_sent", "") ? T(S_ST_TRACES_SENT) : T(S_ST_TRACES_NOT_SENT)); continue; }
+        if (got && c.kind == CMD_SESSION) {   // #4457 -- a form of the till drawer's panel
+            session_form_t f;
+            xSemaphoreTake(s_lock, portMAX_DELAY); f = s_form; xSemaphoreGive(s_lock);
+            session_run_command(&f);
+            continue;
+        }
         if (!strcmp(g_cfg.role, "roll")) {
             bool ok = api_roll(&roll, why, sizeof why);
             if (!ok && !lease_still_held()) continue;
@@ -617,6 +640,7 @@ static void net_task(void *arg) {
         }
         if (c.kind == CMD_RETRY) continue;
         if (c.kind == CMD_REFRESH) {   // the products read again: added ones appear without a restart
+            session_run_command(&(session_form_t){.cmd = SC_RELOAD});   // #4457: and the till's session
             profile_t prof;
             int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, &prof, why, sizeof why);
             xSemaphoreTake(s_lock, portMAX_DELAY);
@@ -691,6 +715,13 @@ static void tick(void *arg) { lv_tick_inc(2); }
 static void drawn(void *ctx) { lv_disp_flush_ready((lv_disp_drv_t *)ctx); }
 
 
+// #4457 -- the session as the screen shows it (the form itself is declared with the shared state above)
+static void ui_session(const session_form_t *f) {
+    xSemaphoreTake(s_lock, portMAX_DELAY); s_form = *f; xSemaphoreGive(s_lock);
+    cmd_t c = {CMD_SESSION, 0, 0};
+    xQueueSend(s_cmd, &c, 0);
+}
+
 static void ui_send(int kind, int index, int64_t value) {
     // #4508 -- a key is on the screen at once: its line and the total from the price the board holds; the server confirms
     if (kind == CMD_TAP) {
@@ -714,6 +745,12 @@ static void ui_send(int kind, int index, int64_t value) {
 // no longer ask again for it under the business it was made in. Its reconciliation goes on as before.
 static bool ui_reset(char *why, int cap) {
     pending_t p;
+    till_guard_why_t held = session_run_setup_guard();   // #4457: the till's session too
+    if (held != TG_NONE && held != TG_PAYMENT) {
+        snprintf(why, cap, "%s", session_run_guard_words(held));
+        trace("setup kept: the till's session is kept (%d)", (int)held);
+        return false;
+    }
     if (pending_load(&p)) {
         char amount[40];
         money(amount, sizeof amount, p.total_minor, p.currency);
@@ -878,7 +915,8 @@ void app_main(void) {
     ESP_ERROR_CHECK(esp_timer_create(&t, &h));
     ESP_ERROR_CHECK(esp_timer_start_periodic(h, 2000));
     s_lock = xSemaphoreCreateMutex();
-    static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal, .layout = ui_layout};
+    static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal, .layout = ui_layout,
+                                   .session = ui_session};
     ui_init(&port);
     s_cmd = xQueueCreate(8, sizeof(cmd_t));
     // a board without touch has no till or roll screen: it is a price tag (#4472), a seat display (#4473), a kiosk (#4761)

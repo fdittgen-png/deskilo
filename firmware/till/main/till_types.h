@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include "kiosk.h"
+#include "session.h"
 
 // #4589: a published layout may name more products than the fixed screen shows (8): its keys sell up to 24
 #define MAX_PRODUCTS 24
@@ -24,7 +25,8 @@ typedef struct { char item_id[40]; int qty; } basket_line_t;
 
 // The commands the screen sends to the network task.
 // #4519 CMD_CODE: the connection code typed, its symbols packed in the value (enroll.h)
-enum { CMD_TAP, CMD_NEXT, CMD_REPORT, CMD_PAY, CMD_CASH, CMD_RETRY, CMD_REFRESH, CMD_CODE };
+// #4457 CMD_SESSION: a form of the till drawer's panel (session.h), handed over beside the command
+enum { CMD_TAP, CMD_NEXT, CMD_REPORT, CMD_PAY, CMD_CASH, CMD_RETRY, CMD_REFRESH, CMD_CODE, CMD_SESSION };
 // The sale's phase: selling; the cash being counted; sent; paid; sent without a proven answer; a payment of another binding
 // waits and nothing is sold here.
 enum { PH_SELL, PH_CASH, PH_PAYING, PH_PAID, PH_UNCERTAIN, PH_BLOCKED };
@@ -83,5 +85,8 @@ typedef struct {
     bool has_kiosk;
     kiosk_t kiosk;
     int kiosk_stale_min;
+    // #4457 the till's session, once the board reads it (a till board only)
+    bool sess_on;
+    session_t sess;
     uint32_t version;
 } shared_t;
