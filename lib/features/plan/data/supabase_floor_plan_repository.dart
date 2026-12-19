@@ -162,7 +162,30 @@ class SupabaseFloorPlanRepository
 
   /// #2011 — a level's plan, complete: a row past the server's cap was a
   /// seat drawn as missing, or its booking as free capacity.
+  ///
+  /// #4822 — the images do not depend on the rooms, so they are read
+  /// beside the room → desk → seat chain instead of after it: one round
+  /// trip fewer before the plan shows.
   Future<Map<String, dynamic>> _fetchPlanRows(String levelId) async {
+    final imagesRead = fetchAllPages(
+      table: 'plan_images',
+      build: () => _client
+          .from(ServerTable.planImages)
+          .select()
+          .eq('level_id', levelId)
+          .order('id', ascending: true),
+    );
+    // Future.wait, not a record's `.wait`: a failure keeps its own type,
+    // which the cache's read-failure classification depends on.
+    final rows = await Future.wait<Map<String, Object>>([
+      _fetchRoomRows(levelId),
+      imagesRead.then((images) => {'images': images}),
+    ]);
+    return {...rows[0], ...rows[1]};
+  }
+
+  /// The rooms of [levelId], then their desks, then those desks' seats.
+  Future<Map<String, Object>> _fetchRoomRows(String levelId) async {
     final officeRows = await fetchAllPages(
       table: 'offices',
       build: () => _client
@@ -191,19 +214,10 @@ class SupabaseFloorPlanRepository
         );
       }
     }
-    final imageRows = await fetchAllPages(
-      table: 'plan_images',
-      build: () => _client
-          .from(ServerTable.planImages)
-          .select()
-          .eq('level_id', levelId)
-          .order('id', ascending: true),
-    );
     return {
       'offices': officeRows,
       'desks': deskRows,
       'seats': seatRows,
-      'images': imageRows,
     };
   }
 }
