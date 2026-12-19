@@ -31,28 +31,6 @@ PurchaseLine claimReceiptLine(PayableRow row, double? rate) {
   );
 }
 
-/// #2573 — the demonstration files no expense request as a document and
-/// links no received invoice.
-mixin NoFiledPurchases implements PurchaseRepository {
-  @override
-  Future<String?> purchaseFiledFrom(
-    String workspaceId, {
-    required String sourceKind,
-    required String sourceId,
-  }) async => null;
-
-  /// Received invoices are not linked in the demonstration: refused, so
-  /// the sheet says so instead of pretending.
-  @override
-  Future<void> linkInboxDocument(
-    String workspaceId,
-    String purchaseId, {
-    required int revision,
-    required String documentId,
-    required String requestId,
-  }) async => throw UnsupportedError('no inbox linking in the demonstration');
-}
-
 /// A draft as the server stores it under [id]: its lines numbered from 1,
 /// the next revision, a draft of its kind. A bill names its currency when it
 /// is not the space's; otherwise the demonstration names none. A bill keeps

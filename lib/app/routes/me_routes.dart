@@ -41,6 +41,8 @@ import '../../features/me/providers/personal_shell_providers.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_body.dart';
+import '../../features/sessions/domain/my_sessions_list.dart';
+import '../../features/sessions/presentation/my_sessions_list_section.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';
@@ -296,7 +298,11 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                   workspaceId: state.uri.queryParameters['workspace'],
                   finances: MyFinancesScreen(
                       workspaceId: state.uri.queryParameters['workspace']),
-                  reservations: const MyReservationsBody(),
+                  // #3634 -- the person's classes under the place bookings of each tab
+                  reservations: MyReservationsBody(
+                    beside: (query, tab, source, orElse) => MySessionsListSection(
+                        query: query, tab: MySessionsTab.values.byName(tab.name), source: source, orElse: orElse),
+                  ),
                 ),
               ),
             ),

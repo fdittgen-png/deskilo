@@ -384,6 +384,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
 
+**Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
@@ -1557,7 +1559,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
-- The count on the bell and the app icon adds your pending confirmations and unread messages.
+- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me?tab=messages).
 - Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
@@ -4801,6 +4803,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
 
 **Good to know**
 
@@ -4810,6 +4813,31 @@ The people booked into a class, who came and who did not: check them in as they 
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
+- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+### Book for a client
+
+**Audience:** Member · Administrator · Owner
+
+A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+
+**Steps**
+
+1. Open **Roster** and tap **Book for a client** in the bar.
+2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+3. Under **What**, pick the service; under **With whom**, the practitioner.
+4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
+- With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
+- The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
+- A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
+- The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
+- A new client is kept with a name only: no sign-in, no subscription, no membership.
 
 ### Privacy records
 
@@ -5602,6 +5630,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Good to know**
 
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
+- A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.
 

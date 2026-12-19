@@ -8,6 +8,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_clients.dart';
 
 /// The outcome of a booking command: the server's [answer], or [refused] with its code and detail, or [lost] when the
 /// answer never came (the same command can be sent again safely).
@@ -38,6 +39,7 @@ class SessionBookingCommands {
   SessionBookingCommands(
     this._port, {
     this._appointments,
+    this._clients,
     this._newId = newRequestId,
     bool Function(Object)? isLost,
   }) : _isLost = isLost ?? isTransientNetworkFailure;
@@ -47,6 +49,9 @@ class SessionBookingCommands {
   /// #3637 -- where appointments are booked, read when one is (a page of classes alone never builds it); null where
   /// nothing books them.
   final AppointmentPort Function()? _appointments;
+
+  /// #4356 -- where an appointment is booked for a client, read when one is; null where nothing books for a client.
+  final SessionClientsPort Function()? _clients;
   final String Function() _newId;
   final bool Function(Object) _isLost;
 
@@ -104,6 +109,29 @@ class SessionBookingCommands {
         practitionerId: practitionerId,
         startsAt: startsAt,
       )).booking,
+    );
+  }
+
+  /// #4356 -- the free time starting at [startsAt] of [serviceId] with [practitionerId], booked for [client] by staff or
+  /// the practitioner: one intent per service, practitioner, time and client. The server checks who may book with whom.
+  Future<SessionCommandOutcome> bookForClient(
+    String workspaceId, {
+    required String serviceId,
+    required String practitionerId,
+    required DateTime startsAt,
+    required ClientChoice client,
+  }) {
+    final port = (_clients ?? (throw StateError('no clients port')))();
+    return _run(
+      'client:$serviceId:$practitionerId:${startsAt.toUtc().toIso8601String()}:${client.intent}',
+      (id) async => (await port.bookForClient(
+        workspaceId,
+        requestId: id,
+        serviceId: serviceId,
+        practitionerId: practitionerId,
+        startsAt: startsAt,
+        client: client,
+      )).appointment.booking,
     );
   }
 

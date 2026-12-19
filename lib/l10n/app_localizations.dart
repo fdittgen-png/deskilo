@@ -2258,6 +2258,24 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// #4356 my day: book an appointment for a client
+  ///
+  /// In en, this message translates to:
+  /// **'Book for a client'**
+  String get appointmentForClientAction;
+
+  /// #4356 an appointment booked for a client
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment of {name} is booked.'**
+  String appointmentForClientBooked(String name);
+
+  /// #4356 no service the caller may book for a client
+  ///
+  /// In en, this message translates to:
+  /// **'There is no service you can book for a client.'**
+  String get appointmentForClientNoServices;
+
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -19088,6 +19106,78 @@ abstract class AppLocalizations {
   /// **'The platform has not confirmed this document yet. Ask it again later.'**
   String get eInvoiceDocumentUnconfirmed;
 
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the purchase'**
+  String get eInvoiceDraftAct;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already the evidence of another purchase.'**
+  String get eInvoiceDraftAlreadyLinked;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the draft'**
+  String get eInvoiceDraftCreate;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Draft purchase {number} created.'**
+  String eInvoiceDraftCreated(String number);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The draft was not created. Try again: the same draft is kept, never doubled.'**
+  String get eInvoiceDraftFailed;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.'**
+  String get eInvoiceDraftIntro;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice names {name}.'**
+  String eInvoiceDraftNamed(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get eInvoiceDraftNet;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Only a received invoice that is not a credit note becomes a purchase.'**
+  String get eInvoiceDraftNotOpen;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the supplier: the invoice names {name}, and no supplier of this space is linked to it.'**
+  String eInvoiceDraftSupplierUnmapped(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get eInvoiceDraftTax;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase from invoice {number}'**
+  String eInvoiceDraftTitle(String number);
+
   /// #2358 field: the electronic address
   ///
   /// In en, this message translates to:
@@ -19303,6 +19393,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected.'**
   String get eInvoiceInboxRejected;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase created'**
+  String get eInvoiceInboxStatusDrafted;
 
   /// #2358 supplier e-invoice inbox
   ///
@@ -44122,6 +44218,18 @@ abstract class AppLocalizations {
   /// **'{name} (you)'**
   String memberPageYou(String name);
 
+  /// Members page: the word beside an entry that is a company, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get memberPartyCompany;
+
+  /// Members page: the word beside an entry that is a device, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get memberPartyDevice;
+
   /// Member sheet action: pause an active membership (formerly a hidden long-press)
   ///
   /// In en, this message translates to:
@@ -44703,6 +44811,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not paused: not resumed'**
   String get membersOutcomeWrongStatus;
+
+  /// Members page: party filter that shows every member
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get membersPartyAll;
+
+  /// Members page: party filter and table chip: companies run as a managed profile
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get membersPartyCompanies;
+
+  /// Members page: party filter and table chip: devices signed in as a kiosk
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get membersPartyDevices;
+
+  /// Members page: party filter and table chip: the people
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get membersPartyPeople;
 
   /// #3858 the members' change task: the date it takes effect
   ///
@@ -45939,6 +46071,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get myReservationsView;
+
+  /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of {source} could not be read.'**
+  String mySessionsSourceFailed(String source);
+
+  /// #3634 in Me's list: the person came to this class
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get mySessionsStateAttended;
+
+  /// #3634 in Me's list: the person did not come to this class (marked absent)
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get mySessionsStateMissed;
+
+  /// #3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a newer version of the app'**
+  String get mySessionsStateUnknown;
 
   /// #2554 Overview: link to the full My spaces list
   ///
@@ -49112,6 +49268,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// #4356 the roles page: what booking for one's clients allows
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for a client with oneself as the practitioner, and find one\'s clients by name. No balance and no client record is shown.'**
+  String get permAllowsBookOwnAppointments;
+
   /// #3635 the roles page: what checking people in allows
   ///
   /// In en, this message translates to:
@@ -49393,6 +49555,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// #4356 the roles page: the right to book appointments for one's clients
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointments for my clients'**
+  String get permBookOwnAppointments;
 
   /// #3635 the roles page: the right to check people in
   ///
@@ -56935,6 +57103,12 @@ abstract class AppLocalizations {
   /// **'This booking cannot be cancelled here.'**
   String get refusalSessionCancelUnknown;
 
+  /// #3635 #4356 refusal: a new client without a name
+  ///
+  /// In en, this message translates to:
+  /// **'A new client needs a name.'**
+  String get refusalSessionClientName;
+
   /// #3631 a refusal of the timetable: refusalSessionClosedDay
   ///
   /// In en, this message translates to:
@@ -57042,6 +57216,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The place held for you has gone to the next person.'**
   String get refusalSessionOfferExpired;
+
+  /// #4356 refusal: only one's own appointments
+  ///
+  /// In en, this message translates to:
+  /// **'You can book only your own appointments.'**
+  String get refusalSessionOwnOnly;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
@@ -62891,6 +63071,60 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #3635 #4356 the client picker: choose another client
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get sessionClientChange;
+
+  /// #3635 #4356 the client picker: the client chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Client: {name}'**
+  String sessionClientChosen(String name);
+
+  /// #4356 the client picker: when the caller last had this client
+  ///
+  /// In en, this message translates to:
+  /// **'Last with you: {date}'**
+  String sessionClientLastWithMe(String date);
+
+  /// #3635 #4356 the client picker: no client chosen and no new name
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a client, or enter a new client\'s name.'**
+  String get sessionClientNameNeeded;
+
+  /// #3635 #4356 the client picker: add a new client with a name only
+  ///
+  /// In en, this message translates to:
+  /// **'New client'**
+  String get sessionClientNew;
+
+  /// #3635 #4356 the client picker: what a new client is
+  ///
+  /// In en, this message translates to:
+  /// **'A new client is kept with a name only: no sign-in, no subscription, no membership.'**
+  String get sessionClientNewNote;
+
+  /// #3635 #4356 the client picker: no client found
+  ///
+  /// In en, this message translates to:
+  /// **'No client of this name.'**
+  String get sessionClientNone;
+
+  /// #3635 #4356 the client picker: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s name'**
+  String get sessionClientSearch;
+
+  /// #3635 #4356 the client picker: helper under the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters.'**
+  String get sessionClientSearchHint;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -64359,6 +64593,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// #3635 the roster: add someone who walks in
+  ///
+  /// In en, this message translates to:
+  /// **'Add a walk-in'**
+  String get sessionWalkInAction;
+
+  /// #3635 the roster: a walk-in added and checked in
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is added and checked in.'**
+  String sessionWalkInDone(String name);
+
+  /// #3635 the walk-in sheet: book and check in
+  ///
+  /// In en, this message translates to:
+  /// **'Add and check in'**
+  String get sessionWalkInSubmit;
 
   /// #4932 till commissioning
   ///

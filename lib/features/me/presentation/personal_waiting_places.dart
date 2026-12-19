@@ -134,11 +134,14 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
     final theme = Theme.of(context);
     final p = widget.place;
     final secondary = theme.textTheme.bodySmall?.copyWith(color: PersonalTheme.of(context).secondaryText);
+    // #4951 -- each act names its class to a screen reader, and is keyed by its host and booking
+    final spoken = '${p.label}, $_when, ${p.businessName}';
+    final key = '${p.host.installationId}-${p.id}';
     final status = p.offered
         ? l10n.meWaitingOfferedUntil(widget.format.wallTime(_wall(p.offeredUntil!)))
         : l10n.meWaitingPosition('${p.position ?? ''}');
     return Padding(
-      key: ValueKey('me-waiting-${p.host.installationId}-${p.id}'),
+      key: ValueKey('me-waiting-$key'),
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,15 +154,15 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
             spacing: AppSpacing.sm,
             children: [
               TextButton(
-                key: ValueKey('me-waiting-give-up-${p.id}'),
+                key: ValueKey('me-waiting-give-up-$key'),
                 onPressed: _busy ? null : _giveUp,
-                child: Text(l10n.meWaitingGiveUp),
+                child: Text(l10n.meWaitingGiveUp, semanticsLabel: l10n.sessionActOn(l10n.meWaitingGiveUp, spoken)),
               ),
               if (p.offered && p.memberId != null)
                 FilledButton(
-                  key: ValueKey('me-waiting-take-${p.id}'),
+                  key: ValueKey('me-waiting-take-$key'),
                   onPressed: _busy ? null : _take,
-                  child: Text(l10n.meWaitingTake),
+                  child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, spoken)),
                 ),
             ],
           ),
