@@ -249,7 +249,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Everyone'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel reservation'));
     await tester.pumpAndSettle();
@@ -284,7 +284,7 @@ void main() {
       flags: const {'calendarHub': false},
       reservations: reservations,
     );
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel reservation'));
     await tester.pumpAndSettle();
@@ -305,7 +305,7 @@ void main() {
       flags: const {'calendarHub': false},
       reservations: reservations,
     );
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel reservation'));
     await tester.pumpAndSettle();

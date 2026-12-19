@@ -28804,23 +28804,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get messageRequestsTitle => 'Demandes de message';
 
   @override
-  String get messageSearchColumnFound => 'Résultat';
-
-  @override
-  String get messageSearchGroups => 'Groupes';
-
-  @override
-  String get messageSearchHint => 'Membres, groupes, messages';
-
-  @override
   String get messageSearchNothing => 'Aucun résultat.';
-
-  @override
-  String get messageSearchPeople => 'Membres';
-
-  @override
-  String get messageSearchPrompt =>
-      'Recherchez des membres, des groupes et ce qui a été dit.';
 
   @override
   String get messageSearchTitle => 'Rechercher';
@@ -29357,6 +29341,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myInvoicesTitle => 'Mes factures';
+
+  @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included demi-journées incluses',
+      one: '$included demi-journée incluse',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used utilisées',
+      one: '$used utilisée',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left restantes',
+      one: '$left restante',
+    );
+    return '$_temp0 ce mois-ci : $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Votre formule : une part de $share';
+  }
 
   @override
   String get myReservationsActionFailed =>
@@ -30615,6 +30627,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewNeedsAttention => 'À traiter';
+
+  @override
+  String get overviewNew => 'Nouveau';
+
+  @override
+  String get overviewNewBooking => 'Nouvelle réservation';
 
   @override
   String get overviewNoPinned =>

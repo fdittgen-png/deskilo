@@ -45082,41 +45082,11 @@ abstract class AppLocalizations {
   /// **'Message requests'**
   String get messageRequestsTitle;
 
-  /// Column of what the messaging search found: a person, a group or a message (#4795)
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get messageSearchColumnFound;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Groups'**
-  String get messageSearchGroups;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People, groups, messages'**
-  String get messageSearchHint;
-
   /// #687 - messaging search
   ///
   /// In en, this message translates to:
   /// **'Nothing matched.'**
   String get messageSearchNothing;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People'**
-  String get messageSearchPeople;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Search people, groups and what was said.'**
-  String get messageSearchPrompt;
 
   /// #687 - messaging search
   ///
@@ -45909,6 +45879,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My invoices'**
   String get myInvoicesTitle;
+
+  /// #4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
+  String myMembershipAllowance(int included, int used, int left);
+
+  /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: a {share} share'**
+  String myMembershipPlanShare(String share);
 
   /// #2553 C3 My reservations: an action on a booking failed for no reason the server named.
   ///
@@ -48044,6 +48026,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs attention'**
   String get overviewNeedsAttention;
+
+  /// #4935 the Overview's one main action: opens a menu of what the person may create
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get overviewNew;
+
+  /// #4935 a line of the Overview's New menu: opens Reserve to book a place
+  ///
+  /// In en, this message translates to:
+  /// **'New booking'**
+  String get overviewNewBooking;
 
   /// #2583 C2 overview layout
   ///

@@ -5,8 +5,9 @@
 // custom method — weighted, then booked through the same
 // distribute_expense as the one-expense sheet (#828), and the adjusted
 // rule remembered so next month proposes it again.
-import 'dart:async';
-
+// #4795 -- a long task (LongTaskPage): the cost, the rule and the members in
+// one form, the shares beside it at the desk (after the fields below), and Book
+// as the form's confirm button.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,20 +17,23 @@ import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/book_repartition.dart';
 import '../../domain/workspace_status.dart';
 import '../../providers/money_providers.dart';
-import '../widgets/wizard_scaffold.dart';
 
 class RepartitionWizardScreen extends ConsumerStatefulWidget {
   const RepartitionWizardScreen({super.key});
@@ -38,14 +42,19 @@ class RepartitionWizardScreen extends ConsumerStatefulWidget {
 }
 
 class _State extends ConsumerState<RepartitionWizardScreen> {
-  int _step = 0;
   final _title = TextEditingController();
   final _amount = TextEditingController();
   late String _period;
   RepartitionRule? _rule;
   bool _remember = true;
-  bool _busy = false;
   final _weights = <String, TextEditingController>{};
+
+  /// #5148 — set once the cost is booked: nothing is left to lose.
+  bool _booked = false;
+
+  /// #5148 — a cost typed or a rule changed and not booked yet: leaving asks.
+  bool get _dirty =>
+      !_booked && (_title.text.trim().isNotEmpty || _amount.text.trim().isNotEmpty || _rule != null);
 
   @override
   void initState() {
@@ -101,20 +110,29 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     );
   }
 
-  Future<void> _book() async {
+  /// The fields left to fill before Book, by their key.
+  FieldErrors _errors(AppLocalizations l10n) => {
+    if (_title.text.trim().isEmpty) 'title': l10n.fieldProblemRequired,
+    if (_cents == null) 'amount': l10n.amountFieldRequired,
+  };
+
+  /// Books the shares: null once booked (the page closes), else what
+  /// stopped it, said above the form's buttons.
+  Future<String?> _book() async {
     final l10n = context.l10n;
+    final failed = l10n.workspaceGenericError;
     final workspace = ref.read(currentWorkspaceProvider).value;
     final cents = _cents;
     final shares = _shares();
-    if (workspace == null || cents == null || shares.isEmpty) return;
-    setState(() => _busy = true);
+    if (workspace == null || cents == null) return failed;
+    if (shares.isEmpty) return l10n.repartitionNoShares;
     final rule = _effectiveRule();
     var notBooked = false;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'repartition wizard failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: failed,
       action: () async {
         // The order is the decision, so it lives in the command
         // (#1532): the rule first, the money second.
@@ -132,45 +150,35 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
         if (!notBooked) valueOrThrow(outcome);
       },
     );
-    if (!mounted) return;
-    setState(() => _busy = false);
+    if (!mounted) return null;
+    if (!ok) return failed;
     // `RepartitionNotBooked` is a refusal, not a crash: the rule could
-    // not be saved and NOTHING was distributed, so the sheet stays open
+    // not be saved and NOTHING was distributed, so the page stays open
     // on the same amounts and Book can simply be pressed again.
-    if (ok && notBooked) {
-      AppSnack.error(
-          context,
-          l10n.repartitionRuleNotSaved);
-      return;
-    }
-    if (ok) {
-      ref.invalidate(repartitionRuleProvider);
-      AppSnack.success(context, l10n.repartitionBooked);
-      unawaited(Navigator.of(context).maybePop());
-    }
+    if (notBooked) return l10n.repartitionRuleNotSaved;
+    // #5148 -- booked: nothing is left to lose, so the leave question is down before the page closes.
+    setState(() => _booked = true);
+    ref.invalidate(repartitionRuleProvider);
+    AppSnack.success(context, l10n.repartitionBooked);
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final steps = <WizardStepSpec>[
-      (name: 'cost', label: l10n.repartitionStepCost),
-      (name: 'rule', label: l10n.repartitionStepRule),
-      (name: 'book', label: l10n.repartitionStepBook),
-    ];
     final workspace = ref.watch(currentWorkspaceProvider).value;
     // Watched, not merely read: `_pool()` reads these two, and a `read`
     // on an auto-disposed async provider that nothing is subscribed to
     // answers `loading` — an empty member pool, so an empty share list,
     // so a Book button that is offered and does nothing (#1532).
-    // #3680 — the split is computed only over a member list that was read:
-    // the rule and booking steps wait for it, or say it failed.
+    // #3680 — the split is computed only over a member list that was read,
+    // #3742 — and over the business's own split rule, read: the form waits
+    // for both, or says they failed.
     final membersRead = ref.watch(workspaceMembersProvider);
     ref.watch(memberNamesProvider);
-    // #3742 — and over the business's own split rule, read.
     final ruleRead = ref.watch(repartitionRuleProvider);
-    final membersStandIn = ReadsAnswer.of([membersRead, ruleRead]).standIn(
+    final standIn = ReadsAnswer.of([membersRead, ruleRead]).standIn(
       onRetry: () => ref
         ..invalidate(workspaceMembersProvider)
         ..invalidate(repartitionRuleProvider),
@@ -179,68 +187,74 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     final rule = _effectiveRule();
     final shares = _shares();
     final total = shares.fold<int>(0, (s, x) => s + x.amountCents);
-    final costComplete = _title.text.trim().isNotEmpty && _cents != null;
-
-    final summary = '${currency.formatMinor(_cents ?? 0)} · $_period · ${rule.method.name}';
-    final Widget body = switch (_step) {
-      0 => _costStep(l10n, theme),
-      _ when membersStandIn != null => membersStandIn,
-      1 => _ruleStep(l10n, theme, rule: rule, shares: shares, currency: currency, total: total),
-      _ => _bookStep(l10n, theme, summary: summary, shares: shares, currency: currency),
-    };
-    return WizardScaffold(
-      title: l10n.repartitionWizardTitle,
-      steps: steps,
-      index: _step,
-      body: body,
-      onBack: _step == 0 ? null : () => setState(() => _step--),
-      onNext: _step >= 2 ? null : () => setState(() => _step++),
-      nextEnabled: _step == 0 ? costComplete : shares.isNotEmpty,
-      onFinish: _step == 2 && !_busy && shares.isNotEmpty ? _book : null,
-      finishKey: const ValueKey('wizard-book'),
-      finishEnabled: !_busy && shares.isNotEmpty,
+    final summary = standIn != null
+        ? null
+        : _summary(l10n, theme, rule: rule, shares: shares, currency: currency, total: total);
+    // #5148 -- any way out asks while a cost is typed and not booked (the route's onExit asks the same guard).
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      child: LongTaskPage(
+        title: l10n.repartitionWizardTitle,
+        fallbackAddress: Routes.money,
+        summary: summary,
+        form: standIn ??
+            AppFormSheet(
+              title: l10n.repartitionWizardTitle,
+              submitLabel: l10n.repartitionSubmit,
+              submitKey: const ValueKey('wizard-book'),
+              summary: summary,
+              validate: () => _errors(l10n),
+              onSubmit: _book,
+              builder: (context, _) => [
+                ..._costFields(l10n, theme),
+                _ruleStep(l10n, theme, rule: rule, shares: shares, currency: currency),
+                AppSwitchRow(
+                  key: const ValueKey('wizard-remember'),
+                  value: _remember,
+                  onChanged: (v) => setState(() => _remember = v),
+                  title: l10n.repartitionRememberRule,
+                ),
+              ],
+            ),
+      ),
     );
   }
 
-  Widget _costStep(AppLocalizations l10n, ThemeData theme) {
-    return ListView(
-      padding: AppSpacing.lgAll,
+  /// The cost: what it is, how much, and the month it lands on.
+  List<Widget> _costFields(AppLocalizations l10n, ThemeData theme) => [
+    AppTextField(
+      key: const ValueKey('wizard-title'),
+      fieldKey: 'title',
+      controller: _title,
+      label: l10n.repartitionTitleLabel,
+      onChanged: (_) => setState(() {}),
+    ),
+    AppTextField(
+      key: const ValueKey('wizard-amount'),
+      fieldKey: 'amount',
+      controller: _amount,
+      label: l10n.repartitionAmountLabel,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      onChanged: (_) => setState(() {}),
+    ),
+    Row(
       children: [
-        AppTextField(
-          key: const ValueKey('wizard-title'),
-          controller: _title,
-          label: l10n.repartitionTitleLabel,
-          onChanged: (_) => setState(() {}),
+        IconButton(
+          tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
+          key: const ValueKey('wizard-period-prev'),
+          icon: const Icon(Icons.chevron_left),
+          onPressed: () => setState(() => _period = _shift(_period, -1)),
         ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          key: const ValueKey('wizard-amount'),
-          controller: _amount,
-          label: l10n.repartitionAmountLabel,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: (_) => setState(() {}),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            IconButton(
-              tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
-              key: const ValueKey('wizard-period-prev'),
-              icon: const Icon(Icons.chevron_left),
-              onPressed: () => setState(() => _period = _shift(_period, -1)),
-            ),
-            Expanded(child: Center(child: Text(_period, style: theme.textTheme.titleMedium))),
-            IconButton(
-              tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
-              key: const ValueKey('wizard-period-next'),
-              icon: const Icon(Icons.chevron_right),
-              onPressed: () => setState(() => _period = _shift(_period, 1)),
-            ),
-          ],
+        Expanded(child: Center(child: Text(_period, style: theme.textTheme.titleMedium))),
+        IconButton(
+          tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
+          key: const ValueKey('wizard-period-next'),
+          icon: const Icon(Icons.chevron_right),
+          onPressed: () => setState(() => _period = _shift(_period, 1)),
         ),
       ],
-    );
-  }
+    ),
+  ];
 
   Widget _ruleStep(
     AppLocalizations l10n,
@@ -248,13 +262,11 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     required RepartitionRule rule,
     required List<RepartitionShare> shares,
     required MoneyFormat currency,
-    required int total,
   }) {
-    return ListView(
-      padding: AppSpacing.lgAll,
+    return FormSection(
+      title: l10n.repartitionStepRule,
       children: [
         Text(l10n.repartitionRuleHint),
-        const SizedBox(height: AppSpacing.md),
         AppCompactDropdown<RepartitionMethod>(
           key: const ValueKey('wizard-method'),
           expanded: true,
@@ -266,15 +278,12 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
           ],
           onChanged: (m) => setState(() => _rule = rule.copyWith(method: m)),
         ),
-        const SizedBox(height: AppSpacing.md),
-        for (final m in ref.watch(workspaceMembersProvider).requireValue.where((m) => m.status == MemberStatus.active && !m.isKiosk))
-          Builder(builder: (context) => _memberTile(l10n, theme, m, rule: rule, shares: shares, currency: currency)),
-        const Divider(),
-        ListTile(
-          key: const ValueKey('wizard-shares-total'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.repartitionSharesTotal),
-          trailing: Text(currency.formatMinor(total)),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final m in ref.watch(workspaceMembersProvider).requireValue.where((m) => m.status == MemberStatus.active && !m.isKiosk))
+              _memberTile(l10n, theme, m, rule: rule, shares: shares, currency: currency),
+          ],
         ),
       ],
     );
@@ -340,28 +349,45 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
     );
   }
 
-  Widget _bookStep(
+  /// What the form comes to: the cost, each member's share and their total.
+  Widget _summary(
     AppLocalizations l10n,
     ThemeData theme, {
-    required String summary,
+    required RepartitionRule rule,
     required List<RepartitionShare> shares,
     required MoneyFormat currency,
+    required int total,
   }) {
-    return ListView(
-      padding: AppSpacing.lgAll,
+    final cents = _cents;
+    return Column(
+      key: const ValueKey('wizard-summary'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(l10n.repartitionPreview, style: theme.textTheme.titleSmall),
+        const SizedBox(height: AppSpacing.sm),
         Text(_title.text.trim(), style: theme.textTheme.titleMedium),
-        Text(summary),
-        const SizedBox(height: AppSpacing.md),
+        Text('${currency.formatMinor(cents ?? 0)} · $_period · ${rule.method.name}'),
+        if (cents != null && shares.isEmpty)
+          Text(
+            l10n.repartitionNoShares,
+            key: const ValueKey('wizard-no-shares'),
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+          ),
         for (final s in shares)
-          ListTile(dense: true, contentPadding: EdgeInsets.zero, title: Text(s.memberName), trailing: Text(currency.formatMinor(s.amountCents))),
+          ListTile(
+            key: ValueKey('wizard-summary-share-${s.memberId}'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(s.memberName),
+            trailing: Text(currency.formatMinor(s.amountCents)),
+          ),
         const Divider(),
-        SwitchListTile(
-          key: const ValueKey('wizard-remember'),
+        ListTile(
+          key: const ValueKey('wizard-shares-total'),
           contentPadding: EdgeInsets.zero,
-          value: _remember,
-          onChanged: (v) => setState(() => _remember = v),
-          title: Text(l10n.repartitionRememberRule),
+          title: Text(l10n.repartitionSharesTotal),
+          trailing: Text(currency.formatMinor(total)),
         ),
       ],
     );

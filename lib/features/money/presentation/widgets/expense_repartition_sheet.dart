@@ -18,6 +18,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
@@ -60,6 +61,16 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
   late String _period = _current(ref.read(clockProvider).now());
   int _index = 0;
   bool _busy = false;
+
+  /// #5242 -- set once the expense is booked: nothing is left to lose.
+  bool _booked = false;
+
+  /// #5242 -- a title, an amount or a weight typed and not booked yet: leaving asks.
+  bool get _dirty =>
+      !_booked &&
+      (_title.text.trim().isNotEmpty ||
+          _amount.text.trim().isNotEmpty ||
+          _weights.values.any((c) => c.text != '1'));
 
   static String _current(DateTime now) =>
       yearMonth(now.year, now.month);
@@ -137,6 +148,8 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
     setState(() => _busy = false);
     final outcome = done;
     if (!ok || outcome == null) return;
+    // #5242 -- booked: the leave question is down before the page closes.
+    _booked = true;
     ref
       ..invalidate(expenseRepartitionsProvider)
       ..invalidate(eventsProvider)
@@ -208,8 +221,7 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
               onChanged: (v) => setState(() => _reverse = v),
             ),
             Row(children: [
-              Text(l10n.repartitionPeriod,
-                  style: theme.textTheme.labelLarge),
+              Text(l10n.repartitionPeriod, style: theme.textTheme.labelLarge),
               const Spacer(),
               IconButton(
                 tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
@@ -255,8 +267,7 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
           ])
         : ListView(children: [
             const SizedBox(height: AppSpacing.sm),
-            Text(l10n.repartitionMethod,
-                style: theme.textTheme.labelLarge),
+            Text(l10n.repartitionMethod, style: theme.textTheme.labelLarge),
             const SizedBox(height: AppSpacing.xs),
             SegmentedButton<RepartitionMethod>(
               key: const ValueKey('repartition-method'),
@@ -285,8 +296,7 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
               onSelectionChanged: (s) => setState(() => _method = s.first),
             ),
             const Divider(),
-            Text(l10n.repartitionPreview,
-                style: theme.textTheme.labelLarge),
+            Text(l10n.repartitionPreview, style: theme.textTheme.labelLarge),
             if (cents != null && shares.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -341,7 +351,9 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
                 ),
               ),
           ]);
-    return WizardScaffold(
+    return UnsavedChangesGuard( // #5242 -- any way out asks while an expense is typed and not booked, as onExit does
+      isDirty: () => _dirty,
+      child: WizardScaffold(
       title: l10n.repartitionTitle,
       steps: steps,
       index: _index,
@@ -355,6 +367,7 @@ class _RepartitionWizardState extends ConsumerState<_RepartitionWizard> {
       finishKey: const ValueKey('repartition-submit'),
       finishLabel: l10n.repartitionSubmit,
       finishEnabled: canSubmit,
+      ),
     );
   }
 

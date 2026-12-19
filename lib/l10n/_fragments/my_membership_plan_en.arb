@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "myMembershipPlanShare": "Your plan: a {share} share",
+  "@myMembershipPlanShare": {
+    "description": "#4844 Settings, My membership: the member's plan as their subscription share, no amounts",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "myMembershipAllowance": "{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}",
+  "@myMembershipAllowance": {
+    "description": "#4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts",
+    "placeholders": {
+      "included": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  }
+}

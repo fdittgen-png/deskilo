@@ -13,12 +13,13 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_frame.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/controls_beside.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/motion.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
@@ -97,43 +98,36 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   /// Detail sheet + "Show on plan" jump — via the shared helper that
   /// owns the popped-target handling (#182/#422). Cancel actions stay in
-  /// the row's trailing menu ([_cancelMenu]).
+  /// the row's menu ([_cancelActions]).
   Future<void> _detailSheet(Reservation reservation) =>
       showReservationDetail(context, ref, reservation);
 
-  Future<void> _cancelMenu(Reservation reservation) async {
+  /// #4795 -- the row's cancel actions (its RowMenu): this booking, or this one and the series' following.
+  List<RowAction> _cancelActions(Reservation reservation) {
     final l10n = context.l10n;
-    final choice = await showAppSheet<ReservationCancelScope>(
-      context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              key: const ValueKey('calendar-plan-cancel-reservation-button'),
-              leading: const Icon(Icons.cancel_outlined),
-              title: Text(
-                reservation.seriesId == null
-                    ? (l10n.planCancelReservationButton)
-                    : (l10n.calendarCancelOccurrence),
-              ),
-              onTap: () => Navigator.of(context).pop(ReservationCancelScope.single),
-            ),
-            if (reservation.seriesId != null)
-              ListTile(
-                key: const ValueKey('calendar-cancel-following'),
-                leading: const Icon(Icons.fast_forward_outlined),
-                title: Text(
-                  l10n.calendarCancelFollowing,
-                ),
-                onTap: () => Navigator.of(context).pop(ReservationCancelScope.following),
-              ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-        ),
+    return [
+      RowAction(
+        id: 'plan-cancel-reservation-button',
+        icon: Icons.cancel_outlined,
+        destructive: true,
+        label: reservation.seriesId == null ? l10n.planCancelReservationButton : l10n.calendarCancelOccurrence,
+        // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
+        onSelected: () => _cancel(reservation, ReservationCancelScope.single),
       ),
-    );
-    if (choice == null) return;
+      if (reservation.seriesId != null)
+        RowAction(
+          id: 'cancel-following',
+          icon: Icons.fast_forward_outlined,
+          destructive: true,
+          label: l10n.calendarCancelFollowing,
+          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
+          onSelected: () => _cancel(reservation, ReservationCancelScope.following),
+        ),
+    ];
+  }
+
+  Future<void> _cancel(Reservation reservation, ReservationCancelScope choice) async {
+    final l10n = context.l10n;
     final repo = ref.read(reservationRepositoryProvider);
     // #1881 B — the task recorder: the attempt before, its result after.
     final attempt = recordTaskAttempt(
@@ -249,9 +243,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                         reservation: r,
                         seatLabel: r.spaceNameFrom(targets),
                         occupant: _everyone ? (names[r.memberId] ?? '') : '',
-                        own: r.memberId == myMemberId,
                         onTap: () => _detailSheet(r),
-                        onActions: () => _cancelMenu(r),
+                        actions: r.memberId == myMemberId ? _cancelActions(r) : const <RowAction>[],
                       );
                     },
                     ),
@@ -288,8 +281,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         const SizedBox(height: AppSpacing.xs),
       ],
     );
-    final content = Expanded(
-          child: RefreshIndicator(
+    final content = RefreshIndicator(
             onRefresh: () async => invalidateBookingData(ref),
             // #209: cross-fade the list/timeline toggle. The two branches
             // carry distinct subtree keys so the switcher animates the
@@ -300,25 +292,17 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               child: _dayView(l10n, visible: visible, dayReservations: dayReservations,
                   read: monthRead, myMemberId: myMember?.id),
             ),
-          ),
-        );
+          );
 
+    // #4795 -- at the desk (and on a phone held sideways, where the height is scarce) the month and its controls
+    // stand in their own column beside the day; on a phone held upright they stand above it.
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (phoneLandscape(constraints)) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: (constraints.maxWidth * 0.42).clamp(300.0, 520.0),
-                child: SingleChildScrollView(child: header),
-              ),
-              const VerticalDivider(key: ValueKey('split-divider'), width: 1),
-              content,
-            ],
-          );
+        final sideways = phoneLandscape(constraints);
+        if (sideways || ControlsBesideMetrics.fits(constraints)) {
+          return ControlsBeside(id: 'calendar', sideways: sideways, controls: [header], content: content);
         }
-        return Column(children: [header, content]);
+        return Column(children: [header, Expanded(child: content)]);
       },
     );
   }
@@ -328,7 +312,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 /// round leading badge (its icon reads series / checked-in / reserved),
 /// the time range in prominent type, the seat/room and — in Everyone mode
 /// — the occupant beneath. Tapping opens the detail sheet; own bookings
-/// carry the actions menu. The badge tint is a stable per-target color so
+/// carry their [actions] in the kit's row menu (its button, a long press, a
+/// right click, the context-menu key). The badge tint is a stable per-target color so
 /// the same seat reads the same hue across days.
 class _ReservationCard extends StatelessWidget {
   const _ReservationCard({
@@ -336,17 +321,17 @@ class _ReservationCard extends StatelessWidget {
     required this.reservation,
     required this.seatLabel,
     required this.occupant,
-    required this.own,
     required this.onTap,
-    required this.onActions,
+    required this.actions,
   });
 
   final Reservation reservation;
   final String seatLabel;
   final String occupant;
-  final bool own;
   final VoidCallback onTap;
-  final VoidCallback onActions;
+
+  /// The row's menu; empty for someone else's booking, which has none.
+  final List<RowAction> actions;
 
   /// A calm, on-brand palette; the target id picks a stable index so a
   /// given seat keeps its hue day to day.
@@ -382,6 +367,26 @@ class _ReservationCard extends StatelessWidget {
     final timeRange = '$start – $end';
     final location =
         occupant.isEmpty ? seatLabel : '$seatLabel · $occupant';
+    final texts = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          timeRange,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          location,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
 
     return Container(
       margin: const EdgeInsets.symmetric(
@@ -404,8 +409,8 @@ class _ReservationCard extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: KitMetrics.tile,
+                  height: KitMetrics.tile,
                   decoration: BoxDecoration(
                     color: badge.withValues(alpha: 0.16),
                     shape: BoxShape.circle,
@@ -414,34 +419,17 @@ class _ReservationCard extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        timeRange,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
+                  child: actions.isEmpty
+                      ? texts
+                      : RowMenu(
+                          keyPrefix: 'calendar',
+                          buttonKey: const ValueKey('calendar-reservation-actions'),
+                          tooltip: l10n.calendarReservationActions,
+                          fullTarget: true,
+                          actions: actions,
+                          child: texts,
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.xxs),
-                      Text(
-                        location,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
-                if (own)
-                  IconButton(
-                    key: const ValueKey('calendar-reservation-actions'),
-                    icon: const Icon(Icons.more_vert),
-                    tooltip: l10n.calendarReservationActions,
-                    onPressed: onActions,
-                  ),
               ],
             ),
           ),

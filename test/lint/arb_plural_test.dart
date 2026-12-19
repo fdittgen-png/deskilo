@@ -43,7 +43,7 @@ const _codeChoices = <String, String>{
       'the others lives in the scheduleEvery… messages',
   'lib/features/money/presentation/widgets/setup_reminders_step.dart':
       'reminder level 1 has its own sentence: a position, not a count',
-  'lib/features/events/presentation/screens/events_screen.dart':
+  'lib/features/events/presentation/widgets/event_feed_tile.dart':
       'a collapsed row shows the times mark from 2 on: a multiplier, no noun',
 };
 

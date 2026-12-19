@@ -96,7 +96,7 @@
 12 test/features/directory/message_forwarding_test.dart
 23 test/features/directory/public_accounts_test.dart
 42 test/features/directory/unified_inbox_test.dart
-23 test/features/editor/editor_levels_test.dart
+13 test/features/editor/editor_levels_test.dart
 22 test/features/editor/editor_ux_test.dart
 21 test/features/editor/level_canvas_test.dart
 16 test/features/editor/resource_editor_test.dart

@@ -58,7 +58,7 @@
 
       "lib/features/money/presentation/screens/number_sequences_screen.dart": 7,
 
-      "lib/features/money/presentation/screens/repartition_wizard_screen.dart": 12,
+      "lib/features/money/presentation/screens/repartition_wizard_screen.dart": 9,
 
       "lib/features/money/presentation/screens/vat_screen.dart": 7,
 
@@ -98,7 +98,6 @@
 
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
 
-      "lib/features/workspace/presentation/widgets/conversation_thread.dart": 6,
 
       "lib/features/workspace/presentation/widgets/holiday_import_sheet.dart": 10,
 
@@ -137,7 +136,7 @@
 
       "reservations": 5,
 
-      "workspace": 25
+      "workspace": 24
     },
     "pairBudget": {
       "calendar -> events": 4,
@@ -463,8 +462,6 @@
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
-
-      "lib/features/events/presentation/screens/events_screen.dart": 1,
 
       "lib/features/me/presentation/kit/me_tokens.dart": 3,
 
@@ -797,7 +794,6 @@
     {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":156,"params":2},
     {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
-    {"id":"lib/features/directory/presentation/public_page_editor.dart#_EditorState.build(BuildContext context)","cog":38,"cyc":23,"len":102,"params":1},
     {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":39,"cyc":20,"len":217,"params":5},
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":95,"params":7},
     {"id":"lib/features/events/presentation/screens/validation_settings_screen.dart#ValidationSettingsScreen._edit(BuildContext context,WidgetRef ref,{required String? eventType,required String label})","cog":18,"cyc":26,"len":91,"params":4},

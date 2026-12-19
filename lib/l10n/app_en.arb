@@ -37591,28 +37591,8 @@
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
   },
-  "messageSearchColumnFound": "Result",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Groups",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "People, groups, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nothing matched.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "People",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Search people, groups and what was said.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Search",
@@ -38334,6 +38314,30 @@
   "myInvoicesTitle": "My invoices",
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
+  },
+  "myMembershipAllowance": "{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}",
+  "@myMembershipAllowance": {
+    "description": "#4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts",
+    "placeholders": {
+      "included": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "myMembershipPlanShare": "Your plan: a {share} share",
+  "@myMembershipPlanShare": {
+    "description": "#4844 Settings, My membership: the member's plan as their subscription share, no amounts",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
   },
   "myReservationsActionFailed": "This could not be done. Try again in a moment.",
   "@myReservationsActionFailed": {
@@ -39956,6 +39960,14 @@
   "overviewNeedsAttention": "Needs attention",
   "@overviewNeedsAttention": {
     "description": "#2583 the workspace overview"
+  },
+  "overviewNew": "New",
+  "@overviewNew": {
+    "description": "#4935 the Overview's one main action: opens a menu of what the person may create"
+  },
+  "overviewNewBooking": "New booking",
+  "@overviewNewBooking": {
+    "description": "#4935 a line of the Overview's New menu: opens Reserve to book a place"
   },
   "overviewNoPinned": "No tile is pinned: pin the figures you want to see here first.",
   "@overviewNoPinned": {

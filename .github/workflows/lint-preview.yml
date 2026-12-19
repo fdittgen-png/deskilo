@@ -15,6 +15,11 @@ name: Tools · Lint preview
 # job does not run (stale base, l10n, codegen, analyze, code health; the package suites and the browser startup check
 # only for an item that touches them). A non-migration item merges on this run alone, and the batch's static gates
 # job is its only other check: on 18 Dec a gate that only the batch ran held a whole batch red for five hours.
+#
+# 19 Dec 2026 -- a fourth job, `crosscut`: an item that touches presentation, the app shell or a route also runs the
+# batch's cross-cutting folders (test/a11y, test/app, test/tool, test/features/task_recorder). Three items merged on a
+# green preview that ran none of them on 18 Dec, and each turned a batch red (the route golden, a text-size matrix
+# case, a recorded calendar journey). The list is fixed: no search for consumers.
 on:
   workflow_dispatch:
     inputs:
@@ -171,3 +176,47 @@ jobs:
           bash scripts/generated_drift.sh \
             'dart run build_runner build --delete-conflicting-outputs' \
             -- '*.g.dart' '*.freezed.dart'
+
+  crosscut:
+    name: cross-cutting folders preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Does the item touch presentation, the app shell or a route
+        id: scope
+        run: |
+          n=$(git branch -r --list 'origin/int/v3-r*' | sed 's/.*v3-r//' | sort -n | tail -1)
+          [ -n "$n" ] || { echo "::error::no integration branch found"; exit 1; }
+          base="origin/int/v3-r$n"
+          git diff --name-only "$(git merge-base HEAD "$base")" HEAD > "$RUNNER_TEMP/changed.txt"
+          if grep -qE '^(lib/.+/presentation/|lib/app/|lib/core/ui/|lib/.*route[^/]*[.]dart$)' "$RUNNER_TEMP/changed.txt"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "base $base: the item touches presentation or routes"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "base $base: no presentation or route change, nothing to run"
+          fi
+      - if: steps.scope.outputs.run == 'true'
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - if: steps.scope.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - if: steps.scope.outputs.run == 'true'
+        run: flutter pub get
+      - name: test/a11y, test/app, test/tool and test/features/task_recorder
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          flutter test --concurrency=4 --timeout=120s --reporter=expanded \
+            test/a11y test/app test/tool test/features/task_recorder 2>&1 | tee crosscut-preview.log
+      - if: failure()
+        name: the failing tests
+        run: grep -E '[[]E[]]|Some tests failed' crosscut-preview.log | head -60 || true
