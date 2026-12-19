@@ -4954,6 +4954,15 @@
   "consumptionRecorded": "Consumo registrato — in attesa di conferma.",
   "consumptionRefusedInactive": "Questo servizio non è più offerto. Non è stato registrato nulla.",
   "consumptionRefusedPeriod": "Il periodo di fatturazione deve essere un mese (AAAA-MM). Non è stato registrato nulla.",
+  "consumptionRefusedPrice": "Il prezzo di questo servizio è ora {price}. Non è stato registrato nulla: verificalo e registra di nuovo.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "La quantità deve essere tra 1 e 999. Non è stato registrato nulla.",
   "consumptionRefusedStock": "Scorte insufficienti. Non è stato registrato nulla.",
   "conversationAddPeople": "Aggiungi membri",
