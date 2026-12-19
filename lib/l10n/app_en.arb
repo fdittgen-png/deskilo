@@ -37468,28 +37468,8 @@
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
   },
-  "messageSearchColumnFound": "Result",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Groups",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "People, groups, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nothing matched.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "People",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Search people, groups and what was said.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Search",

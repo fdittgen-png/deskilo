@@ -13,6 +13,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/presentation/widgets/conversation_thread.dart' show showConversationThread;
 import '../../domain/inbox_composition.dart';
 import '../../domain/inbox_sources.dart';
 import '../../domain/messenger.dart';
@@ -20,6 +21,7 @@ import '../../providers/inbox_marks.dart';
 import '../../providers/messenger_providers.dart';
 import 'foreground_poll.dart';
 import 'inbox_header.dart';
+import 'inbox_message_matches.dart';
 import 'open_inbox_entry.dart';
 
 /// #1824 — Me › Messages: every conversation I take part in, on every
@@ -190,8 +192,18 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
         return pa.compareTo(pb);
       });
     final before = _sourceStates(inbox, l10n);
-    final after = _showOlder(inbox, l10n);
-    final empty = shown.isEmpty ? 1 : 0;
+    final after = [
+      // #5153 -- under its own matches, the older messages that hold the words.
+      if (needle.isNotEmpty)
+        InboxMessageMatches(
+          query: _query,
+          conversationsMatched: shown.isNotEmpty,
+          onOpen: (id) => _openConversation(context, inbox, id),
+        ),
+      ..._showOlder(inbox, l10n),
+    ];
+    // Searching, "nothing found" is the matches' own to say.
+    final empty = shown.isEmpty && needle.isEmpty ? 1 : 0;
     // Built as they scroll in: one row per conversation, nothing fetched
     // for a row that is not on screen.
     return RefreshIndicator(
@@ -243,6 +255,15 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
         ),
       ),
     );
+  }
+
+  /// #5153 -- a found message opens its conversation: the inbox's row of it when there is one, else its thread.
+  void _openConversation(BuildContext context, UnifiedInbox inbox, String conversationId) {
+    final entry = inbox.entries
+        .where((e) => e.kind == MessageContextKind.space && e.source.isEmpty && e.contextId == conversationId)
+        .firstOrNull;
+    if (entry != null) return _open(context, entry);
+    unawaited(showConversationThread(context, ref, conversationId: conversationId));
   }
 
   /// #2556 — the next page of every source that has more.

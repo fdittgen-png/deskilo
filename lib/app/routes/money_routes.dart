@@ -55,6 +55,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: '/payment-config',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #5148 any way out asks as Back does
       redirect: env.guard(
         const RouteAccess(
           permission: WorkspacePermission.manageIntegrations,
@@ -120,6 +121,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
     // Where invoices are POSTED (0073) — owner-only.
     GoRoute(
       path: '/einvoice-config',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #5148 any way out asks as Back does
       // #2137 — the credentials RPCs ask manageIntegrations.
       redirect: env.guard(
         const RouteAccess(
@@ -248,6 +250,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: '/money/repartition-wizard',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #5148 any way out asks as Back does
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.expenseRepartitionWizard],

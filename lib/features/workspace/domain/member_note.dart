@@ -77,3 +77,19 @@ class MemberNote implements SystemStamped {
 abstract final class MemberNoteRules {
   static const int maxLength = 500;
 }
+
+// #5153 -- the order of a conversation, the one the server pages in: by time, then by id, so two messages with the
+// same time are never lost at a page's edge.
+
+/// [a] before [b] in a thread: the older first, and by id when the time is
+/// the same.
+int compareMessages(MemberNote a, MemberNote b) {
+  final byTime = a.createdAt.compareTo(b.createdAt);
+  return byTime != 0 ? byTime : a.id.compareTo(b.id);
+}
+
+/// Whether [note] comes before the cursor ([at], [id]): an older page asks
+/// for these. Without an id, the time alone (an older app's cursor).
+bool comesBefore(MemberNote note, DateTime at, String? id) =>
+    note.createdAt.isBefore(at) ||
+    (id != null && note.createdAt.isAtSameMomentAs(at) && note.id.compareTo(id) < 0);

@@ -16075,28 +16075,8 @@
   },
   "messageRequestsHint": "Queste persone non rientrano tra quelle da cui ha scelto di essere raggiungibile. Non vengono informate della sua decisione.",
   "messageRequestsTitle": "Richieste di messaggio",
-  "messageSearchColumnFound": "Risultato",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Gruppi",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Membri, gruppi, messaggi",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nessun risultato.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Membri",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Cerca membri, gruppi e ciò che è stato detto.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Cerca",
