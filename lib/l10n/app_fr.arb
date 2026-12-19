@@ -16906,6 +16906,8 @@
     }
   },
   "overviewNeedsAttention": "À traiter",
+  "overviewNew": "Nouveau",
+  "overviewNewBooking": "Nouvelle réservation",
   "overviewNoPinned": "Aucune tuile épinglée : épinglez les indicateurs que vous voulez voir ici en premier.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"

@@ -30464,6 +30464,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewNeedsAttention => 'Da fare';
 
   @override
+  String get overviewNew => 'Nuovo';
+
+  @override
+  String get overviewNewBooking => 'Nuova prenotazione';
+
+  @override
   String get overviewNoPinned =>
       'Nessun riquadro fissato: fissi gli indicatori che vuole vedere qui per primi.';
 

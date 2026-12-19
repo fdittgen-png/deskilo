@@ -2,7 +2,7 @@
 //
 // #5148 — the routed money editors ask before they are left with an edit not
 // yet saved, and only then: the e-invoice platform, the online-payment
-// providers and the repartition wizard. "Keep editing" keeps the entry,
+// providers, the repartition wizard and the one-expense split (#5242). "Keep editing" keeps the entry,
 // "Discard changes" leaves, an unchanged page leaves without a question, and
 // leaving through the router (a menu entry, a link) asks as Back does.
 import 'dart:async';
@@ -25,7 +25,7 @@ Future<DemoMoney> _open(WidgetTester tester, String route) async {
   await tester.binding.setSurfaceSize(const Size(800, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final workspace = FakeWorkspaceRepository.withWorkspace(
-    featureFlags: const {'onlinePayments': true, 'expenseRepartitionWizard': true},
+    featureFlags: const {'onlinePayments': true, 'expenseRepartitionWizard': true, 'expenseRepartition': true},
   );
   workspace.workspaces[0] = workspace.workspaces[0].copyWith(
     legalId: 'HRB 12345 B',
@@ -149,7 +149,7 @@ void main() {
       await _back(tester, title);
       expect(find.byKey(_dialog), findsOneWidget);
       await _tapped(tester, find.byKey(_keep));
-      expect(find.text('Internet'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(title), matching: find.text('Internet')), findsOneWidget);
       await _back(tester, title);
       await _tapped(tester, find.byKey(_discard));
       expect(find.byKey(title), findsNothing);
@@ -162,20 +162,63 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(_dialog), findsOneWidget);
       await _tapped(tester, find.byKey(_keep));
-      expect(find.text('Internet'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(title), matching: find.text('Internet')), findsOneWidget);
     });
 
     testWidgets('once booked, the wizard closes without a question', (tester) async {
       final money = await _open(tester, '/money/repartition-wizard');
       await _type(tester, title, 'Internet');
       await _type(tester, const ValueKey('wizard-amount'), '100');
-      await tester.pumpAndSettle();
-      await _tapped(tester, find.text('Next'));
-      await _tapped(tester, find.text('Next'));
+      await tester.ensureVisible(find.byKey(const ValueKey('wizard-book')));
       await _tapped(tester, find.byKey(const ValueKey('wizard-book')));
       expect(money.repartitions, hasLength(1));
       expect(find.byKey(_dialog), findsNothing);
       expect(find.byKey(title), findsNothing);
+    });
+  });
+
+  group('the one-expense split (#5242)', () {
+    const title = ValueKey('repartition-title');
+
+    testWidgets('unchanged, it leaves without a question', (tester) async {
+      await _open(tester, '/money/repartition');
+      await _back(tester, title);
+      expect(find.byKey(_dialog), findsNothing);
+      expect(find.byKey(title), findsNothing);
+    });
+
+    testWidgets('a cost typed, Back asks; Keep editing keeps it, Discard leaves', (tester) async {
+      await _open(tester, '/money/repartition');
+      await _type(tester, title, 'Coffee');
+      await _back(tester, title);
+      expect(find.byKey(_dialog), findsOneWidget);
+      await _tapped(tester, find.byKey(_keep));
+      expect(find.text('Coffee'), findsOneWidget);
+      await _back(tester, title);
+      await _tapped(tester, find.byKey(_discard));
+      expect(find.byKey(title), findsNothing);
+    });
+
+    testWidgets('leaving through the router asks as Back does', (tester) async {
+      await _open(tester, '/money/repartition');
+      await _type(tester, const ValueKey('repartition-amount'), '30');
+      GoRouter.of(tester.element(find.byKey(title))).go('/money');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(_dialog), findsOneWidget);
+      await _tapped(tester, find.byKey(_keep));
+      expect(find.text('30'), findsOneWidget);
+    });
+
+    testWidgets('once booked, it closes without a question', (tester) async {
+      await _open(tester, '/money/repartition');
+      await _type(tester, title, 'Coffee');
+      await _type(tester, const ValueKey('repartition-amount'), '30');
+      await _tapped(tester, find.text('Next'));
+      await _tapped(tester, find.byKey(const ValueKey('repartition-submit')));
+      expect(find.byKey(_dialog), findsNothing);
+      expect(find.byKey(title), findsNothing);
+      expect(find.byKey(const ValueKey('repartition-submit')), findsNothing);
     });
   });
 }

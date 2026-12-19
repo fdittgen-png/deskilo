@@ -16906,6 +16906,8 @@
     }
   },
   "overviewNeedsAttention": "Pendiente",
+  "overviewNew": "Nuevo",
+  "overviewNewBooking": "Nueva reserva",
   "overviewNoPinned": "No hay ningún mosaico fijado: fije las cifras que quiere ver aquí primero.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"

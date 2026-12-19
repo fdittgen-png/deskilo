@@ -30506,6 +30506,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewNeedsAttention => 'Zu erledigen';
 
   @override
+  String get overviewNew => 'Neu';
+
+  @override
+  String get overviewNewBooking => 'Neue Buchung';
+
+  @override
   String get overviewNoPinned =>
       'Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.';
 

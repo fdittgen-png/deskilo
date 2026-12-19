@@ -39852,6 +39852,14 @@
   "@overviewNeedsAttention": {
     "description": "#2583 the workspace overview"
   },
+  "overviewNew": "New",
+  "@overviewNew": {
+    "description": "#4935 the Overview's one main action: opens a menu of what the person may create"
+  },
+  "overviewNewBooking": "New booking",
+  "@overviewNewBooking": {
+    "description": "#4935 a line of the Overview's New menu: opens Reserve to book a place"
+  },
   "overviewNoPinned": "No tile is pinned: pin the figures you want to see here first.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"

@@ -34,8 +34,6 @@ const _left = <String, String>{
       'a token and a name pasted to create an installation, each step retried on its own; nothing drafted',
   'lib/features/workspace/presentation/screens/onboarding_screen.dart':
       'a workspace being created keeps its draft and request id and resumes it (#1636)',
-  'lib/features/money/presentation/widgets/expense_repartition_sheet.dart':
-      'the one-expense split: a PageSpec route takes no onExit yet; #5242',
 };
 
 final _import = RegExp(r'''^import\s+'(\.\./[^']+\.dart)'(?:\s+(?:as|show|hide)[^;]*)?;''', multiLine: true);

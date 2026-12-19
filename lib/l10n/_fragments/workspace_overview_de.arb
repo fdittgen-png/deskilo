@@ -31,5 +31,7 @@
   "overviewPlacesRooms": "Besprechungsräume",
   "overviewPlacesParking": "Parkplätze",
   "overviewPlacesLine": "{kind}: {used, plural, =0{keiner} one{1} other{{used}}} von {bookable, plural, one{1 belegt} other{{bookable} belegt}}",
-  "overviewPlacesNone": "Der Plan hat keine buchbaren Plätze."
+  "overviewPlacesNone": "Der Plan hat keine buchbaren Plätze.",
+  "overviewNew": "Neu",
+  "overviewNewBooking": "Neue Buchung"
 }
