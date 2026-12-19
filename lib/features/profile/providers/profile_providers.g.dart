@@ -358,18 +358,20 @@ final class MyProfileProvider
 
 String _$myProfileHash() => r'f1626a715fd49460deb74f0c467f4afaf014d7ea';
 
-/// Bytes of [userId]'s profile photo (0038), or null when they have none.
-/// Kept alive so a member's avatar is fetched once and reused across the
-/// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-/// before watching this so the download only runs for members who set one.
+/// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+/// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+/// once and reused across the directory, calendar and sheets; a new photo
+/// has a new path, so it is fetched afresh. Callers only watch this for a
+/// profile that names a photo.
 
 @ProviderFor(memberAvatar)
 final memberAvatarProvider = MemberAvatarFamily._();
 
-/// Bytes of [userId]'s profile photo (0038), or null when they have none.
-/// Kept alive so a member's avatar is fetched once and reused across the
-/// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-/// before watching this so the download only runs for members who set one.
+/// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+/// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+/// once and reused across the directory, calendar and sheets; a new photo
+/// has a new path, so it is fetched afresh. Callers only watch this for a
+/// profile that names a photo.
 
 final class MemberAvatarProvider
     extends
@@ -379,10 +381,11 @@ final class MemberAvatarProvider
           FutureOr<Uint8List?>
         >
     with $FutureModifier<Uint8List?>, $FutureProvider<Uint8List?> {
-  /// Bytes of [userId]'s profile photo (0038), or null when they have none.
-  /// Kept alive so a member's avatar is fetched once and reused across the
-  /// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-  /// before watching this so the download only runs for members who set one.
+  /// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+  /// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+  /// once and reused across the directory, calendar and sheets; a new photo
+  /// has a new path, so it is fetched afresh. Callers only watch this for a
+  /// profile that names a photo.
   MemberAvatarProvider._({
     required MemberAvatarFamily super.from,
     required String super.argument,
@@ -426,12 +429,13 @@ final class MemberAvatarProvider
   }
 }
 
-String _$memberAvatarHash() => r'77ea3c5481dfdfb46864fc709f8ba64a1a488a07';
+String _$memberAvatarHash() => r'6570507c5deacd7b13a5071b7277adc0c3196e74';
 
-/// Bytes of [userId]'s profile photo (0038), or null when they have none.
-/// Kept alive so a member's avatar is fetched once and reused across the
-/// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-/// before watching this so the download only runs for members who set one.
+/// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+/// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+/// once and reused across the directory, calendar and sheets; a new photo
+/// has a new path, so it is fetched afresh. Callers only watch this for a
+/// profile that names a photo.
 
 final class MemberAvatarFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Uint8List?>, String> {
@@ -444,13 +448,14 @@ final class MemberAvatarFamily extends $Family
         isAutoDispose: false,
       );
 
-  /// Bytes of [userId]'s profile photo (0038), or null when they have none.
-  /// Kept alive so a member's avatar is fetched once and reused across the
-  /// directory, calendar and sheets; callers gate on `Profile.hasAvatar`
-  /// before watching this so the download only runs for members who set one.
+  /// Bytes of the profile photo stored at [avatarPath] (0038), the path the
+  /// person's `Profile.avatarPath` names. Kept alive so a photo is fetched
+  /// once and reused across the directory, calendar and sheets; a new photo
+  /// has a new path, so it is fetched afresh. Callers only watch this for a
+  /// profile that names a photo.
 
-  MemberAvatarProvider call(String userId) =>
-      MemberAvatarProvider._(argument: userId, from: this);
+  MemberAvatarProvider call(String avatarPath) =>
+      MemberAvatarProvider._(argument: avatarPath, from: this);
 
   @override
   String toString() => r'memberAvatarProvider';

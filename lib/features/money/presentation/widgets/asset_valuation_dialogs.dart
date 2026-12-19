@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:convert';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -95,8 +94,10 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
 
   /// Reads [file] — picked or dropped alike (#3623).
   Future<void> _take(XFile file) async {
-    // Explicit UTF-8: XFile.readAsString is not UTF-8-safe for data-backed files.
-    final content = utf8.decode(await file.readAsBytes());
+    // A row limit applies once read; no byte limit is configured yet.
+    final content =
+        await contentOrSay(context, readPickedText(file, maxBytes: null));
+    if (content == null || !mounted) return;
     _edit(() {
       _file = readValuationCsv(
         content,
@@ -108,7 +109,7 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
 
   Future<void> _type() async {
     final csv = await showValuationManualDialog(context);
-    if (csv == null) return;
+    if (csv == null || !mounted) return;
     _edit(() {
       _file = readValuationCsv(
         csv,

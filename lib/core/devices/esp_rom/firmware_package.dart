@@ -27,6 +27,9 @@ enum FirmwarePackageProblem {
 
   /// An image the package names was not given with it.
   imageMissing,
+
+  /// Two of the files picked have one name, so which is meant is unknown.
+  duplicateName,
 }
 
 class FirmwarePackageRefused implements TypedRefusal {

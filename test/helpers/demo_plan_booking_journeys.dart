@@ -34,7 +34,8 @@ Future<bool> kioskPhotoState() => withOwnerSession((f, c) async {
   return allHold({
     'a kiosk member': userId.isNotEmpty,
     'his profile has a photo': profiles[userId]?.hasAvatar ?? false,
-    'the photo is stored': (f.profiles.avatarBytes[userId] ?? []).isNotEmpty,
+    'the photo is stored':
+        (f.profiles.avatarBytes[profiles[userId]?.avatarPath] ?? []).isNotEmpty,
   });
 });
 
