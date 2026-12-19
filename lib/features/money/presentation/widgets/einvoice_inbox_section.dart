@@ -18,8 +18,11 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/einvoice_inbox.dart';
 import '../../domain/einvoice_inbox.dart';
+import '../../domain/einvoice_purchase_draft.dart';
 import '../../domain/inbound_einvoice.dart';
 import '../../providers/einvoice_inbox_providers.dart';
+import '../../providers/expense_schedule_providers.dart';
+import 'einvoice_purchase_draft_dialog.dart';
 
 /// #2358 — the supplier invoices that reached the space: add a UBL or CII
 /// file, then match each to an expense that was filed, or reject it with a
@@ -166,8 +169,25 @@ class EInvoiceInboxSection extends ConsumerWidget {
     AppSnack.success(context, l10n.eInvoiceInboxRejected);
   }
 
+  /// #5207 -- the invoice becomes a purchase draft, linked as its evidence.
+  Future<void> _draft(
+    BuildContext context,
+    WidgetRef ref,
+    InboxDocument doc,
+  ) async {
+    final l10n = context.l10n;
+    final created = await showInvoicePurchaseDraftDialog(
+      context,
+      workspaceId,
+      doc,
+    );
+    if (created != true || !context.mounted) return;
+    AppSnack.success(context, l10n.eInvoiceDraftCreated(doc.number));
+  }
+
   String _status(BuildContext context, InboxDocument d) {
     final l10n = context.l10n;
+    if (d.purchaseId != null) return l10n.eInvoiceInboxStatusDrafted;
     return switch (d.status) {
       InboxStatus.received => l10n.eInvoiceInboxStatusReceived,
       InboxStatus.matched => l10n.eInvoiceInboxStatusMatched,
@@ -183,6 +203,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final inbox = ref.watch(eInvoiceInboxProvider(workspaceId));
+    final drafts = ref.watch(mayCapturePurchasesProvider);
     final column = Column(
       key: const ValueKey('einvoice-inbox'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,6 +250,12 @@ class EInvoiceInboxSection extends ConsumerWidget {
                       ? null
                       : Wrap(
                           children: [
+                            if (drafts && offersPurchaseDraft(d))
+                              TextButton(
+                                key: ValueKey('inbox-draft-${d.id}'),
+                                onPressed: () => _draft(context, ref, d),
+                                child: Text(l10n.eInvoiceDraftAct),
+                              ),
                             TextButton(
                               key: ValueKey('inbox-match-${d.id}'),
                               onPressed: () => _match(context, ref, d),

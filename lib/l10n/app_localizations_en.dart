@@ -1335,6 +1335,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentDay => 'Day';
 
   @override
+  String get appointmentForClientAction => 'Book for a client';
+
+  @override
+  String appointmentForClientBooked(String name) {
+    return 'The appointment of $name is booked.';
+  }
+
+  @override
+  String get appointmentForClientNoServices =>
+      'There is no service you can book for a client.';
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
   }
@@ -12201,6 +12213,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'The platform has not confirmed this document yet. Ask it again later.';
 
   @override
+  String get eInvoiceDraftAct => 'Create the purchase';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'This invoice is already the evidence of another purchase.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Create the draft';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Draft purchase $number created.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'The draft was not created. Try again: the same draft is kept, never doubled.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'The invoice names $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Net';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Only a received invoice that is not a credit note becomes a purchase.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Choose the supplier: the invoice names $name, and no supplier of this space is linked to it.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'VAT';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Purchase from invoice $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Electronic address';
 
   @override
@@ -12319,6 +12379,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Rejected.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Purchase created';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Matched to an expense';
@@ -27843,6 +27906,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Company';
+
+  @override
+  String get memberPartyDevice => 'Device';
+
+  @override
   String get memberPause => 'Pause membership';
 
   @override
@@ -28245,6 +28314,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Not paused: not resumed';
+
+  @override
+  String get membersPartyAll => 'All';
+
+  @override
+  String get membersPartyCompanies => 'Companies';
+
+  @override
+  String get membersPartyDevices => 'Devices';
+
+  @override
+  String get membersPartyPeople => 'People';
 
   @override
   String get membersPauseFrom => 'Paused from';
@@ -30971,6 +31052,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Approve the adjustment a stock count proposes.';
 
   @override
+  String get permAllowsBookOwnAppointments =>
+      'Book an appointment for a client with oneself as the practitioner, and find one\'s clients by name. No balance and no client record is shown.';
+
+  @override
   String get permAllowsCheckInSessions =>
       'Check a person in to a session and mark who did not come, until the attendance closes.';
 
@@ -31151,6 +31236,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Approve stock adjustments';
+
+  @override
+  String get permBookOwnAppointments => 'Book appointments for my clients';
 
   @override
   String get permCheckInSessions => 'Check people in to classes';
@@ -35860,6 +35948,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This booking cannot be cancelled here.';
 
   @override
+  String get refusalSessionClientName => 'A new client needs a name.';
+
+  @override
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
@@ -35935,6 +36026,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionOfferExpired =>
       'The place held for you has gone to the next person.';
+
+  @override
+  String get refusalSessionOwnOnly =>
+      'You can book only your own appointments.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -39637,6 +39732,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingYouAreIn => 'You have a place';
 
   @override
+  String get sessionClientChange => 'Change';
+
+  @override
+  String sessionClientChosen(String name) {
+    return 'Client: $name';
+  }
+
+  @override
+  String sessionClientLastWithMe(String date) {
+    return 'Last with you: $date';
+  }
+
+  @override
+  String get sessionClientNameNeeded =>
+      'Choose a client, or enter a new client\'s name.';
+
+  @override
+  String get sessionClientNew => 'New client';
+
+  @override
+  String get sessionClientNewNote =>
+      'A new client is kept with a name only: no sign-in, no subscription, no membership.';
+
+  @override
+  String get sessionClientNone => 'No client of this name.';
+
+  @override
+  String get sessionClientSearch => 'Client\'s name';
+
+  @override
+  String get sessionClientSearchHint => 'Type at least two letters.';
+
+  @override
   String get sessionEngagementAdd => 'Add an engagement';
 
   @override
@@ -40684,6 +40812,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
+
+  @override
+  String get sessionWalkInAction => 'Add a walk-in';
+
+  @override
+  String sessionWalkInDone(String name) {
+    return '$name is added and checked in.';
+  }
+
+  @override
+  String get sessionWalkInSubmit => 'Add and check in';
 
   @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Enforce';

@@ -68,6 +68,7 @@ const Set<String> workspacePermissionKeys = {
   'writeClientRecords',
   'recordClientConsent',
   'administerClientRecords',
+  'bookOwnAppointments',
 };
 
 /// The event types a validation rule can be for (EventType.dbName, the

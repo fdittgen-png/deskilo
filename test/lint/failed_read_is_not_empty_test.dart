@@ -63,7 +63,7 @@ int _emptyCatchErrors(String content) => [
 /// The ceiling per area, as measured on 11 Nov 2026 (it only falls).
 /// #4017 — every area has one, measured on 15 Nov 2026 with `?? 0` counted.
 const _ceilings = <String, int>{
-  'lib/app': 6,
+  'lib/app': 5,
   'lib/core': 3,
   'lib/features/auth': 2,
   'lib/features/calendar': 10,
@@ -79,7 +79,7 @@ const _ceilings = <String, int>{
   // #3742 widened the shapes (a default object in place of an unread
   // value); #3749 removed the five places they found in Me.
   // #4017 counts `?? 0` on a read too: the unread notes' count is the 15th.
-  'lib/features/me': 15,
+  'lib/features/me': 14,
   'lib/features/members': 19,
   'lib/features/plan': 0,
   'lib/features/profile': 6,

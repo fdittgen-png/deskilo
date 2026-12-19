@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/backend_settings.dart';
+import '../../../core/badge/app_badge.dart';
 import '../../../core/storage/prefs_stores.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/notification_feed.dart';
+import '../domain/workspace_event.dart';
 import 'event_providers.dart';
 
 part 'attention_providers.g.dart';
@@ -98,35 +101,111 @@ class UpdatesSeen extends _$UpdatesSeen {
 
 typedef AttentionCounts = ({int total, int updates, int pending, int money});
 
-/// The count uses the same authorized feed and pending-decision list as Alerts.
+/// The inbox's counts and whether every source they read was readable.
+/// [failure] is the first source that failed; [loading] says one has not
+/// arrived yet. Both leave [counts] partial, so no reader may take its
+/// total as the truth.
+typedef AttentionReading = ({
+  AttentionCounts counts, bool loading, (Object, StackTrace)? failure,
+});
+
+const AttentionCounts _none = (total: 0, updates: 0, pending: 0, money: 0);
+
+/// Reads the sources of a count and remembers whether one of them was still
+/// arriving or failed, so the count can say it is partial.
+class _Sources {
+  bool loading = false;
+  (Object, StackTrace)? failure;
+
+  T? read<T>(AsyncValue<T> value) {
+    if (value.hasError) {
+      failure ??= (value.error!, value.stackTrace ?? StackTrace.current);
+      return null;
+    }
+    if (value.isReloading || !value.hasValue) loading = true;
+    return value.isReloading ? null : value.value;
+  }
+
+  AttentionReading reading(AttentionCounts counts) =>
+      (counts: counts, loading: loading && failure == null, failure: failure);
+}
+
+/// #5193 — the one computation of what waits for me in the active space.
+/// The inbox, the app icon and the active space's tile all read it.
+/// It uses the same authorized feed and pending-decision list as Alerts.
 /// An unread pending event counts once, and direct messages stay in Messages.
 @riverpod
-AttentionCounts workspaceAttention(Ref ref) {
-  T? loaded<T>(AsyncValue<T> value) => value.hasError || value.isReloading ? null : value.value;
+AttentionReading attentionReading(Ref ref) {
+  final sources = _Sources();
   final features = ref.watch(enabledFeaturesSyncProvider);
-  if (!features.contains(WorkspaceFeature.eventsTab)) {
-    return (total: 0, updates: 0, pending: 0, money: 0);
-  }
+  if (!features.contains(WorkspaceFeature.eventsTab)) return sources.reading(_none);
   final scope = ref.watch(attentionScopeProvider);
-  final workspace = ref.watch(activeWorkspaceIdProvider).value;
+  final active = ref.watch(activeWorkspaceIdProvider);
+  final workspace = sources.read(active);
   if (scope == null || workspace == null) {
-    return (total: 0, updates: 0, pending: 0, money: 0);
+    // Signed out, or no space at all: nothing waits. Otherwise the person,
+    // the server or the space is still arriving.
+    final settled = ref.watch(currentAccountIdProvider) == null ||
+        (active.hasValue && !active.isReloading && workspace == null);
+    sources.loading = !settled;
+    return sources.reading(_none);
   }
-  final readState = loaded(ref.watch(updatesSeenProvider(scope)));
-  final events = loaded(ref.watch(eventsProvider)) ?? const [];
-  final pending = loaded(ref.watch(myPendingEventsProvider)) ?? const [];
-  final pendingIds = {for (final e in pending) if (e.workspaceId == workspace) e.id};
-  final newEvents = events.where((e) => e.workspaceId == workspace &&
-      readState != null && e.createdAt.isAfter(readState.seenFor(categoryOfEvent(e)))).toList();
   final messages = features.contains(WorkspaceFeature.memberNotifications);
-  final unread = messages ? loaded(ref.watch(unreadNoteIdsProvider)) ?? const <String>{} : const <String>{};
-  final notes = messages ? loaded(ref.watch(myNotesProvider)) : null;
-  final broadcasts = {for (final n in notes ?? const <Never>[])
-    if (n.workspaceId == workspace && n.isBroadcast && unread.contains(n.id)) n.id};
+  final unread = (messages ? sources.read(ref.watch(unreadNoteIdsProvider)) : null) ?? const {};
+  final notes = (messages ? sources.read(ref.watch(myNotesProvider)) : null) ?? const [];
+  return sources.reading(_countsIn(workspace,
+    readState: sources.read(ref.watch(updatesSeenProvider(scope))),
+    events: sources.read(ref.watch(eventsProvider)) ?? const [],
+    pending: sources.read(ref.watch(myPendingEventsProvider)) ?? const [],
+    broadcasts: {for (final n in notes)
+      if (n.workspaceId == workspace && n.isBroadcast && unread.contains(n.id)) n.id}));
+}
+
+AttentionCounts _countsIn(String workspace, {required UpdateReadState? readState,
+    required List<WorkspaceEvent> events, required List<WorkspaceEvent> pending,
+    required Set<String> broadcasts}) {
+  final pendingIds = {for (final e in pending) if (e.workspaceId == workspace) e.id};
+  final newEvents = readState == null ? const <WorkspaceEvent>[] : [
+    for (final e in events)
+      if (e.workspaceId == workspace && e.createdAt.isAfter(readState.seenFor(categoryOfEvent(e)))) e];
   final updates = {for (final e in newEvents) if (!pendingIds.contains(e.id)) e.id};
   final money = {for (final e in [...newEvents, ...pending])
     if (e.workspaceId == workspace && categoryOfEvent(e) == NotificationCategory.money) e.id};
   return (total: pendingIds.length + updates.length + broadcasts.length,
     updates: updates.length + broadcasts.length, pending: pendingIds.length,
     money: money.length);
+}
+
+/// What the inbox shows: a source that is loading or failed counts as empty.
+@riverpod
+AttentionCounts workspaceAttention(Ref ref) => ref.watch(attentionReadingProvider).counts;
+
+/// #5193 — the app icon's number: the inbox's total, but only once every
+/// source it reads was read. A loading source is [AsyncLoading], a failed
+/// one [AsyncError]: neither is a number to write on the icon.
+@riverpod
+AsyncValue<int> appBadgeCount(Ref ref) {
+  final reading = ref.watch(attentionReadingProvider);
+  final failure = reading.failure;
+  if (failure != null) return AsyncError(failure.$1, failure.$2);
+  if (reading.loading) return const AsyncLoading();
+  return AsyncData(reading.counts.total);
+}
+
+/// #5193 — the one writer of the app icon's number. A count that cannot be
+/// read leaves the icon as it was and is traced; it is never written as 0.
+@riverpod
+void appBadgeSync(Ref ref) {
+  ref.listen(appBadgeCountProvider, (_, next) {
+    switch (next) {
+      case AsyncData(:final value):
+        unawaited(ref.read(appBadgeProvider).update(value));
+      case AsyncError(:final error, :final stackTrace):
+        TraceLogger.instance.warn('events',
+            'app icon count unavailable; the icon keeps its last number',
+            error: error, stackTrace: stackTrace);
+      case AsyncLoading():
+        break;
+    }
+  }, fireImmediately: true);
 }

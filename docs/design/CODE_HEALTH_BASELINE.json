@@ -15,7 +15,7 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 530,
+      "lib/features/workspace/presentation/screens/members_screen.dart": 526,
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
@@ -800,7 +800,6 @@
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":95,"params":7},
     {"id":"lib/features/events/presentation/screens/validation_settings_screen.dart#ValidationSettingsScreen._edit(BuildContext context,WidgetRef ref,{required String? eventType,required String label})","cog":18,"cyc":26,"len":91,"params":4},
     {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":21,"cyc":15,"len":227,"params":1},
-    {"id":"lib/features/events/providers/attention_providers.dart#workspaceAttention(Ref ref)","cog":23,"cyc":25,"len":32,"params":1},
     {"id":"lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart#showKioskActSheet(BuildContext context,{required String targetName,required BookingGranularity granularity,required DateTime now,required NfcUidReader reader,required bool nfcEnabled,QrScanWidgetBuilder? scanBuilder,BookingRefusal? Function(SpaceActChoice choice)? refusalOf,String Function(BookingRefusal refusal)? refusalTextOf,bool explainNoCamera})","cog":0,"cyc":1,"len":40,"params":10},
     {"id":"lib/features/mcp/application/assistant_setup.dart#AssistantSetup.new.derive({required String workspaceId,required IdentityBindingStatus? identity,required DatabaseCapabilities? capabilities,required McpPolicy? policy,required List<McpConnectionInfo>? connections,required bool featureOn,required bool canConfigure,required bool canManageIntegrations})","cog":32,"cyc":28,"len":104,"params":8},
     {"id":"lib/features/mcp/application/connect_checklist.dart#ConnectChecklist.new.derive({required McpAccessStatus status,required DatabaseCapabilities? capabilities,required DateTime now,bool isOperator,bool canManageIntegrations,bool workspaceOn})","cog":45,"cyc":39,"len":198,"params":6},

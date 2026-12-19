@@ -910,6 +910,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
+4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.
 
 **Da sapere**
 
@@ -919,6 +920,32 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
+- Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
+- Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
+
+<!-- anchor: user.sessions.book-for-client -->
+### Prenotare per un cliente
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Un professionista prenota dal telefono un appuntamento per un cliente nei propri orari liberi; il personale ne prenota uno con qualsiasi professionista.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** e tocchi **Prenotare per un cliente** nella barra.
+2. Digiti almeno due lettere del nome del cliente e lo scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**.
+3. In **Cosa**, scelga il servizio; in **Con chi**, il professionista.
+4. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
+
+**Da sapere**
+
+- Le serve il diritto **Prenotare appuntamenti per i miei clienti** per prenotare con sé stesso come professionista, oppure **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** per prenotare con qualsiasi professionista. Nessuno ha il primo per impostazione predefinita; un proprietario lo assegna nella gestione dei ruoli.
+- Con il diritto per i propri clienti, in **Con chi** è proposto solo Lei, e il server rifiuta qualsiasi altro professionista: «Lei può prenotare solo i propri appuntamenti.»
+- La ricerca mostra solo nomi, con l'ultima volta che ha avuto il cliente in una sessione. Non mostra alcun saldo né alcuna scheda cliente.
+- Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
+- Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy

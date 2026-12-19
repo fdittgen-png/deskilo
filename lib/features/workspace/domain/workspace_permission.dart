@@ -194,7 +194,11 @@ enum WorkspacePermission {
 
   /// #4182 — administer the client records: every record, the assignments, the record policy and its holds. Never an
   /// admin default.
-  administerClientRecords;
+  administerClientRecords,
+
+  /// #4356 — a practitioner books an appointment for a client with themselves as the practitioner, and finds their
+  /// clients by name. Not an admin default: whoever books for any practitioner already holds manageReservations.
+  bookOwnAppointments;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;

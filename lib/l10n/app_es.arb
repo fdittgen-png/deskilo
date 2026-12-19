@@ -641,6 +641,9 @@
   "appointmentConfirm": "Reservar",
   "appointmentConfirmAt": "Reservar {service} el {when}",
   "appointmentDay": "Día",
+  "appointmentForClientAction": "Reservar para un cliente",
+  "appointmentForClientBooked": "La cita de {name} está reservada.",
+  "appointmentForClientNoServices": "No hay ningún servicio que pueda reservar para un cliente.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",
   "appointmentMoveTitle": "Mover una cita",
@@ -6685,6 +6688,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.",
+  "eInvoiceDraftAct": "Crear la compra",
+  "eInvoiceDraftAlreadyLinked": "Esta factura ya es el justificante de otra compra.",
+  "eInvoiceDraftCreate": "Crear el borrador",
+  "eInvoiceDraftCreated": "Borrador de compra {number} creado.",
+  "eInvoiceDraftFailed": "No se creó el borrador. Inténtelo de nuevo: se conserva el mismo borrador, nunca duplicado.",
+  "eInvoiceDraftIntro": "La compra se guarda como borrador con estos importes, y la factura queda como su justificante. Complete el borrador entre las compras.",
+  "eInvoiceDraftNamed": "La factura nombra a {name}.",
+  "eInvoiceDraftNet": "Neto",
+  "eInvoiceDraftNotOpen": "Solo una factura recibida que no sea un abono se convierte en compra.",
+  "eInvoiceDraftSupplierUnmapped": "Elija el proveedor: la factura nombra a {name} y ningún proveedor de este espacio está vinculado a ella.",
+  "eInvoiceDraftTax": "IVA",
+  "eInvoiceDraftTitle": "Compra desde la factura {number}",
   "eInvoiceEndpointIdField": "Dirección electrónica",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6842,6 +6857,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Compra creada",
   "eInvoiceInboxStatusMatched": "Conciliada con un gasto",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15903,6 +15919,8 @@
       }
     }
   },
+  "memberPartyCompany": "Empresa",
+  "memberPartyDevice": "Dispositivo",
   "memberPause": "Pausar la membresía",
   "memberPlanEstCredits": "Créditos confirmados",
   "memberPlanEstOverage": "Medias jornadas extra",
@@ -16026,6 +16044,10 @@
   "membersOutcomeScheduled": "Surte efecto el {date}",
   "membersOutcomeUnchanged": "Ya es así: nada que cambiar",
   "membersOutcomeWrongStatus": "No está en pausa: no reactivado",
+  "membersPartyAll": "Todos",
+  "membersPartyCompanies": "Empresas",
+  "membersPartyDevices": "Dispositivos",
+  "membersPartyPeople": "Personas",
   "membersPauseFrom": "En pausa desde",
   "membersPauseUntil": "De nuevo activo el",
   "membersPauseUntilHelper": "Dejar vacío: hasta la reanudación",
@@ -17332,6 +17354,7 @@
   "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
+  "permAllowsBookOwnAppointments": "Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.",
   "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
   "permAllowsCountStock": "Contar las líneas de una tarea de recuento cíclico sin ver lo que contiene el registro: las tareas y el recuento de cada línea, nada más.",
@@ -17382,6 +17405,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Aprobar ajustes de existencias",
+  "permBookOwnAppointments": "Reservar citas para mis clientes",
   "permCheckInSessions": "Registrar la asistencia a las clases",
   "permConfigureTill": "Organizar las cajas",
   "permCountStock": "Contar el stock a ciegas",
@@ -19896,6 +19920,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nuevo cliente necesita un nombre.",
   "refusalSessionClosedDay": "La empresa está cerrada ese día.",
   "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
   "refusalSessionCourseSeriesRequired": "Un curso se pone en el horario con su serie.",
@@ -19917,6 +19942,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
   "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
   "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
   "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
@@ -22802,6 +22828,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Cambiar",
+  "sessionClientChosen": "Cliente: {name}",
+  "sessionClientLastWithMe": "Última vez con usted: {date}",
+  "sessionClientNameNeeded": "Elija un cliente o introduzca el nombre de un nuevo cliente.",
+  "sessionClientNew": "Nuevo cliente",
+  "sessionClientNewNote": "Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.",
+  "sessionClientNone": "Ningún cliente con este nombre.",
+  "sessionClientSearch": "Nombre del cliente",
+  "sessionClientSearchHint": "Escriba al menos dos letras.",
   "sessionEngagementAdd": "Añadir un vínculo",
   "sessionEngagementAlsoEmployee": "También empleado",
   "sessionEngagementAlsoSupplier": "También proveedor",
@@ -23204,6 +23239,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
+  "sessionWalkInAction": "Añadir a alguien sin reserva",
+  "sessionWalkInDone": "{name} se ha añadido y su asistencia está registrada.",
+  "sessionWalkInSubmit": "Añadir y registrar la asistencia",
   "settingChoiceCounterCommissioningModeEnforce": "Exigir",
   "settingChoiceCounterCommissioningModeWarn": "Solo avisar",
   "settingChoiceCounterFiscalObligationNone": "Ninguna obligación de caja fiscal",

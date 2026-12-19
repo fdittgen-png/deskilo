@@ -3,6 +3,7 @@
 // #3635 (studio S6) -- Roster: the sessions of a day with how many came and how many are booked, mine or all of them
 // (the server answers all only to those who may see every practitioner's). A tap opens the session's people.
 // #4691 -- a person who gives no class opens on all of them; at the desk the chosen session's people stand beside the list.
+// #4356 -- the bar offers to book an appointment for a client.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +29,7 @@ import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
+import 'appointment_book_button.dart' show AppointmentForClientButton;
 import 'session_roster_screen.dart' show SessionRosterView;
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
@@ -76,6 +78,7 @@ class _SessionRosterDayScreenState
       appBar: AppBar(
         title: PageTitle(l10n.sessionRosterTitle),
         actions: [
+          const AppointmentForClientButton(), // #4356
           HelpDot(l10n.sessionRosterTitle, anchor: HelpAnchor.sessionRoster),
         ],
       ),

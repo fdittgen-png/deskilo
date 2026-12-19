@@ -24,6 +24,7 @@ import '../../../money/presentation/widgets/negotiation_card.dart';
 import '../../domain/booking_policies.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/member.dart';
+import '../../domain/member_party.dart';
 import '../../domain/member_sheet_actions.dart';
 import '../../domain/overage_policy.dart';
 import '../../domain/workspace_feature.dart';
@@ -34,6 +35,7 @@ import '../widgets/invite_sheet.dart';
 import '../widgets/member_identity.dart';
 import '../widgets/member_list_chips.dart';
 import '../widgets/member_note_dialog.dart';
+import '../widgets/member_party_filter.dart';
 import '../widgets/member_roles_card.dart';
 import '../widgets/open_conversation.dart';
 
@@ -171,12 +173,12 @@ class MembersScreen extends ConsumerWidget {
         data: (members) => members.isEmpty
             ? EmptyState(key: const ValueKey('members-empty'),
                 icon: Icons.group_outlined, title: l10n.directoryEmpty)
-            : ListView(
-            children: [
-              // #606 — contextual how-to; gated inside the widget.
-              const HelpHint(HelpHintId.members),
-              for (final member in members)
-                ListTile(
+            // People, devices and companies in one list, filtered by party.
+            : MemberPartyList(
+            members: members,
+            // #606 — contextual how-to; gated inside the widget.
+            header: const HelpHint(HelpHintId.members),
+            row: (member) => ListTile(
                   key: ValueKey('members-member-kiosk-label-${member.id}'),
                   // #4795 -- the avatar the account uses, the name and the state as a word, as the desk's person cell
                   leading: MemberIdentityAvatar(member: member, name: names[member.id] ?? '', radius: 20),
@@ -184,8 +186,8 @@ class MembersScreen extends ConsumerWidget {
                   subtitle: Wrap(
                     spacing: 6,
                     children: [
-                      ...memberListChips(
-                          context, member, emails[member.id] ?? '', policies),
+                      ...memberListChips(context, member, emails[member.id] ?? '', policies),
+                      if (memberPartyLabel(l10n, partyOf(member)) case final party?) Text(party),
                       ..._roleAndStatusChips(context, member),
                     ],
                   ),
@@ -202,14 +204,8 @@ class MembersScreen extends ConsumerWidget {
                   // the flag off.
                   onTap: () => features.contains(WorkspaceFeature.memberPage)
                       ? context.push(Routes.member(member.id))
-                      : _memberSheet(
-                    context,
-                    ref,
-                    member,
-                    names[member.id] ?? '',
-                  ),
+                      : _memberSheet(context, ref, member, names[member.id] ?? ''),
                 ),
-            ],
           ),
       ),
     );

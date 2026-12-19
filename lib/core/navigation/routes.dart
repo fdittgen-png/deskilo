@@ -110,6 +110,7 @@ abstract final class Routes {
   static const sessionBooking = '/sessions/book';
   static const sessionHoldings = '/sessions/held'; // #3633 what a person holds
   static const sessionAppointment = '/sessions/appointment'; // #3637 an appointment in a practitioner's free time
+  static const sessionAppointmentForClient = '/sessions/appointment/client'; // #4356 booked for a client
   /// #3635 -- the roster of the day, and one session's people with their check-in.
   static const sessionRoster = '/sessions/roster';
   static const sessionRosterOne = '/sessions/roster/:sessionId';
