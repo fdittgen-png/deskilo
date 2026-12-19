@@ -1,15 +1,16 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5157 (1202): one quota calculation. member_month_units answers a member's month (its bounds, open days, units used,
+-- #5157 (1204): one quota calculation. member_month_units answers a member's month (its bounds, open days, units used,
 -- included and extended); the booking guard (assert_member_quota), the shortfall (member_quota_shortfall) and the
 -- statement (member_statement) read it, and the price preview's one pass (member_months_extra_half_days) gives the
 -- statement's extra half-days. One fixture is read through all of them: the exact limit, one unit over, a pay-as-you-go
 -- member, a credit used and then released, a granted extension, a month end, half-days and hours, and a day the clocks
 -- go forward. Today's answers are pinned, the extension's included: it raises what the guard allows and lowers the
--- shortfall, and it does not lower the statement's extra half-days (a question for the owner on #5157). The month is
--- fixed (March 2027: 31 days, every day open, summer time from the 28th), so no answer depends on the day the pipeline
--- runs. Rolled back.
+-- shortfall, and it does not lower the statement's extra half-days (a question for the owner on #5157). #5246: the
+-- month runs from local midnight to local midnight, east of UTC (Paris) and west of it (New York). The month is fixed
+-- (March 2027: 31 days, every day open, summer time from the 28th in Paris and from the 14th in New York), so no
+-- answer depends on the day the pipeline runs. Rolled back.
 begin;
-select plan(30);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005157' || lpad(n::text, 4, '0'))::uuid;
@@ -22,35 +23,43 @@ end $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'units' || n || '@example.test', '', now(), now(), now()
-  from generate_series(1, 2) n;
+  from generate_series(1, 3) n;
 -- open every day, all day: no booking of this file is outside the working hours, and every day of the month is open
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, booking_rules)
 values (pg_temp.u(101), 'Units by the half-day', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
         '{"open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}'),
        (pg_temp.u(102), 'Units by the hour', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(2),
         '{"open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440,
-          "granularity": "hours", "half_day_hours": 4}');
+          "granularity": "hours", "half_day_hours": 4}'),
+       (pg_temp.u(103), 'Units west of UTC', 'US', 'USD', 'America/New_York', pg_temp.u(3),
+        '{"open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', now() - interval '1 year'),
-       (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', now() - interval '1 year');
+       (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', now() - interval '1 year'),
+       (pg_temp.u(203), pg_temp.u(103), pg_temp.u(3), true, true, 'active', now() - interval '1 year');
 -- a share of 5: ceil(31 open days x 2 x 5 / 100) = 4 half-days included in March 2027
 insert into public.members (id, workspace_id, managed_name, status, subscription_pct, overage_policy, joined_at)
 values (pg_temp.u(211), pg_temp.u(101), 'Blocked', 'active', 5, 'blocked', now() - interval '1 year'),
        (pg_temp.u(212), pg_temp.u(101), 'Pay as you go', 'active', 5, 'payg', now() - interval '1 year'),
-       (pg_temp.u(221), pg_temp.u(102), 'Hours', 'active', 5, 'blocked', now() - interval '1 year');
+       (pg_temp.u(221), pg_temp.u(102), 'Hours', 'active', 5, 'blocked', now() - interval '1 year'),
+       -- a share of 0: nothing included, every unit used is extra
+       (pg_temp.u(231), pg_temp.u(103), 'West', 'active', 0, 'blocked', now() - interval '1 year');
 
 insert into public.levels (id, workspace_id, name) values
-  (pg_temp.u(301), pg_temp.u(101), 'L'), (pg_temp.u(311), pg_temp.u(102), 'L');
+  (pg_temp.u(301), pg_temp.u(101), 'L'), (pg_temp.u(311), pg_temp.u(102), 'L'), (pg_temp.u(321), pg_temp.u(103), 'L');
 insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
   (pg_temp.u(302), pg_temp.u(101), pg_temp.u(301), 'O', 0, 0, 10, 10),
-  (pg_temp.u(312), pg_temp.u(102), pg_temp.u(311), 'O', 0, 0, 10, 10);
+  (pg_temp.u(312), pg_temp.u(102), pg_temp.u(311), 'O', 0, 0, 10, 10),
+  (pg_temp.u(322), pg_temp.u(103), pg_temp.u(321), 'O', 0, 0, 10, 10);
 insert into public.desks (id, workspace_id, office_id, name, x, y, w, h) values
   (pg_temp.u(303), pg_temp.u(101), pg_temp.u(302), 'D', 1, 1, 4, 2),
-  (pg_temp.u(313), pg_temp.u(102), pg_temp.u(312), 'D', 1, 1, 4, 2);
+  (pg_temp.u(313), pg_temp.u(102), pg_temp.u(312), 'D', 1, 1, 4, 2),
+  (pg_temp.u(323), pg_temp.u(103), pg_temp.u(322), 'D', 1, 1, 4, 2);
 insert into public.seats (id, workspace_id, desk_id, name, x, y) values
   (pg_temp.u(304), pg_temp.u(101), pg_temp.u(303), 'S1', 1, 1),
   (pg_temp.u(305), pg_temp.u(101), pg_temp.u(303), 'S2', 2, 1),
-  (pg_temp.u(314), pg_temp.u(102), pg_temp.u(313), 'S1', 1, 1);
+  (pg_temp.u(314), pg_temp.u(102), pg_temp.u(313), 'S1', 1, 1),
+  (pg_temp.u(324), pg_temp.u(103), pg_temp.u(323), 'S1', 1, 1);
 
 -- a booking of a member on a seat, local times of Paris
 create function pg_temp.book(p_ws int, p_member int, p_seat int, p_day date, p_from interval, p_to interval)
@@ -94,9 +103,8 @@ language sql as $$
 -- ── the helper itself ──────────────────────────────────────────────────────
 select is(pg_temp.units(211), '31 days, used 0, included 4, extended 0', 'an empty month: its open days and its share');
 select is((select to_char(q.period_end - q.period_start, 'DD HH24')
-             from public.member_month_units(pg_temp.u(211), '2027-03') q), '31 01',
-  'the bounds of March as the copies computed them: midnight UTC read as Paris time on the 1st of each month '
-  || '(today''s answer, kept: #5246)');
+             from public.member_month_units(pg_temp.u(211), '2027-03') q), '30 23',
+  'March in Paris runs from local midnight to local midnight: one hour short of 31 days, the clocks go forward (#5246)');
 select ok(not has_function_privilege('authenticated', 'public.member_month_units(uuid,text)', 'execute')
           and not has_function_privilege('anon', 'public.member_month_units(uuid,text)', 'execute'),
   'member_month_units is not executable by a signed-in client or an anonymous caller');
@@ -159,10 +167,10 @@ select is(pg_temp.one_pass(101, 211), 1, 'the one pass keeps the statement''s an
 
 -- ── the month end ────────────────────────────────────────────────────────────
 select pg_temp.book(101, 211, 304, date '2027-03-31', interval '14 hours', interval '17 hours');
-select pg_temp.book(101, 211, 304, date '2027-04-01', interval '8 hours', interval '11 hours');
+select pg_temp.book(101, 211, 304, date '2027-04-01', interval '30 minutes', interval '90 minutes');
 select is(pg_temp.units(211) || ' | ' || pg_temp.units(211, '2027-04'),
   '31 days, used 6, included 4, extended 1 | 30 days, used 1, included 3, extended 0',
-  'the last afternoon of March counts in March, the first morning of April in April');
+  'the last afternoon of March counts in March; half past midnight on 1 April, Paris time, counts in April (#5246)');
 select is(pg_temp.guard(211, '2027-04-01 10:00+02'), 'allowed', 'the guard reads the month of the booking');
 
 -- ── by the hour, and the day the clocks go forward ──────────────────────────
@@ -176,6 +184,22 @@ select is(pg_temp.guard(221) || ' | ' || pg_temp.shortfall(221),
   'DKK02 half-day quota exceeded — request additional half-days | 1', 'by the hour, one over is refused and short by one');
 select is(pg_temp.statement(2, 221) || ' | ' || pg_temp.one_pass(102, 221),
   'open 31, used 5, included 4, extra 1, granted 0, remaining 0 | 1', 'and the statement and the one pass agree');
+
+-- ── west of UTC: the last evening of March is March (#5246) ─────────────────
+insert into public.reservations (workspace_id, member_id, seat_id, starts_at, ends_at)
+values (pg_temp.u(103), pg_temp.u(231), pg_temp.u(324),
+        timestamp '2027-03-31 22:00' at time zone 'America/New_York',
+        timestamp '2027-03-31 23:30' at time zone 'America/New_York');
+select is((select to_char(q.period_start at time zone 'America/New_York', 'MM-DD HH24:MI') || ' '
+                  || to_char(q.period_end - q.period_start, 'DD HH24')
+             from public.member_month_units(pg_temp.u(231), '2027-03') q), '03-01 00:00 30 23',
+  'March in New York starts at local midnight and is one hour short of 31 days');
+select is(pg_temp.units(231) || ' | ' || pg_temp.units(231, '2027-04'),
+  '31 days, used 1, included 0, extended 0 | 30 days, used 0, included 0, extended 0',
+  'ten in the evening of 31 March, New York time, counts in March, not in April');
+select is(pg_temp.statement(3, 231) || ' | ' || pg_temp.one_pass(103, 231) || ' ' || pg_temp.one_pass(103, 231, '2027-04'),
+  'open 31, used 1, included 0, extra 1, granted 0, remaining 0 | 1 0',
+  'the statement and the price preview read the same local month');
 
 select * from finish();
 rollback;

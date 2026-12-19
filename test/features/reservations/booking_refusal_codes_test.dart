@@ -294,7 +294,7 @@ void main() {
     }
   });
 
-  test('a DKK26 without a readable detail (a server before 1202) keeps the '
+  test('a DKK26 without a readable detail (a server before 1204) keeps the '
       'code\'s words', () {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final details in <Object?>[null, '', 'not json', '{"taken": 1}']) {

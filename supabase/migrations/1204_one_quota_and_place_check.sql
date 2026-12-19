@@ -1,11 +1,13 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
 -- apps: additive
--- (two internal functions; assert_member_quota, member_quota_shortfall, member_statement, create_reservation, kiosk_act,
--- create_series, admin_create_reservation_for and update_reservation patched at asserted anchors, their parameters and
--- answers unchanged. An app of the last release books, edits and reads its statement as before; where a taken parent or
--- child place used to come back from an edit, an administrator's booking or a series seat as the hierarchy guard's
--- 23P01, it now comes back as DKK26, which that app already shows as the place being taken.)
+-- (two internal functions; assert_member_quota, member_statement and update_reservation restated whole from their
+-- snapshots; member_quota_shortfall, member_months_extra_half_days, rebalance_member_credits, create_reservation,
+-- kiosk_act, create_series and admin_create_reservation_for patched at asserted anchors; every parameter list and
+-- grant unchanged. An app of the last release books, edits and reads its statement as before. Where an edit, an
+-- administrator's booking or a series seat used to get the hierarchy guard's 23P01 for a taken parent or child place,
+-- it now gets DKK26, which that app already shows as the place being taken. A booking in the first hours of a month's
+-- first local day now counts in that month.)
 --
 -- #5157 -- one quota calculation. member_month_units answers, for a member and a month ('YYYY-MM'): the bounds of the
 -- month in the workspace's time zone, its open days, the units used (half-day slots, or by the hour the half-day
@@ -26,6 +28,11 @@
 -- and update_reservation, which tested the blocked seat only, now refuse a taken parent or child with DKK26 before the
 -- hierarchy guard (reservation_hierarchy_guard, 0325/0326) answers 23P01. The guard stays the authority and is not
 -- touched; booking_place_hidden stays where it was.
+--
+-- #5246 -- a member's month runs from local midnight to local midnight. The copies read midnight UTC as a local time
+-- (to_timestamp(...) at time zone tz), so east of UTC the first hours of the 1st counted in the month before and west
+-- of UTC the last hours of the month counted in the next. member_month_units, member_months_extra_half_days and
+-- rebalance_member_credits now read the month as use_catalogue_rebalance already did: the first day at local midnight.
 
 -- ── #5157: the units of a member's month ─────────────────────────────────────
 create or replace function public.member_month_units(
@@ -68,8 +75,9 @@ begin
   v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
 
   v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
-  period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz;
+  -- #5246: the month runs from local midnight on its first day to local midnight on the next month's first day
+  period_start := v_month_first::timestamp at time zone v_tz;
+  period_end := (v_month_first + make_interval(months => 1)) at time zone v_tz;
 
   -- #3858: the share of the period; the included half-days of its open days
   v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
@@ -229,7 +237,482 @@ $fn$;
 revoke execute on function public.assert_place_free(uuid, uuid, uuid, timestamptz, timestamptz, uuid)
   from public, anon, authenticated;
 
--- ── the callers, each at asserted anchors of its body ───────────────────────
+-- ── #5157: the guard, the statement and the edit, restated whole ─────────────
+-- Each from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema, which carries every
+-- anchored patch since its last whole definition), changed only where it reads member_month_units or
+-- assert_place_free. Their grants stay as they were.
+CREATE OR REPLACE FUNCTION public.assert_member_quota(p_member_id uuid, p_at timestamp with time zone)
+ RETURNS void
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_member public.members;
+  v_tz text;
+  v_open int[];
+  v_pct int;
+  v_period text;
+  v_month_first date;
+  v_period_start timestamptz;
+  v_period_end timestamptz;
+  v_open_days int;
+  v_included int;
+  v_ext int;
+  v_used int;
+  -- #446 working hours
+  v_rules jsonb;
+  v_gran text;
+  v_bound int;
+  v_half_minutes numeric;
+begin
+  select * into v_member from public.members where id = p_member_id;
+  -- #5157: the units used, included and extended of the month come from one calculation (member_month_units),
+  -- the one the statement reads too
+  v_period := to_char(p_at at time zone (select w.timezone from public.workspaces w where w.id = v_member.workspace_id),
+                      'YYYY-MM');
+  select q.period_start, q.period_end, q.included_units, q.extended_units, q.used_units
+    into v_period_start, v_period_end, v_included, v_ext, v_used
+    from public.member_month_units(p_member_id, v_period) q;
+
+  if v_used > v_included + v_ext + public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end) then
+    -- pay-as-you-go members may go over; the overage bills at the band rate
+    if coalesce(v_member.overage_policy, 'blocked') = 'payg' then
+      return;
+    end if;
+    -- the client pins the substring 'half-day quota' of this message
+    raise exception 'half-day quota exceeded — request additional half-days' using errcode = 'DKK02';
+  end if;
+end;
+$function$;
+revoke execute on function public.assert_member_quota(uuid, timestamptz) from public, anon, authenticated;
+
+-- restates 0118: 8 of 372 lines change
+CREATE OR REPLACE FUNCTION public.member_statement(p_member_id uuid, p_period text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_member public.members;
+  v_caller_is_admin boolean;
+  v_band public.fee_bands;
+  v_tz text;
+  v_open int[];
+  v_period_start timestamptz;
+  v_period_end timestamptz;
+  v_month_first date;
+  v_open_days int;
+  v_pct int;
+  v_included int;
+  v_used int;
+  v_base int := 0;
+  v_overage int := 0;
+  v_overage_rate int := 0;
+  v_negotiated jsonb := '{}'::jsonb;
+  v_discount numeric := 0;
+  v_credits int;
+  v_extra_half_days int := 0;
+  v_supp_on boolean := false;
+  v_supp_since timestamptz;
+  v_supplement int := 0;
+  -- #542: the same supplement broken down by VAT percent — accessories
+  -- may carry different rates, and the invoice must tax each slice at
+  -- its own rate.
+  v_supp_by_rate jsonb := '[]'::jsonb;
+  v_acc_default numeric;
+  v_tax_point date;
+  v_granted int := 0;
+  v_cap int := 0;
+  v_remaining int := 0;
+  v_level_supplement int := 0;
+  v_office_supplement int := 0;
+  -- #desk (0059)
+  v_desk_supplement int := 0;
+  -- #446 working hours
+  v_rules jsonb;
+  v_gran text;
+  v_bound int;
+  v_half_minutes numeric;
+  -- #1154 — the month's counting reservations, fetched once.
+  v_month public.reservations[];
+begin
+  select * into v_member from public.members where id = p_member_id;
+  if v_member.id is null then raise exception 'unknown member'; end if;
+  v_caller_is_admin := public.is_admin_of(v_member.workspace_id);
+  if not public.may_view_member_finances(p_member_id) then
+    raise exception 'not your statement';
+  end if;
+
+  select timezone,
+         coalesce((select array_agg(x::int)
+                     from jsonb_array_elements_text(booking_rules->'open_weekdays') x),
+                  array[1,2,3,4,5]),
+         public.feature_effective_in(feature_flags, 'accessorySupplements'),
+         accessory_supplements_since,
+         booking_rules
+    into v_tz, v_open, v_supp_on, v_supp_since, v_rules
+    from public.workspaces where id = v_member.workspace_id;
+  -- #446: the half-day boundary and the hours-mode billing equivalents
+  -- come from booking_rules; inconsistent values fall back to the
+  -- defaults exactly like the client (WorkHours.fromRules).
+  v_gran := v_rules->>'granularity';
+  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
+  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
+  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
+  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+
+  -- #512 — a month fully before the membership begins owes NOTHING:
+  -- no subscription, no entitlement. The workspace started when it
+  -- started; earlier months must not read outstanding.
+  if p_period < to_char(v_member.joined_at at time zone v_tz, 'YYYY-MM') then
+    return jsonb_build_object(
+      'period', p_period,
+      'subscription_pct', coalesce(v_member.subscription_pct, 100),
+      'fee_cents', 0, 'included_half_days', 0, 'open_days', 0,
+      'used_half_days', 0, 'extra_half_days', 0, 'overage_cents', 0,
+      'accessory_supplement_cents', 0, 'level_supplement_cents', 0,
+      'office_supplement_cents', 0, 'desk_supplement_cents', 0,
+      'credits_cents', 0, 'balance_cents', 0,
+      'overage_policy', coalesce(v_member.overage_policy, 'blocked'),
+      'overage_rate_cents', 0, 'granted_half_days', 0,
+      'remaining_half_days', 0
+    );
+  end if;
+
+  -- #3858: the share of the period
+  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
+  select * into v_band from public.fee_bands
+    where workspace_id = v_member.workspace_id
+      and from_pct < v_pct and v_pct <= to_pct;
+  if v_band.id is not null then
+    v_base := v_band.fee_cents;
+    v_overage_rate := v_band.overage_fee_cents;
+  end if;
+  -- #739 — the member's own deal, when active for this month.
+  declare
+    v_neg public.price_negotiations;
+    v_default_fee int := v_base;
+    v_default_overage int := v_overage_rate;
+  begin
+    select * into v_neg from public.price_negotiations n
+     where n.member_id = p_member_id and n.status = 'active'
+       and n.valid_from <= v_month_first;
+    if v_neg.id is not null then
+      if v_neg.fee_cents is not null then v_base := v_neg.fee_cents; end if;
+      if v_neg.overage_fee_cents is not null then v_overage_rate := v_neg.overage_fee_cents; end if;
+    end if;
+    v_negotiated := jsonb_build_object(
+      'default_fee_cents', v_default_fee,
+      'default_overage_fee_cents', v_default_overage,
+      'fee_cents', v_neg.fee_cents,
+      'overage_fee_cents', v_neg.overage_fee_cents,
+      'discount_percent', v_neg.discount_percent,
+      'valid_from', v_neg.valid_from,
+      'active', v_neg.id is not null);
+    v_discount := coalesce(v_neg.discount_percent, 0);
+  end;
+
+  -- #5157: the open days and the units used, included and extended (granted) of the month come from one calculation,
+  -- the one the booking guard and the shortfall read
+  select q.period_start, q.period_end, q.open_days, q.included_units, q.used_units, q.extended_units
+    into v_period_start, v_period_end, v_open_days, v_included, v_used, v_granted
+    from public.member_month_units(p_member_id, p_period) q;
+  -- #3858: the fee of the period
+  if public.member_period_invoiced(v_member.id, v_month_first) then
+    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
+      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
+    end if;
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+    v_base := 0;
+  end if;
+
+  select coalesce(array_agg(r), '{}') into v_month
+    from public.reservations r
+   where r.member_id = p_member_id
+     and r.status in ('reserved','checked_in','completed')
+     and r.starts_at >= v_period_start and r.starts_at < v_period_end
+     -- #624: outside-only bookings may be free or exempt
+     and public.reservation_counts_for_usage(r, v_rules, v_tz);
+
+  -- #5157: v_used is member_month_units' (above)
+
+  v_extra_half_days := greatest(0, v_used - v_included - public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end));
+  v_overage := v_extra_half_days * v_overage_rate;
+
+  -- #5157: v_granted is member_month_units' extended units (above)
+  v_cap := v_included + v_granted;
+  v_remaining := greatest(0, v_cap - v_used);
+
+  if v_supp_on and v_supp_since is not null then
+    v_tax_point := public.vat_tax_point(p_period);
+    v_acc_default := public.workspace_default_vat_percent(v_member.workspace_id, v_tax_point);
+    if v_gran = 'hours' then
+      -- #446: half-day-equivalent units per seat and day. #542: seat
+      -- totals split by each accessory's VAT percent (its own active
+      -- rate, else the workspace default — the services resolution).
+      select coalesce(jsonb_agg(jsonb_build_object(
+               'percent', pr.percent, 'cents', pr.cents)
+               order by pr.percent), '[]'::jsonb),
+             coalesce(sum(pr.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (
+        select rate.percent, sum(rate.unit_cents * hd.units)::int as cents
+        from (
+          select r.seat_id,
+                 least(2, greatest(1, ceil(
+                   sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                     / v_half_minutes)::int)) as units
+          from unnest(v_month) r
+      where true
+        and r.seat_id is not null
+            and r.starts_at >= greatest(v_period_start, v_supp_since)
+          group by r.seat_id,
+                   date_trunc('day', r.starts_at at time zone v_tz)::date
+        ) hd
+        join (
+          select sa.seat_id,
+                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                          v_acc_default) as percent,
+                 sum(a.supplement_cents)::int as unit_cents
+          from public.seat_accessories sa
+          join public.accessories a on a.id = sa.accessory_id
+          where a.active and a.supplement_cents > 0
+          group by sa.seat_id, 2
+        ) rate on rate.seat_id = hd.seat_id
+        group by rate.percent
+      ) pr;
+    else
+      select coalesce(jsonb_agg(jsonb_build_object(
+               'percent', pr.percent, 'cents', pr.cents)
+               order by pr.percent), '[]'::jsonb),
+             coalesce(sum(pr.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (
+        select rate.percent, sum(rate.unit_cents)::int as cents
+        from (
+          select distinct
+            r.seat_id,
+            date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+            case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                    + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+               then 0 else 1 end as slot
+          from unnest(v_month) r
+      where true
+        and r.seat_id is not null
+            and r.starts_at >= greatest(v_period_start, v_supp_since)
+        ) hd
+        join (
+          select sa.seat_id,
+                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                          v_acc_default) as percent,
+                 sum(a.supplement_cents)::int as unit_cents
+          from public.seat_accessories sa
+          join public.accessories a on a.id = sa.accessory_id
+          where a.active and a.supplement_cents > 0
+          group by sa.seat_id, 2
+        ) rate on rate.seat_id = hd.seat_id
+        group by rate.percent
+      ) pr;
+    end if;
+  end if;
+
+  if v_gran = 'hours' then
+    select coalesce(sum(l.price_cents * hx.units), 0) into v_level_supplement
+    from (
+      select r.level_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.level_id is not null
+        and r.starts_at >= v_period_start
+      group by r.level_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.levels l on l.id = hx.level_id;
+  else
+    select coalesce(sum(l.price_cents), 0) into v_level_supplement
+    from (
+      select distinct
+        r.level_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.level_id is not null
+        and r.starts_at >= v_period_start
+    ) lh
+    join public.levels l on l.id = lh.level_id;
+  end if;
+
+  -- #office: price × distinct half-days per reserved office.
+  if v_gran = 'hours' then
+    select coalesce(sum(o.price_cents * hx.units), 0) into v_office_supplement
+    from (
+      select r.office_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.office_id is not null
+        and r.starts_at >= v_period_start
+      group by r.office_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.offices o on o.id = hx.office_id;
+  else
+    select coalesce(sum(o.price_cents), 0) into v_office_supplement
+    from (
+      select distinct
+        r.office_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.office_id is not null
+        and r.starts_at >= v_period_start
+    ) oh
+    join public.offices o on o.id = oh.office_id;
+  end if;
+
+  -- #desk: price × distinct half-days per reserved desk (0059).
+  if v_gran = 'hours' then
+    select coalesce(sum(d.price_cents * hx.units), 0) into v_desk_supplement
+    from (
+      select r.desk_id,
+             least(2, greatest(1, ceil(
+               sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
+                 / v_half_minutes)::int)) as units
+      from unnest(v_month) r
+      where true
+        and r.desk_id is not null
+        and r.starts_at >= v_period_start
+      group by r.desk_id,
+               date_trunc('day', r.starts_at at time zone v_tz)::date
+    ) hx
+    join public.desks d on d.id = hx.desk_id;
+  else
+    select coalesce(sum(d.price_cents), 0) into v_desk_supplement
+    from (
+      select distinct
+        r.desk_id,
+        date_trunc('day', r.starts_at at time zone v_tz)::date as day,
+        case when extract(hour from r.starts_at at time zone v_tz)::int * 60
+                  + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
+             then 0 else 1 end as slot
+      from unnest(v_month) r
+      where true
+        and r.desk_id is not null
+        and r.starts_at >= v_period_start
+    ) dh
+    join public.desks d on d.id = dh.desk_id;
+  end if;
+
+  -- #512 — a credit CONSUMED by an invoice match settled that invoice;
+  -- it must not ALSO improve its declared month's balance. Charges and
+  -- unconsumed credits stay.
+  select coalesce(sum(case when kind = 'credit' then amount_cents - public.payment_used_cents(le.id) else -amount_cents end), 0)
+  into v_credits
+  from public.ledger_entries le
+  where le.member_id = p_member_id and le.period = p_period
+    and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
+    and le.allocation_mode = 'legacy';
+
+  if v_discount > 0 then
+    v_supplement := round(v_supplement * (100 - v_discount) / 100)::int;
+    v_level_supplement := round(v_level_supplement * (100 - v_discount) / 100)::int;
+    v_office_supplement := round(v_office_supplement * (100 - v_discount) / 100)::int;
+    v_desk_supplement := round(v_desk_supplement * (100 - v_discount) / 100)::int;
+  end if;
+  return jsonb_build_object(
+    'period', p_period,
+    'subscription_pct', v_pct,
+    'fee_cents', v_base,
+    'included_half_days', v_included,
+    'open_days', v_open_days,
+    'used_half_days', v_used,
+    'extra_half_days', v_extra_half_days,
+    'overage_cents', v_overage,
+    'accessory_supplement_cents', v_supplement,
+    'accessory_supplement_by_rate', v_supp_by_rate,
+    'level_supplement_cents', v_level_supplement,
+    -- #office
+    'office_supplement_cents', v_office_supplement,
+    'desk_supplement_cents', v_desk_supplement,
+    'credits_cents', v_credits,
+    'balance_cents',
+      v_credits - v_base - v_overage - v_supplement - v_level_supplement
+        - v_office_supplement - v_desk_supplement,
+    'discount_percent', v_discount,
+    'negotiated', v_negotiated,
+    'overage_policy', coalesce(v_member.overage_policy, 'blocked'),
+    'overage_rate_cents', v_overage_rate,
+    'granted_half_days', v_granted,
+    'remaining_half_days', v_remaining
+  );
+end;
+$function$;
+revoke execute on function public.member_statement(uuid, text) from public, anon;
+grant execute on function public.member_statement(uuid, text) to authenticated;
+
+CREATE OR REPLACE FUNCTION public.update_reservation(p_reservation_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_res public.reservations;
+begin
+  select r.* into v_res from public.reservations r
+    join public.members m on m.id = r.member_id
+    where r.id = p_reservation_id and m.user_id = auth.uid();
+  if v_res.id is null then raise exception 'not your reservation' using errcode = 'DKK29'; end if;
+  if (p_starts_at < v_res.starts_at or p_ends_at > v_res.ends_at)
+     and not public.feature_effective(v_res.workspace_id, 'placeBooking') then
+    raise exception 'place booking is off in this workspace' using errcode = '55000';
+  end if;
+
+  if v_res.status = 'checked_in' then
+    if p_starts_at <> v_res.starts_at then
+      raise exception 'a running booking keeps its start' using errcode = 'DKK31';
+    end if;
+    if p_ends_at <= now() then
+      raise exception 'the new end must lie ahead' using errcode = 'DKK32';
+    end if;
+    -- Walk-up shape checks: the END must land on a canonical edge /
+    -- the grid, the (immovable) start may sit anywhere — a running
+    -- booking's start is often the anchored arrival instant.
+    perform public.enforce_booking_rules(
+      v_res.workspace_id, p_starts_at, p_ends_at, true, v_res.seat_id);
+  elsif v_res.status = 'reserved' then
+    perform public.enforce_booking_rules(
+      v_res.workspace_id, p_starts_at, p_ends_at, false, v_res.seat_id);
+  else
+    raise exception 'only upcoming reservations can be edited' using errcode = 'DKK33';
+  end if;
+
+  -- #5158: a blocked seat, a taken parent or child place at the new times, the booking itself left out: one helper,
+  -- one code (DKK07, DKK26); a level's booking is left to the hierarchy guard
+  perform public.assert_place_free(v_res.seat_id, v_res.desk_id, v_res.office_id, p_starts_at, p_ends_at, v_res.id);
+  update public.reservations
+    set starts_at = p_starts_at, ends_at = p_ends_at
+    where id = p_reservation_id;
+  perform public.assert_member_quota(v_res.member_id, p_starts_at);
+end;
+$function$;
+revoke execute on function public.update_reservation(uuid, timestamptz, timestamptz) from public, anon;
+grant execute on function public.update_reservation(uuid, timestamptz, timestamptz) to authenticated;
+
+-- ── the other callers, each at asserted anchors of its body ─────────────────
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text
 language plpgsql
@@ -253,108 +736,7 @@ end
 $f$;
 revoke execute on function pg_temp.anchor_replace(text, text, text) from public;
 
--- #5157: the booking guard and the shortfall read member_month_units
-do $patch$
-declare
-  v_def text := pg_get_functiondef('public.assert_member_quota(uuid, timestamp with time zone)'::regprocedure);
-begin
-  v_def := pg_temp.anchor_replace(v_def, $o$
-  select * into v_member from public.members where id = p_member_id;
-  select timezone,
-         coalesce((select array_agg(x::int)
-                     from jsonb_array_elements_text(booking_rules->'open_weekdays') x),
-                  array[1,2,3,4,5]),
-         booking_rules
-    into v_tz, v_open, v_rules
-    from public.workspaces where id = v_member.workspace_id;
-  -- #446: boundary + hours-mode equivalents, defaults like the client.
-  v_gran := v_rules->>'granularity';
-  v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
-  if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
-  v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
-
-  v_period := to_char(p_at at time zone v_tz, 'YYYY-MM');
-  v_month_first := to_date(v_period || '-01', 'YYYY-MM-DD');
-  v_period_start := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  v_period_end := (to_timestamp(v_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
-
-  -- #3858: the share of the period
-  v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));
-  select count(*) into v_open_days
-  from generate_series(v_month_first,
-                       (v_month_first + interval '1 month' - interval '1 day')::date,
-                       interval '1 day') d
-  where extract(isodow from d)::int = any(v_open)
-    and not exists (select 1 from public.closure_days c
-                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
-  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
-  -- #3858: the fee and the included half-days of the period
-  if public.member_period_invoiced(v_member.id, v_month_first) then
-    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
-      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
-      null;
-    end if;
-  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
-    v_included := 0;
-    null;
-  end if;
-
-  select coalesce(sum(half_days), 0) into v_ext from public.quota_extensions
-    where member_id = p_member_id and period = v_period;
-
-  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
-  into v_used
-  from public.reservations r
-  cross join lateral (
-    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-           then 0 else 1 end as slot
-  ) s
-  where r.member_id = p_member_id
-    and r.status in ('reserved','checked_in','completed')
-    and r.starts_at >= v_period_start and r.starts_at < v_period_end
-    -- #624: outside-only bookings may be free or exempt
-    and public.reservation_counts_for_usage(r, v_rules, v_tz)
-    and public.reservation_uses_seat_quota(r);
-
-  -- #446 hours granularity: same half-day-equivalent conversion as
-  -- member_statement, so the cap and the bill agree.
-  if v_gran = 'hours' then
-    select coalesce(sum(least(2, greatest(1,
-             ceil(d.day_minutes / v_half_minutes)::int))), 0)
-    into v_used
-    from (
-      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
-               as day_minutes
-      from public.reservations r
-      where r.member_id = p_member_id
-        and r.status in ('reserved','checked_in','completed')
-        and r.starts_at >= v_period_start and r.starts_at < v_period_end
-        -- #624: outside-only bookings may be free or exempt
-        and public.reservation_counts_for_usage(r, v_rules, v_tz)
-        and public.reservation_uses_seat_quota(r)
-      group by 1
-    ) d;
-  end if;
-$o$,
-    $n$
-  select * into v_member from public.members where id = p_member_id;
-  -- #5157: the units used, included and extended of the month come from one calculation (member_month_units),
-  -- the one the statement reads too
-  v_period := to_char(p_at at time zone (select w.timezone from public.workspaces w where w.id = v_member.workspace_id),
-                      'YYYY-MM');
-  select q.period_start, q.period_end, q.included_units, q.extended_units, q.used_units
-    into v_period_start, v_period_end, v_included, v_ext, v_used
-    from public.member_month_units(p_member_id, v_period) q;
-$n$);
-  if v_def is null then
-    raise exception '#5157: anchor 1 of assert_member_quota is not where expected' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
-
+-- #5157: the shortfall reads member_month_units
 do $patch$
 declare
   v_def text := pg_get_functiondef('public.member_quota_shortfall(uuid, timestamp with time zone)'::regprocedure);
@@ -456,110 +838,42 @@ $n$);
 end
 $patch$;
 
--- #5157: the statement reads member_month_units (its keys and figures unchanged)
+-- #5246: the price preview's one pass and the credit rebalance read the month from local midnight, like member_month_units
 do $patch$
 declare
-  v_def text := pg_get_functiondef('public.member_statement(uuid, text)'::regprocedure);
+  v_def text := pg_get_functiondef('public.member_months_extra_half_days(uuid, uuid[], text[])'::regprocedure);
 begin
   v_def := pg_temp.anchor_replace(v_def, $o$
-  v_period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  v_period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
-  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+           (to_timestamp(t.p || '-01', 'YYYY-MM-DD') at time zone v_tz)::timestamptz as ps,
+           ((to_timestamp(t.p || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz)::timestamptz as pe,
 $o$,
     $n$
-  v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
+           -- #5246: the month from local midnight to local midnight, as member_month_units reads it
+           (to_date(t.p || '-01', 'YYYY-MM-DD')::timestamp at time zone v_tz) as ps,
+           ((to_date(t.p || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz) as pe,
 $n$);
   if v_def is null then
-    raise exception '#5157: anchor 1 of member_statement is not where expected' using errcode = 'P0001';
+    raise exception '#5246: anchor 1 of member_months_extra_half_days is not where expected' using errcode = 'P0001';
   end if;
-  v_def := pg_temp.anchor_replace(v_def, $o$
-  select count(*) into v_open_days
-  from generate_series(v_month_first,
-                       (v_month_first + interval '1 month' - interval '1 day')::date,
-                       interval '1 day') d
-  where extract(isodow from d)::int = any(v_open)
-    and not exists (select 1 from public.closure_days c
-                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
-  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
-  -- #3858: the fee and the included half-days of the period
-  if public.member_period_invoiced(v_member.id, v_month_first) then
-    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
-      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
-      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
-    end if;
-  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
-    v_included := 0;
-    v_base := 0;
-  end if;
-$o$,
-    $n$
-  -- #5157: the open days and the units used, included and extended (granted) of the month come from one calculation,
-  -- the one the booking guard and the shortfall read
-  select q.period_start, q.period_end, q.open_days, q.included_units, q.used_units, q.extended_units
-    into v_period_start, v_period_end, v_open_days, v_included, v_used, v_granted
-    from public.member_month_units(p_member_id, p_period) q;
-  -- #3858: the fee of the period
-  if public.member_period_invoiced(v_member.id, v_month_first) then
-    if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
-      v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
-    end if;
-  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
-    v_base := 0;
-  end if;
-$n$);
-  if v_def is null then
-    raise exception '#5157: anchor 2 of member_statement is not where expected' using errcode = 'P0001';
-  end if;
-  v_def := pg_temp.anchor_replace(v_def, $o$
-  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
-  into v_used
-  from public.reservations r
-  cross join lateral (
-    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-           then 0 else 1 end as slot
-  ) s
-  where r.member_id = p_member_id
-    and r.status in ('reserved','checked_in','completed')
-    and r.starts_at >= v_period_start and r.starts_at < v_period_end
-    -- #624: outside-only bookings may be free or exempt
-    and public.reservation_counts_for_usage(r, v_rules, v_tz)
-    and public.reservation_uses_seat_quota(r);
+  execute v_def;
+end
+$patch$;
 
-  -- #446 hours granularity: booked time per day converts to half-day
-  -- equivalents — one half day per STARTED half_day_hours block,
-  -- capped at 2 (a full day is two halves).
-  if v_gran = 'hours' then
-    select coalesce(sum(least(2, greatest(1,
-             ceil(d.day_minutes / v_half_minutes)::int))), 0)
-    into v_used
-    from (
-      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
-               as day_minutes
-      from unnest(v_month) r
-      where true
-        and r.starts_at >= v_period_start
-        and public.reservation_uses_seat_quota(r)
-      group by 1
-    ) d;
-  end if;
-$o$,
-    $n$
-  -- #5157: v_used is member_month_units' (above)
-$n$);
-  if v_def is null then
-    raise exception '#5157: anchor 3 of member_statement is not where expected' using errcode = 'P0001';
-  end if;
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.rebalance_member_credits(uuid, timestamp with time zone, uuid)'::regprocedure);
+begin
   v_def := pg_temp.anchor_replace(v_def, $o$
-  select coalesce(sum(half_days), 0) into v_granted from public.quota_extensions
-    where member_id = p_member_id and period = p_period;
+  v_from := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
+  v_to := (to_timestamp(v_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
 $o$,
     $n$
-  -- #5157: v_granted is member_month_units' extended units (above)
+  -- #5246: the month from local midnight to local midnight, as member_month_units reads it
+  v_from := to_date(v_period || '-01', 'YYYY-MM-DD')::timestamp at time zone v_tz;
+  v_to := (to_date(v_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz;
 $n$);
   if v_def is null then
-    raise exception '#5157: anchor 4 of member_statement is not where expected' using errcode = 'P0001';
+    raise exception '#5246: anchor 1 of rebalance_member_credits is not where expected' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -843,27 +1157,5 @@ $n$);
 end
 $patch$;
 
-do $patch$
-declare
-  v_def text := pg_get_functiondef('public.update_reservation(uuid, timestamp with time zone, timestamp with time zone)'::regprocedure);
-begin
-  v_def := pg_temp.anchor_replace(v_def, $o$
-  if v_res.seat_id is not null then
-    perform public.assert_seat_not_blocked(
-      v_res.seat_id, p_starts_at, p_ends_at);
-  end if;
-$o$,
-    $n$
-  -- #5158: a blocked seat, a taken parent or child place at the new times, the booking itself left out: one helper,
-  -- one code (DKK07, DKK26); a level's booking is left to the hierarchy guard
-  perform public.assert_place_free(v_res.seat_id, v_res.desk_id, v_res.office_id, p_starts_at, p_ends_at, v_res.id);
-$n$);
-  if v_def is null then
-    raise exception '#5158: anchor 1 of update_reservation is not where expected' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
-
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1202);
+select public.set_deskilo_schema_version(1204);

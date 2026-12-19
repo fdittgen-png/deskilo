@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5158 (1202): one place check and one refusal code on every booking path. assert_place_free refuses a blocked seat
+-- #5158 (1204): one place check and one refusal code on every booking path. assert_place_free refuses a blocked seat
 -- (DKK07) and a taken parent or child place (DKK26) with the words the paths used before; create_reservation, kiosk_act,
 -- create_series, admin_create_reservation_for and update_reservation call it. The same fixtures go through each path:
 -- a seat blocked without an end, the seat's desk reserved as a whole (and the time just after it), the office checked
--- in, the level reserved, a cancelled level booking, a booking of another level. Before 1202 an edit and an
+-- in, the level reserved, a cancelled level booking, a booking of another level. Before 1204 an edit and an
 -- administrator's booking met a taken parent as the hierarchy guard's 23P01; now as DKK26, like the member's own
 -- booking and the kiosk. The hierarchy guard (pgTAP 111) is not touched and stays the authority. Each booking that
 -- succeeds is undone at once, so every case starts from the same fixture. Rolled back.

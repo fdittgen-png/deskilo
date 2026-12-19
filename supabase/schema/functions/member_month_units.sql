@@ -32,8 +32,9 @@ begin
   v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
 
   v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
-  period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz;
+  -- #5246: the month runs from local midnight on its first day to local midnight on the next month's first day
+  period_start := v_month_first::timestamp at time zone v_tz;
+  period_end := (v_month_first + make_interval(months => 1)) at time zone v_tz;
 
   -- #3858: the share of the period; the included half-days of its open days
   v_pct := public.member_pct_in(v_member.id, v_month_first, coalesce(v_member.subscription_pct, 100));

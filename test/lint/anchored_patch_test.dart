@@ -29,6 +29,14 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #5157/1204 restates assert_member_quota, member_statement and update_reservation from their snapshots (supabase/schema/
+  // functions, pg_get_functiondef of the replayed schema, which carries every anchored patch since each one's last whole
+  // definition); against those bodies the change is the month's units read from member_month_units (the guard, 8 of 372
+  // lines of the statement) and the edit's place check through assert_place_free. pgTAP 803 and 804 run each, and
+  // 405, 425 and 445 keep their answers (Tools · Database preview).
+  'assert_member_quota@1204',
+  'member_statement@1204',
+  'update_reservation@1204',
   // #4454: 1194 restates save_supplier_item_mapping_v1 (0837, patched by 0856 and 1007), save_stock_location_v1 (0836,
   // patched by 0847 and 0855) and save_stock_item_v1 (0836, patched eight times through 1035) from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every one of those patches; against
@@ -517,15 +525,18 @@ const _patchCeiling = 2;
 /// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
-  'admin_create_reservation_for': 6,
+  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
+  'admin_create_reservation_for': 7,
   'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
   'compute_postings': 5,
   'create_invoice': 33,
-  'create_reservation': 5,
+  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
+  'create_reservation': 6,
   'create_sample_data': 3,
-  'create_series': 5,
+  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
+  'create_series': 6,
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
@@ -538,8 +549,8 @@ const _overPatchCeiling = <String, int>{
   'item_group_save_core': 3,
   'join_by_invitation': 3,
   'join_workspace': 4,
-  'kiosk_act': 5,
-  'member_statement': 8,
+  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
+  'kiosk_act': 6,
   'preview_my_erasure': 4,
   'save_purchase_order_v1': 3,
   'set_role_permissions': 3,
@@ -547,7 +558,6 @@ const _overPatchCeiling = <String, int>{
   'stock_put_away_apply': 4,
   'sweep_billing_invoices': 3,
   'template_publication_rules': 5,
-  'update_reservation': 3,
 };
 
 /// For each patched function, the in-place patches it has taken since its last whole definition. [sources] maps a migration's
