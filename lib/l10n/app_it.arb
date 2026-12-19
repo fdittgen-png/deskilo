@@ -1162,6 +1162,7 @@
   "bankBillBasisIban": "suggerita: IBAN del fornitore",
   "bankBillBasisName": "suggerita: nome del fornitore",
   "bankChooseMovement": "Scelga a sinistra un movimento in entrata: qui sono elencate le sue fatture aperte.",
+  "bankChooseOtherEnd": "Non è una fattura: altre scelte",
   "bankConfirmReferences": "{count, plural, one{Confermi 1 abbinamento per riferimento} other{Confermi {count} abbinamenti per riferimento}}",
   "bankConfirmedReferences": "{count, plural, one{1 pagamento abbinato.} other{{count} pagamenti abbinati.}}",
   "bankCsvAccount": "Conto (IBAN)",
@@ -1189,6 +1190,9 @@
   "bankCsvTitle": "Leggere il foglio di calcolo",
   "bankCsvTransactionId": "Colonna dell'identificativo bancario",
   "bankCsvValueDate": "Colonna della data valuta",
+  "bankDetachBody": "Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com'è e conserva le fatture che ha saldato. Il motivo resta registrato.",
+  "bankDetachConfirm": "Stacca",
+  "bankDetachTitle": "Staccare dal pagamento dichiarato?",
   "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Estratto conto",
   "bankFileUnreadable": "Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.",
@@ -1213,6 +1217,7 @@
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
   "bankImportedOriginalLost": "{imported} Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.",
   "bankLineCustomerPayment": "Pagamento di {name}, da assegnare in Fatture",
+  "bankLineDeclared": "Pagamento dichiarato da {payer} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
   "bankLineDuplicate": "Duplicato",
   "bankLineKindCard": "Pagamento con carta",
   "bankLineKindCashWithdrawal": "Prelievo di contanti",
@@ -1225,13 +1230,19 @@
   "bankLineMatched": "Salda {number}",
   "bankLineMoneyOut": "Uscita, da riconciliare",
   "bankLineOpen": "Da abbinare",
+  "bankLinePayout": "Versamento {provider} {reference} arrivato",
   "bankLinePending": "{number}: in attesa di approvazione",
   "bankLineReconciled": "Riconciliato con un pagamento registrato",
   "bankLineRecorded": "Pagamento registrato, ancora senza fattura",
+  "bankLineRefund": "Rimborso della nota di credito {number}",
   "bankLineReview": "Forse già importato: da verificare",
+  "bankLineSetAside": "Messo da parte: {kind}",
   "bankLineSuggested": "Proposta: {number} ({why})",
   "bankMatchAsPayment": "Ancora nessuna fattura: pagamento di un cliente",
+  "bankMatchAsPayout": "È arrivato un versamento di un fornitore di pagamenti",
   "bankMatchConfirm": "Confermi",
+  "bankMatchDeclaredHeading": "Pagamenti dichiarati dal cliente",
+  "bankMatchDeclaredLine": "Pagato il {day} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
   "bankMatchFailed": "Non è stato possibile abbinare il movimento. Non è cambiato nulla.",
   "bankMatchNoInvoice": "Nessuna fattura aperta in questa valuta.",
   "bankMatchPick": "La fattura che questo pagamento salda",
@@ -1242,6 +1253,8 @@
   "bankOutBillsHeading": "Fatture aperte che paga",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutPaymentsHeading": "Pagamenti dichiarati come eseguiti",
+  "bankOutRefundLine": "Nota di credito {number} · rimborsata il {day}",
+  "bankOutRefundsHeading": "Rimborsi su note di credito",
   "bankOutTitle": "Il pagamento registrato come effettuato",
   "bankPageBack": "Torna agli estratti",
   "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
@@ -1254,6 +1267,11 @@
   "bankPayerConfirm": "Registra il pagamento",
   "bankPayerRequired": "Scegli il cliente.",
   "bankPayerTitle": "Di chi è questo pagamento?",
+  "bankPayoutBody": "Il movimento è segnato come l'arrivo di questo versamento. I pagamenti che contiene sono saldati dal resoconto del fornitore, che registra anche il versamento nei libri: qui non si registra nulla.",
+  "bankPayoutConfirm": "Segnalo come arrivato",
+  "bankPayoutLine": "{reference} · previsto il {day}",
+  "bankPayoutSuggested": "suggerito: stesso importo, previsto entro {days, plural, one{{days} giorno} other{{days} giorni}}",
+  "bankPayoutTitle": "Quale versamento è arrivato?",
   "bankPreviewAccount": "Conto bancario",
   "bankPreviewAccountAddNew": "Aggiunga {account} come nuovo conto",
   "bankPreviewAccountFailed": "Non è stato possibile salvare il conto bancario. Non è stato importato nulla.",
@@ -1382,10 +1400,24 @@
   "bankRefusedTooLarge": "Il file supera la dimensione che questo server importa. Non è stato importato nulla.",
   "bankRefusedTooLong": "Un conto o un identificativo bancario del file è più lungo di quanto un estratto conserva. Non è stato importato nulla.",
   "bankRefusedTooManyLines": "{max, plural, one{Il file contiene più di {max} movimento. Lo suddivida per periodo presso la banca. Non è stato importato nulla.} other{Il file contiene più di {max} movimenti. Lo suddivida per periodo presso la banca. Non è stato importato nulla.}}",
+  "bankReopenBody": "Il movimento è di nuovo aperto e attende l'abbinamento. Ciò che era resta registrato con il suo motivo.",
+  "bankReopenConfirm": "Riapri",
+  "bankReopenTitle": "Riaprire questo movimento?",
   "bankReviewBody": "Un altro estratto contiene un movimento con lo stesso giorno, importo e dati, e la banca non ha dato un identificativo a nessuno dei due. Lo conservi se si tratta di un secondo pagamento.",
   "bankReviewDuplicate": "È un duplicato",
   "bankReviewKeep": "Conservarlo",
   "bankReviewTitle": "Già importato?",
+  "bankSetAsideAction": "Metti da parte",
+  "bankSetAsideBody": "Un movimento messo da parte non va abbinato. Non si registra nulla: né spesa, né giroconto, niente nei libri.",
+  "bankSetAsideKindBankFee": "Commissione bancaria",
+  "bankSetAsideKindLabel": "Che cos'è",
+  "bankSetAsideKindOther": "Altro",
+  "bankSetAsideKindOwnTransfer": "Giroconto tra conti propri",
+  "bankSetAsideKindPrivate": "Privato",
+  "bankSetAsideKindTax": "Imposta",
+  "bankSetAsideNoteLabel": "Nota",
+  "bankSetAsideNoteRequired": "Dica che cos'è questo movimento.",
+  "bankSetAsideTitle": "Mettere da parte questo movimento?",
   "bankStatementCounts": "{count, plural, one{1 movimento} other{{count} movimenti}}, {open, plural, one{{open} da trattare} other{{open} da trattare}}",
   "bankStatementOriginal": "Scarica il file originale",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -1403,6 +1435,7 @@
   "bankUndoConfirm": "Annulla la riconciliazione",
   "bankUndoReasonLabel": "Perché viene annullata",
   "bankUndoReasonRequired": "Indichi perché la riconciliazione viene annullata.",
+  "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati.",
   "bankUndoReverseBill": "Annulla anche il pagamento della fattura: la fattura torna aperta",
   "bankUndoTitle": "Annullare questa riconciliazione?",
   "bankUnmatchBody": "La fattura torna aperta. Il pagamento resta registrato e questo movimento può essere abbinato di nuovo ad esso. L'abbinamento e il motivo dell'annullamento restano registrati. Il pagamento resta presso questo membro: può essere abbinato di nuovo a una delle sue fatture, non a quella di un altro membro.",
@@ -10049,6 +10082,8 @@
   "financesCoverageWorkspace": "{workspace}: {count, plural, one{1 documento} other{{count} documenti}}",
   "financesDeclareEachMonth": "Viene registrata una dichiarazione per mese; ciascuna attende l’approvazione dell’attività.",
   "financesDeclareFailed": "Non è stato possibile registrare la dichiarazione. Riprovi.",
+  "financesDeclarePaidOn": "Giorno del bonifico",
+  "financesDeclarePaidOnFuture": "Un bonifico non può essere stato fatto in un giorno ancora a venire.",
   "financesDeclareSend": "Registra come pagato",
   "financesDeclareTitle": "Pagato a {business}",
   "financesDeclaredPart": "Registrato: {recorded}. Non registrato: {rest}. {reason}",
@@ -10212,6 +10247,7 @@
     }
   },
   "financesPeriodAll": "Tutti i periodi",
+  "financesReferenceToQuote": "Riferimento da indicare: {reference}",
   "financesRemindedTimes": "Sollecitata ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
@@ -12598,6 +12634,7 @@
   "invoicePdfIssuedOn": "Emessa il",
   "invoicePdfIssuedOnDate": "Emessa il {date}",
   "invoicePdfPage": "Pagina",
+  "invoicePdfPaymentReference": "Riferimento di pagamento",
   "invoicePdfPayments": "Pagamenti",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
@@ -16698,6 +16735,7 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numerate così, le fatture non riportano alcun riferimento di pagamento: un riferimento contiene al massimo 21 lettere e cifre. Accorciate il prefisso o il suffisso.",
   "numberSequencePrefix": "Prefisso",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -20902,6 +20940,7 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "Il riferimento di pagamento proprio della fattura, fissato alla sua emissione",
   "reportFieldMeaningIssued": "La data di emissione",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -20934,7 +20973,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "La causale del pagamento",
+  "reportFieldMeaningPaymentReference": "L'indicazione di riferimento dello spazio, uguale su ogni fattura",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -23462,7 +23501,7 @@
   },
   "settingHintBankImportMaxBytes": "Un file più grande viene rifiutato per intero prima di essere letto.",
   "settingHintBankImportMaxLines": "Un estratto con più movimenti viene rifiutato per intero; lo suddivida per periodo presso la banca.",
-  "settingHintBankMatchWindowDays": "Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Conferma sempre una persona.",
+  "settingHintBankMatchWindowDays": "Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.",
   "settingHintBiBatchMaxRequests": "Il numero massimo di cifre che una pagina di report può chiedere in una sola lettura. Una pagina che ne richiede di più viene divisa in più letture; un lotto più grande è rifiutato per intero.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"

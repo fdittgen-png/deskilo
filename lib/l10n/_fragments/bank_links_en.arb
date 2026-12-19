@@ -1,0 +1,72 @@
+{
+  "@@locale": "en",
+  "bankLineDeclared": "Declared payment of {payer} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}",
+  "@bankLineDeclared": {
+    "description": "BK1 #5213 Movement status: money in attached to a payment the customer declared and the business confirmed. payer is the customer's name, count the number of invoices the payment settled.",
+    "placeholders": {
+      "payer": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankLineRefund": "Refund of credit note {number}",
+  "@bankLineRefund": {
+    "description": "BK1 #5204 Movement status: money out that paid back the refund recorded on a credit note. number is the credit note's number, a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankMatchDeclaredHeading": "Payments the customer declared",
+  "@bankMatchDeclaredHeading": {
+    "description": "BK1 #5213 Heading above the payments customers declared and the business confirmed, of the movement's amount, offered before any invoice."
+  },
+  "bankMatchDeclaredLine": "Paid {day} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}",
+  "@bankMatchDeclaredLine": {
+    "description": "BK1 #5213 Second line of a declared payment offered for money in: the day the customer said they paid, and the number of invoices it settled.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankOutRefundsHeading": "Refunds paid on credit notes",
+  "@bankOutRefundsHeading": {
+    "description": "BK1 #5204 Heading above the refunded credit notes a movement out may have paid back."
+  },
+  "bankOutRefundLine": "Credit note {number} · refunded {day}",
+  "@bankOutRefundLine": {
+    "description": "BK1 #5204 Second line of a refunded credit note offered for money out: its number (a reference) and the day the refund was recorded.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankDetachTitle": "Detach from the declared payment?",
+  "@bankDetachTitle": {
+    "description": "BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared."
+  },
+  "bankDetachBody": "The movement becomes open again. The customer's declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.",
+  "@bankDetachBody": {
+    "description": "BK1 #5213 Body of the dialog that detaches a movement from a declared payment: what changes and what does not."
+  },
+  "bankDetachConfirm": "Detach",
+  "@bankDetachConfirm": {
+    "description": "BK1 #5213 Button that detaches a movement from a declared payment."
+  },
+  "bankUndoRefundBody": "The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.",
+  "@bankUndoRefundBody": {
+    "description": "BK1 #5204 Body of the dialog that undoes the reconciliation of a refund's movement: what changes and what does not."
+  }
+}

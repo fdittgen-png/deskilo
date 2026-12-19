@@ -5,7 +5,11 @@
 // reverse_bank_line_bill_payment_v1 and the undo of a payment that names no
 // invoice in unmatch_bank_line_in_v1): money in becomes a customer's payment
 // with no invoice yet, money out pays an open supplier's bill of the Demo's
-// own purchases, each undone with a reason. Every refusal is the server's.
+// own purchases, each undone with a reason. #5136 checkpoint 4b -- the last
+// two (link_bank_line_payout_v1, set_aside_bank_line_v1, reopen_bank_line_v1):
+// money in is the arrival of a provider's payout of its amount and currency,
+// any line is set aside with a kind, and either is reopened with a reason;
+// nothing is booked. Every refusal is the server's.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -250,5 +254,115 @@ mixin DemoBankLineEnds implements BankStatementRepository {
     ));
     unreconciliations[requestId] = (lineId: lineId, paymentId: paid.allocationId, reason: reason);
     return true;
+  }
+}
+
+/// One closing of a line, by request id: the line, and the payout or kind.
+typedef DemoBankClosure = ({String lineId, String? payoutId, BankSetAsideKind? kind});
+
+/// The three commands of checkpoint 4b over the Demo's bank repository.
+mixin DemoBankLineCloses implements BankStatementRepository {
+  StoredBankLine lineOf(String lineId);
+  bool Function() get mayUnmatch;
+  BankLineStatus setLine(
+    String lineId,
+    BankLineStatus status, {
+    ({String? id, String? number})? invoice,
+    ({String? memberId})? payment,
+    bool? billPayment,
+    ({PayoutCandidate? payout, BankSetAside? setAside})? end,
+  });
+
+  /// The payouts the space's provider reported, with their currency.
+  final payouts = <({PayoutCandidate payout, String currency})>[];
+
+  /// The lines closed and reopened, by request id.
+  final closures = <String, DemoBankClosure>{};
+  final reopenings = <String, ({String lineId, String reason})>{};
+
+  /// The payouts of [line]'s amount and currency that arrived by no line yet.
+  List<PayoutCandidate> payoutCandidatesOf(StoredBankLine line, Iterable<StoredBankLine> all) {
+    final taken = {for (final l in all) ?l.payout?.id};
+    return [
+      for (final p in payouts)
+        if (p.currency == line.currency && p.payout.amountCents == line.amountCents && !taken.contains(p.payout.id))
+          p.payout,
+    ];
+  }
+
+  /// Every line of every statement, to tell a payout already arrived.
+  Iterable<StoredBankLine> get allLines;
+
+  void _requireRight(StoredBankLine line) {
+    if (line.isMoneyIn) demoRequireIssueRight(allowed: mayUnmatch());
+  }
+
+  void _requireOpen(StoredBankLine line) {
+    if (line.status == BankLineStatus.review || line.status == BankLineStatus.duplicate) {
+      throw _demoBankRefusal(DkCode.dkb02, 'review this movement first');
+    }
+    if (line.status != BankLineStatus.open) throw _demoBankRefusal(DkCode.dkb01, 'this movement is not open');
+  }
+
+  /// The answer to a request already answered; null for a new one.
+  BankLineStatus? _replayed(String requestId, String lineId, DemoBankClosure asked) {
+    final done = closures[requestId];
+    if (done == null) return null;
+    if (done != asked) throw _demoBankRefusal(DkCode.dkg30, 'this request id was already used for a different request');
+    return lineOf(lineId).status;
+  }
+
+  @override
+  Future<BankLineStatus?> linkPayout(String lineId, {required String payoutId, required String requestId}) async {
+    final line = lineOf(lineId);
+    _requireRight(line);
+    if (_replayed(requestId, lineId, (lineId: lineId, payoutId: payoutId, kind: null)) case final s?) return s;
+    if (!line.isMoneyIn) throw _demoBankRefusal(DkCode.dkb02, 'money out is no payout\'s arrival');
+    _requireOpen(line);
+    final payout = payouts.where((p) => p.payout.id == payoutId).firstOrNull;
+    if (payout == null || payout.currency != line.currency || payout.payout.amountCents != line.amountCents) {
+      throw _demoBankRefusal(DkCode.dkb02, 'the payout and the movement differ');
+    }
+    if (allLines.any((l) => l.payout?.id == payoutId)) {
+      throw _demoBankRefusal(DkCode.dkb01, 'this payout already arrived by another movement');
+    }
+    closures[requestId] = (lineId: lineId, payoutId: payoutId, kind: null);
+    return setLine(lineId, BankLineStatus.payout, end: (payout: payout.payout, setAside: null));
+  }
+
+  @override
+  Future<BankLineStatus?> setAside(
+    String lineId, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  }) async {
+    final line = lineOf(lineId);
+    _requireRight(line);
+    if (_replayed(requestId, lineId, (lineId: lineId, payoutId: null, kind: kind)) case final s?) return s;
+    final said = note.trim();
+    if (said.length > bankSetAsideNoteWidth || (kind == BankSetAsideKind.other && said.isEmpty)) {
+      throw _demoBankRefusal(DkCode.dkb02, 'say what this movement is');
+    }
+    _requireOpen(line);
+    closures[requestId] = (lineId: lineId, payoutId: null, kind: kind);
+    final aside = BankSetAside(kind: kind, note: said);
+    return setLine(lineId, BankLineStatus.setAside, end: (payout: null, setAside: aside));
+  }
+
+  @override
+  Future<BankLineStatus?> reopen(String lineId, {required String reason, required String requestId}) async {
+    final line = lineOf(lineId);
+    _requireRight(line);
+    if (reopenings[requestId] case final done?) {
+      if (done.lineId != lineId) _demoRequestReused();
+      return line.status;
+    }
+    if (reason.trim().isEmpty) throw _demoBankRefusal(DkCode.dkb02, 'state why the movement is reopened');
+    if (!line.status.isClosed) {
+      throw _demoBankRefusal(DkCode.dkb01, 'this movement is neither set aside nor a payout\'s arrival');
+    }
+    reopenings[requestId] = (lineId: lineId, reason: reason.trim());
+    return setLine(lineId, BankLineStatus.open, end: (payout: null, setAside: null));
   }
 }

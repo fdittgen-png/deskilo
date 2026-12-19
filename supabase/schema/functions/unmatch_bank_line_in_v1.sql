@@ -59,6 +59,14 @@ begin
       'payment_ledger_id', v_taken.payment_ledger_id, 'reversal_id', v_taken.id,
       'status', public.bank_line_status(v_line));
   end if;
+  -- BK1 (#5213): a line attached to a customer's declared payment is detached; the payment keeps its invoices.
+  if exists (select 1 from public.bank_line_unlinks u where u.workspace_id = v_ws and u.request_id = p_request_id)
+     or exists (select 1 from public.bank_line_links k
+                 where k.line_id = v_line.id and k.kind = 'declared'
+                   and k.payment_ledger_id = v_line.payment_ledger_id
+                   and not exists (select 1 from public.bank_line_unlinks u where u.link_id = k.id)) then
+    return public.bank_line_unlink(v_ws, v_me, v_line.id, 'declared', v_reason, p_request_id);
+  end if;
   if v_reason = '' then
     raise exception 'state why the match is undone' using errcode = '22023';
   end if;

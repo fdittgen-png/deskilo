@@ -10,11 +10,13 @@ AS $function$
     select l.value_date, l.reference
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id
-       and l.payment_ledger_id is not null
-       and l.payment_ledger_id in (
-             select pay.payment_ledger_id
-               from public.invoice_match_payments pay
-              where pay.workspace_id = p_workspace_id and pay.invoice_id = p_invoice_id)
+       and ((l.payment_ledger_id is not null
+             and l.payment_ledger_id in (
+                   select pay.payment_ledger_id
+                     from public.invoice_match_payments pay
+                    where pay.workspace_id = p_workspace_id and pay.invoice_id = p_invoice_id))
+            -- BK1 (#5204): the movement out that paid back a refunded credit note names it.
+            or (l.amount_cents < 0 and l.invoice_id = p_invoice_id))
   )
   select case when (select count(*) from lines) = 1 then
     (select jsonb_build_object('value_date', value_date)

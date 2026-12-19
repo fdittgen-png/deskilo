@@ -1,0 +1,13 @@
+{
+  "@@locale": "de",
+  "bankLineDeclared": "Gemeldete Zahlung von {payer} · {count, plural, =0{keine Rechnung} one{{count} Rechnung} other{{count} Rechnungen}}",
+  "bankLineRefund": "Erstattung der Gutschrift {number}",
+  "bankMatchDeclaredHeading": "Vom Kunden gemeldete Zahlungen",
+  "bankMatchDeclaredLine": "Bezahlt am {day} · {count, plural, =0{keine Rechnung} one{{count} Rechnung} other{{count} Rechnungen}}",
+  "bankOutRefundsHeading": "Erstattungen auf Gutschriften",
+  "bankOutRefundLine": "Gutschrift {number} · erstattet am {day}",
+  "bankDetachTitle": "Von der gemeldeten Zahlung lösen?",
+  "bankDetachBody": "Die Buchung ist wieder offen. Die vom Kunden gemeldete Zahlung bleibt, wie sie ist, und behält die Rechnungen, die sie beglichen hat. Der Grund bleibt erfasst.",
+  "bankDetachConfirm": "Lösen",
+  "bankUndoRefundBody": "Die Buchung ist wieder offen. Die Erstattung der Gutschrift bleibt erfasst. Der Abgleich und der Grund der Rücknahme bleiben erfasst."
+}

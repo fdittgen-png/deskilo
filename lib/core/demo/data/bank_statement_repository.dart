@@ -23,7 +23,9 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 /// the invoice's member and is matched through the demo's own match, money
 /// out reconciles a reported payment, and that reconciliation is undone
 /// once, with a reason, giving the payment back to the candidates.
-class FakeBankStatementRepository with DemoBankLineEnds implements BankStatementRepository {
+class FakeBankStatementRepository
+    with DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks
+    implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
   @override
@@ -85,8 +87,17 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
     for (final l in _lines[statementId] ?? const <StoredBankLine>[])
-      if (l.isMoneyIn || l.status != BankLineStatus.open) l else _withCandidates(l),
+      if (l.status != BankLineStatus.open)
+        l
+      else if (l.isMoneyIn)
+        // #5136 L6, BK1 (#5213)
+        l.copyWith(payoutCandidates: payoutCandidatesOf(l, allLines), declaredCandidates: declaredCandidatesOf(l))
+      else
+        _withCandidates(l).copyWith(refundCandidates: refundCandidatesOf(l)), // BK1 (#5204)
   ];
+
+  @override
+  Iterable<StoredBankLine> get allLines => _lines.values.expand((l) => l);
 
   StoredBankLine _withCandidates(StoredBankLine l) => l.copyWith(
     outgoingCandidates: [
@@ -252,6 +263,7 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
     ({String? id, String? number})? invoice,
     ({String? memberId})? payment,
     bool? billPayment,
+    ({PayoutCandidate? payout, BankSetAside? setAside})? end,
   }) {
     final (statement, i) = _find(lineId);
     final memberId = payment?.memberId;
@@ -266,8 +278,17 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
       billPayment: billPayment,
       outgoingCandidates: const [],
       billCandidates: const [],
+      end: end,
     );
     return status;
+  }
+
+  @override
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change) {
+    final (statement, i) = _find(lineId);
+    final changed = change(_lines[statement]![i]);
+    _lines[statement]![i] = changed;
+    return changed.status;
   }
 
   @override
@@ -441,6 +462,9 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
       return lineOf(lineId).status;
     }
     if (lineOf(lineId).isCustomerPayment) return takeBack(lineId, why, requestId); // #5136 L3
+    if (lineOf(lineId).declaredPayment != null || unlinks.containsKey(requestId)) {
+      return detach(lineId, why, requestId); // BK1 (#5213)
+    }
     final target = demoUnmatchTarget(money: money, line: lineOf(lineId),
         paymentId: paymentsByLine[lineId], closedThrough: booksClosedThrough);
     demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);

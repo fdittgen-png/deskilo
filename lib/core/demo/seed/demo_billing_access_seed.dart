@@ -13,6 +13,8 @@
 // practice (her explicit grant: being the practice's owner authorises nothing
 // here), and Chiara Bernard, a customer in her own name with no business of hers,
 // reads hers from her personal account.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show scorReferenceOf;
+
 import '../../../features/money/domain/finance_invoice.dart';
 import '../data/fake_billing_access.dart';
 import '../demo_dataset.dart' show demoCast;
@@ -103,6 +105,8 @@ List<FinanceInvoice> demoBilledInvoices({
     timezone: timezone,
     financialSubjectId: subject,
     billingOnly: true,
+    // #5212 — the creditor reference the server froze at issue (#5209).
+    paymentReference: paid ? null : scorReferenceOf(number),
   );
   return [
     if (held.contains(_weiss)) ...[

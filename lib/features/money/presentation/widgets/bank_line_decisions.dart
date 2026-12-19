@@ -5,8 +5,11 @@
 // money in matched to an invoice or (L3) taken as a customer's payment with
 // no invoice yet; a customer's payment assigned in Invoices, matched here or
 // taken back; money out reconciled with a payment reported as made or (L5)
-// paying an open bill; and each undone with a reason, a bill's payment
-// reversed with it when the person says so. One request id per decision: a
+// paying an open bill; money in the arrival of a provider's payout (L6); any
+// movement set aside (L8); BK1 money in attached to a payment a customer
+// declared (#5213) and money out the refund paid on a credit note (#5204); and
+// each undone with a reason, a bill's payment reversed with it when the person
+// says so. One request id per decision: a
 // retry of the send never acts on a later decision of the same movement.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +28,7 @@ import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/money_workspace_seam.dart';
+import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_match_task.dart';
 
@@ -51,24 +55,18 @@ Future<Future<void> Function()?> askBankLineDecision(
       offerPayment: offerPayment,
     );
     if (choice == null || !context.mounted) return null;
-    final invoice = choice.invoice;
-    if (invoice == null) {
-      final memberId = await showBankPayerDialog(context);
-      if (memberId == null) return null;
-      final requestId = newRequestId();
-      return () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
-    }
-    return () => commands.confirm(
-      line,
-      invoiceId: invoice.id,
-      dueCents: invoice.dueCents,
-      overResolution: choice.overResolution,
-      note: choice.note,
-    );
+    return _matchChosen(context, commands, line, choice);
   }
 
   Future<Future<void> Function()?> undoIn({required bool takeBack}) async {
-    final undo = await showBankUndoDialog(context, ofMatch: !takeBack, takeBack: takeBack);
+    // BK1 (#5213) -- a line attached to a declared payment is detached: the invoices stay settled.
+    final detach = line.declaredPayment != null;
+    final undo = await showBankUndoDialog(
+      context,
+      ofMatch: !takeBack && !detach,
+      takeBack: takeBack,
+      link: detach ? BankLinkUndo.detach : null,
+    );
     if (undo == null) return null;
     final requestId = newRequestId();
     return () => commands.unmatchIn(line, reason: undo.reason, requestId: requestId);
@@ -79,6 +77,9 @@ Future<Future<void> Function()?> askBankLineDecision(
       final duplicate = await showBankReviewDialog(context);
       if (duplicate == null) return null;
       return () => commands.review(line, duplicate: duplicate);
+    // BK1 (#5213) -- a line attached to a declared payment is detached, whatever the payment settled.
+    case BankLineStatus.recorded || BankLineStatus.matched when line.isMoneyIn && line.declaredPayment != null:
+      return undoIn(takeBack: false);
     case BankLineStatus.recorded when line.isCustomerPayment:
       final name = line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName;
       return switch (await showBankRecordedDialog(context, line: line, name: name)) {
@@ -93,11 +94,43 @@ Future<Future<void> Function()?> askBankLineDecision(
       return _askOut(context, commands, line);
     case BankLineStatus.reconciled:
       return _askUndoOut(context, commands, line);
+    // #5136 L9 -- a payout's arrival or a movement set aside is reopened with a reason.
+    case BankLineStatus.payout || BankLineStatus.setAside:
+      final undo = await showBankUndoDialog(context, reopen: true);
+      if (undo == null) return null;
+      final requestId = newRequestId();
+      return () => commands.reopen(line, reason: undo.reason, requestId: requestId);
     case BankLineStatus.matched when line.isMoneyIn:
       return undoIn(takeBack: false);
     case BankLineStatus.duplicate || BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched:
       return null;
   }
+}
+
+/// What the match task's [choice] sends for money in.
+Future<Future<void> Function()?> _matchChosen(
+  BuildContext context,
+  BankImportCommands commands,
+  StoredBankLine line,
+  BankMatchChoice choice,
+) async {
+  final other = choice.other;
+  if (other != null) return _askOther(context, commands, line, other);
+  // BK1 (#5213) -- the payment the customer declared: the line is attached to it.
+  final declared = choice.declared;
+  if (declared != null) {
+    final requestId = newRequestId();
+    return () => commands.attachDeclared(line, payment: declared, requestId: requestId);
+  }
+  final invoice = choice.invoice;
+  if (invoice == null) return null;
+  return () => commands.confirm(
+    line,
+    invoiceId: invoice.id,
+    dueCents: invoice.dueCents,
+    overResolution: choice.overResolution,
+    note: choice.note,
+  );
 }
 
 Future<void> Function()? _goToInvoices(BuildContext context) {
@@ -108,7 +141,14 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 /// Money out: reconciled with a payment reported as made, or (L5) paying an open bill.
 Future<Future<void> Function()?> _askOut(BuildContext context, BankImportCommands commands, StoredBankLine line) async {
   final choice = await showBankOutDialog(context, line);
-  if (choice == null) return null;
+  if (choice == null || !context.mounted) return null;
+  if (choice.setAside) return _askSetAside(context, commands, line);
+  // BK1 (#5204) -- the refund paid on a credit note.
+  final refund = choice.refund;
+  if (refund != null) {
+    final requestId = newRequestId();
+    return () => commands.reconcileRefund(line, refund: refund, requestId: requestId);
+  }
   final bill = choice.bill;
   if (bill != null) {
     final requestId = newRequestId();
@@ -117,15 +157,56 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankImportCommand
   return () => commands.reconcileOut(line, outgoingPaymentId: choice.paymentId!);
 }
 
+/// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).
+Future<Future<void> Function()?> _askOther(
+  BuildContext context,
+  BankImportCommands commands,
+  StoredBankLine line,
+  BankOtherEnd other,
+) async {
+  switch (other) {
+    case BankOtherEnd.payment:
+      final memberId = await showBankPayerDialog(context);
+      if (memberId == null) return null;
+      final requestId = newRequestId();
+      return () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
+    case BankOtherEnd.payout:
+      final payout = await showBankPayoutDialog(context, line);
+      if (payout == null) return null;
+      final requestId = newRequestId();
+      return () => commands.linkPayout(line, payout: payout, requestId: requestId);
+    case BankOtherEnd.setAside:
+      return _askSetAside(context, commands, line);
+  }
+}
+
+/// #5136 L8 -- any open movement set aside, with its kind and note.
+Future<Future<void> Function()?> _askSetAside(
+  BuildContext context,
+  BankImportCommands commands,
+  StoredBankLine line,
+) async {
+  final aside = await showBankSetAsideDialog(context);
+  if (aside == null) return null;
+  final requestId = newRequestId();
+  return () => commands.setAside(line, kind: aside.kind, note: aside.note, requestId: requestId);
+}
+
 /// A reconciled movement out undone: the link alone, or with the bill's payment it made.
 Future<Future<void> Function()?> _askUndoOut(
   BuildContext context,
   BankImportCommands commands,
   StoredBankLine line,
 ) async {
-  final undo = await showBankUndoDialog(context, offerBillReversal: line.billPayment);
+  final undo = await showBankUndoDialog(
+    context,
+    offerBillReversal: line.billPayment,
+    link: line.isRefund ? BankLinkUndo.refund : null,
+  );
   if (undo == null) return null;
   final requestId = newRequestId();
+  // BK1 (#5204) -- a refund's movement is opened again; the refund stays recorded.
+  if (line.isRefund) return () => commands.unreconcileRefund(line, reason: undo.reason, requestId: requestId);
   return undo.reverseBill
       ? () => commands.reverseBillPayment(line, reason: undo.reason, requestId: requestId)
       : () => commands.unreconcileOut(line, reason: undo.reason, requestId: requestId);
@@ -199,7 +280,9 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels; an unread one is left blank, never a figure
+    final names =
+        ref.watch(memberNamesProvider).value ??
+        const <String, String>{}; // empty-ok: names are labels; an unread one is left blank, never a figure
     final membersRead = ref.watch(workspaceMembersProvider);
     // The choices are offered only from a list that was read.
     final standIn = ReadsAnswer.of([membersRead]).standIn(onRetry: () => ref.invalidate(workspaceMembersProvider));
@@ -238,11 +321,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.commonCancel),
         ),
-        FilledButton(
-          key: const ValueKey('bank-payer-confirm'),
-          onPressed: _submit,
-          child: Text(l10n.bankPayerConfirm),
-        ),
+        FilledButton(key: const ValueKey('bank-payer-confirm'), onPressed: _submit, child: Text(l10n.bankPayerConfirm)),
       ],
     );
   }

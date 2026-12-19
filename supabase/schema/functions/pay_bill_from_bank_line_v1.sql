@@ -39,7 +39,7 @@ begin
   if v_line.amount_cents >= 0 then
     raise exception 'money in pays no bill' using errcode = 'DKB02';
   end if;
-  if v_line.outgoing_payment_id is not null then
+  if v_line.outgoing_payment_id is not null or v_line.invoice_id is not null then
     raise exception 'this movement already reconciles a payment' using errcode = 'DKB01';
   end if;
   select * into v_ob from public.purchase_obligations
