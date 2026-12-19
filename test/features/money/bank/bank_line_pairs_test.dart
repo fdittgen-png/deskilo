@@ -189,12 +189,12 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await _settle(tester);
     }
 
     Future<void> tapDebit(WidgetTester tester) async {
       await tester.tap(find.byKey(ValueKey('bank-line-tile-${(await lineAt('a', 1)).id}')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
     }
 
     testWidgets('the transfer is proposed, the savings line chosen, and paired once confirmed', (tester) async {
@@ -207,7 +207,7 @@ void main() {
       expect(tester.widget<FilledButton>(find.byKey(const ValueKey('bank-pair-confirm'))).onPressed, isNotNull,
           reason: 'the first proposed line is chosen: confirming needs no pick');
       await tester.tap(find.byKey(const ValueKey('bank-pair-confirm')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect((await lineAt('a', 1)).pairedLine?.id, credit.id);
       expect((await lineAt('b', 1)).status, BankLineStatus.setAside);
       expect(find.textContaining('Transfer with Savings'), findsOneWidget);
@@ -217,11 +217,11 @@ void main() {
       await pump(tester);
       await tapDebit(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-cancel')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect((await lineAt('a', 1)).status, BankLineStatus.open);
       await tapDebit(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-else')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(const ValueKey('bank-out-set-aside')), findsOneWidget);
     });
 
@@ -230,9 +230,9 @@ void main() {
       await bank.pairLines((await lineAt('c', 2)).id, otherLineId: (await lineAt('b', 1)).id, requestId: 'elsewhere');
       await tapDebit(tester);
       await tester.tap(find.byKey(ValueKey('bank-pair-${(await lineAt('b', 1)).id}')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-confirm')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect((await lineAt('a', 1)).status, BankLineStatus.open);
     });
   });
@@ -271,20 +271,23 @@ void main() {
       );
       Future<void> answer(String key) async {
         await tester.tap(find.text('open'));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         await tester.tap(find.byKey(ValueKey(key)));
-        await tester.pumpAndSettle();
+        await _settle(tester);
       }
 
       await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-c1')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('bank-pair-confirm')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await answer('bank-pair-else');
       await answer('bank-pair-cancel');
       expect(answers.map((a) => a == null ? 'kept' : a.other?.id ?? 'otherwise'), ['c1', 'otherwise', 'kept']);
     });
   });
 }
+
+/// The work list's dialogs open and close by animation: one settle each.
+Future<void> _settle(WidgetTester tester) => tester.pumpAndSettle();
