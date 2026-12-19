@@ -396,6 +396,8 @@ class _LineTile extends StatelessWidget {
     final money = appFormatOf(context).moneyIn(line.currency);
     final day = appFormatOf(context).dates(DateShape.date);
     final what = [
+      // #5205 -- what the bank's label named the movement, as the preview said it.
+      if (line.kind case final k?) bankLineKindLabel(l10n, k),
       if (line.counterpartyName.isNotEmpty) line.counterpartyName,
       if (line.reference.isNotEmpty)
         line.reference

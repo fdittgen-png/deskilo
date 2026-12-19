@@ -130,6 +130,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.reference = '',
     this.endToEndId = '',
     this.remittance = '',
+    this.kind,
     this.invoiceId,
     this.invoiceNumber,
     this.outgoingCandidates = const [],
@@ -168,6 +169,7 @@ class StoredBankLine implements StoredBankLineFacts {
       reference: r.stringOr('reference'),
       endToEndId: r.stringOr('end_to_end_id'),
       remittance: r.stringOr('remittance'),
+      kind: BankLineKind.values.asNameMap()[r.stringOrNull('kind')],
       invoiceId: r.stringOrNull('invoice_id'),
       invoiceNumber: r.stringOrNull('invoice_number'),
       outgoingCandidates: [
@@ -230,6 +232,10 @@ class StoredBankLine implements StoredBankLineFacts {
   final String endToEndId;
   @override
   final String remittance;
+
+  /// #5205 -- what the bank's label named the movement at its import; null
+  /// for a line imported before 1209, or of a name this build does not know.
+  final BankLineKind? kind;
 
   /// The invoice the movement was confirmed against (kept when the
   /// validators rejected the match: the payment stays recorded).
@@ -327,6 +333,7 @@ class StoredBankLine implements StoredBankLineFacts {
     reference: reference,
     endToEndId: endToEndId,
     remittance: remittance,
+    kind: kind,
     invoiceId: clearInvoice ? null : invoiceId ?? this.invoiceId,
     invoiceNumber: clearInvoice ? null : invoiceNumber ?? this.invoiceNumber,
     outgoingCandidates: outgoingCandidates ?? this.outgoingCandidates,
