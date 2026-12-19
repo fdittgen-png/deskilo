@@ -14,8 +14,10 @@ import '../core/navigation/feature_sheets.dart'
         memberProfileOpenerProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/time/business_calendar.dart';
+import '../core/time/clock.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/members/data/in_memory_client_records.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -274,4 +276,9 @@ ClientRecordRights clientRecordRightsOf(WidgetRef ref, String memberId) {
 /// #4182 -- the live client records, on the selected business's client (main.dart).
 final Override clientRecordsFromApp = clientRecordRepositoryProvider.overrideWith(
   (ref) => SupabaseClientRecordRepository(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #4182 -- the Demo's client records, kept in memory under the server's rules (the app reads the server).
+final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWith(
+  (ref) => InMemoryClientRecords(now: ref.read(clockProvider).now),
 );
