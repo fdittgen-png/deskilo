@@ -16454,6 +16454,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Bons de commande",
   "numberSequenceJournalQuote": "Devis",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
