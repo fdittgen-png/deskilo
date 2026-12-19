@@ -183,7 +183,8 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                   id: 'state',
                   label: l10n.masterListState,
                   flex: 2,
-                  shownFrom: WindowClass.medium,
+                  // a reversed payment or a voided invoice is not a paid one: the status stays at every width
+                  hideable: false,
                   cell: (_, e) => Text(activityStatusText(l10n, e.state)),
                 ),
                 RecordColumn(

@@ -70,6 +70,8 @@ abstract final class SettingDefaults {
   static const String businessShopType = 'grocery';
   /// `calendar.range_days`
   static const int calendarRangeDays = 400;
+  /// `client_records.access_window_months`
+  static const int clientRecordsAccessWindowMonths = 12;
   /// `counter.blind_count`
   static const bool counterBlindCount = true;
   /// `counter.commissioning_mode`

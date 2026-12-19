@@ -4,69 +4,245 @@
 // checked against that chip and the board model the person named, the firmware and the settings written, each read back
 // by the board's own MD5, and only then the board restarted. Whatever stops it is said with its step; a board whose write
 // did not read back is never restarted on it.
+// #5127 -- the same for an update (a newer package of the same model) and a repair (the same package again), which keep
+// the board's identity, settings and unsettled sales. The chip's revision and MAC address are read and shown; when
+// several models share the chip, the person says which one this board is before anything is written. The whole flash is
+// read back into a file on this device first. Each image is written, read back and compared before the next, and the
+// journal keeps each step, so an interrupted write resumes after its last verified one on the same board.
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../failure/app_failure.dart' show TypedRefusal;
+import '../../trace/trace_logger.dart';
+import '../board_flash.dart';
+import '../device_code.dart' show BoardProfile;
+import 'board_backup.dart';
+import 'board_install_journal.dart';
 import 'board_settings.dart';
+import 'esp_chip_info.dart';
 import 'esp_rom_loader.dart';
 import 'firmware_package.dart';
 
-/// Where an install is.
-enum BoardInstallStep { connecting, checking, writing, restarting, done }
+/// Where an install is: on the board's loader, then (board_readiness.dart) waiting for the board it started.
+enum BoardInstallStep {
+  connecting,
+  checking,
+  backingUp,
+  writing,
+  verifying,
+  restarting,
+  waitingHello,
+  waitingState,
+  waitingReady,
+  done,
+}
 
-/// The settings image overlaps an image of the package: the package is not one this app writes settings beside.
+/// An image would overwrite a part of the flash this write keeps (or another image).
 class BoardInstallOverlap implements TypedRefusal {
   const BoardInstallOverlap(this.offset);
 
   final int offset;
 
   @override
-  String toString() => 'BoardInstallOverlap: the settings would overwrite the image at 0x${offset.toRadixString(16)}';
+  String toString() => 'BoardInstallOverlap: the image at 0x${offset.toRadixString(16)} overlaps what is kept';
 }
 
-/// What one install writes: [package] (its downloaded [files] by name) for a board of [boardProfile], with [settings]
-/// when given (none keeps what the board holds).
+/// Why a write does not begin.
+enum BoardWriteProblem {
+  /// The person did not say which model the board is.
+  modelNotConfirmed,
+
+  /// An update needs the version the board runs, and it is not known.
+  versionUnknown,
+
+  /// An update's package is not newer than what the board runs.
+  notNewer,
+
+  /// A repair's package is not the version the board runs.
+  notSame,
+
+  /// The backup could not be kept on this device.
+  backupFailed,
+}
+
+class BoardWriteRefused implements TypedRefusal {
+  const BoardWriteRefused(this.problem, [this.detail = '']);
+
+  final BoardWriteProblem problem;
+  final String detail;
+
+  @override
+  String toString() => 'BoardWriteRefused: ${problem.name} $detail';
+}
+
+/// What one write puts on a board: [package] (its [files] by name) for a board of [boardProfile], with [settings] for an
+/// install (an update and a repair keep the board's). [knownVersion] is the version the board said it runs, when it
+/// said one.
 typedef BoardInstallJob = ({
+  BoardAction action,
   FirmwarePackage package,
   Map<String, Uint8List> files,
   String boardProfile,
   BoardSettings? settings,
+  String? knownVersion,
 });
 
-/// Installs [job] on the board at the end of [serial]. [step] is told each step, [progress] the bytes written; [baud] is
-/// the speed the write runs at once the board answers.
-Future<void> installBoard(
+/// Asks the person which of [models] the board with [chip] is; null when they do not say.
+typedef BoardModelQuestion = Future<BoardProfile?> Function(List<BoardProfile> models, EspChipInfo chip);
+
+/// What a write tells as it goes.
+class BoardWriteEvents {
+  const BoardWriteEvents({this.step, this.progress, this.chip});
+
+  final void Function(BoardInstallStep step)? step;
+
+  /// The bytes done of the step running (read back, or written).
+  final void Function(int done, int total)? progress;
+  final void Function(EspChipInfo chip)? chip;
+}
+
+/// The speed the board is written at, once its ROM answers at its own.
+const _baud = 460800;
+
+/// Where a write is kept on this device: the [port] it runs on, its [journal], its [backups] and the clock ([now]).
+typedef BoardWriteSite = ({
+  String port,
+  BoardInstallJournal journal,
+  BoardBackupStore backups,
+  DateTime Function() now,
+});
+
+/// Writes [job] on the board at the end of [serial] on the port of [site], resuming the journal's unfinished write of the same job on
+/// the same board. Returns the record of the write once the board is restarted on it. [backupBytes] bounds the backup in
+/// tests (the ROM reads 64 bytes an answer); the whole flash otherwise.
+Future<BoardInstallRecord> writeBoard(
   EspSerial serial,
   BoardInstallJob job, {
-  int baud = 460800,
-  void Function(BoardInstallStep step)? step,
-  void Function(int written, int total)? progress,
+  required BoardWriteSite site,
+  required BoardModelQuestion confirmModel,
+  BoardWriteEvents events = const BoardWriteEvents(),
+  int? backupBytes,
 }) async {
+  final (:port, :journal, :backups, :now) = site;
   final loader = EspRomLoader(serial);
+  void step(BoardInstallStep s) => events.step?.call(s);
   try {
-    step?.call(BoardInstallStep.connecting);
+    step(BoardInstallStep.connecting);
     await loader.connect();
-    step?.call(BoardInstallStep.checking);
+    step(BoardInstallStep.checking);
+    final chip = await loader.chipInfo();
+    events.chip?.call(chip);
+    await _confirmModel(job, chip, confirmModel);
+    final settings = job.action.keepsSettings ? null : job.settings;
     final images = [
       ...job.package.imagesFor(boardProfile: job.boardProfile, boardChip: loader.chip, files: job.files),
-      if (job.settings case final settings?) settings.image(),
+      ?settings?.image(),
     ];
-    _noOverlap(images);
-    if (baud != 115200) await loader.changeBaudRate(baud);
-    step?.call(BoardInstallStep.writing);
-    await loader.flash(images, progress: progress);
-    step?.call(BoardInstallStep.restarting);
+    final profile = BoardProfile.values.firstWhere((p) => p.key == job.boardProfile);
+    final flash = boardFlashOf(profile);
+    _noOverlap(images, flash.kept(keepSettings: job.action.keepsSettings));
+    final installed = await journal.installed(chip.mac);
+    _versionHolds(job, job.knownVersion ?? installed?.version);
+
+    var record = await journal.unfinished(port);
+    if (record == null ||
+        !record.sameWrite(action: job.action, profile: job.boardProfile, version: job.package.version, mac: chip.mac)) {
+      record = BoardInstallRecord(
+        port: port,
+        action: job.action,
+        profile: job.boardProfile,
+        version: job.package.version,
+        mac: chip.mac,
+        boardId: installed?.boardId,
+        revision: job.action.keepsSettings ? null : job.settings?.revision,
+      );
+    }
+    await loader.changeBaudRate(_baud);
+
+    if (record.backup == null || !await backups.has(record.backup!)) {
+      step(BoardInstallStep.backingUp);
+      final size = backupBytes ?? flash.size;
+      final held = await loader.readFlash(0, size, progress: (n) => events.progress?.call(n, size));
+      try {
+        record = record.copyWith(backup: await backups.keep(_backupName(profile, chip, now()), held));
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('devices', 'a board backup could not be kept', error: e, stackTrace: st);
+        throw BoardWriteRefused(BoardWriteProblem.backupFailed, '$e');
+      }
+      await journal.keep(record);
+    }
+
+    for (final image in images) {
+      // an image read back in an earlier try is written again only when the board no longer holds it
+      if (record!.verified.contains(image.offset) && await loader.holds(image)) continue;
+      step(BoardInstallStep.writing);
+      await loader.writeImage(image, progress: (n) => events.progress?.call(n, image.bytes.length));
+      step(BoardInstallStep.verifying);
+      await loader.verifyImage(image);
+      record = record.copyWith(verified: {...record.verified, image.offset});
+      await journal.keep(record);
+    }
+
+    step(BoardInstallStep.restarting);
     await loader.hardReset();
-    step?.call(BoardInstallStep.done);
+    record = record!.copyWith(restarted: true);
+    await journal.keep(record);
+    return record;
   } finally {
     await loader.close();
   }
 }
 
-void _noOverlap(List<EspImage> images) {
+/// When the chip is shared by several models, the person names this board's before a write: the package must be for it.
+Future<void> _confirmModel(BoardInstallJob job, EspChipInfo chip, BoardModelQuestion confirmModel) async {
+  final models = boardsOfChip(chip.chip);
+  if (models.length < 2) return;
+  final named = await confirmModel(models, chip);
+  if (named == null) throw const BoardWriteRefused(BoardWriteProblem.modelNotConfirmed);
+  if (named.key != job.boardProfile) throw FirmwarePackageRefused(FirmwarePackageProblem.otherBoard, named.key);
+}
+
+/// An update needs a newer package than the board's; a repair the same one, when the board's is known.
+void _versionHolds(BoardInstallJob job, String? known) {
+  final version = job.package.version;
+  switch (job.action) {
+    case BoardAction.update when known == null:
+      throw const BoardWriteRefused(BoardWriteProblem.versionUnknown);
+    case BoardAction.update when compareFirmwareVersions(version, known!) <= 0:
+      throw BoardWriteRefused(BoardWriteProblem.notNewer, known);
+    case BoardAction.repair when known != null && compareFirmwareVersions(version, known) != 0:
+      throw BoardWriteRefused(BoardWriteProblem.notSame, known);
+    default:
+      return;
+  }
+}
+
+/// Orders two versions by their numbers (1.10.0 after 1.9.2); what follows the numbers (a build's suffix) is not read.
+@visibleForTesting
+int compareFirmwareVersions(String a, String b) {
+  List<int> parts(String v) => [for (final p in v.split('.').take(3)) int.tryParse(RegExp(r'^\d+').stringMatch(p) ?? '') ?? 0];
+  final x = parts(a), y = parts(b);
+  for (var i = 0; i < 3; i++) {
+    final d = (i < x.length ? x[i] : 0).compareTo(i < y.length ? y[i] : 0);
+    if (d != 0) return d;
+  }
+  return 0;
+}
+
+String _backupName(BoardProfile profile, EspChipInfo chip, DateTime at) {
+  String two(int n) => n.toString().padLeft(2, '0');
+  final stamp = '${at.year}${two(at.month)}${two(at.day)}-${two(at.hour)}${two(at.minute)}${two(at.second)}';
+  return '${profile.key}-${chip.mac.replaceAll(':', '')}-$stamp.bin';
+}
+
+void _noOverlap(List<EspImage> images, List<FlashRegion> kept) {
   final sorted = [...images]..sort((a, b) => a.offset.compareTo(b.offset));
-  for (var i = 1; i < sorted.length; i++) {
-    final previousEnd = sorted[i - 1].offset + sorted[i - 1].bytes.length;
-    if (sorted[i].offset < previousEnd) throw BoardInstallOverlap(sorted[i].offset);
+  for (var i = 0; i < sorted.length; i++) {
+    final region = (offset: sorted[i].offset, size: sorted[i].bytes.length);
+    if (i > 0 && sorted[i].offset < sorted[i - 1].offset + sorted[i - 1].bytes.length) {
+      throw BoardInstallOverlap(sorted[i].offset);
+    }
+    if (kept.any((k) => flashOverlaps(k, region))) throw BoardInstallOverlap(sorted[i].offset);
   }
 }

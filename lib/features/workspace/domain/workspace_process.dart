@@ -326,6 +326,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.dataAccessLog,
       WorkspaceFeature.memberDataExport,
       WorkspaceFeature.privacyRecords, // #4534
+      WorkspaceFeature.clientRecords, // #4182 what a business keeps about a customer, and who read it
       WorkspaceFeature.dataExport,
       // #2862 — the same data as a readable report, beside the workbook.
       WorkspaceFeature.dataReport,

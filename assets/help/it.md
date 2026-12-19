@@ -4769,6 +4769,27 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
+### Tenere la scheda di un cliente
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+La scheda di un cliente conserva note su di lui per una finalità, e i consensi che ha dato. Si trova nella scheda del membro, scheda **Scheda cliente**, e nella scheda di un cliente di fatturazione, sotto **Schede clienti**.
+
+**Passaggi**
+
+1. Apra il cliente, poi **Scheda cliente**.
+2. Tocchi **Nuova scheda**, dica a cosa serve e tocchi **Salva**.
+3. Apra la scheda e tocchi **Aggiungi una nota**; tocchi una nota per correggerla.
+4. Tocchi **Registra un consenso**: la finalità, la versione del documento, la decisione e, se lo registra per il cliente, dove l’ha dato.
+
+**Da sapere**
+
+- Un professionista legge la scheda di un cliente finché c’è un appuntamento con lui in arrivo, e per alcuni mesi dopo l’ultimo; il passo di configurazione **Schede clienti: periodo di lettura** fissa quanti. Un appuntamento conta quando l’ha prenotato qualcun altro, o quando il cliente è venuto.
+- Oltre, solo l’assegnazione dell’amministratore delle schede apre la scheda. Una nota segnata come sensibile è letta solo dal suo autore, da un professionista assegnato e dall’amministratore.
+- Una correzione non sovrascrive mai: ogni versione resta. Se qualcuno ha cambiato la nota da quando l’ha aperta, Le viene detto e la riapre.
+- Ogni apertura di una scheda viene registrata. Una pagina che non può aprire dice solo che Le è chiusa.
+- Un consenso copre la versione del documento che nomina; una nuova versione si chiede di nuovo. Una revoca è una nuova decisione, e le precedenti restano.
+
 ### Elenco presenze
 
 **Destinatari:** Amministratore · Proprietario
@@ -4856,6 +4877,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - Un terminale senza Wi-Fi (per ora l'Elecrow CrowPanel Advance 10.1) raggiunge l'attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi **Collega tramite questo dispositivo** in **Terminali su questo dispositivo**; poi lo colleghi con il suo codice QR come ogni terminale, finché quel computer resta acceso.
 - **Verificato sul suo dispositivo**. Prima che un terminale senza Wi-Fi riceva un codice, il dispositivo a cui è collegato gli chiede, tramite il cavo, di dimostrare di essere il terminale di cui ha scansionato il codice QR, e verifica che il server della Sua attività risponda. Scansioni il suo codice QR su quel dispositivo: su qualsiasi altro, Dispositivi indica il dispositivo da usare e non dà alcun codice. Quando la verifica si ferma, Dispositivi dice perché: nessun terminale così è collegato tramite questo dispositivo, un'altra app usa una porta, il server non è raggiungibile, il terminale sul cavo è un altro o è configurato per un altro server, oppure nulla ha risposto in tempo. **Riprova** lo verifica di nuovo. Un codice dato e non ancora preso viene mostrato di nuovo quando scansiona di nuovo il terminale, mai un secondo; l'app attende che il terminale lo prenda, e **Attendere ancora** attende un'altra volta.
 - **Attese** in **Terminali su questo dispositivo** imposta, in secondi, quanto questo dispositivo attende la risposta del terminale alla sua verifica, quella del server e la presa del codice da parte del terminale (10, 10 e 120 per impostazione predefinita, ciascuna da 3 a 900). Sono salvate solo su questo dispositivo.
+- **Ritrovato da solo.** Un terminale collegato tramite questo dispositivo viene ricollegato da solo quando ritorna: dopo che il suo cavo è stato staccato e ricollegato, dopo la sospensione del computer, su un'altra porta o quando DesKilo si riavvia. Nel frattempo **Terminali su questo dispositivo** indica che lo si cerca, con i tentativi fatti; quando la ricerca finisce, indica che il terminale non è stato ritrovato, e **Dimentica** smette di cercarlo. Anche **Interrompi** su un terminale pone fine a questo. Un terminale che Lei ha appena installato da questo dispositivo viene collegato all'avvio, senza premere di nuovo **Collega tramite questo dispositivo**. Ogni porta indica che cosa è (la porta di installazione del terminale, il suo USB proprio o una porta di tipo sconosciuto) e perché non si può usare: un'altra app la occupa, il computer la rifiuta, oppure il driver del chip USB del terminale non è installato. Nella stessa finestra **Attese**, **Ritrovare un terminale** imposta il primo tentativo (dopo 2 secondi), la pausa più lunga tra due tentativi (60 secondi), quando smettere di cercare (dopo 60 minuti) e quanto una porta attende che un terminale si presenti (12 secondi). Sono conservati solo su questo dispositivo.
 - Un terminale con schermo tattile impostato per seguire l'app (il suo uso **auto**) mostra anch'esso un codice QR che cambia, e si collega da solo come un terminale senza schermo tattile: tocchi **Collega**, niente da digitare.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
 - Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
@@ -4891,6 +4913,13 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 - Un pacchetto costruito per un altro modello di terminale o un altro chip viene rifiutato prima di scrivere qualsiasi cosa. Così anche un'immagine che non è ciò che il pacchetto dichiara.
 - Il terminale rilegge ogni immagine dopo averla scritta. Se una non si rilegge uguale, il terminale non viene riavviato: riprovi.
 - Ciò che il terminale conteneva viene sostituito, comprese le sue reti Wi-Fi. Poi lo colleghi con il suo codice QR, come sopra.
+- Su Windows, il chip USB del terminale ha prima bisogno del suo driver (la maggior parte dei terminali ha un CH340 o un CP2102). Un terminale collegato senza driver, una porta usata da un'altra app e una porta che il computer rifiuta vengono detti ciascuno a parole.
+- Prima di scrivere qualsiasi cosa, l'app legge tutta la memoria del terminale in un backup su questo dispositivo. Il backup contiene l'accesso del terminale e le sue impostazioni Wi-Fi: è cifrato, solo questo dispositivo può leggerlo, e viene eliminato appena l'installazione è conclusa, quando il terminale viene dimenticato, o dopo i giorni impostati in **Attese** › **Fine di un'installazione**.
+- L'app legge il chip del terminale, la sua revisione e il suo indirizzo, e li mostra. Più modelli di terminale condividono un chip: allora l'app chiede **Quale terminale è questo?** prima di scrivere qualsiasi cosa.
+- Un'installazione interrotta (cavo staccato, computer in stop) propone **Riprendi** sulla stessa porta: riparte dall'ultimo passo riletto. **Ricomincia** la abbandona ed elimina il suo backup.
+- Un terminale sul suo collegamento USB (il CrowPanel P4) è pronto quando si presenta dopo il riavvio, dice a che punto è e mostra la sua prima schermata nel suo uso. Ognuno di questi passi ha la sua attesa in **Attese** › **Fine di un'installazione**, e il passo atteso viene nominato. Un terminale in Wi-Fi è pronto al riavvio.
+- **Aggiorna** scrive un pacchetto più recente dello stesso terminale e mantiene le sue impostazioni, la sua identità e le sue vendite non chiuse. **Ripara** riscrive la stessa versione e li mantiene anch'esso. Nessuno dei due chiede le reti.
+- **Configura**, accanto a un terminale che si è presentato, sceglie il suo uso, il suo posto o ciò che mostra, come sulla sua scheda, senza scriverlo; poi l'app attende che il terminale mostri il suo nuovo uso.
 
 ### Organizzazione
 

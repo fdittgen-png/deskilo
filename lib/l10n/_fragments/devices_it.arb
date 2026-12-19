@@ -115,5 +115,21 @@
   "devicesWaitClaim": "La presa del codice da parte del terminale",
   "devicesWaitsSaved": "Le attese sono salvate su questo dispositivo.",
   "devicePairingClaimTimedOut": "Il terminale non ha ancora preso il suo codice. Il codice resta valido fino alle {time}: attenda ancora, oppure lo ritiri.",
-  "devicesWaitsInvalid": "Un numero intero di secondi, da {min} a {max}."
+  "devicesWaitsInvalid": "Un numero intero di secondi, da {min} a {max}.",
+  "devicesUsbRoleFlash": "Porta di installazione: il chip USB-seriale del terminale",
+  "devicesUsbRoleNative": "L'USB proprio del terminale: qui passa il suo collegamento",
+  "devicesUsbRoleUnknown": "Una porta di tipo sconosciuto",
+  "devicesUsbDriverMissing": "È collegato un {model}, ma il driver del suo chip USB non è installato: non ha ancora una porta. Installi il driver, poi ricolleghi il terminale.",
+  "devicesUsbSearching": "Ricerca qui di un terminale che questo dispositivo collega.",
+  "devicesUsbSought": "Il terminale {id} non è più collegato a questo dispositivo. Lo si cerca di nuovo: {tries, plural, =0{ancora nessun tentativo} one{1 tentativo finora} other{{tries} tentativi finora}}.",
+  "devicesUsbSoughtGaveUp": "Il terminale {id} non è stato ritrovato. Lo colleghi e lo connetta tramite questo dispositivo.",
+  "devicesUsbForget": "Dimentica",
+  "devicesSearchTitle": "Ritrovare un terminale",
+  "devicesSearchHint": "Quando un terminale collegato da questo dispositivo scompare (cavo staccato, computer in sospensione, altra porta, app riavviata), questo dispositivo lo cerca di nuovo da solo. Questi limiti sono conservati solo su questo dispositivo.",
+  "devicesSearchFirst": "Primo tentativo dopo (secondi)",
+  "devicesSearchLongest": "Pausa più lunga tra due tentativi (secondi)",
+  "devicesSearchGiveUp": "Smettere di cercare dopo (minuti)",
+  "devicesSearchHello": "Attesa che un terminale si presenti su una porta (secondi)",
+  "devicesSearchInvalid": "Un numero intero, da {min} a {max}.",
+  "devicesSearchShorterThanFirst": "Non più breve del primo tentativo."
 }

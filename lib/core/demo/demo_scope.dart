@@ -116,7 +116,9 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../backend/backend_settings.dart';
 import '../badge/app_badge.dart';
 import '../cache/cache_store.dart';
+import '../devices/board_ready_waits.dart';
 import '../devices/pairing_waits.dart';
+import '../devices/usb_recovery_waits.dart';
 import '../files/file_saver.dart';
 import '../links/link_launcher.dart';
 import '../locale/locale_controller.dart';
@@ -467,4 +469,6 @@ List<Override> _shellPrefOverrides(DemoDevicePrefs prefs) => [
   mainActivityFirstStoreProvider.overrideWithValue(prefs.mainActivityFirst),
   scanPrefsStoreProvider.overrideWithValue(prefs.scanPrefs),
   pairingWaitsStoreProvider.overrideWithValue(prefs.pairingWaits),
+  recoveryWaitsStoreProvider.overrideWithValue(prefs.recoveryWaits),
+  readyWaitsStoreProvider.overrideWithValue(prefs.readyWaits),
 ];

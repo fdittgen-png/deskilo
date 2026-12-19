@@ -41,6 +41,10 @@
   "boardInstallBoardRefused": "Le terminal a refusé une étape de l'installation. Débranchez-le, rebranchez-le et réessayez.",
   "boardInstallVerifyFailed": "Ce qui a été écrit ne s'est pas relu à l'identique : le terminal n'a pas été redémarré dessus. Réessayez.",
   "boardInstallFailed": "L'installation s'est arrêtée. Vérifiez le câble, fermez toute autre application qui utilise ce port et réessayez.",
+  "boardInstallPortInUse": "Une autre application utilise ce port. Fermez-la (un moniteur série, un autre installateur) et réessayez.",
+  "boardInstallPortDenied": "Cet ordinateur refuse ce port : il est désactivé dans le gestionnaire de périphériques ou bloqué par une stratégie de l'ordinateur.",
+  "boardInstallDriverMissing": "Le terminal est branché, mais le pilote de sa puce USB n'est pas installé. Installez le pilote, rebranchez le terminal et réessayez.",
+  "boardInstallPortGone": "Le port a disparu : le câble a été débranché ou le terminal a redémarré sur un autre port. Rebranchez-le et choisissez son port.",
   "boardInstallRefusedDuplicateName": "Deux des fichiers choisis s'appellent {file}. Rien n'a été écrit : choisissez chaque fichier du paquet une seule fois.",
   "@boardInstallRefusedDuplicateName": {
     "description": "A board package was refused: two picked files share one name (the name)",

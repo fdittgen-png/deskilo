@@ -876,6 +876,28 @@ When the business gives appointments (a massage, a private class), you book one 
 - For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
+<!-- anchor: user.members.client-records -->
+### Keep a customer's client record
+
+**Audience:** Member · Administrator · Owner
+
+A customer's client record keeps notes about them for one purpose, and the consents they gave. It is on the member's record, tab **Client record**, and on a billing customer's record, under **Client records**.
+
+**Steps**
+
+1. Open the customer, then **Client record**.
+2. Tap **New record**, say what it is for, and tap **Save**.
+3. Open the record and tap **Add a note**; tap a note to correct it.
+4. Tap **Record a consent**: the purpose, the version of the document, the decision and, when you record it for the customer, where they gave it.
+
+**Good to know**
+
+- A practitioner reads a customer's record while an appointment with them is to come, and for some months after the last one; the setup step **Client records: reading window** sets how many. An appointment counts when someone else booked it, or when the customer attended it.
+- Outside that time, only the record administrator's assignment opens the record. A note marked sensitive is read only by its author, an assigned practitioner and the administrator.
+- A correction never overwrites: each version stays. If someone changed the note since you opened it, you are told and open it again.
+- Every opening of a record is recorded. A page you may not open only says that it is closed to you.
+- A consent covers the version of the document it names; a new version is asked again. A withdrawal is a new decision, and the earlier ones stay.
+
 <!-- anchor: user.sessions.roster -->
 ### Roster
 
@@ -967,6 +989,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, there, press **Connect through this device** under **Boards on this device**; then connect it with its QR code as any board, while that computer stays on.
 - **Checked on its own device**. Before a board without Wi-Fi gets a code, the device it is plugged into asks it, over the cable, to prove it is the board whose QR code you scanned, and checks that your business's server answers. Scan its QR code on that device: on any other, Devices names the device to use and gives no code. When the check stops, Devices says why: no such board is connected through this device, a port is held by another app, the server cannot be reached, the board on the cable is another board or is set up for another server, or nothing answered in time. **Try again** checks it again. A code given and not yet taken is shown again when you scan the board again, never a second one; the app waits for the board to take it, and **Wait again** waits once more.
 - **Waits** under **Boards on this device** sets, in seconds, how long this device waits for the board's answer to its check, for the server's answer, and for the board to take its code (10, 10 and 120 by default, each from 3 to 900). They are kept on this device only.
+- **Found again by itself.** A board connected through this device is connected again by itself when it comes back: after its cable was pulled and plugged in again, after the computer slept, on another port, or when DesKilo starts again. Meanwhile **Boards on this device** says it is looked for, with the tries so far; once the search ends it says the board was not found, and **Forget** stops looking for it. **Stop** on a board ends this too. A board just installed from this device is connected as it starts, without pressing **Connect through this device** again. Each port says what it is (the board's installation port, its own USB, or a port of unknown kind) and why it cannot be used: another app holds it, the computer refuses it, or the driver of the board's USB chip is not installed. In the same **Waits** sheet, **Finding a board again** sets the first try (after 2 seconds), the longest pause between tries (60 seconds), when to stop looking (after 60 minutes) and how long a port waits for a board to name itself (12 seconds). They are kept on this device only.
 - A board with a touchscreen set up to follow the app (its use **auto**) also shows a QR code that changes, and connects itself as a board without a touchscreen does: tap **Connect**, nothing to type.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
@@ -995,7 +1018,7 @@ A new board, or one to start again, is installed from the computer it is plugged
 3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
 4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.
 5. Type up to three Wi-Fi networks and their passwords, in the order the board tries them.
-6. Tap **Install**. The app shows each step: the board in its download mode, the package checked, the writing, the restart.
+6. Tap **Install**. The app shows each step: the board in its download mode, the chip read, the package checked, the backup, the writing and reading back, the restart and, on a USB link, the board coming up.
 
 **Good to know**
 
@@ -1003,6 +1026,13 @@ A new board, or one to start again, is installed from the computer it is plugged
 - A package built for another board model or chip is refused before anything is written. So is an image that is not what the package says.
 - Each image is read back by the board after it is written. When one does not read back, the board is not restarted on it: try again.
 - What the board held is replaced, its Wi-Fi networks included. Then connect it with its QR code, as above.
+- On Windows, the board's USB chip needs its driver installed first (most boards carry a CH340 or a CP2102). A board plugged in without it, a port another app holds and a port the computer refuses are each said in words.
+- Before anything is written, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is encrypted, only this device can read it, and it is deleted once the install is done, when the board is forgotten, or after the days set under **Waits** › **Finishing an install**.
+- The app reads the board's chip, its revision and its address, and shows them. Several board models share one chip: then the app asks **Which board is this?** before anything is written.
+- An install that stopped (the cable pulled, the computer asleep) offers **Resume** on the same port: it goes on from its last step read back. **Start again** gives it up and deletes its backup.
+- A board on its USB link (the CrowPanel P4) is done once it says hello after the restart, says where it stands and shows its first screen on its use. Each of these has its own wait under **Waits** › **Finishing an install**, and the step it waits for is named. A board on Wi-Fi is done at its restart.
+- **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
+- **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

@@ -4769,6 +4769,27 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - Para el negocio: en la página **Servicios**, **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
 - En **Yo**, una cita aparece como tal, junto a sus clases y sus plazas. Un asistente que haya conectado puede pedir una cita por usted, con las mismas reglas.
 
+### Llevar el expediente de un cliente
+
+**Público:** Miembro · Administrador/a · Propietario
+
+El expediente de un cliente guarda notas sobre él para una finalidad, y los consentimientos que dio. Está en la ficha del miembro, pestaña **Expediente**, y en la ficha de un cliente de facturación, en **Expedientes de clientes**.
+
+**Pasos**
+
+1. Abra el cliente y luego **Expediente**.
+2. Toque **Nuevo expediente**, diga para qué es y toque **Guardar**.
+3. Abra el expediente y toque **Añadir una nota**; toque una nota para corregirla.
+4. Toque **Registrar un consentimiento**: la finalidad, la versión del documento, la decisión y, si lo registra por el cliente, dónde lo dio.
+
+**Conviene saber**
+
+- Un profesional lee el expediente de un cliente mientras haya una cita con él por venir, y algunos meses después de la última; el paso de configuración **Expedientes: plazo de lectura** fija cuántos. Una cita cuenta cuando otra persona la reservó, o cuando el cliente acudió.
+- Fuera de ese plazo, solo la asignación del administrador de expedientes abre el expediente. Una nota marcada como sensible solo la leen su autor, un profesional asignado y el administrador.
+- Una corrección nunca sobrescribe: cada versión queda. Si alguien cambió la nota desde que la abrió, se le avisa y la vuelve a abrir.
+- Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
+- Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
+
 ### Lista de asistencia
 
 **Público:** Administrador/a · Propietario
@@ -4856,6 +4877,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Un terminal sin Wi-Fi (por ahora el Elecrow CrowPanel Advance 10.1) llega a la empresa a través del dispositivo al que está enchufado. Conéctelo a un ordenador, teléfono o tableta con DesKilo abierto y, en ese dispositivo, toque **Conectar a través de este dispositivo** en **Terminales en este dispositivo**; después conéctelo con su código QR como cualquier terminal, mientras ese ordenador siga encendido.
 - **Comprobado en su propio dispositivo**. Antes de que un terminal sin Wi-Fi reciba un código, el dispositivo al que está conectado le pide, por el cable, que demuestre que es el terminal cuyo código QR escaneó, y comprueba que el servidor de su negocio responde. Escanee su código QR en ese dispositivo: en cualquier otro, Dispositivos indica el dispositivo que debe usar y no da ningún código. Cuando la comprobación se detiene, Dispositivos dice por qué: ningún terminal así está conectado a través de este dispositivo, otra aplicación usa un puerto, no se puede contactar con el servidor, el terminal del cable es otro o está configurado para otro servidor, o nada respondió a tiempo. **Reintentar** lo comprueba otra vez. Un código dado y aún no tomado se muestra de nuevo al volver a escanear el terminal, nunca uno segundo; la aplicación espera a que el terminal lo tome, y **Esperar de nuevo** espera otra vez.
 - **Esperas** en **Terminales en este dispositivo** fija, en segundos, cuánto espera este dispositivo la respuesta del terminal a su comprobación, la del servidor y la toma del código por el terminal (10, 10 y 120 por defecto, cada una de 3 a 900). Se guardan solo en este dispositivo.
+- **Encontrado de nuevo por sí mismo.** Un terminal conectado a través de este dispositivo se vuelve a conectar por sí mismo cuando regresa: después de desconectar y volver a conectar su cable, después del reposo del ordenador, en otro puerto o cuando DesKilo se inicia de nuevo. Mientras tanto, **Terminales en este dispositivo** indica que se está buscando, con los intentos hechos; cuando la búsqueda termina, indica que el terminal no se ha encontrado, y **Olvidar** deja de buscarlo. **Detener** en un terminal también lo termina. Un terminal que acaba de instalar desde este dispositivo se conecta al arrancar, sin volver a pulsar **Conectar a través de este dispositivo**. Cada puerto indica qué es (el puerto de instalación del terminal, su USB propio o un puerto de tipo desconocido) y por qué no se puede usar: otra aplicación lo ocupa, el ordenador lo rechaza o el controlador del chip USB del terminal no está instalado. En la misma ventana **Esperas**, **Volver a encontrar un terminal** fija el primer intento (tras 2 segundos), la pausa más larga entre intentos (60 segundos), cuándo dejar de buscar (tras 60 minutos) y cuánto espera un puerto a que un terminal se identifique (12 segundos). Se guardan solo en este dispositivo.
 - Un terminal con pantalla táctil configurado para seguir a la aplicación (su uso **auto**) también muestra un código QR que cambia, y se conecta solo como un terminal sin pantalla táctil: toque **Conectar**, no hay nada que escribir.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
@@ -4891,6 +4913,13 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - Un paquete hecho para otro modelo de terminal u otro chip se rechaza antes de escribir nada. También una imagen que no es lo que dice el paquete.
 - El terminal vuelve a leer cada imagen después de escribirla. Si una no se lee igual, el terminal no se reinicia con ella: inténtelo de nuevo.
 - Lo que contenía el terminal se sustituye, también sus redes Wi-Fi. Después, conéctelo con su código QR, como arriba.
+- En Windows, el chip USB del terminal necesita antes su controlador (la mayoría de los terminales llevan un CH340 o un CP2102). Un terminal conectado sin controlador, un puerto que usa otra aplicación y un puerto que el ordenador rechaza se dicen cada uno con palabras.
+- Antes de escribir nada, la aplicación lee toda la memoria del terminal en una copia de seguridad en este dispositivo. La copia contiene el inicio de sesión del terminal y su configuración Wi-Fi: está cifrada, solo este dispositivo puede leerla y se elimina en cuanto termina la instalación, cuando se olvida el terminal o tras los días fijados en **Esperas** › **Fin de una instalación**.
+- La aplicación lee el chip del terminal, su revisión y su dirección, y los muestra. Varios modelos de terminal comparten un chip: entonces la aplicación pregunta **¿Qué terminal es este?** antes de escribir nada.
+- Una instalación interrumpida (cable desconectado, ordenador en reposo) ofrece **Reanudar** en el mismo puerto: continúa desde su último paso verificado. **Empezar de nuevo** la abandona y elimina su copia de seguridad.
+- Un terminal en su enlace USB (el CrowPanel P4) está listo cuando saluda tras el reinicio, dice en qué estado está y muestra su primera pantalla en su uso. Cada uno de estos pasos tiene su propia espera en **Esperas** › **Fin de una instalación**, y se nombra el paso que se espera. Un terminal en Wi-Fi está listo al reiniciarse.
+- **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
+- **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
 
 ### Organización
 

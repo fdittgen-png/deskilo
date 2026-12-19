@@ -41,6 +41,10 @@
   "boardInstallBoardRefused": "El terminal ha rechazado un paso de la instalación. Desconéctelo, vuelva a conectarlo e inténtelo de nuevo.",
   "boardInstallVerifyFailed": "Lo escrito no se ha leído igual, así que el terminal no se ha reiniciado con ello. Inténtelo de nuevo.",
   "boardInstallFailed": "La instalación se ha detenido. Compruebe el cable, cierre cualquier otra aplicación que use este puerto e inténtelo de nuevo.",
+  "boardInstallPortInUse": "Otra aplicación está usando este puerto. Ciérrela (un monitor serie, otro instalador) e inténtelo de nuevo.",
+  "boardInstallPortDenied": "Este ordenador rechaza el puerto: está desactivado en el administrador de dispositivos o bloqueado por una directiva del ordenador.",
+  "boardInstallDriverMissing": "El terminal está conectado, pero el controlador de su chip USB no está instalado. Instale el controlador, vuelva a conectar el terminal e inténtelo de nuevo.",
+  "boardInstallPortGone": "El puerto ha desaparecido: se desconectó el cable o el terminal se reinició en otro puerto. Vuelva a conectarlo y elija su puerto.",
   "boardInstallRefusedDuplicateName": "Dos de los archivos elegidos se llaman {file}. No se ha escrito nada: elija cada archivo del paquete una sola vez.",
   "@boardInstallRefusedDuplicateName": {
     "description": "A board package was refused: two picked files share one name (the name)",

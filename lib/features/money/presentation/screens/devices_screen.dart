@@ -147,7 +147,7 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
                         paneStore: panes,
                         // #4906 -- the boards on this computer's cables, where it can host one, above the business's boards
                         list: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          const UsbBoardsPanel(),
+                          UsbBoardsPanel(workspaceId: owner ? workspaceId : null),
                           Expanded(child: AsyncReadBody<List<TillBoard>>(
                             value: read,
                             onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId!)),

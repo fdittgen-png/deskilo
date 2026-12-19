@@ -199,7 +199,8 @@ void main() {
         ..rows['inst-c'] = [_row('c1', ws: 'Nice')];
       await pumpHistory(tester, home, reader);
 
-      expect(_key('account-activity-home-1'), findsOneWidget);
+      // the home's own row: a records table row at this desk width
+      expect(_key('records-row-ws-Office A-home-1'), findsOneWidget);
       expect(_key('host-activity-ws-Lyon-b0'), findsOneWidget);
       expect(_key('host-activity-ws-Nice-c1'), findsOneWidget);
       expect(_key('host-activity-ws-Lyon-b50'), findsNothing);

@@ -22,6 +22,7 @@
 #include "freertos/task.h"
 #include "lvgl.h"
 #include "net.h"
+#include "usb_link_hello.h"
 #include "usb_link_net.h"
 #include "ui.h"
 #include "readable_code.h"
@@ -143,7 +144,15 @@ static void set_link_fn(void *a) {
                     : S.link == LINK_ASKING ? T(S_ST_ASK) : T(S_ST_CHOOSE);
     snprintf(S.status, sizeof S.status, say, S.fingerprint);
 }
-static void set_link(link_t l) { int v = (int)l; s_link = l; with_lock(set_link_fn, &v); trace("link: %d", v); }
+static void set_link(link_t l) {
+    int v = (int)l;
+    s_link = l;
+    with_lock(set_link_fn, &v);
+    trace("link: %d", v);
+#if CONFIG_DESKILO_NET_USB_LINK
+    usb_link_state(ulh_link_name(l));   // the app reads where the board stands in its hello
+#endif
+}
 
 // #4734 -- a board without a keypad: the one-time value its QR shows, drawn each time it shows its QR and every few
 // minutes while it does, and empty while the QR is not on screen (new_offer_nonce, end_offer_nonce): a code is claimed
@@ -274,6 +283,9 @@ static void use_chosen_in_app(void) {
                 S.version++;
                 xSemaphoreGive(s_lock);
                 trace("the app chose: %s", show);
+#if CONFIG_DESKILO_NET_USB_LINK
+                usb_link_ready(show, g_cfg.rev);   // its screen follows at the next refresh: its use is said ready
+#endif
                 return;
             }
             set_status(T(S_ST_CHOOSE_USE));
@@ -907,8 +919,17 @@ void app_main(void) {
     ota_local_checks(records, true, s_indev.read_cb != NULL);
     ESP_LOGI(TAG, "up (%s, %s): free heap %lu", g_cfg.role[0] ? g_cfg.role : "no settings", esp_app_get_description()->version,
              (unsigned long)esp_get_free_heap_size());
+#if CONFIG_DESKILO_NET_USB_LINK
+    bool said_ready = false;
+#endif
     for (;;) {
         lv_timer_handler();
+#if CONFIG_DESKILO_NET_USB_LINK
+        // the first screen of its use is on the panel now: the board's hello says it is ready, with its use and the
+        // revision of its settings, so the app that installed it knows the install worked (a board not set up is not)
+        if (!said_ready && cfg_complete()) usb_link_ready(g_cfg.role, g_cfg.rev);
+        said_ready = true;
+#endif
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
