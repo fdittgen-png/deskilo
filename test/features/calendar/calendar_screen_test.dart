@@ -183,7 +183,7 @@ void main() {
     ];
     final repo = await pumpCalendar(tester, seed: seed);
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byKey(const ValueKey('calendar-reservation-actions')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel this and following'));
     await tester.pumpAndSettle();
