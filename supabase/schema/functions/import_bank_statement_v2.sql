@@ -116,13 +116,15 @@ begin
     insert into public.bank_statement_lines
       (workspace_id, statement_id, bank_account_id, account, position, booking_date, value_date, amount_cents,
        currency, transaction_id, counterparty_name, counterparty_iban, reference,
-       end_to_end_id, remittance, line_hash, movement_hash, state, resembles_line_id)
+       end_to_end_id, remittance, line_hash, movement_hash, state, resembles_line_id, kind)
     values
       (p_workspace_id, v_id, p_bank_account_id, v_account, v_pos, v_booking, v_value, v_amount, v_currency, v_tx,
        coalesce(v_line ->> 'counterparty_name', ''), coalesce(v_line ->> 'counterparty_iban', ''),
        coalesce(v_line ->> 'reference', ''), coalesce(v_line ->> 'end_to_end_id', ''),
        coalesce(v_line ->> 'remittance', ''), v_hash, v_movement,
-       case when v_like is null then 'open' else 'review' end, v_like);
+       case when v_like is null then 'open' else 'review' end, v_like,
+       -- #5205: the kind the bank's label named, by its name; another shape is stored as none.
+       case when v_line ->> 'kind' ~ '^[a-z][A-Za-z]{0,39}$' then v_line ->> 'kind' end);
     if v_like is null then v_created := v_created + 1; else v_review := v_review + 1; end if;
   end loop;
 

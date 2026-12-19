@@ -61,6 +61,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     String reference = '',
     String text = '',
     String payer = '',
+    BankLineKind? kind,
   }) => BankLine(
     position: n,
     bookingDate: day,
@@ -71,6 +72,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     counterpartyName: payer,
     reference: reference,
     remittance: text,
+    kind: kind,
   );
   // A QR reference keeps only the number's digits, so two numbers that
   // differ by their letters share one; the demo pays an invoice whose
@@ -101,9 +103,9 @@ FakeBankStatementRepository seedDemoBankStatements(
     if (bills?.openBills(currency).firstOrNull case final b?)
       line(5, -b.remainingCents, text: b.reference.isEmpty ? 'Transfer' : 'Invoice ${b.reference}', payer: b.supplier),
     // #5136 L6 -- the card provider's payout of the week, which the provider reported (below).
-    line(6, _demoPayoutCents, text: 'STRIPE PAYOUT po_DEMO_1', payer: 'Stripe Payments Europe'),
-    // #5136 L8 -- the bank's monthly fee: set aside, nothing recorded.
-    line(7, -_demoBankFeeCents, text: 'Monthly account fee', payer: 'Postfinance'),
+    line(6, _demoPayoutCents, text: 'STRIPE PAYOUT po_DEMO_1', payer: 'Stripe Payments Europe', kind: BankLineKind.transfer),
+    // #5136 L8 -- the bank's monthly fee: set aside, nothing recorded. #5205 -- the bank's label names it a fee.
+    line(7, -_demoBankFeeCents, text: 'Monthly account fee', payer: 'Postfinance', kind: BankLineKind.fee),
     // BK1 (#5213) -- one transfer for three invoices, which the customer already declared (below).
     line(8, _demoDeclaredCents, text: 'Invoices March to May', payer: 'Atelier Nord'),
     // #5201 -- the internet of the month, debited with no bill behind it: the bill is recorded from the line.

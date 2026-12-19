@@ -18,19 +18,6 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
 import '../bank_labels.dart';
 
-/// The words of a movement's kind.
-String _kindLabel(AppLocalizations l10n, BankLineKind kind) =>
-    switch (kind) {
-      BankLineKind.transfer => l10n.bankLineKindTransfer,
-      BankLineKind.instantTransfer => l10n.bankLineKindInstantTransfer,
-      BankLineKind.directDebit => l10n.bankLineKindDirectDebit,
-  BankLineKind.returnedDirectDebit => l10n.bankLineKindReturnedDirectDebit,
-      BankLineKind.card => l10n.bankLineKindCard,
-      BankLineKind.cheque => l10n.bankLineKindCheque,
-      BankLineKind.cashWithdrawal => l10n.bankLineKindCashWithdrawal,
-      BankLineKind.fee => l10n.bankLineKindFee,
-    };
-
 /// The preview of [preview] as a form sheet: [onImport] imports into the chosen target and answers null when done or
 /// the sentence of its refusal; [accounts] are the business's active accounts a file without a known one may go to.
 AppFormSheet bankImportPreviewSheet(
@@ -164,7 +151,7 @@ class _PreviewLine extends StatelessWidget {
       subtitle: Text(
         [
           day.format(l.bookingDate),
-          if (l.kind case final k?) _kindLabel(l10n, k),
+          if (l.kind case final k?) bankLineKindLabel(l10n, k),
           if (line.alreadyImported)
             l10n.bankPreviewAlreadyImported
           else if (l.amountCents > 0)

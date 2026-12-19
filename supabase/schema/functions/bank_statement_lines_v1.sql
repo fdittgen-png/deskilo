@@ -35,6 +35,7 @@ begin
       'transaction_id', l.transaction_id, 'counterparty_name', l.counterparty_name,
       'counterparty_iban', l.counterparty_iban, 'reference', l.reference,
       'end_to_end_id', l.end_to_end_id, 'remittance', l.remittance,
+      'kind', l.kind,
       'status', public.bank_line_status(l),
       'resembles_line_id', l.resembles_line_id,
       'invoice_id', l.invoice_id,
