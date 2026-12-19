@@ -22,6 +22,7 @@ import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
+import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -117,11 +118,18 @@ Future<int> _stillExpected(
           .read(roomRentalRepositoryProvider)
           .fetchOverview(id))
       .rentals;
+  // #5203 -- and the contracts the business pays itself, as the scheduled expenses page lists them
+  final contracts = [
+    for (final s in await container.read(expenseRepositoryProvider).fetchExpenseSchedules(id))
+      if (s.workspaceId == id && s.isBusinessContract && s.status == ScheduleStatus.active) s,
+  ];
   final listed = {
     for (final l in leases)
       l.id: (await commitments.fetchCommitments(id, l.id)).occurrences,
     for (final r in rentals)
       r.id: (await commitments.fetchCommitments(id, r.id)).occurrences,
+    for (final c in contracts)
+      c.id: (await commitments.fetchCommitments(id, c.id)).occurrences,
   };
   var expected = 0;
   for (var m = 0; m < months; m++) {
@@ -158,6 +166,10 @@ Future<int> _stillExpected(
         continue;
       }
       expected += left(listed[r.id]!, r.costCents);
+    }
+    for (final c in contracts) {
+      expect((c.unit, c.every), (ScheduleUnit.month, 1), reason: 'the Demo contracts are monthly');
+      if (covers(c.startsOn, c.endsOn)) expected += left(listed[c.id]!, c.amountCents);
     }
   }
   return expected;
@@ -457,8 +469,8 @@ void main() {
         ('the three months before', 3, 3),
       ]) {
         test(
-          'leases still expected in $name over $window: the lease and '
-          'rooms pages',
+          'leases still expected in $name over $window: the lease, '
+          'rooms and scheduled expenses pages',
           () async {
             final (container, _) = await _open(fixture, id);
             final now = fixture.seededAt;
