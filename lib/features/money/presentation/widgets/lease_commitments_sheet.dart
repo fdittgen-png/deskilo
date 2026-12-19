@@ -18,6 +18,7 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/expense_schedule.dart';
 import '../../domain/lease_commitment.dart';
 import '../../providers/premises_lease_providers.dart';
 import 'lease_match_dialog.dart';
@@ -30,7 +31,6 @@ Future<void> showLeaseCommitmentsSheet(
   required String currencyCode,
   required bool canMatch,
   String? lessorSupplierId,
-  String? intro,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
@@ -40,7 +40,25 @@ Future<void> showLeaseCommitmentsSheet(
     currencyCode: currencyCode,
     canMatch: canMatch,
     lessorSupplierId: lessorSupplierId,
-    intro: intro,
+  ),
+);
+
+/// #5203 -- what a contract the business pays itself expects at each due date, and its supplier's bills.
+Future<void> showBusinessContractCommitmentsSheet(
+  BuildContext context,
+  ExpenseSchedule contract, {
+  required String currencyCode,
+  required bool canMatch,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
+  builder: (context) => LeaseCommitmentsView(
+    workspaceId: contract.workspaceId,
+    leaseId: contract.id,
+    currencyCode: currencyCode,
+    canMatch: canMatch,
+    lessorSupplierId: contract.supplierId,
+    intro: context.l10n.businessContractCommitmentsIntro,
   ),
 );
 

@@ -250,23 +250,16 @@ void main() {
         'amount_cents': 3500,
         'starts_on': '2026-01-01',
         'unit': 'month',
-        'origin': 'workspace_contract',
       };
       expect(
-        ExpenseSchedule.fromDb({...row, 'contract_id': 's1'})
-            .isBusinessContract,
+        ExpenseSchedule.fromDb(row, contractId: 's1').isBusinessContract,
         isTrue,
       );
       expect(
-        ExpenseSchedule.fromDb({...row, 'contract_id': 'lease-1'})
-            .isBusinessContract,
+        ExpenseSchedule.fromDb(row, contractId: 'lease-1').isBusinessContract,
         isFalse,
       );
-      expect(
-        ExpenseSchedule.fromDb({...row, 'origin': 'member_outlay'})
-            .isBusinessContract,
-        isFalse,
-      );
+      expect(ExpenseSchedule.fromDb(row).isBusinessContract, isFalse);
     });
   });
 }

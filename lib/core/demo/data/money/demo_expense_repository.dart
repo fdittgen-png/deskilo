@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_repository.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -148,7 +147,6 @@ class DemoExpenses implements ExpenseRepository {
         status: ScheduleStatus.active,
         nextDue: draft.startsOn,
         supplierId: draft.supplierId,
-        contractOfTheSpace: true,
         contractId: id,
       ),
     );

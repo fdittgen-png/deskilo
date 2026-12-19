@@ -3,6 +3,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'business_contract.dart';
 import 'expense_schedule.dart';
 
+export 'business_contract.dart' show BusinessContractDraft, businessContractProblem;
+
 /// #2591 C4 — the narrow adapter the expense and schedule commands use
 /// until the purchase repository (#2573) takes their source bridge:
 /// submit an expense, share one, and run recurring expenses.

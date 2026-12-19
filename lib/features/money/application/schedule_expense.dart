@@ -155,9 +155,9 @@ class ExpenseSchedules {
     if (problem != null) return problem;
     try {
       await _money.saveBusinessContract(workspaceId, draft, requestId: requestId);
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       if (serverErrorCode(e) == DkCode.dkx13) return BusinessContractOutcome.refused;
-      rethrow; // the guarded caller traces every other failure
+      Error.throwWithStackTrace(e, st); // the guarded caller traces every other failure
     }
     return BusinessContractOutcome.saved;
   }

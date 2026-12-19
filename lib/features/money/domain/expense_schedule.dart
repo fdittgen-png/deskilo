@@ -63,7 +63,6 @@ class ExpenseSchedule implements SystemStamped {
     this.supplierId,
     this.system = SystemColumns.none,
     this.textFacts,
-    this.contractOfTheSpace = false,
     this.contractId,
   });
 
@@ -98,17 +97,15 @@ class ExpenseSchedule implements SystemStamped {
   /// the reader's language, [title] otherwise.
   final Map<String, Object?>? textFacts;
 
-  /// The space's schedule of a contract (origin `workspace_contract`, 0474): a lease's term, a rented room's cost, or
-  /// (#5203) a cost the business pays itself. Its occurrences are expected obligations, never a member's outlay.
-  final bool contractOfTheSpace;
-
-  /// The contract the schedule belongs to: the lease, the rented room, or the schedule itself.
+  /// The contract a schedule of the space belongs to (origin `workspace_contract`, 0474): the lease, the rented
+  /// room, or (#5203) the schedule itself; null for a member's outlay.
   final String? contractId;
 
   /// #5203 -- a cost the business pays itself: a contract of the space that is its own contract.
-  bool get isBusinessContract => contractOfTheSpace && contractId == id;
+  bool get isBusinessContract => contractId == id;
 
-  factory ExpenseSchedule.fromDb(Map<String, dynamic> row) => ExpenseSchedule(
+  /// [contractId] is read by the data layer (`contract_id`).
+  factory ExpenseSchedule.fromDb(Map<String, dynamic> row, {String? contractId}) => ExpenseSchedule(
         system: SystemColumns.fromRow(row),
         id: row['id'] as String,
         workspaceId: row['workspace_id'] as String,
@@ -133,8 +130,7 @@ class ExpenseSchedule implements SystemStamped {
           final Map<String, Object?> facts => facts,
           _ => null,
         },
-        contractOfTheSpace: row['origin'] == 'workspace_contract',
-        contractId: row['contract_id'] as String?,
+        contractId: contractId,
       );
 }
 

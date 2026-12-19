@@ -141,7 +141,7 @@ class _ScheduleDraft {
       context,
       domain: 'money',
       message: 'save business contract failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.refusalBusinessContract,
       action: () async => outcome = await ref
           .read(expenseScheduleCommandProvider)
           .contract(workspaceId: workspaceId, draft: draft, requestId: requestId),

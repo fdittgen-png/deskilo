@@ -22,7 +22,6 @@
 // within its end and its count.
 import 'package:meta/meta.dart';
 
-import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/money/domain/lease_commitment.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../../../features/money/domain/room_rental.dart';
@@ -107,16 +106,7 @@ List<DemoContractSchedule> demoContractSchedules({
           first: t.effectiveFrom,
           endsOn: _earliest(t.effectiveTo, lease.effectiveEnd),
         )),
-  for (final c in commitments.businessContracts)
-    if (c.status == ScheduleStatus.active)
-      _schedule(commitments, (
-        id: c.id,
-        amountCents: c.amountCents,
-        unit: c.unit == ScheduleUnit.year ? 'year' : 'month',
-        every: c.every,
-        first: c.startsOn,
-        endsOn: c.endsOn,
-      )),
+  for (final c in commitments.businessContracts) _schedule(commitments, c),
   for (final r in rentals)
     if (r.status == RoomRentalStatus.active &&
         r.costKind == 'fixed_per_period' &&

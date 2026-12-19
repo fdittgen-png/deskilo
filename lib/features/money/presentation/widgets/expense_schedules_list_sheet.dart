@@ -216,14 +216,11 @@ class _LiveSchedule extends ConsumerWidget {
         tile,
         TextButton(
           key: ValueKey('schedule-commitments-${s.id}'),
-          onPressed: () => showLeaseCommitmentsSheet(
+          onPressed: () => showBusinessContractCommitmentsSheet(
             context,
-            workspaceId,
-            s.id,
+            s,
             currencyCode: currency.code,
             canMatch: ref.read(mayCapturePurchasesProvider),
-            lessorSupplierId: s.supplierId,
-            intro: l10n.businessContractCommitmentsIntro,
           ),
           child: Text(l10n.leaseCommitments),
         ),
