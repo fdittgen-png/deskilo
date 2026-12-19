@@ -53,7 +53,8 @@ begin
     if public.booking_place_hidden(p_subject_member_id, p_seat_id, null, null, null) then
       raise exception 'unknown seat' using errcode = 'P0001';
     end if;
-    perform public.assert_seat_not_blocked(p_seat_id, p_starts_at, p_ends_at);
+    -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+    perform public.assert_place_free(p_seat_id, null, null, p_starts_at, p_ends_at);
   end if;
 
   insert into public.reservations

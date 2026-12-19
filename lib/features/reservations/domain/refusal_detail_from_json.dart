@@ -6,8 +6,15 @@
 import 'dart:convert';
 
 /// The values a refusal's DETAIL names: a duration in minutes, a number of
-/// days, the simultaneous-bookings limit; each absent unless whole.
-typedef RefusalDetail = ({int? minutes, int? days, int? limit});
+/// days, the simultaneous-bookings limit, each absent unless whole; and
+/// whether the place taken is one the booked place belongs to (#5158: a taken
+/// place's `{"taken": "parent"}`).
+typedef RefusalDetail = ({
+  int? minutes,
+  int? days,
+  int? limit,
+  bool parentTaken,
+});
 
 /// The values of [details] (an already decoded map, or a JSON string).
 RefusalDetail refusalDetailFromJson(Object? details) {
@@ -16,6 +23,7 @@ RefusalDetail refusalDetailFromJson(Object? details) {
     minutes: wholeDetailValue(values['minutes']),
     days: wholeDetailValue(values['days']),
     limit: wholeDetailValue(values['limit']),
+    parentTaken: values['taken'] == 'parent',
   );
 }
 
