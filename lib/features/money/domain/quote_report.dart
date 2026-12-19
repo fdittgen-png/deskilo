@@ -27,6 +27,8 @@ typedef QuoteFormats = ({
   String Function(String decimal) quantity,
   String Function(String decimal) price,
   String Function(double percent) percent,
+  // #5281 -- a quantity of a composer unit (hour, day, piece, job) in the document's words and number; null for any other unit
+  String? Function(String unitCode, num count) unitQuantity,
 });
 
 /// The formats of a document written in [language] with the number
@@ -35,6 +37,7 @@ QuoteFormats quoteFormatsFor({
   required String language,
   required String formatLocale,
   required String currency,
+  String? Function(String unitCode, num count) unitQuantity = _noUnitWords,
 }) {
   final money = moneyFormat(currency, locale: formatLocale);
   final day = DateFormat.yMMMd(language);
@@ -51,8 +54,11 @@ QuoteFormats quoteFormatsFor({
     quantity: (text) => quantity.format(num.tryParse(text) ?? 0),
     price: (text) => price.format(num.tryParse(text) ?? 0),
     percent: (percent) => rate.format(percent / 100),
+    unitQuantity: unitQuantity,
   );
 }
+
+String? _noUnitWords(String unitCode, num count) => null;
 
 /// #4855 -- why [revision] charges no tax when its buyer self-assesses it (its frozen lines are reverse-charged): the
 /// mention an invoice prints, in the words of [sellerCountry] on the day it was issued; '' for any other revision.
@@ -125,13 +131,21 @@ Map<String, Object?> documentRow(
 ) => {
   'no': line.lineNo ?? '',
   'label': line.description,
-  'qty': [
-    format.quantity(line.quantity),
-    if (line.unitLabel.isNotEmpty) line.unitLabel,
-  ].join(' '),
+  'qty': _quantityText(line, format),
   'unit_price': format.price(line.unitPrice),
   'amount': amounts == null ? '' : format.money(amounts.netCents),
 };
+
+/// #5281 -- a composer unit in the document's language and number ("2,5 heures"), a unit the business named itself as named.
+String _quantityText(StandaloneLine line, QuoteFormats format) {
+  final count = line.quantityValue;
+  final words = count == null ? null : format.unitQuantity(line.unitCode, count);
+  return words ??
+      [
+        format.quantity(line.quantity),
+        if (line.unitLabel.isNotEmpty) line.unitLabel,
+      ].join(' ');
+}
 
 /// The sums per rate: what the lines freeze, grouped the way the invoice's
 /// breakdown is (the highest rate first) -- the one function the conversion

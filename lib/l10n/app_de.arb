@@ -25703,6 +25703,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

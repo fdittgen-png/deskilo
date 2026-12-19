@@ -22,6 +22,7 @@ import '../providers/billing_customer_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
 import 'quote_print.dart' show documentCustomerBlock;
+import 'quotes/quote_text.dart' show composerUnitQuantity;
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
@@ -78,6 +79,7 @@ class OrderPrint {
           language: locale.language,
           formatLocale: locale.formatLocale,
           currency: revision.totals?.currency ?? letterhead.currency,
+          unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
         issuedBy: letterhead.name,
         letterhead: {

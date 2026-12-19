@@ -59155,6 +59155,16 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "@standaloneUnitDaysCount": {
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitHour": "hour",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

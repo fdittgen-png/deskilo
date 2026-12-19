@@ -45996,6 +45996,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wir konnten nicht bestätigen, ob die Rechnung ausgestellt wurde. Prüfen Sie erneut, bevor Sie etwas anderes ausstellen.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Tage',
+      one: '$countString Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'Stunde';
 
   @override
