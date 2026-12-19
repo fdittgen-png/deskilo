@@ -9893,6 +9893,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get countryNameUS => 'Estados Unidos';
 
   @override
+  String countryUnknownRecovery(String code) {
+    return 'El país de este espacio ($code) no figura en la lista de la aplicación. No se ofrecen los datos que dependen de él: elija el país en los ajustes del espacio.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'El país de este espacio ($code) requiere una versión más reciente de la aplicación. No se ofrecen los datos que dependen de él: actualice la aplicación.';
+  }
+
+  @override
   String get courtesyHint =>
       'Se imprime delante de su nombre en los documentos. «Ninguno» imprime solo el nombre.';
 
@@ -56616,6 +56626,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign => 'El papel del diseño de cada documento';
 
   @override
   String workspacePaperFollows(String paper, String country) {

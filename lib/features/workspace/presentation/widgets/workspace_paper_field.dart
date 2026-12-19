@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
+import '../../../../core/i18n/country_recovery.dart';
 import '../../../../core/jurisdiction/installed_payment_slips.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -47,7 +48,8 @@ class WorkspacePaperField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final country = CountryCatalog.byCode(countryCode);
+    final country = CountryCatalog.lookup(countryCode);
+    if (country == null) return _unknownCountry(l10n);
     final only = _paperOnlyReason(l10n, country);
     return ValueListenableBuilder<Paper?>(
       valueListenable: paper,
@@ -68,4 +70,21 @@ class WorkspacePaperField extends StatelessWidget {
       ),
     );
   }
+
+  /// #5115 -- a country the app does not list allows no paper it could name: the stored choice stays as it is, each
+  /// document otherwise keeps its design's paper, and the helper says how to recover.
+  Widget _unknownCountry(AppLocalizations l10n) => ValueListenableBuilder<Paper?>(
+        valueListenable: paper,
+        builder: (context, chosen, _) => AppDropdownField<Paper?>(
+          key: const Key('workspaceSettingsPaper'),
+          label: l10n.workspacePaperLabel,
+          helper: countryRecoveryText(l10n, CountryCatalog.resolve(countryCode)) ?? l10n.workspacePaperHelper,
+          value: chosen,
+          items: [
+            (null, l10n.workspacePaperByDesign),
+            if (chosen != null) (chosen, _paperName(l10n, chosen)),
+          ],
+          onChanged: null,
+        ),
+      );
 }

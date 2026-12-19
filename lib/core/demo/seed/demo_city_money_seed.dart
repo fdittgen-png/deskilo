@@ -136,8 +136,9 @@ class _CityMoney {
     final country = workspace.workspaces
         .firstWhere((w) => w.id == workspaceId)
         .countryCode;
-    final paper = CountryCatalog.byCode(country).paper;
-    return paper == Paper.a4 ? '' : paper.wire;
+    // #5115 -- a demo country the catalogue does not list keeps the default
+    final paper = CountryCatalog.lookup(country)?.paper;
+    return paper == null || paper == Paper.a4 ? '' : paper.wire;
   }
 
   void _member(

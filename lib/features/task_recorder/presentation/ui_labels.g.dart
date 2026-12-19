@@ -4248,6 +4248,7 @@ Map<String, _Getter> _part7() => {
   'workspaceCodeEdit': (l) => l.workspaceCodeEdit,
   'workspaceGenericError': (l) => l.workspaceGenericError,
   'workspaceInvitePasteHint': (l) => l.workspaceInvitePasteHint,
+  'workspacePaperByDesign': (l) => l.workspacePaperByDesign,
   'workspaceWhatsappGroupLabel': (l) => l.workspaceWhatsappGroupLabel,
   'workspaceWhatsappGroupTitle': (l) => l.workspaceWhatsappGroupTitle,
   'workspaceXmlImportConfigurationSkip': (l) => l.workspaceXmlImportConfigurationSkip,
