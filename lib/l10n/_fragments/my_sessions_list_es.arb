@@ -1,0 +1,23 @@
+{
+  "mySessionsSourceFailed": "No se han podido leer las clases de {source}.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Asistida",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Perdida",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Se muestra en una versión más reciente de la aplicación",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  }
+}

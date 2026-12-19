@@ -45742,6 +45742,18 @@ abstract class AppLocalizations {
   /// **'My invoices'**
   String get myInvoicesTitle;
 
+  /// #4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
+  String myMembershipAllowance(int included, int used, int left);
+
+  /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: a {share} share'**
+  String myMembershipPlanShare(String share);
+
   /// #2553 C3 My reservations: an action on a booking failed for no reason the server named.
   ///
   /// In en, this message translates to:
@@ -46041,6 +46053,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get myReservationsView;
+
+  /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of {source} could not be read.'**
+  String mySessionsSourceFailed(String source);
+
+  /// #3634 in Me's list: the person came to this class
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get mySessionsStateAttended;
+
+  /// #3634 in Me's list: the person did not come to this class (marked absent)
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get mySessionsStateMissed;
+
+  /// #3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a newer version of the app'**
+  String get mySessionsStateUnknown;
 
   /// #2554 Overview: link to the full My spaces list
   ///

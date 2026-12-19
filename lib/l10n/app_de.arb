@@ -16270,6 +16270,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} Halbtag inklusive} other{{included} Halbtage inklusive}} in diesem Monat: {used, plural, one{{used} genutzt} other{{used} genutzt}}, {left, plural, one{{left} übrig} other{{left} übrig}}",
+  "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
   "myReservationsCancelBody": "Der Server seines Bereichs storniert sie. Der Platz ist dann für andere wieder frei.",
@@ -16320,6 +16322,27 @@
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
   "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
   "myReservationsView": "Ansehen",
+  "mySessionsSourceFailed": "Die Kurse von {source} konnten nicht gelesen werden.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Teilgenommen",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Verpasst",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "In einer neueren Version der App angezeigt",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Alle meine Orte",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
   "mySpacesDiscover": "Orte entdecken",

@@ -71,11 +71,14 @@ part '../widgets/account_settings_tiles.dart';
 
 /// App settings. Sign-out lives here; more sections arrive with their Epics.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const SettingsScreen({super.key, this.masterDataOpens});
+  const SettingsScreen({super.key, this.masterDataOpens, this.membershipPlan});
 
   /// #4737 -- whether the business's master data opens for these features and rights: the router's own rule, so
   /// the business tab lists Master data exactly where the menu does.
   final bool Function(Set<WorkspaceFeature> features, Set<WorkspacePermission> held)? masterDataOpens;
+
+  /// #4844 -- the member's plan and this month's allowance, no amounts: the first row of My membership.
+  final Widget Function(String memberId)? membershipPlan;
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -225,6 +228,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         child: HelpColumn(topic: l10n.helpHintBadgesTopic, anchor: anchor),
       );
 
+  /// #4844 -- the plan and the month's allowance, no amounts: the first row of My membership.
+  Widget? _membershipPlanRow(Member? myMember) => switch ((myMember, widget.membershipPlan)) {
+        (final me?, final plan?) when me.status == MemberStatus.active && !me.isKiosk => plan(me.id),
+        _ => null,
+      };
+
   /// #1307 — My membership: my standing in THIS workspace.
   List<Widget> _membershipTiles(
     BuildContext context,
@@ -236,6 +245,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }) =>
       [
           SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership, summary: _roleWord(l10n, myMember), children: [
+          ?_membershipPlanRow(myMember),
           // #2085 — what my roles give me here, every member included.
           if (features.contains(WorkspaceFeature.roleAssignment) &&
               myMember != null &&
@@ -247,9 +257,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               title: Text(l10n.whatYouCanDoTitle),
               onTap: () => context.push(Routes.settingsWhatYouCanDo),
             ),
-          // #662 — the member's own half of badge sign-in: the card and
-          // the PIN are two halves of one credential of THIS membership,
-          // so they stay with the space (#1823). #763 — the help dot rides
+          // #662 — the member's own half of badge sign-in: the card and the PIN are two halves of one credential
+          // of THIS membership, so they stay with the space (#1823). #763 — the help dot rides
           // beside the tiles under their own visibility rule.
           if (myMember case final me?
               when me.status == MemberStatus.active && !me.isKiosk) ...[

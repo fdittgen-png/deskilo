@@ -28918,6 +28918,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myInvoicesTitle => 'My invoices';
 
   @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included half-days included',
+      one: '$included half-day included',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used used',
+      one: '$used used',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left left',
+      one: '$left left',
+    );
+    return '$_temp0 this month: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Your plan: a $share share';
+  }
+
+  @override
   String get myReservationsActionFailed =>
       'This could not be done. Try again in a moment.';
 
@@ -29096,6 +29124,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsView => 'View';
+
+  @override
+  String mySessionsSourceFailed(String source) {
+    return 'The classes of $source could not be read.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Attended';
+
+  @override
+  String get mySessionsStateMissed => 'Missed';
+
+  @override
+  String get mySessionsStateUnknown => 'Shown in a newer version of the app';
 
   @override
   String get mySpacesAll => 'All my places';

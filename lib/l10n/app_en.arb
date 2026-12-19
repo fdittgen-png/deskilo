@@ -38192,6 +38192,30 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}",
+  "@myMembershipAllowance": {
+    "description": "#4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts",
+    "placeholders": {
+      "included": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "myMembershipPlanShare": "Your plan: a {share} share",
+  "@myMembershipPlanShare": {
+    "description": "#4844 Settings, My membership: the member's plan as their subscription share, no amounts",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "myReservationsActionFailed": "This could not be done. Try again in a moment.",
   "@myReservationsActionFailed": {
     "description": "#2553 C3 My reservations: an action on a booking failed for no reason the server named."
@@ -38424,6 +38448,27 @@
   "myReservationsView": "View",
   "@myReservationsView": {
     "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
+  },
+  "mySessionsSourceFailed": "The classes of {source} could not be read.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Attended",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Missed",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Shown in a newer version of the app",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
   },
   "mySpacesAll": "All my places",
   "@mySpacesAll": {
