@@ -12,6 +12,7 @@ import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_inbox_section.dart';
+import 'package:deskilo/features/money/presentation/widgets/einvoice_purchase_draft_dialog.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -226,7 +227,10 @@ void main() {
       await tester.pumpAndSettle();
       await _create(tester);
       expect(purchases.documents.single.summary.supplierId, supplier);
-      expect(purchases.inboxEvidence['d1'], purchases.documents.single.summary.id);
+      expect(
+        purchases.inboxEvidence['d1'],
+        purchases.documents.single.summary.id,
+      );
     });
 
     testWidgets('an invoice already the evidence of another purchase is '
@@ -256,8 +260,9 @@ void main() {
       expect(purchases.documents, isEmpty);
     });
 
-    testWidgets('a link lost on the way is retried: one draft, linked once',
-        (tester) async {
+    testWidgets('a link lost on the way is retried: one draft, linked once', (
+      tester,
+    ) async {
       final suppliers = FakeSupplierRepository();
       final supplier = await suppliers.save(
         'ws',
@@ -282,8 +287,51 @@ void main() {
       await _create(tester);
       expect(purchases.documents, hasLength(1));
       expect(purchases.documents.single.sources, hasLength(1));
-      expect(purchases.inboxEvidence['d1'], purchases.documents.single.summary.id);
+      expect(
+        purchases.inboxEvidence['d1'],
+        purchases.documents.single.summary.id,
+      );
       expect(find.byKey(const ValueKey('inbox-draft-d1')), findsNothing);
+    });
+
+    testWidgets('Cancel closes the draft with nothing saved', (tester) async {
+      final purchases = FakePurchaseRepository();
+      bool? answer;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            purchaseRepositoryProvider.overrideWithValue(purchases),
+            supplierRepositoryProvider.overrideWithValue(
+              FakeSupplierRepository(),
+            ),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async =>
+                    answer = await showInvoicePurchaseDraftDialog(
+                      context,
+                      'ws',
+                      _invoice(),
+                    ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(en.eInvoiceDraftTitle('R-2026-0012')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('einvoice-draft-cancel')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(answer, isFalse);
+      expect(purchases.documents, isEmpty);
     });
 
     testWidgets('without purchases the act is not offered', (tester) async {
@@ -371,8 +419,12 @@ void main() {
         'picked or dropped', (tester) async {
       final repo = FakeEInvoiceInboxRepository();
       final drop = FakeFileDrop();
-      await _pumpInbox(tester, repo,
-          picked: FakeDroppedFile('invoice.xml', bytes: notText), drop: drop);
+      await _pumpInbox(
+        tester,
+        repo,
+        picked: FakeDroppedFile('invoice.xml', bytes: notText),
+        drop: drop,
+      );
 
       await tester.tap(find.byKey(const ValueKey('inbox-add')));
       await tester.pumpAndSettle();
@@ -391,7 +443,12 @@ void main() {
     testWidgets('a file the device does not hand over is said and changes '
         'nothing', (tester) async {
       final repo = FakeEInvoiceInboxRepository();
-      await _pumpInbox(tester, repo, picked: _Unreadable(), drop: FakeFileDrop());
+      await _pumpInbox(
+        tester,
+        repo,
+        picked: _Unreadable(),
+        drop: FakeFileDrop(),
+      );
 
       await tester.tap(find.byKey(const ValueKey('inbox-add')));
       await tester.pumpAndSettle();

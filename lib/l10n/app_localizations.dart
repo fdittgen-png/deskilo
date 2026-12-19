@@ -19106,7 +19106,7 @@ abstract class AppLocalizations {
   /// **'Create the draft'**
   String get eInvoiceDraftCreate;
 
-  /// #5207 a supplier e-invoice becomes a purchase draft
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'Draft purchase {number} created.'**
@@ -19154,7 +19154,7 @@ abstract class AppLocalizations {
   /// **'VAT'**
   String get eInvoiceDraftTax;
 
-  /// #5207 a supplier e-invoice becomes a purchase draft
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'Purchase from invoice {number}'**

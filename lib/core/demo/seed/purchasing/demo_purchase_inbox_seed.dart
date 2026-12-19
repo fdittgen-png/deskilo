@@ -21,7 +21,8 @@ void seedDemoInbox(FakeEInvoiceInboxRepository inbox, DateTime today) {
       // #5207 -- the invoice the Demo turns into a purchase draft.
       netCents: 4900,
       taxCents: 980,
-      dueDate: isoDay(today.add(const Duration(days: 27))),
+      // Due in 27 days: a day before today, counted backwards.
+      dueDate: ago(-27),
       status: InboxStatus.received,
       supplierId: 'demo-supplier-telecom',
       supplierNumber: '3',

@@ -34,7 +34,7 @@ Future<bool?> showInvoicePurchaseDraftDialog(
 );
 
 /// The sentence a refusal is said with.
-String invoiceDraftRefusalText(
+String _refusalText(
   AppLocalizations l10n,
   InvoiceDraftRefusal refusal,
   InboxDocument document,
@@ -132,7 +132,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
     final sentence = switch (_refusal) {
       // The supplier's own refusal is said under its field.
       InvoiceDraftRefusal.supplierUnmapped || null => _failure,
-      final other => invoiceDraftRefusalText(l10n, other, _doc),
+      final other => _refusalText(l10n, other, _doc),
     };
     return AlertDialog(
       title: Text(l10n.eInvoiceDraftTitle(_doc.number)),
@@ -155,7 +155,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
               value: _supplierId,
               label: l10n.purchasesSupplier,
               error: _refusal == InvoiceDraftRefusal.supplierUnmapped
-                  ? invoiceDraftRefusalText(l10n, _refusal!, _doc)
+                  ? _refusalText(l10n, _refusal!, _doc)
                   : null,
               items: [
                 (null, l10n.purchasesNoSupplier),

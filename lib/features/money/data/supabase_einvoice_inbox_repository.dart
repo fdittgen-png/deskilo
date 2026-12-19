@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/einvoice_inbox.dart';
 import '../domain/inbound_einvoice.dart';
+import 'supabase_purchase_repository.dart';
 
 /// #2358 — the inbox table and its three RPCs (0415).
 class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
-  const SupabaseEInvoiceInboxRepository(this._client);
+  const SupabaseEInvoiceInboxRepository(this._client, this._purchases);
 
   final SupabaseClient _client;
+  final SupabasePurchaseRepository _purchases;
 
   @override
   Future<List<InboxDocument>> fetchInbox(String workspaceId) async {
@@ -27,17 +28,11 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
     if (documents.isEmpty) return documents;
     // #5207 -- the purchase each document is the evidence of, read under
     // the purchases' own policy (one source funds one purchase, 0461).
-    final links = await _client
-        .from('purchase_sources')
-        .select('source_id, purchase_id')
-        .eq('workspace_id', workspaceId)
-        .eq('source_kind', 'inbox')
-        .inFilter('source_id', [for (final d in documents) d.id]);
-    final funded = <String, String>{};
-    for (final l in links) {
-      final r = JsonReader(l, context: 'purchase_sources');
-      funded[r.string('source_id')] = r.string('purchase_id');
-    }
+    final funded = await _purchases.purchasesFiledFrom(
+      workspaceId,
+      sourceKind: 'inbox',
+      sourceIds: [for (final d in documents) d.id],
+    );
     return [
       for (final d in documents) d.copyWith(purchaseId: funded[d.id]),
     ];

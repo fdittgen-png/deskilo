@@ -16,14 +16,12 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/einvoice_inbox.dart';
 import '../../domain/einvoice_inbox.dart';
 import '../../domain/einvoice_purchase_draft.dart';
 import '../../domain/inbound_einvoice.dart';
-import '../../domain/purchase.dart';
 import '../../providers/einvoice_inbox_providers.dart';
+import '../../providers/expense_schedule_providers.dart';
 import 'einvoice_purchase_draft_dialog.dart';
 
 /// #2358 — the supplier invoices that reached the space: add a UBL or CII
@@ -187,14 +185,6 @@ class EInvoiceInboxSection extends ConsumerWidget {
     AppSnack.success(context, l10n.eInvoiceDraftCreated(doc.number));
   }
 
-  /// #5207 -- whether the person may capture supplier bills: purchases on
-  /// and managePurchases. The server decides again.
-  static bool _maySaveDrafts(WidgetRef ref) =>
-      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases) &&
-      ref
-          .watch(myPermissionsProvider)
-          .any((p) => p.wireName == purchaseManagePermission);
-
   String _status(BuildContext context, InboxDocument d) {
     final l10n = context.l10n;
     if (d.purchaseId != null) return l10n.eInvoiceInboxStatusDrafted;
@@ -213,7 +203,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final inbox = ref.watch(eInvoiceInboxProvider(workspaceId));
-    final drafts = _maySaveDrafts(ref);
+    final drafts = ref.watch(mayCapturePurchasesProvider);
     final column = Column(
       key: const ValueKey('einvoice-inbox'),
       crossAxisAlignment: CrossAxisAlignment.start,
