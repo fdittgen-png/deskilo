@@ -4885,6 +4885,12 @@ abstract class AppLocalizations {
   /// **'Bill awaiting approval'**
   String get bankLineBillAwaiting;
 
+  /// #5286 Movement status: a payment out that came back; day arrives formatted, the value day of the money that brought it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Came back on {day}'**
+  String bankLineCameBack(String day);
+
   /// #5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.
   ///
   /// In en, this message translates to:
@@ -5010,6 +5016,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refund of credit note {number}'**
   String bankLineRefund(String number);
+
+  /// #5286 Movement status: money in that brought back a payment out; day arrives formatted, the value day of that payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Return of the payment of {day}'**
+  String bankLineReturnOf(String day);
 
   /// #2380 Movement status: it resembles a movement of another statement.
   ///
@@ -5635,6 +5647,42 @@ abstract class AppLocalizations {
   /// **'Reopen this movement?'**
   String get bankReopenTitle;
 
+  /// #5286 Dialog text: what confirming a returned payment does.
+  ///
+  /// In en, this message translates to:
+  /// **'This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.'**
+  String get bankReturnBody;
+
+  /// #5286 Dialog action: the chosen payment out came back; undo its payments and pair the two movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the return'**
+  String get bankReturnConfirm;
+
+  /// #5286 Dialog row: a payment out of the account that could have come back; day arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out on {day}'**
+  String bankReturnLine(String day);
+
+  /// #5286 Field label: the reason the payment came back, kept with the undo of its payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it came back'**
+  String get bankReturnReasonLabel;
+
+  /// #5286 Field error: a return needs a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the payment came back'**
+  String get bankReturnReasonRequired;
+
+  /// #5286 Dialog title: this money in may bring back a payment out of the same account.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment that came back?'**
+  String get bankReturnTitle;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
@@ -5700,6 +5748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Private'**
   String get bankSetAsideKindPrivate;
+
+  /// #5286 Kind of a movement set aside: a payment out and the money that brought it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment that came back'**
+  String get bankSetAsideKindReturned;
 
   /// #5136 4b Kind of a movement set aside: a tax paid or refunded.
   ///

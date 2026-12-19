@@ -39,13 +39,10 @@ const _demoInternetCents = 4990;
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
 
-/// The demo space's last statement: two open invoices paid with the
-/// references printed on them (the QR reference and the RF creditor
-/// reference), one transfer whose payer gave neither, a reimbursement and a
-/// supplier's bill going out, #5136 L6 the card provider's payout arriving,
-/// and L8 the bank's monthly fee going out, to set aside; BK1 a customer's
-/// transfer they already declared for three invoices (#5213), and the refund
-/// of a credit note going out (#5204).
+/// The demo space's last statement: two open invoices paid with their printed references (QR, RF), one transfer whose
+/// payer gave neither, a reimbursement and a supplier's bill going out and that transfer coming back (#5286), the card
+/// provider's payout arriving (L6), the bank's monthly fee to set aside (L8), a customer's transfer already declared
+/// for three invoices (#5213), and the refund of a credit note going out (#5204).
 FakeBankStatementRepository seedDemoBankStatements(
   DemoMoney money,
   DateTime today, {
@@ -107,9 +104,12 @@ FakeBankStatementRepository seedDemoBankStatements(
       ),
     line(3, 4200, text: 'Thanks for the coffee corner', payer: 'Studio Lumen'),
     line(4, -1500, text: 'Reimbursement REIMB-1', payer: 'Studio Lumen'),
-    // #5136 L5 -- a transfer to a supplier for what remains of an open bill: it pays the bill from the line.
-    if (bills?.openBills(currency).firstOrNull case final b?)
+    // #5136 L5 -- a transfer to a supplier for what remains of an open bill: it pays the bill from the line. #5286 --
+    // the bank brings it back the same day: once the return is confirmed, the bill is due again.
+    if (bills?.openBills(currency).firstOrNull case final b?) ...[
       line(5, -b.remainingCents, text: b.reference.isEmpty ? 'Transfer' : 'Invoice ${b.reference}', payer: b.supplier),
+      line(13, b.remainingCents, text: 'Returned transfer', payer: b.supplier, kind: BankLineKind.returnedDirectDebit),
+    ],
     // #5136 L6 -- the card provider's payout of the week, which the provider reported (below).
     line(6, _demoPayoutCents,
         text: 'STRIPE PAYOUT po_DEMO_1', payer: 'Stripe Payments Europe', kind: BankLineKind.transfer),

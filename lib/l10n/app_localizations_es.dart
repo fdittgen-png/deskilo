@@ -3037,6 +3037,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineBillAwaiting => 'Factura pendiente de aprobación';
 
   @override
+  String bankLineCameBack(String day) {
+    return 'Devuelto el $day';
+  }
+
+  @override
   String bankLineCustomerPayment(String name) {
     return 'Pago de $name, por asignar en Facturas';
   }
@@ -3120,6 +3125,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String bankLineRefund(String number) {
     return 'Reembolso de la factura rectificativa $number';
+  }
+
+  @override
+  String bankLineReturnOf(String day) {
+    return 'Devolución del pago del $day';
   }
 
   @override
@@ -3541,6 +3551,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankReopenTitle => '¿Reabrir este movimiento?';
 
   @override
+  String get bankReturnBody =>
+      'Este ingreso puede devolver un pago salido de la misma cuenta. Confirmado, cada pago hecho por la salida se anula con su motivo, una factura que pagó vuelve a estar pendiente y ambos movimientos se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.';
+
+  @override
+  String get bankReturnConfirm => 'Confirmar la devolución';
+
+  @override
+  String bankReturnLine(String day) {
+    return 'Pagado el $day';
+  }
+
+  @override
+  String get bankReturnReasonLabel => 'Por qué se devolvió';
+
+  @override
+  String get bankReturnReasonRequired => 'Indique por qué se devolvió el pago';
+
+  @override
+  String get bankReturnTitle => '¿Un pago devuelto?';
+
+  @override
   String get bankReviewBody =>
       'Otro extracto contiene un movimiento con el mismo día, importe y datos, y el banco no dio identificador a ninguno de los dos. Consérvelo si se trata de un segundo pago.';
 
@@ -3574,6 +3605,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankSetAsideKindPrivate => 'Privado';
+
+  @override
+  String get bankSetAsideKindReturned => 'Pago devuelto';
 
   @override
   String get bankSetAsideKindTax => 'Impuesto';

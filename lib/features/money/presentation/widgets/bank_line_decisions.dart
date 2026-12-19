@@ -10,7 +10,8 @@
 // declared (#5213) and money out the refund paid on a credit note (#5204); and
 // each undone with a reason, a bill's payment reversed with it when the person
 // says so; #5285 the two sides of a transfer between own accounts paired,
-// proposed first. One request id per decision: a
+// proposed first; #5286 money in that brought back a payment out, proposed
+// first when the bank says so. One request id per decision: a
 // retry of the send never acts on a later decision of the same movement.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
+import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
@@ -64,6 +66,14 @@ class BankLineAsk {
 /// decided nothing (or went to Invoices).
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
+  // #5286 -- money in that could bring back a payment out of its account: proposed first when the bank's label says
+  // a direct debit was returned, else after a transfer between own accounts.
+  final comesBack = line.returnCandidates.isNotEmpty;
+  final returnFirst = comesBack && line.kind == BankLineKind.returnedDirectDebit;
+  if (returnFirst) {
+    final back = await _askReturn(context, ask);
+    if (back.decided || !context.mounted) return back.write;
+  }
   // #5285 -- a line another own account's line could be the other side of: the transfer is proposed first.
   if (line.pairCandidates.isNotEmpty && line.pairedLine == null) {
     final pair = await showBankPairDialog(context, line);
@@ -72,6 +82,10 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
       final requestId = newRequestId();
       return () => ask.commands.pair(line, other: other, requestId: requestId);
     }
+  }
+  if (comesBack && !returnFirst) {
+    final back = await _askReturn(context, ask);
+    if (back.decided || !context.mounted) return back.write;
   }
   switch (line.status) {
     case BankLineStatus.review:
@@ -96,6 +110,20 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.duplicate || BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched:
       return null;
   }
+}
+
+/// #5286 -- the payment out the line of [ask] brought back: [decided] when the person confirmed one ([write]) or
+/// cancelled; not when they decide otherwise.
+Future<({bool decided, Future<void> Function()? write})> _askReturn(BuildContext context, BankLineAsk ask) async {
+  final choice = await showBankReturnDialog(context, ask.line);
+  if (choice == null) return (decided: true, write: null);
+  final original = choice.original;
+  if (original == null) return (decided: false, write: null);
+  final requestId = newRequestId();
+  return (
+    decided: true,
+    write: () => ask.commands.returnPayment(ask.line, original: original, reason: choice.reason, requestId: requestId),
+  );
 }
 
 /// Money in, matched to an invoice through the match task.

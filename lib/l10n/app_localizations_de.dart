@@ -3041,6 +3041,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineBillAwaiting => 'Rechnung wartet auf Freigabe';
 
   @override
+  String bankLineCameBack(String day) {
+    return 'Zurückgekommen am $day';
+  }
+
+  @override
   String bankLineCustomerPayment(String name) {
     return 'Zahlung von $name, in Rechnungen zuzuordnen';
   }
@@ -3124,6 +3129,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String bankLineRefund(String number) {
     return 'Erstattung der Gutschrift $number';
+  }
+
+  @override
+  String bankLineReturnOf(String day) {
+    return 'Rückkehr der Zahlung vom $day';
   }
 
   @override
@@ -3545,6 +3555,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankReopenTitle => 'Diese Bewegung wieder öffnen?';
 
   @override
+  String get bankReturnBody =>
+      'Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.';
+
+  @override
+  String get bankReturnConfirm => 'Rückkehr bestätigen';
+
+  @override
+  String bankReturnLine(String day) {
+    return 'Ausgezahlt am $day';
+  }
+
+  @override
+  String get bankReturnReasonLabel => 'Warum sie zurückkam';
+
+  @override
+  String get bankReturnReasonRequired =>
+      'Sagen Sie, warum die Zahlung zurückkam';
+
+  @override
+  String get bankReturnTitle => 'Eine zurückgekommene Zahlung?';
+
+  @override
   String get bankReviewBody =>
       'Ein anderer Auszug enthält eine Bewegung mit demselben Tag, Betrag und denselben Angaben, und die Bank hat keiner von beiden eine Kennung gegeben. Behalten Sie sie, wenn es eine zweite Zahlung ist.';
 
@@ -3578,6 +3610,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankSetAsideKindPrivate => 'Privat';
+
+  @override
+  String get bankSetAsideKindReturned => 'Zurückgekommene Zahlung';
 
   @override
   String get bankSetAsideKindTax => 'Steuer';

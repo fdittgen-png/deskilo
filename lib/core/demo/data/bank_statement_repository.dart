@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_line_ends.dart';
+import 'bank_line_returns.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
@@ -25,7 +26,8 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 /// out reconciles a reported payment, and that reconciliation is undone
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
-    with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs
+    with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
+        DemoBankLineReturns
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
@@ -87,8 +89,11 @@ class FakeBankStatementRepository
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    // #5201, #5285
-    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill).map(withPairCandidates))
+    // #5201, #5285, #5286
+    for (final l in (_lines[statementId] ?? const <StoredBankLine>[])
+        .map(withLineBill)
+        .map(withPairCandidates)
+        .map(withReturnCandidates))
       if (l.status != BankLineStatus.open)
         l
       else if (l.isMoneyIn)

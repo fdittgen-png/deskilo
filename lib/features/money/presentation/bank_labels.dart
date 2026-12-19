@@ -67,6 +67,12 @@ String bankLineStatusLabel(
         bankPayoutProviderLabel(line.payout?.provider ?? ''),
         line.payout?.reference ?? '',
       ),
+      // #5286 -- a payment out and the money that brought it back: each names the other's day.
+      BankLineStatus.setAside
+          when line.setAside?.kind == BankSetAsideKind.returned && line.pairedLine != null && date != null =>
+        line.isMoneyIn
+            ? l10n.bankLineReturnOf(date(line.pairedLine!.valueDate))
+            : l10n.bankLineCameBack(date(line.pairedLine!.valueDate)),
       // #5285 -- one side of a transfer between own accounts: the other side's account and day.
       BankLineStatus.setAside when line.pairedLine != null && date != null =>
         l10n.bankLinePaired(line.pairedLine!.account, date(line.pairedLine!.valueDate)),
@@ -105,6 +111,7 @@ String bankSetAsideKindLabel(AppLocalizations l10n, BankSetAsideKind k) => switc
   BankSetAsideKind.ownTransfer => l10n.bankSetAsideKindOwnTransfer,
   BankSetAsideKind.private => l10n.bankSetAsideKindPrivate,
   BankSetAsideKind.other => l10n.bankSetAsideKindOther,
+  BankSetAsideKind.returned => l10n.bankSetAsideKindReturned,
 };
 
 /// #5136 L5 -- why a bill is suggested for a movement out.
