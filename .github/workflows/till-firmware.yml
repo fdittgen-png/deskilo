@@ -26,9 +26,16 @@ on:
       - 'tools/till_provision.py'
       - '.github/workflows/till-firmware.yml'
   workflow_dispatch:
+  # #5262 -- Release · Till firmware builds its images with this very recipe, from the one commit it resolved
+  workflow_call:
+    inputs:
+      source_sha:
+        description: The full commit SHA to build, resolved once by the caller
+        required: true
+        type: string
 
 concurrency:
-  group: till-firmware-${{ github.ref }}
+  group: till-firmware-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -45,9 +52,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
+      # #5262 -- one full SHA fixed before the checkout: the caller's, else this event's
+      - name: Pin the source
+        id: source
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          sha="${SOURCE_SHA:-$GITHUB_SHA}"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::the source is not one commit (got '$sha')"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "SOURCE_SHA=$sha" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
+          ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
+      - uses: ./.github/actions/source-identity
+        with:
+          sha: ${{ steps.source.outputs.sha }}
+          leg: till
       - name: The board's texts are what the generator writes
         run: python3 tools/build_till_strings.py --check
       - name: Install the pinned ESP-IDF
@@ -104,7 +128,7 @@ jobs:
             dir="${pair%%:*}"
             python3 tools/package_release.py --image "$dir/deskilo_till.bin" --partitions partitions.csv \
               --profile "${pair##*:}" --chip esp32 --version "$(cat version.txt)" --min-version "$(cat version.txt)" \
-              --commit "$GITHUB_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
+              --commit "$SOURCE_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
               --sdkconfig "$dir/config/sdkconfig.h" --policy-seq 0 --out "$dir/update" | tee "$dir/update-size.txt"
           done
           rm -f "$key"
@@ -114,7 +138,7 @@ jobs:
           set -euo pipefail
           cd firmware/till
           for pair in build:lcdwiki_e32r40t_v1 build-ideaspark:ideaspark_st7789_v1 build-e32r28t:lcdwiki_e32r28t_v1; do
-            python3 tools/package_install.py --build "${pair%%:*}" --version "$(cat version.txt)" --commit "$GITHUB_SHA" \
+            python3 tools/package_install.py --build "${pair%%:*}" --version "$(cat version.txt)" --commit "$SOURCE_SHA" \
               --out "install/${pair##*:}"
           done
       - name: Host tests of the screens in five languages
@@ -124,7 +148,7 @@ jobs:
       - name: Keep the images
         uses: actions/upload-artifact@v4
         with:
-          name: till-firmware-${{ github.sha }}
+          name: till-firmware-${{ steps.source.outputs.sha }}
           if-no-files-found: error
           retention-days: 30
           path: |
@@ -172,9 +196,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
+      # #5262 -- one full SHA fixed before the checkout: the caller's, else this event's
+      - name: Pin the source
+        id: source
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          sha="${SOURCE_SHA:-$GITHUB_SHA}"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::the source is not one commit (got '$sha')"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "SOURCE_SHA=$sha" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
+          ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
+      - uses: ./.github/actions/source-identity
+        with:
+          sha: ${{ steps.source.outputs.sha }}
+          leg: till-p4
       - name: Install the P4's pinned ESP-IDF
         run: |
           set -euo pipefail
@@ -206,15 +247,15 @@ jobs:
           cd firmware/till
           python3 tools/package_release.py --image build-crowpanel-p4/deskilo_till.bin --partitions partitions_p4.csv \
             --profile elecrow_p4_101_v1 --chip esp32p4 --version "$(cat version.txt)" --min-version "$(cat version.txt)" \
-            --commit "$GITHUB_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
+            --commit "$SOURCE_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
             --sdkconfig build-crowpanel-p4/config/sdkconfig.h --policy-seq 0 --out build-crowpanel-p4/update | tee build-crowpanel-p4/update-size.txt
           rm -f "$key"
-          python3 tools/package_install.py --build build-crowpanel-p4 --version "$(cat version.txt)" --commit "$GITHUB_SHA" \
+          python3 tools/package_install.py --build build-crowpanel-p4 --version "$(cat version.txt)" --commit "$SOURCE_SHA" \
             --out install/elecrow_p4_101_v1
       - name: Keep the image
         uses: actions/upload-artifact@v4
         with:
-          name: till-firmware-crowpanel-p4-${{ github.sha }}
+          name: till-firmware-crowpanel-p4-${{ steps.source.outputs.sha }}
           if-no-files-found: error
           retention-days: 30
           path: |
