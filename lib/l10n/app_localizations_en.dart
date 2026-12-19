@@ -28316,9 +28316,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Not paused: not resumed';
 
   @override
-  String get membersPartyAll => 'All';
-
-  @override
   String get membersPartyCompanies => 'Companies';
 
   @override

@@ -16044,7 +16044,6 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
-  "membersPartyAll": "Tous",
   "membersPartyCompanies": "Entreprises",
   "membersPartyDevices": "Appareils",
   "membersPartyPeople": "Personnes",

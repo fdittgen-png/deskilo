@@ -6,7 +6,6 @@
   "membersRoleGiven": "Rolle vergeben",
   "membersRoleHeld": "Hat diese Rolle bereits",
   "membersGiveRoleChoose": "Welche Rolle? Jedes Mitglied wird einzeln geprüft; wer sie nicht erhalten kann, wird mit dem Grund aufgeführt.",
-  "membersPartyAll": "Alle",
   "membersPartyPeople": "Personen",
   "membersPartyDevices": "Geräte",
   "membersPartyCompanies": "Unternehmen",

@@ -15,8 +15,6 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 526,
-
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
       "packages/deskilo_invoice_model/lib/src/invoice.dart": 518,

@@ -28564,9 +28564,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Non sospeso: non riattivato';
 
   @override
-  String get membersPartyAll => 'Tutti';
-
-  @override
   String get membersPartyCompanies => 'Aziende';
 
   @override

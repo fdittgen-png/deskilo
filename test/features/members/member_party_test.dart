@@ -2,7 +2,7 @@
 //
 // The members page keeps people, devices and companies apart: each entry that
 // is not a person says what it is, and the list filters by party -- chips on
-// the table at the desk, a filter above the phone's list.
+// the table at the desk and on the phone's cards.
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_party.dart';
@@ -100,21 +100,35 @@ void main() {
     expect(find.byKey(const ValueKey('records-row-member-4')), findsNothing);
   });
 
-  testWidgets('on a phone: a filter by party above the list, the company named as one', (tester) async {
+  testWidgets('on a phone: the records table as cards, filtered by party with its chips, the company named as one',
+      (tester) async {
     await _open(tester, const Size(390, 844));
-    expect(find.byKey(const ValueKey('members-party-all')), findsOneWidget);
+    // #5271 -- the kit's records table: cards on a phone
+    expect(find.byKey(const ValueKey('records-card-member-3')), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-row-member-3')), findsNothing);
     expect(find.text('Company'), findsOneWidget);
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-3')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('members-party-company')));
+    await tester.ensureVisible(find.byKey(const ValueKey('records-chip-party-company')));
+    await tester.tap(find.byKey(const ValueKey('records-chip-party-company')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-4')), findsOneWidget);
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-2')), findsNothing);
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-3')), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey('members-party-all')));
+    // the chip again shows every member
+    await tester.ensureVisible(find.byKey(const ValueKey('records-chip-party-company')));
+    await tester.tap(find.byKey(const ValueKey('records-chip-party-company')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-2')), findsOneWidget);
     expect(find.byKey(const ValueKey('members-member-kiosk-label-member-3')), findsOneWidget);
+  });
+
+  testWidgets('at the desk the members are a table beside which a member opens, never the phone\'s cards',
+      (tester) async {
+    await _open(tester, const Size(1440, 900));
+    expect(find.byKey(const ValueKey('records-row-member-2')), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-card-member-2')), findsNothing);
+    expect(find.byKey(const ValueKey('members-member-kiosk-label-member-2')), findsNothing);
   });
 }

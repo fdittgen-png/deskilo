@@ -28653,9 +28653,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Pas suspendu : non réactivé';
 
   @override
-  String get membersPartyAll => 'Tous';
-
-  @override
   String get membersPartyCompanies => 'Entreprises';
 
   @override
