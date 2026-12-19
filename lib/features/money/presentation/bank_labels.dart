@@ -22,11 +22,17 @@ String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
 };
 
 /// Where [line] stands, in words; an open movement out says it is money
-/// out, an open movement in says what it is waiting for.
-String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<String, String> names = const {}}) =>
+/// out, an open movement in says what it is waiting for. #5202 -- [money]
+/// writes an amount of the line's currency: a debit partly mapped says how
+/// much is left.
+String bankLineStatusLabel(
+  AppLocalizations l10n,
+  StoredBankLine line, {
+  Map<String, String> names = const {},
+  String Function(int cents)? money,
+}) =>
     switch (line.status) {
-      BankLineStatus.open =>
-        line.isMoneyIn ? l10n.bankLineOpen : l10n.bankLineMoneyOut,
+      BankLineStatus.open => _openLabel(l10n, line, money),
       BankLineStatus.review => l10n.bankLineReview,
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
       // BK1 (#5213) -- attached to a payment a customer declared: who, and how many invoices it settled.
@@ -52,6 +58,20 @@ String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<Stri
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
     };
+
+/// An open movement: money in waiting, or money out; #5202 how much of it is
+/// left once partly mapped; #5201 the bill recorded from it, waiting or approved.
+String _openLabel(AppLocalizations l10n, StoredBankLine line, String Function(int cents)? money) {
+  if (line.isMoneyIn) return l10n.bankLineOpen;
+  if (line.isPartlyMapped && money != null) {
+    return l10n.bankLineLeftToMap(money(line.leftCents), money(-line.amountCents));
+  }
+  return switch (line.lineBill?.state) {
+    BankLineBillState.approved => l10n.bankLineBillApproved,
+    null => l10n.bankLineMoneyOut,
+    _ => l10n.bankLineBillAwaiting,
+  };
+}
 
 /// BK1 (#5213) -- the customer who declared [p]: the server's name, else the member's.
 String _payerOf(DeclaredPayment p, Map<String, String> names) => p.payer.isEmpty ? (names[p.memberId] ?? '') : p.payer;

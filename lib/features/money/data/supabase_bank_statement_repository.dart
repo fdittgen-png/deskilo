@@ -189,10 +189,13 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) => _status('unreconcile_bank_line_out_v1', {
     'p_line_id': lineId,
     'p_reason': reason,
     'p_request_id': requestId,
+    // #5202 -- the four-parameter overload only when a payment is named.
+    'p_outgoing_payment_id': ?paymentId,
   });
 
   @override
@@ -234,10 +237,12 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) => _status('reverse_bank_line_bill_payment_v1', {
     'p_line_id': lineId,
     'p_reason': reason,
     'p_request_id': requestId,
+    'p_outgoing_payment_id': ?paymentId,
   });
 
   @override
@@ -296,6 +301,15 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     'p_invoice_id': invoiceId,
     'p_request_id': requestId,
   });
+
+  @override
+  Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async =>
+      PurchaseBankLines.fromJson(
+        await _client.rpc<Object?>(
+          'purchase_bank_lines_v1',
+          params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
+        ),
+      );
 
   @override
   Future<BankLineStatus?> unreconcileRefund(

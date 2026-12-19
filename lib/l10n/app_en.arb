@@ -3837,6 +3837,14 @@
       }
     }
   },
+  "bankLineBillApproved": "Approved: pay with this line",
+  "@bankLineBillApproved": {
+    "description": "#5201 Movement status: the bill recorded from this debit is approved and is paid from it."
+  },
+  "bankLineBillAwaiting": "Bill awaiting approval",
+  "@bankLineBillAwaiting": {
+    "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
   "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
   "@bankLineCustomerPayment": {
     "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
@@ -3893,6 +3901,18 @@
   "bankLineKindTransfer": "Transfer",
   "@bankLineKindTransfer": {
     "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineLeftToMap": "{left} of {total} still to map",
+  "@bankLineLeftToMap": {
+    "description": "#5202 Movement status: a debit partly mapped; both amounts arrive formatted in the line's currency.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "bankLineMatched": "Settles {number}",
   "@bankLineMatched": {
@@ -4056,9 +4076,17 @@
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."
   },
+  "bankOutOpenBill": "Open the bill",
+  "@bankOutOpenBill": {
+    "description": "#5201 Money-out dialog action: open the bill recorded from this debit."
+  },
   "bankOutPaymentsHeading": "Payments reported as made",
   "@bankOutPaymentsHeading": {
     "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
+  },
+  "bankOutRecordBill": "Record the supplier's bill",
+  "@bankOutRecordBill": {
+    "description": "#5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed."
   },
   "bankOutRefundLine": "Credit note {number} · refunded {day}",
   "@bankOutRefundLine": {
@@ -4079,6 +4107,10 @@
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
     "description": "#2380 Reconcile dialog title for money out."
+  },
+  "bankOutUndoPayment": "Undo a payment",
+  "@bankOutUndoPayment": {
+    "description": "#5202 Money-out dialog action on a debit partly mapped: undo one of its payments."
   },
   "bankPageBack": "Back to the statements",
   "@bankPageBack": {
@@ -4624,6 +4656,10 @@
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
     "description": "#2380 Undo dialog: the title, asking to undo a reconciliation of money out."
+  },
+  "bankUndoWhichPayment": "Which payment is undone?",
+  "@bankUndoWhichPayment": {
+    "description": "#5202 Undo dialog: the debit carries several payments; the person picks one."
   },
   "bankUnmatchBody": "The invoice becomes open again. The payment stays recorded, and this movement can be matched to it again. The match and why it was undone stay on record. The payment stays with this member: it can be matched again to one of their invoices, not to another member's.",
   "@bankUnmatchBody": {
@@ -44548,6 +44584,30 @@
       }
     }
   },
+  "purchaseBankFrom": "Recorded from the bank line of {day}: {amount}",
+  "@purchaseBankFrom": {
+    "description": "#5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBankPaidBy": "Paid by the bank line of {day}: {amount}",
+  "@purchaseBankPaidBy": {
+    "description": "#5201 Purchase detail: a bank line that carries a payment of this bill; {day} and {amount} arrive formatted, {amount} being what of the bill it paid.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseBillForOrder": "Purchase order {reference}",
   "@purchaseBillForOrder": {
     "description": "#3307 goods receipts",
@@ -44556,6 +44616,10 @@
         "type": "String"
       }
     }
+  },
+  "purchaseBillNoCategory": "No category",
+  "@purchaseBillNoCategory": {
+    "description": "#5201 Bill dialog: the category choice that files the bill under none."
   },
   "purchaseBillNoOrder": "No order",
   "@purchaseBillNoOrder": {

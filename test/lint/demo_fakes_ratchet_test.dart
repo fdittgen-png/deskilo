@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'literal_ratchet.dart';
 
 /// The hand-written id searches of lib/core/demo today. Never raised.
-const int _indexWhereCeiling = 144;
+const int _indexWhereCeiling = 143;
 
 /// The code lines of lib/core/demo longer than 120 characters today (comments not counted). Never raised.
 const int _longLineCeiling = 181;

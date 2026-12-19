@@ -17,7 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
-import 'bank_unmatch_in.dart' show demoRequireIssueRight;
+import 'bank_unmatch_in.dart' show DemoLinePart, DemoReportedPayment, demoRequireIssueRight;
 import 'demo_money.dart';
 import 'purchase_repository.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -42,8 +42,20 @@ abstract interface class DemoBankBills {
   Future<void> reverse(String allocationId, {required String reason, required String requestId});
 }
 
+/// #5201 -- the bill recorded from a debit, and the purchase of a payable: over a Demo space's own purchases.
+abstract interface class DemoBankBillSources {
+  /// The live bill recorded from [lineId].
+  BankLineBill? billOfLine(String lineId);
+
+  /// The purchase whose payable [obligationId] is.
+  String? purchaseOf(String obligationId);
+
+  /// The line the purchase [purchaseId] was recorded from.
+  String? sourceLineOf(String purchaseId);
+}
+
 /// [DemoBankBills] over a Demo space's own purchases.
-class DemoPurchaseBankBills implements DemoBankBills {
+class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources {
   const DemoPurchaseBankBills(this._purchases, this._workspaceId);
 
   final FakePurchaseRepository _purchases;
@@ -90,6 +102,34 @@ class DemoPurchaseBankBills implements DemoBankBills {
     );
     return o.allocations.lastWhere((a) => a.reversible).id;
   }
+
+  @override
+  BankLineBill? billOfLine(String lineId) {
+    for (final MapEntry(key: purchase, value: line) in _purchases.sourceLines.entries) {
+      if (line != lineId) continue;
+      final doc = _purchases.documents.where((d) => d.summary.id == purchase).firstOrNull;
+      final state = BankLineBillState.fromWire(doc?.summary.state.name);
+      if (doc == null || state == null) continue;
+      return BankLineBill(
+        purchaseId: purchase,
+        state: state,
+        reference: doc.summary.reference,
+        obligationId: _purchases.payables
+            .where((r) => r.obligation.purchaseId == purchase && r.obligation.creditorKind == CreditorKind.supplier)
+            .firstOrNull
+            ?.obligation
+            .id,
+      );
+    }
+    return null;
+  }
+
+  @override
+  String? purchaseOf(String obligationId) =>
+      _purchases.payables.where((r) => r.obligation.id == obligationId).firstOrNull?.obligation.purchaseId;
+
+  @override
+  String? sourceLineOf(String purchaseId) => _purchases.sourceLines[purchaseId];
 
   @override
   Future<void> reverse(String allocationId, {required String reason, required String requestId}) async {
@@ -151,6 +191,12 @@ mixin DemoBankLineEnds implements BankStatementRepository {
   bool Function() get mayUnmatch;
   String newId(String kind);
   StoredBankLine lineOf(String lineId);
+  BankLineStatus mapPart(String lineId, BankLinePayment payment, {DemoReportedPayment? reported});
+  DemoLinePart takePart(String lineId, String? paymentId);
+  BankLineStatus dropPart(String lineId, DemoLinePart part);
+  Map<String, List<DemoLinePart>> get lineParts;
+  Iterable<StoredBankLine> get allLines;
+  String statementOf(String lineId);
   BankLineStatus setLine(
     String lineId,
     BankLineStatus status, {
@@ -170,8 +216,11 @@ mixin DemoBankLineEnds implements BankStatementRepository {
   final _taken = <String, ({String lineId, String memberId})>{};
   final _billPaid = <String, ({String lineId, String allocationId, BillCandidate bill, int cents})>{};
 
+  /// #5201 -- the bills each payment of a bill paid, by its allocation.
+  Map<String, BillCandidate> get billsPaid => {for (final p in _billPaid.values) p.allocationId: p.bill};
+
   /// The payments of bills unlinked from their line and still reported as made: a movement out may reconcile them.
-  final unlinkedBillPayments = <({OutgoingCandidate payment, String currency})>[];
+  final unlinkedBillPayments = <DemoReportedPayment>[];
 
   @override
   Future<BankLineStatus?> takeAsPayment(String lineId, {required String memberId, required String requestId}) async {
@@ -205,42 +254,92 @@ mixin DemoBankLineEnds implements BankStatementRepository {
       return lineOf(lineId).status;
     }
     final line = lineOf(lineId);
-    if (line.isMoneyIn || line.status != BankLineStatus.open) {
+    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0) {
       throw _demoBankRefusal(DkCode.dkb01, 'this movement is not open money out');
     }
+    // #5202 -- the least of what is left of the line and what remains of the bill.
+    final cents = line.leftCents < bill.remainingCents ? line.leftCents : bill.remainingCents;
     final allocation = await (bills ?? (throw _demoBankRefusal(DkCode.dkb02, 'unknown bill'))).pay(
       bill,
-      cents: -line.amountCents,
+      cents: cents,
       paidOn: line.valueDate,
       requestId: requestId,
       reference: line.reference.isNotEmpty ? line.reference : line.remittance,
     );
-    _billPaid[requestId] = (lineId: lineId, allocationId: allocation, bill: bill, cents: -line.amountCents);
-    return setLine(lineId, BankLineStatus.reconciled, billPayment: true);
+    _billPaid[requestId] = (lineId: lineId, allocationId: allocation, bill: bill, cents: cents);
+    return mapPart(
+      lineId,
+      BankLinePayment(
+        id: allocation,
+        amountCents: cents,
+        payee: bill.supplier,
+        reference: bill.reference,
+        billPayment: true,
+      ),
+    );
   }
 
   @override
-  Future<BankLineStatus?> reverseBillPayment(String lineId, {required String reason, required String requestId}) async {
+  Future<BankLineStatus?> reverseBillPayment(
+    String lineId, {
+    required String reason,
+    required String requestId,
+    String? paymentId,
+  }) async {
     if (unreconciliations[requestId] case final done?) {
       if (done.lineId != lineId) _demoRequestReused();
       return lineOf(lineId).status;
     }
     if (reason.trim().isEmpty) throw _demoBankRefusal(PgCode.invalidParameterValue, 'state why the payment is undone');
-    final paid = _billPaid.values.where((p) => p.lineId == lineId).lastOrNull;
-    if (paid == null || lineOf(lineId).status != BankLineStatus.reconciled) {
+    // A line that pays no bill is refused as before #5202; else the payment named, or the line's only one.
+    if (!_billPaid.values.any((p) => p.lineId == lineId)) {
       throw _demoBankRefusal(DkCode.dkb02, 'this payment pays no bill: undo the reconciliation alone');
     }
+    final part = takePart(lineId, paymentId);
+    final paid = _billPaid.values.where((p) => p.allocationId == part.payment.id).firstOrNull;
+    if (paid == null) throw _demoBankRefusal(DkCode.dkb02, 'this payment pays no bill: undo the reconciliation alone');
     await bills!.reverse(paid.allocationId, reason: reason.trim(), requestId: requestId);
-    _billPaid.removeWhere((_, p) => p.lineId == lineId);
+    _billPaid.removeWhere((_, p) => p.allocationId == paid.allocationId);
     unreconciliations[requestId] = (lineId: lineId, paymentId: paid.allocationId, reason: reason.trim());
-    return setLine(lineId, BankLineStatus.open, billPayment: false);
+    return dropPart(lineId, part);
   }
 
-  /// The undo of L5's link alone: the bill stays paid by a payment reported as made. False when [lineId] paid no bill.
-  bool unlinkBill(String lineId, String requestId, String reason) {
-    final paid = _billPaid.values.where((p) => p.lineId == lineId).lastOrNull;
-    if (paid == null) return false;
-    _billPaid.removeWhere((_, p) => p.lineId == lineId);
+  /// #5201 -- the line [purchaseId] was recorded from and the lines whose bill payments paid it.
+  @override
+  Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async {
+    final sources = bills is DemoBankBillSources ? bills! as DemoBankBillSources : null;
+    if (sources == null) return const PurchaseBankLines();
+    PurchaseBankLine read(StoredBankLine l, int? paid) => PurchaseBankLine(
+      id: l.id,
+      statementId: statementOf(l.id),
+      bookingDate: l.bookingDate,
+      amountCents: l.amountCents,
+      currency: l.currency,
+      counterpartyName: l.counterpartyName,
+      reference: l.reference,
+      paidCents: paid,
+    );
+    final from = sources.sourceLineOf(purchaseId);
+    final paid = <String, int>{};
+    for (final p in _billPaid.values) {
+      if (sources.purchaseOf(p.bill.obligationId) != purchaseId) continue;
+      if (!(lineParts[p.lineId] ?? const <DemoLinePart>[]).any((x) => x.payment.id == p.allocationId)) continue;
+      paid[p.lineId] = (paid[p.lineId] ?? 0) + p.cents;
+    }
+    return PurchaseBankLines(
+      from: from == null ? null : read(lineOf(from), null),
+      paidBy: [
+        for (final l in allLines)
+          if (paid[l.id] case final cents?) read(l, cents),
+      ],
+    );
+  }
+
+  /// The undo of L5's link alone for the bill's payment [part] of [lineId]: the bill stays paid by a payment
+  /// reported as made, which a movement out may reconcile again.
+  void unlinkBill(String lineId, DemoLinePart part, String requestId, String reason) {
+    final paid = _billPaid.values.firstWhere((p) => p.allocationId == part.payment.id);
+    _billPaid.removeWhere((_, p) => p.allocationId == paid.allocationId);
     final line = lineOf(lineId);
     unlinkedBillPayments.add((
       payment: OutgoingCandidate(
@@ -253,7 +352,6 @@ mixin DemoBankLineEnds implements BankStatementRepository {
       currency: line.currency,
     ));
     unreconciliations[requestId] = (lineId: lineId, paymentId: paid.allocationId, reason: reason);
-    return true;
   }
 }
 

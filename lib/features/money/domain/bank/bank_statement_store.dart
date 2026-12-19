@@ -67,11 +67,14 @@ abstract interface class BankStatementRepository {
 
   /// Undoes the reconciliation of money out, once, for [reason]: the
   /// movement is open again and its payment reported again; the undoing is
-  /// kept on record. The same [requestId] again changes nothing.
+  /// kept on record. The same [requestId] again changes nothing. #5202 --
+  /// [paymentId] names the payment to unlink of a movement that carries
+  /// several; null is its only one.
   Future<BankLineStatus?> unreconcileOut(
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   });
 
   /// Undoes the match of money in to an invoice, once, for [reason] (0650):
@@ -98,6 +101,8 @@ abstract interface class BankStatementRepository {
 
   /// #5136 L5 -- money out pays the supplier's bill [bill]: the payment is
   /// reported on the line's value day and reconciled with it in one act.
+  /// #5202 -- for the least of what is left of the line and what remains
+  /// of the bill.
   /// The same [requestId] again changes nothing.
   Future<BankLineStatus?> payBill(
     String lineId, {
@@ -108,10 +113,12 @@ abstract interface class BankStatementRepository {
   /// #5136 L5 -- undoes a movement out that pays a bill AND reverses that
   /// payment, for [reason]: the movement is open again and the bill too.
   /// [unreconcileOut] undoes the link alone and leaves the bill paid.
+  /// #5202 -- [paymentId] as for [unreconcileOut].
   Future<BankLineStatus?> reverseBillPayment(
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   });
 
   /// #5136 L6 -- money in still open is the arrival of the provider's payout
@@ -160,6 +167,11 @@ abstract interface class BankStatementRepository {
     required String invoiceId,
     required String requestId,
   });
+
+  /// #5201 -- the line the purchase [purchaseId] was recorded from and the
+  /// lines that carry a payment of it; empty for who does not read the bank
+  /// statements.
+  Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId);
 
   /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
   /// again and the refund stays recorded. The same [requestId] again changes

@@ -16,7 +16,7 @@
 -- (recordOutgoingPayments; a biller is refused, 42501): the payment is reported with the line's value day and
 -- reconciled in one act, the bill is paid, the same request answers the same. Refused: another currency and money in
 -- (DKB02), a line already reconciled (DKB01), a request id used for another line (22023). The candidates of a
--- movement out are the open bills of its currency of which the movement remains, for the person who may pay them.
+-- movement out are the open bills of its currency with something to pay (#5202), for the person who may pay them.
 -- The undo with the bill (reverse_bank_line_bill_payment_v1) needs a reason, unlinks the line and reverses the
 -- payment: the bill is open again; the undo of the link alone (unreconcile_bank_line_out_v1) leaves the bill paid.
 -- The commands are not anon's and the records are written by nobody.
@@ -299,8 +299,8 @@ select is(pg_temp.line('payer', pg_temp.v('l3')) #>> '{bill_candidates,0,referen
           'with the bill''s reference');
 select is(jsonb_array_length(pg_temp.line('reader', pg_temp.v('l3')) -> 'bill_candidates'), 0,
           'a reader who may not pay sees no bill to pay');
-select is(jsonb_array_length(pg_temp.line('payer', pg_temp.v('l5')) -> 'bill_candidates'), 0,
-          'a movement larger than what remains of the bill is offered none');
+select is(pg_temp.line('payer', pg_temp.v('l5')) #>> '{bill_candidates,0,id}', pg_temp.v('ob'),
+          '#5202: a movement larger than what remains of the bill is offered it too, to pay it exactly');
 select is(pg_temp.pay('payer', pg_temp.v('l3'), 1, '00000000-0000-4000-8000-0000085303a1') ->> 'status',
           'reconciled', 'the payer pays the bill from L3: the line is reconciled');
 select is((select state || '/' || reported_paid_on || '/' || amount_cents || '/' || payee_kind
@@ -345,7 +345,7 @@ select is(pg_temp.undo_in('biller', pg_temp.v('l1'), 'too late', '00000000-0000-
           'DKB06', 'a payment dated in a closed period of the books is not taken back');
 select ok(not has_function_privilege('anon', 'public.take_bank_line_payment_v1(uuid, uuid, uuid)', 'execute')
           and not has_function_privilege('anon', 'public.pay_bill_from_bank_line_v1(uuid, uuid, int, uuid)', 'execute')
-          and not has_function_privilege('anon', 'public.reverse_bank_line_bill_payment_v1(uuid, text, uuid)', 'execute'),
+          and not has_function_privilege('anon', 'public.reverse_bank_line_bill_payment_v1(uuid, text, uuid, uuid)', 'execute'),
           'the commands are not anon''s');
 
 select * from finish();

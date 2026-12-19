@@ -47,7 +47,8 @@ begin
   if v_line.state = 'duplicate' then
     raise exception 'a duplicate movement is already decided' using errcode = 'DKB02';
   end if;
-  if public.bank_line_status(v_line) <> 'open' then
+  -- #5202: a movement partly paid reads open and is no such end.
+  if public.bank_line_status(v_line) <> 'open' or not public.bank_line_is_unmapped(v_line) then
     raise exception 'this movement is not open' using errcode = 'DKB01';
   end if;
   -- Set aside records that the line needs no match. It records no expense and balances no transfer.

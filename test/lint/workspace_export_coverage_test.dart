@@ -335,6 +335,10 @@ const Map<String, String> _notExported = {
       '#5136 — the record of such a payment taken back: it names a bank line, '
           'two ledger entries and two members of this server, which are '
           'exported themselves',
+  'bank_line_payments':
+      '#5202 — the further payments out one bank movement carries: it names a '
+          'bank line, a payment made and a member of this server, which are '
+          'exported themselves',
   'bank_line_reopenings':
       '#5136 — the record of such a movement reopened: it names a bank line, '
           'its closing record and a member of this server',

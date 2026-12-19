@@ -1,0 +1,67 @@
+{
+  "@@locale": "en",
+  "bankLineLeftToMap": "{left} of {total} still to map",
+  "@bankLineLeftToMap": {
+    "description": "#5202 Movement status: a debit partly mapped; both amounts arrive formatted in the line's currency.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineBillAwaiting": "Bill awaiting approval",
+  "@bankLineBillAwaiting": {
+    "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
+  "bankLineBillApproved": "Approved: pay with this line",
+  "@bankLineBillApproved": {
+    "description": "#5201 Movement status: the bill recorded from this debit is approved and is paid from it."
+  },
+  "bankOutRecordBill": "Record the supplier's bill",
+  "@bankOutRecordBill": {
+    "description": "#5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed."
+  },
+  "bankOutOpenBill": "Open the bill",
+  "@bankOutOpenBill": {
+    "description": "#5201 Money-out dialog action: open the bill recorded from this debit."
+  },
+  "bankOutUndoPayment": "Undo a payment",
+  "@bankOutUndoPayment": {
+    "description": "#5202 Money-out dialog action on a debit partly mapped: undo one of its payments."
+  },
+  "bankUndoWhichPayment": "Which payment is undone?",
+  "@bankUndoWhichPayment": {
+    "description": "#5202 Undo dialog: the debit carries several payments; the person picks one."
+  },
+  "purchaseBillNoCategory": "No category",
+  "@purchaseBillNoCategory": {
+    "description": "#5201 Bill dialog: the category choice that files the bill under none."
+  },
+  "purchaseBankFrom": "Recorded from the bank line of {day}: {amount}",
+  "@purchaseBankFrom": {
+    "description": "#5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBankPaidBy": "Paid by the bank line of {day}: {amount}",
+  "@purchaseBankPaidBy": {
+    "description": "#5201 Purchase detail: a bank line that carries a payment of this bill; {day} and {amount} arrive formatted, {amount} being what of the bill it paid.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

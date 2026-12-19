@@ -41,7 +41,8 @@ begin
   if v_line.amount_cents <= 0 then
     raise exception 'money out is no payout''s arrival' using errcode = 'DKB02';
   end if;
-  if public.bank_line_status(v_line) <> 'open' then
+  -- #5202: a movement partly paid reads open and is no such end.
+  if public.bank_line_status(v_line) <> 'open' or not public.bank_line_is_unmapped(v_line) then
     raise exception 'this movement is not open' using errcode = 'DKB01';
   end if;
   select * into v_payout from public.provider_payouts

@@ -395,3 +395,89 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     return setLine(lineId, BankLineStatus.open, invoice: (id: null, number: null));
   }
 }
+
+// #5202 -- the Demo's payments out of a movement out, by the server's rules
+// (reconcile_bank_line_out_v1, unreconcile_bank_line_out_v1 and
+// pay_bill_from_bank_line_v1 of 1208): a movement carries payments up to its
+// amount, reads reconciled once nothing is left and open otherwise, and its
+// undo names the payment it unlinks (none named: its only one). #5201 -- the
+// bill recorded from a debit, as the line reads it.
+/// A payment reported as made, with its currency, as a movement out may reconcile it.
+typedef DemoReportedPayment = ({OutgoingCandidate payment, String currency});
+
+/// One payment a movement out carries: a reported payment it reconciled, or (null) a bill's payment.
+typedef DemoLinePart = ({BankLinePayment payment, DemoReportedPayment? reported});
+
+/// The bookkeeping of the payments each movement out carries.
+mixin DemoBankLineParts {
+  StoredBankLine lineOf(String lineId);
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change);
+
+  /// #5201 -- the live bill recorded from [lineId], wired by the space.
+  BankLineBill? Function(String lineId) billOfLine = (_) => null;
+
+  /// The payments each movement out carries, first one first.
+  final lineParts = <String, List<DemoLinePart>>{};
+
+  /// [lineId] carries [payment] too; refused when more than what is left.
+  BankLineStatus mapPart(String lineId, BankLinePayment payment, {DemoReportedPayment? reported}) {
+    final line = lineOf(lineId);
+    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0) {
+      throw const PostgrestException(message: 'this movement already reconciles a payment', code: DkCode.dkb01);
+    }
+    if (payment.amountCents > line.leftCents) {
+      throw const PostgrestException(
+        message: 'the payment and the movement differ in amount or currency',
+        code: DkCode.dkb02,
+      );
+    }
+    (lineParts[lineId] ??= []).add((payment: payment, reported: reported));
+    return refreshParts(lineId);
+  }
+
+  /// The payment [paymentId] (null: the only one) [lineId] lets go.
+  DemoLinePart takePart(String lineId, String? paymentId) {
+    final parts = lineParts[lineId] ?? const <DemoLinePart>[];
+    if (parts.isEmpty) {
+      throw const PostgrestException(message: 'this movement reconciles no payment', code: DkCode.dkb01);
+    }
+    if (paymentId == null && parts.length > 1) {
+      throw const PostgrestException(
+        message: 'this movement carries several payments: name the one to unlink',
+        code: DkCode.dkb02,
+      );
+    }
+    final part = paymentId == null ? parts.single : parts.where((p) => p.payment.id == paymentId).firstOrNull;
+    if (part == null) {
+      throw const PostgrestException(message: 'this movement does not carry that payment', code: DkCode.dkb02);
+    }
+    return part;
+  }
+
+  /// [lineId] no longer carries [part]; answers where the line stands.
+  BankLineStatus dropPart(String lineId, DemoLinePart part) {
+    lineParts[lineId]?.remove(part);
+    return refreshParts(lineId);
+  }
+
+  /// [lineId] as its payments make it: reconciled once nothing is left.
+  BankLineStatus refreshParts(String lineId) {
+    final parts = lineParts[lineId] ?? const <DemoLinePart>[];
+    final line = lineOf(lineId);
+    final left = -line.amountCents - parts.fold<int>(0, (sum, p) => sum + p.payment.amountCents);
+    return changeLine(
+      lineId,
+      (l) => l.copyWith(
+        status: parts.isNotEmpty && left == 0 ? BankLineStatus.reconciled : BankLineStatus.open,
+        billPayment: parts.firstOrNull?.payment.billPayment ?? false,
+        outgoingCandidates: const [],
+        billCandidates: const [],
+        parts: (remaining: left, payments: [for (final p in parts) p.payment]),
+      ),
+    );
+  }
+
+  /// The money-out [line] with the bill recorded from it.
+  StoredBankLine withLineBill(StoredBankLine line) =>
+      line.isMoneyIn ? line : line.copyWith(bill: (bill: billOfLine(line.id)));
+}
