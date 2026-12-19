@@ -171,7 +171,8 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
   /// A way out was refused because the task holds a change: ask, and leave
   /// with what was being popped when the person discards.
   Future<void> _leave(bool didPop, Object? result) async {
-    if (didPop) return;
+    // A screen's own guard refused the pop and asks itself (#4795): the route calls every handler, not only the refusing one.
+    if (didPop || UnsavedChangesGuard.around(context)) return;
     final navigator = Navigator.of(context);
     final route = ModalRoute.of(context);
     if (await confirmDiscardChanges(context)) {
@@ -186,8 +187,9 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
     session: widget.session,
     child: ValueListenableBuilder<bool>(
       valueListenable: widget.session.changes,
+      // #4795 -- inside a screen's own UnsavedChangesGuard the guard asks (Back and the router alike), never both.
       builder: (context, changed, child) => PopScope<Object?>(
-        canPop: !changed,
+        canPop: !changed || UnsavedChangesGuard.around(context),
         onPopInvokedWithResult: _leave,
         child: child!,
       ),

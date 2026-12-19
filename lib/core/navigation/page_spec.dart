@@ -36,9 +36,12 @@ class PageSpec<T> {
   /// while the feature is off, like every other route it owns. [under], when
   /// given, is the parent route's path the page is nested in (a page drawn
   /// inside a shell's branch, #4795 slice 9c): the route takes the rest of
-  /// [path], and the page keeps its whole address.
-  GoRoute route({GoRouterRedirect? guard, String? under}) => GoRoute(
+  /// [path], and the page keeps its whole address. [onExit], when given, is
+  /// asked before the page is left by the router (a menu entry, a link, the
+  /// browser): an editor passes `LeaveGuards.mayLeave` (#5242).
+  GoRoute route({GoRouterRedirect? guard, String? under, ExitCallback? onExit}) => GoRoute(
     path: under == null ? path : _below(under),
+    onExit: onExit,
     redirect: (context, state) => state.extra is T
         ? guard?.call(context, state)
         : fallback,

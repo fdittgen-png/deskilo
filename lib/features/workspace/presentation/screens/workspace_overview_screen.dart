@@ -31,7 +31,6 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
 import '../../domain/bi_analysis.dart';
@@ -46,11 +45,13 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/attention_providers.dart';
 import '../../providers/bi_providers.dart';
+import '../../providers/overview_new_actions.dart';
 import '../../providers/overview_today_cards.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
 import '../widgets/overview_layout_editor.dart';
+import '../widgets/overview_new_menu.dart';
 import '../widgets/setup_resume_banner.dart';
 import 'attention_screen.dart';
 
@@ -138,11 +139,11 @@ class _WorkspaceOverviewScreenState
       padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
       child: Text(text, key: ValueKey(key), style: title),
     );
+    final create = ref.watch(overviewNewActionsProvider)(context, ref); // #4935 -- one main action, New
+    final inShell = StatefulNavigationShell.maybeOf(context) != null;
     return Scaffold(
-      // Inside the navigation shell the shell's own bar is the title.
-      appBar: StatefulNavigationShell.maybeOf(context) != null
-          ? null
-          : AppBar(title: PageTitle(workspace?.name ?? l10n.overviewTitle)),
+      appBar: overviewBar(context, inShell: inShell, title: workspace?.name ?? l10n.overviewTitle, actions: create),
+      bottomNavigationBar: overviewNewBottomBar(context, create),
       body: FormScroll(
         key: const ValueKey('workspace-overview'),
         padding: AppSpacing.gutterAll,
