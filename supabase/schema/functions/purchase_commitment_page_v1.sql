@@ -25,7 +25,10 @@ begin
   -- p_lease_id names a workspace contract: a lease, or (0515) a rented room.
   if not exists (select 1 from public.premises_leases l where l.id = p_lease_id and l.workspace_id = p_workspace_id)
      and not exists (select 1 from public.room_rentals rr
-                      where rr.id = p_lease_id and rr.workspace_id = p_workspace_id) then
+                      where rr.id = p_lease_id and rr.workspace_id = p_workspace_id)
+     and not exists (select 1 from public.expense_schedules bc
+                      where bc.id = p_lease_id and bc.contract_id = p_lease_id and bc.origin = 'workspace_contract'
+                        and bc.workspace_id = p_workspace_id) then
     raise exception 'unknown lease';
   end if;
 
