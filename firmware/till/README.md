@@ -103,7 +103,7 @@ idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
 # CrowPanel P4 (10.1 in), with ESP-IDF v5.5.6's export.sh:
 idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
-bash test/host/run.sh       # payment, board, pairing code, calibration, server address and text rules on the host
+bash test/host/run.sh       # payment, board, pairing code, calibration, shared SPI bus, server address and text rules on the host
 bash test/host/run_ui.sh    # the screens in five languages (needs the LVGL of one build above)
 python3 ../../tools/build_till_strings.py --check       # the board's texts (l10n/till_*.json) are generated
 python3 ../../tools/till_flash.py --port <port> --build build   # refuses an image of another board (by MAC); then provision:
@@ -139,6 +139,10 @@ changing it in the app needs no new flash. When the app chooses another use, the
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
 images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.
+It runs on a change to any repository file those checks read, and only then: the fixtures and tools outside this folder
+are in its trigger paths, which `test/tool/firmware_change_classifier_test.dart` derives from the scripts and holds.
+On the E32R40T and E32R28T the panel and the touch share one SPI bus through `main/shared_spi.c`: the panel holds the bus
+until its pixel transfer ends, so a touch reading never runs during one, and every wait and transfer is bounded.
 `tools/till_flash.py` reads the image's chip from its build and passes it to esptool.
 
 ## Licences

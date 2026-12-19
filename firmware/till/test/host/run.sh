@@ -37,6 +37,10 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/touch_cal_test.c" "$here/../../main/touch_cal.c" -o "$out/touch_cal_test"
 "$out/touch_cal_test"
+# #4453 -- the panel and the touch on their one SPI bus: never together, every wait and transfer bounded
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/shared_spi_test.c" "$here/../../main/shared_spi.c" -o "$out/shared_spi_test"
+"$out/shared_spi_test"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/server_url_test.c" "$here/../../main/server_url.c" -o "$out/server_url_test"
 "$out/server_url_test"
