@@ -13,12 +13,14 @@ declare
   v_changes jsonb := '[]'::jsonb;
   k text;
 begin
-  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order'])) then
+  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order',
+                                       'purchase_order'])) then
     perform public.refuse('DKS02', jsonb_build_object('reason', 'journal_unknown', 'journal', p_args->>'journal'), 'unknown journal');
   end if;
   -- the series of quotations and of sales orders exist while the business makes those documents, as on the series page
   if (p_args->>'journal' = 'quote' and not public.feature_effective(p_workspace_id, 'customerQuotes'))
-     or (p_args->>'journal' = 'order' and not public.feature_effective(p_workspace_id, 'salesOrders')) then
+     or (p_args->>'journal' = 'order' and not public.feature_effective(p_workspace_id, 'salesOrders'))
+     or (p_args->>'journal' = 'purchase_order' and not public.feature_effective(p_workspace_id, 'purchaseOrders')) then
     perform public.refuse('DKS02', jsonb_build_object('reason', 'journal_off', 'journal', p_args->>'journal'),
       'this business makes no such documents');
   end if;
