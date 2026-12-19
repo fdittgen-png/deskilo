@@ -12508,6 +12508,15 @@
   "@consumptionRefusedPeriod": {
     "description": "#1449 consumption_refusals"
   },
+  "consumptionRefusedPrice": "The price of this service is now {price}. Nothing was recorded: check it and record again.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "The quantity must be between 1 and 999. Nothing was recorded.",
   "@consumptionRefusedQuantity": {
     "description": "#1449 consumption_refusals"
@@ -13225,6 +13234,24 @@
   "countryNameUS": "United States",
   "@countryNameUS": {
     "description": "Shown as the text in country names (core)."
+  },
+  "countryUnknownRecovery": "This workspace's country ({code}) is not in this app's list. The details that depend on it are not offered: choose the country in the workspace settings.",
+  "@countryUnknownRecovery": {
+    "description": "#5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "countryUnsupportedRecovery": "This workspace's country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.",
+  "@countryUnsupportedRecovery": {
+    "description": "#5115 the workspace's country is in the reference data with a banking scheme this app version has no form for",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "courtesyHint": "Printed before your name on documents. \"None\" prints the name alone.",
   "@courtesyHint": {
@@ -14184,9 +14211,21 @@
   "@demoExamplesTitle": {
     "description": "#4952 the Demo entry's examples: demoExamplesTitle"
   },
+  "demoNameApplesCrate": "Apples, crate",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Back room",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Bakery counter",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blue",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Boardroom",
   "@demoNameBoardroom": {
@@ -14196,9 +14235,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Branch shop",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Central depot",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Coffee beans",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depot reserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Eye level",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "First floor",
   "@demoNameFirstFloor": {
@@ -14207,6 +14262,10 @@
   "demoNameFrontCounter": "Front counter",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Gift basket",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Ground floor",
   "@demoNameGroundFloor": {
@@ -14219,6 +14278,10 @@
   "demoNameMainRoom": "Main room",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Main store",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Market stall",
   "@demoNameMarketStall": {
@@ -14235,6 +14298,22 @@
   "demoNameParking": "Parking",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Red",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Sales floor",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Shelf A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Size",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Syrup",
   "@demoNameSyrup": {
@@ -16393,6 +16472,74 @@
   "@eInvoiceDocumentUnconfirmed": {
     "description": "#3881 under a document the national platform took but has not confirmed yet"
   },
+  "eInvoiceDraftAct": "Create the purchase",
+  "@eInvoiceDraftAct": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftAlreadyLinked": "This invoice is already the evidence of another purchase.",
+  "@eInvoiceDraftAlreadyLinked": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftCreate": "Create the draft",
+  "@eInvoiceDraftCreate": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftCreated": "Draft purchase {number} created.",
+  "@eInvoiceDraftCreated": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDraftFailed": "The draft was not created. Try again: the same draft is kept, never doubled.",
+  "@eInvoiceDraftFailed": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftIntro": "The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.",
+  "@eInvoiceDraftIntro": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftNamed": "The invoice names {name}.",
+  "@eInvoiceDraftNamed": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDraftNet": "Net",
+  "@eInvoiceDraftNet": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftNotOpen": "Only a received invoice that is not a credit note becomes a purchase.",
+  "@eInvoiceDraftNotOpen": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftSupplierUnmapped": "Choose the supplier: the invoice names {name}, and no supplier of this space is linked to it.",
+  "@eInvoiceDraftSupplierUnmapped": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDraftTax": "VAT",
+  "@eInvoiceDraftTax": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
+  },
+  "eInvoiceDraftTitle": "Purchase from invoice {number}",
+  "@eInvoiceDraftTitle": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "eInvoiceEndpointIdField": "Electronic address",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -16549,6 +16696,10 @@
   "eInvoiceInboxRejected": "Rejected.",
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
+  },
+  "eInvoiceInboxStatusDrafted": "Purchase created",
+  "@eInvoiceInboxStatusDrafted": {
+    "description": "#5207 a supplier e-invoice becomes a purchase draft"
   },
   "eInvoiceInboxStatusMatched": "Matched to an expense",
   "@eInvoiceInboxStatusMatched": {
@@ -37057,6 +37208,14 @@
       }
     }
   },
+  "memberPartyCompany": "Company",
+  "@memberPartyCompany": {
+    "description": "Members page: the word beside an entry that is a company, not a person"
+  },
+  "memberPartyDevice": "Device",
+  "@memberPartyDevice": {
+    "description": "Members page: the word beside an entry that is a device, not a person"
+  },
   "memberPause": "Pause membership",
   "@memberPause": {
     "description": "Member sheet action: pause an active membership (formerly a hidden long-press)"
@@ -37610,6 +37769,18 @@
   "@membersOutcomeWrongStatus": {
     "description": "#3618 members at the desk: one member's outcome"
   },
+  "membersPartyCompanies": "Companies",
+  "@membersPartyCompanies": {
+    "description": "Members page: party filter and table chip: companies run as a managed profile"
+  },
+  "membersPartyDevices": "Devices",
+  "@membersPartyDevices": {
+    "description": "Members page: party filter and table chip: devices signed in as a kiosk"
+  },
+  "membersPartyPeople": "People",
+  "@membersPartyPeople": {
+    "description": "Members page: party filter and table chip: the people"
+  },
   "membersPauseFrom": "Paused from",
   "@membersPauseFrom": {
     "description": "#3858 the members' change task: the date it takes effect"
@@ -37682,28 +37853,8 @@
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
   },
-  "messageSearchColumnFound": "Result",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Groups",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "People, groups, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nothing matched.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "People",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Search people, groups and what was said.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Search",
@@ -38426,6 +38577,30 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}",
+  "@myMembershipAllowance": {
+    "description": "#4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts",
+    "placeholders": {
+      "included": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "myMembershipPlanShare": "Your plan: a {share} share",
+  "@myMembershipPlanShare": {
+    "description": "#4844 Settings, My membership: the member's plan as their subscription share, no amounts",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "myReservationsActionFailed": "This could not be done. Try again in a moment.",
   "@myReservationsActionFailed": {
     "description": "#2553 C3 My reservations: an action on a booking failed for no reason the server named."
@@ -38658,6 +38833,27 @@
   "myReservationsView": "View",
   "@myReservationsView": {
     "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
+  },
+  "mySessionsSourceFailed": "The classes of {source} could not be read.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Attended",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Missed",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Shown in a newer version of the app",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
   },
   "mySpacesAll": "All my places",
   "@mySpacesAll": {
@@ -39203,6 +39399,10 @@
   "numberSequenceJournalMember": "Members",
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
+  },
+  "numberSequenceJournalPurchaseOrder": "Purchase orders",
+  "@numberSequenceJournalPurchaseOrder": {
+    "description": "#5002 Number series: the series purchase orders are numbered by, when sent."
   },
   "numberSequenceJournalQuote": "Quotations",
   "@numberSequenceJournalQuote": {
@@ -40022,6 +40222,14 @@
   "overviewNeedsAttention": "Needs attention",
   "@overviewNeedsAttention": {
     "description": "#2583 the workspace overview"
+  },
+  "overviewNew": "New",
+  "@overviewNew": {
+    "description": "#4935 the Overview's one main action: opens a menu of what the person may create"
+  },
+  "overviewNewBooking": "New booking",
+  "@overviewNewBooking": {
+    "description": "#4935 a line of the Overview's New menu: opens Reserve to book a place"
   },
   "overviewNoPinned": "No tile is pinned: pin the figures you want to see here first.",
   "@overviewNoPinned": {
@@ -59163,6 +59371,16 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "@standaloneUnitDaysCount": {
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitHour": "hour",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -73288,6 +73506,10 @@
   "workspacePaperA4": "A4",
   "@workspacePaperA4": {
     "description": "#3852 settings: the A4 paper"
+  },
+  "workspacePaperByDesign": "The paper of each document's design",
+  "@workspacePaperByDesign": {
+    "description": "#5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper"
   },
   "workspacePaperFollows": "{paper} (usual in {country})",
   "@workspacePaperFollows": {

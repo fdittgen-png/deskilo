@@ -127,8 +127,10 @@ class WorkspaceSettingsForm {
   /// Re-default currency and zone from the catalog (spec §3); the owner
   /// can still override the currency before saving.
   void pickCountry(String code) {
-    final country = CountryCatalog.byCode(code);
     countryCode = code;
+    // #5115 -- only a listed country re-defaults them; nothing is read from another
+    final country = CountryCatalog.lookup(code);
+    if (country == null) return;
     currency.text = country.currencyCode;
     timezone.text = country.defaultTimezone;
     // #3852 — a paper the new country does not use follows it instead.

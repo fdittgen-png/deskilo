@@ -2,7 +2,8 @@
 //
 // #3634 PR 3b -- a waiting place is its own row under Next up, never a commitment: it names its class, business and
 // day; giving it up asks first, naming all three, and goes to the place's own host; an offered place can be taken for
-// the person's membership there; the rows stay readable at 320 and 390 wide.
+// the person's membership there; the rows stay readable at 320 and 390 wide. #4951 -- each act names its class to a
+// screen reader (two places of one class told apart by their day), keyed by its host and booking.
 import 'package:deskilo/core/data/host_composition.dart';
 import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
@@ -132,8 +133,8 @@ void main() {
       expect(find.text('Yoga Flow'), findsOneWidget);
       expect(find.textContaining('Studio Brighton'), findsOneWidget);
       expect(find.text('No. 3 on the waiting list'), findsOneWidget);
-      expect(find.byKey(const ValueKey('me-waiting-give-up-w1')), findsOneWidget);
-      expect(find.byKey(const ValueKey('me-waiting-take-w1')), findsNothing);
+      expect(find.byKey(const ValueKey('me-waiting-give-up-inst-studio-w1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('me-waiting-take-inst-studio-w1')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -143,7 +144,7 @@ void main() {
   ) async {
     final (port, hosts) =
         await _pump(tester, waitingPlacesOf(_composed([_row('w1', SessionBookingState.waiting, position: 1)]), _now));
-    await tester.tap(find.byKey(const ValueKey('me-waiting-give-up-w1')));
+    await tester.tap(find.byKey(const ValueKey('me-waiting-give-up-inst-studio-w1')));
     await tester.pumpAndSettle();
     final question = tester.widget<Text>(find.byKey(const ValueKey('me-waiting-give-up-question'))).data!;
     expect(question, contains('Yoga Flow'));
@@ -165,9 +166,38 @@ void main() {
       ),
     );
     expect(find.textContaining('A place is held for you until'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('me-waiting-take-o1')));
+    await tester.tap(find.byKey(const ValueKey('me-waiting-take-inst-studio-o1')));
     await tester.pumpAndSettle();
     expect(port.calls, ['book ws-studio session-o1 member-bruno']);
     expect(find.text('Booked: Yoga Flow at Studio Brighton'), findsOneWidget);
+  });
+
+  testWidgets('each act names its class, day and business to a screen reader; two places of one class are apart', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(
+      tester,
+      waitingPlacesOf(
+        _composed([
+          _row('w1', SessionBookingState.waiting, position: 1),
+          _row('o1', SessionBookingState.offered, offeredUntil: _now.add(const Duration(hours: 1)), inHours: 54),
+        ]),
+        _now,
+      ),
+    );
+    final labels = [
+      for (final key in const [
+        'me-waiting-give-up-inst-studio-w1',
+        'me-waiting-give-up-inst-studio-o1',
+        'me-waiting-take-inst-studio-o1',
+      ])
+        tester.getSemantics(find.byKey(ValueKey(key))).label,
+    ];
+    expect(labels.toSet(), hasLength(3), reason: 'every act is told apart');
+    expect(labels.first, startsWith('Give up: Yoga Flow, '));
+    expect(labels.first, endsWith('Studio Brighton'));
+    expect(labels.last, startsWith('Take the place: Yoga Flow, '));
+    semantics.dispose();
   });
 }

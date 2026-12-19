@@ -1,0 +1,5 @@
+{
+  "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
+  "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
+  "workspacePaperByDesign": "Das Papier des Layouts jedes Dokuments"
+}

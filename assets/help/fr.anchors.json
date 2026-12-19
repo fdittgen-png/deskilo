@@ -246,6 +246,7 @@
   "user.workspace.settings.units": "Unités de mesure",
   "user.workspace.settings.devices": "Appareils",
   "user.workspace.settings.devices-install": "Installer sur un terminal",
+  "user.workspace.settings.devices-update": "Mettre à jour un terminal",
   "user.workspace.settings.organisation": "Organisation",
   "user.businesses.summary": "Mes entreprises",
   "user.workspace.settings.address": "Adresse d'en-tête",

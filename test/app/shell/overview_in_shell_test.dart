@@ -49,8 +49,13 @@ void main() {
 
         expect(find.byType(WorkspaceOverviewScreen), findsOneWidget);
         expect(find.byType(ShellScreen), findsOneWidget);
-        // One app bar: the shell's own.
-        expect(find.byType(AppBar), findsOneWidget);
+        // The shell's bar names the page. At the desk the Overview's own bar
+        // holds only its main action, New (#4935), never a second title.
+        expect(find.byType(AppBar), width < 1000 ? findsOneWidget : findsNWidgets(2));
+        expect(
+          find.descendant(of: find.byType(AppBar), matching: find.byKey(const ValueKey('overview-new'))),
+          width < 1000 ? findsNothing : findsOneWidget,
+        );
         // ... naming the overview, not the tab it sits in.
         expect(
           find.descendant(

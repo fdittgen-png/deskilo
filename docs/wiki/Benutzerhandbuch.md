@@ -401,6 +401,8 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Kurse.** In Ich › **Entdecken** listet **Kurse** die Kurse, die Sie buchen können. Grenzen Sie sie mit **Kurs**, **Fachkraft** und **Stufe** ein (ein Filter erscheint, wenn es eine Auswahl gibt). **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Ein gebuchter Kurs behält **Zu meinem Kalender hinzufügen** in der Liste; ein Platz auf der Warteliste hat keinen. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
+**Ihre Kurse in Ihrer Liste.** Unter **Meine Daten** › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**, mit denselben Reitern **Anstehend**, **Vergangen** und **Storniert**, demselben Zeitraum und demselben Filter nach Betrieb. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. **Buchung stornieren**, **Verzichten** und **Platz nehmen** wirken in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
+
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
@@ -1624,7 +1626,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
-- Die Zahl an der Glocke und am App-Symbol addiert Ihre ausstehenden Bestätigungen und ungelesenen Nachrichten.
+- Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) gezählt.
 - Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](#ereignisse-und-bestätigungen) · [Ihre Daten, Ihre Rechte](#ihre-daten-ihre-rechte)
@@ -5235,6 +5237,30 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 - **Aktualisieren** schreibt ein neueres Paket desselben Terminals und behält seine Einstellungen, seine Identität und seine nicht abgerechneten Verkäufe. **Reparieren** schreibt dieselbe Version erneut und behält sie ebenfalls. Beide fragen nicht nach den Netzen.
 - **Konfigurieren**, neben einem Terminal, das sich gemeldet hat, wählt seine Verwendung, seinen Ort oder seine Anzeige wie auf seiner Karte, ohne es zu beschreiben; dann wartet die App, bis das Terminal seine neue Verwendung zeigt.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Ein Terminal aktualisieren
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Die Firmware eines Terminals wird über die Verbindung aktualisiert, die es nutzt. Ein Terminal im WLAN holt sich eine neuere Firmware selbst. Ein Terminal an seiner USB-Verbindung (das CrowPanel P4) sucht nicht danach: Es wird aus der App über sein Kabel aktualisiert. In beiden Fällen behält das Terminal seine Einstellungen, seine Identität und seine nicht abgeschlossenen Verkäufe, und eine neue Firmware, die nicht richtig startet, macht das Terminal selbst wieder rückgängig.
+
+**Schritte** (ein Terminal an seiner USB-Verbindung)
+
+1. Stecken Sie das Terminal mit einem datenfähigen USB-Kabel an dieses Gerät. Es erscheint unter **Terminals an diesem Gerät** in [Geräte](https://fdittgen-png.github.io/deskilo/#/settings/devices) und nennt die Firmware, die es ausführt.
+2. Tippen Sie neben seinem Anschluss auf **Aktualisieren**.
+3. Tippen Sie auf **Paketdateien wählen** und wählen Sie install.json und die darin genannten Abbilder einer neueren Version für dasselbe Terminalmodell.
+4. Tippen Sie auf **Aktualisieren**. Die App zeigt jeden Schritt wie bei einer Installation, und das Terminal ist fertig, sobald es sich nach dem Neustart meldet und seinen ersten Bildschirm zeigt.
+
+**Gut zu wissen**
+
+- **Aktualisieren** schreibt nur eine neuere Version als die, die das Terminal ausführt. Ein Paket, das nicht neuer ist, oder ein Terminal, dessen Version noch nicht bekannt ist, wird abgelehnt, bevor etwas geschrieben wird: Verbinden Sie das Terminal zuerst oder installieren Sie es.
+- **Über WLAN** sucht ein Terminal eine Minute nach dem Start nach einer Aktualisierung, danach alle sechs Stunden. Es nimmt nur eine Aktualisierung an, die mit einem Schlüssel signiert ist, dem seine Firmware vertraut, die für sein eigenes Terminalmodell und seinen Chip gebaut ist, neuer ist als die laufende Version und nicht unter der niedrigsten erlaubten Version liegt. Eine Firmware, die keinem Schlüssel vertraut, nimmt nie eine Aktualisierung über WLAN an.
+- Das Terminal schreibt die neue Firmware neben die laufende, während es weiter verkauft, und prüft sie vollständig, bevor es sie verwendet. Ein abgebrochener Download wird bis zu dreimal erneut versucht; ein gescheiterter ändert nichts, und das Terminal läuft mit seiner Firmware weiter.
+- Das Terminal startet erst in die neue Firmware neu, wenn nichts im Gang ist: keine gesendete und unbeantwortete Zahlung, keine aufbewahrte und nicht abgeschlossene Zahlung, kein Warenkorb und kein Bildschirm in Benutzung. Bis dahin wartet es. Für die Aktualisierung wird nichts gelöscht.
+- **Rückkehr zur vorherigen Firmware.** Nach dem Neustart ist die neue Firmware auf Probe. Ihre Aufzeichnungen müssen sich öffnen lassen, und ihr Bildschirm sowie ihre Touch-Eingabe oder Tasten müssen sofort funktionieren; der Server muss innerhalb von sechs Versuchen im Abstand von 30 Sekunden antworten. Bis dahin wird keine Zahlung angenommen und keine Aufzeichnung geändert. Schlägt eine Prüfung fehl oder startet das Terminal neu, bevor die Firmware angenommen wurde, kehrt das Terminal selbst zu der Firmware zurück, von der es kam. Eine Aktualisierung über WLAN bringt nie eine ältere Version.
+- **Reparieren** schreibt die Version, die das Terminal ausführt, über sein Kabel erneut, nachdem es nicht starten konnte oder seine Prüfungen nicht bestanden hat: der Weg zurück für ein Terminal, das nicht mehr hochfährt. Auch ein Terminal, dessen Version nicht bekannt ist, lässt sich reparieren. Ein Paket einer anderen Version wird abgelehnt.
+- **Aktualisieren** und **Reparieren** behalten die Einstellungen, die Identität und die nicht abgeschlossenen Verkäufe des Terminals und fragen nicht nach den WLAN-Netzen. Ein Paket, das sie überschreiben würde, wird abgelehnt, bevor etwas geschrieben wird. Vor dem Schreiben legt die App wie bei einer Installation eine Sicherung des Terminalspeichers auf diesem Gerät an, und eine abgebrochene Aktualisierung bietet am selben Anschluss **Fortsetzen** oder **Neu beginnen** an.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 
@@ -5926,6 +5952,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 **Gut zu wissen**
 
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](#reservierungslimit) oder mehr als eine [gleichzeitige Reservierung](#gleichzeitige-reservierungen) festgelegt haben.
+- Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
 - Administratoren erreichen diesen Bildschirm ebenfalls; die Bedienelemente, die Geld oder Rollen ändern, bleiben beim Inhaber.
 

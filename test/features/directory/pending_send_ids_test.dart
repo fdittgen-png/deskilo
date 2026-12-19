@@ -3,7 +3,7 @@
 // #3745 -- a send keeps its request id until the server answers: the same
 // text repeats with it, another text is another request, and an answered
 // send starts afresh.
-import 'package:deskilo/features/directory/domain/pending_send_ids.dart';
+import 'package:deskilo/core/ids/pending_send_ids.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -17,15 +17,16 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_attempt.dart';
+import '../../domain/payment_term_profile.dart';
 import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
 import '../../providers/business_day_provider.dart';
+import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import 'previewed_document_card.dart';
 import 'standalone_missing_text.dart';
@@ -64,7 +65,11 @@ class InvoiceFromDocument {
     required this.documentOf,
     required this.refusalText,
     required this.settled,
+    required this.terms,
   });
+
+  /// #4862 -- the payment terms the invoice falls due under: the document's named profile and its customer.
+  final InvoiceTermsKey terms;
 
   /// The prefix of every control's key (`quote-convert`, `order-invoice`).
   final String keys;
@@ -176,30 +181,27 @@ class _InvoiceFromDocumentState
   void initState() {
     super.initState();
     final today = ref.read(businessDayProvider);
-    _state = ValueNotifier(
-      _Invoicing(
-        serviceDate: today,
-        dueOn: addCalendarDays(today, ref.read(invoiceDueDaysProvider)),
-      ),
-    );
-    // The business's calendar and the payment term can arrive after the sheet opens: a date the person has not set follows
+    _state = ValueNotifier(_Invoicing(serviceDate: today, dueOn: _offeredDue(today)));
+    // The business's calendar and the payment terms can arrive after the sheet opens: a date the person has not set follows
     // them, one the person set is never overwritten.
+    void follow() {
+      final c = _state.value;
+      final service = _serviceTouched ? c.serviceDate : ref.read(businessDayProvider);
+      _state.value = c.withDates(serviceDate: service, dueOn: _dueTouched ? c.dueOn : _offeredDue(service));
+    }
+
     ref
-      ..listenManual<DateTime>(businessDayProvider, (was, now) {
-        final c = _state.value;
-        final service = _serviceTouched ? c.serviceDate : now;
-        final due = _dueTouched
-            ? c.dueOn
-            : addCalendarDays(service, ref.read(invoiceDueDaysProvider));
-        _state.value = c.withDates(serviceDate: service, dueOn: due);
-      })
-      ..listenManual<int>(invoiceDueDaysProvider, (was, now) {
-        final c = _state.value;
-        if (!_dueTouched) {
-          _state.value = c.withDates(dueOn: addCalendarDays(c.serviceDate, now));
-        }
-      });
+      ..listenManual<DateTime>(businessDayProvider, (_, _) => follow())
+      ..listenManual<int>(invoiceDueDaysProvider, (_, _) => follow())
+      ..listenManual<PaymentTermProfile?>(invoiceTermsInForceProvider(_source.terms), (_, _) => follow());
   }
+
+  /// #4862 -- the due date offered for [service]: after the payment terms in force, else the registered term days.
+  DateTime _offeredDue(DateTime service) => offeredDueOn(
+        service,
+        ref.read(invoiceTermsInForceProvider(_source.terms)),
+        days: ref.read(invoiceDueDaysProvider),
+      );
 
   /// Whether the person has chosen a date: a chosen date is theirs, whatever arrives later.
   bool _serviceTouched = false;

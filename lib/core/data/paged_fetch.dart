@@ -81,18 +81,28 @@ class ExportTooLargeException implements Exception {
 ///       .order('starts_at', ascending: true),
 /// );
 /// ```
+///
+/// #5277 — [countFirstPage] asks the first page for the exact number of rows
+/// the select matches, in the same response, and the read ends as soon as
+/// it holds that many: a list that fits in one page takes one round trip
+/// instead of a page and the empty page after it. Sound under any server
+/// cap (#1848): the end is the server's own count, never a short page.
+/// Off by default: the count costs the server a scan of the whole selection,
+/// which a long export pays for nothing.
 Future<List<Map<String, dynamic>>> fetchAllPages({
   required String table,
   required PostgrestTransformBuilder<PostgrestList> Function() build,
   int pageSize = _kExportPageSize,
   int maxRows = _kExportMaxRows,
   Future<int> Function()? count,
+  bool countFirstPage = false,
 }) async => (await _fetchAllPagesRead(
   table: table,
   build: build,
   pageSize: pageSize,
   maxRows: maxRows,
   count: count,
+  countFirstPage: countFirstPage,
 )).rows;
 
 /// [fetchAllPages] with what it may claim (#2587): the rows of a bounded
@@ -103,16 +113,31 @@ Future<ProvenancedRows<Map<String, Object?>>> _fetchAllPagesRead({
   int pageSize = _kExportPageSize,
   int maxRows = _kExportMaxRows,
   Future<int> Function()? count,
-}) => fetchPagesRead(
-  count: count,
-  table: table,
-  page: (from, to) async => [
-    for (final row in await build().range(from, to))
-      Map<String, dynamic>.from(row),
-  ],
-  pageSize: pageSize,
-  maxRows: maxRows,
-);
+  bool countFirstPage = false,
+}) {
+  int? total;
+  return fetchPagesRead(
+    count: count,
+    table: table,
+    page: (from, to) async {
+      // every counted row is read: the page after them is empty without a
+      // round trip, and an empty page ends the read
+      if (total case final counted? when from >= counted) return const [];
+      final query = build().range(from, to);
+      final PostgrestList rows;
+      if (countFirstPage && from == 0) {
+        final first = await query.count(CountOption.exact);
+        total = first.count;
+        rows = first.data;
+      } else {
+        rows = await query;
+      }
+      return [for (final row in rows) Map<String, dynamic>.from(row)];
+    },
+    pageSize: pageSize,
+    maxRows: maxRows,
+  );
+}
 
 /// [fetchPages] with the honest provenance of what it read (#2587).
 ///
@@ -216,13 +241,18 @@ List<List<String>> chunked(List<String> ids, [int size = _kInChunk]) => [
 
 /// #2011 — every row [build] selects for [ids]: the ids in bounded chunks,
 /// each chunk paged to the end ([fetchAllPages]). [build] filters by its
-/// chunk and orders totally.
+/// chunk and orders totally; [countFirstPage] as [fetchAllPages].
 Future<List<Map<String, dynamic>>> fetchAllIn({
   required String table,
   required List<String> ids,
   required PostgrestTransformBuilder<PostgrestList> Function(List<String> chunk)
       build,
+  bool countFirstPage = false,
 }) async => [
   for (final chunk in chunked(ids))
-    ...await fetchAllPages(table: table, build: () => build(chunk)),
+    ...await fetchAllPages(
+      table: table,
+      build: () => build(chunk),
+      countFirstPage: countFirstPage,
+    ),
 ];

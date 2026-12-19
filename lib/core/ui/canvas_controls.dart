@@ -32,6 +32,7 @@ class CanvasControls extends StatefulWidget {
     this.zoomStep = 1.4,
     this.fitBounds,
     this.fitKey,
+    this.scrollbarsOnlyWhenNeeded = false,
   });
 
   /// Canonical zoom limits and pan margin of every plan canvas (live plan,
@@ -63,6 +64,12 @@ class CanvasControls extends StatefulWidget {
   /// runs once per key, so panning/zooming — or editing the same level — is
   /// never yanked back, but switching levels re-fits.
   final String? fitKey;
+
+  /// #4822 — a read-only plan shows a scrollbar only on an axis where part
+  /// of [fitBounds] lies outside the view: a fitted plan has nothing to
+  /// scroll to, and a bar under it read as "this plan is too wide". The
+  /// editor keeps both bars, since there the empty canvas is room to draw.
+  final bool scrollbarsOnlyWhenNeeded;
 
   @override
   State<CanvasControls> createState() => _CanvasControlsState();
@@ -129,7 +136,10 @@ class _CanvasControlsState extends State<CanvasControls>
     _glide.forward(from: 0);
   }
 
-  double _scaleOf(Matrix4 m) => m.getMaxScaleOnAxis();
+  /// #4822 — the x scale. getMaxScaleOnAxis also reads the unscaled z
+  /// axis, so a plan fitted below 1:1 (a phone) read as 1: the bars and
+  /// the zoom steps worked from a window smaller than the one on screen.
+  double _scaleOf(Matrix4 m) => m.entry(0, 0);
 
   Offset _sceneTopLeft(Matrix4 m) {
     final s = _scaleOf(m);
@@ -261,8 +271,10 @@ class _CanvasControlsState extends State<CanvasControls>
               span: span.height,
             );
 
+            final (showH, showV) = _barsNeeded(tl, windowW, windowH);
             return Stack(
               children: [
+                if (showH)
                 Positioned(
                   left: 0,
                   bottom: 0,
@@ -284,6 +296,7 @@ class _CanvasControlsState extends State<CanvasControls>
                     },
                   ),
                 ),
+                if (showV)
                 Positioned(
                   top: 0,
                   right: 0,
@@ -330,6 +343,19 @@ class _CanvasControlsState extends State<CanvasControls>
           },
         );
       },
+    );
+  }
+
+  /// Which bars to draw for the visible scene window starting at [topLeft].
+  (bool, bool) _barsNeeded(Offset topLeft, double windowW, double windowH) {
+    final bounds = widget.fitBounds;
+    if (!widget.scrollbarsOnlyWhenNeeded || bounds == null) return (true, true);
+    const slack = 0.5;
+    return (
+      bounds.left < topLeft.dx - slack ||
+          bounds.right > topLeft.dx + windowW + slack,
+      bounds.top < topLeft.dy - slack ||
+          bounds.bottom > topLeft.dy + windowH + slack,
     );
   }
 

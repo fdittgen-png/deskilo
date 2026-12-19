@@ -54,6 +54,23 @@ final memberPaymentTermProfileProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
+/// #4862 -- what a new invoice is due under: the profile the document names, else the customer's own, else the business's
+/// default, as `invoice_maturity_freeze` reads it. A document that names none and has no customer yet is due under the
+/// default. Null while the business keeps no profiles, or before they are read: the registered term days stand then.
+typedef InvoiceTermsKey = ({String workspaceId, String? profileId, String? memberId});
+
+final invoiceTermsInForceProvider = Provider.autoDispose.family<PaymentTermProfile?, InvoiceTermsKey>((ref, key) {
+  if (!ref.watch(paymentTermProfilesOnProvider)) return null;
+  final profiles = ref.watch(paymentTermProfilesProvider(key.workspaceId)).value;
+  if (profiles == null) return null;
+  final member = key.memberId;
+  final own = key.profileId ??
+      (member == null
+          ? null
+          : ref.watch(memberPaymentTermProfileProvider((workspaceId: key.workspaceId, memberId: member))).value);
+  return profileInForce(profiles, own) ?? profileInForce(profiles, null);
+});
+
 /// What the owner does to the profiles, and what an admin asks for a member.
 final paymentTermProfileCommandsProvider = Provider<PaymentTermProfileCommands>(
   (ref) => PaymentTermProfileCommands(

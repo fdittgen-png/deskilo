@@ -294,13 +294,16 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   List<Widget> booking(ClassListing row) {
     final l = context.l10n;
+    // #4951 -- the short word on each act, the class it acts on (what, when, where, who gives it) for a screen reader
+    final spoken = [row.service, classBookedWords(context, format, row).when, ?row.name, ?row.teacher].join(', ');
+    Text named(String word) => Text(word, semanticsLabel: l.sessionActOn(word, spoken));
     return switch (row.state) {
       SessionBookingState.booked => [
         Text(l.sessionBookingYouAreIn),
         Wrap(children: [
-          TextButton(key: ValueKey('class-cancel-${row.id}'), onPressed: () => cancel(row), child: Text(l.sessionBookingCancel)),
+          TextButton(key: ValueKey('class-cancel-${row.id}'), onPressed: () => cancel(row), child: named(l.sessionBookingCancel)),
           TextButton.icon(key: ValueKey('class-calendar-${row.id}'), onPressed: () => unawaited(addToCalendar(row)),
-              icon: const Icon(Icons.event_available_outlined), label: Text(l.classAddToCalendar)),
+              icon: const Icon(Icons.event_available_outlined), label: named(l.classAddToCalendar)),
         ]),
       ],
       SessionBookingState.waiting => [Text(l.sessionBookingJoinedUnnumbered)],
@@ -311,7 +314,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
           onPressed: row.bookable
               ? () => unawaited(book(row))
               : null,
-          child: Text(switch (row.state) {
+          child: named(switch (row.state) {
             SessionBookingState.offered => l.sessionBookingTakePlace,
             _ when row.left == 0 => l.sessionBookingFull(0),
             _ => l.sessionBookingBook,

@@ -10,6 +10,16 @@ name: Tools · Lint preview
 #   gh workflow run lint-preview.yml --ref <branch>
 #
 # One job, the same pinned Flutter and package cache as Quality. It gates nothing: the Quality run stays the gate.
+#
+# 18 Dec 2026 -- two more jobs beside it, `gates` and `codegen`: the steps of Quality's "static gates" job that the lint
+# job does not run (stale base, l10n, codegen, analyze, code health; the package suites and the browser startup check
+# only for an item that touches them). A non-migration item merges on this run alone, and the batch's static gates
+# job is its only other check: on 18 Dec a gate that only the batch ran held a whole batch red for five hours.
+#
+# 19 Dec 2026 -- a fourth job, `crosscut`: an item that touches presentation, the app shell or a route also runs the
+# batch's cross-cutting folders (test/a11y, test/app, test/tool, test/features/task_recorder). Three items merged on a
+# green preview that ran none of them on 18 Dec, and each turned a batch red (the route golden, a text-size matrix
+# case, a recorded calendar journey). The list is fixed: no search for consumers.
 on:
   workflow_dispatch:
     inputs:
@@ -66,3 +76,147 @@ jobs:
       - if: failure()
         name: the failing tests
         run: grep -E '\[E\]|Some tests failed' lint-preview.log | head -60 || true
+
+  # The base is the newest integration branch: what the item is merged into.
+  gates:
+    name: static gates preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The base and what the item touches
+        id: scope
+        run: |
+          n=$(git branch -r --list 'origin/int/v3-r*' | sed 's/.*v3-r//' | sort -n | tail -1)
+          [ -n "$n" ] || { echo "::error::no integration branch found"; exit 1; }
+          base="origin/int/v3-r$n"
+          git diff --name-only "$(git merge-base HEAD "$base")" HEAD > "$RUNNER_TEMP/changed.txt"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          pk=$(sed -nE 's#^packages/([^/]+)/.*#\1#p' "$RUNNER_TEMP/changed.txt" | sort -u | tr '\n' ' ')
+          echo "packages=$pk" >> "$GITHUB_OUTPUT"
+          if grep -qE '^(lib/main[^/]*\.dart|web/|test/browser/)' "$RUNNER_TEMP/changed.txt"; then
+            echo "startup=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "startup=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "base $base; packages: ${pk:-none}"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - run: flutter pub get
+      - name: No recent change of the base is silently undone
+        env:
+          BASE: ${{ steps.scope.outputs.base }}
+        run: dart run tool/stale_base_guard.dart --head "$(git rev-parse HEAD)" --base "$BASE" --title "lint preview"
+      - name: l10n gate — the ARB pipeline is clean and committed
+        run: |
+          dart run tool/build_arb.dart
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n \
+            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+      # Quality resolves every package in its package steps before it analyzes the root, and the root analysis
+      # reads the packages' tests too: resolve them all first, or a package nobody touched fails on its imports.
+      - name: Resolve every package
+        run: |
+          for d in packages/*/; do
+            [ -f "$d/pubspec.yaml" ] || continue
+            (cd "$d" && flutter pub get >/dev/null) || { echo "::error::pub get failed in $d"; exit 1; }
+          done
+      - name: Analyze (lib + test)
+        run: dart analyze --fatal-infos
+      - name: Code health ratchet
+        run: dart run tool/code_health.dart --check
+      - name: Tests of the packages the item touches
+        if: steps.scope.outputs.packages != ''
+        env:
+          PACKAGES: ${{ steps.scope.outputs.packages }}
+        run: |
+          for pk in $PACKAGES; do
+            d="packages/$pk"
+            [ -d "$d/test" ] || continue
+            echo "::group::$d"
+            case "$pk" in
+              deskilo_push) (cd "$d" && flutter test) || exit 1 ;;
+              *) (cd "$d" && dart pub get && dart analyze --fatal-infos && dart test) || exit 1 ;;
+            esac
+            echo "::endgroup::"
+          done
+      - name: Browser startup regression
+        if: steps.scope.outputs.startup == 'true'
+        run: flutter test --platform chrome test/browser/deployment_base_web_test.dart
+
+  codegen:
+    name: codegen gate preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - run: flutter pub get
+      - name: codegen gate — build_runner output is committed
+        run: |
+          bash scripts/generated_drift.sh \
+            'dart run build_runner build --delete-conflicting-outputs' \
+            -- '*.g.dart' '*.freezed.dart'
+
+  crosscut:
+    name: cross-cutting folders preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Does the item touch presentation, the app shell or a route
+        id: scope
+        run: |
+          n=$(git branch -r --list 'origin/int/v3-r*' | sed 's/.*v3-r//' | sort -n | tail -1)
+          [ -n "$n" ] || { echo "::error::no integration branch found"; exit 1; }
+          base="origin/int/v3-r$n"
+          git diff --name-only "$(git merge-base HEAD "$base")" HEAD > "$RUNNER_TEMP/changed.txt"
+          if grep -qE '^(lib/.+/presentation/|lib/app/|lib/core/ui/|lib/.*route[^/]*[.]dart$)' "$RUNNER_TEMP/changed.txt"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "base $base: the item touches presentation or routes"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "base $base: no presentation or route change, nothing to run"
+          fi
+      - if: steps.scope.outputs.run == 'true'
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - if: steps.scope.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
+      - if: steps.scope.outputs.run == 'true'
+        run: flutter pub get
+      - name: test/a11y, test/app, test/tool and test/features/task_recorder
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          flutter test --concurrency=4 --timeout=120s --reporter=expanded \
+            test/a11y test/app test/tool test/features/task_recorder 2>&1 | tee crosscut-preview.log
+      - if: failure()
+        name: the failing tests
+        run: grep -E '[[]E[]]|Some tests failed' crosscut-preview.log | head -60 || true

@@ -69,12 +69,20 @@ void main() {
 
   test('the default country starts a device whose region and language say nothing', () {
     const unknown = Locale('sw', 'KE');
-    expect(initialCountryFor(unknown).code, 'FR');
-    expect(initialCountryFor(unknown, fallbackCountry: 'DE').code, 'DE');
-    expect(initialCountryFor(const Locale('fr', 'CH'), fallbackCountry: 'DE').code,
+    expect(initialCountryFor(unknown)?.code, 'FR');
+    expect(initialCountryFor(unknown, fallbackCountry: 'DE')?.code, 'DE');
+    expect(initialCountryFor(const Locale('fr', 'CH'), fallbackCountry: 'DE')?.code,
         'CH',
         reason: 'the device region still wins');
-    expect(initialCountryFor(const Locale('it'), fallbackCountry: 'DE').code, 'IT');
+    expect(initialCountryFor(const Locale('it'), fallbackCountry: 'DE')?.code, 'IT');
+  });
+
+  // #5115 -- an operator default the catalogue does not list suggests nothing: never France in its place.
+  test('an invalid configured default suggests no country', () {
+    const unknown = Locale('sw', 'KE');
+    expect(initialCountryFor(unknown, fallbackCountry: 'ZZ'), isNull);
+    expect(initialCountryFor(unknown, fallbackCountry: ''), isNull);
+    expect(initialCountryFor(const Locale('de', 'AT'), fallbackCountry: 'ZZ')?.code, 'AT');
   });
 
   test('every catalogue country and currency is a choice, and nothing else is', () {

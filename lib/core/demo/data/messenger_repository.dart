@@ -209,7 +209,13 @@ class FakeMessengerRepository extends DemoMessengerBook
   Future<List<ContextMessage>> spaceMessages(String conversation) async => _direct.spaceMessages(conversation);
 
   @override
-  Future<void> sendSpaceMessage(String conversation, String body) async => _direct.sendSpace(conversation, body);
+  Future<void> sendSpaceMessage(String conversation, String body, {String? requestId}) async {
+    // #5153 -- as send_conversation_message_v2: a request already answered is not written again.
+    if (requestId != null && !_answeredSpaceRequests.add(requestId)) return;
+    _direct.sendSpace(conversation, body);
+  }
+
+  final _answeredSpaceRequests = <String>{};
 
   @override
   Future<void> markSpaceConversationRead(String conversation) async => reads.add(conversation);

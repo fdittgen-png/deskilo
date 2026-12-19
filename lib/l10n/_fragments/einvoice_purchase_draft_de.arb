@@ -1,0 +1,16 @@
+{
+  "@@locale": "de",
+  "eInvoiceDraftAct": "Einkauf anlegen",
+  "eInvoiceDraftTitle": "Einkauf aus Rechnung {number}",
+  "eInvoiceDraftIntro": "Der Einkauf wird mit diesen Zahlen als Entwurf gespeichert, die Rechnung bleibt sein Beleg. Den Entwurf vervollständigen Sie bei den Einkäufen.",
+  "eInvoiceDraftNamed": "Die Rechnung nennt {name}.",
+  "eInvoiceDraftNet": "Netto",
+  "eInvoiceDraftTax": "USt.",
+  "eInvoiceDraftCreate": "Entwurf anlegen",
+  "eInvoiceDraftCreated": "Einkaufsentwurf {number} angelegt.",
+  "eInvoiceDraftSupplierUnmapped": "Wählen Sie den Lieferanten: Die Rechnung nennt {name}, und kein Lieferant dieses Bereichs ist mit ihr verknüpft.",
+  "eInvoiceDraftAlreadyLinked": "Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.",
+  "eInvoiceDraftNotOpen": "Nur eine empfangene Rechnung, die keine Gutschrift ist, wird zu einem Einkauf.",
+  "eInvoiceDraftFailed": "Der Entwurf wurde nicht angelegt. Versuchen Sie es erneut: Derselbe Entwurf bleibt erhalten, nie doppelt.",
+  "eInvoiceInboxStatusDrafted": "Einkauf angelegt"
+}

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import 'kit_card.dart';
+import 'kpi_trend_line.dart';
 
 /// The most columns a dashboard lays out, however wide it is.
 const int _maxColumns = 4;
@@ -138,7 +139,8 @@ class KpiTrendMark extends StatelessWidget {
 
 /// One figure: its [label], the [figure] itself, one line of [note] (the
 /// period it covers), and the [trend] with its worded [trendChange]. A tap
-/// runs [onTap].
+/// runs [onTap]. [trendPoints], oldest first, draw the figure's small line
+/// when there are enough of them ([KpiTrendLine]).
 ///
 /// #4066 — a tile that asks for something ([asks]: "To file") says so in
 /// words above its label and is outlined; one that only states a figure is
@@ -155,6 +157,7 @@ class KpiTile extends StatelessWidget {
     this.figureKey,
     this.tapKey,
     this.asks,
+    this.trendPoints = const [],
   });
 
   /// What the tile asks of the reader, in words; null when it only states.
@@ -168,6 +171,7 @@ class KpiTile extends StatelessWidget {
   final VoidCallback? onTap;
   final Key? figureKey;
   final Key? tapKey;
+  final List<num?> trendPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +230,7 @@ class KpiTile extends StatelessWidget {
                   Flexible(child: Text(change, style: text.labelSmall)),
               ],
             ),
+          KpiTrendLine(trendPoints),
         ],
       ),
     );

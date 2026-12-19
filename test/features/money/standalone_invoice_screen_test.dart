@@ -16,6 +16,7 @@ import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -119,6 +120,10 @@ void main() {
     await settle(tester);
   }
 
+  /// The due date the composer shows.
+  Future<DateTime?> dueShown(WidgetTester tester) async =>
+      tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value;
+
   for (final (name, size) in [('a phone', const Size(390, 844)), ('a desk window', const Size(1440, 900))]) {
     testWidgets('on $name: 1.5 hours is checked, issued and opened', (tester) async {
       await open(tester, size);
@@ -158,13 +163,22 @@ void main() {
     expect(tester.widget<FilledButton>(await reveal(tester, 'standalone-issue')).onPressed, isNull);
   });
 
-  testWidgets('the composer offers the business\'s day as the service date and the payment term after it', (tester) async {
+  testWidgets("#4862 the composer offers the business's day as the service date and its default payment terms after it", (tester) async {
     await open(tester, const Size(390, 844), extra: [invoiceDueDaysProvider.overrideWithValue(21)]);
     // The business's calendar day of the Demo's clock, not the device's: the two differ near midnight.
     final zone = container.read(currentWorkspaceProvider).value!.timezone;
     final day = businessDateOf(container.read(clockProvider).now(), zone);
     expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-service-date')).value, day);
-    expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value, addCalendarDays(day, 21));
+    expect(await dueShown(tester), addCalendarDays(day, 10),
+        reason: "the Demo business's default profile is Net 10; the reminder delay is not a payment term");
+  });
+
+  testWidgets('#4862 while the business keeps no profiles the registered term follows the service date', (tester) async {
+    await open(tester, const Size(390, 844),
+        extra: [invoiceDueDaysProvider.overrideWithValue(21), paymentTermProfilesOnProvider.overrideWithValue(false)]);
+    final zone = container.read(currentWorkspaceProvider).value!.timezone;
+    final day = businessDateOf(container.read(clockProvider).now(), zone);
+    expect(await dueShown(tester), addCalendarDays(day, 21));
   });
 
   /// #4712 -- names [choice] (a profile's name, or the customer's terms) in the invoice's payment terms, as a person picks it.
@@ -174,10 +188,6 @@ void main() {
     await tester.tap(find.text(choice).last);
     await settle(tester);
   }
-
-  /// The due date the composer shows.
-  Future<DateTime?> dueShown(WidgetTester tester) async =>
-      tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value;
 
   testWidgets("#4712 the invoice follows the customer's terms until it names a profile, whose due date it then proposes", (tester) async {
     await open(tester, const Size(390, 844), extra: [invoiceDueDaysProvider.overrideWithValue(21)]);
@@ -189,7 +199,7 @@ void main() {
     await chooseTerms(tester, '45 days end of month');
     expect(await dueShown(tester), paymentTermDueOn(day, 45, endOfMonth: true));
     await chooseTerms(tester, "The customer's terms");
-    expect(await dueShown(tester), addCalendarDays(day, 21), reason: "back to the customer's terms, back to the registered term");
+    expect(await dueShown(tester), addCalendarDays(day, 10), reason: "back to the customer's terms: the business's default, Net 10");
   });
 
   testWidgets('#4712 #4715 an invoice that names its terms is checked and issued, and freezes them as the server does', (tester) async {

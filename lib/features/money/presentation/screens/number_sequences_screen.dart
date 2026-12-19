@@ -36,6 +36,7 @@ import 'money_view_data.dart';
 bool _shown(NumberJournal journal, MoneyViewData gates) => switch (journal) {
   NumberJournal.quote => gates.customerQuotesOn,
   NumberJournal.order => gates.salesOrdersOn,
+  NumberJournal.purchaseOrder => gates.purchaseOrdersOn,
   _ => true,
 };
 

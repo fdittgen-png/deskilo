@@ -294,6 +294,7 @@ class _PlanCanvasState extends State<PlanCanvas>
               PlanCanvasMetrics.cellSize,
             ),
             fitKey: widget.plan.levelId,
+            scrollbarsOnlyWhenNeeded: true,
           ),
         ),
       ],

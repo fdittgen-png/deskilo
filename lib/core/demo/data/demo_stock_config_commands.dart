@@ -13,6 +13,7 @@ import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 
+import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_ids.dart';
 
@@ -80,34 +81,35 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     ),
   };
 
+  /// #4819 -- named in the language the Demo was entered in.
   final Map<String, StockPlaceConfig> _places = {
-    DemoStockPlace.main: const StockPlaceConfig(
-      id: DemoStockPlace.main, revision: 1, kind: 'warehouse', code: 'MAIN', name: 'Main store',
+    DemoStockPlace.main: StockPlaceConfig(
+      id: DemoStockPlace.main, revision: 1, kind: 'warehouse', code: 'MAIN', name: DemoNames.of(DemoName.mainStore),
       barcode: null, parentId: null, active: true, virtual: false, addressPath: 'MAIN',
     ),
-    DemoStockPlace.shelf: const StockPlaceConfig(
-      id: DemoStockPlace.shelf, revision: 1, kind: 'shelf', code: 'SHELF-A', name: 'Shelf A',
+    DemoStockPlace.shelf: StockPlaceConfig(
+      id: DemoStockPlace.shelf, revision: 1, kind: 'shelf', code: 'SHELF-A', name: DemoNames.of(DemoName.shelfA),
       barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SHELF-A',
     ),
     // #4293 -- two sites: the store (MAIN, as before) and a central depot, each with a sales
     // and a back-room zone, and one full five-level address MAIN-SALES-A03-B02-S4.
-    DemoStockPlace.depot: const StockPlaceConfig(
-      id: DemoStockPlace.depot, revision: 1, kind: 'site', code: 'DEPOT', name: 'Central depot',
+    DemoStockPlace.depot: StockPlaceConfig(
+      id: DemoStockPlace.depot, revision: 1, kind: 'site', code: 'DEPOT', name: DemoNames.of(DemoName.centralDepot),
       barcode: null, parentId: null, active: true, virtual: false, addressPath: 'DEPOT',
     ),
-    DemoStockPlace.sales: const StockPlaceConfig(
-      id: DemoStockPlace.sales, revision: 1, kind: 'zone', code: 'SALES', name: 'Sales floor',
+    DemoStockPlace.sales: StockPlaceConfig(
+      id: DemoStockPlace.sales, revision: 1, kind: 'zone', code: 'SALES', name: DemoNames.of(DemoName.salesFloor),
       barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       pickRole: 'picking', addressPath: 'MAIN${stockAddressJoint}SALES',
     ),
-    DemoStockPlace.back: const StockPlaceConfig(
-      id: DemoStockPlace.back, revision: 1, kind: 'zone', code: 'BACK', name: 'Back room',
+    DemoStockPlace.back: StockPlaceConfig(
+      id: DemoStockPlace.back, revision: 1, kind: 'zone', code: 'BACK', name: DemoNames.of(DemoName.backRoom),
       barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       pickRole: 'reserve', addressPath: 'MAIN${stockAddressJoint}BACK',
     ),
-    DemoStockPlace.depotBack: const StockPlaceConfig(
-      id: DemoStockPlace.depotBack, revision: 1, kind: 'zone', code: 'BACK', name: 'Depot reserve',
+    DemoStockPlace.depotBack: StockPlaceConfig(
+      id: DemoStockPlace.depotBack, revision: 1, kind: 'zone', code: 'BACK', name: DemoNames.of(DemoName.depotReserve),
       barcode: null, parentId: DemoStockPlace.depot, active: true, virtual: false,
       pickRole: 'reserve', addressPath: 'DEPOT${stockAddressJoint}BACK',
     ),
@@ -121,14 +123,15 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       barcode: null, parentId: DemoStockPlace.aisle, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SALES${stockAddressJoint}A03${stockAddressJoint}B02',
     ),
-    DemoStockPlace.eyeShelf: const StockPlaceConfig(
-      id: DemoStockPlace.eyeShelf, revision: 1, kind: 'shelf', code: 'S4', name: 'Eye level',
+    DemoStockPlace.eyeShelf: StockPlaceConfig(
+      id: DemoStockPlace.eyeShelf, revision: 1, kind: 'shelf', code: 'S4', name: DemoNames.of(DemoName.eyeLevel),
       barcode: null, parentId: DemoStockPlace.bay, active: true, virtual: false, pickRole: 'picking',
       addressPath: 'MAIN${stockAddressJoint}SALES${stockAddressJoint}A03${stockAddressJoint}B02${stockAddressJoint}S4',
     ),
     // #4170 -- a second site, and the places the server keeps for the goods on their way and the goods written off.
-    DemoStockPlace.branch: const StockPlaceConfig(
-      id: DemoStockPlace.branch, revision: 1, kind: 'warehouse', code: 'BRANCH', name: 'Branch shop',
+    DemoStockPlace.branch: StockPlaceConfig(
+      id: DemoStockPlace.branch, revision: 1, kind: 'warehouse', code: 'BRANCH',
+      name: DemoNames.of(DemoName.branchShop),
       barcode: null, parentId: null, active: true, virtual: false,
     ),
     DemoStockPlace.transit: const StockPlaceConfig(
@@ -303,19 +306,20 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     return (id: id, revision: revision, replayed: false);
   }
 
+  /// #4819 -- named in the language the Demo was entered in.
   final Map<String, StockDimension> _dimensions = {
-    'demo-dim-colour': const StockDimension(
-      id: 'demo-dim-colour', revision: 1, name: 'Colour', active: true,
+    'demo-dim-colour': StockDimension(
+      id: 'demo-dim-colour', revision: 1, name: DemoNames.of(DemoName.colour), active: true,
       values: [
-        StockDimensionValue(id: 'demo-val-red', label: 'Red', active: true),
-        StockDimensionValue(id: 'demo-val-blue', label: 'Blue', active: true),
+        StockDimensionValue(id: 'demo-val-red', label: DemoNames.of(DemoName.red), active: true),
+        StockDimensionValue(id: 'demo-val-blue', label: DemoNames.of(DemoName.blue), active: true),
       ],
     ),
-    'demo-dim-size': const StockDimension(
-      id: 'demo-dim-size', revision: 1, name: 'Size', active: true,
+    'demo-dim-size': StockDimension(
+      id: 'demo-dim-size', revision: 1, name: DemoNames.of(DemoName.size), active: true,
       values: [
-        StockDimensionValue(id: 'demo-val-m', label: 'M', active: true),
-        StockDimensionValue(id: 'demo-val-l', label: 'L', active: true),
+        const StockDimensionValue(id: 'demo-val-m', label: 'M', active: true),
+        const StockDimensionValue(id: 'demo-val-l', label: 'L', active: true),
       ],
     ),
   };

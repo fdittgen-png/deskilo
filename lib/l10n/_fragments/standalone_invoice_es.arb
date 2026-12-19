@@ -74,6 +74,7 @@
   "standaloneUnitJob": "trabajo",
   "standaloneUnitHoursCount": "{count, plural, one{{count} hora} other{{count} horas}}",
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{count} día} other{{count} días}}",
   "standaloneUnitJobsCount": "{count, plural, one{{count} trabajo} other{{count} trabajos}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"

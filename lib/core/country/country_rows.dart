@@ -36,3 +36,12 @@ List<Country> countriesOfReference(TaxReferenceSet set) {
     });
   return [for (final r in rows) r.country];
 }
+
+/// #5115 -- the codes of the rows in force whose banking scheme the app has no
+/// payment form for: the catalogue leaves them out, and names them unsupported
+/// rather than unknown, so a business there is told to update the app.
+Set<String> unsupportedCountriesOfReference(TaxReferenceSet set) => {
+      for (final row in set.resolved(null).where(TaxDomain.country))
+        if (row.value case final CountryValue v)
+          if (!BankingScheme.values.asNameMap().containsKey(v.bankingScheme)) row.country,
+    };

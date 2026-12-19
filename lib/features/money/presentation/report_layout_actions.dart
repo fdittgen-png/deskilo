@@ -129,11 +129,13 @@ Future<Uint8List?> tryLayoutPdf({
 }
 
 /// #3852 — the paper the business's letters and reports made now are
-/// printed on: its own choice, else its country's usual paper.
-Paper businessPaperOf(WidgetRef ref) {
+/// printed on: its own choice, else its country's usual paper; #5115: null
+/// (each design's own) while the business is loading or its country is not
+/// listed, never another country's.
+Paper? businessPaperOf(WidgetRef ref) {
   final workspace = ref.read(currentWorkspaceProvider).value;
   return Paper.fromWire(workspace?.paper) ??
-      CountryCatalog.byCode(workspace?.countryCode ?? '').paper;
+      CountryCatalog.lookup(workspace?.countryCode)?.paper;
 }
 
 /// #4119 -- the paper the document [kindId] is shown and printed on when it

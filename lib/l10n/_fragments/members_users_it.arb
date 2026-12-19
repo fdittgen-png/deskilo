@@ -5,5 +5,10 @@
   "membersBulkGiveRole": "Assegna un ruolo a {count, plural, one{1 membro} other{{count} membri}}",
   "membersRoleGiven": "Ruolo assegnato",
   "membersRoleHeld": "Ha già questo ruolo",
-  "membersGiveRoleChoose": "Quale ruolo? Ogni membro è verificato singolarmente; chi non può riceverlo è elencato con il motivo."
+  "membersGiveRoleChoose": "Quale ruolo? Ogni membro è verificato singolarmente; chi non può riceverlo è elencato con il motivo.",
+  "membersPartyPeople": "Persone",
+  "membersPartyDevices": "Dispositivi",
+  "membersPartyCompanies": "Aziende",
+  "memberPartyDevice": "Dispositivo",
+  "memberPartyCompany": "Azienda"
 }

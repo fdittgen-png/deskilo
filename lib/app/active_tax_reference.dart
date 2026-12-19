@@ -26,7 +26,7 @@ void activeTaxReference(Ref ref) {
   final captured = ref.watch(readyWorkspaceContextProvider);
   if (captured != null) {
     ActiveTaxReference.install(captured.taxReference.set);
-    CountryCatalog.install(countriesOfReference(captured.taxReference.set));
+    _installCountries(captured.taxReference.set);
     _installPostalGeography(captured.taxReference.set);
     return;
   }
@@ -36,10 +36,16 @@ void activeTaxReference(Ref ref) {
   final set = ref.watch(taxReferenceSetProvider).value;
   if (set != null && !set.isEmpty) {
     ActiveTaxReference.install(set);
-    CountryCatalog.install(countriesOfReference(set));
+    _installCountries(set);
     _installPostalGeography(set);
   }
 }
+
+/// #5115 -- the operating countries, and those this app cannot bank in yet.
+void _installCountries(TaxReferenceSet set) => CountryCatalog.install(
+  countriesOfReference(set),
+  unsupported: unsupportedCountriesOfReference(set),
+);
 
 /// #4536 -- the countries and subdivisions an address may name, from the same snapshot.
 void _installPostalGeography(TaxReferenceSet set) => PostalGeography.install(

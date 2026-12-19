@@ -9,10 +9,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/country/country_catalog.dart';
+import '../../../../core/i18n/country_recovery.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/payment_details_check.dart';
@@ -52,7 +54,8 @@ class PaymentInstructionsDraft {
   final problems = ValueNotifier<Map<String, PaymentDetailProblem>>(const {});
 
   /// Checks the fields for a business banking by [scheme]: true when they may be saved, else their problems show.
-  bool accepted(BankingScheme scheme) {
+  /// #5115 -- null: a country the app does not know, only what holds everywhere is checked.
+  bool accepted(BankingScheme? scheme) {
     problems.value = paymentDetailProblems(value, scheme);
     return problems.value.isEmpty;
   }
@@ -197,13 +200,24 @@ class PaymentInstructionsGroups {
   /// QR-IBAN (#2360).
   List<Widget> bank(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = CountryCatalog.byCode(countryCode).scheme;
+    // #5115 -- a country the app does not know offers no country's fields: only those holding a stored value
+    final lookup = CountryCatalog.resolve(countryCode);
+    final scheme = CountryCatalog.lookup(countryCode)?.scheme;
     final stored = draft.stored;
     final byIban = scheme == BankingScheme.sepa || scheme == BankingScheme.ch || scheme == BankingScheme.uk;
     final byCode = scheme == BankingScheme.uk || scheme == BankingScheme.us || scheme == BankingScheme.ca;
     final iban = _shown(byIban, stored.iban) || _shown(byIban, stored.bic);
     final local = _shown(byCode, stored.accountNumber) || _shown(byCode, stored.bankCode);
     return [
+      if (countryRecoveryText(context.l10n, lookup) case final recovery?) ...[
+        InlineBanner(
+          key: const Key('workspaceSettingsCountryRecovery'),
+          icon: Icons.public_off_outlined,
+          text: recovery,
+          severity: InlineBannerSeverity.info,
+        ),
+        const FormGap(),
+      ],
       if (iban) ...[
         FieldPair(
           firstFlex: 3,
@@ -248,7 +262,7 @@ class PaymentInstructionsGroups {
   /// wallets), or where one is stored.
   List<Widget> wallets(BuildContext context) {
     final l10n = context.l10n;
-    final used = CountryCatalog.byCode(countryCode).wallets;
+    final used = CountryCatalog.lookup(countryCode)?.wallets ?? const <String>[];
     final wero = _shown(used.contains('wero'), draft.stored.wero);
     final lydia = _shown(used.contains('lydia'), draft.stored.lydia);
     final weroField = _field('workspaceSettingsWero', draft.wero, l10n.paymentInstructionsWeroLabel,

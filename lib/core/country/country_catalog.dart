@@ -75,30 +75,48 @@ class Country {
 /// workspace creation form and sets its currency and time zone.
 abstract final class CountryCatalog {
   static List<Country>? _installed;
+  static Set<String> _unsupported = const {};
 
   /// The countries in catalogue order.
   static List<Country> get countries => _installed ?? bundledCountries;
 
   /// Replaces the bundled copy with the store's rows. An empty list is
   /// refused (a store that answers nothing must not empty every form).
-  static void install(Iterable<Country> rows) {
+  /// #5115 -- [unsupported] names the store's countries whose banking scheme
+  /// this app has no form for (an older app reading newer reference data).
+  static void install(Iterable<Country> rows, {Set<String> unsupported = const {}}) {
     final list = List<Country>.unmodifiable(rows);
-    if (list.isNotEmpty) _installed = list;
+    if (list.isEmpty) return;
+    _installed = list;
+    _unsupported = Set.unmodifiable({for (final c in unsupported) c.toUpperCase()});
   }
 
   /// Back to the bundled copy (tests).
-  static void reset() => _installed = null;
+  static void reset() {
+    _installed = null;
+    _unsupported = const {};
+  }
 
-  /// The catalog entry for [code]; an unknown code (old data, hand-typed
-  /// import) reads as the catalogue's first-listed fallback, France, rather
-  /// than crashing a form.
-  static Country byCode(String code) => countries.firstWhere(
-        (c) => c.code == code.toUpperCase(),
-        orElse: () => countries.firstWhere(
-          (c) => c.code == 'FR',
-          orElse: () => bundledCountries.firstWhere((c) => c.code == 'FR'),
-        ),
-      );
+  /// #5115 -- what [code] is to this app, and nothing more: no code is ever
+  /// read as another country. A business fact (its banking, wallets,
+  /// currency, paper) is taken only from a [CountryKnown]; the raw value of
+  /// any other answer is kept as it was stored.
+  static CountryLookup resolve(String? code) {
+    final raw = code?.trim() ?? '';
+    if (raw.isEmpty) return const CountryMissing();
+    final upper = raw.toUpperCase();
+    for (final c in countries) {
+      if (c.code == upper) return CountryKnown(c);
+    }
+    return _unsupported.contains(upper) ? CountryUnsupported(raw) : CountryUnknown(raw);
+  }
+
+  /// The catalogue entry for [code], or null when the catalogue does not
+  /// list it ([resolve] says why).
+  static Country? lookup(String? code) => switch (resolve(code)) {
+        CountryKnown(:final country) => country,
+        _ => null,
+      };
 
   static bool isKnown(String code) =>
       countries.any((c) => c.code == code.toUpperCase());
@@ -115,4 +133,37 @@ abstract final class CountryCatalog {
       stored,
     for (final c in countries) c.code,
   ];
+}
+
+/// #5115 -- the answer of [CountryCatalog.resolve].
+sealed class CountryLookup {
+  const CountryLookup();
+}
+
+/// No code: the workspace is still loading, is missing, or stores none.
+final class CountryMissing extends CountryLookup {
+  const CountryMissing();
+}
+
+/// A country the catalogue lists.
+final class CountryKnown extends CountryLookup {
+  const CountryKnown(this.country);
+  final Country country;
+}
+
+/// A country the reference store lists with a banking scheme this version of
+/// the app has no form for: an update brings it.
+final class CountryUnsupported extends CountryLookup {
+  const CountryUnsupported(this.raw);
+
+  /// The code as stored.
+  final String raw;
+}
+
+/// A code no list holds (a legacy row, a hand-typed import).
+final class CountryUnknown extends CountryLookup {
+  const CountryUnknown(this.raw);
+
+  /// The code as stored.
+  final String raw;
 }

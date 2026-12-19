@@ -195,6 +195,7 @@ async function run(
   body: Record<string, string>,
   configured = true,
   status = 202,
+  rows: Record<string, Row[]> = tables(),
 ) {
   resetTokenCacheForTests();
   await cachedAccessToken(SA, () => Promise.resolve("oauth-token"));
@@ -215,7 +216,7 @@ async function run(
         body: JSON.stringify(body),
       }),
       // deno-lint-ignore no-explicit-any
-      fakeSupabase(tables()) as any,
+      fakeSupabase(rows) as any,
     );
     assertEquals(res.status, status);
     return { res: status === 202 ? await res.json() : null, sent };
@@ -348,6 +349,28 @@ Deno.test("an unreadable installation id leaves no reference, never a partial on
     "notification",
     "token",
   ]);
+});
+
+Deno.test("#5193 an owner with two decisions about other members: the push sets no icon number", async () => {
+  const rows = tables();
+  const decision = (id: string) => ({
+    id,
+    workspace_id: WORKSPACE,
+    type: "reservation",
+    action: "created",
+    status: "pending",
+    actor_member_id: "m-it",
+    subject_member_id: "m-it",
+    payload: {},
+  });
+  rows.events.push(decision("ev-decide-1"), decision("ev-decide-2"));
+  const { sent } = await run({ note_id: "note-1" }, true, 202, rows);
+  const message = only(sent);
+  assertEquals(
+    Object.keys(message).sort(),
+    ["data", "notification", "token"],
+    "the app writes the inbox's number; a push leaves it as it is",
+  );
 });
 
 Deno.test("without the shared secret, a caller without the service credential sends nothing", async () => {

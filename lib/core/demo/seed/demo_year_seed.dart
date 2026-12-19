@@ -454,7 +454,7 @@ void seedDemoSites(
 void applyDemoVat(DemoMoney money) {
   final period = RegExp(r'^\d{4}-\d{2}$');
   InvoiceLine taxed(InvoiceLine l) =>
-      l.vatPercent == 0 && l.vatCategory.isEmpty && period.hasMatch(l.label)
+      l.vatPercent == 0 && l.vatCategory.isEmpty && (l.kind == 'subscription' || period.hasMatch(l.label))
       ? l.copyWith(vatPercent: 20)
       : l;
   InvoiceVatTotal stated(InvoiceVatTotal t) => t.percent > 0

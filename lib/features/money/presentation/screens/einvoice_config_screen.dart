@@ -13,6 +13,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -60,6 +61,42 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
   bool _saving = false;
   bool _loaded = false;
 
+  /// #5148 — what the form held when it was read or last saved; Back asks only over a change to it.
+  Map<String, String>? _stored;
+
+  /// Every value the form sends, as [_save] sends it.
+  Map<String, String> _values() => {
+    ..._providerForm.values(),
+    'endpoint': _endpoint.text.trim(),
+    // Blank keeps the stored token — the owner can change the
+    // endpoint without re-typing a secret they cannot read.
+    'auth_value': _token.text.trim(),
+    'auth_header': _header.text.trim(),
+    'field_name': _field.text.trim(),
+    'endpoint_uat': _uatEndpoint.text.trim(),
+    'auth_value_uat': _uatToken.text.trim(),
+    'endpoint_dev': _devEndpoint.text.trim(),
+    'auth_value_dev': _devToken.text.trim(),
+    // #568 — the customer leg, same merge semantics.
+    'customer_endpoint': _customerEndpoint.text.trim(),
+    'customer_auth_value': _customerToken.text.trim(),
+    'customer_auth_header': _customerHeader.text.trim(),
+    'customer_field_name': _customerField.text.trim(),
+  };
+
+  bool get _dirty {
+    final stored = _stored;
+    if (stored == null) return false;
+    final now = _values();
+    return now.length != stored.length || now.entries.any((e) => stored[e.key] != e.value);
+  }
+
+  Listenable get _changes => Listenable.merge([
+    _providerForm.changes,
+    _endpoint, _token, _header, _field, _uatEndpoint, _uatToken, _devEndpoint, _devToken,
+    _customerEndpoint, _customerToken, _customerHeader, _customerField,
+  ]);
+
   @override
   void dispose() {
     _endpoint.dispose();
@@ -88,27 +125,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
       domain: 'money',
       message: 'e-invoice platform save failed',
       errorText: l10n.workspaceGenericError,
-      action: () => ref.read(eInvoiceTransmissionsProvider).setEInvoiceCredentials(
-            workspace.id,
-            {
-              ..._providerForm.values(),
-              'endpoint': _endpoint.text.trim(),
-              // Blank keeps the stored token — the owner can change the
-              // endpoint without re-typing a secret they cannot read.
-              'auth_value': _token.text.trim(),
-              'auth_header': _header.text.trim(),
-              'field_name': _field.text.trim(),
-              'endpoint_uat': _uatEndpoint.text.trim(),
-              'auth_value_uat': _uatToken.text.trim(),
-              'endpoint_dev': _devEndpoint.text.trim(),
-              'auth_value_dev': _devToken.text.trim(),
-              // #568 — the customer leg, same merge semantics.
-              'customer_endpoint': _customerEndpoint.text.trim(),
-              'customer_auth_value': _customerToken.text.trim(),
-              'customer_auth_header': _customerHeader.text.trim(),
-              'customer_field_name': _customerField.text.trim(),
-            },
-          ),
+      action: () => ref.read(eInvoiceTransmissionsProvider).setEInvoiceCredentials(workspace.id, _values()),
     );
     if (!mounted) return;
     setState(() => _saving = false);
@@ -118,6 +135,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _devToken.clear();
     _customerToken.clear();
     _providerForm.clearSecrets();
+    _stored = _values();
     ref
       ..invalidate(eInvoiceStatusProvider)
       ..invalidate(eInvoiceGatewayProvider);
@@ -153,6 +171,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _customerHeader.clear();
     _customerField.clear();
     _providerForm.load(const EInvoiceProviderStatus(configured: false));
+    _stored = _values();
     ref
       ..invalidate(eInvoiceStatusProvider)
       ..invalidate(eInvoiceGatewayProvider);
@@ -179,6 +198,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     _customerEndpoint.text = status.fields['customer_endpoint'] ?? '';
     _customerHeader.text = status.fields['customer_auth_header'] ?? '';
     _customerField.text = status.fields['customer_field_name'] ?? '';
+    _stored = _values();
   }
 
   /// The generic connector's endpoint and credential fields.
@@ -353,7 +373,10 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
     final status = statusAsync.value;
     if (status != null) _loadOnce(status);
 
-    return Scaffold(
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      refreshOn: _changes,
+      child: Scaffold(
       appBar: pageBar(context,
         title: l10n.einvoiceConfigTitle,
       ),
@@ -430,6 +453,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
               ],
             ),
       },
+      ),
     );
   }
 }
