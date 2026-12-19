@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #5248: 1213 restates member_statement (whole in 1204) from its snapshot (supabase/schema/functions,
+  // pg_get_functiondef of the replayed schema), which carries 1204's month units and its two DKN01 refusals; against that
+  // body the change is the deal block alone, applied only while priceNegotiations is on (8 lines, migration_share).
+  // pgTAP 930 runs it with the feature on and off.
+  'member_statement@1213',
   // #5202: 1208 restates pay_bill_from_bank_line_v1 (1202, patched by 1207) and reconcile_bank_line_out_v1 (0603, patched
   // since) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
   // those patches; against them the change is a payment up to what is left of the line, the first in the column and

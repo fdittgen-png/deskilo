@@ -140,14 +140,16 @@ typedef ShownCharge = ({String requestId, int unitCents});
 
 /// #5143 — the unit price a service charge of [service] is filed at on
 /// [today]: the subject's deal in force ([negotiation]'s active deal from its
-/// first day on), else the catalogue price. The server reads it the same way
-/// (negotiated_item_price), whether or not the deals feature is on.
+/// first day on), else the catalogue price. #5248 — a deal applies only while
+/// Price negotiations is on ([dealsOn]); off, it is kept but the catalogue
+/// price applies. The server reads it the same way (negotiated_item_price).
 int serviceUnitPrice(
   ServiceItem service,
   PriceNegotiation? negotiation, {
   required DateTime today,
+  required bool dealsOn,
 }) {
-  final deal = negotiation?.active;
+  final deal = dealsOn ? negotiation?.active : null;
   final inForce = deal != null && !deal.validFrom.isAfter(today);
   return (inForce ? deal.itemPrice('services', service.id) : null) ??
       service.priceCents;

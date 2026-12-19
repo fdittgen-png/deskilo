@@ -86,3 +86,9 @@ Map<String, String> memberLabels(Ref ref) =>
 final goodsOnDeliveryProvider = Provider<bool>(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.goodsDelivery),
 );
+
+/// #5248 -- whether Price negotiations is on: off, a member's deal is kept but not applied, and the catalogue price
+/// is the price shown and filed (negotiated_item_price reads the same switch).
+final priceNegotiationsOnProvider = Provider<bool>(
+  (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.priceNegotiations),
+);

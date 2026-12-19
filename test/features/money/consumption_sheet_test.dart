@@ -2,15 +2,16 @@
 //
 // #5143 — a service charge is filed once, at the price shown. The sheet
 // saves before it closes: a refusal keeps it open with what was entered;
-// the price is the deal's when one is in force, whether or not the deals
-// feature is switched on; a failed price read says so and offers the read
-// again; and one entry keeps one request id, so the same request twice is
-// one charge.
+// the price is the deal's when one is in force; a failed price read says so
+// and offers the read again; and one entry keeps one request id, so the same
+// request twice is one charge. #5248 — with Price negotiations off the deal
+// is kept but not applied: the catalogue price is shown and filed.
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
+import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/money/application/record_consumption.dart';
 import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
@@ -99,6 +100,27 @@ void main() {
     final charge = money.eventRepository!.events.last;
     expect(charge.payload['price_cents'], 120);
     expect(find.text('Consumption recorded — waiting for confirmation.'), findsOneWidget);
+  });
+
+  testWidgets('with Price negotiations off the deal is kept but the catalogue price is shown and filed', (tester) async {
+    final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: {'priceNegotiations': false});
+    final money = _money()..negotiations['member-1'] = _deal(120);
+    money.accountCommands.business = workspace;
+    await pumpMoney(tester, money: money, events: money.eventRepository, workspace: workspace);
+    await _openSheet(tester);
+
+    expect(find.text('Coffee — €1.50'), findsOneWidget);
+    expect(money.negotiationReads, 0, reason: 'no deal is read while the feature is off');
+    await _submit(tester);
+    expect(money.recordedServiceCharges, hasLength(1));
+    expect(money.eventRepository!.events.last.payload['price_cents'], 150);
+    expect(money.negotiations['member-1']?.active, isNotNull, reason: 'the deal itself is kept');
+  });
+
+  test('the unit price follows the switch: the deal on, the catalogue off', () {
+    final today = DateTime(2026, 11, 3);
+    expect(serviceUnitPrice(_coffee, _deal(120), today: today, dealsOn: true), 120);
+    expect(serviceUnitPrice(_coffee, _deal(120), today: today, dealsOn: false), 150);
   });
 
   testWidgets('a price changed meanwhile is refused, the sheet stays open and files at the new price', (tester) async {
@@ -198,6 +220,19 @@ void main() {
       });
       expect(changedUnitPrice(refusal!), 120, reason: 'refused with the price that applies');
       expect(money.recordedServiceCharges, isEmpty);
+    });
+
+    test('with Price negotiations off the deal\'s price is refused and the catalogue\'s files', () async {
+      final money = _money()..negotiations['member-1'] = _deal(120);
+      money.accountCommands.business = FakeWorkspaceRepository.withWorkspace(featureFlags: {'priceNegotiations': false});
+      Object? refusal;
+      await charge(money, requestId: 'req-1', unit: 120).catchError((Object e) {
+        refusal = e;
+        return '';
+      });
+      expect(changedUnitPrice(refusal!), 150, reason: 'refused with the catalogue price');
+      await charge(money, requestId: 'req-2');
+      expect(money.recordedServiceCharges, hasLength(1));
     });
 
     test('a month outside 01 to 12 is refused', () async {

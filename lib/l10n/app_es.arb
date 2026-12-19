@@ -9481,7 +9481,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada.",
+  "featurePriceNegotiationsDesc": "La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada. Con la función desactivada, los precios acordados se conservan pero no se aplican; los miembros pagan el precio del catálogo.",
   "featurePriceNegotiationsTitle": "Negociaciones de precios",
   "featurePrivacyRecordsDesc": "La empresa lleva en un registro sus políticas de conservación y sus almacenes de datos. Un aviso de privacidad y una retención indican una política en lugar de describirla con palabras; una empresa sin registros conserva sus palabras.",
   "@featurePrivacyRecordsDesc": {

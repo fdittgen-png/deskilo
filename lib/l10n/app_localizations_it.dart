@@ -16601,7 +16601,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata.';
+      'La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata. Con la funzione disattivata, i prezzi concordati sono conservati ma non applicati; i membri pagano il prezzo del catalogo.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Negoziazioni di prezzo';
