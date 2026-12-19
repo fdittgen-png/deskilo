@@ -115,5 +115,21 @@
   "devicesWaitClaim": "Die Übernahme des Codes durch das Terminal",
   "devicesWaitsSaved": "Die Wartezeiten sind auf diesem Gerät gespeichert.",
   "devicePairingClaimTimedOut": "Das Terminal hat seinen Code noch nicht übernommen. Der Code bleibt bis {time} gültig: Warten Sie erneut, oder ziehen Sie ihn zurück.",
-  "devicesWaitsInvalid": "Eine ganze Zahl von Sekunden, von {min} bis {max}."
+  "devicesWaitsInvalid": "Eine ganze Zahl von Sekunden, von {min} bis {max}.",
+  "devicesUsbRoleFlash": "Installationsanschluss: der USB-Seriell-Chip des Terminals",
+  "devicesUsbRoleNative": "Der eigene USB des Terminals: hier läuft seine Verbindung",
+  "devicesUsbRoleUnknown": "Ein Anschluss unbekannter Art",
+  "devicesUsbDriverMissing": "Ein {model} ist angeschlossen, aber der Treiber seines USB-Chips ist nicht installiert: Es hat noch keinen Anschluss. Installieren Sie den Treiber und schließen Sie das Terminal erneut an.",
+  "devicesUsbSearching": "Hier wird ein Terminal gesucht, das dieses Gerät verbindet.",
+  "devicesUsbSought": "Terminal {id} ist nicht mehr mit diesem Gerät verbunden. Es wird wieder gesucht: {tries, plural, =0{noch kein Versuch} one{bisher 1 Versuch} other{bisher {tries} Versuche}}.",
+  "devicesUsbSoughtGaveUp": "Terminal {id} wurde nicht wiedergefunden. Schließen Sie es an und verbinden Sie es über dieses Gerät.",
+  "devicesUsbForget": "Vergessen",
+  "devicesSearchTitle": "Ein Terminal wiederfinden",
+  "devicesSearchHint": "Wenn ein Terminal, das dieses Gerät verbindet, verschwindet (Kabel gezogen, Computer im Ruhezustand, anderer Anschluss, App neu gestartet), sucht dieses Gerät es von selbst wieder. Diese Grenzen werden nur auf diesem Gerät gespeichert.",
+  "devicesSearchFirst": "Erster Versuch nach (Sekunden)",
+  "devicesSearchLongest": "Längste Pause zwischen zwei Versuchen (Sekunden)",
+  "devicesSearchGiveUp": "Suche beenden nach (Minuten)",
+  "devicesSearchHello": "Warten, bis sich ein Terminal an einem Anschluss meldet (Sekunden)",
+  "devicesSearchInvalid": "Eine ganze Zahl, von {min} bis {max}.",
+  "devicesSearchShorterThanFirst": "Nicht kürzer als der erste Versuch."
 }

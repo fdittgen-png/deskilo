@@ -5,6 +5,7 @@ import '../../../../core/devices/esp_rom/board_install.dart';
 import '../../../../core/devices/esp_rom/board_settings.dart';
 import '../../../../core/devices/esp_rom/esp_rom_loader.dart';
 import '../../../../core/devices/esp_rom/firmware_package.dart';
+import '../../../../core/devices/usb_serial_refusal.dart';
 import '../../../../core/i18n/rate_format.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -45,5 +46,11 @@ String boardInstallFailureText(AppLocalizations l10n, Object error) => switch (e
   EspNoAnswer() => l10n.boardInstallNoAnswer,
   EspRefused() => l10n.boardInstallBoardRefused,
   EspVerifyFailed() => l10n.boardInstallVerifyFailed,
+  // #5125 -- the port itself, as the person can act on it
+  UsbSerialRefused(problem: UsbSerialProblem.inUse) => l10n.boardInstallPortInUse,
+  UsbSerialRefused(problem: UsbSerialProblem.accessDenied) => l10n.boardInstallPortDenied,
+  UsbSerialRefused(problem: UsbSerialProblem.driverMissing) => l10n.boardInstallDriverMissing,
+  UsbSerialRefused(problem: UsbSerialProblem.gone) => l10n.boardInstallPortGone,
+  UsbSerialRefused(problem: UsbSerialProblem.timedOut) => l10n.boardInstallNoAnswer,
   _ => l10n.boardInstallFailed,
 };

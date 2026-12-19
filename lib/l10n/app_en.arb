@@ -8348,6 +8348,10 @@
   "@boardInstallBoardRefused": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardInstallDriverMissing": "The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.",
+  "@boardInstallDriverMissing": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
   "boardInstallFailed": "The install stopped. Check the cable, close any other app that uses this port, and try again.",
   "@boardInstallFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
@@ -8454,6 +8458,18 @@
   "boardInstallPickHelper": "install.json and the images it names, as the firmware build packages them.",
   "@boardInstallPickHelper": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallPortDenied": "This computer refuses this port: it is switched off in the device manager or blocked by the computer's policy.",
+  "@boardInstallPortDenied": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortGone": "The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.",
+  "@boardInstallPortGone": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortInUse": "Another app is using this port. Close it (a serial monitor, another installer) and try again.",
+  "@boardInstallPortInUse": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
   },
   "boardInstallRefusedDuplicateName": "Two of the files chosen are named {file}. Nothing was written: choose the package's files once each.",
   "@boardInstallRefusedDuplicateName": {
@@ -14485,6 +14501,46 @@
   "@devicesColStatus": {
     "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
   },
+  "devicesSearchFirst": "First try after (seconds)",
+  "@devicesSearchFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchGiveUp": "Stop looking after (minutes)",
+  "@devicesSearchGiveUp": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHello": "Wait for a board to name itself on a port (seconds)",
+  "@devicesSearchHello": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHint": "When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.",
+  "@devicesSearchHint": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchInvalid": "A whole number, from {min} to {max}.",
+  "@devicesSearchInvalid": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts; [not a count: min, max] the bounds of the range a limit is chosen in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesSearchLongest": "Longest pause between tries (seconds)",
+  "@devicesSearchLongest": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchShorterThanFirst": "Not shorter than the first try.",
+  "@devicesSearchShorterThanFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchTitle": "Finding a board again",
+  "@devicesSearchTitle": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
   "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this device",
   "@devicesUsbBoard": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB",
@@ -14501,9 +14557,22 @@
   "@devicesUsbConnect": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
+  "devicesUsbDriverMissing": "A {model} is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.",
+  "@devicesUsbDriverMissing": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {model} is the board model",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
   "devicesUsbFailed": "This port could not be opened. Check the cable, or close another app that uses it.",
   "@devicesUsbFailed": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbForget": "Forget",
+  "@devicesUsbForget": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
   },
   "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.",
   "@devicesUsbHint": {
@@ -14520,6 +14589,43 @@
   "devicesUsbRefused": "This device was not allowed to use this USB port. Connect again and allow it when Android asks.",
   "@devicesUsbRefused": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbRoleFlash": "Flash port: the board's USB-to-serial chip",
+  "@devicesUsbRoleFlash": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleNative": "The board's own USB: where its link runs",
+  "@devicesUsbRoleNative": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleUnknown": "A port of unknown kind",
+  "@devicesUsbRoleUnknown": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbSearching": "Looking here for a board this device hosts.",
+  "@devicesUsbSearching": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbSought": "Board {id} is away from this device. Looking for it again: {tries, plural, =0{no try yet} one{1 try so far} other{{tries} tries so far}}.",
+  "@devicesUsbSought": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id, {tries} the tries made so far",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesUsbSoughtGaveUp": "Board {id} was not found again. Plug it in and connect it through this device.",
+  "@devicesUsbSoughtGaveUp": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   },
   "devicesUsbStop": "Stop",
   "@devicesUsbStop": {

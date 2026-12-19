@@ -14,6 +14,7 @@ import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/core/devices/pairing_waits.dart';
+import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
 import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref, TimeZoneMode;
@@ -178,6 +179,7 @@ Future<_Boards> _pump(
       ...extra,
       tillBoardPortProvider.overrideWithValue(port),
       pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
+      recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()),
       tillLayoutPortProvider.overrideWithValue(_Published(published)),
       servicesProvider.overrideWith(
         (ref) async => const [

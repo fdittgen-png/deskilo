@@ -12,6 +12,7 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_settings.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
+import 'package:deskilo/core/devices/usb_serial_refusal.dart';
 import 'package:deskilo/features/money/presentation/widgets/board_install_task.dart';
 import 'package:deskilo/features/money/providers/board_install_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -165,6 +166,24 @@ void main() {
       expect(_text(tester, 'board-install-failure'), said);
       expect(find.byKey(const ValueKey('board-install-step')), findsNothing);
       expect(tester.widget<FilledButton>(find.byKey(const ValueKey('board-install-start'))).onPressed, isNotNull);
+    });
+  }
+
+  // #5125 -- the port refused, each reason in the words the person can act on
+  for (final (problem, said) in [
+    (UsbSerialProblem.inUse, _en.boardInstallPortInUse),
+    (UsbSerialProblem.accessDenied, _en.boardInstallPortDenied),
+    (UsbSerialProblem.driverMissing, _en.boardInstallDriverMissing),
+    (UsbSerialProblem.gone, _en.boardInstallPortGone),
+    (UsbSerialProblem.timedOut, _en.boardInstallNoAnswer),
+    (UsbSerialProblem.failed, _en.boardInstallFailed),
+  ]) {
+    testWidgets('a port refused as ${problem.name} is said as such', (tester) async {
+      await _pump(tester, error: UsbSerialRefused('COM4', problem, code: 5));
+      await _tap(tester, 'board-install-pick');
+      await tester.enterText(find.byKey(const ValueKey('board-install-network-0')), 'Studio');
+      await _tap(tester, 'board-install-start');
+      expect(_text(tester, 'board-install-failure'), said);
     });
   }
 
