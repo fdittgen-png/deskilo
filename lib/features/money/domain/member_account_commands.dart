@@ -53,15 +53,13 @@ abstract interface class MemberAccountCommands {
   /// Records consumed services onto the monthly bill (#129, ADR 0008).
   /// Creates a PENDING service_charge event with a name+price snapshot —
   /// the ledger charge posts only on confirmation. Members self-report
-  /// (subject = self); admins/owner may record for any member. [period]
-  /// is 'yyyy-MM' and defaults server-side to the current month.
-  Future<void> recordServiceCharge({
-    required String workspaceId,
-    required String subjectMemberId,
-    required String serviceId,
-    required int quantity,
-    String? period,
-  });
+  /// (subject = self); admins/owner may record for any member. Answers the
+  /// event id.
+  ///
+  /// #5143 — filed once per [ServiceChargeRequest.requestId], at the unit
+  /// price shown; another price that applies is refused (DK409, with the
+  /// price that applies) and nothing is filed.
+  Future<String> recordServiceCharge(ServiceChargeRequest charge);
 
   /// Buys a package (RPC `buy_package`): raises the caller's cap for the
   /// current period and posts the price as a charge on their bill. Only a
@@ -77,4 +75,27 @@ abstract interface class MemberAccountCommands {
   /// #833 — an admin removing a record; the member concerned validates
   /// it when a rule says so. Returns the event id.
   Future<String> requestUsageRecordDelete(String recordId, {String reason});
+}
+
+/// #5143 — one service charge as the person entered it. [period] is
+/// 'yyyy-MM', a month 01 to 12. The same [requestId] again answers the first
+/// event; [expectedUnitCents] is the unit price the person was shown.
+class ServiceChargeRequest {
+  const ServiceChargeRequest({
+    required this.workspaceId,
+    required this.subjectMemberId,
+    required this.serviceId,
+    required this.quantity,
+    required this.period,
+    required this.requestId,
+    required this.expectedUnitCents,
+  });
+
+  final String workspaceId;
+  final String subjectMemberId;
+  final String serviceId;
+  final int quantity;
+  final String period;
+  final String requestId;
+  final int expectedUnitCents;
 }

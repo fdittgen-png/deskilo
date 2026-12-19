@@ -232,21 +232,78 @@ abstract class _$UpdatesSeen extends $AsyncNotifier<UpdateReadState> {
   }
 }
 
-/// The count uses the same authorized feed and pending-decision list as Alerts.
+/// #5193 — the one computation of what waits for me in the active space.
+/// The inbox, the app icon and the active space's tile all read it.
+/// It uses the same authorized feed and pending-decision list as Alerts.
 /// An unread pending event counts once, and direct messages stay in Messages.
+
+@ProviderFor(attentionReading)
+final attentionReadingProvider = AttentionReadingProvider._();
+
+/// #5193 — the one computation of what waits for me in the active space.
+/// The inbox, the app icon and the active space's tile all read it.
+/// It uses the same authorized feed and pending-decision list as Alerts.
+/// An unread pending event counts once, and direct messages stay in Messages.
+
+final class AttentionReadingProvider
+    extends
+        $FunctionalProvider<
+          AttentionReading,
+          AttentionReading,
+          AttentionReading
+        >
+    with $Provider<AttentionReading> {
+  /// #5193 — the one computation of what waits for me in the active space.
+  /// The inbox, the app icon and the active space's tile all read it.
+  /// It uses the same authorized feed and pending-decision list as Alerts.
+  /// An unread pending event counts once, and direct messages stay in Messages.
+  AttentionReadingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'attentionReadingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$attentionReadingHash();
+
+  @$internal
+  @override
+  $ProviderElement<AttentionReading> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AttentionReading create(Ref ref) {
+    return attentionReading(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AttentionReading value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AttentionReading>(value),
+    );
+  }
+}
+
+String _$attentionReadingHash() => r'f008b06d4d90ab72a0f84f165eed64a832ce612b';
+
+/// What the inbox shows: a source that is loading or failed counts as empty.
 
 @ProviderFor(workspaceAttention)
 final workspaceAttentionProvider = WorkspaceAttentionProvider._();
 
-/// The count uses the same authorized feed and pending-decision list as Alerts.
-/// An unread pending event counts once, and direct messages stay in Messages.
+/// What the inbox shows: a source that is loading or failed counts as empty.
 
 final class WorkspaceAttentionProvider
     extends
         $FunctionalProvider<AttentionCounts, AttentionCounts, AttentionCounts>
     with $Provider<AttentionCounts> {
-  /// The count uses the same authorized feed and pending-decision list as Alerts.
-  /// An unread pending event counts once, and direct messages stay in Messages.
+  /// What the inbox shows: a source that is loading or failed counts as empty.
   WorkspaceAttentionProvider._()
     : super(
         from: null,
@@ -281,4 +338,105 @@ final class WorkspaceAttentionProvider
 }
 
 String _$workspaceAttentionHash() =>
-    r'58a7ab45bb98b1c909229cf4fbf1efe1b1cd4aa6';
+    r'a9f5d8aa3d485e41e0a384de334d97632a49c95c';
+
+/// #5193 — the app icon's number: the inbox's total, but only once every
+/// source it reads was read. A loading source is [AsyncLoading], a failed
+/// one [AsyncError]: neither is a number to write on the icon.
+
+@ProviderFor(appBadgeCount)
+final appBadgeCountProvider = AppBadgeCountProvider._();
+
+/// #5193 — the app icon's number: the inbox's total, but only once every
+/// source it reads was read. A loading source is [AsyncLoading], a failed
+/// one [AsyncError]: neither is a number to write on the icon.
+
+final class AppBadgeCountProvider
+    extends
+        $FunctionalProvider<AsyncValue<int>, AsyncValue<int>, AsyncValue<int>>
+    with $Provider<AsyncValue<int>> {
+  /// #5193 — the app icon's number: the inbox's total, but only once every
+  /// source it reads was read. A loading source is [AsyncLoading], a failed
+  /// one [AsyncError]: neither is a number to write on the icon.
+  AppBadgeCountProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appBadgeCountProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appBadgeCountHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<int>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AsyncValue<int> create(Ref ref) {
+    return appBadgeCount(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<int> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<int>>(value),
+    );
+  }
+}
+
+String _$appBadgeCountHash() => r'8f8c8717d5bdd096e885bcb6445ac6ad4a284660';
+
+/// #5193 — the one writer of the app icon's number. A count that cannot be
+/// read leaves the icon as it was and is traced; it is never written as 0.
+
+@ProviderFor(appBadgeSync)
+final appBadgeSyncProvider = AppBadgeSyncProvider._();
+
+/// #5193 — the one writer of the app icon's number. A count that cannot be
+/// read leaves the icon as it was and is traced; it is never written as 0.
+
+final class AppBadgeSyncProvider extends $FunctionalProvider<void, void, void>
+    with $Provider<void> {
+  /// #5193 — the one writer of the app icon's number. A count that cannot be
+  /// read leaves the icon as it was and is traced; it is never written as 0.
+  AppBadgeSyncProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appBadgeSyncProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appBadgeSyncHash();
+
+  @$internal
+  @override
+  $ProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  void create(Ref ref) {
+    return appBadgeSync(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(void value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<void>(value),
+    );
+  }
+}
+
+String _$appBadgeSyncHash() => r'65e63b229e5f0a3209acf31188d63d7204a8d3fd';

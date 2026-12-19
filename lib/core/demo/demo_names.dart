@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4819 -- the names in the Demo's data (its levels, places, tills and goods) in the
+// #4819 -- the names in the Demo's data (its levels, places, tills, goods, stock places and variants) in the
 // language the visitor saw when the Demo was entered or reset, the way a
 // business names its own things in its own language. They are fixed for the
 // session: a later change of language renames nothing until the next Reset,
@@ -29,6 +29,20 @@ enum DemoName {
   installationCable,
   tenClassCard,
   trialClass,
+  mainStore,
+  shelfA,
+  centralDepot,
+  salesFloor,
+  backRoom,
+  depotReserve,
+  eyeLevel,
+  branchShop,
+  giftBasket,
+  applesCrate,
+  colour,
+  size,
+  red,
+  blue,
 }
 
 /// The language the Demo's names are written in, fixed when its data is built.
@@ -63,6 +77,26 @@ abstract final class DemoNames {
       DemoName.installationCable => l.demoNameInstallationCable,
       DemoName.tenClassCard => l.demoNameTenClassCard,
       DemoName.trialClass => l.demoNameTrialClass,
+      _ => _stock(l, name),
     };
   }
+
+  /// #4819 -- the stock's places, items and variants (a word of the app's own where it has one).
+  static String _stock(AppLocalizations l, DemoName name) => switch (name) {
+    DemoName.mainStore => l.demoNameMainStore,
+    DemoName.shelfA => l.demoNameShelfA,
+    DemoName.centralDepot => l.demoNameCentralDepot,
+    DemoName.salesFloor => l.demoNameSalesFloor,
+    DemoName.backRoom => l.demoNameBackRoom,
+    DemoName.depotReserve => l.demoNameDepotReserve,
+    DemoName.eyeLevel => l.demoNameEyeLevel,
+    DemoName.branchShop => l.demoNameBranchShop,
+    DemoName.giftBasket => l.demoNameGiftBasket,
+    DemoName.applesCrate => l.demoNameApplesCrate,
+    DemoName.colour => l.coloursHexLabel,
+    DemoName.size => l.demoNameSize,
+    DemoName.red => l.demoNameRed,
+    DemoName.blue => l.demoNameBlue,
+    _ => throw ArgumentError.value(name, 'name', 'not a stock name'),
+  };
 }

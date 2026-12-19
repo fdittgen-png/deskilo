@@ -1,0 +1,5 @@
+{
+  "countryUnknownRecovery": "El país de este espacio ({code}) no figura en la lista de la aplicación. No se ofrecen los datos que dependen de él: elija el país en los ajustes del espacio.",
+  "countryUnsupportedRecovery": "El país de este espacio ({code}) requiere una versión más reciente de la aplicación. No se ofrecen los datos que dependen de él: actualice la aplicación.",
+  "workspacePaperByDesign": "El papel del diseño de cada documento"
+}

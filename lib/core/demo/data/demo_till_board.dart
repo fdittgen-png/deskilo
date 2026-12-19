@@ -82,7 +82,7 @@ class DemoTillBoards implements TillBoardPort {
     lastSeen: _now().subtract(_contactAge),
     purpose: TillBoardPurpose.priceTag,
     tagItemId: 'demo-item-basket',
-    tagItemName: 'Gift basket',
+    tagItemName: DemoNames.of(DemoName.giftBasket), // #4819
   );
 
   /// #4473 -- a seat display bound to the studio's second seat; the owner may move it to another place on the plan.

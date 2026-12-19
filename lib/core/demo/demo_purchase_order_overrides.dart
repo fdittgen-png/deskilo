@@ -32,7 +32,9 @@ FakePurchaseOrderRepository demoPurchaseOrders(
     services: () => money.services,
     now: () => fixture.seededAt,
     currency: currency,
-  )..orderBills = purchasing.purchases.orderBills;
+  )
+    ..orderBills = purchasing.purchases.orderBills
+    ..drawNumber = (journal) => demoDrawNumber(money, journal); // #5002
   if (seeded) seedDemoPurchaseOrders(repo, fixture.seededAt);
   // #4968 -- an approved bill is matched against the goods its order accepted, as the server holds it
   purchasing.purchases.orderOfBill = (purchaseId) {

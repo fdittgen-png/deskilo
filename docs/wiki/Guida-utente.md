@@ -401,6 +401,8 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Lezioni.** In Io › **Scopri**, **Lezioni** elenca i corsi che può prenotare. Li restringa con **Corso**, **Professionista** e **Livello** (un filtro compare quando c’è una scelta). **Prenotare** prenota subito il suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Un corso prenotato mantiene **Aggiungi al mio calendario** nell’elenco; un posto in lista d’attesa non lo ha. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
+**Le sue lezioni nel suo elenco.** In **I miei dati** › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**, con le stesse schede **In arrivo**, **Passate** e **Annullate**, lo stesso periodo e lo stesso filtro per attività. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. **Annullare la prenotazione**, **Rinuncia** e **Prendi il posto** agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
+
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
@@ -1624,7 +1626,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 - Viene avvisato delle richieste in attesa della sua conferma e dei messaggi: nel feed e sulla campanella, con una push quando la sua installazione ha configurato le push e, nell'app installata (non nel browser), con un promemoria sul suo dispositivo 15 minuti prima di una prenotazione per la quale non ha ancora fatto il check-in.
 - DesKilo non invia e-mail proprie: le sole e-mail sono quelle del suo account (conferma di iscrizione, reimpostazione della password).
-- Il conteggio sulla campanella e sull'icona dell'app somma le sue conferme in sospeso e i messaggi non letti.
+- La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
 - Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema.
 
 **Vedi anche:** [Eventi e conferme](#eventi-e-conferme) · [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti)
@@ -5231,6 +5233,30 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 - **Aggiorna** scrive un pacchetto più recente dello stesso terminale e mantiene le sue impostazioni, la sua identità e le sue vendite non chiuse. **Ripara** riscrive la stessa versione e li mantiene anch'esso. Nessuno dei due chiede le reti.
 - **Configura**, accanto a un terminale che si è presentato, sceglie il suo uso, il suo posto o ciò che mostra, come sulla sua scheda, senza scriverlo; poi l'app attende che il terminale mostri il suo nuovo uso.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Aggiorna un terminale
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Il firmware di un terminale si aggiorna tramite il collegamento che usa. Un terminale in Wi-Fi prende da solo un firmware più recente. Un terminale sul suo collegamento USB (il CrowPanel P4) non lo cerca: si aggiorna dall'app, tramite il suo cavo. In entrambi i casi il terminale conserva le sue impostazioni, la sua identità e le sue vendite non saldate, e un nuovo firmware che non si avvia bene viene annullato dal terminale stesso.
+
+**Passaggi** (un terminale sul suo collegamento USB)
+
+1. Colleghi il terminale a questo dispositivo con un cavo USB che trasmette dati. Compare sotto **Terminali su questo dispositivo** in [Dispositivi](https://fdittgen-png.github.io/deskilo/#/settings/devices) e indica il firmware che esegue.
+2. Tocchi **Aggiorna** accanto alla sua porta.
+3. Tocchi **Scegli i file del pacchetto** e scelga install.json e le immagini che nomina, di una versione più recente per lo stesso modello di terminale.
+4. Tocchi **Aggiorna**. L'app mostra ogni passaggio, come per un'installazione, e il terminale è pronto non appena si annuncia dopo il riavvio e mostra la sua prima schermata.
+
+**Da sapere**
+
+- **Aggiorna** scrive solo una versione più recente di quella che il terminale esegue. Un pacchetto che non è più recente, o un terminale la cui versione non è ancora nota, viene rifiutato prima di scrivere qualsiasi cosa: colleghi prima il terminale, oppure lo installi.
+- **Tramite Wi-Fi**, un terminale cerca un aggiornamento un minuto dopo l'avvio, poi ogni sei ore. Accetta solo un aggiornamento firmato con una chiave di cui il suo firmware si fida, costruito per il proprio modello di terminale e il proprio chip, più recente della versione che esegue e non inferiore alla versione più bassa consentita. Un firmware che non si fida di alcuna chiave non accetta mai un aggiornamento tramite Wi-Fi.
+- Il terminale scrive il nuovo firmware accanto a quello che esegue mentre continua a vendere, e lo verifica per intero prima di usarlo. Un download che si interrompe viene ritentato fino a tre volte; uno fallito non cambia nulla, e il terminale continua con il suo firmware.
+- Il terminale si riavvia con il nuovo firmware solo quando non c'è nulla in corso: nessun pagamento inviato e senza risposta, nessun pagamento conservato e non saldato, nessun carrello né schermata in uso. Fino ad allora attende. Nulla viene cancellato per fare posto all'aggiornamento.
+- **Ritorno indietro.** Dopo il riavvio il nuovo firmware è in prova. Le sue registrazioni devono aprirsi, e il suo schermo e il suo touch o i suoi tasti devono funzionare subito; il server deve rispondere entro sei tentativi, a 30 secondi l'uno dall'altro. Fino ad allora non si accetta alcun pagamento e nessuna registrazione cambia. Se una verifica non riesce, o il terminale si riavvia prima che il firmware sia accettato, il terminale torna da solo al firmware da cui proveniva. Un aggiornamento tramite Wi-Fi non porta mai una versione più vecchia.
+- **Ripara** riscrive, tramite il suo cavo, la versione che il terminale esegue, dopo che non è riuscito ad avviarsi o a superare le sue verifiche: la via del ritorno per un terminale che non si avvia più. Anche un terminale la cui versione non è nota si può riparare. Un pacchetto di un'altra versione viene rifiutato.
+- **Aggiorna** e **Ripara** conservano le impostazioni, l'identità e le vendite non saldate del terminale, e non chiedono le reti Wi-Fi. Un pacchetto che le sovrascriverebbe viene rifiutato prima di scrivere qualsiasi cosa. Prima di scrivere, l'app conserva un backup della memoria del terminale su questo dispositivo, come per un'installazione, e un aggiornamento interrotto offre **Riprendi** o **Ricomincia** sulla stessa porta.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organizzazione
 
@@ -5922,6 +5948,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 **Da sapere**
 
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](#limite-di-prenotazioni) o più di una [prenotazione simultanea](#prenotazioni-simultanee).
+- Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
 - Anche gli amministratori accedono a questa schermata; i comandi che cambiano il denaro o i ruoli restano al proprietario.
 

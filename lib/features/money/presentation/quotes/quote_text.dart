@@ -13,7 +13,7 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart'
-    show StandaloneLine, lineUnitComposerHour, lineUnitHour, lineUnitJob, lineUnitPiece;
+    show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitHour, lineUnitJob, lineUnitPiece;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
@@ -81,18 +81,24 @@ Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {
   for (final c in customers) c.subjectId: c.displayName,
 };
 
+/// #5281 -- [count] of the composer's unit [code] in the words of [l10n] and in their number ("2,5 heures"); null for a
+/// unit the business named itself, which keeps its own label.
+String? composerUnitQuantity(AppLocalizations l10n, String code, num count) => switch (code) {
+  lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count),
+  lineUnitDay => l10n.standaloneUnitDaysCount(count),
+  lineUnitPiece => l10n.standaloneUnitPiecesCount(count),
+  lineUnitJob => l10n.standaloneUnitJobsCount(count),
+  _ => null,
+};
+
 /// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
 /// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
 String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
   final count = line.quantityValue;
   final quantity = count == null
       ? line.quantity
-      : switch (line.unitCode) {
-          lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count),
-          lineUnitPiece => l10n.standaloneUnitPiecesCount(count),
-          lineUnitJob => l10n.standaloneUnitJobsCount(count),
-          _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
-        };
+      : composerUnitQuantity(l10n, line.unitCode, count) ??
+          '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim();
   final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }

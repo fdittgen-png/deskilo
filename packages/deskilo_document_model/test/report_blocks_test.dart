@@ -32,6 +32,25 @@ void main() {
       expect(total.bold, isTrue);
     });
 
+    test('#4861 bold markers are never printed: a wrapped row is a bold row, other markers are dropped', () {
+      final blocks = parseReportMarkup(
+        '**Total** | **419,99 €**\n**F-2026-0402** — Bruno\n'
+        '# **Quote**\n> **small**\nItem **A** | 3\n | **12,00 €**',
+      );
+      final total = blocks[0] as ReportTableRow;
+      expect(total.cells, ['Total', '419,99 €']);
+      expect(total.bold, isTrue);
+      expect((blocks[1] as ReportText).text, 'F-2026-0402 — Bruno');
+      expect((blocks[2] as ReportHeading).text, 'Quote');
+      expect((blocks[3] as ReportMuted).text, 'small');
+      final mixed = blocks[4] as ReportTableRow;
+      expect(mixed.cells, ['Item A', '3']);
+      expect(mixed.bold, isFalse, reason: 'one bold word does not make the row bold');
+      final pushed = blocks[5] as ReportTableRow;
+      expect(pushed.cells, ['', '12,00 €']);
+      expect(pushed.bold, isTrue, reason: 'an empty first cell is not counted');
+    });
+
     test('blank lines collapse to one spacer and never lead', () {
       final blocks = parseReportMarkup('\n\nA\n\n\n\nB\n');
       expect(blocks.map((b) => b.runtimeType.toString()), [

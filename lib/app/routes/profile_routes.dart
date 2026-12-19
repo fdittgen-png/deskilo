@@ -13,6 +13,7 @@ import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/providers/sign_out.dart';
 import '../../features/me/presentation/me_data_tab.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
+import '../../features/money/presentation/widgets/my_membership_plan_tile.dart';
 import '../../features/profile/presentation/screens/backend_screen.dart';
 import '../../features/profile/presentation/screens/consent_screen.dart';
 import '../../features/profile/presentation/screens/developer_screen.dart';
@@ -39,6 +40,7 @@ List<RouteBase> profileRoutes(RouteEnv env) {
       path: '/settings',
       builder: (context, state) => SettingsScreen(
         masterDataOpens: (features, held) => masterDataKindsFor(features.contains, held).isNotEmpty,
+        membershipPlan: (memberId) => MyMembershipPlanTile(memberId: memberId),
       ),
     ),
     GoRoute(

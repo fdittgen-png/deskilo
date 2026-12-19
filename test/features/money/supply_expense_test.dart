@@ -94,14 +94,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('2 in stock'), findsOneWidget);
 
-    // Quantity 3 of a shelf of 2: the submit is disabled.
+    // Quantity 3 of a shelf of 2: refused under the service, the sheet
+    // stays open with what was entered and nothing is filed (#5143).
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
-    final submit = tester.widget<FilledButton>(
-        find.byKey(const ValueKey('consumption-submit')));
-    expect(submit.onPressed, isNull);
+    await tester.tap(find.byKey(const ValueKey('consumption-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('Not enough left in stock. Nothing was recorded.'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(money.recordedServiceCharges, isEmpty);
+
+    // Corrected to what the shelf holds, the same sheet files it.
+    await tester.tap(find.byIcon(Icons.remove));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('consumption-submit')));
+    await tester.pumpAndSettle();
+    expect(money.recordedServiceCharges.single.quantity, 2);
+    expect(find.text('Consumption recorded — waiting for confirmation.'), findsOneWidget);
+    await tester.tap(find.text('Add consumption'));
+    await tester.pumpAndSettle();
 
     // The empty shelf is offered greyed, not hidden.
     await tester.tap(find.byType(AppDropdownField<ServiceItem>));

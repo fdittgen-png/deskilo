@@ -1,0 +1,16 @@
+{
+  "@@locale": "it",
+  "eInvoiceDraftAct": "Crea l'acquisto",
+  "eInvoiceDraftTitle": "Acquisto dalla fattura {number}",
+  "eInvoiceDraftIntro": "L'acquisto viene salvato come bozza con questi importi, e la fattura resta il suo giustificativo. Completi la bozza tra gli acquisti.",
+  "eInvoiceDraftNamed": "La fattura indica {name}.",
+  "eInvoiceDraftNet": "Imponibile",
+  "eInvoiceDraftTax": "IVA",
+  "eInvoiceDraftCreate": "Crea la bozza",
+  "eInvoiceDraftCreated": "Bozza di acquisto {number} creata.",
+  "eInvoiceDraftSupplierUnmapped": "Scelga il fornitore: la fattura indica {name} e nessun fornitore di questo spazio è collegato a essa.",
+  "eInvoiceDraftAlreadyLinked": "Questa fattura è già il giustificativo di un altro acquisto.",
+  "eInvoiceDraftNotOpen": "Solo una fattura ricevuta che non sia una nota di credito diventa un acquisto.",
+  "eInvoiceDraftFailed": "La bozza non è stata creata. Riprovi: si conserva la stessa bozza, mai doppia.",
+  "eInvoiceInboxStatusDrafted": "Acquisto creato"
+}

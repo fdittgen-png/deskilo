@@ -14787,6 +14787,12 @@ abstract class AppLocalizations {
   /// **'The billing period must be a month (YYYY-MM). Nothing was recorded.'**
   String get consumptionRefusedPeriod;
 
+  /// A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies
+  ///
+  /// In en, this message translates to:
+  /// **'The price of this service is now {price}. Nothing was recorded: check it and record again.'**
+  String consumptionRefusedPrice(String price);
+
   /// #1449 consumption_refusals
   ///
   /// In en, this message translates to:
@@ -15596,6 +15602,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'United States'**
   String get countryNameUS;
+
+  /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.'**
+  String countryUnknownRecovery(String code);
+
+  /// #5115 the workspace's country is in the reference data with a banking scheme this app version has no form for
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.'**
+  String countryUnsupportedRecovery(String code);
 
   /// #912 courtesy title: courtesyHint
   ///
@@ -16749,11 +16767,29 @@ abstract class AppLocalizations {
   /// **'Or start with an example'**
   String get demoExamplesTitle;
 
+  /// #4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Apples, crate'**
+  String get demoNameApplesCrate;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Back room'**
+  String get demoNameBackRoom;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Bakery counter'**
   String get demoNameBakeryCounter;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get demoNameBlue;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16767,11 +16803,35 @@ abstract class AppLocalizations {
   /// **'Bottle deposit'**
   String get demoNameBottleDeposit;
 
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Branch shop'**
+  String get demoNameBranchShop;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Central depot'**
+  String get demoNameCentralDepot;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Depot reserve'**
+  String get demoNameDepotReserve;
+
+  /// #4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Eye level'**
+  String get demoNameEyeLevel;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16784,6 +16844,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Front counter'**
   String get demoNameFrontCounter;
+
+  /// #4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Gift basket'**
+  String get demoNameGiftBasket;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16802,6 +16868,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Main room'**
   String get demoNameMainRoom;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Main store'**
+  String get demoNameMainStore;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16826,6 +16898,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get demoNameRed;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Sales floor'**
+  String get demoNameSalesFloor;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf A'**
+  String get demoNameShelfA;
+
+  /// #4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get demoNameSize;
 
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
@@ -19358,6 +19454,78 @@ abstract class AppLocalizations {
   /// **'The platform has not confirmed this document yet. Ask it again later.'**
   String get eInvoiceDocumentUnconfirmed;
 
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the purchase'**
+  String get eInvoiceDraftAct;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already the evidence of another purchase.'**
+  String get eInvoiceDraftAlreadyLinked;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the draft'**
+  String get eInvoiceDraftCreate;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Draft purchase {number} created.'**
+  String eInvoiceDraftCreated(String number);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The draft was not created. Try again: the same draft is kept, never doubled.'**
+  String get eInvoiceDraftFailed;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.'**
+  String get eInvoiceDraftIntro;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice names {name}.'**
+  String eInvoiceDraftNamed(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get eInvoiceDraftNet;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Only a received invoice that is not a credit note becomes a purchase.'**
+  String get eInvoiceDraftNotOpen;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the supplier: the invoice names {name}, and no supplier of this space is linked to it.'**
+  String eInvoiceDraftSupplierUnmapped(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get eInvoiceDraftTax;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase from invoice {number}'**
+  String eInvoiceDraftTitle(String number);
+
   /// #2358 field: the electronic address
   ///
   /// In en, this message translates to:
@@ -19573,6 +19741,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected.'**
   String get eInvoiceInboxRejected;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase created'**
+  String get eInvoiceInboxStatusDrafted;
 
   /// #2358 supplier e-invoice inbox
   ///
@@ -44416,6 +44590,18 @@ abstract class AppLocalizations {
   /// **'{name} (you)'**
   String memberPageYou(String name);
 
+  /// Members page: the word beside an entry that is a company, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get memberPartyCompany;
+
+  /// Members page: the word beside an entry that is a device, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get memberPartyDevice;
+
   /// Member sheet action: pause an active membership (formerly a hidden long-press)
   ///
   /// In en, this message translates to:
@@ -44998,6 +45184,24 @@ abstract class AppLocalizations {
   /// **'Not paused: not resumed'**
   String get membersOutcomeWrongStatus;
 
+  /// Members page: party filter and table chip: companies run as a managed profile
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get membersPartyCompanies;
+
+  /// Members page: party filter and table chip: devices signed in as a kiosk
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get membersPartyDevices;
+
+  /// Members page: party filter and table chip: the people
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get membersPartyPeople;
+
   /// #3858 the members' change task: the date it takes effect
   ///
   /// In en, this message translates to:
@@ -45106,41 +45310,11 @@ abstract class AppLocalizations {
   /// **'Message requests'**
   String get messageRequestsTitle;
 
-  /// Column of what the messaging search found: a person, a group or a message (#4795)
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get messageSearchColumnFound;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Groups'**
-  String get messageSearchGroups;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People, groups, messages'**
-  String get messageSearchHint;
-
   /// #687 - messaging search
   ///
   /// In en, this message translates to:
   /// **'Nothing matched.'**
   String get messageSearchNothing;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People'**
-  String get messageSearchPeople;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Search people, groups and what was said.'**
-  String get messageSearchPrompt;
 
   /// #687 - messaging search
   ///
@@ -45934,6 +46108,18 @@ abstract class AppLocalizations {
   /// **'My invoices'**
   String get myInvoicesTitle;
 
+  /// #4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
+  String myMembershipAllowance(int included, int used, int left);
+
+  /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: a {share} share'**
+  String myMembershipPlanShare(String share);
+
   /// #2553 C3 My reservations: an action on a booking failed for no reason the server named.
   ///
   /// In en, this message translates to:
@@ -46233,6 +46419,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get myReservationsView;
+
+  /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of {source} could not be read.'**
+  String mySessionsSourceFailed(String source);
+
+  /// #3634 in Me's list: the person came to this class
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get mySessionsStateAttended;
+
+  /// #3634 in Me's list: the person did not come to this class (marked absent)
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get mySessionsStateMissed;
+
+  /// #3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a newer version of the app'**
+  String get mySessionsStateUnknown;
 
   /// #2554 Overview: link to the full My spaces list
   ///
@@ -47001,6 +47211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members'**
   String get numberSequenceJournalMember;
+
+  /// #5002 Number series: the series purchase orders are numbered by, when sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders'**
+  String get numberSequenceJournalPurchaseOrder;
 
   /// #4996 number sequences: the series of quotations
   ///
@@ -48038,6 +48254,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs attention'**
   String get overviewNeedsAttention;
+
+  /// #4935 the Overview's one main action: opens a menu of what the person may create
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get overviewNew;
+
+  /// #4935 a line of the Overview's New menu: opens Reserve to book a place
+  ///
+  /// In en, this message translates to:
+  /// **'New booking'**
+  String get overviewNewBooking;
 
   /// #2583 C2 overview layout
   ///
@@ -64972,6 +65200,12 @@ abstract class AppLocalizations {
   /// **'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.'**
   String get settingHintAppsSupportWindowDays;
 
+  /// #5145 Settings hint: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.'**
+  String get settingHintAssetsValuationImportMaxBytes;
+
   /// #2576 valuation settings
   ///
   /// In en, this message translates to:
@@ -65259,6 +65493,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
   String get settingHintDunningFirstAfterDays;
+
+  /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is received.'**
+  String get settingHintEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting hint.
   ///
@@ -65571,6 +65811,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.'**
   String get settingHintRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings hint: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger design or layout file is refused before it is read, and the design is not changed.'**
+  String get settingHintReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -65890,6 +66136,12 @@ abstract class AppLocalizations {
   /// **'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.'**
   String get settingHintVatViesEvidenceDays;
 
+  /// #5145 Settings hint: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is restored.'**
+  String get settingHintWorkspaceRestoreMaxBytes;
+
   /// #2484 settings: History button.
   ///
   /// In en, this message translates to:
@@ -65949,6 +66201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support window for older apps'**
   String get settingLabelAppsSupportWindowDays;
+
+  /// #5145 Settings: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest valuation file'**
+  String get settingLabelAssetsValuationImportMaxBytes;
 
   /// #2576 valuation settings
   ///
@@ -66237,6 +66495,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days before a first reminder'**
   String get settingLabelDunningFirstAfterDays;
+
+  /// #5145 Settings: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest supplier e-invoice file'**
+  String get settingLabelEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting label.
   ///
@@ -66549,6 +66813,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unreferenced invoice PDFs'**
   String get settingLabelRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest report design file'**
+  String get settingLabelReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -66867,6 +67137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT-number check freshness'**
   String get settingLabelVatViesEvidenceDays;
+
+  /// #5145 Settings: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest configuration file to restore'**
+  String get settingLabelWorkspaceRestoreMaxBytes;
 
   /// #2484 settings: Upper bound.
   ///
@@ -71966,6 +72242,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not confirm whether the invoice was issued. Look again before issuing anything else.'**
   String get standaloneInvoiceUnknown;
+
+  /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String standaloneUnitDaysCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
@@ -89419,6 +89701,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A4'**
   String get workspacePaperA4;
+
+  /// #5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper
+  ///
+  /// In en, this message translates to:
+  /// **'The paper of each document\'s design'**
+  String get workspacePaperByDesign;
 
   /// #3852 settings: the choice that follows the country; paper is A4 or US Letter, country a country name
   ///

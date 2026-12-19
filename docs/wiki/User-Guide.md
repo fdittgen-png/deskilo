@@ -401,6 +401,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
 
+**Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
@@ -1624,7 +1626,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
-- The count on the bell and the app icon adds your pending confirmations and unread messages.
+- The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
 - Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Your data, your rights](#your-data-your-rights)
@@ -5231,6 +5233,30 @@ A new board, or one to start again, is installed from the computer it is plugged
 - **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
 - **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Update a board
+
+**Audience:** Owner · Administrator with the permission
+
+A board's firmware is updated by the link it uses. A board on Wi-Fi takes a newer firmware by itself. A board on its USB link (the CrowPanel P4) does not look for one: it is updated from the app, over its cable. Either way the board keeps its settings, its identity and its unsettled sales, and a new firmware that does not start well is undone by the board itself.
+
+**Steps** (a board on its USB link)
+
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](https://fdittgen-png.github.io/deskilo/#/settings/devices) and says which firmware it runs.
+2. Tap **Update** beside its port.
+3. Tap **Choose the package files** and pick install.json and the images it names, of a newer version for the same board model.
+4. Tap **Update**. The app shows each step, as for an install, and the board is done once it says hello after its restart and shows its first screen.
+
+**Good to know**
+
+- **Update** writes only a newer version than the board runs. A package that is not newer, or a board whose version is not known yet, is refused before anything is written: connect the board first, or install it.
+- **Over Wi-Fi**, a board looks for an update a minute after it starts, then every six hours. It takes only an update signed by a key its firmware trusts, built for its own board model and chip, newer than the version it runs, and not below the lowest version allowed. A firmware that trusts no key never takes an update over Wi-Fi.
+- The board writes the new firmware beside the one it runs while it goes on selling, and checks it whole before it uses it. A download that stops is tried again, up to three times; a failed one changes nothing, and the board keeps running its firmware.
+- The board restarts into the new firmware only when nothing is in progress: no payment sent and not answered, no payment kept and not settled, and no basket or screen in use. Until then it waits. Nothing is deleted to make room for the update.
+- **Rollback.** After the restart the new firmware is on trial. Its records must open, and its screen and its touch or keys must work at once; the server must answer within six tries, 30 seconds apart. Until then no payment is taken and no record changes. When a check fails, or the board restarts before the firmware was accepted, the board goes back by itself to the firmware it came from. An update over Wi-Fi never brings an older version.
+- **Repair** writes the version the board runs again, over its cable, after it failed to start or to pass its checks: the way back for a board that no longer comes up. A board whose version is not known can be repaired too. A package of another version is refused.
+- **Update** and **Repair** keep the board's settings, its identity and its unsettled sales, and do not ask for the Wi-Fi networks. A package that would write over them is refused before anything is written. Before writing, the app keeps a backup of the board's memory on this device, as for an install, and an update that stopped offers **Resume** or **Start again** on the same port.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 
@@ -5922,6 +5948,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Good to know**
 
 - A row also shows **max** and **at once** chips when you set a [reservation limit](#reservation-limit) or more than one [simultaneous reservation](#simultaneous-reservations).
+- A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.
 

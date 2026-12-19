@@ -2242,6 +2242,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
 | The plan replacement check | Replacing the floor plan or the settings from a file. | A warning that it cannot be undone. The plan is refused once reservations exist |
+| The file size guard | A file larger than the space reads: a bank statement, a configuration to restore, a supplier e-invoice, a report design or layout, the accountant's valuations. It is refused before it is read, and nothing changes. The limits are **Largest bank statement file** (5 MiB unless changed), **Largest configuration file to restore** (10 MiB), **Largest supplier e-invoice file** (10 MiB), **Largest report design file** (2 MiB) and **Largest valuation file** (2 MiB), set by the platform operator. | "The file is larger than this place reads. Nothing was changed." The limits: [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Every workspace (platform owner)** → **Platform settings (defaults)**, under **Business** and **Billing runs** |
 
 **Good to know**
 

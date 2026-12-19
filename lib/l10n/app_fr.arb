@@ -4996,6 +4996,15 @@
   "consumptionRecorded": "Consommation enregistrée — en attente de confirmation.",
   "consumptionRefusedInactive": "Ce service n'est plus proposé. Rien n'a été enregistré.",
   "consumptionRefusedPeriod": "La période de facturation doit être un mois (AAAA-MM). Rien n'a été enregistré.",
+  "consumptionRefusedPrice": "Le prix de ce service est désormais de {price}. Rien n'a été enregistré : vérifiez-le et enregistrez à nouveau.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "La quantité doit être comprise entre 1 et 999. Rien n'a été enregistré.",
   "consumptionRefusedStock": "Stock insuffisant. Rien n'a été enregistré.",
   "conversationAddPeople": "Ajouter des membres",
@@ -5255,6 +5264,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "États-Unis",
+  "countryUnknownRecovery": "Le pays de cet espace ({code}) ne figure pas dans la liste de l'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l'espace.",
+  "countryUnsupportedRecovery": "Le pays de cet espace ({code}) demande une version plus récente de l'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l'application à jour.",
   "courtesyHint": "Imprimée devant votre nom sur les documents. « Aucune » n'imprime que le nom.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -5734,9 +5745,21 @@
   "demoExampleStudio": "Planifier les cours de la semaine",
   "demoExampleStudioWho": "En tant que propriétaire d'un studio",
   "demoExamplesTitle": "Ou commencez par un exemple",
+  "demoNameApplesCrate": "Pommes, cagette",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Arrière-boutique",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Comptoir boulangerie",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Bleu",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Salle de réunion",
   "@demoNameBoardroom": {
@@ -5746,9 +5769,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Boutique annexe",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Dépôt central",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Café en grains",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Réserve du dépôt",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Hauteur des yeux",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Premier étage",
   "@demoNameFirstFloor": {
@@ -5757,6 +5796,10 @@
   "demoNameFrontCounter": "Comptoir",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Panier garni",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Rez-de-chaussée",
   "@demoNameGroundFloor": {
@@ -5769,6 +5812,10 @@
   "demoNameMainRoom": "Salle principale",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Réserve principale",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Stand du marché",
   "@demoNameMarketStall": {
@@ -5785,6 +5832,22 @@
   "demoNameParking": "Places de stationnement",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rouge",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Surface de vente",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Étagère A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Taille",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Sirop",
   "@demoNameSyrup": {
@@ -6730,6 +6793,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
+  "eInvoiceDraftAct": "Créer l'achat",
+  "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
+  "eInvoiceDraftCreate": "Créer le brouillon",
+  "eInvoiceDraftCreated": "Brouillon d'achat {number} créé.",
+  "eInvoiceDraftFailed": "Le brouillon n'a pas été créé. Réessayez : le même brouillon est gardé, jamais en double.",
+  "eInvoiceDraftIntro": "L'achat est enregistré comme brouillon avec ces montants, et la facture reste son justificatif. Vous complétez le brouillon parmi les achats.",
+  "eInvoiceDraftNamed": "La facture nomme {name}.",
+  "eInvoiceDraftNet": "HT",
+  "eInvoiceDraftNotOpen": "Seule une facture reçue qui n'est pas un avoir devient un achat.",
+  "eInvoiceDraftSupplierUnmapped": "Choisissez le fournisseur : la facture nomme {name}, et aucun fournisseur de cet espace ne lui est lié.",
+  "eInvoiceDraftTax": "TVA",
+  "eInvoiceDraftTitle": "Achat depuis la facture {number}",
   "eInvoiceEndpointIdField": "Adresse électronique",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6887,6 +6962,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Achat créé",
   "eInvoiceInboxStatusMatched": "Rapprochée d’une dépense",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15952,6 +16028,8 @@
       }
     }
   },
+  "memberPartyCompany": "Entreprise",
+  "memberPartyDevice": "Appareil",
   "memberPause": "Mettre l'adhésion en pause",
   "memberPlanEstCredits": "Avoirs confirmés",
   "memberPlanEstOverage": "Demi-journées en plus",
@@ -16075,6 +16153,9 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
+  "membersPartyCompanies": "Entreprises",
+  "membersPartyDevices": "Appareils",
+  "membersPartyPeople": "Personnes",
   "membersPauseFrom": "Suspendu à partir du",
   "membersPauseUntil": "De nouveau actif le",
   "membersPauseUntilHelper": "Laisser vide : jusqu'à la reprise",
@@ -16102,28 +16183,8 @@
   },
   "messageRequestsHint": "Ces personnes sont hors de celles par lesquelles vous avez choisi d'être joignable. Elles ne sont pas informées de votre décision.",
   "messageRequestsTitle": "Demandes de message",
-  "messageSearchColumnFound": "Résultat",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Groupes",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Membres, groupes, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Aucun résultat.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Membres",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Recherchez des membres, des groupes et ce qui a été dit.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Rechercher",
@@ -16317,6 +16378,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} demi-journée incluse} other{{included} demi-journées incluses}} ce mois-ci : {used, plural, one{{used} utilisée} other{{used} utilisées}}, {left, plural, one{{left} restante} other{{left} restantes}}",
+  "myMembershipPlanShare": "Votre formule : une part de {share}",
   "myReservationsActionFailed": "Cela n’a pas pu être fait. Réessayez dans un instant.",
   "myReservationsCancel": "Annuler la réservation",
   "myReservationsCancelBody": "Le serveur de son espace l’annule. La place est de nouveau libre pour les autres.",
@@ -16367,6 +16430,27 @@
   "myReservationsUnnamedPlace": "(place sans nom)",
   "myReservationsUnsupported": "Ce serveur ne liste pas encore les réservations pour l'espace personnel.",
   "myReservationsView": "Voir",
+  "mySessionsSourceFailed": "Les cours de {source} n'ont pas pu être lus.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Suivi",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Manqué",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Affiché dans une version plus récente de l'application",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Tous mes lieux",
   "mySpacesCount": "{count, plural, =0{Aucun lieu} one{1 lieu} other{{count} lieux}}",
   "mySpacesDiscover": "Découvrir des lieux",
@@ -16623,6 +16707,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Bons de commande",
   "numberSequenceJournalQuote": "Devis",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -16928,6 +17013,8 @@
     }
   },
   "overviewNeedsAttention": "À traiter",
+  "overviewNew": "Nouveau",
+  "overviewNewBooking": "Nouvelle réservation",
   "overviewNoPinned": "Aucune tuile épinglée : épinglez les indicateurs que vous voulez voir ici en premier.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
@@ -23398,6 +23485,7 @@
   },
   "settingHintAppsPromises": "Si cette installation promet ses applications sur ce canal. L'application la plus ancienne acceptée n'est relevée qu'une fois qu'une application plus récente est disponible sur chaque canal promis depuis le délai de prise en charge, compté à partir des justificatifs de Disponibilité des applications.",
   "settingHintAppsSupportWindowDays": "Combien de jours une ancienne application reste acceptée après qu'une plus récente est disponible sur le canal de distribution le plus lent. L'application la plus ancienne acceptée par cette installation n'est relevée qu'une fois ce nombre de jours écoulé, pour que chaque membre ait le temps de la mettre à jour.",
+  "settingHintAssetsValuationImportMaxBytes": "Un fichier d'évaluations du comptable plus grand est refusé avant d'être lu, et rien n'est importé.",
   "settingHintAssetsValuationMaxRows": "Le plus grand nombre de lignes d'un lot de valorisations du comptable, une par bien. Un fichier plus grand est refusé en entier ; scindez-le avant l'import.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23503,6 +23591,7 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
+  "settingHintEinvoiceInboxMaxBytes": "Un fichier plus grand est refusé avant d'être lu, et rien n'est reçu.",
   "settingHintEinvoiceStuckAttemptMinutes": "Combien de minutes une facture électronique peut rester préparée, sans envoi commencé, avant que le propriétaire soit prévenu que sa tentative s’est arrêtée. Un envoi commencé sans résultat est signalé dès que son propre délai est écoulé.",
   "settingHintFederationAnswerWaitSeconds": "Secondes pendant lesquelles un serveur attend la réponse à un message signé envoyé à un autre serveur avant de renvoyer le même message. Au moins 30 ; gardez-la sous la durée de validité du statut.",
   "settingHintFederationFactDrainBatch": "Le nombre maximal de faits d'adhésion qu'un serveur d'espaces envoie à son domicile personnel en une minute. Un serveur renouvelle chaque relation vivante une fois par actualisation du statut d'identité : il suit au plus ce nombre multiplié par les secondes d'actualisation divisées par 60 relations (500 et 300 secondes : 2 500). Augmentez-le quand le médecin d'instance signale un retard d'envoi.",
@@ -23621,6 +23710,7 @@
   "settingHintRecordsCraReference": "Pour une entreprise canadienne : la référence de l'autorisation de l'ARC (LTA art. 286, LIR art. 230) lorsque ses registres sont conservés hors du Canada. Vide signifie qu'aucune n'est enregistrée.",
   "settingHintRecordsHostingCountry": "Deux lettres (ISO 3166), par ex. CA ou DE, selon ce que votre contrat d'hébergement indique pour la base de données et ses sauvegardes. Vide signifie non déclaré : l'application n'indique alors aucun lieu.",
   "settingHintRecordsInvoiceOriginalsSweep": "report ou remove. Ce que fait la maintenance nocturne d'un PDF de facture téléversé qu'aucun original enregistré ne nomme, un jour après son téléversement : report le cite dans le journal de maintenance et ne supprime rien ; remove le supprime, ce qui est irréversible.",
+  "settingHintReportsDesignImportMaxBytes": "Un fichier de modèle ou de mise en page plus grand est refusé avant d'être lu, et le modèle n'est pas modifié.",
   "settingHintRetentionUsYears": "Années pendant lesquelles un espace américain conserve ses pièces quand son État demande plus que la règle fédérale. Une durée plus longue s'applique à toutes les pièces ; une durée plus courte ne change rien. 0 signifie que la règle de conservation s'applique. Pas un conseil juridique : vérifiez le délai de votre État.",
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -23728,6 +23818,7 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "Un fichier plus grand est refusé avant d'être lu, et rien n'est restauré.",
   "settingHistory": "Historique",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -23744,6 +23835,7 @@
   "settingLabelAppsPromisesWeb": "Promise sur l'application web",
   "settingLabelAppsPromisesWindows": "Promise comme application Windows",
   "settingLabelAppsSupportWindowDays": "Délai de prise en charge des anciennes applications",
+  "settingLabelAssetsValuationImportMaxBytes": "Taille maximale d'un fichier d'évaluations",
   "settingLabelAssetsValuationMaxRows": "Lignes de valorisation par lot",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23849,6 +23941,7 @@
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
+  "settingLabelEinvoiceInboxMaxBytes": "Taille maximale d'une facture électronique fournisseur",
   "settingLabelEinvoiceStuckAttemptMinutes": "Tentative de facture électronique interrompue",
   "settingLabelFederationAnswerWaitSeconds": "Attente de réponse entre serveurs",
   "settingLabelFederationFactDrainBatch": "Faits d'adhésion envoyés par minute",
@@ -23967,6 +24060,7 @@
   "settingLabelRecordsCraReference": "Autorisation de l'ARC de conserver les registres hors du Canada",
   "settingLabelRecordsHostingCountry": "Pays où cette installation conserve ses données",
   "settingLabelRecordsInvoiceOriginalsSweep": "PDF de factures non référencés",
+  "settingLabelReportsDesignImportMaxBytes": "Taille maximale d'un fichier de modèle de document",
   "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -24074,6 +24168,7 @@
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingLabelWorkspaceRestoreMaxBytes": "Taille maximale d'un fichier de configuration à restaurer",
   "settingMaxOnly": "Au plus {max} {unit}",
   "@settingMaxOnly": {
     "description": "#2484 settings: Upper bound.",
@@ -25645,6 +25740,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} jour} other{{count} jours}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -32015,6 +32111,7 @@
   },
   "workspaceNameLabel": "Nom de l'espace",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "Le papier de la mise en page de chaque document",
   "workspacePaperFollows": "{paper} (usuel : {country})",
   "workspacePaperHelper": "Une facture garde le papier de son émission.",
   "workspacePaperLabel": "Papier des documents",

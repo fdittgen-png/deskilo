@@ -122,6 +122,14 @@ void main() {
     );
   });
 
+  test('#4819 cash signed in a German drawer is stamped on the Demo\'s day', () async {
+    final drawer = DemoTillDrawer()
+      ..tse = demoTseSignerFor('DE')
+      ..clock = () => DateTime.utc(2026, 5, 13, 8);
+    await drawer.seedSignedFloat(demoSecondSpaceId);
+    expect(drawer.signedEntries.values.single['time_end'], startsWith('2026-05-13T09:00'));
+  });
+
   test('a till outside Germany is given no TSE', () {
     expect(demoTseSignerFor('FR'), isNull);
     expect(demoTseSignerFor(''), isNull);

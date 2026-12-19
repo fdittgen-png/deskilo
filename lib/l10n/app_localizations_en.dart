@@ -9504,6 +9504,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The billing period must be a month (YYYY-MM). Nothing was recorded.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'The price of this service is now $price. Nothing was recorded: check it and record again.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'The quantity must be between 1 and 999. Nothing was recorded.';
 
@@ -9988,6 +9993,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryNameUS => 'United States';
+
+  @override
+  String countryUnknownRecovery(String code) {
+    return 'This workspace\'s country ($code) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'This workspace\'s country ($code) needs a newer version of the app. The details that depend on it are not offered: please update the app.';
+  }
 
   @override
   String get courtesyHint =>
@@ -10666,7 +10681,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExamplesTitle => 'Or start with an example';
 
   @override
+  String get demoNameApplesCrate => 'Apples, crate';
+
+  @override
+  String get demoNameBackRoom => 'Back room';
+
+  @override
   String get demoNameBakeryCounter => 'Bakery counter';
+
+  @override
+  String get demoNameBlue => 'Blue';
 
   @override
   String get demoNameBoardroom => 'Boardroom';
@@ -10675,13 +10699,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameBottleDeposit => 'Bottle deposit';
 
   @override
+  String get demoNameBranchShop => 'Branch shop';
+
+  @override
+  String get demoNameCentralDepot => 'Central depot';
+
+  @override
   String get demoNameCoffeeBeans => 'Coffee beans';
+
+  @override
+  String get demoNameDepotReserve => 'Depot reserve';
+
+  @override
+  String get demoNameEyeLevel => 'Eye level';
 
   @override
   String get demoNameFirstFloor => 'First floor';
 
   @override
   String get demoNameFrontCounter => 'Front counter';
+
+  @override
+  String get demoNameGiftBasket => 'Gift basket';
 
   @override
   String get demoNameGroundFloor => 'Ground floor';
@@ -10691,6 +10730,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Main room';
+
+  @override
+  String get demoNameMainStore => 'Main store';
 
   @override
   String get demoNameMarketStall => 'Market stall';
@@ -10703,6 +10745,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameRed => 'Red';
+
+  @override
+  String get demoNameSalesFloor => 'Sales floor';
+
+  @override
+  String get demoNameShelfA => 'Shelf A';
+
+  @override
+  String get demoNameSize => 'Size';
 
   @override
   String get demoNameSyrup => 'Syrup';
@@ -12367,6 +12421,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'The platform has not confirmed this document yet. Ask it again later.';
 
   @override
+  String get eInvoiceDraftAct => 'Create the purchase';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'This invoice is already the evidence of another purchase.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Create the draft';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Draft purchase $number created.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'The draft was not created. Try again: the same draft is kept, never doubled.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'The invoice names $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Net';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Only a received invoice that is not a credit note becomes a purchase.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Choose the supplier: the invoice names $name, and no supplier of this space is linked to it.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'VAT';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Purchase from invoice $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Electronic address';
 
   @override
@@ -12485,6 +12587,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Rejected.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Purchase created';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Matched to an expense';
@@ -28024,6 +28129,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Company';
+
+  @override
+  String get memberPartyDevice => 'Device';
+
+  @override
   String get memberPause => 'Pause membership';
 
   @override
@@ -28428,6 +28539,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Not paused: not resumed';
 
   @override
+  String get membersPartyCompanies => 'Companies';
+
+  @override
+  String get membersPartyDevices => 'Devices';
+
+  @override
+  String get membersPartyPeople => 'People';
+
+  @override
   String get membersPauseFrom => 'Paused from';
 
   @override
@@ -28483,22 +28603,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageRequestsTitle => 'Message requests';
 
   @override
-  String get messageSearchColumnFound => 'Result';
-
-  @override
-  String get messageSearchGroups => 'Groups';
-
-  @override
-  String get messageSearchHint => 'People, groups, messages';
-
-  @override
   String get messageSearchNothing => 'Nothing matched.';
-
-  @override
-  String get messageSearchPeople => 'People';
-
-  @override
-  String get messageSearchPrompt => 'Search people, groups and what was said.';
 
   @override
   String get messageSearchTitle => 'Search';
@@ -29033,6 +29138,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myInvoicesTitle => 'My invoices';
 
   @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included half-days included',
+      one: '$included half-day included',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used used',
+      one: '$used used',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left left',
+      one: '$left left',
+    );
+    return '$_temp0 this month: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Your plan: a $share share';
+  }
+
+  @override
   String get myReservationsActionFailed =>
       'This could not be done. Try again in a moment.';
 
@@ -29211,6 +29344,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myReservationsView => 'View';
+
+  @override
+  String mySessionsSourceFailed(String source) {
+    return 'The classes of $source could not be read.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Attended';
+
+  @override
+  String get mySessionsStateMissed => 'Missed';
+
+  @override
+  String get mySessionsStateUnknown => 'Shown in a newer version of the app';
 
   @override
   String get mySpacesAll => 'All my places';
@@ -29637,6 +29784,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberSequenceJournalMember => 'Members';
+
+  @override
+  String get numberSequenceJournalPurchaseOrder => 'Purchase orders';
 
   @override
   String get numberSequenceJournalQuote => 'Quotations';
@@ -30267,6 +30417,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewNeedsAttention => 'Needs attention';
+
+  @override
+  String get overviewNew => 'New';
+
+  @override
+  String get overviewNewBooking => 'New booking';
 
   @override
   String get overviewNoPinned =>
@@ -41070,6 +41226,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
@@ -41260,6 +41420,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'A larger file is refused before it is read, and nothing is received.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -41468,6 +41632,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'A larger design or layout file is refused before it is read, and the design is not changed.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -41682,6 +41850,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'A larger file is refused before it is read, and nothing is restored.';
+
+  @override
   String get settingHistory => 'History';
 
   @override
@@ -41713,6 +41885,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Support window for older apps';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Largest valuation file';
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
@@ -41878,6 +42054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Days before a first reminder';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Largest supplier e-invoice file';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42065,6 +42245,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'Unreferenced invoice PDFs';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Largest report design file';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42261,6 +42445,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelVatViesEvidenceDays => 'VAT-number check freshness';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Largest configuration file to restore';
 
   @override
   String settingMaxOnly(String max, String unit) {
@@ -45453,6 +45641,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standaloneInvoiceUnknown =>
       'We could not confirm whether the invoice was issued. Look again before issuing anything else.';
+
+  @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get standaloneUnitHour => 'hour';
@@ -56245,6 +56448,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign => 'The paper of each document\'s design';
 
   @override
   String workspacePaperFollows(String paper, String country) {

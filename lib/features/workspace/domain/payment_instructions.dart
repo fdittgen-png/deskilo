@@ -111,7 +111,9 @@ class PaymentInstructions {
 /// (#711): the same number wears a different name in every scheme, and
 /// an owner in Leeds typing into "Routing number" is not sure they are
 /// in the right box.
-String bankCodeLabelFor(BankingScheme scheme, {
+///
+/// #5115 -- null: the country is not known, the field wears the plain name.
+String bankCodeLabelFor(BankingScheme? scheme, {
   required String sortCode,
   required String routingNumber,
   required String transitNumber,
@@ -121,5 +123,5 @@ String bankCodeLabelFor(BankingScheme scheme, {
       BankingScheme.uk => sortCode,
       BankingScheme.us => routingNumber,
       BankingScheme.ca => transitNumber,
-      BankingScheme.sepa || BankingScheme.ch => bankCode,
+      BankingScheme.sepa || BankingScheme.ch || null => bankCode,
     };

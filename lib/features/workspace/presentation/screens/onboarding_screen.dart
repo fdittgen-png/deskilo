@@ -107,10 +107,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
+    // #5115 -- a suggestion, or none: the person then picks the country
     final country = ref.read(initialCountryProvider);
-    _countryCode = country.code;
-    _currency.text = _derivedCurrency = country.currencyCode;
-    _timezone.text = _derivedTimezone = country.defaultTimezone;
+    _countryCode = country?.code ?? '';
+    _currency.text = _derivedCurrency = country?.currencyCode ?? '';
+    _timezone.text = _derivedTimezone = country?.defaultTimezone ?? '';
     // #1652 — the person came to join: Join is selected, not Create.
     _joinMode = widget.hostLabel == null && (widget.joinFirst ||
         ref.read(entryIntentsProvider)?.purpose == EntryPurpose.join);
@@ -246,7 +247,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   bool get _nameValid => isNameable(_name.text);
-  bool get _whereValid => isPlaceable(
+  bool get _whereValid => CountryCatalog.isKnown(_countryCode) && isPlaceable(
         currencyCode: _currency.text,
         timezone: _timezone.text,
       );
@@ -397,7 +398,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         header: switch (widget.hostLabel) { final host? => OnboardingHostLine(host), _ => modeSwitch },
         name: (controller: _name, focus: _nameFocus),
         onEdited: () => setState(() {}),
-        onUseSuggested: _busy || !_nameValid ? null : _useSuggested,
+        onUseSuggested: _busy || !_nameValid || !_whereValid ? null : _useSuggested,
       );
 
   /// "Use the suggested settings": the name is enough, the place and the template keep their defaults.
@@ -416,10 +417,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       );
 
   void _setCountry(String code) {
-    final country = CountryCatalog.byCode(code);
-    final next = (currency: country.currencyCode, timezone: country.defaultTimezone);
+    final country = CountryCatalog.lookup(code);
     setState(() {
       _countryCode = code;
+      // an unknown code is kept as typed, and changes neither the currency nor the time zone
+      if (country == null) return;
+      final next = (currency: country.currencyCode, timezone: country.defaultTimezone);
       final place = placeAfterCountry((currency: _currency.text, timezone: _timezone.text),
           derived: (currency: _derivedCurrency, timezone: _derivedTimezone), next: next);
       if (place.currency != _currency.text) _currency.text = place.currency;

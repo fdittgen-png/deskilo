@@ -72,9 +72,8 @@ abstract final class AddHouseForm {
     final commands = ref.read(organisationCommandsProvider);
     final requestId = newRequestId();
     final proposed = ref.read(houseCountryProposalProvider);
-    var country = proposed == null
-        ? CountryCatalog.countries.first
-        : CountryCatalog.byCode(proposed);
+    // #5115 -- a proposal the catalogue does not list is no proposal: the visible, editable first choice
+    var country = CountryCatalog.lookup(proposed) ?? CountryCatalog.countries.first;
     final language = proposedHouseLanguage(country.code);
     var timezone = country.defaultTimezone;
     final fields = FormControllers({
@@ -125,8 +124,8 @@ abstract final class AddHouseForm {
                 ),
             ],
             onChanged: (code) {
-              if (!CountryCatalog.isKnown(code)) return;
-              final next = CountryCatalog.byCode(code);
+              final next = CountryCatalog.lookup(code);
+              if (next == null) return;
               final proposal = houseProposalAfter(
                 country,
                 next,

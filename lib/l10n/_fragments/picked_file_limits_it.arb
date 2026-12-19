@@ -1,0 +1,11 @@
+{
+  "@@locale": "it",
+  "settingLabelWorkspaceRestoreMaxBytes": "Dimensione massima di un file di configurazione da ripristinare",
+  "settingHintWorkspaceRestoreMaxBytes": "Un file più grande viene rifiutato prima di essere letto e non viene ripristinato nulla.",
+  "settingLabelEinvoiceInboxMaxBytes": "Dimensione massima di una fattura elettronica del fornitore",
+  "settingHintEinvoiceInboxMaxBytes": "Un file più grande viene rifiutato prima di essere letto e non viene ricevuto nulla.",
+  "settingLabelReportsDesignImportMaxBytes": "Dimensione massima di un file di modello di documento",
+  "settingHintReportsDesignImportMaxBytes": "Un file di modello o di impaginazione più grande viene rifiutato prima di essere letto e il modello non cambia.",
+  "settingLabelAssetsValuationImportMaxBytes": "Dimensione massima di un file di valutazioni",
+  "settingHintAssetsValuationImportMaxBytes": "Un file di valutazioni del commercialista più grande viene rifiutato prima di essere letto e non viene importato nulla."
+}
