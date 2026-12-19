@@ -21796,6 +21796,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The region of the business\'s address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”';
 
   @override
+  String get invoiceMissingSellerSiteChanged =>
+      'The site or the business changed while this invoice was being prepared: try again.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.';
+
+  @override
   String get invoiceMissingSellerTaxNumber =>
       'The business\'s VAT number or tax number (the registration field holds the Steuernummer or the NIF)';
 
@@ -35673,6 +35681,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readinessReasonRecentExport => 'A recent export is on record';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.';
 
   @override
   String get readinessReasonStaleExport =>

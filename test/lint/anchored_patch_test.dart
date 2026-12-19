@@ -53,6 +53,12 @@ const _reviewed = {
   // #5136: 1202 restates customer_statement_items (0751, patched twice since) from its snapshot, which carries both
   // patches; against it the change is one more credit left out, a payment taken back from its bank movement (2 lines).
   'customer_statement_items@1202',
+  // #5113: 1212 restates workspace_readiness (its third patch would pass the ceiling) from its snapshot
+  // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every patch since 0399; against
+  // that body the change is the legal identity step naming the sites that need a house and DKN01 on the refusal of a
+  // caller who does not configure the business, its words unchanged (9 lines, migration_share). pgTAP 904 reads the
+  // step; 73 and 250 keep their answers.
+  'workspace_readiness@1212',
   // #4454: 1194 restates save_supplier_item_mapping_v1 (0837, patched by 0856 and 1007), save_stock_location_v1 (0836,
   // patched by 0847 and 0855) and save_stock_item_v1 (0836, patched eight times through 1035) from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every one of those patches; against

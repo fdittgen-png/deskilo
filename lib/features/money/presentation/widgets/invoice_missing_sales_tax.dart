@@ -7,7 +7,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_missing.dart';
 
 /// #1916 — the words for one missing essential (stable server keys, 0365);
-/// #2362 sales tax, #2363 a site outside VAT, #4105 the region (0792).
+/// #2362 sales tax, #2363 a site outside VAT, #4105 the region (0792), #5113 a
+/// site that is a house (1212).
 String invoiceMissingLabel(AppLocalizations l10n, String key) =>
     switch (InvoiceMissing.fromWire(key)) {
       InvoiceMissing.salesTaxRateUnset => l10n.invoiceMissingSalesTaxRate,
@@ -23,6 +24,8 @@ String invoiceMissingLabel(AppLocalizations l10n, String key) =>
       InvoiceMissing.vatTreatmentUnreviewed => l10n.invoiceMissingVatTreatment,
       InvoiceMissing.viesUnverified => l10n.invoiceMissingVies,
       InvoiceMissing.sellerRegion ||
+      InvoiceMissing.sellerSiteNeedsHouse ||
+      InvoiceMissing.sellerSiteChanged ||
       InvoiceMissing.sellerAddress ||
       InvoiceMissing.sellerVatId ||
       InvoiceMissing.sellerCountryUnsupported ||
@@ -46,6 +49,8 @@ String invoiceMissingLabel(AppLocalizations l10n, String key) =>
 String _sellerMissingLabel(AppLocalizations l10n, InvoiceMissing missing) =>
     switch (missing) {
       InvoiceMissing.sellerRegion => l10n.invoiceMissingSellerRegion,
+      InvoiceMissing.sellerSiteNeedsHouse => l10n.invoiceMissingSellerSiteNeedsHouse,
+      InvoiceMissing.sellerSiteChanged => l10n.invoiceMissingSellerSiteChanged,
       InvoiceMissing.sellerAddress => l10n.invoiceMissingSellerAddress,
       InvoiceMissing.sellerVatId => l10n.invoiceMissingSellerVatId,
       InvoiceMissing.sellerCountryUnsupported => l10n.invoiceMissingSellerCountry,

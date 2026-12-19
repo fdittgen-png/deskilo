@@ -21979,6 +21979,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'La regione dell\'indirizzo dell\'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell\'identità legale, in «Indirizzo di fatturazione elettronica»';
 
   @override
+  String get invoiceMissingSellerSiteChanged =>
+      'La sede o l’azienda è cambiata mentre questa fattura veniva preparata: riprova.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'La sede del membro si trova in un altro paese la cui valuta non è quella dell’azienda: è una casa, non una sede. Aggiungi una casa all’estero per essa, oppure assegna il membro a una sede del paese dell’azienda.';
+
+  @override
   String get invoiceMissingSellerTaxNumber =>
       'La partita IVA o il codice fiscale dell\'attività (il campo di registrazione riporta il numero fiscale)';
 
@@ -35984,6 +35992,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get readinessReasonRecentExport =>
       'È registrata un’esportazione recente';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Una sede si trova in un altro paese la cui valuta non è quella dell’azienda: i suoi membri non vengono fatturati finché non aggiungi una casa all’estero per essa, non le dai il paese dell’azienda o non li assegni a un’altra sede.';
 
   @override
   String get readinessReasonStaleExport =>

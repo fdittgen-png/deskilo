@@ -27,8 +27,10 @@ begin
      and btrim(coalesce(v_seller ->> 'city', '')) = '' then
     v_missing := array_append(v_missing, 'seller_address'::text);
   end if;
-  v_country := public.invoice_legal_snapshot(p_workspace_id, p_member_id, p_parties)
-                 ->> 'seller_country';
+  -- #5113: a site that is a house, or a seller that changed while this invoice was made
+  v_missing := v_missing || public.invoice_issuer_refusals(p_workspace_id, p_parties);
+  v_country := public.invoice_issuer_country(p_workspace_id,
+                 public.invoice_legal_snapshot(p_workspace_id, p_member_id, p_parties));
   v_cc := public.eu_country_code(v_country);
   v_gate := public.issuing_gate_of(v_cc);
   -- #2362: a seller whose country's gate says `sales_tax` has a list of its

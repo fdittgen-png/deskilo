@@ -22056,6 +22056,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'La région de l\'adresse de l\'entreprise : la province en Italie, le județ en Roumanie, l\'État ou la province d\'un vendeur aux États-Unis ou au Canada — à saisir dans l\'identité légale, sous « Adresse de facturation électronique »';
 
   @override
+  String get invoiceMissingSellerSiteChanged =>
+      'Le site ou l’entreprise a changé pendant la préparation de cette facture : réessayez.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'Le site du membre se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : c’est une maison, pas un site. Ajoutez une maison à l’étranger pour lui, ou rattachez le membre à un site du pays de l’entreprise.';
+
+  @override
   String get invoiceMissingSellerTaxNumber =>
       'Le numéro de TVA ou le numéro fiscal de l\'entreprise (le champ d\'immatriculation porte la Steuernummer ou le NIF)';
 
@@ -36086,6 +36094,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get readinessReasonRecentExport => 'Un export récent est enregistré';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Un site se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : ses membres ne sont pas facturés tant que vous n’ajoutez pas une maison à l’étranger pour lui, ne lui donnez pas le pays de l’entreprise ou ne les rattachez pas à un autre site.';
 
   @override
   String get readinessReasonStaleExport =>
