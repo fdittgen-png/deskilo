@@ -16587,6 +16587,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Ordini di acquisto",
   "numberSequenceJournalQuote": "Preventivi",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"

@@ -11449,6 +11449,7 @@ Map<String, _Getter> _part21() => {
   'myReservationsLoadingMore': (l) => l.myReservationsLoadingMore,
   'navLevelSetup': (l) => l.navLevelSetup,
   'numberSequenceJournalCreditNote': (l) => l.numberSequenceJournalCreditNote,
+  'numberSequenceJournalPurchaseOrder': (l) => l.numberSequenceJournalPurchaseOrder,
   'numberSequenceResetMonthly': (l) => l.numberSequenceResetMonthly,
   'onboardingScanButton': (l) => l.onboardingScanButton,
   'organisationRefusedTwinNeverHead': (l) => l.organisationRefusedTwinNeverHead,

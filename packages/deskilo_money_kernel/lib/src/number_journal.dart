@@ -15,6 +15,9 @@ enum NumberJournal {
   quote('quote'),
   order('order'),
 
+  /// #5002 — a purchase order: numbered when it is sent to its supplier; a draft has none.
+  purchaseOrder('purchase_order'),
+
   /// A series a newer server keeps and this app does not know: it is named
   /// neutrally, never as one of the series above.
   unknown('');

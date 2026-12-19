@@ -101,6 +101,7 @@ class NumberSequence {
       'payment' => 'PAY-',
       'quote' => 'QUO-',
       'order' => 'ORD-',
+      'purchase_order' => 'PO-',
       _ => '',
     },
     datePart: journal == 'member' ? NumberDatePart.none : NumberDatePart.year,
