@@ -3,40 +3,19 @@
   "budgets": {
     "partOfFiles": 6,
     "fileLength": {
-
-
-
-
-
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
-
 
       "lib/features/directory/data/supabase_messenger_repository.dart": 507,
 
-
-
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
-
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
-
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
-
-
-
-
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
       "lib/features/workspace/presentation/screens/members_screen.dart": 530,
-
-
-
-
-
-
-
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
@@ -94,8 +73,6 @@
       "lib/features/money/presentation/widgets/register_payment_sheet.dart": 6,
 
       "lib/features/money/presentation/widgets/settlement_sheet.dart": 7,
-
-      "lib/features/profile/presentation/screens/developer_screen.dart": 6,
 
       "lib/features/profile/presentation/screens/new_instance_screen.dart": 22,
 
@@ -336,9 +313,9 @@
 
       "lib/features/money/presentation/widgets/dunning_rules_dialog.dart": 1,
 
-      "lib/features/money/presentation/widgets/expense_repartition_sheet.dart": 1,
-
       "lib/features/money/presentation/widgets/expense_occurrence_card.dart": 1,
+
+      "lib/features/money/presentation/widgets/expense_repartition_sheet.dart": 1,
 
       "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,
 
@@ -468,9 +445,9 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
-      "lib/features/me/presentation/kit/me_tokens.dart": 44,
-
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
+
+      "lib/features/me/presentation/kit/me_tokens.dart": 44,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 
@@ -483,13 +460,13 @@
       "lib/features/workspace/presentation/widgets/note_check.dart": 1
     },
     "fontWeight": {
-      "lib/features/me/presentation/kit/me_tokens.dart": 3,
-
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
       "lib/features/events/presentation/screens/events_screen.dart": 1,
+
+      "lib/features/me/presentation/kit/me_tokens.dart": 3,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 
@@ -527,9 +504,6 @@
 
       "lib/features/profile/presentation/widgets/member_avatar.dart": 1,
 
-
-      "lib/features/workspace/presentation/screens/roles_screen.dart": 1,
-
       "lib/features/workspace/presentation/widgets/member_note_body.dart": 1
     },
     "rawSpinner": {
@@ -564,8 +538,6 @@
       "lib/features/workspace/presentation/widgets/feature_capability_list.dart": 1
     },
     "inlineRoute": {
-
-
       "lib/features/money/presentation/screens/vat_declarations_screen.dart": 1,
 
       "lib/features/money/presentation/till_drawer/till_drawer_screen.dart": 1,
@@ -573,11 +545,6 @@
       "lib/features/money/presentation/till_gates.dart": 1
     },
     "rawInsets": {
-
-
-
-
-
       "lib/features/directory/presentation/directory_map.dart": 2,
 
       "lib/features/directory/presentation/messenger/environment_pill.dart": 1,
@@ -586,65 +553,14 @@
 
       "lib/features/directory/presentation/messenger/reaction_strip.dart": 1,
 
-
-
-
-
       "lib/features/me/presentation/public_profile_tile.dart": 1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     },
     "rawGap": {
-
-
       "lib/app/shell/shell_swipe_coach_mark.dart": 2,
-
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
       "lib/features/directory/presentation/directory_carousel.dart": 1,
-
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
@@ -673,8 +589,6 @@
       "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1
     },
     "rawDurationMs": {
-      "lib/features/me/presentation/kit/me_tokens.dart": 6,
-
       "lib/app/shell/shell_bar_visibility.dart": 1,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
@@ -689,8 +603,9 @@
 
       "lib/features/editor/presentation/widgets/space_properties_sheet.dart": 1,
 
-      "lib/features/search/presentation/search_palette.dart": 1,
+      "lib/features/me/presentation/kit/me_tokens.dart": 6,
 
+      "lib/features/search/presentation/search_palette.dart": 1,
 
       "lib/features/task_recorder/presentation/guide_host/guide_attention.dart": 2,
 
@@ -730,8 +645,6 @@
       "lib/features/workspace/presentation/widgets/setup_choices_bar.dart": 1
     },
     "rawAlpha": {
-      "lib/features/me/presentation/kit/me_tokens.dart": 5,
-
       "lib/app/desk_calendar/desk_day_grid.dart": 1,
 
       "lib/app/desk_calendar/desk_month_grid.dart": 2,
@@ -751,6 +664,8 @@
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 4,
 
       "lib/features/directory/presentation/directory_map_pins.dart": 1,
+
+      "lib/features/me/presentation/kit/me_tokens.dart": 5,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 
@@ -794,8 +709,6 @@
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
-
-
 
       "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
 
@@ -929,7 +842,6 @@
     {"id":"lib/features/money/presentation/invoice_journey.dart#InvoiceJourney.of({required Invoice invoice,required InvoiceMatch? match,required ({int count, DateTime last})? reminder,required DunningRules rules,required BusinessMoment at,InvoiceJourneyFacts facts,String replacedByNumber})","cog":9,"cyc":16,"len":63,"params":7},
     {"id":"lib/features/money/presentation/report_design_actions.dart#exportReportDesign(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required ReportBands bands,required DateTime exportedAt})","cog":3,"cyc":3,"len":37,"params":7},
     {"id":"lib/features/money/presentation/report_layout_design_actions.dart#exportReportLayout(BuildContext context,WidgetRef ref,{required ReportKind kind,required String language,required String workspaceName,required String layoutXml,required DateTime exportedAt,Map<String, String> texts})","cog":3,"cyc":3,"len":36,"params":8},
-    {"id":"lib/features/money/presentation/screens/account_activity_screen.dart#_ActivityState.build(BuildContext context)","cog":32,"cyc":17,"len":149,"params":1},
     {"id":"lib/features/money/presentation/screens/money_member_documents.dart#MoneyMemberDocuments._letterData(String docId,String period,AppLocalizations docL10n,String language,({String id, String name, int pct}) who,{AgreementFacts? agreement,PaymentsFacts? payments})","cog":1,"cyc":4,"len":27,"params":7},
     {"id":"lib/features/money/presentation/usage_report_data.dart#usageReportData(BuildContext context,WidgetRef ref,{required String period,required String memberId,required String memberName,AppLocalizations? l10nOverride,String? localeName})","cog":6,"cyc":25,"len":97,"params":7},
     {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":160,"params":1},
@@ -966,7 +878,7 @@
     {"id":"lib/features/reservations/presentation/booking_feedback.dart#announceBooking(BuildContext context,AppLocalizations l10n,{required bool checkedIn,required DateTime start,required DateTime end,String? spaceName,DateTime? now,VoidCallback? onOpen})","cog":1,"cyc":2,"len":41,"params":8},
     {"id":"lib/features/reservations/presentation/booking_trace_points.dart#traceBookingFailed({required Object error,required StackTrace stackTrace,required Seat seat,required DateTime start,required DateTime end,required bool checkIn,required bool series,required String? member})","cog":0,"cyc":1,"len":28,"params":8},
     {"id":"lib/features/reservations/presentation/widgets/month_grid.dart#MonthGrid.build(BuildContext context,WidgetRef ref)","cog":38,"cyc":26,"len":123,"params":2},
-    {"id":"lib/features/reservations/presentation/widgets/reserve_canvas.dart#ReserveCanvas.build(BuildContext context,WidgetRef ref)","cog":33,"cyc":21,"len":144,"params":2},
+    {"id":"lib/features/reservations/presentation/widgets/reserve_canvas.dart#ReserveCanvas.build(BuildContext context,WidgetRef ref)","cog":33,"cyc":20,"len":143,"params":2},
     {"id":"lib/features/reservations/presentation/widgets/seat_day_sheet.dart#showSeatDaySheet(BuildContext context,{required Seat seat,required List<SeatDaySegment> segments,required Map<String, String> names,required DateTime dayStart,required DateTime dayEnd,required DateTime now})","cog":0,"cyc":1,"len":23,"params":7},
     {"id":"lib/features/reservations/presentation/widgets/seat_list_view.dart#SeatListView._header(BuildContext context,IconData icon,String name,double indent,{required String key,VoidCallback? onTap,String? subtitle})","cog":4,"cyc":5,"len":27,"params":7},
     {"id":"lib/features/reservations/presentation/widgets/seat_list_view.dart#SeatListView._wholeLine(BuildContext context,String currency,{required bool offered,required Reservation? taken,int tables,required int seats,required int priceCents})","cog":5,"cyc":7,"len":21,"params":7},
@@ -1015,7 +927,6 @@
     {"id":"lib/features/workspace/domain/workspace_xml_part2.dart#buildWorkspaceXml({required Workspace workspace,required List<({Level level, FloorPlan plan})> levels,List<Accessory> accessories,Map<String, Set<String>> seatAccessories,Map<String, Object?>? configuration,Map<String, String> siteNames,Map<String, String> vatRateLabels})","cog":7,"cyc":4,"len":53,"params":7},
     {"id":"lib/features/workspace/presentation/excel_export.dart#exportWorkspaceExcel(BuildContext context,WidgetRef ref,Workspace workspace)","cog":34,"cyc":16,"len":176,"params":3},
     {"id":"lib/features/workspace/presentation/onboarding_handoff.dart#runOnboardingAction({required BuildContext context,required WidgetRef ref,required Future<String?> Function() action,WizardNavigationController? navigation,String? over})","cog":43,"cyc":31,"len":71,"params":5},
-    {"id":"lib/features/workspace/presentation/screens/message_search_screen.dart#_MessageSearchScreenState.build(BuildContext context)","cog":41,"cyc":35,"len":124,"params":1},
     {"id":"lib/features/workspace/presentation/screens/roles_screen_labels.dart#permissionLabel(AppLocalizations l10n,WorkspacePermission permission)","cog":1,"cyc":27,"len":54,"params":2},
     {"id":"lib/features/workspace/presentation/screens/workspace_code_screen.dart#_WorkspaceCodeScreenState.build(BuildContext context)","cog":29,"cyc":19,"len":197,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/bi_charts.dart#_EvolutionPainter.paint(Canvas canvas,Size size)","cog":48,"cyc":32,"len":136,"params":2},

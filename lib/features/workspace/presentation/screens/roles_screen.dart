@@ -7,13 +7,13 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
@@ -235,16 +235,15 @@ class RolesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: AppSpacing.lgAll,
-        children: [
+      // #4795 -- on a phone a sectioned page: each role a section, its name
+      // with its marks, and a switch per permission in its card.
+      body: SectionedPage(
+        id: 'roles',
+        header: [
           Text(
-            canEdit
-                ? (l10n.rolesIntroEditor)
-                : (l10n.rolesIntroReadOnly),
+            canEdit ? l10n.rolesIntroEditor : l10n.rolesIntroReadOnly,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          const SizedBox(height: AppSpacing.md),
           if (ownRolesLink)
             Card(
               child: ListTile(
@@ -255,8 +254,10 @@ class RolesScreen extends ConsumerWidget {
                 onTap: () => context.push(Routes.settingsRolesOfThisSpace),
               ),
             ),
-          for (final role in PermissionRole.values) ...[
-            _roleCard(context, ref, role,
+        ],
+        sections: [
+          for (final role in PermissionRole.values)
+            _roleSection(context, ref, role,
                 state: (
                   granted: permissionsForRole(role, workspace),
                   locked: role == PermissionRole.owner || !canEdit,
@@ -264,15 +265,14 @@ class RolesScreen extends ConsumerWidget {
                 ),
                 label: _roleLabel(l10n, role, administrator: administrator),
                 renameable: renameable),
-            const SizedBox(height: AppSpacing.sm),
-          ],
         ],
       ),
     );
   }
 
-  /// One role's card on a phone: its name, and a switch per permission.
-  Widget _roleCard(
+  /// One role on a phone: its name and its marks (yours, locked, rename),
+  /// and a switch per permission.
+  PageSection _roleSection(
     BuildContext context,
     WidgetRef ref,
     PermissionRole role, {
@@ -282,83 +282,44 @@ class RolesScreen extends ConsumerWidget {
   }) {
     final l10n = context.l10n;
     final (:granted, :locked, :mine) = state;
-    return Card(
-      key: ValueKey('role-card-${role.wireName}'),
-      shape: mine
-          ? RoundedRectangleBorder(
-              side: BorderSide(
-                  color: Theme.of(context).colorScheme.primary),
-              borderRadius: AppRadius.lgAll,
-            )
-          : null,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.lg),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(
-                              fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  if (mine)
-                    ReadOnlyChip(
-                      label: l10n.rolesYourRole,
-                      compact: true,
-                    ),
-                  // #2085 — the owner renames the Administrator.
-                  if (role == PermissionRole.admin &&
-                      renameable != null)
-                    IconButton(
-                      key: renameAdministratorKey,
-                      icon: const Icon(Icons.edit_outlined),
-                      tooltip: l10n.roleRenameAdministrator,
-                      onPressed: () =>
-                          _rename(context, ref, renameable),
-                    ),
-                  if (role == PermissionRole.owner)
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: AppSpacing.sm),
-                      child: Icon(Icons.lock_outline,
-                          size: 16,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onSurfaceVariant),
-                    ),
-                ],
-              ),
-            ),
-            for (final permission in WorkspacePermission.values)
-              CheckboxListTile(
-                key: ValueKey(
-                    'perm-${role.wireName}-${permission.wireName}'),
-                dense: true,
-                controlAffinity:
-                    ListTileControlAffinity.leading,
-                value: granted.contains(permission),
-                onChanged: locked
-                    ? null
-                    : (_) => _toggle(context, ref,
-                        role: role,
-                        permission: permission,
-                        current: granted),
-                title: Text(permissionLabel(l10n, permission)),
-              ),
-          ],
+    final marks = [
+      if (mine) ReadOnlyChip(label: l10n.rolesYourRole, compact: true),
+      // #2085 — the owner renames the Administrator.
+      if (role == PermissionRole.admin && renameable != null)
+        IconButton(
+          key: renameAdministratorKey,
+          icon: const Icon(Icons.edit_outlined),
+          tooltip: l10n.roleRenameAdministrator,
+          onPressed: () => _rename(context, ref, renameable),
         ),
-      ),
+      if (role == PermissionRole.owner)
+        Icon(Icons.lock_outline,
+            size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ];
+    return PageSection(
+      id: role.wireName,
+      title: label,
+      action: marks.isEmpty
+          ? null
+          : Wrap(
+              spacing: AppSpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: marks,
+            ),
+      children: [
+        for (final permission in WorkspacePermission.values)
+          CheckboxListTile(
+            key: ValueKey('perm-${role.wireName}-${permission.wireName}'),
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: granted.contains(permission),
+            onChanged: locked
+                ? null
+                : (_) => _toggle(context, ref,
+                    role: role, permission: permission, current: granted),
+            title: Text(permissionLabel(l10n, permission)),
+          ),
+      ],
     );
   }
 }

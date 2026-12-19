@@ -6,7 +6,6 @@
     "lib/features/reservations/presentation/widgets/booking_sheet_parts.dart::showAppDatePicker>inline": 1,
     "lib/features/reservations/presentation/widgets/booking_sheet_parts.dart::showAppTimePicker>inline": 1,
     "lib/features/reservations/presentation/widgets/calendar_file_button.dart::showAppDialog>_CalendarFileDialog": 1,
-    "lib/features/reservations/presentation/widgets/message_reserver.dart::showAppSheet>inline": 1,
     "lib/features/reservations/presentation/widgets/my_reservation_card.dart::showAppDialog>inline": 1,
     "lib/features/reservations/presentation/widgets/my_reservation_card.dart::showAppSheet>_ViewSheet": 1,
     "lib/features/reservations/presentation/widgets/my_reservations_body.dart::showAppDateRangePicker>inline": 1,

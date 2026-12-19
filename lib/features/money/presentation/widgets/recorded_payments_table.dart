@@ -64,6 +64,8 @@ class RecordedPaymentsTable extends StatelessWidget {
           label: l.invoicingColInvoice,
           flex: 2,
           sortKey: (p) => p.invoiceNumber ?? '',
+          // #4795 -- a number is read whole: the column is never narrower than the longest shown.
+          sample: _longest([for (final p in payments) p.invoiceNumber ?? '']),
           cell: (_, p) => Text(p.invoiceNumber ?? ''),
         ),
         RecordColumn(
@@ -94,4 +96,13 @@ class RecordedPaymentsTable extends StatelessWidget {
       cardBuilder: cardBuilder,
     );
   }
+}
+
+/// The longest of [values], or none when all are empty.
+String? _longest(Iterable<String> values) {
+  var longest = '';
+  for (final v in values) {
+    if (v.length > longest.length) longest = v;
+  }
+  return longest.isEmpty ? null : longest;
 }

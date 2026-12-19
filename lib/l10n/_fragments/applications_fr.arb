@@ -42,5 +42,13 @@
   "applicationReplyFailed": "Votre message n’a pas été envoyé. Votre brouillon est conservé ; veuillez réessayer.",
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
+  },
+  "applicationsColumnWorkspace": "Espace de travail",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
+  "applicationsColumnDate": "Demandé le",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
   }
 }

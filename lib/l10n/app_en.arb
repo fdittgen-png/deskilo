@@ -1719,6 +1719,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Requested on",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Workspace",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No workspace requests.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -2265,6 +2273,10 @@
         "type": "int"
       }
     }
+  },
+  "attentionColumnAbout": "About",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirm the language of the documents",
   "@attentionConfirmDocumentLanguage": {
@@ -8336,6 +8348,10 @@
   "@boardInstallBoardRefused": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardInstallDriverMissing": "The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.",
+  "@boardInstallDriverMissing": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
   "boardInstallFailed": "The install stopped. Check the cable, close any other app that uses this port, and try again.",
   "@boardInstallFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
@@ -8443,6 +8459,27 @@
   "@boardInstallPickHelper": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardInstallPortDenied": "This computer refuses this port: it is switched off in the device manager or blocked by the computer's policy.",
+  "@boardInstallPortDenied": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortGone": "The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.",
+  "@boardInstallPortGone": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortInUse": "Another app is using this port. Close it (a serial monitor, another installer) and try again.",
+  "@boardInstallPortInUse": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallRefusedDuplicateName": "Two of the files chosen are named {file}. Nothing was written: choose the package's files once each.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "boardInstallRefusedImageChanged": "An image is not what the package says it is. Nothing was written: take the package again.",
   "@boardInstallRefusedImageChanged": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
@@ -8533,6 +8570,231 @@
   "boardInstallVerifyFailed": "What was written did not read back, so the board was not restarted on it. Try again.",
   "@boardInstallVerifyFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardSetupBackupFailed": "The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.",
+  "@boardSetupBackupFailed": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupBackupNote": "Before writing, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.",
+  "@boardSetupBackupNote": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupChip": "Chip: {chip}, revision {revision}, address {mac}",
+  "@boardSetupChip": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      },
+      "mac": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupChipUnknown": "The board's chip is not one this app knows.",
+  "@boardSetupChipUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigure": "Configure",
+  "@boardSetupConfigure": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureChoose": "Choose its use",
+  "@boardSetupConfigureChoose": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureIntro": "Changes the board's use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.",
+  "@boardSetupConfigureIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureNoBoard": "No board has said who it is on this port yet: Connect it first.",
+  "@boardSetupConfigureNoBoard": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureUnknown": "This board is not connected to your business yet: connect it with its QR code first.",
+  "@boardSetupConfigureUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupKeptOverlap": "This package would write over the board's settings, identity or unsettled sales. Nothing was written.",
+  "@boardSetupKeptOverlap": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupModelBody": "Several board models are built on the {chip} chip. Choose the one printed on this board: nothing is written before you do.",
+  "@boardSetupModelBody": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupModelNotConfirmed": "No board model was chosen. Nothing was written.",
+  "@boardSetupModelNotConfirmed": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupModelTitle": "Which board is this?",
+  "@boardSetupModelTitle": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupNoHello": "The board did not say who it is within {seconds, plural, one{1 second} other{{seconds} seconds}} of its restart. Check that it shows a screen and that its cable carries data, then Resume.",
+  "@boardSetupNoHello": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNoReady": "The board did not draw its first screen within {seconds, plural, one{1 second} other{{seconds} seconds}}. Look at its screen, then Resume.",
+  "@boardSetupNoReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNoState": "The board did not say where it stands with your installation within {seconds, plural, one{1 second} other{{seconds} seconds}}. Check its cable, then Resume.",
+  "@boardSetupNoState": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNotNewer": "This package is not newer than the version the board runs ({version}). Nothing was written.",
+  "@boardSetupNotNewer": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupNotSame": "A repair writes the version the board runs ({version}) again; this package is another. Nothing was written.",
+  "@boardSetupNotSame": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupOtherBoard": "Another board ({id}) answered instead of the one written. Unplug the other boards, then Resume.",
+  "@boardSetupOtherBoard": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupOtherRevision": "The board started on older settings than the ones written. Install it again.",
+  "@boardSetupOtherRevision": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupOtherRole": "The board is ready, but on another use ({use}) than the one chosen.",
+  "@boardSetupOtherRole": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "use": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupRepair": "Repair",
+  "@boardSetupRepair": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupRepairIntro": "Writes the same firmware again on the board plugged into {port}, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.",
+  "@boardSetupRepairIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupResume": "Resume",
+  "@boardSetupResume": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStartAgain": "Start again",
+  "@boardSetupStartAgain": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepBackingUp": "Reading the board's memory into the backup: {percent}",
+  "@boardSetupStepBackingUp": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupStepDoneReady": "Done: the board is ready and shows its first screen.",
+  "@boardSetupStepDoneReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepDoneWifi": "Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.",
+  "@boardSetupStepDoneWifi": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepVerifying": "Reading back what was written and comparing it…",
+  "@boardSetupStepVerifying": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepWaitingHello": "Waiting for the board to say who it is after its restart (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingHello": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupStepWaitingReady": "Waiting for the board to draw its first screen (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupStepWaitingState": "Waiting for the board to say where it stands with your installation (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingState": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupUnfinished": "A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.",
+  "@boardSetupUnfinished": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupUpdate": "Update",
+  "@boardSetupUpdate": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupUpdateIntro": "Writes a newer firmware of the same model on the board plugged into {port}. It keeps its settings, its identity and any sale it has not settled.",
+  "@boardSetupUpdateIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupVersionUnknown": "The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.",
+  "@boardSetupVersionUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
   },
   "bookAccountAdd": "Add an account",
   "@bookAccountAdd": {
@@ -11112,6 +11374,154 @@
   "classWorkspacePublic": "Allow public classes for registered users",
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
+  "clientConsentByStaff": "Recorded by staff for the customer: {evidence}",
+  "@clientConsentByStaff": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "clientConsentBySubject": "Recorded by the customer in their account",
+  "@clientConsentBySubject": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentDocumentVersion": "Document version",
+  "@clientConsentDocumentVersion": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidence": "Where it was given (paper form, e-mail)",
+  "@clientConsentEvidence": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidenceRequired": "Say where the customer gave it.",
+  "@clientConsentEvidenceRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentGiven": "Given",
+  "@clientConsentGiven": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "@clientConsentLine": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "clientConsentNothingToWithdraw": "Only a consent given can be withdrawn.",
+  "@clientConsentNothingToWithdraw": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRecord": "Record a consent",
+  "@clientConsentRecord": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRefused": "Refused",
+  "@clientConsentRefused": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentTermsRequired": "Name the purpose and the version of the document.",
+  "@clientConsentTermsRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentUnknown": "Not known to this version of the app",
+  "@clientConsentUnknown": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentWithdrawn": "Withdrawn",
+  "@clientConsentWithdrawn": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsNone": "No consent recorded.",
+  "@clientConsentsNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsTitle": "Consents",
+  "@clientConsentsTitle": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchived": "Archived",
+  "@clientRecordArchived": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchivedRefusal": "This record is archived and takes no new note.",
+  "@clientRecordArchivedRefusal": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordChanged": "Someone changed this since you opened it. Open it again to see their change.",
+  "@clientRecordChanged": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotReached": "Not saved: the answer did not come. Save again: it is never recorded twice.",
+  "@clientRecordNotReached": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteBody": "Note",
+  "@clientRecordNoteBody": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteEdit": "Correct the note",
+  "@clientRecordNoteEdit": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteRequired": "Write the note.",
+  "@clientRecordNoteRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteSensitive": "Sensitive note",
+  "@clientRecordNoteSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotesNone": "No note yet.",
+  "@clientRecordNotesNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPolicyRequired": "A sensitive note is kept in a sensitive record, under its retention policy.",
+  "@clientRecordPolicyRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurpose": "Purpose",
+  "@clientRecordPurpose": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurposeRequired": "Say what it is for, in at most 200 characters.",
+  "@clientRecordPurposeRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordReviewNeeded": "Kept under no policy: to review",
+  "@clientRecordReviewNeeded": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordSensitive": "Sensitive",
+  "@clientRecordSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsClosed": "This page is closed to you.",
+  "@clientRecordsClosed": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsEmpty": "No client record yet.",
+  "@clientRecordsEmpty": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsNew": "New record",
+  "@clientRecordsNew": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsOpen": "Open the client records",
+  "@clientRecordsOpen": {
+    "description": "#4182 the client records tab"
   },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
@@ -13950,6 +14360,14 @@
   "@developerClear": {
     "description": "App-bar action emptying the trace buffer and file"
   },
+  "developerColumnArea": "Area",
+  "@developerColumnArea": {
+    "description": "Column of the trace table: the part of the app that wrote the entry"
+  },
+  "developerColumnMessage": "Entry",
+  "@developerColumnMessage": {
+    "description": "Column of the trace table: what the app wrote"
+  },
   "developerEmpty": "No trace entries yet.",
   "@developerEmpty": {
     "description": "Placeholder when the trace list is empty"
@@ -13969,10 +14387,6 @@
   "developerExportReservationsOwnHint": "Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.",
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
-  },
-  "developerFilterAll": "All",
-  "@developerFilterAll": {
-    "description": "Filter chip showing every trace level"
   },
   "developerFilterErrors": "Errors",
   "@developerFilterErrors": {
@@ -14034,6 +14448,23 @@
   "devicePairingCheck": "Check the code",
   "@devicePairingCheck": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
+  },
+  "devicePairingChecking": "Checking the board on this device's cable…",
+  "@devicePairingChecking": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingClaimTaken": "The board took its code. Approve it in the list, comparing its fingerprint.",
+  "@devicePairingClaimTaken": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingClaimTimedOut": "The board has not taken its code yet. The code stays valid until {time}: wait again, or withdraw it.",
+  "@devicePairingClaimTimedOut": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code; {time} is a business clock time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "devicePairingCode": "Connection code: {code}",
   "@devicePairingCode": {
@@ -14354,6 +14785,34 @@
   "@devicePairingStatusPending": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingStopNoRelay": "This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.",
+  "@devicePairingStopNoRelay": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopOtherDevice": "Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board's QR code there. No code is given here.",
+  "@devicePairingStopOtherDevice": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopPortBusy": "A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.",
+  "@devicePairingStopPortBusy": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopRefused": "The board on this device's cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.",
+  "@devicePairingStopRefused": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopServerFailure": "This device cannot reach your business's server now. Check its connection, then try again.",
+  "@devicePairingStopServerFailure": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopTimedOut": "Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.",
+  "@devicePairingStopTimedOut": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopWaiting": "Stop waiting",
+  "@devicePairingStopWaiting": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
   "devicePairingSubtitle": "Till boards: connect one by its QR code or its code",
   "@devicePairingSubtitle": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
@@ -14387,9 +14846,17 @@
   "@devicePairingTypeHelper": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.",
+  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.",
   "@devicePairingUsbHost": {
-    "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
+    "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer; #5124 checked on that device before its code"
+  },
+  "devicePairingWaitAgain": "Wait again",
+  "@devicePairingWaitAgain": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingWaitingClaim": "Waiting for the board to take its code…",
+  "@devicePairingWaitingClaim": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
   },
   "devicePairingWithdraw": "Withdraw the code",
   "@devicePairingWithdraw": {
@@ -14411,6 +14878,82 @@
   "@devicesColStatus": {
     "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
   },
+  "devicesReadyBackupDays": "Days a backup left behind is kept",
+  "@devicesReadyBackupDays": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyHello": "Its hello after the restart",
+  "@devicesReadyHello": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyHint": "How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.",
+  "@devicesReadyHint": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyInvalid": "A whole number from {min} to {max}.",
+  "@devicesReadyInvalid": {
+    "description": "#5127 Settings › Devices › Waits: the bounds of a wait or of the days a backup is kept. The numbers are not counts: they are the ends of a range, read as values; the sentence has no noun to agree with. [not a count: min, max]",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesReadyReady": "Its first screen drawn",
+  "@devicesReadyReady": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyState": "Where it stands with the installation",
+  "@devicesReadyState": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyTitle": "Finishing an install",
+  "@devicesReadyTitle": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesSearchFirst": "First try after (seconds)",
+  "@devicesSearchFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchGiveUp": "Stop looking after (minutes)",
+  "@devicesSearchGiveUp": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHello": "Wait for a board to name itself on a port (seconds)",
+  "@devicesSearchHello": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHint": "When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.",
+  "@devicesSearchHint": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchInvalid": "A whole number, from {min} to {max}.",
+  "@devicesSearchInvalid": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts; [not a count: min, max] the bounds of the range a limit is chosen in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesSearchLongest": "Longest pause between tries (seconds)",
+  "@devicesSearchLongest": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchShorterThanFirst": "Not shorter than the first try.",
+  "@devicesSearchShorterThanFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchTitle": "Finding a board again",
+  "@devicesSearchTitle": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
   "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this device",
   "@devicesUsbBoard": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB",
@@ -14427,9 +14970,22 @@
   "@devicesUsbConnect": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
+  "devicesUsbDriverMissing": "A {model} is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.",
+  "@devicesUsbDriverMissing": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {model} is the board model",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
   "devicesUsbFailed": "This port could not be opened. Check the cable, or close another app that uses it.",
   "@devicesUsbFailed": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbForget": "Forget",
+  "@devicesUsbForget": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
   },
   "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.",
   "@devicesUsbHint": {
@@ -14447,6 +15003,43 @@
   "@devicesUsbRefused": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
+  "devicesUsbRoleFlash": "Flash port: the board's USB-to-serial chip",
+  "@devicesUsbRoleFlash": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleNative": "The board's own USB: where its link runs",
+  "@devicesUsbRoleNative": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleUnknown": "A port of unknown kind",
+  "@devicesUsbRoleUnknown": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbSearching": "Looking here for a board this device hosts.",
+  "@devicesUsbSearching": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbSought": "Board {id} is away from this device. Looking for it again: {tries, plural, =0{no try yet} one{1 try so far} other{{tries} tries so far}}.",
+  "@devicesUsbSought": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id, {tries} the tries made so far",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesUsbSoughtGaveUp": "Board {id} was not found again. Plug it in and connect it through this device.",
+  "@devicesUsbSoughtGaveUp": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "devicesUsbStop": "Stop",
   "@devicesUsbStop": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
@@ -14458,6 +15051,46 @@
   "devicesUsbWaiting": "Connected through this device. Waiting for the board to say which it is.",
   "@devicesUsbWaiting": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesWaitClaim": "The board taking its code",
+  "@devicesWaitClaim": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitHandshake": "The board's answer to its check",
+  "@devicesWaitHandshake": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitReach": "The server's answer",
+  "@devicesWaitReach": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsHint": "How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.",
+  "@devicesWaitsHint": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsInvalid": "A whole number of seconds, from {min} to {max}.",
+  "@devicesWaitsInvalid": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable; [not a count: min, max] the bounds of the range a wait is chosen in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitsOpen": "Waits",
+  "@devicesWaitsOpen": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsSaved": "The waits are kept on this device.",
+  "@devicesWaitsSaved": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsTitle": "Waits while connecting a board",
+  "@devicesWaitsTitle": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
   },
   "diagnosticsErrorsTab": "Errors",
   "@diagnosticsErrorsTab": {
@@ -19566,6 +20199,14 @@
   "@featureChangedMeanwhile": {
     "description": "#1851 B feature switch consent: featureChangedMeanwhile"
   },
+  "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
+  "@featureClientRecordsDesc": {
+    "description": "#4182 what the feature does"
+  },
+  "featureClientRecordsTitle": "Client records",
+  "@featureClientRecordsTitle": {
+    "description": "#4182 the feature: a customer's client record"
+  },
   "featureCoOwner": "Co-owners",
   "@featureCoOwner": {
     "description": "Feature toggle: co-ownership (0058)"
@@ -21694,11 +22335,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "The file is not text this app can read (it is not UTF-8). Nothing was changed.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "The file is larger than this place reads. Nothing was changed.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "The file could not be opened: this browser or device did not hand it over. Nothing was changed. Choose the file again; if it happens again, save it on this device and choose it from there.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "Could not save the file: {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "Could not save the file, and the file it was to replace could not be put back. Its earlier content is kept in {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -36653,6 +37315,10 @@
   "@membersTabBookings": {
     "description": "#3618 members at the desk: member tab"
   },
+  "membersTabClientRecord": "Client record",
+  "@membersTabClientRecord": {
+    "description": "#4182 the client records tab"
+  },
   "membersTabNotes": "Notes",
   "@membersTabNotes": {
     "description": "#3618 members at the desk: member tab"
@@ -36688,6 +37354,10 @@
   "messageRequestsTitle": "Message requests",
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
+  },
+  "messageSearchColumnFound": "Result",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
   },
   "messageSearchGroups": "Groups",
   "@messageSearchGroups": {
@@ -40160,9 +40830,17 @@
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
+  "permAdministerClientRecords": "Administer client records",
+  "@permAdministerClientRecords": {
+    "description": "#4182 the roles page: the right to administer the client records"
+  },
   "permAllowsAccessProd": "Enter the production side of a development and production pair.",
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsAdministerClientRecords": "Read every client record, assign practitioners to customers, and set the record policy and its holds.",
+  "@permAllowsAdministerClientRecords": {
+    "description": "#4182 the roles page: what administering client records allows"
   },
   "permAllowsApproveCounterDiscounts": "Give a till line a discount above the business's limit, or approve one for another cashier with your PIN.",
   "@permAllowsApproveCounterDiscounts": {
@@ -40288,6 +40966,14 @@
   "@permAllowsPaymentTermsEdit": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsReadClientRecords": "Read a customer's client record around one's own appointments with them, or when assigned to them.",
+  "@permAllowsReadClientRecords": {
+    "description": "#4182 the roles page: what reading client records allows"
+  },
+  "permAllowsRecordClientConsent": "Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.",
+  "@permAllowsRecordClientConsent": {
+    "description": "#4182 the roles page: what recording consents allows"
+  },
   "permAllowsRecordOutgoingPayments": "Record and reverse the cash paid out to a member for an approved claim.",
   "@permAllowsRecordOutgoingPayments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -40339,6 +41025,10 @@
   "permAllowsWorkspaceSettings": "Edit the space's identity, booking rules and features.",
   "@permAllowsWorkspaceSettings": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsWriteClientRecords": "Write and correct notes in a customer's client record, within the same scope as reading it.",
+  "@permAllowsWriteClientRecords": {
+    "description": "#4182 the roles page: what writing in client records allows"
   },
   "permApproveCounterDiscounts": "Approve a discount above the limit at the till",
   "@permApproveCounterDiscounts": {
@@ -40496,6 +41186,14 @@
   "@permPaymentTermsEdit": {
     "description": "#881 member payment conditions: permPaymentTermsEdit"
   },
+  "permReadClientRecords": "Read client records",
+  "@permReadClientRecords": {
+    "description": "#4182 the roles page: the right to read a customer's client record within its scope"
+  },
+  "permRecordClientConsent": "Record consents",
+  "@permRecordClientConsent": {
+    "description": "#4182 the roles page: the right to record a customer's consent"
+  },
   "permRecordOutgoingPayments": "Record payments to members",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
@@ -40547,6 +41245,10 @@
   "permWorkspaceSettings": "Edit workspace settings",
   "@permWorkspaceSettings": {
     "description": "Permission label (#513)"
+  },
+  "permWriteClientRecords": "Write in client records",
+  "@permWriteClientRecords": {
+    "description": "#4182 the roles page: the right to write notes in a client record"
   },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
@@ -52761,6 +53463,10 @@
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintClientRecordsAccessWindowMonths": "For how many months after their last appointment with a customer a practitioner still reads the customer's client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.",
+  "@settingHintClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting's hint"
+  },
   "settingHintCounterBlindCount": "While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.",
   "@settingHintCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
@@ -53413,6 +54119,10 @@
   "settingLabelCalendarRangeDays": "Calendar range",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "@settingLabelClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting: the window after a practitioner's last appointment"
   },
   "settingLabelCounterBlindCount": "Count the drawer blind",
   "@settingLabelCounterBlindCount": {
@@ -56552,6 +57262,10 @@
   "@setupStepHintBasics": {
     "description": "#3485 setupStepHint: the label for case 'basics'."
   },
+  "setupStepHintClientRecords": "For how long after their last appointment a practitioner still reads a customer's client record. The rights to read, write and administer the records are given on the roles page.",
+  "@setupStepHintClientRecords": {
+    "description": "#4182 setupStepHint: the label for case 'client_records'."
+  },
   "setupStepHintDocuments": "Your letterhead on invoices and letters.",
   "@setupStepHintDocuments": {
     "description": "#3485 setupStepHint: the label for case 'documents'."
@@ -56742,6 +57456,10 @@
   "setupStepTitleBasics": "Name, country and time zone",
   "@setupStepTitleBasics": {
     "description": "#3485 setupStepTitle: the label for case 'basics'."
+  },
+  "setupStepTitleClientRecords": "Client records: reading window",
+  "@setupStepTitleClientRecords": {
+    "description": "#4182 setupStepTitle: the label for case 'client_records'."
   },
   "setupStepTitleDocuments": "Invoice look",
   "@setupStepTitleDocuments": {

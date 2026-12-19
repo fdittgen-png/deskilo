@@ -4,23 +4,8 @@
 // card shown when nothing is left to do.
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_spacing.dart';
 
 /// A section's heading, announced as one.
-class SetupGuideHeader extends StatelessWidget {
-  const SetupGuideHeader({super.key, required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-      child: Text(text, style: Theme.of(context).textTheme.titleSmall),
-    ),
-  );
-}
-
 /// The card shown when no step is left.
 class SetupGuideAllDone extends StatelessWidget {
   const SetupGuideAllDone({super.key, required this.text});

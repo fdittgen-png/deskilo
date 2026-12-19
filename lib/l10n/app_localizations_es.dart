@@ -1314,6 +1314,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su mensaje no se ha enviado. Se conserva el borrador; inténtelo de nuevo.';
 
   @override
+  String get applicationsColumnDate => 'Solicitado el';
+
+  @override
+  String get applicationsColumnWorkspace => 'Espacio de trabajo';
+
+  @override
   String get applicationsEmpty => 'No hay solicitudes de acceso.';
 
   @override
@@ -1734,6 +1740,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Asunto';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -6364,6 +6373,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El terminal ha rechazado un paso de la instalación. Desconéctelo, vuelva a conectarlo e inténtelo de nuevo.';
 
   @override
+  String get boardInstallDriverMissing =>
+      'El terminal está conectado, pero el controlador de su chip USB no está instalado. Instale el controlador, vuelva a conectar el terminal e inténtelo de nuevo.';
+
+  @override
   String get boardInstallFailed =>
       'La instalación se ha detenido. Compruebe el cable, cierre cualquier otra aplicación que use este puerto e inténtelo de nuevo.';
 
@@ -6445,6 +6458,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'install.json y las imágenes que nombra, tal como las empaqueta la compilación del firmware.';
 
   @override
+  String get boardInstallPortDenied =>
+      'Este ordenador rechaza el puerto: está desactivado en el administrador de dispositivos o bloqueado por una directiva del ordenador.';
+
+  @override
+  String get boardInstallPortGone =>
+      'El puerto ha desaparecido: se desconectó el cable o el terminal se reinició en otro puerto. Vuelva a conectarlo y elija su puerto.';
+
+  @override
+  String get boardInstallPortInUse =>
+      'Otra aplicación está usando este puerto. Ciérrela (un monitor serie, otro instalador) e inténtelo de nuevo.';
+
+  @override
+  String boardInstallRefusedDuplicateName(String file) {
+    return 'Dos de los archivos elegidos se llaman $file. No se ha escrito nada: elija cada archivo del paquete una sola vez.';
+  }
+
+  @override
   String get boardInstallRefusedImageChanged =>
       'Una imagen no es lo que dice el paquete. No se ha escrito nada: vuelva a obtener el paquete.';
 
@@ -6515,6 +6545,193 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get boardInstallVerifyFailed =>
       'Lo escrito no se ha leído igual, así que el terminal no se ha reiniciado con ello. Inténtelo de nuevo.';
+
+  @override
+  String get boardSetupBackupFailed =>
+      'No se pudo guardar la copia de seguridad del terminal en este dispositivo, así que no se ha escrito nada. Libere espacio e inténtelo de nuevo.';
+
+  @override
+  String get boardSetupBackupNote =>
+      'Antes de escribir, la aplicación lee toda la memoria del terminal en una copia de seguridad en este dispositivo. La copia contiene el inicio de sesión del terminal y sus ajustes Wi-Fi: se guarda cifrada y se borra en cuanto el terminal está listo.';
+
+  @override
+  String boardSetupChip(String chip, String revision, String mac) {
+    return 'Chip: $chip, revisión $revision, dirección $mac';
+  }
+
+  @override
+  String get boardSetupChipUnknown =>
+      'Esta aplicación no conoce el chip del terminal.';
+
+  @override
+  String get boardSetupConfigure => 'Configurar';
+
+  @override
+  String get boardSetupConfigureChoose => 'Elegir su uso';
+
+  @override
+  String get boardSetupConfigureIntro =>
+      'Cambia el uso del terminal, su lugar y lo que muestra, sin escribirlo. El terminal los recibe de su instalación y muestra su nueva primera pantalla.';
+
+  @override
+  String get boardSetupConfigureNoBoard =>
+      'Ningún terminal ha dicho aún quién es en este puerto: conéctelo primero.';
+
+  @override
+  String get boardSetupConfigureUnknown =>
+      'Este terminal aún no está conectado a su empresa: conéctelo primero con su código QR.';
+
+  @override
+  String get boardSetupKeptOverlap =>
+      'Este paquete sobrescribiría los ajustes, la identidad o las ventas no liquidadas del terminal. No se ha escrito nada.';
+
+  @override
+  String boardSetupModelBody(String chip) {
+    return 'Varios modelos de terminal usan el chip $chip. Elija el que lleva impreso este terminal: no se escribe nada antes.';
+  }
+
+  @override
+  String get boardSetupModelNotConfirmed =>
+      'No se eligió ningún modelo de terminal. No se ha escrito nada.';
+
+  @override
+  String get boardSetupModelTitle => '¿Qué terminal es este?';
+
+  @override
+  String boardSetupNoHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'El terminal no dijo quién es en los $_temp0 siguientes a su reinicio. Compruebe que muestra una pantalla y que su cable transmite datos, y luego pulse Reanudar.';
+  }
+
+  @override
+  String boardSetupNoReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'El terminal no mostró su primera pantalla en $_temp0. Mire su pantalla y luego pulse Reanudar.';
+  }
+
+  @override
+  String boardSetupNoState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'El terminal no dijo en qué punto está con su instalación en $_temp0. Compruebe su cable y luego pulse Reanudar.';
+  }
+
+  @override
+  String boardSetupNotNewer(String version) {
+    return 'Este paquete no es más reciente que la versión del terminal ($version). No se ha escrito nada.';
+  }
+
+  @override
+  String boardSetupNotSame(String version) {
+    return 'Una reparación vuelve a escribir la versión del terminal ($version); este paquete es otra. No se ha escrito nada.';
+  }
+
+  @override
+  String boardSetupOtherBoard(String id) {
+    return 'Otro terminal ($id) respondió en lugar del escrito. Desconecte los otros terminales y luego pulse Reanudar.';
+  }
+
+  @override
+  String get boardSetupOtherRevision =>
+      'El terminal arrancó con ajustes más antiguos que los escritos. Instálelo de nuevo.';
+
+  @override
+  String boardSetupOtherRole(String use) {
+    return 'El terminal está listo, pero con otro uso ($use) distinto del elegido.';
+  }
+
+  @override
+  String get boardSetupRepair => 'Reparar';
+
+  @override
+  String boardSetupRepairIntro(String port) {
+    return 'Vuelve a escribir el mismo firmware en el terminal conectado a $port, tras un arranque o una comprobación fallidos. Conserva sus ajustes, su identidad y cualquier venta no liquidada.';
+  }
+
+  @override
+  String get boardSetupResume => 'Reanudar';
+
+  @override
+  String get boardSetupStartAgain => 'Empezar de nuevo';
+
+  @override
+  String boardSetupStepBackingUp(String percent) {
+    return 'Leyendo la memoria del terminal en la copia de seguridad: $percent';
+  }
+
+  @override
+  String get boardSetupStepDoneReady =>
+      'Hecho: el terminal está listo y muestra su primera pantalla.';
+
+  @override
+  String get boardSetupStepDoneWifi =>
+      'Hecho: el terminal se reinició con lo escrito. Se conecta por Wi-Fi; Dispositivos lo muestra en cuanto lo hace.';
+
+  @override
+  String get boardSetupStepVerifying => 'Releyendo y comparando lo escrito…';
+
+  @override
+  String boardSetupStepWaitingHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'Esperando a que el terminal diga quién es tras reiniciarse (hasta $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'Esperando a que el terminal muestre su primera pantalla (hasta $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'Esperando a que el terminal diga en qué punto está con su instalación (hasta $_temp0)…';
+  }
+
+  @override
+  String get boardSetupUnfinished =>
+      'Una escritura en este puerto se detuvo antes de que el terminal estuviera listo. Reanudar continúa tras su último paso comprobado; Empezar de nuevo comienza desde el principio y borra su copia de seguridad.';
+
+  @override
+  String get boardSetupUpdate => 'Actualizar';
+
+  @override
+  String boardSetupUpdateIntro(String port) {
+    return 'Escribe un firmware más reciente del mismo modelo en el terminal conectado a $port. Conserva sus ajustes, su identidad y cualquier venta no liquidada.';
+  }
+
+  @override
+  String get boardSetupVersionUnknown =>
+      'No se conoce la versión de este terminal, así que una actualización no puede saber si el paquete es más reciente. Conecte primero el terminal o instálelo.';
 
   @override
   String get bookAccountAdd => 'Añadir una cuenta';
@@ -8543,6 +8760,117 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get classWorkspacePublic =>
       'Permitir clases públicas para usuarios registrados';
+
+  @override
+  String clientConsentByStaff(String evidence) {
+    return 'Registrado por el equipo para el cliente: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject => 'Registrado por el cliente en su cuenta';
+
+  @override
+  String get clientConsentDocumentVersion => 'Versión del documento';
+
+  @override
+  String get clientConsentEvidence =>
+      'Dónde se dio (formulario en papel, correo)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Diga dónde lo dio el cliente.';
+
+  @override
+  String get clientConsentGiven => 'Dado';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Solo se puede retirar un consentimiento dado.';
+
+  @override
+  String get clientConsentRecord => 'Registrar un consentimiento';
+
+  @override
+  String get clientConsentRefused => 'Rechazado';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Indique la finalidad y la versión del documento.';
+
+  @override
+  String get clientConsentUnknown => 'Desconocido para esta versión de la app';
+
+  @override
+  String get clientConsentWithdrawn => 'Retirado';
+
+  @override
+  String get clientConsentsNone => 'Ningún consentimiento registrado.';
+
+  @override
+  String get clientConsentsTitle => 'Consentimientos';
+
+  @override
+  String get clientRecordArchived => 'Archivado';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Este expediente está archivado y no admite notas nuevas.';
+
+  @override
+  String get clientRecordChanged =>
+      'Alguien lo cambió desde que lo abrió. Ábralo de nuevo para ver su cambio.';
+
+  @override
+  String get clientRecordNotReached =>
+      'No guardado: la respuesta no llegó. Guarde de nuevo: nunca se registra dos veces.';
+
+  @override
+  String get clientRecordNoteBody => 'Nota';
+
+  @override
+  String get clientRecordNoteEdit => 'Corregir la nota';
+
+  @override
+  String get clientRecordNoteRequired => 'Escriba la nota.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Nota sensible';
+
+  @override
+  String get clientRecordNotesNone => 'Todavía no hay notas.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Una nota sensible se guarda en un expediente sensible, bajo su política de conservación.';
+
+  @override
+  String get clientRecordPurpose => 'Finalidad';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Diga para qué es, en 200 caracteres como máximo.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Guardado sin política: por revisar';
+
+  @override
+  String get clientRecordSensitive => 'Sensible';
+
+  @override
+  String get clientRecordsClosed => 'Esta página le está cerrada.';
+
+  @override
+  String get clientRecordsEmpty => 'Todavía no hay expediente.';
+
+  @override
+  String get clientRecordsNew => 'Nuevo expediente';
+
+  @override
+  String get clientRecordsOpen => 'Abrir los expedientes';
 
   @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
@@ -10600,6 +10928,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get developerClear => 'Vaciar registro';
 
   @override
+  String get developerColumnArea => 'Ámbito';
+
+  @override
+  String get developerColumnMessage => 'Entrada';
+
+  @override
   String get developerEmpty => 'Aún no hay entradas de registro.';
 
   @override
@@ -10615,9 +10949,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Sus propias reservas y entradas, en cualquier estado, como CSV: exportar todo el espacio requiere el permiso de exportación de datos.';
-
-  @override
-  String get developerFilterAll => 'Todo';
 
   @override
   String get developerFilterErrors => 'Errores';
@@ -10656,6 +10987,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingCheck => 'Comprobar el código';
+
+  @override
+  String get devicePairingChecking =>
+      'Comprobando el terminal en el cable de este dispositivo…';
+
+  @override
+  String get devicePairingClaimTaken =>
+      'El terminal ha tomado su código. Apruébelo en la lista, comparando su huella.';
+
+  @override
+  String devicePairingClaimTimedOut(String time) {
+    return 'El terminal aún no ha tomado su código. El código sigue siendo válido hasta las $time: espere de nuevo o retírelo.';
+  }
 
   @override
   String devicePairingCode(String code) {
@@ -10913,6 +11257,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicePairingStatusPending => 'Pendiente de su aprobación';
 
   @override
+  String get devicePairingStopNoRelay =>
+      'Este terminal no está conectado a través de este dispositivo. Conéctelo aquí, pulse Conectar a través de este dispositivo en Terminales en este dispositivo y vuelva a intentarlo, o conéctelo en el dispositivo al que está enchufado.';
+
+  @override
+  String get devicePairingStopOtherDevice =>
+      'Solo el dispositivo al que está conectado este terminal puede comprobarlo. Abra Dispositivos en ese ordenador, teléfono o tableta, con DesKilo abierto, y escanee allí el código QR del terminal. Aquí no se da ningún código.';
+
+  @override
+  String get devicePairingStopPortBusy =>
+      'No se pudo abrir un puerto de este dispositivo: otra aplicación lo usa o el cable está suelto. Cierre esa aplicación o vuelva a conectar el cable y vuelva a intentarlo.';
+
+  @override
+  String get devicePairingStopRefused =>
+      'El terminal en el cable de este dispositivo no es el terminal cuyo código QR escaneó, o está configurado para otro servidor. No se ha dado ningún código. Escanee el código QR de la pantalla del terminal conectado a este cable.';
+
+  @override
+  String get devicePairingStopServerFailure =>
+      'Este dispositivo no puede contactar ahora con el servidor de su negocio. Compruebe su conexión y vuelva a intentarlo.';
+
+  @override
+  String get devicePairingStopTimedOut =>
+      'Nada respondió a tiempo. Compruebe que el terminal está conectado a través de este dispositivo y muestra su código QR, y vuelva a intentarlo.';
+
+  @override
+  String get devicePairingStopWaiting => 'Dejar de esperar';
+
+  @override
   String get devicePairingSubtitle =>
       'Terminales de caja: conectar uno por su código QR o su código';
 
@@ -10940,7 +11311,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Este terminal no tiene Wi-Fi: llega a su empresa a través del dispositivo al que está enchufado. Conéctelo a un ordenador, teléfono o tableta con DesKilo abierto y, en ese dispositivo, toque Conectar a través de este dispositivo en Terminales en este dispositivo, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.';
+      'Este terminal no tiene Wi-Fi: llega a su empresa a través del dispositivo al que está enchufado. Conéctelo a un ordenador, teléfono o tableta con DesKilo abierto y, en ese dispositivo, toque Conectar a través de este dispositivo en Terminales en este dispositivo, dentro de Dispositivos. Después escanee su código QR en ese dispositivo: comprueba el terminal por el cable antes de dar un código.';
+
+  @override
+  String get devicePairingWaitAgain => 'Esperar de nuevo';
+
+  @override
+  String get devicePairingWaitingClaim =>
+      'Esperando a que el terminal tome su código…';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';
@@ -10959,6 +11337,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicesColStatus => 'Estado';
 
   @override
+  String get devicesReadyBackupDays =>
+      'Días que se guarda una copia de seguridad abandonada';
+
+  @override
+  String get devicesReadyHello => 'Su saludo tras el reinicio';
+
+  @override
+  String get devicesReadyHint =>
+      'Cuánto espera este dispositivo, en segundos, cada señal de un terminal que escribió, y cuántos días se guarda una copia de seguridad de una instalación nunca terminada.';
+
+  @override
+  String devicesReadyInvalid(int min, int max) {
+    return 'Un número entero de $min a $max.';
+  }
+
+  @override
+  String get devicesReadyReady => 'Su primera pantalla mostrada';
+
+  @override
+  String get devicesReadyState => 'En qué punto está con la instalación';
+
+  @override
+  String get devicesReadyTitle => 'Fin de una instalación';
+
+  @override
+  String get devicesSearchFirst => 'Primer intento tras (segundos)';
+
+  @override
+  String get devicesSearchGiveUp => 'Dejar de buscar tras (minutos)';
+
+  @override
+  String get devicesSearchHello =>
+      'Espera a que un terminal se identifique en un puerto (segundos)';
+
+  @override
+  String get devicesSearchHint =>
+      'Cuando un terminal que conecta este dispositivo desaparece (cable desconectado, ordenador en reposo, otro puerto, la aplicación reiniciada), este dispositivo lo vuelve a buscar por sí mismo. Estos límites se guardan solo en este dispositivo.';
+
+  @override
+  String devicesSearchInvalid(int min, int max) {
+    return 'Un número entero, de $min a $max.';
+  }
+
+  @override
+  String get devicesSearchLongest =>
+      'Pausa más larga entre intentos (segundos)';
+
+  @override
+  String get devicesSearchShorterThanFirst =>
+      'No más corta que el primer intento.';
+
+  @override
+  String get devicesSearchTitle => 'Volver a encontrar un terminal';
+
+  @override
   String devicesUsbBoard(String id, String firmware) {
     return 'Terminal $id, firmware $firmware: conectado a través de este dispositivo';
   }
@@ -10967,8 +11400,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicesUsbConnect => 'Conectar a través de este dispositivo';
 
   @override
+  String devicesUsbDriverMissing(String model) {
+    return 'Hay un $model conectado, pero el controlador de su chip USB no está instalado: aún no tiene puerto. Instale el controlador y vuelva a conectar el terminal.';
+  }
+
+  @override
   String get devicesUsbFailed =>
       'No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use.';
+
+  @override
+  String get devicesUsbForget => 'Olvidar';
 
   @override
   String get devicesUsbHint =>
@@ -10987,6 +11428,38 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este dispositivo no recibió permiso para usar este puerto USB. Vuelva a conectar y permítalo cuando Android lo pregunte.';
 
   @override
+  String get devicesUsbRoleFlash =>
+      'Puerto de instalación: el chip USB-serie del terminal';
+
+  @override
+  String get devicesUsbRoleNative =>
+      'El USB propio del terminal: por aquí va su enlace';
+
+  @override
+  String get devicesUsbRoleUnknown => 'Un puerto de tipo desconocido';
+
+  @override
+  String get devicesUsbSearching =>
+      'Buscando aquí un terminal que este dispositivo conecta.';
+
+  @override
+  String devicesUsbSought(String id, int tries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tries,
+      locale: localeName,
+      other: '$tries intentos hasta ahora',
+      one: '1 intento hasta ahora',
+      zero: 'aún ningún intento',
+    );
+    return 'El terminal $id ya no está conectado a este dispositivo. Se busca de nuevo: $_temp0.';
+  }
+
+  @override
+  String devicesUsbSoughtGaveUp(String id) {
+    return 'El terminal $id no se ha vuelto a encontrar. Conéctelo y enlácelo a través de este dispositivo.';
+  }
+
+  @override
   String get devicesUsbStop => 'Detener';
 
   @override
@@ -10995,6 +11468,34 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get devicesUsbWaiting =>
       'Conectado a través de este dispositivo. Esperando a que el terminal diga cuál es.';
+
+  @override
+  String get devicesWaitClaim => 'La toma del código por el terminal';
+
+  @override
+  String get devicesWaitHandshake =>
+      'La respuesta del terminal a su comprobación';
+
+  @override
+  String get devicesWaitReach => 'La respuesta del servidor';
+
+  @override
+  String get devicesWaitsHint =>
+      'Cuántos segundos espera este dispositivo mientras conecta un terminal en su cable. Se guardan solo en este dispositivo.';
+
+  @override
+  String devicesWaitsInvalid(int min, int max) {
+    return 'Un número entero de segundos, de $min a $max.';
+  }
+
+  @override
+  String get devicesWaitsOpen => 'Esperas';
+
+  @override
+  String get devicesWaitsSaved => 'Las esperas se guardan en este dispositivo.';
+
+  @override
+  String get devicesWaitsTitle => 'Esperas al conectar un terminal';
 
   @override
   String get diagnosticsErrorsTab => 'Errores';
@@ -14817,6 +15318,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las funciones cambiaron mientras tanto, así que no se guardó nada. Revise la lista y vuelva a intentarlo.';
 
   @override
+  String get featureClientRecordsDesc =>
+      'El expediente de un cliente: notas guardadas en versiones que nunca se sobrescriben, y los consentimientos que el cliente dio. Un profesional lee el expediente de un cliente en torno a sus citas con ese cliente, o cuando el administrador de expedientes se lo asigna; las notas marcadas como sensibles solo las leen su autor, un profesional asignado y el administrador. Cada lectura queda registrada.';
+
+  @override
+  String get featureClientRecordsTitle => 'Expedientes de clientes';
+
+  @override
   String get featureCoOwner => 'Copropietarios';
 
   @override
@@ -16605,8 +17113,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fileOpenSaved => 'Abrir';
 
   @override
+  String get fileReadRefusedNotText =>
+      'El archivo no es un texto que esta aplicación pueda leer (no está en UTF-8). No se ha cambiado nada.';
+
+  @override
+  String get fileReadRefusedTooLarge =>
+      'El archivo es más grande de lo que admite este lugar. No se ha cambiado nada.';
+
+  @override
+  String get fileReadRefusedUnreadable =>
+      'No se pudo abrir el archivo: este navegador o dispositivo no lo entregó. No se ha cambiado nada. Vuelva a elegir el archivo; si vuelve a ocurrir, guárdelo en este dispositivo y elíjalo desde allí.';
+
+  @override
   String fileSaveFailedBecause(String reason) {
     return 'No se pudo guardar el archivo: $reason.';
+  }
+
+  @override
+  String fileSaveFailedEarlierKept(String path) {
+    return 'No se pudo guardar el archivo, y el archivo que debía sustituir no se pudo restaurar. Su contenido anterior se conserva en $path.';
   }
 
   @override
@@ -27948,6 +28473,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get membersTabBookings => 'Reservas';
 
   @override
+  String get membersTabClientRecord => 'Expediente';
+
+  @override
   String get membersTabNotes => 'Notas';
 
   @override
@@ -27974,6 +28502,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Solicitudes de mensaje';
+
+  @override
+  String get messageSearchColumnFound => 'Resultado';
 
   @override
   String get messageSearchGroups => 'Grupos';
@@ -30646,8 +31177,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permAccessProd => 'Entrar en el espacio de producción';
 
   @override
+  String get permAdministerClientRecords =>
+      'Administrar expedientes de clientes';
+
+  @override
   String get permAllowsAccessProd =>
       'Entrar en la producción de un par de desarrollo y producción.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Leer todos los expedientes, asignar profesionales a clientes y fijar la política de los expedientes y sus bloqueos.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30774,6 +31313,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solicitar un cambio de las condiciones de pago de un miembro; la validación decide.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Leer el expediente de un cliente en torno a las propias citas con él, o cuando se le asigna.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Registrar un consentimiento que un cliente dio en papel o por correo electrónico, o su retirada, indicando dónde lo dio.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Registrar y anular el pago hecho a un miembro por una solicitud aprobada.';
 
@@ -30822,6 +31369,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Editar la identidad del espacio, sus reglas de reserva y sus funciones.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Escribir y corregir notas en el expediente de un cliente, con el mismo alcance que al leerlo.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30943,6 +31494,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permPaymentTermsEdit => 'Solicitar cambios de condiciones de pago';
 
   @override
+  String get permReadClientRecords => 'Leer expedientes de clientes';
+
+  @override
+  String get permRecordClientConsent => 'Registrar consentimientos';
+
+  @override
   String get permRecordOutgoingPayments => 'Registrar pagos a miembros';
 
   @override
@@ -30981,6 +31538,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Editar la configuración del espacio';
+
+  @override
+  String get permWriteClientRecords => 'Escribir en expedientes de clientes';
 
   @override
   String get personalBirthday => 'Fecha de nacimiento';
@@ -40657,6 +41217,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la plataforma: el periodo más largo que puede pedir una consulta del calendario. Acota la consulta.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Durante cuántos meses tras su última cita con un cliente un profesional sigue leyendo el expediente de ese cliente. 0: solo mientras haya una cita por venir. Fuera de ese plazo, solo una asignación del administrador de expedientes abre el expediente.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.';
 
@@ -41288,6 +41852,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Periodo del calendario';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Expedientes de clientes: meses tras la última cita';
 
   @override
   String get settingLabelCounterBlindCount => 'Contar el cajón a ciegas';
@@ -43896,6 +44464,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo se llama el espacio y dónde está: las fechas, la moneda y los festivos dependen de ello.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Durante cuánto tiempo tras su última cita un profesional sigue leyendo el expediente de un cliente. Los derechos de leer, escribir y administrar los expedientes se dan en la página de roles.';
+
+  @override
   String get setupStepHintDocuments => 'Su membrete en facturas y cartas.';
 
   @override
@@ -44059,6 +44631,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Nombre, país y zona horaria';
+
+  @override
+  String get setupStepTitleClientRecords => 'Expedientes: plazo de lectura';
 
   @override
   String get setupStepTitleDocuments => 'Aspecto de las facturas';

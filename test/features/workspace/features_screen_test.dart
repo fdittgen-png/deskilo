@@ -132,7 +132,8 @@ void main() {
     // #2833 — availabilitySearch: the installation's search is asked for.
     // #3639 — sessionNotices: what a person who booked a session is told is asked for.
     // #3637 — sessionAppointments: the appointments in a practitioner's free time are asked for.
-    expect(onCount, featureManifest.length - 104);
+    // #4182 — clientRecords: keeping client records is asked for.
+    expect(onCount, featureManifest.length - 105);
   });
 
   testWidgets(

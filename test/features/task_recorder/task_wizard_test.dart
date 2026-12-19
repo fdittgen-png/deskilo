@@ -136,10 +136,10 @@ void main() {
   ) async {
     await _pump(tester);
     double top(Finder f) => tester.getTopLeft(f).dy;
-    final builtIn = top(_key('task-wizard-builtin'));
+    final builtIn = top(_key('task-wizard-section-builtin'));
     final start = top(_key('task-wizard-start-builtin-bookAPlace'));
-    final mine = top(_key('task-wizard-guides'));
-    final recordings = top(_key('task-wizard-recordings'));
+    final mine = top(_key('task-wizard-section-guides'));
+    final recordings = top(_key('task-wizard-section-recordings'));
     final tools = top(_key('task-wizard-open-file'));
     expect(builtIn, lessThan(start));
     expect(start, lessThan(mine));

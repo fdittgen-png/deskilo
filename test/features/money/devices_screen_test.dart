@@ -10,9 +10,12 @@
 // - a refusal of the server is said in words.
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
+import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/pairing_waits.dart';
+import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
 import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref, TimeZoneMode;
@@ -176,6 +179,8 @@ Future<_Boards> _pump(
     overrides: [
       ...extra,
       tillBoardPortProvider.overrideWithValue(port),
+      pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
+      recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
       tillLayoutPortProvider.overrideWithValue(_Published(published)),
       servicesProvider.overrideWith(
         (ref) async => const [
@@ -493,6 +498,11 @@ void main() {
         await _tap(tester, const ValueKey('device-pairing-get-code'));
         expect(find.byKey(const ValueKey('device-pairing-connects-itself')), findsOneWidget);
         expect(find.text(_l10n.devicePairingCode('K7M2-9QXR-4TNB')), findsNothing, reason: 'nothing is typed on such a board');
+        // #5124 -- it is waited for, within this device's waits: the wait ends before the test does
+        expect(find.byKey(const ValueKey('device-pairing-claim-waiting')), findsOneWidget);
+        await tester.pump(const Duration(minutes: 3));
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('device-pairing-claim-timedOut')), findsOneWidget);
       });
 
       testWidgets('#4472 the owner makes a board the price tag of a sellable item; a tag names its item', (tester) async {
@@ -664,14 +674,16 @@ void main() {
         expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
       });
 
-      testWidgets('#4906 a board that connects over USB through the app is named, says how, and is given its code', (tester) async {
+      testWidgets('#4906 a board that connects over USB through the app is named and says how; #5124 a device that hosts '
+          'no board gives it no code and names the device to use', (tester) async {
         late ValueChanged<String> emit;
         await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
         emit(_qr.replaceFirst('board=ideaspark_st7789_v1', 'board=elecrow_p4_101_v1'));
         await _frames(tester);
         expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
         expect(find.text(_l10n.devicePairingUsbHost), findsOneWidget);
-        expect(find.byKey(const ValueKey('device-pairing-till')), findsOneWidget, reason: 'its till is chosen as for any board');
+        expect(find.byKey(const ValueKey('device-pairing-stop-otherDevice')), findsOneWidget);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsNothing, reason: 'checked on its own device only');
       });
 
       testWidgets('#4906 a typed code of a board without Wi-Fi says how it reaches the business, and to scan its QR', (tester) async {

@@ -95,7 +95,7 @@ class DirectoryMemberRow extends StatelessWidget {
         MemberAvatar(
           userId: card.member.userId,
           name: card.name,
-          hasAvatar: card.hasAvatar,
+          avatarPath: card.avatarPath,
         ),
         // Presence at a glance: a ringed dot on the avatar — green
         // when online — before any text is read.

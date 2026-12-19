@@ -16,7 +16,7 @@ class KioskSuccessCard extends StatefulWidget {
     required this.actionLabel,
     required this.memberName,
     required this.avatarUserId,
-    required this.hasAvatar,
+    required this.avatarPath,
     required this.targetName,
     required this.rangeText,
   });
@@ -27,7 +27,9 @@ class KioskSuccessCard extends StatefulWidget {
   /// The subject's auth user id for their profile photo (#616) — null
   /// hides the avatar entirely (feature off or unknown user).
   final String? avatarUserId;
-  final bool hasAvatar;
+
+  /// The photo the subject's profile names; null shows their initial.
+  final String? avatarPath;
   final String targetName;
   final String? rangeText;
 
@@ -74,7 +76,7 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
               key: const ValueKey('kiosk-summary-avatar'),
               userId: userId,
               name: widget.memberName,
-              hasAvatar: widget.hasAvatar,
+              avatarPath: widget.avatarPath,
               radius: 32,
             ),
             const SizedBox(height: AppSpacing.sm),

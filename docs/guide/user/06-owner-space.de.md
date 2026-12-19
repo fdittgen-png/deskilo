@@ -876,6 +876,28 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
+<!-- anchor: user.members.client-records -->
+### Die Kundenakte eines Kunden führen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die Einwilligungen, die er gegeben hat. Sie steht im Datensatz des Mitglieds, Reiter **Kundenakte**, und im Datensatz eines Rechnungskunden unter **Kundenakten**.
+
+**Schritte**
+
+1. Öffnen Sie den Kunden, dann **Kundenakte**.
+2. Tippen Sie auf **Neue Akte**, nennen Sie ihren Zweck und tippen Sie auf **Speichern**.
+3. Öffnen Sie die Akte und tippen Sie auf **Notiz hinzufügen**; tippen Sie auf eine Notiz, um sie zu berichtigen.
+4. Tippen Sie auf **Einwilligung erfassen**: der Zweck, die Fassung des Dokuments, die Entscheidung und, wenn Sie sie für den Kunden erfassen, wo er sie gegeben hat.
+
+**Gut zu wissen**
+
+- Eine Fachkraft liest die Akte eines Kunden, solange ein Termin mit ihm bevorsteht, und einige Monate nach dem letzten; der Einrichtungsschritt **Kundenakten: Lesezeitraum** legt fest, wie viele. Ein Termin zählt, wenn jemand anderes ihn gebucht hat oder der Kunde gekommen ist.
+- Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte. Eine als sensibel markierte Notiz lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung.
+- Eine Berichtigung überschreibt nie: jede Fassung bleibt. Hat jemand die Notiz geändert, seit Sie sie geöffnet haben, erfahren Sie es und öffnen sie neu.
+- Jedes Öffnen einer Akte wird festgehalten. Eine Seite, die Sie nicht öffnen dürfen, sagt nur, dass sie Ihnen verschlossen ist.
+- Eine Einwilligung gilt für die Fassung des Dokuments, die sie nennt; eine neue Fassung wird neu erfragt. Ein Widerruf ist eine neue Entscheidung, die früheren bleiben.
+
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
 
@@ -965,6 +987,10 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
 - Ein Terminal ohne WLAN (vorerst das Elecrow CrowPanel Advance 10.1) erreicht das Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter **Terminals an diesem Gerät** auf **Über dieses Gerät verbinden**; verbinden Sie es dann wie jedes Terminal mit seinem QR-Code, solange dieser Computer läuft.
+- **Auf seinem eigenen Gerät geprüft**. Bevor ein Terminal ohne WLAN einen Code erhält, fordert das Gerät, an dem es angeschlossen ist, es über das Kabel auf zu beweisen, dass es das Terminal ist, dessen QR-Code Sie gescannt haben, und prüft, dass der Server Ihres Unternehmens antwortet. Scannen Sie seinen QR-Code auf diesem Gerät: Auf jedem anderen nennt Geräte das zu verwendende Gerät und vergibt keinen Code. Endet die Prüfung, sagt Geräte warum: Kein solches Terminal ist über dieses Gerät verbunden, eine andere App belegt einen Anschluss, der Server ist nicht erreichbar, das Terminal am Kabel ist ein anderes oder für einen anderen Server eingerichtet, oder nichts hat rechtzeitig geantwortet. **Erneut versuchen** prüft es noch einmal. Ein vergebener und noch nicht übernommener Code wird beim erneuten Scannen wieder gezeigt, nie ein zweiter; die App wartet, bis das Terminal ihn übernimmt, und **Erneut warten** wartet noch einmal.
+- **Wartezeiten** unter **Terminals an diesem Gerät** legt in Sekunden fest, wie lange dieses Gerät auf die Antwort des Terminals auf seine Prüfung, auf die Antwort des Servers und auf die Übernahme des Codes durch das Terminal wartet (standardmäßig 10, 10 und 120, jeweils von 3 bis 900). Sie gelten nur auf diesem Gerät.
+- **Von selbst wiedergefunden.** Ein Terminal, das über dieses Gerät verbunden ist, wird von selbst wieder verbunden, wenn es zurückkommt: nachdem sein Kabel gezogen und wieder eingesteckt wurde, nach dem Ruhezustand des Computers, an einem anderen Anschluss oder wenn DesKilo neu startet. Inzwischen zeigt **Terminals an diesem Gerät**, dass es gesucht wird, mit den bisherigen Versuchen; endet die Suche, steht dort, dass das Terminal nicht wiedergefunden wurde, und **Vergessen** beendet die Suche. Auch **Beenden** an einem Terminal beendet das. Ein Terminal, das Sie gerade von diesem Gerät aus installiert haben, wird beim Start verbunden, ohne erneut **Über dieses Gerät verbinden** zu drücken. Jeder Anschluss sagt, was er ist (der Installationsanschluss des Terminals, sein eigener USB oder ein Anschluss unbekannter Art) und warum er nicht nutzbar ist: Eine andere App belegt ihn, der Computer verweigert ihn, oder der Treiber des USB-Chips des Terminals ist nicht installiert. Im selben Fenster **Wartezeiten** legt **Ein Terminal wiederfinden** den ersten Versuch (nach 2 Sekunden), die längste Pause zwischen zwei Versuchen (60 Sekunden), das Ende der Suche (nach 60 Minuten) und die Wartezeit, bis sich ein Terminal an einem Anschluss meldet (12 Sekunden), fest. Sie werden nur auf diesem Gerät gespeichert.
+- Ein Terminal mit Touchscreen, das der App folgt (Verwendung **auto**), zeigt ebenfalls einen wechselnden QR-Code und verbindet sich selbst wie ein Terminal ohne Touchscreen: Tippen Sie auf **Verbinden**, nichts ist einzugeben.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -1000,6 +1026,13 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 - Ein Paket für ein anderes Terminalmodell oder einen anderen Chip wird abgelehnt, bevor etwas geschrieben wird. Ebenso ein Abbild, das nicht dem entspricht, was das Paket angibt.
 - Jedes Abbild wird nach dem Schreiben vom Terminal zurückgelesen. Liest sich eines nicht gleich zurück, wird das Terminal nicht damit neu gestartet: Versuchen Sie es erneut.
 - Was das Terminal enthielt, wird ersetzt, auch seine WLAN-Netze. Verbinden Sie es danach mit seinem QR-Code, wie oben.
+- Unter Windows braucht der USB-Chip des Terminals zuerst seinen Treiber (die meisten Terminals haben einen CH340 oder einen CP2102). Ein Terminal ohne Treiber, ein Anschluss, den eine andere App nutzt, und ein Anschluss, den der Computer verweigert, werden jeweils in Worten gesagt.
+- Bevor etwas geschrieben wird, liest die App den ganzen Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie ist verschlüsselt, nur dieses Gerät kann sie lesen, und sie wird gelöscht, sobald die Installation abgeschlossen ist, wenn das Terminal vergessen wird, oder nach den Tagen, die unter **Wartezeiten** › **Abschluss einer Installation** eingestellt sind.
+- Die App liest den Chip des Terminals, seine Revision und seine Adresse und zeigt sie an. Mehrere Terminalmodelle teilen sich einen Chip: Dann fragt die App **Welches Terminal ist das?**, bevor etwas geschrieben wird.
+- Eine unterbrochene Installation (Kabel gezogen, Computer im Ruhezustand) bietet am selben Anschluss **Fortsetzen** an: Sie geht ab ihrem letzten zurückgelesenen Schritt weiter. **Neu beginnen** gibt sie auf und löscht ihre Sicherung.
+- Ein Terminal an seiner USB-Verbindung (das CrowPanel P4) ist fertig, sobald es sich nach dem Neustart meldet, seinen Stand nennt und seinen ersten Bildschirm in seiner Verwendung zeigt. Jeder dieser Schritte hat seine eigene Wartezeit unter **Wartezeiten** › **Abschluss einer Installation**, und der Schritt, auf den gewartet wird, wird genannt. Ein Terminal im WLAN ist mit seinem Neustart fertig.
+- **Aktualisieren** schreibt ein neueres Paket desselben Terminals und behält seine Einstellungen, seine Identität und seine nicht abgerechneten Verkäufe. **Reparieren** schreibt dieselbe Version erneut und behält sie ebenfalls. Beide fragen nicht nach den Netzen.
+- **Konfigurieren**, neben einem Terminal, das sich gemeldet hat, wählt seine Verwendung, seinen Ort oder seine Anzeige wie auf seiner Karte, ohne es zu beschreiben; dann wartet die App, bis das Terminal seine neue Verwendung zeigt.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

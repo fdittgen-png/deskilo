@@ -33,9 +33,6 @@ class PaymentInstructions {
   /// in [iban].
   final String qrIban;
 
-  bool get hasLocalBankDetails =>
-      accountNumber.trim().isNotEmpty || bankCode.trim().isNotEmpty;
-
   /// The workspace's bank account, e.g. `DE89 3704 0044 0532 0130 00`.
   final String iban;
 

@@ -8,6 +8,8 @@
 //   * The board sends on a stream only once the app answered `accepted`.
 //   * The bytes the app sends are read with a fixed buffer: a run longer than a frame without a delimiter is dropped.
 //     Each stream keeps what it received in a fixed ring; a ring that would overflow closes the stream (error).
+//   * A challenge from the app (stream 0) is answered on stream 0 by the answer function the link was given, if any; a
+//     challenge the function does not answer is left unanswered.
 #pragma once
 #include <stdbool.h>
 #include <stddef.h>
@@ -30,6 +32,8 @@ typedef struct {
 
 // How bytes go onto the cable: the whole buffer, or false (the cable is gone).
 typedef bool (*ulm_write_fn)(void *ctx, const uint8_t *data, size_t n);
+// The answer to the app's challenge [challenge] ([n] bytes) into [out]; its length, or 0 for no answer.
+typedef size_t (*ulm_answer_fn)(void *ctx, const uint8_t *challenge, size_t n, char *out, size_t cap);
 
 typedef struct {
     ulm_stream_t streams[ULM_STREAMS];
@@ -41,10 +45,14 @@ typedef struct {
     size_t in_len;
     bool in_dropping;                 // a run longer than any frame: dropped until its delimiter
     uint8_t out[ULF_MAX_WIRE];        // one frame being written
+    ulm_answer_fn answer;             // how a challenge is answered; NULL: never
+    void *answer_ctx;
 } ulm_t;
 
 // Starts the link: streams go to [target] only ("host:443", the board's own configuration), bytes are written by [write].
 void ulm_init(ulm_t *m, const char *target, ulm_write_fn write, void *ctx);
+// Answers the app's challenges with [answer] from now on.
+void ulm_on_challenge(ulm_t *m, ulm_answer_fn answer, void *ctx);
 // Says who the board is: a hello frame with [json] (shown by the app, never trusted).
 bool ulm_hello(ulm_t *m, const char *json);
 // Opens a stream to the target; its index (0..ULM_STREAMS-1), or -1 when all are taken or the cable is gone.

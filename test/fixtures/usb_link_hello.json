@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "name": "a board that names itself only",
+      "id": "a2fa6c72-0000-4000-8000-00000000000a",
+      "fw": "1.5.0",
+      "hello": "{\"id\":\"a2fa6c72-0000-4000-8000-00000000000a\",\"fw\":\"1.5.0\"}"
+    },
+    {
+      "name": "where it stands with its installation",
+      "id": "a2fa6c72-0000-4000-8000-00000000000a",
+      "fw": "1.5.0",
+      "link": "enroll",
+      "hello": "{\"id\":\"a2fa6c72-0000-4000-8000-00000000000a\",\"fw\":\"1.5.0\",\"link\":\"enroll\"}"
+    },
+    {
+      "name": "ready: its first screen drawn",
+      "id": "a2fa6c72-0000-4000-8000-00000000000a",
+      "fw": "1.5.0",
+      "link": "pending",
+      "role": "till",
+      "rev": 7,
+      "hello": "{\"id\":\"a2fa6c72-0000-4000-8000-00000000000a\",\"fw\":\"1.5.0\",\"link\":\"pending\",\"ready\":{\"role\":\"till\",\"rev\":7}}"
+    },
+    {
+      "name": "a firmware JSON would have to escape is left out",
+      "id": "a2fa6c72-0000-4000-8000-00000000000a",
+      "fw": "1.5\"0",
+      "link": "selling",
+      "role": "kiosk",
+      "rev": 0,
+      "hello": "{\"id\":\"a2fa6c72-0000-4000-8000-00000000000a\",\"link\":\"selling\",\"ready\":{\"role\":\"kiosk\",\"rev\":0}}"
+    },
+    {
+      "name": "an id JSON would have to escape gives no hello",
+      "id": "a2fa\"6c72",
+      "fw": "1.5.0",
+      "hello": ""
+    }
+  ]
+}

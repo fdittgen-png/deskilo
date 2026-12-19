@@ -431,6 +431,7 @@ Deno.test("an outage answers in neutral words: no token, identifier or upstream 
 
 // #4412 -- an uncaught error is the envelope: a code and the request id, never the error's own words.
 import { guard } from "../_shared/serve.ts";
+import { bodyLimitCases } from "../_shared/testing/body_limit_cases.ts";
 
 Deno.test("#4412 supplier-lookup: a thrown error answers the envelope and no internal message", async () => {
   const saved = console.error;
@@ -456,4 +457,22 @@ Deno.test("#4412 supplier-lookup: a thrown error answers the envelope and no int
   } finally {
     console.error = saved;
   }
+});
+
+// #5160 — the body is read no further than its limit, in bytes; a body
+// that goes on reaches the rights check (and is refused there, unasked).
+bodyLimitCases({
+  name: "supplier-lookup",
+  maxBytes: MAX_BODY_BYTES,
+  body: JSON.parse(body()) as Record<string, unknown>,
+  field: "note",
+  run: async (req) => {
+    const calls: Rpc[] = [];
+    const deps = {
+      caller: database({ calls, permission: false }),
+      limiter: new RateLimiter(),
+    };
+    const res = await handle(req, deps);
+    return { status: res.status, calls: calls.length };
+  },
 });

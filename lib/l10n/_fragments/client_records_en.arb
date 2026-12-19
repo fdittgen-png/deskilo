@@ -1,0 +1,210 @@
+{
+  "featureClientRecordsTitle": "Client records",
+  "@featureClientRecordsTitle": {
+    "description": "#4182 the feature: a customer's client record"
+  },
+  "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
+  "@featureClientRecordsDesc": {
+    "description": "#4182 what the feature does"
+  },
+  "permReadClientRecords": "Read client records",
+  "@permReadClientRecords": {
+    "description": "#4182 the roles page: the right to read a customer's client record within its scope"
+  },
+  "permAllowsReadClientRecords": "Read a customer's client record around one's own appointments with them, or when assigned to them.",
+  "@permAllowsReadClientRecords": {
+    "description": "#4182 the roles page: what reading client records allows"
+  },
+  "permWriteClientRecords": "Write in client records",
+  "@permWriteClientRecords": {
+    "description": "#4182 the roles page: the right to write notes in a client record"
+  },
+  "permAllowsWriteClientRecords": "Write and correct notes in a customer's client record, within the same scope as reading it.",
+  "@permAllowsWriteClientRecords": {
+    "description": "#4182 the roles page: what writing in client records allows"
+  },
+  "permRecordClientConsent": "Record consents",
+  "@permRecordClientConsent": {
+    "description": "#4182 the roles page: the right to record a customer's consent"
+  },
+  "permAllowsRecordClientConsent": "Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.",
+  "@permAllowsRecordClientConsent": {
+    "description": "#4182 the roles page: what recording consents allows"
+  },
+  "permAdministerClientRecords": "Administer client records",
+  "@permAdministerClientRecords": {
+    "description": "#4182 the roles page: the right to administer the client records"
+  },
+  "permAllowsAdministerClientRecords": "Read every client record, assign practitioners to customers, and set the record policy and its holds.",
+  "@permAllowsAdministerClientRecords": {
+    "description": "#4182 the roles page: what administering client records allows"
+  },
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "@settingLabelClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting: the window after a practitioner's last appointment"
+  },
+  "settingHintClientRecordsAccessWindowMonths": "For how many months after their last appointment with a customer a practitioner still reads the customer's client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.",
+  "@settingHintClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting's hint"
+  },
+  "setupStepTitleClientRecords": "Client records: reading window",
+  "@setupStepTitleClientRecords": {
+    "description": "#4182 setupStepTitle: the label for case 'client_records'."
+  },
+  "setupStepHintClientRecords": "For how long after their last appointment a practitioner still reads a customer's client record. The rights to read, write and administer the records are given on the roles page.",
+  "@setupStepHintClientRecords": {
+    "description": "#4182 setupStepHint: the label for case 'client_records'."
+  },
+  "membersTabClientRecord": "Client record",
+  "@membersTabClientRecord": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsClosed": "This page is closed to you.",
+  "@clientRecordsClosed": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsEmpty": "No client record yet.",
+  "@clientRecordsEmpty": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsNew": "New record",
+  "@clientRecordsNew": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsOpen": "Open the client records",
+  "@clientRecordsOpen": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurpose": "Purpose",
+  "@clientRecordPurpose": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurposeRequired": "Say what it is for, in at most 200 characters.",
+  "@clientRecordPurposeRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordSensitive": "Sensitive",
+  "@clientRecordSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchived": "Archived",
+  "@clientRecordArchived": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordReviewNeeded": "Kept under no policy: to review",
+  "@clientRecordReviewNeeded": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotesNone": "No note yet.",
+  "@clientRecordNotesNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteEdit": "Correct the note",
+  "@clientRecordNoteEdit": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteBody": "Note",
+  "@clientRecordNoteBody": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteRequired": "Write the note.",
+  "@clientRecordNoteRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteSensitive": "Sensitive note",
+  "@clientRecordNoteSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordChanged": "Someone changed this since you opened it. Open it again to see their change.",
+  "@clientRecordChanged": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPolicyRequired": "A sensitive note is kept in a sensitive record, under its retention policy.",
+  "@clientRecordPolicyRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchivedRefusal": "This record is archived and takes no new note.",
+  "@clientRecordArchivedRefusal": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotReached": "Not saved: the answer did not come. Save again: it is never recorded twice.",
+  "@clientRecordNotReached": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsTitle": "Consents",
+  "@clientConsentsTitle": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsNone": "No consent recorded.",
+  "@clientConsentsNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRecord": "Record a consent",
+  "@clientConsentRecord": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentDocumentVersion": "Document version",
+  "@clientConsentDocumentVersion": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentGiven": "Given",
+  "@clientConsentGiven": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRefused": "Refused",
+  "@clientConsentRefused": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentWithdrawn": "Withdrawn",
+  "@clientConsentWithdrawn": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentUnknown": "Not known to this version of the app",
+  "@clientConsentUnknown": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidence": "Where it was given (paper form, e-mail)",
+  "@clientConsentEvidence": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidenceRequired": "Say where the customer gave it.",
+  "@clientConsentEvidenceRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentTermsRequired": "Name the purpose and the version of the document.",
+  "@clientConsentTermsRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentNothingToWithdraw": "Only a consent given can be withdrawn.",
+  "@clientConsentNothingToWithdraw": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentBySubject": "Recorded by the customer in their account",
+  "@clientConsentBySubject": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentByStaff": "Recorded by staff for the customer: {evidence}",
+  "@clientConsentByStaff": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "@clientConsentLine": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "decision": {
+        "type": "String"
+      }
+    }
+  }
+}

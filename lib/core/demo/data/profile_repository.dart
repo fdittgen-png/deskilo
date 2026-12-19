@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo/core/data/media_reference_steps.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
@@ -406,24 +407,36 @@ class FakeProfileRepository implements ProfileRepository {
     _replaceMine(mine.copyWith(lastSeenAt: kTestNow.toUtc()));
   }
 
-  /// userId → avatar bytes, seeded by tests or written by [setAvatar].
+  /// Photo path → stored bytes, seeded by tests or written by [setAvatar].
   final avatarBytes = <String, Uint8List>{};
 
-  @override
-  Future<void> setAvatar({
-    required Uint8List bytes,
-    required String contentType,
-  }) async {
-    if (failing) throw StateError('setAvatar failing (test)');
-    avatarBytes[myUserId] = bytes;
-    final mine = _mine ?? Profile(id: myUserId);
-    _replaceMine(mine.copyWith(avatarPath: '$myUserId/avatar'));
-  }
+  /// The profile column refuses its write while true, after the upload of
+  /// a new photo or before the removal of the old one (the half-way case).
+  bool avatarColumnFails = false;
 
-  @override
-  Future<void> clearAvatar() async {
-    if (failing) throw StateError('clearAvatar failing (test)');
-    avatarBytes.remove(myUserId);
+  var _avatarUploads = 0;
+
+  /// The same order as the server's: a new path per photo, the column moved
+  /// to it, then the old photo removed; a removal clears the column first.
+  MediaReferenceSteps _avatarSteps([Uint8List? bytes]) => MediaReferenceSteps(
+        area: 'profile',
+        upload: (path) async => avatarBytes[path] = bytes!,
+        publish: (path) async {
+          if (avatarColumnFails) {
+            throw StateError('profile column write failing (test)');
+          }
+          _setMyAvatarPath(path);
+        },
+        remove: (path) async => avatarBytes.remove(path),
+      );
+
+  String? get _myAvatarPath => _mine?.avatarPath;
+
+  void _setMyAvatarPath(String? path) {
+    if (path != null) {
+      _replaceMine((_mine ?? Profile(id: myUserId)).copyWith(avatarPath: path));
+      return;
+    }
     final index = profiles.indexWhere((p) => p.id == myUserId);
     if (index != -1) {
       final mine = profiles[index];
@@ -439,6 +452,25 @@ class FakeProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<Uint8List?> fetchAvatarBytes(String userId) async =>
-      avatarBytes[userId];
+  Future<void> setAvatar({
+    required Uint8List bytes,
+    required String contentType,
+  }) async {
+    if (failing) throw StateError('setAvatar failing (test)');
+    _avatarUploads += 1;
+    await _avatarSteps(bytes).replace(
+      candidate: '$myUserId/avatar-$_avatarUploads',
+      previous: _myAvatarPath,
+    );
+  }
+
+  @override
+  Future<void> clearAvatar() async {
+    if (failing) throw StateError('clearAvatar failing (test)');
+    await _avatarSteps().clear(previous: _myAvatarPath);
+  }
+
+  @override
+  Future<Uint8List?> fetchAvatarBytes(String avatarPath) async =>
+      avatarBytes[avatarPath];
 }

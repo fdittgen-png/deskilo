@@ -23,6 +23,11 @@ static bool put(ulm_t *m, uint8_t id, ulf_kind_t kind, const uint8_t *data, size
     return w && m->write(m->ctx, m->out, w);
 }
 
+void ulm_on_challenge(ulm_t *m, ulm_answer_fn answer, void *ctx) {
+    m->answer = answer;
+    m->answer_ctx = ctx;
+}
+
 bool ulm_hello(ulm_t *m, const char *json) { return put(m, 0, ULF_HELLO, (const uint8_t *)json, strlen(json)); }
 
 int ulm_open(ulm_t *m) {
@@ -83,6 +88,12 @@ static ulm_stream_t *opened(ulm_t *m, uint8_t id) {
 }
 
 static void apply(ulm_t *m, const ulf_frame_t *f) {
+    if (f->stream == 0 && f->kind == ULF_CHALLENGE) {
+        static char answer[ULF_MAX_PAYLOAD];
+        size_t k = m->answer ? m->answer(m->answer_ctx, f->payload, f->len, answer, sizeof answer) : 0;
+        if (k > 0 && k <= sizeof answer) put(m, 0, ULF_PROOF, (const uint8_t *)answer, k);
+        return;
+    }
     ulm_stream_t *st = opened(m, f->stream);
     if (!st) return;   // a hello, an open, or anything for a stream the board did not open: ignored
     switch (f->kind) {
@@ -108,7 +119,7 @@ static void apply(ulm_t *m, const ulf_frame_t *f) {
         end(st, why);
         break;
     }
-    default:   // a hello or an open from the app is not the app's to send
+    default:   // a hello, an open or a proof from the app is not the app's to send
         break;
     }
 }

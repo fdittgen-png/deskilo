@@ -15,8 +15,9 @@ class PersonalAvatar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(myProfileProvider).value;
-    final bytes = profile != null && profile.hasAvatar
-        ? ref.watch(memberAvatarProvider(profile.id)).value
+    final path = profile?.avatarPath;
+    final bytes = profile != null && profile.hasAvatar && path != null
+        ? ref.watch(memberAvatarProvider(path)).value
         : null;
     return CircleAvatar(
       radius: radius,

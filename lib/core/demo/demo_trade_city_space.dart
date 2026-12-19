@@ -9,21 +9,16 @@ import '../../features/money/domain/einvoice_gateway.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/workspace/domain/booking_granularity.dart';
 import '../jurisdiction/installed_postal_layouts.dart';
-import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/city_floor_plan_repository.dart';
-import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/plan_resource_repository.dart';
-import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
-import 'data/workspace_roles_repository.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
@@ -33,7 +28,7 @@ import 'seed/demo_city_usage_seed.dart';
 import 'seed/demo_city_workflow_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
 
-class DemoTradeCityData implements DemoSpaceParts {
+class DemoTradeCityData with DemoOwnStores {
   DemoTradeCityData._({
     required this.city,
     required this.workspaces,
@@ -195,20 +190,6 @@ class DemoTradeCityData implements DemoSpaceParts {
   final FakeCalendarRepository calendar;
   @override
   final DemoMoney money;
-
-  /// Isolated stores for capabilities that do not yet have city data.
-  @override
-  final credits = FakeCreditRepository();
-  @override
-  final accessories = FakeAccessoryRepository();
-  @override
-  final chargingStations = FakeChargingStationRepository();
-  @override
-  final fields = FakeWorkspaceFields();
-  @override
-  final roles = FakeWorkspaceRoles();
-  @override
-  late final planResources = FakePlanResourceRepository(floorPlan);
 }
 
 /// #4105 — what [city]'s own invoices and channel will need, told before an

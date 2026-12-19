@@ -42,5 +42,13 @@
   "applicationReplyFailed": "Ihre Nachricht wurde nicht gesendet. Ihr Entwurf bleibt erhalten; bitte versuchen Sie es erneut.",
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
+  },
+  "applicationsColumnWorkspace": "Arbeitsbereich",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
+  "applicationsColumnDate": "Angefragt am",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
   }
 }

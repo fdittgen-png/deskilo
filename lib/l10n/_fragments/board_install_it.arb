@@ -40,5 +40,18 @@
   "boardInstallNoAnswer": "Il terminale non ha risposto. Controlli il cavo; su alcuni terminali tenga premuto BOOT mentre lo collega.",
   "boardInstallBoardRefused": "Il terminale ha rifiutato un passo dell'installazione. Lo scolleghi, lo ricolleghi e riprovi.",
   "boardInstallVerifyFailed": "Ciò che è stato scritto non si rilegge uguale, quindi il terminale non è stato riavviato. Riprovi.",
-  "boardInstallFailed": "L'installazione si è interrotta. Controlli il cavo, chiuda le altre app che usano questa porta e riprovi."
+  "boardInstallFailed": "L'installazione si è interrotta. Controlli il cavo, chiuda le altre app che usano questa porta e riprovi.",
+  "boardInstallPortInUse": "Un'altra app sta usando questa porta. La chiuda (un monitor seriale, un altro programma di installazione) e riprovi.",
+  "boardInstallPortDenied": "Questo computer rifiuta la porta: è disattivata in Gestione dispositivi o bloccata da un criterio del computer.",
+  "boardInstallDriverMissing": "Il terminale è collegato, ma il driver del suo chip USB non è installato. Installi il driver, ricolleghi il terminale e riprovi.",
+  "boardInstallPortGone": "La porta non c'è più: il cavo è stato scollegato o il terminale si è riavviato su un'altra porta. Lo ricolleghi e scelga la sua porta.",
+  "boardInstallRefusedDuplicateName": "Due dei file scelti si chiamano {file}. Non è stato scritto nulla: scelga ogni file del pacchetto una sola volta.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

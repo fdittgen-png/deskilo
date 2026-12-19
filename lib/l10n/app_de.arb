@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Angefragt am",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Arbeitsbereich",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "Keine Arbeitsplatzanfragen.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -735,6 +743,10 @@
   "attentionAdmit": "{count, plural, one{1 Beitrittsanfrage annehmen} other{{count} Beitrittsanfragen annehmen}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Betrifft",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Die Sprache der Dokumente bestätigen",
   "attentionDecide": "Entscheiden: {subject}",
@@ -3407,6 +3419,7 @@
   "boardCashierSoldByUnnamed": "Ein Kassierer verkauft darauf bis {time}",
   "boardCashierTitle": "Kassenterminals",
   "boardInstallBoardRefused": "Das Terminal hat einen Schritt abgelehnt. Ziehen Sie es ab, stecken Sie es wieder ein und versuchen Sie es erneut.",
+  "boardInstallDriverMissing": "Das Terminal ist eingesteckt, aber der Treiber für seinen USB-Chip ist nicht installiert. Installieren Sie den Treiber, stecken Sie das Terminal erneut ein und versuchen Sie es noch einmal.",
   "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut.",
   "boardInstallIntro": "Schreibt die Firmware und die Einstellungen auf das Terminal an {port}. Was das Terminal enthielt, wird ersetzt.",
   "boardInstallKeyBad": "Der öffentliche Schlüssel dieser Installation passt nicht auf das Terminal.",
@@ -3428,6 +3441,18 @@
   "boardInstallPackageRequired": "Wählen Sie die Paketdateien.",
   "boardInstallPick": "Paketdateien wählen",
   "boardInstallPickHelper": "install.json und die darin genannten Abbilder, so wie der Firmware-Build sie packt.",
+  "boardInstallPortDenied": "Dieser Computer verweigert den Anschluss: Er ist im Geräte-Manager deaktiviert oder durch eine Richtlinie des Computers gesperrt.",
+  "boardInstallPortGone": "Der Anschluss ist weg: Das Kabel wurde gezogen oder das Terminal hat an einem anderen Anschluss neu gestartet. Stecken Sie es wieder ein und wählen Sie seinen Anschluss.",
+  "boardInstallPortInUse": "Eine andere App nutzt diesen Anschluss. Schließen Sie sie (einen seriellen Monitor, ein anderes Installationsprogramm) und versuchen Sie es erneut.",
+  "boardInstallRefusedDuplicateName": "Zwei der gewählten Dateien heißen {file}. Nichts wurde geschrieben: Wählen Sie jede Datei des Pakets nur einmal.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "boardInstallRefusedImageChanged": "Ein Abbild entspricht nicht dem, was das Paket angibt. Nichts wurde geschrieben: Laden Sie das Paket erneut.",
   "boardInstallRefusedImageMissing": "Das Paket nennt {file}, das nicht mit ausgewählt wurde.",
   "boardInstallRefusedOtherBoard": "Dieses Paket ist für ein anderes Terminalmodell gebaut. Nichts wurde geschrieben.",
@@ -3447,6 +3472,42 @@
   "boardInstallStepRestarting": "Das Terminal startet neu…",
   "boardInstallStepWriting": "Schreiben: {percent}",
   "boardInstallVerifyFailed": "Das Geschriebene ließ sich nicht gleich zurücklesen, daher wurde das Terminal nicht damit neu gestartet. Versuchen Sie es erneut.",
+  "boardSetupBackupFailed": "Die Sicherung des Terminals konnte auf diesem Gerät nicht gespeichert werden, daher wurde nichts geschrieben. Schaffen Sie Platz und versuchen Sie es erneut.",
+  "boardSetupBackupNote": "Vor dem Schreiben liest die App den gesamten Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie wird verschlüsselt aufbewahrt und gelöscht, sobald das Terminal bereit ist.",
+  "boardSetupChip": "Chip: {chip}, Revision {revision}, Adresse {mac}",
+  "boardSetupChipUnknown": "Den Chip des Terminals kennt diese App nicht.",
+  "boardSetupConfigure": "Konfigurieren",
+  "boardSetupConfigureChoose": "Verwendung wählen",
+  "boardSetupConfigureIntro": "Ändert die Verwendung des Terminals, seinen Platz und was es zeigt, ohne es zu beschreiben. Das Terminal übernimmt sie von Ihrer Installation und zeigt seinen neuen ersten Bildschirm.",
+  "boardSetupConfigureNoBoard": "An diesem Anschluss hat noch kein Terminal gesagt, wer es ist: Verbinden Sie es zuerst.",
+  "boardSetupConfigureUnknown": "Dieses Terminal ist noch nicht mit Ihrem Unternehmen verbunden: Verbinden Sie es zuerst mit seinem QR-Code.",
+  "boardSetupKeptOverlap": "Dieses Paket würde die Einstellungen, die Identität oder nicht abgeschlossene Verkäufe des Terminals überschreiben. Nichts wurde geschrieben.",
+  "boardSetupModelBody": "Mehrere Terminalmodelle sind mit dem Chip {chip} gebaut. Wählen Sie das auf diesem Terminal aufgedruckte: Vorher wird nichts geschrieben.",
+  "boardSetupModelNotConfirmed": "Es wurde kein Terminalmodell gewählt. Nichts wurde geschrieben.",
+  "boardSetupModelTitle": "Welches Terminal ist das?",
+  "boardSetupNoHello": "Das Terminal hat innerhalb von {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}} nach dem Neustart nicht gesagt, wer es ist. Prüfen Sie, ob es einen Bildschirm zeigt und sein Kabel Daten überträgt, und wählen Sie dann Fortsetzen.",
+  "boardSetupNoReady": "Das Terminal hat seinen ersten Bildschirm nicht innerhalb von {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}} gezeigt. Sehen Sie auf seinen Bildschirm und wählen Sie dann Fortsetzen.",
+  "boardSetupNoState": "Das Terminal hat seinen Stand bei Ihrer Installation nicht innerhalb von {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}} gemeldet. Prüfen Sie sein Kabel und wählen Sie dann Fortsetzen.",
+  "boardSetupNotNewer": "Dieses Paket ist nicht neuer als die Version auf dem Terminal ({version}). Nichts wurde geschrieben.",
+  "boardSetupNotSame": "Eine Reparatur schreibt die Version des Terminals ({version}) erneut; dieses Paket ist eine andere. Nichts wurde geschrieben.",
+  "boardSetupOtherBoard": "Ein anderes Terminal ({id}) hat statt des beschriebenen geantwortet. Trennen Sie die anderen Terminals und wählen Sie dann Fortsetzen.",
+  "boardSetupOtherRevision": "Das Terminal ist mit älteren Einstellungen als den geschriebenen gestartet. Installieren Sie es erneut.",
+  "boardSetupOtherRole": "Das Terminal ist bereit, aber mit einer anderen Verwendung ({use}) als der gewählten.",
+  "boardSetupRepair": "Reparieren",
+  "boardSetupRepairIntro": "Schreibt dieselbe Firmware erneut auf das Terminal an {port}, nachdem es nicht gestartet ist oder seine Prüfung nicht bestanden hat. Es behält seine Einstellungen, seine Identität und jeden nicht abgeschlossenen Verkauf.",
+  "boardSetupResume": "Fortsetzen",
+  "boardSetupStartAgain": "Neu beginnen",
+  "boardSetupStepBackingUp": "Speicher des Terminals wird gesichert: {percent}",
+  "boardSetupStepDoneReady": "Fertig: Das Terminal ist bereit und zeigt seinen ersten Bildschirm.",
+  "boardSetupStepDoneWifi": "Fertig: Das Terminal ist mit dem Geschriebenen neu gestartet. Es verbindet sich über WLAN; Geräte zeigt es, sobald es verbunden ist.",
+  "boardSetupStepVerifying": "Das Geschriebene wird zurückgelesen und verglichen…",
+  "boardSetupStepWaitingHello": "Warten, bis das Terminal nach dem Neustart sagt, wer es ist (bis zu {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}})…",
+  "boardSetupStepWaitingReady": "Warten, bis das Terminal seinen ersten Bildschirm zeigt (bis zu {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}})…",
+  "boardSetupStepWaitingState": "Warten, bis das Terminal seinen Stand bei Ihrer Installation meldet (bis zu {seconds, plural, one{1 Sekunde} other{{seconds} Sekunden}})…",
+  "boardSetupUnfinished": "Ein Schreibvorgang an diesem Anschluss wurde beendet, bevor das Terminal bereit war. Fortsetzen macht nach dem letzten geprüften Schritt weiter; Neu beginnen fängt von vorn an und löscht seine Sicherung.",
+  "boardSetupUpdate": "Aktualisieren",
+  "boardSetupUpdateIntro": "Schreibt eine neuere Firmware desselben Modells auf das Terminal an {port}. Es behält seine Einstellungen, seine Identität und jeden nicht abgeschlossenen Verkauf.",
+  "boardSetupVersionUnknown": "Die Version auf diesem Terminal ist nicht bekannt, daher kann eine Aktualisierung nicht feststellen, ob das Paket neuer ist. Verbinden Sie das Terminal zuerst oder installieren Sie es.",
   "bookAccountAdd": "Konto anlegen",
   "bookAccountCode": "Kontonummer",
   "bookAccountCodeInvalid": "1 bis 20 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche, beginnend mit einem Buchstaben oder einer Ziffer.",
@@ -4609,6 +4670,39 @@
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "clientConsentByStaff": "Vom Team für den Kunden erfasst: {evidence}",
+  "clientConsentBySubject": "Vom Kunden in seinem Konto erfasst",
+  "clientConsentDocumentVersion": "Fassung des Dokuments",
+  "clientConsentEvidence": "Wo sie gegeben wurde (Papierformular, E-Mail)",
+  "clientConsentEvidenceRequired": "Nennen Sie, wo der Kunde sie gegeben hat.",
+  "clientConsentGiven": "Gegeben",
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "clientConsentNothingToWithdraw": "Nur eine gegebene Einwilligung kann widerrufen werden.",
+  "clientConsentRecord": "Einwilligung erfassen",
+  "clientConsentRefused": "Verweigert",
+  "clientConsentTermsRequired": "Nennen Sie den Zweck und die Fassung des Dokuments.",
+  "clientConsentUnknown": "Dieser App-Version unbekannt",
+  "clientConsentWithdrawn": "Widerrufen",
+  "clientConsentsNone": "Keine Einwilligung erfasst.",
+  "clientConsentsTitle": "Einwilligungen",
+  "clientRecordArchived": "Archiviert",
+  "clientRecordArchivedRefusal": "Diese Akte ist archiviert und nimmt keine Notiz mehr auf.",
+  "clientRecordChanged": "Jemand hat dies geändert, seit Sie es geöffnet haben. Öffnen Sie es neu, um die Änderung zu sehen.",
+  "clientRecordNotReached": "Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.",
+  "clientRecordNoteBody": "Notiz",
+  "clientRecordNoteEdit": "Notiz berichtigen",
+  "clientRecordNoteRequired": "Schreiben Sie die Notiz.",
+  "clientRecordNoteSensitive": "Sensible Notiz",
+  "clientRecordNotesNone": "Noch keine Notiz.",
+  "clientRecordPolicyRequired": "Eine sensible Notiz steht in einer sensiblen Akte, unter ihrer Aufbewahrungsrichtlinie.",
+  "clientRecordPurpose": "Zweck",
+  "clientRecordPurposeRequired": "Nennen Sie den Zweck, in höchstens 200 Zeichen.",
+  "clientRecordReviewNeeded": "Ohne Richtlinie aufbewahrt: zu prüfen",
+  "clientRecordSensitive": "Sensibel",
+  "clientRecordsClosed": "Diese Seite ist Ihnen verschlossen.",
+  "clientRecordsEmpty": "Noch keine Kundenakte.",
+  "clientRecordsNew": "Neue Akte",
+  "clientRecordsOpen": "Kundenakten öffnen",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
   "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
   "coOwnerAction": "Mit-Inhaberschaft",
@@ -6024,6 +6118,8 @@
   "deskNavExpand": "Menü breiter",
   "deskSupplementLabel": "Tisch-Reservierungen",
   "developerClear": "Protokoll leeren",
+  "developerColumnArea": "Bereich",
+  "developerColumnMessage": "Eintrag",
   "developerEmpty": "Noch keine Protokolleinträge.",
   "developerExport": "Protokoll exportieren",
   "developerExportReservations": "Reservierungen exportieren",
@@ -6038,7 +6134,6 @@
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
   },
-  "developerFilterAll": "Alle",
   "developerFilterErrors": "Fehler",
   "developerFilterWarnings": "Warnungen+",
   "developerMode": "Entwicklermodus",
@@ -6056,6 +6151,9 @@
   "devicePairingApproveBody": "Geben Sie das Gerät nur frei, wenn sein Bildschirm den Fingerabdruck {fingerprint} zeigt.",
   "devicePairingBoard": "Terminal {id} · {model}",
   "devicePairingCheck": "Code prüfen",
+  "devicePairingChecking": "Das Terminal am Kabel dieses Geräts wird geprüft …",
+  "devicePairingClaimTaken": "Das Terminal hat seinen Code übernommen. Bestätigen Sie es in der Liste und vergleichen Sie dabei seinen Fingerabdruck.",
+  "devicePairingClaimTimedOut": "Das Terminal hat seinen Code noch nicht übernommen. Der Code bleibt bis {time} gültig: Warten Sie erneut, oder ziehen Sie ihn zurück.",
   "devicePairingCode": "Verbindungscode: {code}",
   "devicePairingCodeHint": "Gültig bis {time}, einmal, nur für dieses Gerät.",
   "devicePairingConnect": "Gerät verbinden",
@@ -6119,6 +6217,13 @@
   "devicePairingSeatOf": "Platzanzeige: {place}",
   "devicePairingStatusPaired": "Verbunden",
   "devicePairingStatusPending": "Wartet auf Ihre Freigabe",
+  "devicePairingStopNoRelay": "Dieses Terminal ist nicht über dieses Gerät verbunden. Schließen Sie es hier an, tippen Sie unter Terminals an diesem Gerät auf Über dieses Gerät verbinden und versuchen Sie es erneut, oder verbinden Sie es auf dem Gerät, an dem es angeschlossen ist.",
+  "devicePairingStopOtherDevice": "Nur das Gerät, an dem dieses Terminal angeschlossen ist, kann es prüfen. Öffnen Sie Geräte auf diesem Computer, Telefon oder Tablet, auf dem DesKilo geöffnet ist, und scannen Sie dort den QR-Code des Terminals. Hier wird kein Code vergeben.",
+  "devicePairingStopPortBusy": "Ein Anschluss dieses Geräts konnte nicht geöffnet werden: Eine andere App belegt ihn, oder das Kabel sitzt locker. Schließen Sie diese App oder stecken Sie das Kabel neu ein und versuchen Sie es erneut.",
+  "devicePairingStopRefused": "Das Terminal am Kabel dieses Geräts ist nicht das Terminal, dessen QR-Code Sie gescannt haben, oder es ist für einen anderen Server eingerichtet. Es wurde kein Code vergeben. Scannen Sie den QR-Code auf dem Bildschirm des Terminals an diesem Kabel.",
+  "devicePairingStopServerFailure": "Dieses Gerät erreicht den Server Ihres Unternehmens gerade nicht. Prüfen Sie seine Verbindung und versuchen Sie es erneut.",
+  "devicePairingStopTimedOut": "Nichts hat rechtzeitig geantwortet. Prüfen Sie, dass das Terminal über dieses Gerät verbunden ist und seinen QR-Code zeigt, und versuchen Sie es erneut.",
+  "devicePairingStopWaiting": "Nicht mehr warten",
   "devicePairingSubtitle": "Kassenterminals: eines per QR-Code oder Code verbinden",
   "devicePairingTill": "Kasse: {till}",
   "devicePairingTillInactive": "Diese Kasse ist nicht aktiv: Wählen Sie eine andere.",
@@ -6126,22 +6231,55 @@
   "devicePairingTitle": "Geräte",
   "devicePairingType": "Code eintippen",
   "devicePairingTypeHelper": "Die 10 Zeichen neben dem QR-Code des Terminals, zum Beispiel 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Gerät auf Über dieses Gerät verbinden. Verbinden Sie es dann hier wie jedes Terminal.",
+  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Gerät auf Über dieses Gerät verbinden. Scannen Sie dann seinen QR-Code auf diesem Gerät: Es prüft das Terminal über das Kabel, bevor es einen Code vergibt.",
+  "devicePairingWaitAgain": "Erneut warten",
+  "devicePairingWaitingClaim": "Es wird gewartet, bis das Terminal seinen Code übernimmt …",
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
   "devicesColBoard": "Platine",
   "devicesColContact": "Letzter Kontakt",
   "devicesColStatus": "Zustand",
+  "devicesReadyBackupDays": "Tage, die eine zurückgelassene Sicherung aufbewahrt wird",
+  "devicesReadyHello": "Seine Meldung nach dem Neustart",
+  "devicesReadyHint": "Wie lange dieses Gerät in Sekunden auf jedes Zeichen eines beschriebenen Terminals wartet, und wie viele Tage eine Sicherung einer nie abgeschlossenen Installation aufbewahrt wird.",
+  "devicesReadyInvalid": "Eine ganze Zahl von {min} bis {max}.",
+  "devicesReadyReady": "Sein erster Bildschirm gezeigt",
+  "devicesReadyState": "Sein Stand bei der Installation",
+  "devicesReadyTitle": "Abschluss einer Installation",
+  "devicesSearchFirst": "Erster Versuch nach (Sekunden)",
+  "devicesSearchGiveUp": "Suche beenden nach (Minuten)",
+  "devicesSearchHello": "Warten, bis sich ein Terminal an einem Anschluss meldet (Sekunden)",
+  "devicesSearchHint": "Wenn ein Terminal, das dieses Gerät verbindet, verschwindet (Kabel gezogen, Computer im Ruhezustand, anderer Anschluss, App neu gestartet), sucht dieses Gerät es von selbst wieder. Diese Grenzen werden nur auf diesem Gerät gespeichert.",
+  "devicesSearchInvalid": "Eine ganze Zahl, von {min} bis {max}.",
+  "devicesSearchLongest": "Längste Pause zwischen zwei Versuchen (Sekunden)",
+  "devicesSearchShorterThanFirst": "Nicht kürzer als der erste Versuch.",
+  "devicesSearchTitle": "Ein Terminal wiederfinden",
   "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über dieses Gerät verbunden",
   "devicesUsbConnect": "Über dieses Gerät verbinden",
+  "devicesUsbDriverMissing": "Ein {model} ist angeschlossen, aber der Treiber seines USB-Chips ist nicht installiert: Es hat noch keinen Anschluss. Installieren Sie den Treiber und schließen Sie das Terminal erneut an.",
   "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.",
+  "devicesUsbForget": "Vergessen",
   "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, das Telefon oder das Tablet, an das es angeschlossen ist, solange diese App dort geöffnet bleibt.",
   "devicesUsbNone": "An diesem Gerät ist kein Terminal angeschlossen.",
   "devicesUsbOutdated": "Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut.",
   "devicesUsbRefused": "Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.",
+  "devicesUsbRoleFlash": "Installationsanschluss: der USB-Seriell-Chip des Terminals",
+  "devicesUsbRoleNative": "Der eigene USB des Terminals: hier läuft seine Verbindung",
+  "devicesUsbRoleUnknown": "Ein Anschluss unbekannter Art",
+  "devicesUsbSearching": "Hier wird ein Terminal gesucht, das dieses Gerät verbindet.",
+  "devicesUsbSought": "Terminal {id} ist nicht mehr mit diesem Gerät verbunden. Es wird wieder gesucht: {tries, plural, =0{noch kein Versuch} one{bisher 1 Versuch} other{bisher {tries} Versuche}}.",
+  "devicesUsbSoughtGaveUp": "Terminal {id} wurde nicht wiedergefunden. Schließen Sie es an und verbinden Sie es über dieses Gerät.",
   "devicesUsbStop": "Beenden",
   "devicesUsbTitle": "Terminals an diesem Gerät",
   "devicesUsbWaiting": "Über dieses Gerät verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
+  "devicesWaitClaim": "Die Übernahme des Codes durch das Terminal",
+  "devicesWaitHandshake": "Die Antwort des Terminals auf seine Prüfung",
+  "devicesWaitReach": "Die Antwort des Servers",
+  "devicesWaitsHint": "Wie viele Sekunden dieses Gerät wartet, während es ein Terminal an seinem Kabel verbindet. Sie gelten nur auf diesem Gerät.",
+  "devicesWaitsInvalid": "Eine ganze Zahl von Sekunden, von {min} bis {max}.",
+  "devicesWaitsOpen": "Wartezeiten",
+  "devicesWaitsSaved": "Die Wartezeiten sind auf diesem Gerät gespeichert.",
+  "devicesWaitsTitle": "Wartezeiten beim Verbinden eines Terminals",
   "diagnosticsErrorsTab": "Fehler",
   "diagnosticsFormLine": "{opened} · meist {p50} · langsam {p95}",
   "diagnosticsForms": "Formulare, die langsamsten zuerst",
@@ -8551,6 +8689,8 @@
   "featureCarnetsTitle": "Mehrfachkarten",
   "featureChangeUnconfirmed": "Die Änderung wurde gesendet, aber die Funktionen konnten zur Bestätigung nicht neu geladen werden. Öffnen Sie den Bildschirm erneut, um den Stand zu sehen.",
   "featureChangedMeanwhile": "Die Funktionen haben sich inzwischen geändert, daher wurde nichts gespeichert. Prüfen Sie die Liste und schalten Sie erneut.",
+  "featureClientRecordsDesc": "Die Kundenakte eines Kunden: Notizen in Fassungen, die nie überschrieben werden, und die Einwilligungen, die der Kunde gegeben hat. Eine Fachkraft liest die Akte eines Kunden rund um ihre Termine mit diesem Kunden oder wenn die Aktenverwaltung sie zuweist; als sensibel markierte Notizen lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung. Jeder Lesezugriff wird festgehalten.",
+  "featureClientRecordsTitle": "Kundenakten",
   "featureCoOwner": "Mitinhaber",
   "featureCoOwnerDesc": "Mit-Inhaber ernennen: Inhaber-Rechte sofort (aktiv) oder wartende Nachfolge (passiv).",
   "featureConfigurableSettingsDesc": "Grenzen, Fristen und Standardwerte, die Sie in der App ändern, statt auf eine Version zu warten: Der Plattformbetreiber legt die Standardwerte fest, die Administratoren eines Arbeitsbereichs ihre eigenen.",
@@ -9724,11 +9864,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "Die Datei ist kein Text, den diese App lesen kann (sie ist nicht UTF-8). Nichts wurde geändert.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "Die Datei ist größer, als diese Stelle liest. Nichts wurde geändert.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde geändert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "Datei konnte nicht gespeichert werden: {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "Die Datei konnte nicht gespeichert werden, und die Datei, die sie ersetzen sollte, konnte nicht wiederhergestellt werden. Ihr früherer Inhalt liegt in {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -15873,6 +16034,7 @@
   "membersRoleGiven": "Rolle vergeben",
   "membersRoleHeld": "Hat diese Rolle bereits",
   "membersTabBookings": "Buchungen",
+  "membersTabClientRecord": "Kundenakte",
   "membersTabNotes": "Notizen",
   "membersTabPlan": "Tarif",
   "membersTabProfile": "Profil",
@@ -15891,6 +16053,10 @@
   },
   "messageRequestsHint": "Diese Personen gehören nicht zu denen, von denen Sie erreichbar sein wollten. Sie erfahren Ihre Entscheidung nicht.",
   "messageRequestsTitle": "Nachrichtenanfragen",
+  "messageSearchColumnFound": "Ergebnis",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Gruppen",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"
@@ -17180,7 +17346,9 @@
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
+  "permAdministerClientRecords": "Kundenakten verwalten",
   "permAllowsAccessProd": "Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.",
+  "permAllowsAdministerClientRecords": "Jede Kundenakte lesen, Fachkräfte Kunden zuweisen und die Aktenrichtlinie und ihre Sperren festlegen.",
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
@@ -17212,6 +17380,8 @@
   "permAllowsOperateKiosk": "Den Kiosk einrichten und Badges ausgeben.",
   "permAllowsOverrideTillPrice": "Eine Kassenzeile zu einem anderen Preis als dem des Artikels verkaufen, mit einem Grund, den der Beleg festhält. Ohne dieses Recht wird eine Kassenzeile zum Preis des Artikels verkauft.",
   "permAllowsPaymentTermsEdit": "Eine Änderung der Zahlungsbedingungen eines Mitglieds beantragen; die Genehmigung entscheidet.",
+  "permAllowsReadClientRecords": "Die Kundenakte eines Kunden rund um die eigenen Termine mit ihm lesen, oder wenn man ihm zugewiesen ist.",
+  "permAllowsRecordClientConsent": "Eine Einwilligung erfassen, die ein Kunde auf Papier oder per E-Mail gegeben hat, oder ihren Widerruf, mit der Angabe, wo sie gegeben wurde.",
   "permAllowsRecordOutgoingPayments": "Die an ein Mitglied für eine genehmigte Forderung gezahlte Summe erfassen und stornieren.",
   "permAllowsUseMessages": "Unterhaltungen, den Hinweis-Feed und Benachrichtigungen nutzen.",
   "permAllowsViewAnalytics": "Die Betriebszahlen des Space lesen, etwa die Platzauslastung; keine Personen, kein Geld.",
@@ -17225,6 +17395,7 @@
   "permAllowsViewRoster": "Lesen, wer für jede Sitzung des Tages gebucht ist und wer gekommen ist.",
   "permAllowsViewStock": "Das Lager sehen: was wo ist, Chargen und Bewegungen.",
   "permAllowsWorkspaceSettings": "Identität, Buchungsregeln und Funktionen des Space bearbeiten.",
+  "permAllowsWriteClientRecords": "Notizen in der Kundenakte eines Kunden schreiben und berichtigen, im selben Umfang wie beim Lesen.",
   "permApproveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben",
   "permApproveExpenses": "Ausgaben genehmigen",
   "@permApproveExpenses": {
@@ -17327,6 +17498,8 @@
   "@permPaymentTermsEdit": {
     "description": "#881 member payment conditions: permPaymentTermsEdit"
   },
+  "permReadClientRecords": "Kundenakten lesen",
+  "permRecordClientConsent": "Einwilligungen erfassen",
   "permRecordOutgoingPayments": "Zahlungen an Mitglieder erfassen",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
@@ -17370,6 +17543,7 @@
   "@permWorkspaceSettings": {
     "description": "Permission label (#513)"
   },
+  "permWriteClientRecords": "In Kundenakten schreiben",
   "personalBirthday": "Geburtstag",
   "personalBirthdayClear": "Geburtstag entfernen",
   "personalBirthdayHelp": "Nur Sie, Personen mit Einsicht in die persönlichen Daten der Mitglieder und die Datenschutzverantwortlichen des Arbeitsbereichs können es lesen. Wer nur Rechnungen stellt, kann es nicht.",
@@ -23221,6 +23395,7 @@
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintClientRecordsAccessWindowMonths": "Wie viele Monate nach ihrem letzten Termin mit einem Kunden eine Fachkraft die Kundenakte dieses Kunden noch liest. 0: nur solange ein Termin bevorsteht. Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte.",
   "settingHintCounterBlindCount": "Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.",
   "settingHintCounterCommissioningMode": "Warnen: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter, sagt es, und jede Sitzung und jeder Beleg hält es fest. Durchsetzen: Eine Kasse öffnet und verkauft nur in Betrieb genommen. Nur der Inhaber schaltet um, in der Inbetriebnahme der Kasse, sobald die Nachweise oder eine Befreiung vorliegen.",
   "settingHintCounterCountByDenomination": "Wechselgeld und gezählte Schublade werden nach Stückelung angegeben (wie viele von jedem Schein und jeder Münze) statt als Summe. Die Zahlen müssen den Betrag ergeben.",
@@ -23566,6 +23741,7 @@
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: Monate nach dem letzten Termin",
   "settingLabelCounterBlindCount": "Die Schublade blind zählen",
   "settingLabelCounterCommissioningMode": "Inbetriebnahme der Kassen",
   "settingLabelCounterCountByDenomination": "Nach Stückelung zählen",
@@ -24674,6 +24850,7 @@
   "setupStepHintAssets": "Was dem Bereich gehört und wie es an Wert verliert.",
   "setupStepHintAssistant": "Einen KI-Assistenten helfen lassen, immer mit Ihrer Bestätigung.",
   "setupStepHintBasics": "Wie der Bereich heißt und wo er liegt: Datum, Währung und Feiertage ergeben sich daraus.",
+  "setupStepHintClientRecords": "Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben.",
   "setupStepHintDocuments": "Ihr Briefkopf auf Rechnungen und Briefen.",
   "setupStepHintEinvoicing": "Rechnungen über die E-Rechnungsplattform senden.",
   "setupStepHintFirstBooking": "Einen Platz buchen, wie es ein Mitglied tun würde.",
@@ -24722,6 +24899,7 @@
   "setupStepTitleAssets": "Ausstattung",
   "setupStepTitleAssistant": "Assistent",
   "setupStepTitleBasics": "Name, Land und Zeitzone",
+  "setupStepTitleClientRecords": "Kundenakten: Lesezeitraum",
   "setupStepTitleDocuments": "Rechnungsbild",
   "setupStepTitleEinvoicing": "E-Rechnung",
   "setupStepTitleFirstBooking": "Eine erste Buchung",

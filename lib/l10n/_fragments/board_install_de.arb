@@ -40,5 +40,18 @@
   "boardInstallNoAnswer": "Das Terminal hat nicht geantwortet. Prüfen Sie das Kabel; bei manchen Terminals BOOT beim Einstecken gedrückt halten.",
   "boardInstallBoardRefused": "Das Terminal hat einen Schritt abgelehnt. Ziehen Sie es ab, stecken Sie es wieder ein und versuchen Sie es erneut.",
   "boardInstallVerifyFailed": "Das Geschriebene ließ sich nicht gleich zurücklesen, daher wurde das Terminal nicht damit neu gestartet. Versuchen Sie es erneut.",
-  "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut."
+  "boardInstallFailed": "Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut.",
+  "boardInstallPortInUse": "Eine andere App nutzt diesen Anschluss. Schließen Sie sie (einen seriellen Monitor, ein anderes Installationsprogramm) und versuchen Sie es erneut.",
+  "boardInstallPortDenied": "Dieser Computer verweigert den Anschluss: Er ist im Geräte-Manager deaktiviert oder durch eine Richtlinie des Computers gesperrt.",
+  "boardInstallDriverMissing": "Das Terminal ist eingesteckt, aber der Treiber für seinen USB-Chip ist nicht installiert. Installieren Sie den Treiber, stecken Sie das Terminal erneut ein und versuchen Sie es noch einmal.",
+  "boardInstallPortGone": "Der Anschluss ist weg: Das Kabel wurde gezogen oder das Terminal hat an einem anderen Anschluss neu gestartet. Stecken Sie es wieder ein und wählen Sie seinen Anschluss.",
+  "boardInstallRefusedDuplicateName": "Zwei der gewählten Dateien heißen {file}. Nichts wurde geschrieben: Wählen Sie jede Datei des Pakets nur einmal.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

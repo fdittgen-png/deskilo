@@ -18,6 +18,10 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/usb_link_frame_test.c" "$here/../../main/usb_link_frame.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/usb_link_frame_test"
 "$out/usb_link_frame_test" "$here/../../../../test/fixtures/usb_link_frames.json"
+# the board's hello: its link and, once its first screen is drawn, ready with its use and its settings' revision
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/usb_link_hello_test.c" "$here/../../main/usb_link_hello.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/usb_link_hello_test"
+"$out/usb_link_hello_test" "$here/../../../../test/fixtures/usb_link_hello.json"
 # #4906 -- the board's side of its USB link: its own target only, nothing before accepted, fixed memory
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/usb_link_mux_test.c" "$here/../../main/usb_link_mux.c" "$here/../../main/usb_link_frame.c" -o "$out/usb_link_mux_test"
@@ -110,6 +114,11 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$mbed/includ
   "$here/ota_fault_injection_test.c" "$ota/update_download.c" "$ota/update_controller.c" "$out/mbed/libmbedcrypto.a" \
   -o "$out/ota_fault_injection_test"
 "$out/ota_fault_injection_test"
+# #5124 -- the board's answer to the app's challenge over its USB link, against the vectors the app checks too
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$mbed/include" -I"$idf/components/json/cJSON" \
+  "$here/usb_link_proof_test.c" "$here/../../main/usb_link_proof.c" "$here/../../main/usb_link_mux.c" \
+  "$here/../../main/usb_link_frame.c" "$idf/components/json/cJSON/cJSON.c" "$out/mbed/libmbedcrypto.a" -o "$out/usb_link_proof_test"
+"$out/usb_link_proof_test" "$here/../../../../test/fixtures/usb_link_proof.json"
 # #4906 -- TLS from the board over its USB link, against a real server: its own name on its CA's certificate only, no
 # request byte before the handshake (the certificates are made for the run only)
 bash "$here/usb_tls_certs.sh" "$out/usb_tls"
