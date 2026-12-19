@@ -16,7 +16,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays public, naming the issue that resolves it.
-const Map<String, String> _allowed = {};
+const Map<String, String> _allowed = {
+  // #5210 (held for the owner): the one condition an exact reference match
+  // is, named so a later caller reads it here and never states a second one.
+  'lib/features/money/domain/bank/bank_match.dart::exactReferenceMatch': '#5210',
+};
 
 void main() {
   final findings = scanPublicSurface(Directory.current.path);

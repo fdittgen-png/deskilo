@@ -3840,6 +3840,8 @@ You belong to several spaces and want all your invoices, payments and reminders 
 - **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
+- An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
+- When you choose **I have paid**, the confirmation asks the **Day of the transfer**: today, in the business's time zone, unless you change it. A day still to come is refused.
 
 **See also:** [Your invoices](help:user.money.invoices)
 
@@ -10049,6 +10051,7 @@ You want to know, before the first invoice, what you will not be able to change 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
+- An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
 

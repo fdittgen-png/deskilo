@@ -1,0 +1,8 @@
+{
+  "invoicePdfPaymentReference": "Referencia de pago",
+  "reportFieldMeaningInvoiceReference": "La referencia de pago propia de la factura, fijada al emitirla",
+  "financesReferenceToQuote": "Referencia que indicar: {reference}",
+  "financesDeclarePaidOn": "Día de la transferencia",
+  "financesDeclarePaidOnFuture": "Una transferencia no puede haberse hecho un día que aún no ha llegado.",
+  "numberSequenceNoReference": "Numeradas así, las facturas no llevan referencia de pago: una referencia admite como máximo 21 letras y cifras. Acorte el prefijo o el sufijo."
+}
