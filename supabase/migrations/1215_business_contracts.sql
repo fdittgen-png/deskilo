@@ -129,7 +129,7 @@ begin
       $o$             or public.feature_effective(p_workspace_id, 'externalRooms')) then$o$,
       $n$             or public.feature_effective(p_workspace_id, 'externalRooms')
              or public.feature_effective(p_workspace_id, 'scheduledExpenses')) then$n$);
-    if v_def is null then raise exception '1216: % gate anchor missing', v_fn using errcode = 'P0001'; end if;
+    if v_def is null then raise exception '1215: % gate anchor missing', v_fn using errcode = 'P0001'; end if;
     execute v_def;
   end loop;
 
@@ -140,11 +140,11 @@ begin
      and not exists (select 1 from public.expense_schedules bc
                       where bc.id = p_lease_id and bc.contract_id = p_lease_id and bc.origin = 'workspace_contract'
                         and bc.workspace_id = p_workspace_id) then$n$);
-  if v_def is null then raise exception '1216: purchase_commitment_page_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1215: purchase_commitment_page_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $migration$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1216);
+select public.set_deskilo_schema_version(1215);

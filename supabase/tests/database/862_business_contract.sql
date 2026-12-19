@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5203 PR 2 / 1216: a cost the business pays itself is a contract. A telephone contract of 35.00 a month from
+-- #5203 PR 2 / 1215: a cost the business pays itself is a contract. A telephone contract of 35.00 a month from
 -- 1 January 2026, saved by the owner with only purchases and scheduled expenses on (no lease, no rented room):
 -- the sweep makes its occurrences, the supplier's bill is matched to January, a bill of 40.00 for February leaves
 -- 5.00 accepted as a difference, confirm_expense_occurrence refuses the occurrence and no member is credited. The
