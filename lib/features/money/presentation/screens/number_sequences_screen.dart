@@ -7,6 +7,7 @@
 // not — sharing a series. Each row edits a format and previews the next
 // number; the numbers themselves are drawn in the database when a
 // document is issued, so nothing here can ever take one.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show scorReferenceOf;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -218,6 +219,18 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
           fontFeatures: const [FontFeature.tabularFigures()],
         ),
       ),
+      // #5209 — an invoice's payment reference is its number's letters and
+      // digits, at most 21: a longer number leaves its invoices without one.
+      if (_draft.kind == NumberJournal.invoice && preview.trim().isNotEmpty &&
+          scorReferenceOf(preview) == null)
+        Padding(
+          key: const ValueKey('number-sequence-no-reference'),
+          padding: const EdgeInsets.only(top: AppSpacing.xs),
+          child: Text(
+            l10n.numberSequenceNoReference,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+          ),
+        ),
       // #2356 — a credit note draws from its own series only once
       // the series was saved; until then it takes an invoice number.
       if (_creditNoteUnsaved)

@@ -6,7 +6,9 @@
 // declaration of their total, Pay opens one checkout under one request id
 // that a retry after a lost answer reuses, the server's refusal of a mix is
 // said in its own words and keeps the selection, and a payment function that
-// does not take them is said before anything is sent.
+// does not take them is said before anything is sent. #5212 -- an invoice
+// still to pay shows the reference to quote, copied without spaces; "I have
+// paid" sends the day of the transfer, today by default, never a day to come.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/invoice_group_repository.dart';
@@ -20,6 +22,7 @@ import 'package:deskilo/features/money/providers/finance_selection_provider.dart
 import 'package:deskilo/features/money/providers/payment_approval_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,6 +35,8 @@ FinanceInvoice _invoice(
   int due = 12000,
   int day = 2,
   String subject = 'member-1',
+  FinanceState state = FinanceState.open,
+  String? reference,
 }) => FinanceInvoice(
   id: id,
   workspaceId: 'ws-1',
@@ -39,13 +44,14 @@ FinanceInvoice _invoice(
   number: 'N-$id',
   issuedAt: DateTime.utc(2026, 11, day),
   totalCents: due,
-  paidCents: 0,
   currency: 'EUR',
-  state: FinanceState.open,
-  stillDueCents: due,
+  state: state,
+  stillDueCents: state == FinanceState.open ? due : 0,
+  paidCents: state == FinanceState.open ? 0 : due,
   period: period,
-  payable: true,
+  payable: state == FinanceState.open,
   financialSubjectId: subject,
+  paymentReference: reference,
 );
 
 final _overview = FinanceOverview(
@@ -60,7 +66,17 @@ final _groups = FakeInvoiceGroupRepository();
 
 final _approved = <Uri>[];
 
-Future<DemoMoney> _show(WidgetTester tester, Size size) async {
+/// #5212 — an open invoice of 60.00 with its frozen reference, and a paid
+/// one whose reference a host might still send.
+final _withReferences = FinanceOverview(
+  invoices: [
+    _invoice('r1', due: 6000, reference: 'RF72INV20260060'),
+    _invoice('r2', due: 6000, day: 5, state: FinanceState.paid, reference: 'RF21INV20260008'),
+    _invoice('r3', due: 3000, day: 7),
+  ],
+);
+
+Future<DemoMoney> _show(WidgetTester tester, Size size, {FinanceOverview? overview}) async {
   _approved.clear();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -75,7 +91,7 @@ Future<DemoMoney> _show(WidgetTester tester, Size size) async {
         ...standardTestOverrides(
           auth: session,
           accountActivity: FakeAccountActivityRepository()
-            ..financeOverview = _overview,
+            ..financeOverview = overview ?? _overview,
           money: money,
           invoiceGroups: _groups,
           homeInstallation: '11111111-1111-4111-8111-111111111111',
@@ -136,6 +152,63 @@ const _sizes = <String, Size>{
 void main() {
   for (final MapEntry(key: name, value: size) in _sizes.entries) {
     group('at $name', () {
+      testWidgets('an invoice still to pay shows the reference to quote and '
+          'copies it without spaces; a paid one and one without shows none',
+          (tester) async {
+        final copied = <String>[];
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied.add((call.arguments as Map)['text'] as String);
+            }
+            return null;
+          },
+        );
+        addTearDown(() => tester.binding.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null));
+        await _show(tester, size, overview: _withReferences);
+        await tester.ensureVisible(
+            find.byKey(const ValueKey('finances-reference-copy-r1')));
+        await tester.pumpAndSettle();
+        expect(find.text('Reference to quote: RF72 INV2 0260 060'), findsOneWidget);
+        expect(find.byKey(const ValueKey('finances-reference-r3')), findsNothing,
+            reason: 'a host that answers no reference shows no row and no error');
+        await _tap(tester, 'finances-reference-copy-r1');
+        expect(copied, ['RF72INV20260060']);
+        // the paid invoice lives on the Paid face and shows no reference there
+        expect(find.byKey(const ValueKey('finances-reference-r2')), findsNothing);
+      });
+
+      testWidgets('"I have paid" sends the day of the transfer, once for the '
+          'whole selection; a day to come is refused in the sheet',
+          (tester) async {
+        final money = await _show(tester, size);
+        await _select(tester, 's1');
+        await _select(tester, 's2');
+        await _tap(tester, 'finances-selection-declare');
+        final day = find.descendant(
+          of: find.byKey(const ValueKey('finances-declare-day')),
+          matching: find.byType(EditableText),
+        );
+        expect(day, findsOneWidget, reason: 'the sheet asks the day');
+        await tester.enterText(day, '12/31/2099');
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<FilledButton>(find.byKey(const ValueKey('finances-confirm-send'))).onPressed,
+          isNull,
+          reason: 'a day to come is not sent',
+        );
+        expect(money.recordedPayments, isEmpty);
+        await tester.enterText(day, '5/3/2026');
+        await tester.pumpAndSettle();
+        await _tap(tester, 'finances-confirm-send');
+        expect(
+          money.recordedPayments.map((p) => (p.amountCents, p.paidOn)),
+          [(16500, DateTime(2026, 5, 3))],
+        );
+      });
+
       testWidgets('invoices without a month are selected apart from the '
           'monthly one, and one line says why', (tester) async {
         await _show(tester, size);
@@ -181,6 +254,8 @@ void main() {
           money.recordedPayments.map((p) => (p.period, p.amountCents)),
           [(null, 16500)],
         );
+        // #5212 — unchanged, the day paid is the business's today.
+        expect(money.recordedPayments.single.paidOn, DateTime(2026, 5, 13));
         expect(money.claims.values.single, unorderedEquals(['s1', 's2']));
         expect(find.text('Recorded. Atelier approves it.'), findsOneWidget);
         expect(find.byKey(const ValueKey('finances-selection-bar')), findsNothing);

@@ -23,17 +23,26 @@ String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
 
 /// Where [line] stands, in words; an open movement out says it is money
 /// out, an open movement in says what it is waiting for.
-String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line) =>
+String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<String, String> names = const {}}) =>
     switch (line.status) {
       BankLineStatus.open =>
         line.isMoneyIn ? l10n.bankLineOpen : l10n.bankLineMoneyOut,
       BankLineStatus.review => l10n.bankLineReview,
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
+      // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
+      BankLineStatus.recorded when line.isCustomerPayment =>
+        l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(line.invoiceNumber ?? ''),
       BankLineStatus.matched => l10n.bankLineMatched(line.invoiceNumber ?? ''),
       BankLineStatus.reconciled => l10n.bankLineReconciled,
     };
+
+/// #5136 L5 -- why a bill is suggested for a movement out.
+String bankBillBasisLabel(AppLocalizations l10n, BillMatchBasis b) => switch (b) {
+  BillMatchBasis.iban => l10n.bankBillBasisIban,
+  BillMatchBasis.name => l10n.bankBillBasisName,
+};
 
 String bankMatchBasisLabel(AppLocalizations l10n, BankMatchBasis b) =>
     switch (b) {

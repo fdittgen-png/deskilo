@@ -319,7 +319,7 @@ Map<String, Object?> invoiceReportData(
     'net_total': currency.formatMinor(invoice.netCents),
     'vat_total': currency.formatMinor(invoice.vatCents),
     'voided': invoice.isVoided,
-    'proforma': proforma,
+    'proforma': proforma, 'invoice_reference': _invoiceReferenceOf(invoice, workspace, proforma: proforma),
     'copy': copy,
     // #508 — a negative document is a credit note the workspace pays.
     'credit_note': invoice.totalCents < 0,
@@ -356,6 +356,24 @@ Map<String, Object?> invoiceReportData(
         ...national,
       ].where((m) => m.isNotEmpty).join('\n'),
   };
+}
+
+/// #5209 — the invoice's own reference, frozen at issue: what the payer
+/// quotes and the bank match reads, when the business has an account to be
+/// paid into (`payment_reference` stays the workspace's hint, the same on
+/// every invoice): the frozen QR reference for a QR-IBAN, else the creditor
+/// reference ([invoicePayerReference]). None on a proforma.
+String _invoiceReferenceOf(Invoice invoice, Workspace? workspace, {required bool proforma}) {
+  if (proforma) return '';
+  final pay = PaymentInstructions.fromDb(workspace?.paymentInstructions ?? const {});
+  final qr = pay.qrIban.trim().isNotEmpty;
+  if (!qr && pay.iban.trim().isEmpty && pay.accountNumber.trim().isEmpty) return '';
+  return invoicePayerReference(
+    toQrIban: qr,
+    invoiceNumber: invoice.number,
+    creditNote: invoice.totalCents < 0,
+    legalSnapshot: invoice.legalSnapshot,
+  );
 }
 
 /// #1916 — an ISSUED invoice that carries no legal snapshot: issued

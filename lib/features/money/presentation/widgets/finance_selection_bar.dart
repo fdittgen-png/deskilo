@@ -162,12 +162,9 @@ class _BarState extends ConsumerState<FinanceSelectionBar> {
     final l10n = context.l10n;
     final commands = ref.read(financeSelectionCommandsProvider);
     if (_tooMany(selection)) return;
-    final confirmed = await confirmFinanceSelection(
-      context,
-      selection,
-      declare: true,
-    );
-    if (confirmed != true || !mounted) return;
+    // #5212 — the confirmation asks the day the person paid.
+    final paidOn = await confirmFinanceDeclaration(context, selection);
+    if (paidOn == null || !mounted) return;
     ClaimRefusal? refused;
     bool? done;
     final recorded = <String>[];
@@ -180,6 +177,7 @@ class _BarState extends ConsumerState<FinanceSelectionBar> {
         try {
           done = await commands.declare(
                 selection,
+                paidOn: paidOn,
                 onRecorded: (m) {
                   recorded.add(m.period);
                   ref

@@ -28,6 +28,8 @@ begin
            i.number, i.issued_at, i.period,
            (select max(mat.due_on) from public.invoice_maturities mat where mat.invoice_id = i.id) as due_on,
            i.total_cents, i.currency, coalesce(m.paid_cents, 0) as paid_cents,
+           -- #5212 -- the reference the invoice asks its payer to quote, frozen at issue (0677, this file).
+           public.invoice_payment_reference(i.legal_snapshot, w.payment_instructions ->> 'qr_iban') as payment_reference,
            case when m.id is null then 'open'
                 when m.status = 'pending' then 'awaiting_validation'
                 when m.resolution = 'refunded' then 'refunded'
@@ -132,6 +134,9 @@ begin
            'claim_handed_at', a.claim_handed_at, 'claim_settling', a.claim_settling,
            'payment_received', a.payment_received,
            'payable', a.payable,
+           -- #5212 -- only while something is still to pay on it.
+           'payment_reference', case when a.state in ('open', 'partially_paid') and a.total_cents > 0
+                                          and a.still_due_cents > 0 then a.payment_reference end,
            'reminder_count', a.reminder_count, 'last_reminder_at', a.last_reminder_at)
          order by a.issued_at desc, a.id desc), '[]'::jsonb),
          (select count(*) from settled) > 300
