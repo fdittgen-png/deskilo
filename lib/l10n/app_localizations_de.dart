@@ -41247,6 +41247,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Tage eine ältere App angenommen bleibt, nachdem eine neuere auf dem langsamsten Vertriebskanal verfügbar ist. Die älteste App, die diese Installation annimmt, wird erst angehoben, wenn so viele Tage vergangen sind, damit jedes Mitglied Zeit zum Aktualisieren hat.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'Eine größere Datei mit den Bewertungen des Buchhalters wird abgelehnt, bevor sie gelesen wird, und nichts wird importiert.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.';
 
@@ -41437,6 +41441,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Tage nach der Ausstellung, bis eine erste Mahnung vorgeschlagen wird und bis eine Rechnung ohne Zahlungsfrist fällig wird.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird empfangen.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -41645,6 +41653,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report oder remove. Was die nächtliche Wartung mit einem hochgeladenen Rechnungs-PDF macht, das kein gespeichertes Original nennt, einen Tag nach dem Hochladen: report nennt es im Wartungsprotokoll und löscht nichts; remove löscht es, was nicht rückgängig zu machen ist.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'Eine größere Entwurfs- oder Layoutdatei wird abgelehnt, bevor sie gelesen wird, und der Entwurf bleibt unverändert.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -41859,6 +41871,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird wiederhergestellt.';
+
+  @override
   String get settingHistory => 'Verlauf';
 
   @override
@@ -41891,6 +41907,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Unterstützungsfrist für ältere Apps';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Größte Bewertungsdatei';
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Bewertungszeilen je Stapel';
@@ -42058,6 +42078,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays => 'Tage bis zur ersten Mahnung';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Größte Lieferanten-E-Rechnungsdatei';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42257,6 +42281,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'Nicht referenzierte Rechnungs-PDFs';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Größte Berichtsentwurfsdatei';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42461,6 +42489,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelVatViesEvidenceDays =>
       'Aktualität der USt-IdNr.-Prüfung';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Größte Konfigurationsdatei zum Wiederherstellen';
 
   @override
   String settingMaxOnly(String max, String unit) {

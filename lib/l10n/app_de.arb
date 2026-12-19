@@ -23331,6 +23331,7 @@
   },
   "settingHintAppsPromises": "Ob diese Installation ihre Apps auf diesem Kanal zusagt. Die älteste angenommene App wird erst angehoben, wenn eine neuere App auf jedem zugesagten Kanal während der Unterstützungsfrist verfügbar war, gezählt ab den Nachweisen in Verfügbarkeit der Apps.",
   "settingHintAppsSupportWindowDays": "Wie viele Tage eine ältere App angenommen bleibt, nachdem eine neuere auf dem langsamsten Vertriebskanal verfügbar ist. Die älteste App, die diese Installation annimmt, wird erst angehoben, wenn so viele Tage vergangen sind, damit jedes Mitglied Zeit zum Aktualisieren hat.",
+  "settingHintAssetsValuationImportMaxBytes": "Eine größere Datei mit den Bewertungen des Buchhalters wird abgelehnt, bevor sie gelesen wird, und nichts wird importiert.",
   "settingHintAssetsValuationMaxRows": "Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23436,6 +23437,7 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
+  "settingHintEinvoiceInboxMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird empfangen.",
   "settingHintEinvoiceStuckAttemptMinutes": "Wie viele Minuten eine E-Rechnung vorbereitet bleiben darf, ohne dass ein Versand begonnen hat, bevor die Inhaberin oder der Inhaber erfährt, dass der Versuch stehen geblieben ist. Ein begonnener Versand ohne Ergebnis wird gemeldet, sobald seine eigene Frist abgelaufen ist.",
   "settingHintFederationAnswerWaitSeconds": "Sekunden, die ein Server auf die Antwort auf eine signierte Nachricht an einen anderen Server wartet, bevor er dieselbe Nachricht erneut sendet. Mindestens 30; unter der Statusgültigkeit halten.",
   "settingHintFederationFactDrainBatch": "Die höchste Zahl an Mitgliedschaftsfakten, die ein Arbeitsbereichs-Server in einer Minute an sein persönliches Zuhause sendet. Ein Server erneuert jede lebende Beziehung einmal je Aktualisierung des Identitätsstatus; er schafft höchstens diese Zahl mal die Aktualisierungssekunden geteilt durch 60 Beziehungen (500 und 300 Sekunden: 2.500). Erhöhen Sie sie, wenn der Instanz-Doktor einen Sendestau meldet.",
@@ -23554,6 +23556,7 @@
   "settingHintRecordsCraReference": "Für ein kanadisches Unternehmen: das Aktenzeichen der CRA-Genehmigung (ETA s.286, ITA s.230), wenn seine Aufzeichnungen außerhalb Kanadas aufbewahrt werden. Leer heißt, es ist keine erfasst.",
   "settingHintRecordsHostingCountry": "Zwei Buchstaben (ISO 3166), z. B. CA oder DE, wie Ihr Hosting-Vertrag den Ort der Datenbank und ihrer Sicherungen angibt. Leer heißt nicht erklärt: Die App nennt dann keinen Ort.",
   "settingHintRecordsInvoiceOriginalsSweep": "report oder remove. Was die nächtliche Wartung mit einem hochgeladenen Rechnungs-PDF macht, das kein gespeichertes Original nennt, einen Tag nach dem Hochladen: report nennt es im Wartungsprotokoll und löscht nichts; remove löscht es, was nicht rückgängig zu machen ist.",
+  "settingHintReportsDesignImportMaxBytes": "Eine größere Entwurfs- oder Layoutdatei wird abgelehnt, bevor sie gelesen wird, und der Entwurf bleibt unverändert.",
   "settingHintRetentionUsYears": "Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.",
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -23661,6 +23664,7 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird wiederhergestellt.",
   "settingHistory": "Verlauf",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -23677,6 +23681,7 @@
   "settingLabelAppsPromisesWeb": "Zugesagt als Web-App",
   "settingLabelAppsPromisesWindows": "Zugesagt als Windows-App",
   "settingLabelAppsSupportWindowDays": "Unterstützungsfrist für ältere Apps",
+  "settingLabelAssetsValuationImportMaxBytes": "Größte Bewertungsdatei",
   "settingLabelAssetsValuationMaxRows": "Bewertungszeilen je Stapel",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23782,6 +23787,7 @@
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
+  "settingLabelEinvoiceInboxMaxBytes": "Größte Lieferanten-E-Rechnungsdatei",
   "settingLabelEinvoiceStuckAttemptMinutes": "Unterbrochener E-Rechnungsversuch",
   "settingLabelFederationAnswerWaitSeconds": "Wartezeit auf Antwort im Server-Austausch",
   "settingLabelFederationFactDrainBatch": "Mitgliedschaftsfakten pro Minute",
@@ -23900,6 +23906,7 @@
   "settingLabelRecordsCraReference": "CRA-Genehmigung zur Aufbewahrung außerhalb Kanadas",
   "settingLabelRecordsHostingCountry": "Land, in dem diese Installation ihre Daten aufbewahrt",
   "settingLabelRecordsInvoiceOriginalsSweep": "Nicht referenzierte Rechnungs-PDFs",
+  "settingLabelReportsDesignImportMaxBytes": "Größte Berichtsentwurfsdatei",
   "settingLabelRetentionUsYears": "Aufbewahrung in den USA, Bundesstaat (Jahre)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -24007,6 +24014,7 @@
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingLabelWorkspaceRestoreMaxBytes": "Größte Konfigurationsdatei zum Wiederherstellen",
   "settingMaxOnly": "Höchstens {max} {unit}",
   "@settingMaxOnly": {
     "description": "#2484 settings: Upper bound.",
