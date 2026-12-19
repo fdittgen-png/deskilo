@@ -6,6 +6,7 @@
 // after a delivered save. Phones and the web keep the saver they had.
 import 'dart:io';
 
+import 'package:deskilo/core/files/chosen_place_recovery.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -244,6 +245,19 @@ void main() {
       expect(folders.writes, 0);
     });
 
+    /// The recovery copy, kept in a folder of its own as the app's support
+    /// folder would hold it.
+    Future<File> keepIn(Directory place, List<int> before) async {
+      final copy = File('${place.path}/invoice.pdf');
+      await copy.writeAsBytes(before, flush: true);
+      return copy;
+    }
+
+    Future<void> halfWrite(File file, List<int> bytes) async {
+      file.writeAsBytesSync(bytes.sublist(0, 2));
+      throw FileSystemException('disk full', file.path);
+    }
+
     test('a direct write that fails half-way over a file the person chose to '
         'replace gives that file back, whole', () async {
       // The dialog let the person pick an existing file; the direct write
@@ -251,22 +265,125 @@ void main() {
       final target = '${root.path}/invoice.pdf';
       const original = [9, 8, 7, 6, 5, 4, 3];
       File(target).writeAsBytesSync(original);
+      final recovery = Directory.systemTemp.createTempSync('deskilo-kept');
+      addTearDown(() => recovery.deleteSync(recursive: true));
       final outcome = await save(
         _Dialog(target),
         write: (file, bytes) => writeToChosenPlace(
           file,
           bytes,
           atomic: siblingRefused,
-          direct: (file, bytes) async {
-            file.writeAsBytesSync(bytes.sublist(0, 2));
-            throw FileSystemException('disk full', file.path);
-          },
+          direct: halfWrite,
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+          ),
         ),
       );
-      expect(outcome, isA<SaveFailed>());
+      expect(
+        outcome,
+        isA<SaveFailed>().having(
+          (o) => o.reason,
+          'reason',
+          SaveFailure.chosenFolderRefused,
+        ),
+      );
       expect(File(target).readAsBytesSync(), original);
       expect(root.listSync(), hasLength(1), reason: 'the original only');
+      expect(recovery.listSync(), isEmpty,
+          reason: 'the copy goes once the original is back');
       expect(folders.writes, 0);
+    });
+
+    // #5146 — the earlier file is copied aside before the truncating write;
+    // when it cannot be written back, the answer says where the copy is.
+    test('a failed write whose original cannot be written back answers '
+        'where the earlier content is kept', () async {
+      final target = '${root.path}/invoice.pdf';
+      const original = [9, 8, 7, 6, 5, 4, 3];
+      File(target).writeAsBytesSync(original);
+      final recovery = Directory.systemTemp.createTempSync('deskilo-kept');
+      addTearDown(() => recovery.deleteSync(recursive: true));
+      final outcome = await save(
+        _Dialog(target),
+        write: (file, bytes) => writeToChosenPlace(
+          file,
+          bytes,
+          atomic: siblingRefused,
+          direct: halfWrite,
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+            restore: (file, before) async =>
+                throw FileSystemException('device gone', file.path),
+          ),
+        ),
+      );
+      final kept = '${recovery.path}/invoice.pdf';
+      expect(
+        outcome,
+        isA<SaveFailed>()
+            .having(
+              (o) => o.reason,
+              'reason',
+              SaveFailure.replacedFileNotRestored,
+            )
+            .having((o) => o.recoveryPath, 'recoveryPath', kept),
+      );
+      expect(File(kept).readAsBytesSync(), original,
+          reason: 'the earlier content is whole where the answer says');
+      expect(folders.writes, 0);
+    });
+
+    test('a copy that cannot be kept aside stops the save before a byte is '
+        'written', () async {
+      final target = '${root.path}/invoice.pdf';
+      const original = [9, 8, 7];
+      File(target).writeAsBytesSync(original);
+      var direct = 0;
+      final outcome = await save(
+        _Dialog(target),
+        write: (file, bytes) => writeToChosenPlace(
+          file,
+          bytes,
+          atomic: siblingRefused,
+          direct: (file, bytes) async => direct++,
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) async =>
+                throw FileSystemException('no space', file.path),
+          ),
+        ),
+      );
+      expect(
+        outcome,
+        isA<SaveFailed>().having(
+          (o) => o.reason,
+          'reason',
+          SaveFailure.chosenFolderRefused,
+        ),
+      );
+      expect(direct, 0);
+      expect(File(target).readAsBytesSync(), original);
+    });
+
+    test('a direct write that succeeds over an existing file leaves no copy',
+        () async {
+      final target = '${root.path}/invoice.pdf';
+      File(target).writeAsBytesSync(const [9, 8, 7]);
+      final recovery = Directory.systemTemp.createTempSync('deskilo-kept');
+      addTearDown(() => recovery.deleteSync(recursive: true));
+      final outcome = await save(
+        _Dialog(target),
+        write: (file, bytes) => writeToChosenPlace(
+          file,
+          bytes,
+          atomic: siblingRefused,
+          recovery: ChosenPlaceRecovery(
+            keep: (file, before) => keepIn(recovery, before),
+          ),
+        ),
+      );
+      expect(outcome, isA<SavedFile>());
+      expect(File(target).readAsBytesSync(), _bytes);
+      expect(recovery.listSync(), isEmpty);
     });
 
     test('a file to replace that cannot be read is not written over', () async {
@@ -283,8 +400,10 @@ void main() {
           bytes,
           atomic: siblingRefused,
           direct: (file, bytes) async => direct++,
-          existing: (file) async =>
-              throw FileSystemException('Permission denied', file.path),
+          recovery: ChosenPlaceRecovery(
+            existing: (file) async =>
+                throw FileSystemException('Permission denied', file.path),
+          ),
         ),
       );
       expect(outcome, isA<SaveFailed>());

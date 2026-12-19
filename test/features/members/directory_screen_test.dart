@@ -486,7 +486,7 @@ void main() {
     // Replace the earlier Ben profile (same id) so hasAvatar is true.
     seeded.profile.profiles
         .removeWhere((p) => p.id == 'user-3' && p.avatarPath == null);
-    seeded.profile.avatarBytes['user-3'] = directoryPngBytes;
+    seeded.profile.avatarBytes['user-3/avatar'] = directoryPngBytes;
 
     await pumpDirectory(
       tester,

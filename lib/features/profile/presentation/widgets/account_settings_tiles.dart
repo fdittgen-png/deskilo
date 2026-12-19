@@ -45,9 +45,9 @@ Future<void> _photoSheet(
   );
   if (choice == null || !context.mounted) return;
   if (choice == _PhotoChoice.choose) {
-    await _pickPhoto(context, ref, profile.id);
+    await _pickPhoto(context, ref);
   } else {
-    await _removePhoto(context, ref, profile.id);
+    await _removePhoto(context, ref);
   }
 }
 
@@ -57,13 +57,13 @@ Widget _photoTile(BuildContext context, WidgetRef ref, Profile profile) {
   final l10n = context.l10n;
   return FileDropZone(
     typeGroup: _photoTypes(l10n),
-    onFile: (file) => _uploadPhoto(context, file, ref, profile.id),
+    onFile: (file) => _uploadPhoto(context, file, ref),
     child: ListTile(
       key: const ValueKey('settings-photo'),
       leading: MemberAvatar(
         userId: profile.id,
         name: profile.displayName,
-        hasAvatar: profile.hasAvatar,
+        avatarPath: profile.avatarPath,
       ),
       title: Text(l10n.profilePhotoTitle),
       subtitle: Text(
@@ -84,7 +84,6 @@ XTypeGroup _photoTypes(AppLocalizations l10n) => XTypeGroup(
 Future<void> _pickPhoto(
   BuildContext context,
   WidgetRef ref,
-  String userId,
 ) async {
   final XFile? file;
   try {
@@ -94,7 +93,7 @@ Future<void> _pickPhoto(
     return;
   }
   if (file == null || !context.mounted) return; // cancelled
-  await _uploadPhoto(context, file, ref, userId);
+  await _uploadPhoto(context, file, ref);
 }
 
 /// #3818 — what a picked or a dropped photo comes to: stored, or refused
@@ -103,13 +102,12 @@ Future<void> _uploadPhoto(
   BuildContext context,
   XFile file,
   WidgetRef ref,
-  String userId,
 ) async {
   final l10n = context.l10n;
   try {
     final bytes = await file.readAsBytes();
     await ref.read(myProfileEditsProvider).setPhoto(bytes, contentType: file.mimeType);
-    _invalidateAvatar(ref, userId);
+    _invalidateAvatar(ref);
     if (!context.mounted) return;
     AppSnack.success(context, l10n.profilePhotoSaved);
   } on ProfilePhotoRefused catch (caught, caughtStack) {
@@ -138,12 +136,11 @@ Future<void> _uploadPhoto(
 Future<void> _removePhoto(
   BuildContext context,
   WidgetRef ref,
-  String userId,
 ) async {
   final l10n = context.l10n;
   try {
     await ref.read(myProfileEditsProvider).removePhoto();
-    _invalidateAvatar(ref, userId);
+    _invalidateAvatar(ref);
     if (!context.mounted) return;
     AppSnack.success(context, l10n.profilePhotoRemoved);
   } on Object catch (e, st) {
@@ -162,13 +159,13 @@ Future<void> _removePhoto(
   }
 }
 
-/// Refresh every surface that shows the avatar: my profile, the
-/// directory's profile map, and the cached bytes for this user.
-void _invalidateAvatar(WidgetRef ref, String userId) {
+/// Refresh every surface that shows the avatar: my profile and the
+/// directory's profile map. They name the photo's path, and a new photo has
+/// a new path, so its bytes are fetched afresh without a cache to drop.
+void _invalidateAvatar(WidgetRef ref) {
   ref
     ..invalidate(myProfileProvider)
-    ..invalidate(memberProfilesProvider)
-    ..invalidate(memberAvatarProvider(userId));
+    ..invalidate(memberProfilesProvider);
 }
 
 /// The language row; [defaultsOnly] writes the account's defaults.

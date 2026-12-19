@@ -201,5 +201,14 @@
   "boardInstallFailed": "The install stopped. Check the cable, close any other app that uses this port, and try again.",
   "@boardInstallFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedDuplicateName": "Two of the files chosen are named {file}. Nothing was written: choose the package's files once each.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
   }
 }

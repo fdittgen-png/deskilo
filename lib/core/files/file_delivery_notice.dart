@@ -42,6 +42,10 @@ void announceFileDelivery(
                 onPressed: retry,
               ),
       );
+    case LocalSave(outcome: SaveFailed(recoveryPath: final kept?)):
+      // The replaced file could not be written back: where its earlier
+      // content is, said in full, so the person can take it back.
+      AppSnack.error(context, l10n.fileSaveFailedEarlierKept(kept));
     case LocalSave(outcome: SaveFailed(:final reason)):
     case DeliveryFailed(:final reason):
       AppSnack.error(context, _failure(l10n, reason));
@@ -103,5 +107,8 @@ String _failure(AppLocalizations l10n, SaveFailure reason) => switch (reason) {
   SaveFailure.chosenFolderRefused => l10n.fileSaveFailedBecause(
     l10n.fileSaveFailureChosenFolder,
   ),
-  SaveFailure.unknown => l10n.commonSaveFailed,
+  // Only ever answered with its recovery path, said above; without one
+  // nothing more than "not saved" is known.
+  SaveFailure.replacedFileNotRestored || SaveFailure.unknown =>
+    l10n.commonSaveFailed,
 };
