@@ -20,6 +20,11 @@ name: Tools · Lint preview
 # batch's cross-cutting folders (test/a11y, test/app, test/tool, test/features/task_recorder). Three items merged on a
 # green preview that ran none of them on 18 Dec, and each turned a batch red (the route golden, a text-size matrix
 # case, a recorded calendar journey). The list is fixed: no search for consumers.
+# 19 Dec 2026, later -- test/ux joined (a desk guard red reached a batch through it), and after one comparison of the
+# batch suite's folders with this list, so did the folders whose tests open screens: test/core/ui, test/core/demo,
+# test/core/navigation, test/core/theme and test/desktop. Run as one job they took over 40 minutes, so the job is a
+# matrix, one leg per folder group, in parallel: the wall time is the slowest group's. Trimming the list would bring
+# the missed reds back; only the touched-area condition decides whether the legs run.
 on:
   workflow_dispatch:
     inputs:
@@ -178,9 +183,25 @@ jobs:
             -- '*.g.dart' '*.freezed.dart'
 
   crosscut:
-    name: cross-cutting folders preview
+    name: cross-cutting folders preview (${{ matrix.group }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: a11y
+            dirs: test/a11y
+          - group: app
+            dirs: test/app
+          - group: tool
+            dirs: test/tool
+          - group: task_recorder
+            dirs: test/features/task_recorder
+          - group: ux
+            dirs: test/ux
+          - group: screens
+            dirs: test/core/ui test/core/demo test/core/navigation test/core/theme test/desktop
     steps:
       - uses: actions/checkout@v4
         with:
@@ -211,12 +232,14 @@ jobs:
           restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
       - if: steps.scope.outputs.run == 'true'
         run: flutter pub get
-      - name: test/a11y, test/app, test/tool and test/features/task_recorder
+      - name: the folder group's tests
         if: steps.scope.outputs.run == 'true'
+        env:
+          DIRS: ${{ matrix.dirs }}
         run: |
           set -o pipefail
           flutter test --concurrency=4 --timeout=120s --reporter=expanded \
-            test/a11y test/app test/tool test/features/task_recorder 2>&1 | tee crosscut-preview.log
+            $DIRS 2>&1 | tee crosscut-preview.log
       - if: failure()
         name: the failing tests
         run: grep -E '[[]E[]]|Some tests failed' crosscut-preview.log | head -60 || true
