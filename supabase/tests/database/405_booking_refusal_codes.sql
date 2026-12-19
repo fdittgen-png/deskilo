@@ -2,8 +2,8 @@
 -- #3810 (0739, part of #3657): a booking refusal carries a DKK code and its
 -- values, so the app maps codes, never sentences. Structure: every refusal a
 -- person can meet in the booking functions carries its code, and the
--- thirty-four codes exist (DKK14 and DKK24 are not issued: see 0739). Behaviour: refusals raised for real answer their
--- code, one that names a value carries it as JSON in DETAIL, and the English
+-- thirty-five codes exist (DKK14 and DKK24 are not issued: see 0739; DKK41 since 1204). Behaviour: refusals raised
+-- for real answer their code, one that names a value carries it as JSON in DETAIL, and the English
 -- message an app from before reads is unchanged. Rolled back.
 begin;
 select plan(8);
@@ -82,8 +82,8 @@ select is((select string_agg(proname || ': ' || left(stmt, 80), E'\n') from book
   'every booking refusal a person can meet carries its code');
 
 select is((select count(distinct c[1])::int from booking_fns f,
-                  regexp_matches(f.prosrc, 'errcode = ''(DKK[0-9]{2})''', 'g') c), 34,
-  'the thirty-four booking codes exist (DKK14 and DKK24 are not issued)');
+                  regexp_matches(f.prosrc, 'errcode = ''(DKK[0-9]{2})''', 'g') c), 35,
+  'the thirty-five booking codes exist (DKK14 and DKK24 are not issued; DKK41 by create_series since 1204)');
 
 select is(split_part(pg_temp.refusal(format(
             $$select public.enforce_booking_rules(%L, now() + interval '400 days', now() + interval '400 days 2 hours', false, null)$$,

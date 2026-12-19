@@ -50,6 +50,10 @@ const _reviewed = {
   'assert_member_quota@1204',
   'member_statement@1204',
   'update_reservation@1204',
+  // 1204 restates create_series from its snapshot before patching it (#5158): the dev project's body had drifted from the
+  // replay; the body is restated from the snapshot, with every anchored patch since 0079, with its refusals coded,
+  // named exception classes and make_interval (#5247 for create_series).
+  'create_series@1204',
   // #5136: 1202 restates customer_statement_items (0751, patched twice since) from its snapshot, which carries both
   // patches; against it the change is one more credit left out, a payment taken back from its bank movement (2 lines).
   'customer_statement_items@1202',
@@ -551,8 +555,6 @@ const _overPatchCeiling = <String, int>{
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_reservation': 6,
   'create_sample_data': 3,
-  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'create_series': 6,
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
