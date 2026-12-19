@@ -17,5 +17,6 @@ String numberJournalLabel(AppLocalizations l10n, NumberJournal journal) => switc
   NumberJournal.payment => l10n.invoicePdfPayments,
   NumberJournal.quote => l10n.numberSequenceJournalQuote,
   NumberJournal.order => l10n.ordersTitle,
+  NumberJournal.purchaseOrder => l10n.numberSequenceJournalPurchaseOrder,
   NumberJournal.unknown => l10n.numberSequenceJournalUnknown,
 };

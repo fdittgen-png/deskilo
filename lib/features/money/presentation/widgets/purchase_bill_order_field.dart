@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
+import 'purchase_labels.dart';
 
 class PurchaseBillOrderField extends ConsumerWidget {
   const PurchaseBillOrderField({
@@ -58,7 +59,7 @@ class PurchaseBillOrderField extends ConsumerWidget {
       // #3782 — a helper line wraps; it is never cut.
       helper: l10n.purchaseBillOrderHint,
       value: orders.any((o) => o.id == orderId) ? orderId : null,
-      items: [(null, l10n.purchaseBillNoOrder), for (final o in orders) (o.id, '${o.reference} · ${o.supplierName}')],
+      items: [(null, l10n.purchaseBillNoOrder), for (final o in orders) (o.id, '${purchaseOrderNumberText(l10n, o)} · ${o.supplierName}')],
       onChanged: (id) => onChanged(orders.where((o) => o.id == id).firstOrNull),
     );
   }
