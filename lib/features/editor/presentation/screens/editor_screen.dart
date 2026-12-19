@@ -271,13 +271,11 @@ class _LevelsTable extends StatelessWidget {
         ),
       ],
       rowActions: actions,
-      cardBuilder: (context, l) => RecordCard<Level>(
+      cardBuilder: (context, l) => _LevelCard(
         key: ValueKey('editor-level-open-${l.id}'),
-        row: l,
-        title: l.name,
+        level: l,
         subtitle: booking(l),
         actions: actions(l),
-        keyOf: (a) => ValueKey('editor-level-${a.id}-${l.id}'),
       ),
     );
   }
@@ -372,4 +370,34 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
       ],
     );
   }
+}
+
+/// A level as a card on a phone: its name and booking on their own line, and its five actions on a line of their
+/// own below, so a large text size never squeezes the name beside the buttons (320 dp at twice the text size).
+class _LevelCard extends StatelessWidget {
+  const _LevelCard({required this.level, required this.subtitle, required this.actions, super.key});
+
+  final Level level;
+  final String subtitle;
+  final List<RecordAction<Level>> actions;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ListTile(title: Text(level.name), subtitle: Text(subtitle)),
+      Wrap(
+        children: [
+          for (final a in actions)
+            IconButton(
+              key: ValueKey('editor-level-${a.id}-${level.id}'),
+              tooltip: a.unavailable ?? a.label,
+              icon: Icon(a.icon),
+              onPressed: a.unavailable == null ? () => a.onRun(level) : null,
+            ),
+        ],
+      ),
+    ],
+  );
 }
