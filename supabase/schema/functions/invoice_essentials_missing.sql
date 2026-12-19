@@ -32,7 +32,7 @@ begin
   v_country := public.invoice_issuer_country(p_workspace_id,
                  public.invoice_legal_snapshot(p_workspace_id, p_member_id, p_parties));
   v_cc := public.eu_country_code(v_country);
-  v_gate := public.issuing_gate_of(v_cc);
+  v_gate := public.issuing_gate_on(v_cc, public.workspace_today(p_workspace_id));
   -- #2362: a seller whose country's gate says `sales_tax` has a list of its
   -- own: no VAT regime, VAT id, EN 16931 gate or reverse charge applies.
   if coalesce(v_gate ->> 'tax_system', 'vat') = 'sales_tax' then
@@ -169,7 +169,7 @@ begin
     v_rate := public.workspace_default_vat_rate_id(p_workspace_id);
     -- 0393: in force TODAY, inside its validity interval — an expired or
     -- not-yet-valid default no longer answers with its own percent.
-    if v_rate is null or public.vat_rate_in_force(v_rate, current_date) is null then
+    if v_rate is null or public.vat_rate_in_force(v_rate, public.workspace_today(p_workspace_id)) is null then
       v_missing := array_append(v_missing, 'vat_rate_unresolved'::text);
     end if;
     -- 0393: a charge billed at 0 % with no buyer treatment explaining it
