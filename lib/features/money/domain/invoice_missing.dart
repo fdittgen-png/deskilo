@@ -34,6 +34,12 @@ enum InvoiceMissing {
   sellerRegion('seller_region'),
   buyerRegion('buyer_region'),
 
+  // #5113 (1212) -- the member's site is in another country with another currency: a house, not a site
+  sellerSiteNeedsHouse('seller_site_needs_house'),
+
+  // #5113 (1212) -- the site or the business changed while the invoice was made
+  sellerSiteChanged('seller_site_changed'),
+
   /// A key a newer server sent and this app does not know (#3730): shown
   /// as its own text.
   unknown('');

@@ -75,6 +75,8 @@ String? readinessReasonLabel(AppLocalizations l10n, String? reason) =>
       ReadinessReason.invoicingNeedsIdentity => l10n.readinessReasonInvoicingNeedsIdentity,
       // #4105 — the region the country's invoices require of the business.
       ReadinessReason.sellerRegion => l10n.invoiceMissingSellerRegion,
+      // #5113 -- a site of the business that is a house (ADR 0052).
+      ReadinessReason.siteNeedsHouse => l10n.readinessReasonSiteNeedsHouse,
       ReadinessReason.noPolicies => l10n.readinessReasonNoPolicies,
       ReadinessReason.noEvidence => l10n.readinessReasonNoEvidence,
       ReadinessReason.recentExport => l10n.readinessReasonRecentExport,

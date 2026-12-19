@@ -9461,6 +9461,12 @@ abstract class AppLocalizations {
   /// **'The answer did not arrive. Nothing is known to have changed; try again.'**
   String get billingAccessFailed;
 
+  /// the title of a card of invoices billed to the customer through a billing access: the debtor as the business names it, and the business (#4950)
+  ///
+  /// In en, this message translates to:
+  /// **'{debtor} at {business}'**
+  String billingAccessGroupNamed(String debtor, String business);
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -9473,7 +9479,7 @@ abstract class AppLocalizations {
   /// **'Nothing open'**
   String get billingAccessGroupSettled;
 
-  /// the billing access of a customer to their own invoices (#4164)
+  /// the title of a card of invoices billed to the customer when the business names no debtor: the business and the card's number among that business's cards (#4164, #4950)
   ///
   /// In en, this message translates to:
   /// **'{business} · account {ref}'**
@@ -26340,7 +26346,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged.'**
+  /// **'The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged. Turned off, agreed prices are kept but not applied; members pay the catalogue price.'**
   String get featurePriceNegotiationsDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -34644,6 +34650,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The region of the business\'s address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”'**
   String get invoiceMissingSellerRegion;
+
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'The site or the business changed while this invoice was being prepared: try again.'**
+  String get invoiceMissingSellerSiteChanged;
+
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.'**
+  String get invoiceMissingSellerSiteNeedsHouse;
 
   /// #2356: invoiceMissingSellerTaxNumber
   ///
@@ -56778,6 +56796,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A recent export is on record'**
   String get readinessReasonRecentExport;
+
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.'**
+  String get readinessReasonSiteNeedsHouse;
 
   /// #1636 workspace_readiness recovery evidence
   ///

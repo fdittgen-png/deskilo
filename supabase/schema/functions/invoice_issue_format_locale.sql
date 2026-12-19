@@ -12,8 +12,8 @@ declare
   v_day date;
 begin
   -- what invoice_legal_language_freeze reads (0753), over the legal snapshot invoice_legal_freeze writes before it
-  select upper(coalesce(nullif(public.invoice_legal_snapshot(p_workspace_id, p_member_id, p_parties) ->> 'seller_country', ''),
-                        w.country_code)),
+  select public.invoice_issuer_country(p_workspace_id,
+           public.invoice_legal_snapshot(p_workspace_id, p_member_id, p_parties)),
          coalesce(nullif(p_parties #>> '{seller,subdivision}', ''), w.invoice_legal ->> 'subdivision', ''),
          (coalesce(p_at, now()) at time zone w.timezone)::date
     into v_country, v_subdivision, v_day

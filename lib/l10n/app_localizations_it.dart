@@ -6091,6 +6091,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'La risposta non è arrivata. Non risulta cambiato nulla; riprovi.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor presso $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Ancora aperto: $amounts';
   }
@@ -16601,7 +16606,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata.';
+      'La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata. Con la funzione disattivata, i prezzi concordati sono conservati ma non applicati; i membri pagano il prezzo del catalogo.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Negoziazioni di prezzo';
@@ -22063,6 +22068,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceMissingSellerRegion =>
       'La regione dell\'indirizzo dell\'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell\'identità legale, in «Indirizzo di fatturazione elettronica»';
+
+  @override
+  String get invoiceMissingSellerSiteChanged =>
+      'La sede o l’azienda è cambiata mentre questa fattura veniva preparata: riprova.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'La sede del membro si trova in un altro paese la cui valuta non è quella dell’azienda: è una casa, non una sede. Aggiungi una casa all’estero per essa, oppure assegna il membro a una sede del paese dell’azienda.';
 
   @override
   String get invoiceMissingSellerTaxNumber =>
@@ -36070,6 +36083,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get readinessReasonRecentExport =>
       'È registrata un’esportazione recente';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Una sede si trova in un altro paese la cui valuta non è quella dell’azienda: i suoi membri non vengono fatturati finché non aggiungi una casa all’estero per essa, non le dai il paese dell’azienda o non li assegni a un’altra sede.';
 
   @override
   String get readinessReasonStaleExport =>

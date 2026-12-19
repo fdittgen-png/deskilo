@@ -28,7 +28,7 @@ declare
   v_out jsonb;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageConfiguration') then
-    raise exception 'only someone who configures this workspace sees how ready it is';
+    raise exception 'only someone who configures this workspace sees how ready it is' using errcode = 'DKN01';
   end if;
   select * into w from public.workspaces where id = p_workspace_id;
   select count(*) into v_seats from public.seats where workspace_id = p_workspace_id;
@@ -142,11 +142,17 @@ begin
     -- invoice can be issued, so the identity is a required step.
     || case when not v_invoicing then '[]'::jsonb
        else jsonb_build_array(jsonb_build_object('section', 'legal_identity', 'actor', 'owner', 'required', true,
-         'route', '/legal-identity',
+         'route', case when v_identity and not public.workspace_lacks_region(p_workspace_id)
+                            and public.workspace_sites_needing_house(p_workspace_id) > 0
+                       then '/settings/sites' else '/legal-identity' end,
          'state', case when v_identity and not public.workspace_lacks_region(p_workspace_id)
+                            and public.workspace_sites_needing_house(p_workspace_id) = 0
                        then 'ready' else 'needs_configuration' end,
+         -- #5113: a site in another country with another currency is a house (ADR 0052)
          'reason', case when not v_identity then 'invoicing_needs_identity'
-                        when public.workspace_lacks_region(p_workspace_id) then 'seller_region' end))
+                        when public.workspace_lacks_region(p_workspace_id) then 'seller_region'
+                        when public.workspace_sites_needing_house(p_workspace_id) > 0 then 'site_needs_house' end,
+         'count', public.workspace_sites_needing_house(p_workspace_id)))
        end
     || case when jsonb_array_length(v_local) = 0 then '[]'::jsonb
        else jsonb_build_array(jsonb_build_object('section', 'local_setup', 'actor', 'owner', 'required', false,

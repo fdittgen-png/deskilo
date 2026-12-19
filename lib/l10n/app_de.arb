@@ -3385,6 +3385,7 @@
   "billingAccessEnterTitle": "Rechnungen eines Betriebs lesen",
   "billingAccessExpired": "Einladung abgelaufen am {date}",
   "billingAccessFailed": "Die Antwort ist nicht angekommen. Es ist nichts als geändert bekannt; versuchen Sie es erneut.",
+  "billingAccessGroupNamed": "{debtor} bei {business}",
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
   "billingAccessGroupTitle": "{business} · Konto {ref}",
@@ -9481,7 +9482,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert.",
+  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert. Ist die Funktion ausgeschaltet, bleiben vereinbarte Preise gespeichert, werden aber nicht angewandt; Mitglieder zahlen den Katalogpreis.",
   "featurePriceNegotiationsTitle": "Preisverhandlungen",
   "featurePrivacyRecordsDesc": "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.",
   "@featurePrivacyRecordsDesc": {
@@ -12341,6 +12342,14 @@
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
+  },
+  "invoiceMissingSellerSiteChanged": "Der Standort oder das Unternehmen wurde geändert, während diese Rechnung vorbereitet wurde: Versuchen Sie es erneut.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "Der Standort des Mitglieds liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Er ist ein Haus, kein Standort. Fügen Sie dafür ein Haus im Ausland hinzu oder ordnen Sie das Mitglied einem Standort im Land des Unternehmens zu.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "invoiceMissingSellerTaxNumber": "Die USt-IdNr. oder die Steuernummer des Betriebs (das Feld Registrierung trägt die Steuernummer)",
   "@invoiceMissingSellerTaxNumber": {
@@ -19908,6 +19917,10 @@
   "readinessReasonNoPolicies": "Keine Anfrage wartet auf eine Bestätigung",
   "readinessReasonNotExposed": "Dieser Bereich gibt Assistenten noch nichts frei",
   "readinessReasonRecentExport": "Ein aktueller Export ist erfasst",
+  "readinessReasonSiteNeedsHouse": "Ein Standort liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Seine Mitglieder werden erst abgerechnet, wenn Sie dafür ein Haus im Ausland hinzufügen, ihm das Land des Unternehmens geben oder sie einem anderen Standort zuordnen.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "Der letzte erfasste Export ist älter als das Zeitfenster für aktuelle Exporte",
   "readinessReasonTooFewValidators": "Eine Regel verlangt mehr Prüfer, als dieser Bereich hat",
   "readinessSetAside": "Für später zurückgestellt",

@@ -6114,6 +6114,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La réponse n\'est pas arrivée. On ne sait pas si quelque chose a changé ; réessayez.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor chez $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Reste dû : $amounts';
   }
@@ -16665,7 +16670,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'Le tarif est la valeur par défaut ; un membre peut avoir ses propres conditions — abonnement, dépassement, remise sur les suppléments, prix unitaires par service et forfait, pourcentage d\'occupation — proposées par qui détient « Gérer les accords commerciaux » et validées selon les règles. Vues par le membre, les propriétaires et les titulaires de « Consulter les accords commerciaux » ; chaque consultation est journalisée.';
+      'Le tarif est la valeur par défaut ; un membre peut avoir ses propres conditions — abonnement, dépassement, remise sur les suppléments, prix unitaires par service et forfait, pourcentage d\'occupation — proposées par qui détient « Gérer les accords commerciaux » et validées selon les règles. Vues par le membre, les propriétaires et les titulaires de « Consulter les accords commerciaux » ; chaque consultation est journalisée. Fonction désactivée, les prix convenus sont conservés mais pas appliqués ; les membres paient le prix du catalogue.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Négociations tarifaires';
@@ -22138,6 +22143,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invoiceMissingSellerRegion =>
       'La région de l\'adresse de l\'entreprise : la province en Italie, le județ en Roumanie, l\'État ou la province d\'un vendeur aux États-Unis ou au Canada — à saisir dans l\'identité légale, sous « Adresse de facturation électronique »';
+
+  @override
+  String get invoiceMissingSellerSiteChanged =>
+      'Le site ou l’entreprise a changé pendant la préparation de cette facture : réessayez.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'Le site du membre se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : c’est une maison, pas un site. Ajoutez une maison à l’étranger pour lui, ou rattachez le membre à un site du pays de l’entreprise.';
 
   @override
   String get invoiceMissingSellerTaxNumber =>
@@ -36170,6 +36183,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get readinessReasonRecentExport => 'Un export récent est enregistré';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Un site se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : ses membres ne sont pas facturés tant que vous n’ajoutez pas une maison à l’étranger pour lui, ne lui donnez pas le pays de l’entreprise ou ne les rattachez pas à un autre site.';
 
   @override
   String get readinessReasonStaleExport =>

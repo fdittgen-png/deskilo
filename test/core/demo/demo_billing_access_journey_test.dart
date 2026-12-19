@@ -57,14 +57,16 @@ void main() {
     );
     await access.accept(invitation.code);
     final groups = _head(demoFinanceOverview(fixture));
+    // #4950 -- each card names its debtor, and the cards follow those names.
     expect(groups.map((g) => g.subjectId), [
-      'demo-customer-nordlicht',
       'demo-customer-weiss',
+      'demo-customer-nordlicht',
     ]);
+    expect(groups.map((g) => g.billedAs), ['Hanna Weiss', 'Nordlicht GmbH']);
     expect(groups.map((g) => g.workspaceId).toSet(), {demoFirstSpaceId});
     expect(groups.map((g) => g.openByCurrency.keys.single).toSet(), {'EUR'});
-    expect(groups.first.openByCurrency, {'EUR': 180000});
-    expect(groups.last.openByCurrency, {
+    expect(groups.last.openByCurrency, {'EUR': 180000});
+    expect(groups.first.openByCurrency, {
       'EUR': 24000,
     }, reason: 'its paid invoice is not open');
   });

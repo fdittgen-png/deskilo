@@ -389,6 +389,7 @@ void main() {
           String subject,
           int total, {
           bool billed = true,
+          String? billedAs,
         }) => FinanceInvoice(
           id: id,
           workspaceId: 'ws-1',
@@ -404,11 +405,12 @@ void main() {
           timezone: 'Europe/Paris',
           financialSubjectId: subject,
           billingOnly: billed,
+          billedAs: billedAs,
         );
         final overview = FinanceOverview(
           invoices: [row('m', 'me', 5000, billed: false)],
           billed: [
-            row('a', 'subject-acme-111111', 12000),
+            row('a', 'subject-acme-111111', 12000, billedAs: 'Acme SARL'),
             row('p', 'subject-self-222222', 3000),
           ],
         );
@@ -432,6 +434,11 @@ void main() {
           find.byKey(const ValueKey('billed-open-ws-1-subject-self-222222')),
           findsOneWidget,
         );
+        // #4950 -- each card names its debtor; one the business names nobody for is numbered, never a part of an id.
+        expect(find.text(_en.billingAccessGroupNamed('Acme SARL', 'Atelier du Marché')), findsOneWidget);
+        expect(find.text(_en.billingAccessGroupTitle('Atelier du Marché', '1')), findsOneWidget);
+        expect(find.textContaining('111111'), findsNothing);
+        expect(find.textContaining('222222'), findsNothing);
         // What I owe as a member is the member document alone.
         expect(
           find.byKey(const ValueKey('finances-to-pay-EUR')),

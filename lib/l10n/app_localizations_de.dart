@@ -6099,6 +6099,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Antwort ist nicht angekommen. Es ist nichts als geändert bekannt; versuchen Sie es erneut.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor bei $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Noch offen: $amounts';
   }
@@ -16629,7 +16634,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert.';
+      'Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert. Ist die Funktion ausgeschaltet, bleiben vereinbarte Preise gespeichert, werden aber nicht angewandt; Mitglieder zahlen den Katalogpreis.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Preisverhandlungen';
@@ -22105,6 +22110,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceMissingSellerRegion =>
       'Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen';
+
+  @override
+  String get invoiceMissingSellerSiteChanged =>
+      'Der Standort oder das Unternehmen wurde geändert, während diese Rechnung vorbereitet wurde: Versuchen Sie es erneut.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'Der Standort des Mitglieds liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Er ist ein Haus, kein Standort. Fügen Sie dafür ein Haus im Ausland hinzu oder ordnen Sie das Mitglied einem Standort im Land des Unternehmens zu.';
 
   @override
   String get invoiceMissingSellerTaxNumber =>
@@ -36122,6 +36135,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get readinessReasonRecentExport => 'Ein aktueller Export ist erfasst';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Ein Standort liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Seine Mitglieder werden erst abgerechnet, wenn Sie dafür ein Haus im Ausland hinzufügen, ihm das Land des Unternehmens geben oder sie einem anderen Standort zuordnen.';
 
   @override
   String get readinessReasonStaleExport =>

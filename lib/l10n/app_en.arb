@@ -7983,6 +7983,18 @@
   "@billingAccessFailed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessGroupNamed": "{debtor} at {business}",
+  "@billingAccessGroupNamed": {
+    "description": "the title of a card of invoices billed to the customer through a billing access: the debtor as the business names it, and the business (#4950)",
+    "placeholders": {
+      "debtor": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "billingAccessGroupOpen": "Still open: {amounts}",
   "@billingAccessGroupOpen": {
     "description": "the billing access of a customer to their own invoices (#4164)",
@@ -7998,7 +8010,7 @@
   },
   "billingAccessGroupTitle": "{business} · account {ref}",
   "@billingAccessGroupTitle": {
-    "description": "the billing access of a customer to their own invoices (#4164)",
+    "description": "the title of a card of invoices billed to the customer when the business names no debtor: the business and the card's number among that business's cards (#4164, #4950)",
     "placeholders": {
       "business": {
         "type": "String"
@@ -21798,7 +21810,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged.",
+  "featurePriceNegotiationsDesc": "The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged. Turned off, agreed prices are kept but not applied; members pay the catalogue price.",
   "@featurePriceNegotiationsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -28775,6 +28787,14 @@
   "invoiceMissingSellerRegion": "The region of the business's address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
+  },
+  "invoiceMissingSellerSiteChanged": "The site or the business changed while this invoice was being prepared: try again.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "invoiceMissingSellerTaxNumber": "The business's VAT number or tax number (the registration field holds the Steuernummer or the NIF)",
   "@invoiceMissingSellerTaxNumber": {
@@ -47178,6 +47198,10 @@
   "readinessReasonRecentExport": "A recent export is on record",
   "@readinessReasonRecentExport": {
     "description": "#1636 workspace_readiness recovery evidence"
+  },
+  "readinessReasonSiteNeedsHouse": "A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "readinessReasonStaleExport": "The last recorded export is older than the recent-export window",
   "@readinessReasonStaleExport": {
