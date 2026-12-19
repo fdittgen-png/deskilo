@@ -205,4 +205,38 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     'p_reason': reason,
     'p_request_id': requestId,
   });
+
+  @override
+  Future<BankLineStatus?> takeAsPayment(
+    String lineId, {
+    required String memberId,
+    required String requestId,
+  }) => _status('take_bank_line_payment_v1', {
+    'p_line_id': lineId,
+    'p_member_id': memberId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> payBill(
+    String lineId, {
+    required BillCandidate bill,
+    required String requestId,
+  }) => _status('pay_bill_from_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_obligation_id': bill.obligationId,
+    'p_revision': bill.revision,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> reverseBillPayment(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  }) => _status('reverse_bank_line_bill_payment_v1', {
+    'p_line_id': lineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+  });
 }

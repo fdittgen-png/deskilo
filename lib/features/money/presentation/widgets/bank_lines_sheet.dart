@@ -12,9 +12,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/problem_report.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -27,12 +28,12 @@ import '../../../../core/ui/loading_view.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
+import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
 import '../../providers/money_providers.dart';
 import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
-import 'bank_line_dialogs.dart';
-import 'bank_match_task.dart';
+import 'bank_line_decisions.dart';
 import 'bank_reconciliation_button.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
@@ -159,55 +160,15 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankWorkItem item, {
     String? proposed,
   }) async {
-    final line = item.line;
-    final commands = ref.read(bankImportCommandsProvider);
-    Future<void> Function()? action;
-    switch (line.status) {
-      case BankLineStatus.review:
-        final duplicate = await showBankReviewDialog(context);
-        if (duplicate == null) return;
-        action = () => commands.review(line, duplicate: duplicate);
-      case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
-        final choice = await showBankMatchTask(
-          context,
-          line: line,
-          suggestions: item.suggestions,
-          others: _others(list, item),
-          proposed: proposed,
-        );
-        if (choice == null) return;
-        action = () => commands.confirm(
-          line,
-          invoiceId: choice.invoice.id,
-          dueCents: choice.invoice.dueCents,
-          overResolution: choice.overResolution,
-          note: choice.note,
-        );
-      case BankLineStatus.open:
-        final paymentId = await showBankOutDialog(context, line);
-        if (paymentId == null) return;
-        action = () =>
-            commands.reconcileOut(line, outgoingPaymentId: paymentId);
-      case BankLineStatus.reconciled:
-        final reason = await showBankUndoDialog(context);
-        if (reason == null) return;
-        // One request id per decision: a retry of this send never undoes
-        // a later reconciliation of the same movement.
-        final requestId = newRequestId();
-        action = () =>
-            commands.unreconcileOut(line, reason: reason, requestId: requestId);
-      case BankLineStatus.matched when line.isMoneyIn:
-        final reason = await showBankUndoDialog(context, ofMatch: true);
-        if (reason == null) return;
-        final requestId = newRequestId();
-        action = () =>
-            commands.unmatchIn(line, reason: reason, requestId: requestId);
-      case BankLineStatus.duplicate ||
-          BankLineStatus.recorded ||
-          BankLineStatus.pending ||
-          BankLineStatus.matched:
-        return;
-    }
+    final action = await askBankLineDecision(
+      context,
+      commands: ref.read(bankImportCommandsProvider),
+      item: item,
+      others: _others(list, item),
+      proposed: proposed,
+      names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
+    );
+    if (action == null) return;
     if (!mounted) return;
     final ok = await _guarded('bank line decision failed', action);
     if (!ok || !mounted) return;
@@ -237,6 +198,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
+                HelpDot(l10n.bankPageMapTitle, anchor: MoneyHelpAnchor.moneyBankLines),
                 if (onClose == null)
                   const SheetCloseButton(key: ValueKey('sheet-close'))
                 else
@@ -309,11 +271,14 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   Widget _lines(BankWorkList list) => ListView.builder(
     itemCount: list.items.length,
     itemBuilder: (_, i) {
+      // #5136 L3 -- the name of the customer a payment is, when the line names none.
+      final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
       final item = list.items[i];
       final open = !_busy && _actionable(item.line);
       return _LineTile(
         key: ValueKey('bank-line-${item.line.id}'),
         item: item,
+        names: names,
         selected: widget.panes && item.line.id == _chosenIn(list),
         onTap: !open
             ? null
@@ -377,10 +342,12 @@ class _LineTile extends StatelessWidget {
     required this.item,
     required this.onTap,
     this.selected = false,
+    this.names = const {},
     super.key,
   });
 
   final BankWorkItem item;
+  final Map<String, String> names;
 
   /// Chosen on the left at the desk.
   final bool selected;
@@ -403,7 +370,7 @@ class _LineTile extends StatelessWidget {
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
     final status = best == null || !line.status.isOpen
-        ? bankLineStatusLabel(l10n, line)
+        ? bankLineStatusLabel(l10n, line, names: names)
         : l10n.bankLineSuggested(
             best.invoice.number,
             bankMatchBasisLabel(l10n, best.basis),
