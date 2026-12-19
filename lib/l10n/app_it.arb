@@ -5222,6 +5222,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Stati Uniti",
+  "countryUnknownRecovery": "Il paese di questo spazio ({code}) non è nell'elenco dell'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.",
+  "countryUnsupportedRecovery": "Il paese di questo spazio ({code}) richiede una versione più recente dell'app. I dati che ne dipendono non sono proposti: aggiorni l'app.",
   "courtesyHint": "Stampata prima del nome sui documenti. «Nessuna» stampa solo il nome.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -32001,6 +32003,7 @@
   },
   "workspaceNameLabel": "Nome dello spazio",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "La carta dell'impaginazione di ciascun documento",
   "workspacePaperFollows": "{paper} (abituale: {country})",
   "workspacePaperHelper": "Una fattura mantiene la carta con cui è stata emessa.",
   "workspacePaperLabel": "Carta dei documenti",

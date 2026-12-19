@@ -2,7 +2,6 @@
 # Both lists only fall; see test/lint/country_literals_test.dart.
 [checklist]
 [allowed]
-lib/core/country/country_catalog.dart :: 2 :: the catalogue of the countries the app knows (name, currency, default locale): data the registry serves, not a rule
 lib/core/demo/data/book_profile_repository.dart :: 1 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/data/company_lookup_repository.dart :: 2 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/data/workspace_repository.dart :: 1 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
