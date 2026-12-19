@@ -63,6 +63,8 @@ import 'package:deskilo/features/directory/providers/discovery_view_providers.da
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
 import 'package:deskilo/features/directory/providers/saved_places_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
+import 'package:deskilo/features/members/data/in_memory_client_records.dart';
+import 'package:deskilo/features/members/providers/client_record_providers.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
@@ -298,6 +300,8 @@ List<Override> demoOverrides(DemoFixture fixture) {
       ...demoCityCommerceOverrides(fixture), // #2358, #2567, #2573
       taxReferenceRepositoryProvider.overrideWithValue(FakeTaxReferenceRepository()), settingsRepositoryProvider.overrideWith((ref) => FakeSettingsRepository.fromLoader(ref.watch(settingsBundleLoaderProvider), seed: [...demoSettingSeed, ...demoTillDeclarationSeed])), // #2477 #2484 in memory; #5230 the till's declaration
       profileRepositoryProvider.overrideWithValue(fixture.profiles), memberProfileRepositoryProvider.overrideWithValue(fixture.profiles), privacyRecordRepositoryProvider.overrideWith((ref) => InMemoryPrivacyRecords.starter()), // #2564 #4534
+      // #4182 -- the client records in memory; the feature stays off (demoFeaturesLeftOff).
+      clientRecordRepositoryProvider.overrideWith((ref) => InMemoryClientRecords(now: ref.read(clockProvider).now)),
       connectedInstallationsProvider.overrideWith((ref)=>FakeConnectedInstallations()), connectedSourcesProvider.overrideWith((ref) async=>[]), ...demoNoBackendOverrides(), // #3235
       _demoPersonalContext, demoWorkspaceContext(_kDemoInstallationId), savedPlacesStoreProvider.overrideWithValue(fixture.prefs.savedPlaces), discoveryViewStoreProvider.overrideWithValue(fixture.prefs.discoveryView), directoryLocationMemoryProvider.overrideWithValue(fixture.prefs.directoryLocations), // #3684 #2555 — the persona at the fictional installation; saved pages in the session
       // #1834 — Demo never opens another server's sign-in.

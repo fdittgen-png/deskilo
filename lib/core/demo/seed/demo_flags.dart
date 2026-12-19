@@ -35,7 +35,7 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
       '#4364: the server side is delivered first; its Demo scenario arrives with the screens, '
       'which turn the feature on and add it',
   WorkspaceFeature.clientRecords:
-      '#4182: the customer tab reads the live records only; its Demo scenario arrives after the appointments items, '
+      '#4182: the Demo keeps client records in memory; its scenario arrives after the appointments items, '
       'which turns the feature on and adds it',
   WorkspaceFeature.mtdSubmission:
       'UK only: off in the head, on in the London house (ws-3), where its '

@@ -22,8 +22,6 @@ const _demoKeepsTheDefault = {
   'boardInstallerFromApp': "a board is written over this computer's cable; a Demo session installs no board",
   'boardInstallTargetFromApp': 'a Demo session installs no board, so no board is told where its business is',
   'platformSettingsFromWorkspace': "the personal home's platform settings come from the server; the Demo has no personal home",
-  'clientRecordsFromApp':
-      'the client records are left off in the Demo (demoFeaturesLeftOff) until their scenario arrives; no screen reads the port there',
 };
 
 final _seamName = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\b');
