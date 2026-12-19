@@ -230,7 +230,7 @@ revoke execute on function public.reopen_bank_line_v1(uuid, text, uuid) from pub
 grant execute on function public.reopen_bank_line_v1(uuid, text, uuid) to authenticated;
 
 -- ── the lines: the other side of a pair, and the lines that could be ────────
--- restates 1207: 72 of 243 lines change (the patches of 1208 and 1210 carried, and the paired line and its candidates)
+-- restates 1207: 26 of 243 lines change (the patches of 1208 and 1210 carried, and the paired line and its candidates)
 CREATE OR REPLACE FUNCTION public.bank_statement_lines_v1(p_statement_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
