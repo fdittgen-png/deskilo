@@ -131,7 +131,7 @@ class ReportKind {
   /// #3852 — the paper this kind is printed on for a business whose
   /// documents are printed on [business]: that paper when the kind declares
   /// it, else null, its design's own.
-  Paper? printedOn(Paper business) => papers.contains(business) ? business : null;
+  Paper? printedOn(Paper? business) => business != null && papers.contains(business) ? business : null;
 
   bool get isReminder => slot is ReportReminderSlot;
 

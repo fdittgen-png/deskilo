@@ -6,7 +6,6 @@
   "membersRoleGiven": "Rol asignado",
   "membersRoleHeld": "Ya tiene este rol",
   "membersGiveRoleChoose": "¿Qué rol? Cada miembro se comprueba por separado; quien no pueda recibirlo aparece con el motivo.",
-  "membersPartyAll": "Todos",
   "membersPartyPeople": "Personas",
   "membersPartyDevices": "Dispositivos",
   "membersPartyCompanies": "Empresas",

@@ -92,7 +92,7 @@ const _ceilings = <String, int>{
   'lib/features/stock': 4,
   'lib/features/task_recorder': 4,
   'lib/features/visits': 1,
-  'lib/features/workspace': 45, // #5153 the search page without a caller left, with its four
+  'lib/features/workspace': 43, // #5271 the members' list in the kit's table; #5153 the search page without a caller left, with its four
 };
 
 int _count(String area) {

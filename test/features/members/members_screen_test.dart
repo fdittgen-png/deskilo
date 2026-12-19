@@ -366,7 +366,8 @@ void main() {
 
   testWidgets("the owner caps another member's simultaneous reservations "
       '(0044): preset persists, chip shows on the row', (tester) async {
-    final workspace = await pumpMembers(tester);
+    final workspace = // #5271 -- the allowances are words of the phone's card
+    await pumpMembers(tester, size: const Size(390, 2200));
 
     await openSheet(tester, 'Ana');
     await tester.tap(find.text('Reservation limit'));
@@ -388,7 +389,8 @@ void main() {
 
   testWidgets("#628 — the owner raises another member's SIMULTANEOUS "
       'allowance: the value persists and the row shows it', (tester) async {
-    final workspace = await pumpMembers(tester);
+    final workspace = // #5271 -- the allowances are words of the phone's card
+    await pumpMembers(tester, size: const Size(390, 2200));
 
     // Nothing set: the effective allowance is 1, so no chip.
     expect(workspace.otherMembers.single.maxSimultaneousReservations, isNull);

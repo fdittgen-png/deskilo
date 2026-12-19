@@ -123,10 +123,12 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
       return;
     }
-    final country = CountryCatalog.byCode(code);
     _country.value = code;
-    _currency.text = country.currencyCode;
-    _timezone.text = country.defaultTimezone;
+    // #5115 -- only a listed country re-defaults them; nothing is read from another
+    if (CountryCatalog.lookup(code) case final country?) {
+      _currency.text = country.currencyCode;
+      _timezone.text = country.defaultTimezone;
+    }
   }
 
   /// Before money is recorded, a new country or currency first names what

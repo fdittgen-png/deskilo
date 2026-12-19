@@ -5213,6 +5213,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Estados Unidos",
+  "countryUnknownRecovery": "El país de este espacio ({code}) no figura en la lista de la aplicación. No se ofrecen los datos que dependen de él: elija el país en los ajustes del espacio.",
+  "countryUnsupportedRecovery": "El país de este espacio ({code}) requiere una versión más reciente de la aplicación. No se ofrecen los datos que dependen de él: actualice la aplicación.",
   "courtesyHint": "Se imprime delante de su nombre en los documentos. «Ninguno» imprime solo el nombre.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -5692,9 +5694,21 @@
   "demoExampleStudio": "Planificar las clases de la semana",
   "demoExampleStudioWho": "Como propietario de un estudio",
   "demoExamplesTitle": "O empiece con un ejemplo",
+  "demoNameApplesCrate": "Manzanas, caja",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Trastienda",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Mostrador de panadería",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Azul",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Sala de juntas",
   "@demoNameBoardroom": {
@@ -5704,9 +5718,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Tienda sucursal",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Depósito central",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Café en grano",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Reserva del depósito",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Altura de los ojos",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Primera planta",
   "@demoNameFirstFloor": {
@@ -5715,6 +5745,10 @@
   "demoNameFrontCounter": "Mostrador",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Cesta de regalo",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Planta baja",
   "@demoNameGroundFloor": {
@@ -5727,6 +5761,10 @@
   "demoNameMainRoom": "Sala principal",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Almacén principal",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Puesto de mercado",
   "@demoNameMarketStall": {
@@ -5743,6 +5781,22 @@
   "demoNameParking": "Aparcamiento",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rojo",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Zona de venta",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Estante A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Talla",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Jarabe",
   "@demoNameSyrup": {
@@ -16044,7 +16098,6 @@
   "membersOutcomeScheduled": "Surte efecto el {date}",
   "membersOutcomeUnchanged": "Ya es así: nada que cambiar",
   "membersOutcomeWrongStatus": "No está en pausa: no reactivado",
-  "membersPartyAll": "Todos",
   "membersPartyCompanies": "Empresas",
   "membersPartyDevices": "Dispositivos",
   "membersPartyPeople": "Personas",
@@ -31992,6 +32045,7 @@
   },
   "workspaceNameLabel": "Nombre del espacio",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "El papel del diseño de cada documento",
   "workspacePaperFollows": "{paper} (habitual: {country})",
   "workspacePaperHelper": "Una factura conserva el papel con el que se emitió.",
   "workspacePaperLabel": "Papel de los documentos",

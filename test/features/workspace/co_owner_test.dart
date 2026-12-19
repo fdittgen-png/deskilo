@@ -65,7 +65,8 @@ void main() {
     final ana = workspace.otherMembers.single;
     expect(ana.coOwner, CoOwnerStatus.active);
     expect(ana.isAdmin, isTrue);
-    expect(find.text('Co-owner'), findsOneWidget);
+    // the list's roles cell joins the role words ("Co-owner, Admin")
+    expect(find.textContaining('Co-owner'), findsOneWidget);
   });
 
   testWidgets(

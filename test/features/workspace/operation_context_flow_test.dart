@@ -703,6 +703,37 @@ void main() {
       await finish(tester);
     });
 
+    // #5115 -- a switch that fails: W-B gets no context at all, so nothing decides for it on W-A's rows; once it
+    // recovers its own rows are installed.
+    testWidgets('a failed switch captures nothing of W-A for W-B, and recovery installs W-B\'s rows',
+        timeout: _limit, (tester) async {
+      final subs = [
+        rig.container.listen(workspaceContextProvider, (_, _) {}),
+        rig.container.listen(readyWorkspaceContextProvider, (_, _) {}),
+        rig.container.listen(activeTaxReferenceProvider, (_, _) {}),
+      ];
+      addTearDown(() => [for (final s in subs) s.close()]);
+      await settle(tester, rig.container.read(workspaceContextProvider.future));
+      await tester.pump();
+      expect(ActiveTaxReference.current.issuesFor('FR'), isTrue);
+
+      rig.b.taxDown = true;
+      rig.select(_ws('ws-1', 'America/New_York'), rig.b);
+      final refused = await outcome(tester, rig.container.read(workspaceContextProvider.future));
+      expect(refused.error, isA<TaxReferenceUnavailable>());
+      await tester.pump();
+      expect(rig.container.read(readyWorkspaceContextProvider), isNull,
+          reason: 'no reader takes a decision for W-B from W-A\'s context');
+
+      rig.b.taxDown = false;
+      rig.container.invalidate(workspaceContextProvider);
+      final contextB = await settle(tester, rig.container.read(workspaceContextProvider.future));
+      expect(contextB!.taxReference.set.rows.single.source, 'inst-b');
+      await tester.pump();
+      expect(ActiveTaxReference.current.issuesFor('FR'), isFalse, reason: 'W-B\'s own rows, not W-A\'s');
+      await finish(tester);
+    });
+
     testWidgets('an edit re-captures the same target\'s calendar under the same epochs', timeout: _limit, (tester) async {
       final sub = rig.container.listen(workspaceContextProvider, (_, _) {});
       addTearDown(sub.close);

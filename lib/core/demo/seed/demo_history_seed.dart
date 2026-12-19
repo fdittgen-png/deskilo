@@ -184,6 +184,10 @@ String _period(DateTime d) => yearMonth(d.year, d.month);
 String demoInvoiceNumber(DateTime issued, int memberIndex) =>
     'F-${yearMonth(issued.year, issued.month)}${twoDigits(memberIndex)}';
 
+/// #4861 -- a member's monthly membership as the server bills it: the `subscription` line at its full rate (100 %), which
+/// every document words in its own language with the month of the invoice's period.
+InvoiceLine demoMembershipLine(int cents) => InvoiceLine(kind: 'subscription', label: '100', amountCents: cents);
+
 /// A monthly bill per member for every month of the history before last
 /// month (which the story issues), one still awaiting its second instalment.
 void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
@@ -207,7 +211,7 @@ void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
           issuedAt: issued,
           period: period,
           title: period,
-          lines: [InvoiceLine(label: period, amountCents: cents)],
+          lines: [demoMembershipLine(cents)],
           totalCents: cents,
           currency: 'EUR',
           memberName: regular.name,

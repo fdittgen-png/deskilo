@@ -9922,6 +9922,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get countryNameUS => 'Vereinigte Staaten';
 
   @override
+  String countryUnknownRecovery(String code) {
+    return 'Das Land dieses Workspace ($code) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'Das Land dieses Workspace ($code) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.';
+  }
+
+  @override
   String get courtesyHint =>
       'Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.';
 
@@ -10606,7 +10616,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoExamplesTitle => 'Oder mit einem Beispiel beginnen';
 
   @override
+  String get demoNameApplesCrate => 'Äpfel, Kiste';
+
+  @override
+  String get demoNameBackRoom => 'Lagerraum';
+
+  @override
   String get demoNameBakeryCounter => 'Bäckertheke';
+
+  @override
+  String get demoNameBlue => 'Blau';
 
   @override
   String get demoNameBoardroom => 'Konferenzraum';
@@ -10615,13 +10634,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameBottleDeposit => 'Flaschenpfand';
 
   @override
+  String get demoNameBranchShop => 'Filiale';
+
+  @override
+  String get demoNameCentralDepot => 'Zentrallager';
+
+  @override
   String get demoNameCoffeeBeans => 'Kaffeebohnen';
+
+  @override
+  String get demoNameDepotReserve => 'Depotreserve';
+
+  @override
+  String get demoNameEyeLevel => 'Augenhöhe';
 
   @override
   String get demoNameFirstFloor => 'Erster Stock';
 
   @override
   String get demoNameFrontCounter => 'Ladentheke';
+
+  @override
+  String get demoNameGiftBasket => 'Geschenkkorb';
 
   @override
   String get demoNameGroundFloor => 'Erdgeschoss';
@@ -10631,6 +10665,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Hauptraum';
+
+  @override
+  String get demoNameMainStore => 'Hauptlager';
 
   @override
   String get demoNameMarketStall => 'Marktstand';
@@ -10643,6 +10680,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNameRed => 'Rot';
+
+  @override
+  String get demoNameSalesFloor => 'Verkaufsfläche';
+
+  @override
+  String get demoNameShelfA => 'Regal A';
+
+  @override
+  String get demoNameSize => 'Größe';
 
   @override
   String get demoNameSyrup => 'Sirup';
@@ -28601,9 +28650,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Nicht pausiert: nicht reaktiviert';
-
-  @override
-  String get membersPartyAll => 'Alle';
 
   @override
   String get membersPartyCompanies => 'Unternehmen';
@@ -56806,6 +56852,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign => 'Das Papier des Layouts jedes Dokuments';
 
   @override
   String workspacePaperFollows(String paper, String country) {

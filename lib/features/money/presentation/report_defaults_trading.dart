@@ -14,14 +14,18 @@ import '../domain/report_kind.dart';
 import 'report_defaults_stock_expiry.dart';
 import 'report_defaults_till.dart';
 
+// #4861 -- the addresses read at the size of the lines under them, the total row is bold by its own markup (`= `), and
+// the footer names who issued the document only where that is not the business itself.
+const _signedFooter = '> {{ workspace }}{% if issued_by != "" and issued_by != workspace %} · {{ issued_by }}{% endif %}';
+
 @visibleForTesting
 ReportBands purchaseOrderBands(AppLocalizations l10n) {
   final title = l10n.reportDocPurchaseOrder;
   final issuedLine = l10n.invoicePdfIssuedOnDate('{{ issued }}');
   return ReportBands(
     header:
-        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
-        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        '# {{ workspace }}\n{{ workspace_address }}\n---\n'
+        '{{ client_name }}\n{{ client_address }}\n---\n'
         '# $title {{ number }}\n> $issuedLine'
         '{% if expected_on != "" %} · '
         "${l10n.reportExpectedDeliveryDate('{{ expected_on }}')}{% endif %}",
@@ -31,9 +35,9 @@ ReportBands purchaseOrderBands(AppLocalizations l10n) {
         '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}${l10n.vatPdfVat} | {{ vat_total }}\n{% endif %}'
-        '**${l10n.reportColTotal}** | **{{ total }}**\n'
+        '= ${l10n.reportColTotal} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}',
-    footer: '> {{ workspace }} · {{ issued_by }}',
+    footer: _signedFooter,
   );
 }
 
@@ -44,8 +48,8 @@ ReportBands _quoteBands(AppLocalizations l10n) {
   final issuedLine = l10n.invoicePdfIssuedOnDate('{{ issued }}');
   return ReportBands(
     header:
-        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
-        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        '# {{ workspace }}\n{{ workspace_address }}\n---\n'
+        '{{ client_name }}\n{{ client_address }}\n---\n'
         '# $title {{ number }}\n> $issuedLine · '
         "${l10n.quoteValidUntil('{{ valid_until }}')}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
@@ -56,14 +60,14 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
         '{{ v.amount }}\n{% endfor %}{% endif %}'
-        '**${l10n.reportColTotal}** | **{{ total }}**\n'
+        '= ${l10n.reportColTotal} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}'
         // #4715 -- the payment clauses of the terms the quote names, else the customer's
         '{% if payment_terms != "" %}\n> {{ payment_terms }}\n{% endif %}'
         '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
         '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
         '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
-    footer: '> {{ workspace }} · {{ issued_by }}',
+    footer: _signedFooter,
   );
 }
 
@@ -73,8 +77,8 @@ ReportBands _orderBands(AppLocalizations l10n) {
   final title = l10n.reportDocOrder;
   return ReportBands(
     header:
-        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
-        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        '# {{ workspace }}\n{{ workspace_address }}\n---\n'
+        '{{ client_name }}\n{{ client_address }}\n---\n'
         "# $title {{ number }}\n> ${l10n.orderOrderedOnLine('{{ ordered }}')}"
         "{% if wanted != \"\" %} · ${l10n.orderWantedBy('{{ wanted }}')}{% endif %}"
         "{% if purchase_order != \"\" %}\n> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}{% endif %}"
@@ -87,13 +91,13 @@ ReportBands _orderBands(AppLocalizations l10n) {
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
         '{{ v.amount }}\n{% endfor %}{% endif %}'
-        '**${l10n.reportColTotal}** | **{{ total }}**\n'
+        '= ${l10n.reportColTotal} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}'
         '{% if payment_terms != "" %}\n> {{ payment_terms }}\n{% endif %}'
         '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
         '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
         '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
-    footer: '> {{ workspace }} · {{ issued_by }}',
+    footer: _signedFooter,
   );
 }
 
@@ -103,14 +107,14 @@ ReportBands _deliveryNoteBands(AppLocalizations l10n) {
   final title = l10n.reportDocDeliveryNote;
   return ReportBands(
     header:
-        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
-        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        '# {{ workspace }}\n{{ workspace_address }}\n---\n'
+        '{{ client_name }}\n{{ client_address }}\n---\n'
         "# $title\n> ${l10n.deliveryNoteDeliveredOn('{{ delivered }}')} · ${l10n.deliveryNoteFor('{{ source }}')}",
     continuation: '{{ workspace }} — $title {{ source }}\n---',
     body:
         '{% for line in lines %}{{ line.label }} | {{ line.qty }} · '
         "${l10n.deliveryNoteLeft('{{ line.left }}')}\n{% endfor %}",
-    footer: '> {{ workspace }} · {{ issued_by }}',
+    footer: _signedFooter,
   );
 }
 

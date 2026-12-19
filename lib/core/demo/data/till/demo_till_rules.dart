@@ -170,7 +170,7 @@ int demoTillTimes(int unit, String quantity) =>
 String demoTillNumber(int n) => 'R-${n.toString().padLeft(5, '0')}';
 
 /// #4372 -- the Demo's gift basket and the tags of its pieces, as the stock binds them (`DemoStockTags`).
-const demoTillBasketName = 'Gift basket';
+String get demoTillBasketName => DemoNames.of(DemoName.giftBasket); // #4819
 const demoTillGiftBasketTags = [
   'E2801160600002054AF3E000',
   'E2801160600002054AF3E001',

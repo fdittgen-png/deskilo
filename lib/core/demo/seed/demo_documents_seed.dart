@@ -19,12 +19,21 @@ const _thanks = 'Merci de votre confiance, Atelier du Marché.';
 /// Saves the invoice template of the reference business.
 void seedDemoInvoiceTemplate(DemoMoney money) {
   money.pdfTemplate = InvoicePdfTemplate(
-    header: '# {{ workspace }}\n{{ workspace_address }}',
+    // #4861 -- the seller's identification, the dates, each line with its VAT, the totals by rate: what an invoice states
+    header:
+        '# {{ workspace }}\n{{ workspace_address }}\n'
+        '{% if seller_registration != "" %}> {{ seller_registration }}\n{% endif %}'
+        '{% if seller_vat_id != "" %}> TVA {{ seller_vat_id }}{% endif %}',
     body:
-        '**{{ number }}** — {{ member }}\n'
-        '{% for line in lines %}{{ line.label }} : {{ line.amount }}\n'
-        '{% endfor %}Total : {{ total }}',
-    footer: '{{ text.thanks }}',
+        '## Facture {{ number }}\n'
+        '> Émise le {{ issued }}{% if due_date != "" %} · à payer avant le {{ due_date }}{% endif %}\n'
+        '{{ member }}\n---\n'
+        '{% for line in lines %}{{ line.label }}{% if line.vat_rate != "" %} · TVA {{ line.vat_rate }}{% endif %}'
+        ' | {{ line.amount }}\n{% endfor %}---\n'
+        'Total HT | {{ net_total }}\n'
+        '{% if has_vat %}{% for v in vat %}TVA {{ v.rate }} | {{ v.amount }}\n{% endfor %}{% endif %}'
+        '= Total TTC | {{ total }}',
+    footer: '{% if payment_terms != "" %}> {{ payment_terms }}\n{% endif %}{{ text.thanks }}',
     addressWindow: AddressWindow.right,
     layouts: {'usage': defaultLetterLayoutXml('usage', const LetterStrings())},
     texts: const {'thanks': _thanks},

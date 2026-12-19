@@ -87,6 +87,7 @@ _printed() async {
       proforma: false,
       copy: false,
       workspace: workspace,
+      dueAt: invoice.dueOn, // as the print reads it (invoiceDueAt): the date frozen at issue
     ),
     template.texts,
   );
@@ -120,6 +121,15 @@ Future<bool> invoiceTemplateState() async {
     'in euros': invoice.currency == 'EUR' && all.contains('€'),
     'the footer is the owner\'s text': plain(p.report.footer)
         .contains(p.template.texts['thanks']!),
+    // #4861 -- what an invoice states, and no markup printed
+    'no markup is printed': !all.contains('**'),
+    'the line names what is sold, not the period code': p.report.body
+        .whereType<ReportTableRow>()
+        .any((r) => r.cells.first.startsWith('Abonnement') && r.cells.first != invoice.period),
+    'the issue and due dates are printed': all.contains('${p.data['issued']}') &&
+        '${p.data['due_date']}'.isNotEmpty &&
+        all.contains('${p.data['due_date']}'),
+    'the VAT is printed by rate': p.data['has_vat'] == true && plain(p.report.body).contains('TVA 20'),
   });
 }
 
@@ -163,7 +173,7 @@ Future<bool> reportTextAction() async {
 Future<bool> designerEditAction() async {
   final p = await _printed();
   final opened = await p.f.money.reportTemplates.fetchInvoicePdfTemplate('ws-1');
-  final edited = opened.body.replaceFirst('Total :', 'Total TTC :');
+  final edited = opened.body.replaceFirst('Total HT |', 'Montant HT |');
   final bands = ReportBands(
     header: opened.header,
     body: edited,
@@ -194,7 +204,7 @@ Future<bool> designerEditAction() async {
     'the edit changed a line': edited != opened.body,
     'the design is sound': error == null,
     'saved': saved.body == edited,
-    'the document shows it': plain(rendered.body).contains('Total TTC :'),
+    'the document shows it': plain(rendered.body).contains('Montant HT |'),
     'the letterhead is untouched': saved.header == opened.header,
   });
 }

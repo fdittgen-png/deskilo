@@ -15345,6 +15345,18 @@ abstract class AppLocalizations {
   /// **'United States'**
   String get countryNameUS;
 
+  /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.'**
+  String countryUnknownRecovery(String code);
+
+  /// #5115 the workspace's country is in the reference data with a banking scheme this app version has no form for
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.'**
+  String countryUnsupportedRecovery(String code);
+
   /// #912 courtesy title: courtesyHint
   ///
   /// In en, this message translates to:
@@ -16497,11 +16509,29 @@ abstract class AppLocalizations {
   /// **'Or start with an example'**
   String get demoExamplesTitle;
 
+  /// #4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Apples, crate'**
+  String get demoNameApplesCrate;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Back room'**
+  String get demoNameBackRoom;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Bakery counter'**
   String get demoNameBakeryCounter;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get demoNameBlue;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16515,11 +16545,35 @@ abstract class AppLocalizations {
   /// **'Bottle deposit'**
   String get demoNameBottleDeposit;
 
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Branch shop'**
+  String get demoNameBranchShop;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Central depot'**
+  String get demoNameCentralDepot;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Depot reserve'**
+  String get demoNameDepotReserve;
+
+  /// #4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Eye level'**
+  String get demoNameEyeLevel;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16532,6 +16586,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Front counter'**
   String get demoNameFrontCounter;
+
+  /// #4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Gift basket'**
+  String get demoNameGiftBasket;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16550,6 +16610,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Main room'**
   String get demoNameMainRoom;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Main store'**
+  String get demoNameMainStore;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16574,6 +16640,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get demoNameRed;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Sales floor'**
+  String get demoNameSalesFloor;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf A'**
+  String get demoNameShelfA;
+
+  /// #4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get demoNameSize;
 
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
@@ -44811,12 +44901,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not paused: not resumed'**
   String get membersOutcomeWrongStatus;
-
-  /// Members page: party filter that shows every member
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get membersPartyAll;
 
   /// Members page: party filter and table chip: companies run as a managed profile
   ///
@@ -89269,6 +89353,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A4'**
   String get workspacePaperA4;
+
+  /// #5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper
+  ///
+  /// In en, this message translates to:
+  /// **'The paper of each document\'s design'**
+  String get workspacePaperByDesign;
 
   /// #3852 settings: the choice that follows the country; paper is A4 or US Letter, country a country name
   ///
