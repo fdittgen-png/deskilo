@@ -910,6 +910,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
 
 **Good to know**
 
@@ -919,6 +920,32 @@ The people booked into a class, who came and who did not: check them in as they 
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
+- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.book-for-client -->
+### Book for a client
+
+**Audience:** Member · Administrator · Owner
+
+A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+
+**Steps**
+
+1. Open **Roster** and tap **Book for a client** in the bar.
+2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+3. Under **What**, pick the service; under **With whom**, the practitioner.
+4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
+- With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
+- The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
+- A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
+- The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
+- A new client is kept with a name only: no sign-in, no subscription, no membership.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
@@ -1033,6 +1060,30 @@ A new board, or one to start again, is installed from the computer it is plugged
 - A board on its USB link (the CrowPanel P4) is done once it says hello after the restart, says where it stands and shows its first screen on its use. Each of these has its own wait under **Waits** › **Finishing an install**, and the step it waits for is named. A board on Wi-Fi is done at its restart.
 - **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
 - **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
+
+<!-- anchor: user.workspace.settings.devices-update -->
+### Update a board
+
+**Audience:** Owner · Administrator with the permission
+
+A board's firmware is updated by the link it uses. A board on Wi-Fi takes a newer firmware by itself. A board on its USB link (the CrowPanel P4) does not look for one: it is updated from the app, over its cable. Either way the board keeps its settings, its identity and its unsettled sales, and a new firmware that does not start well is undone by the board itself.
+
+**Steps** (a board on its USB link)
+
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](app:/settings/devices) and says which firmware it runs.
+2. Tap **Update** beside its port.
+3. Tap **Choose the package files** and pick install.json and the images it names, of a newer version for the same board model.
+4. Tap **Update**. The app shows each step, as for an install, and the board is done once it says hello after its restart and shows its first screen.
+
+**Good to know**
+
+- **Update** writes only a newer version than the board runs. A package that is not newer, or a board whose version is not known yet, is refused before anything is written: connect the board first, or install it.
+- **Over Wi-Fi**, a board looks for an update a minute after it starts, then every six hours. It takes only an update signed by a key its firmware trusts, built for its own board model and chip, newer than the version it runs, and not below the lowest version allowed. A firmware that trusts no key never takes an update over Wi-Fi.
+- The board writes the new firmware beside the one it runs while it goes on selling, and checks it whole before it uses it. A download that stops is tried again, up to three times; a failed one changes nothing, and the board keeps running its firmware.
+- The board restarts into the new firmware only when nothing is in progress: no payment sent and not answered, no payment kept and not settled, and no basket or screen in use. Until then it waits. Nothing is deleted to make room for the update.
+- **Rollback.** After the restart the new firmware is on trial. Its records must open, and its screen and its touch or keys must work at once; the server must answer within six tries, 30 seconds apart. Until then no payment is taken and no record changes. When a check fails, or the board restarts before the firmware was accepted, the board goes back by itself to the firmware it came from. An update over Wi-Fi never brings an older version.
+- **Repair** writes the version the board runs again, over its cable, after it failed to start or to pass its checks: the way back for a board that no longer comes up. A board whose version is not known can be repaired too. A package of another version is refused.
+- **Update** and **Repair** keep the board's settings, its identity and its unsettled sales, and do not ask for the Wi-Fi networks. A package that would write over them is refused before anything is written. Before writing, the app keeps a backup of the board's memory on this device, as for an install, and an update that stopped offers **Resume** or **Start again** on the same port.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

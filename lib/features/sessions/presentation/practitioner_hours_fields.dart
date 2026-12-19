@@ -15,6 +15,7 @@ import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/help_row.dart';
 import '../../../core/ui/kit/field_pair.dart';
+import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_resources.dart';
@@ -340,57 +341,59 @@ class _SpanRow extends StatelessWidget {
       return picked == null ? null : picked.hour * 60 + picked.minute;
     }
 
-    return Card(
-      key: ValueKey(keyPrefix),
-      child: Padding(
+    // #4794 -- a span is the kit's card (a hairline border, no shadow), a gap below each; its problem under it as a
+    // field's is
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
+      child: KitCard(
+        key: ValueKey(keyPrefix),
         padding: AppSpacing.smAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(child: lead),
-                IconButton(
-                  key: ValueKey('$keyPrefix-remove'),
-                  tooltip: material.deleteButtonTooltip,
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: onRemove,
+        // the box's row draws its ink on this, inside the card
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: lead),
+                  IconButton(
+                    key: ValueKey('$keyPrefix-remove'),
+                    tooltip: material.deleteButtonTooltip,
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: onRemove,
+                  ),
+                ],
+              ),
+              ?below,
+              FieldPair(
+                labels: (l10n.sessionHoursFrom(clock(startMinute)), l10n.sessionHoursTo(clock(endMinute))),
+                first: TextButton(
+                  key: ValueKey('$keyPrefix-start'),
+                  onPressed: () async {
+                    final start = await pick(startMinute);
+                    if (start != null) onTimes(start, endMinute);
+                  },
+                  child: Text(l10n.sessionHoursFrom(clock(startMinute))),
                 ),
-              ],
-            ),
-            ?below,
-            FieldPair(
-              labels: (l10n.sessionHoursFrom(clock(startMinute)), l10n.sessionHoursTo(clock(endMinute))),
-              first: TextButton(
-                key: ValueKey('$keyPrefix-start'),
-                onPressed: () async {
-                  final start = await pick(startMinute);
-                  if (start != null) onTimes(start, endMinute);
-                },
-                child: Text(l10n.sessionHoursFrom(clock(startMinute))),
+                second: TextButton(
+                  key: ValueKey('$keyPrefix-end'),
+                  onPressed: () async {
+                    final end = await pick(endMinute);
+                    if (end != null) onTimes(startMinute, end);
+                  },
+                  child: Text(l10n.sessionHoursTo(clock(endMinute))),
+                ),
               ),
-              second: TextButton(
-                key: ValueKey('$keyPrefix-end'),
-                onPressed: () async {
-                  final end = await pick(endMinute);
-                  if (end != null) onTimes(startMinute, end);
-                },
-                child: Text(l10n.sessionHoursTo(clock(endMinute))),
+              AppCheckbox(
+                key: ValueKey('$keyPrefix-end-of-day'),
+                value: endMinute >= _endOfDay,
+                title: l10n.sessionHoursUntilEndOfDay,
+                onChanged: (on) => onTimes(startMinute, on ? _endOfDay : _lateEvening),
               ),
-            ),
-            AppCheckbox(
-              key: ValueKey('$keyPrefix-end-of-day'),
-              value: endMinute >= _endOfDay,
-              title: l10n.sessionHoursUntilEndOfDay,
-              onChanged: (on) => onTimes(startMinute, on ? _endOfDay : _lateEvening),
-            ),
-            if (error case final error?)
-              Text(
-                error,
-                key: ValueKey('$keyPrefix-problem'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-          ],
+              if (error case final error?) FieldProblem(key: ValueKey('$keyPrefix-problem'), text: error),
+            ],
+          ),
         ),
       ),
     );

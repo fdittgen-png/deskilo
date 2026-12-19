@@ -21,6 +21,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_bill_match.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_order_providers.dart';
+import 'purchase_labels.dart';
 
 /// The comparison of the saved supplier bill [bill]; nothing for another document, nor unless the person captures
 /// or decides purchases and the orders are on.
@@ -142,7 +143,7 @@ class PurchaseLineMatchView extends StatelessWidget {
       Wrap(
         spacing: AppSpacing.sm,
         children: [
-          link('purchase-match-order', l10n.purchaseMatchOrder(of.order.reference), order),
+          link('purchase-match-order', l10n.purchaseMatchOrder(purchaseOrderNumberText(l10n, of.order)), order),
           for (final r in of.receipts) link('purchase-match-delivery-${r.id}', l10n.purchaseMatchDelivery(day.format(r.receivedOn)), order),
           for (final b in view.earlier)
             link(

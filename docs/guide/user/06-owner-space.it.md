@@ -910,6 +910,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
+4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.
 
 **Da sapere**
 
@@ -919,6 +920,32 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
+- Una persona senza prenotazione occupa un posto della sessione e paga come ogni prenotazione: un corso a pagamento usa ciò che la persona possiede, e dall'elenco non si vende nulla. Se niente di ciò che possiede lo paga, Le viene detto e nessuno viene aggiunto.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
+- Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
+
+<!-- anchor: user.sessions.book-for-client -->
+### Prenotare per un cliente
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Un professionista prenota dal telefono un appuntamento per un cliente nei propri orari liberi; il personale ne prenota uno con qualsiasi professionista.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** e tocchi **Prenotare per un cliente** nella barra.
+2. Digiti almeno due lettere del nome del cliente e lo scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**.
+3. In **Cosa**, scelga il servizio; in **Con chi**, il professionista.
+4. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
+
+**Da sapere**
+
+- Le serve il diritto **Prenotare appuntamenti per i miei clienti** per prenotare con sé stesso come professionista, oppure **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** per prenotare con qualsiasi professionista. Nessuno ha il primo per impostazione predefinita; un proprietario lo assegna nella gestione dei ruoli.
+- Con il diritto per i propri clienti, in **Con chi** è proposto solo Lei, e il server rifiuta qualsiasi altro professionista: «Lei può prenotare solo i propri appuntamenti.»
+- La ricerca mostra solo nomi, con l'ultima volta che ha avuto il cliente in una sessione. Non mostra alcun saldo né alcuna scheda cliente.
+- Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
+- Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
@@ -1033,6 +1060,30 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 - Un terminale sul suo collegamento USB (il CrowPanel P4) è pronto quando si presenta dopo il riavvio, dice a che punto è e mostra la sua prima schermata nel suo uso. Ognuno di questi passi ha la sua attesa in **Attese** › **Fine di un'installazione**, e il passo atteso viene nominato. Un terminale in Wi-Fi è pronto al riavvio.
 - **Aggiorna** scrive un pacchetto più recente dello stesso terminale e mantiene le sue impostazioni, la sua identità e le sue vendite non chiuse. **Ripara** riscrive la stessa versione e li mantiene anch'esso. Nessuno dei due chiede le reti.
 - **Configura**, accanto a un terminale che si è presentato, sceglie il suo uso, il suo posto o ciò che mostra, come sulla sua scheda, senza scriverlo; poi l'app attende che il terminale mostri il suo nuovo uso.
+
+<!-- anchor: user.workspace.settings.devices-update -->
+### Aggiorna un terminale
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Il firmware di un terminale si aggiorna tramite il collegamento che usa. Un terminale in Wi-Fi prende da solo un firmware più recente. Un terminale sul suo collegamento USB (il CrowPanel P4) non lo cerca: si aggiorna dall'app, tramite il suo cavo. In entrambi i casi il terminale conserva le sue impostazioni, la sua identità e le sue vendite non saldate, e un nuovo firmware che non si avvia bene viene annullato dal terminale stesso.
+
+**Passaggi** (un terminale sul suo collegamento USB)
+
+1. Colleghi il terminale a questo dispositivo con un cavo USB che trasmette dati. Compare sotto **Terminali su questo dispositivo** in [Dispositivi](app:/settings/devices) e indica il firmware che esegue.
+2. Tocchi **Aggiorna** accanto alla sua porta.
+3. Tocchi **Scegli i file del pacchetto** e scelga install.json e le immagini che nomina, di una versione più recente per lo stesso modello di terminale.
+4. Tocchi **Aggiorna**. L'app mostra ogni passaggio, come per un'installazione, e il terminale è pronto non appena si annuncia dopo il riavvio e mostra la sua prima schermata.
+
+**Da sapere**
+
+- **Aggiorna** scrive solo una versione più recente di quella che il terminale esegue. Un pacchetto che non è più recente, o un terminale la cui versione non è ancora nota, viene rifiutato prima di scrivere qualsiasi cosa: colleghi prima il terminale, oppure lo installi.
+- **Tramite Wi-Fi**, un terminale cerca un aggiornamento un minuto dopo l'avvio, poi ogni sei ore. Accetta solo un aggiornamento firmato con una chiave di cui il suo firmware si fida, costruito per il proprio modello di terminale e il proprio chip, più recente della versione che esegue e non inferiore alla versione più bassa consentita. Un firmware che non si fida di alcuna chiave non accetta mai un aggiornamento tramite Wi-Fi.
+- Il terminale scrive il nuovo firmware accanto a quello che esegue mentre continua a vendere, e lo verifica per intero prima di usarlo. Un download che si interrompe viene ritentato fino a tre volte; uno fallito non cambia nulla, e il terminale continua con il suo firmware.
+- Il terminale si riavvia con il nuovo firmware solo quando non c'è nulla in corso: nessun pagamento inviato e senza risposta, nessun pagamento conservato e non saldato, nessun carrello né schermata in uso. Fino ad allora attende. Nulla viene cancellato per fare posto all'aggiornamento.
+- **Ritorno indietro.** Dopo il riavvio il nuovo firmware è in prova. Le sue registrazioni devono aprirsi, e il suo schermo e il suo touch o i suoi tasti devono funzionare subito; il server deve rispondere entro sei tentativi, a 30 secondi l'uno dall'altro. Fino ad allora non si accetta alcun pagamento e nessuna registrazione cambia. Se una verifica non riesce, o il terminale si riavvia prima che il firmware sia accettato, il terminale torna da solo al firmware da cui proveniva. Un aggiornamento tramite Wi-Fi non porta mai una versione più vecchia.
+- **Ripara** riscrive, tramite il suo cavo, la versione che il terminale esegue, dopo che non è riuscito ad avviarsi o a superare le sue verifiche: la via del ritorno per un terminale che non si avvia più. Anche un terminale la cui versione non è nota si può riparare. Un pacchetto di un'altra versione viene rifiutato.
+- **Aggiorna** e **Ripara** conservano le impostazioni, l'identità e le vendite non saldate del terminale, e non chiedono le reti Wi-Fi. Un pacchetto che le sovrascriverebbe viene rifiutato prima di scrivere qualsiasi cosa. Prima di scrivere, l'app conserva un backup della memoria del terminale su questo dispositivo, come per un'installazione, e un aggiornamento interrotto offre **Riprendi** o **Ricomincia** sulla stessa porta.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organizzazione

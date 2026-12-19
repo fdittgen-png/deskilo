@@ -15,6 +15,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/payment_provider.dart';
@@ -39,6 +40,20 @@ class PaymentConfigScreen extends ConsumerStatefulWidget {
 
 class _PaymentConfigScreenState extends ConsumerState<PaymentConfigScreen> {
   Map<PaymentProvider, PaymentProviderStatus>? _status;
+
+  /// #5148 — the provider cards holding a change not yet saved; Back asks while there is one.
+  final _unsaved = ValueNotifier<Set<PaymentProvider>>(const {});
+
+  void _markUnsaved(PaymentProvider provider, {required bool unsaved}) {
+    if (_unsaved.value.contains(provider) == unsaved) return;
+    _unsaved.value = unsaved ? {..._unsaved.value, provider} : ({..._unsaved.value}..remove(provider));
+  }
+
+  @override
+  void dispose() {
+    _unsaved.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -74,7 +89,10 @@ class _PaymentConfigScreenState extends ConsumerState<PaymentConfigScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = _status;
-    return Scaffold(
+    return UnsavedChangesGuard(
+      isDirty: () => _unsaved.value.isNotEmpty,
+      refreshOn: _unsaved,
+      child: Scaffold(
       appBar: pageBar(context,
         title: l10n.payConfigTitle,
       ),
@@ -97,10 +115,12 @@ class _PaymentConfigScreenState extends ConsumerState<PaymentConfigScreen> {
                       status: status[provider] ??
                           const PaymentProviderStatus(),
                       onChanged: _load,
+                      onUnsaved: (unsaved) => _markUnsaved(provider, unsaved: unsaved),
                     ),
                   ),
               ],
             ),
+      ),
     );
   }
 }
@@ -111,11 +131,15 @@ class _ProviderCard extends ConsumerStatefulWidget {
     required this.provider,
     required this.status,
     required this.onChanged,
+    required this.onUnsaved,
   });
 
   final PaymentProvider provider;
   final PaymentProviderStatus status;
   final Future<void> Function() onChanged;
+
+  /// #5148 — whether the card holds a change not yet saved, said each time that changes.
+  final ValueChanged<bool> onUnsaved;
 
   @override
   ConsumerState<_ProviderCard> createState() => _ProviderCardState();
@@ -136,8 +160,19 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
           ? ''
           : widget.status.publicFields[field.key] ??
               (field.options?.first ?? '');
-      _controllers[field.key] = TextEditingController(text: current);
+      _controllers[field.key] = TextEditingController(text: current)..addListener(_report);
     }
+    _stored = _texts();
+  }
+
+  /// What the card held when it was read or last saved.
+  late Map<String, String> _stored;
+
+  Map<String, String> _texts() => {for (final e in _controllers.entries) e.key: e.value.text.trim()};
+
+  void _report() {
+    final now = _texts();
+    widget.onUnsaved(now.entries.any((e) => _stored[e.key] != e.value));
   }
 
   @override
@@ -187,6 +222,8 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
     for (final field in paymentProviderFields[widget.provider]!) {
       if (field.secret) _controllers[field.key]!.clear();
     }
+    _stored = _texts();
+    _report();
     await widget.onChanged();
   }
 

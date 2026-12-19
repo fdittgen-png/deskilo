@@ -190,12 +190,12 @@ class _Header extends ConsumerWidget {
               child: Text(l10n.calendarToday),
             ),
             // #4056 — each choice says what it chooses, on screen and to a
-            // screen reader.
-            Text(
-              l10n.calendarDeskRangeLabel,
-              style: Theme.of(context).textTheme.labelMedium,
-            ),
-            SegmentedButton<DeskView>(
+            // screen reader. #4822 — a label and its control wrap as one, so
+            // a narrow toolbar never ends on a label whose control went to
+            // the next line.
+            _Labelled(
+              label: l10n.calendarDeskRangeLabel,
+              child: SegmentedButton<DeskView>(
               key: _deskViewKey,
               showSelectedIcon: false,
               segments: [
@@ -214,13 +214,11 @@ class _Header extends ConsumerWidget {
               ],
               selected: {address.view},
               onSelectionChanged: (s) => go(address.copyWith(view: s.first)),
-            ),
+            )),
           ],
-          Text(
-            l10n.calendarDeskViewLabel,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-          SegmentedButton<DeskMode>(
+          _Labelled(
+            label: l10n.calendarDeskViewLabel,
+            child: SegmentedButton<DeskMode>(
             key: _deskModeKey,
             showSelectedIcon: false,
             segments: [
@@ -251,9 +249,29 @@ class _Header extends ConsumerWidget {
             ],
             selected: {address.mode},
             onSelectionChanged: (s) => go(address.copyWith(mode: s.first)),
-          ),
+          )),
         ],
       ),
     );
   }
+}
+
+/// A toolbar label kept on the same line as the control it names.
+class _Labelled extends StatelessWidget {
+  const _Labelled({required this.label, required this.child});
+
+  final String label;
+  final Widget child;
+
+  /// A Wrap of its own: the outer toolbar moves the pair to a new line as
+  /// one; only a pair wider than the whole toolbar breaks between them.
+  @override
+  Widget build(BuildContext context) => Wrap(
+        spacing: AppSpacing.md,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          child,
+        ],
+      );
 }

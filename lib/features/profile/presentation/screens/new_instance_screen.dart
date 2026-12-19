@@ -21,12 +21,15 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/wizard_progress.dart';
 import '../../../../core/ui/wizard_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/instance_done_step.dart';
 import '../widgets/instance_enrol_step.dart';
+import '../widgets/instance_existing_projects.dart';
 import '../widgets/instance_network_field.dart';
 import '../widgets/instance_owner_claim_field.dart';
 import '../widgets/instance_readiness_card.dart';
@@ -316,28 +319,41 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
       finishEnabled: _doctor != null && !hasAlarm(_doctor!),
       finishLabel: l10n.instanceUseHere,
       finishKey: const ValueKey('instance-use-here'),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
+      // #4795 -- the wizard's page standard: the step in the form measure under its steps (listed at the desk,
+      // folded into one line on a phone), the frame owning the scroll, a failure said above the step.
+      scrollForm: true,
+      busy: _busy,
+      stepStates: [for (final s in _Step.values) _stateOf(s)],
+      status: switch (_error) {
+        final error? => Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: InlineBanner(
+            key: const ValueKey('instance-error'),
+            icon: Icons.error_outline,
+            text: error,
+          ),
+        ),
+        null => null,
+      },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ..._body(l10n),
-          if (_error case final error?)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.md),
-              child: Card(
-                key: const ValueKey('instance-error'),
-                color: Theme.of(context).colorScheme.errorContainer,
-                child: Padding(padding: AppSpacing.mdAll, child: Text(error)),
-              ),
-            ),
-          if (_busy)
-            const Padding(
-              padding: EdgeInsets.only(top: AppSpacing.md),
-              child: LinearProgressIndicator(),
-            ),
+          if (_busy) ...[
+            const FormGap(),
+            const LinearProgressIndicator(),
+          ],
         ],
       ),
     );
   }
+
+  /// The steps behind are done, the one shown is open, the ones ahead wait for it.
+  WizardStepState _stateOf(_Step s) => switch (s.index.compareTo(_step.index)) {
+        < 0 => WizardStepState.completed,
+        0 => WizardStepState.available,
+        _ => WizardStepState.unavailable,
+      };
 
   List<Widget> _body(AppLocalizations l10n) => switch (_step) {
         _Step.account => _account(l10n),
@@ -394,7 +410,7 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
           obscureText: true,
           label: l10n.instanceTokenLabel,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const FormGap.small(),
         FilledButton.tonalIcon(
           key: const ValueKey('instance-check-token'),
           onPressed: _busy ? null : _checkToken,
@@ -402,7 +418,7 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
           label: Text(l10n.instanceCheckToken),
         ),
         if (_orgs.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
+          const FormGap(),
           WizardText(l10n.instanceOrganisationLabel, style: Theme.of(context).textTheme.labelLarge),
           RadioGroup<String>(
             key: const ValueKey('new-instance-radio-group'),
@@ -431,7 +447,7 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
           onChanged: (_) => setState(() {}),
           label: l10n.instanceProjectName,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const FormGap.small(),
         AppDropdownField<String>(
           key: const ValueKey('instance-region'),
           label: l10n.instanceRegion,
@@ -439,7 +455,7 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
           items: [for (final r in supabaseRegions) (r.code, r.label)],
           onChanged: (v) => setState(() => _region = v ?? _region),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const FormGap.small(),
         WizardText(l10n.instanceDatabasePassword),
         CopyableLink(_password, label: l10n.commonCopy),
         FilledButton.icon(
@@ -464,16 +480,9 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
             }),
           ),
         if (_existing.isNotEmpty && _project == null) ...[
-          const SizedBox(height: AppSpacing.md),
+          const FormGap(),
           WizardText(l10n.instanceUseExisting, style: Theme.of(context).textTheme.labelLarge),
-          for (final p in _existing)
-            ListTile(
-              key: ValueKey('instance-existing-${p.ref}'),
-              leading: const Icon(Icons.dns_outlined),
-              title: Text(p.name),
-              subtitle: Text([p.region, p.status].join(' · ')),
-              onTap: _busy ? null : () => _useExisting(p),
-            ),
+          InstanceExistingProjects(projects: _existing, onPick: _busy ? null : _useExisting),
         ],
       ];
 

@@ -641,6 +641,9 @@
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
+  "appointmentForClientAction": "Réserver pour un client",
+  "appointmentForClientBooked": "Le rendez-vous de {name} est réservé.",
+  "appointmentForClientNoServices": "Aucune prestation ne peut être réservée par vous pour un client.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",
   "appointmentMoveTitle": "Déplacer un rendez-vous",
@@ -6694,6 +6697,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
+  "eInvoiceDraftAct": "Créer l'achat",
+  "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
+  "eInvoiceDraftCreate": "Créer le brouillon",
+  "eInvoiceDraftCreated": "Brouillon d'achat {number} créé.",
+  "eInvoiceDraftFailed": "Le brouillon n'a pas été créé. Réessayez : le même brouillon est gardé, jamais en double.",
+  "eInvoiceDraftIntro": "L'achat est enregistré comme brouillon avec ces montants, et la facture reste son justificatif. Vous complétez le brouillon parmi les achats.",
+  "eInvoiceDraftNamed": "La facture nomme {name}.",
+  "eInvoiceDraftNet": "HT",
+  "eInvoiceDraftNotOpen": "Seule une facture reçue qui n'est pas un avoir devient un achat.",
+  "eInvoiceDraftSupplierUnmapped": "Choisissez le fournisseur : la facture nomme {name}, et aucun fournisseur de cet espace ne lui est lié.",
+  "eInvoiceDraftTax": "TVA",
+  "eInvoiceDraftTitle": "Achat depuis la facture {number}",
   "eInvoiceEndpointIdField": "Adresse électronique",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6851,6 +6866,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Achat créé",
   "eInvoiceInboxStatusMatched": "Rapprochée d’une dépense",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15912,6 +15928,8 @@
       }
     }
   },
+  "memberPartyCompany": "Entreprise",
+  "memberPartyDevice": "Appareil",
   "memberPause": "Mettre l'adhésion en pause",
   "memberPlanEstCredits": "Avoirs confirmés",
   "memberPlanEstOverage": "Demi-journées en plus",
@@ -16035,6 +16053,10 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
+  "membersPartyAll": "Tous",
+  "membersPartyCompanies": "Entreprises",
+  "membersPartyDevices": "Appareils",
+  "membersPartyPeople": "Personnes",
   "membersPauseFrom": "Suspendu à partir du",
   "membersPauseUntil": "De nouveau actif le",
   "membersPauseUntilHelper": "Laisser vide : jusqu'à la reprise",
@@ -16062,28 +16084,8 @@
   },
   "messageRequestsHint": "Ces personnes sont hors de celles par lesquelles vous avez choisi d'être joignable. Elles ne sont pas informées de votre décision.",
   "messageRequestsTitle": "Demandes de message",
-  "messageSearchColumnFound": "Résultat",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Groupes",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Membres, groupes, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Aucun résultat.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Membres",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Recherchez des membres, des groupes et ce qui a été dit.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Rechercher",
@@ -16277,6 +16279,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} demi-journée incluse} other{{included} demi-journées incluses}} ce mois-ci : {used, plural, one{{used} utilisée} other{{used} utilisées}}, {left, plural, one{{left} restante} other{{left} restantes}}",
+  "myMembershipPlanShare": "Votre formule : une part de {share}",
   "myReservationsActionFailed": "Cela n’a pas pu être fait. Réessayez dans un instant.",
   "myReservationsCancel": "Annuler la réservation",
   "myReservationsCancelBody": "Le serveur de son espace l’annule. La place est de nouveau libre pour les autres.",
@@ -16327,6 +16331,27 @@
   "myReservationsUnnamedPlace": "(place sans nom)",
   "myReservationsUnsupported": "Ce serveur ne liste pas encore les réservations pour l'espace personnel.",
   "myReservationsView": "Voir",
+  "mySessionsSourceFailed": "Les cours de {source} n'ont pas pu être lus.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Suivi",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Manqué",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Affiché dans une version plus récente de l'application",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Tous mes lieux",
   "mySpacesCount": "{count, plural, =0{Aucun lieu} one{1 lieu} other{{count} lieux}}",
   "mySpacesDiscover": "Découvrir des lieux",
@@ -16583,6 +16608,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Bons de commande",
   "numberSequenceJournalQuote": "Devis",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -16887,6 +16913,8 @@
     }
   },
   "overviewNeedsAttention": "À traiter",
+  "overviewNew": "Nouveau",
+  "overviewNewBooking": "Nouvelle réservation",
   "overviewNoPinned": "Aucune tuile épinglée : épinglez les indicateurs que vous voulez voir ici en premier.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
@@ -17360,6 +17388,7 @@
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
+  "permAllowsBookOwnAppointments": "Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n'est affiché.",
   "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
   "permAllowsCountStock": "Compter les lignes d’une tâche d’inventaire tournant sans voir ce que le registre contient : les tâches et le comptage de chaque ligne, rien d’autre.",
@@ -17410,6 +17439,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approuver les ajustements de stock",
+  "permBookOwnAppointments": "Réserver des rendez-vous pour mes clients",
   "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
   "permCountStock": "Compter le stock, à l’aveugle",
@@ -19924,6 +19954,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
@@ -19945,6 +19976,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Vous ne pouvez réserver que vos propres rendez-vous.",
   "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
   "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
@@ -22830,6 +22862,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Changer",
+  "sessionClientChosen": "Client : {name}",
+  "sessionClientLastWithMe": "Dernière séance avec vous : {date}",
+  "sessionClientNameNeeded": "Choisissez un client ou saisissez le nom d'un nouveau client.",
+  "sessionClientNew": "Nouveau client",
+  "sessionClientNewNote": "Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.",
+  "sessionClientNone": "Aucun client de ce nom.",
+  "sessionClientSearch": "Nom du client",
+  "sessionClientSearchHint": "Saisissez au moins deux lettres.",
   "sessionEngagementAdd": "Ajouter un engagement",
   "sessionEngagementAlsoEmployee": "Aussi salarié",
   "sessionEngagementAlsoSupplier": "Aussi fournisseur",
@@ -23232,6 +23273,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Les séances sont créées {weeks} semaine à l'avance} other{Les séances sont créées {weeks} semaines à l'avance}}",
   "sessionTimetableWeeksLabel": "Semaines à l'avance",
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
+  "sessionWalkInAction": "Ajouter une personne sur place",
+  "sessionWalkInDone": "{name} est ajouté(e) et pointé(e).",
+  "sessionWalkInSubmit": "Ajouter et pointer",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",

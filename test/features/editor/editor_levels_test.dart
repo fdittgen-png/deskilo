@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Owners, and only owners, add, rename, reorder, delete and price levels
-// in the editor.
+// in the editor. #4795: the levels are a records table; a row's actions
+// are its menu at the desk, its card's buttons on a phone.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/record_row_action.dart';
 
 Future<FakeFloorPlanRepository> pumpAsOwner(
   WidgetTester tester, {
@@ -71,14 +73,14 @@ void main() {
     expect(find.byIcon(Icons.design_services_outlined), findsNothing);
   });
 
-  testWidgets('owner adds a level via the FAB dialog', (tester) async {
+  testWidgets('owner adds a level from the page bar', (tester) async {
     final plans = await pumpAsOwner(tester);
     await tester.tap(find.byIcon(Icons.design_services_outlined));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Add level'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Ground floor');
+    await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'Ground floor');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
@@ -94,11 +96,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.design_services_outlined));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Rename'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'First floor');
+    await tapRowAction(tester, 'editor-level', 'rename', plans.levels.single.id);
+    await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'First floor');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
@@ -112,11 +111,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.design_services_outlined));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tapRowAction(tester, 'editor-level', 'delete', plans.levels.single.id);
+    await tester.tap(find.byKey(const ValueKey('editor-delete-confirm')));
     await tester.pumpAndSettle();
 
     expect(plans.levels, isEmpty);
@@ -132,10 +128,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.design_services_outlined));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Bookable as a whole'));
-    await tester.pumpAndSettle();
+    await tapRowAction(tester, 'editor-level', 'booking', plans.levels.single.id);
 
     await tester.tap(find.byKey(const ValueKey('level-bookable-switch')));
     await tester.pump();
@@ -150,14 +143,10 @@ void main() {
     expect(plans.levels.single.priceCents, 2500);
   });
 
-  // #667 — the Flutter 3.44 bump forced onReorder -> onReorderItem, and the
-  // two differ in exactly one way: onReorderItem ALREADY applies the
-  // removed-item adjustment, so the historical
-  // `newIndex > oldIndex ? newIndex - 1 : newIndex` correction had to be
-  // deleted with it. Keeping both would shift every DOWNWARD drag by one —
-  // silently, and only downward, which is precisely the bug that survives
-  // manual testing. There was no reorder coverage at all before this.
-  group('#667 level reordering after the onReorderItem migration', () {
+  // #4795 — the order is moved one place at a time from the row's actions
+  // (it was a drag before, #667). #2010: each move is one command carrying
+  // the order it was made from.
+  group('level order', () {
     Future<FakeFloorPlanRepository> seedThreeLevels(WidgetTester tester) async {
       final seeded = FakeFloorPlanRepository();
       await seeded.createLevel('ws-1', 'Ground', 0);
@@ -176,44 +165,25 @@ void main() {
       return sorted.map((l) => l.name).toList();
     }
 
-    testWidgets('dragging the first level DOWN to the end lands it last',
-        (tester) async {
+    String idOf(FakeFloorPlanRepository plans, String name) =>
+        plans.levels.firstWhere((l) => l.name == name).id;
+
+    testWidgets('the first level moved down twice lands last', (tester) async {
       final plans = await seedThreeLevels(tester);
-      final list = tester.widget<ReorderableListView>(
-          find.byType(ReorderableListView));
-
-      // onReorderItem's newIndex is already adjusted, so moving item 0 to
-      // the end is (0 -> 2), not the raw (0 -> 3) the old callback took.
-      list.onReorderItem!(0, 2);
-      await tester.pumpAndSettle();
-
-      expect(order(plans), ['First', 'Second', 'Ground'],
-          reason: 'a stale -1 correction would leave Ground in the middle');
+      await tapRowAction(tester, 'editor-level', 'down', idOf(plans, 'Ground'));
+      expect(order(plans), ['First', 'Ground', 'Second']);
+      await tapRowAction(tester, 'editor-level', 'down', idOf(plans, 'Ground'));
+      expect(order(plans), ['First', 'Second', 'Ground']);
+      expect(await rowOffers(tester, 'editor-level', 'down', idOf(plans, 'Ground')), isFalse,
+          reason: 'the last level has no way further down');
     });
 
-    testWidgets('dragging the last level UP to the front lands it first',
-        (tester) async {
-      final plans = await seedThreeLevels(tester);
-      final list = tester.widget<ReorderableListView>(
-          find.byType(ReorderableListView));
-
-      // The upward direction never needed the correction, so it is the
-      // control: it must behave identically before and after the migration.
-      list.onReorderItem!(2, 0);
-      await tester.pumpAndSettle();
-
-      expect(order(plans), ['Second', 'Ground', 'First']);
-    });
-
-    testWidgets('#2010 — a save is ONE command carrying the order it was '
+    testWidgets('#2010 — a move is ONE command carrying the order it was '
         'made from', (tester) async {
       final plans = await seedThreeLevels(tester);
-      final list = tester.widget<ReorderableListView>(
-          find.byType(ReorderableListView));
-      list.onReorderItem!(2, 0);
-      await tester.pumpAndSettle();
+      await tapRowAction(tester, 'editor-level', 'up', idOf(plans, 'Second'));
       expect(plans.reorderCalls, 1);
-      expect(order(plans), ['Second', 'Ground', 'First']);
+      expect(order(plans), ['Ground', 'Second', 'First']);
       expect(find.textContaining('Nothing was saved'), findsNothing);
     });
 
@@ -221,34 +191,16 @@ void main() {
         'member is told, and the list shows the current order',
         (tester) async {
       final plans = await seedThreeLevels(tester);
-      final list = tester.widget<ReorderableListView>(
-          find.byType(ReorderableListView));
       // Another editor saved First/Ground/Second after this list was read.
       for (final (name, i) in [('First', 0), ('Ground', 1), ('Second', 2)]) {
         final idx = plans.levels.indexWhere((l) => l.name == name);
         plans.levels[idx] = plans.levels[idx].copyWith(sortOrder: i);
       }
-      list.onReorderItem!(2, 0);
-      await tester.pumpAndSettle();
+      await tapRowAction(tester, 'editor-level', 'up', idOf(plans, 'Second'));
       expect(plans.reorderCalls, 1);
       expect(order(plans), ['First', 'Ground', 'Second'],
           reason: 'the stale save changed nothing');
       expect(find.textContaining('Nothing was saved'), findsOneWidget);
-    });
-
-    testWidgets('the deprecated onReorder callback is no longer wired',
-        (tester) async {
-      await seedThreeLevels(tester);
-      final list = tester.widget<ReorderableListView>(
-          find.byType(ReorderableListView));
-      // ReorderableListView asserts exactly one of the two is non-null:
-      //   (onReorderItem != null && onReorder == null) ||
-      //   (onReorderItem == null && onReorder != null)
-      // so a non-null onReorderItem PROVES onReorder is null. Asserting the
-      // positive half deliberately: naming `onReorder` here would itself
-      // raise the deprecated_member_use info that fails CI's analyze — the
-      // very failure this test exists to prevent.
-      expect(list.onReorderItem, isNotNull);
     });
   });
 }

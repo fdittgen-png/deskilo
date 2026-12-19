@@ -150,6 +150,7 @@ abstract interface class MessengerRepository {
 
   // ── a space conversation read from the unified inbox ──────────────
   Future<List<ContextMessage>> spaceMessages(String conversation);
-  Future<void> sendSpaceMessage(String conversation, String body);
+  /// #5153 -- [requestId]: a send repeated after a lost answer is one message.
+  Future<void> sendSpaceMessage(String conversation, String body, {String? requestId});
   Future<void> markSpaceConversationRead(String conversation);
 }

@@ -126,24 +126,8 @@
   "@conversationLeft": {
     "description": "#687 - messaging centre"
   },
-  "messageSearchHint": "Mitglieder, Gruppen, Nachrichten",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Suchen Sie nach Mitgliedern, Gruppen und Gesagtem.",
-  "@messageSearchPrompt": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nichts gefunden.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Mitglieder",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchGroups": "Gruppen",
-  "@messageSearchGroups": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Suchen",
@@ -415,9 +399,5 @@
   "groupNewTitle": "Neue Gruppe",
   "groupNameLabel": "Name",
   "groupNameNeeded": "Geben Sie der Gruppe einen Namen.",
-  "groupNameTaken": "Eine Gruppe hat diesen Namen schon.",
-  "messageSearchColumnFound": "Ergebnis",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  }
+  "groupNameTaken": "Eine Gruppe hat diesen Namen schon."
 }

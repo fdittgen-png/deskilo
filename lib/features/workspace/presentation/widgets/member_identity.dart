@@ -10,8 +10,10 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member.dart';
+import '../../domain/member_party.dart';
 import '../member_labels.dart';
 import 'conversation_avatar.dart';
+import 'member_party_filter.dart';
 
 /// The tone a member's state is drawn on: active is well, paused waits, pending asks, gone is nothing to act on.
 StatusTone _memberStatusTone(MemberStatus status) => switch (status) {
@@ -59,6 +61,9 @@ class MemberIdentityRow extends StatelessWidget {
     children: [
       MemberIdentityAvatar(member: member, name: name),
       Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
+      // A device or a company says what it is, so it is never read as a person.
+      if (memberPartyLabel(l10n, partyOf(member)) case final party?)
+        Text(party, key: ValueKey('member-party-${member.id}'), style: Theme.of(context).textTheme.bodySmall),
       memberStatusChip(l10n, member),
     ],
   );

@@ -61,9 +61,10 @@ Widget purchaseOrdersApp(
 /// Opens the order [reference] from the list — its row in the table, its
 /// card on a phone: the order's record then holds the order's actions.
 Future<void> openOrder(WidgetTester tester, String reference) async {
+  // #5002 -- a draft shows "Draft", not its reference: the row is found by the key its number cell carries
   final cell = find.descendant(
     of: find.byKey(const ValueKey('records-rows')),
-    matching: find.text(reference),
+    matching: find.byKey(ValueKey('purchase-order-number-$reference')),
   );
   final card = find.byKey(ValueKey('purchase-order-$reference'));
   final row = cell.evaluate().isEmpty ? card : cell;

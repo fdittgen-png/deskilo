@@ -10,13 +10,16 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/deploy_configuration.dart';
 import '../../domain/deployment.dart';
 import '../../domain/workspace.dart';
@@ -24,7 +27,7 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/deployment_providers.dart';
 import '../../providers/workspace_providers.dart';
-import '../feature_names.dart';
+import '../widgets/deployment_preview_task.dart';
 
 /// #990 — the deployment between the two sides of a pair.
 ///
@@ -47,12 +50,25 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
   bool _busy = false;
   bool _loaded = false;
 
+  /// #4795 -- why the registry or the journal could not be read; the page says it with its "Try again".
+  Object? _readError;
+
   Future<void> _load(Workspace workspace) async {
-    final board = await ref.read(deploymentsProvider).board(workspace.pairId);
+    ({List<DeployableEntity> registry, List<Deployment> journal})? board;
+    Object? failure;
+    try {
+      board = await ref.read(deploymentsProvider).board(workspace.pairId);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('workspace', 'deployment board read failed', error: e, stackTrace: st);
+      failure = e;
+    }
     if (!mounted) return;
     setState(() {
-      _registry = board.registry;
-      _journal = board.journal;
+      if (board != null) {
+        _registry = board.registry;
+        _journal = board.journal;
+      }
+      _readError = failure;
     });
   }
 
@@ -106,15 +122,12 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     setState(() => _busy = false);
     if (!ok || previewed == null) return;
     final entities = previewed!.entities;
-    final confirmed = await showAppSheet<bool>(
-      context: context,
-      showDragHandle: true,
-      // #1006 — seventeen entities do not fit a phone: the sheet takes
-      // the height it needs, its list scrolls, the buttons stay put.
-      isScrollControlled: true,
-      constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.85),
-      builder: (context) => _PreviewSheet(
+    // #4795 -- the preview is a short task: a dialog at the desk, a sheet on a phone; its list scrolls and its
+    // buttons stay in sight (#1006: seventeen entities do not fit a phone).
+    final confirmed = await showTask<bool>(
+      context,
+      size: TaskSize.short,
+      builder: (context) => DeploymentPreviewTask(
         preview: previewed!.preview,
         target: to,
         notApplicable: _selected.contains('features')
@@ -139,8 +152,8 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.deploymentConfirmBody),
-            const SizedBox(height: AppSpacing.md),
-            Text(entities.map((e) => _deploymentEntityName(l10n, e)).join(', ')),
+            const FormGap(),
+            Text(entities.map((e) => deploymentEntityName(l10n, e)).join(', ')),
           ],
         ),
         actions: [
@@ -190,83 +203,87 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     await _load(from);
   }
 
-  /// #998 — grouped: configuration, master data, reports.
-  List<Widget> _entityGroups(
+  /// #998 — grouped: configuration, master data, reports; each group one section of the page.
+  List<PageSection> _entitySections(
     List<DeployableEntity> registry, {
     required Workspace? twin,
     required bool allowed,
   }) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return [
-    for (final (kind, label) in [
-      ('configuration',
-          l10n.deploymentKindConfiguration),
-      ('master_data',
-          l10n.deploymentKindMasterData),
-      ('reports', l10n.deploymentKindReports),
-    ])
-      if (registry.any((e) => e.kind == kind)) ...[
-        Padding(
-          key: ValueKey('deploy-group-$kind'),
-          padding: const EdgeInsets.only(top: AppSpacing.md),
-          child: Text(label, style: theme.textTheme.titleSmall),
-        ),
-        for (final entity in registry.where((e) => e.kind == kind))
-          CheckboxListTile(
-            key: ValueKey('deploy-entity-${entity.key}'),
-            value: _selected.contains(entity.key),
-            title: Text(_deploymentEntityName(l10n, entity.key)),
-            subtitle: entity.requires.isEmpty
-                ? null
-                : Text(
-                    l10n.deploymentRequiresList(
-                        entity.requires
-                            .map((r) => _deploymentEntityName(l10n, r))
-                            .join(', '),
-                      ),
-                  ),
-            onChanged: _busy || twin == null || !allowed
-                ? null
-                : (v) => _toggle(entity.key, v ?? false),
+      for (final (kind, label) in [
+        ('configuration', l10n.deploymentKindConfiguration),
+        ('master_data', l10n.deploymentKindMasterData),
+        ('reports', l10n.deploymentKindReports),
+      ])
+        if (registry.any((e) => e.kind == kind))
+          PageSection(
+            id: kind,
+            title: label,
+            children: [
+              for (final entity in registry.where((e) => e.kind == kind))
+                CheckboxListTile(
+                  key: ValueKey('deploy-entity-${entity.key}'),
+                  value: _selected.contains(entity.key),
+                  title: Text(deploymentEntityName(l10n, entity.key)),
+                  subtitle: entity.requires.isEmpty
+                      ? null
+                      : Text(
+                          l10n.deploymentRequiresList(
+                            entity.requires
+                                .map((r) => deploymentEntityName(l10n, r))
+                                .join(', '),
+                          ),
+                        ),
+                  onChanged: _busy || twin == null || !allowed
+                      ? null
+                      : (v) => _toggle(entity.key, v ?? false),
+                ),
+            ],
           ),
-      ],
     ];
   }
 
-  List<Widget> _journalTiles(Workspace workspace, {required bool allowed}) {
+  /// The journal of the pair, newest first; the newest one that still stands can be taken back.
+  PageSection _journalSection(Workspace workspace, {required bool allowed}) {
     final l10n = context.l10n;
-    return [
-    for (final (index, d) in _journal.indexed)
-      ListTile(
-        key: ValueKey('deploy-journal-${d.id}'),
-        leading: Icon(d.direction == DeploymentDirection.devToProd
-            ? Icons.arrow_upward
-            : Icons.arrow_downward),
-        title: Text(
-          '${d.direction == DeploymentDirection.devToProd ? (l10n.deploymentDirectionToProd) : (l10n.deploymentDirectionToDev)}'
-          ' · ${d.entities.map((e) => _deploymentEntityName(l10n, e)).join(', ')}',
-        ),
-        subtitle: Text([
-          if (d.actorName.isNotEmpty) d.actorName,
-          if (d.createdAt != null)
-            // #2352 — the reader's clock, never the raw UTC instant.
-            appFormatOf(context).dateTime(d.createdAt!),
-          if (d.isRolledBack)
-            l10n.deploymentRolledBackLabel,
-        ].join(' · ')),
-        trailing: index == 0 && !d.isRolledBack && allowed
-            ? TextButton(
-                key: ValueKey('deploy-rollback-${d.id}'),
-                onPressed: _busy
-                    ? null
-                    : () => _rollback(workspace, d),
-                child: Text(
-                    l10n.deploymentRollback),
-              )
-            : null,
-      ),
-    ];
+    return PageSection(
+      id: 'journal',
+      title: l10n.deploymentJournal,
+      padded: _journal.isEmpty,
+      children: [
+        if (_journal.isEmpty)
+          Text(
+            l10n.deploymentJournalEmpty,
+            key: const ValueKey('deploy-journal-empty'),
+          ),
+        for (final (index, d) in _journal.indexed)
+          ListTile(
+            key: ValueKey('deploy-journal-${d.id}'),
+            leading: Icon(d.direction == DeploymentDirection.devToProd
+                ? Icons.arrow_upward
+                : Icons.arrow_downward),
+            title: Text(
+              '${d.direction == DeploymentDirection.devToProd ? (l10n.deploymentDirectionToProd) : (l10n.deploymentDirectionToDev)}'
+              ' · ${d.entities.map((e) => deploymentEntityName(l10n, e)).join(', ')}',
+            ),
+            subtitle: Text([
+              if (d.actorName.isNotEmpty) d.actorName,
+              if (d.createdAt != null)
+                // #2352 — the reader's clock, never the raw UTC instant.
+                appFormatOf(context).dateTime(d.createdAt!),
+              if (d.isRolledBack) l10n.deploymentRolledBackLabel,
+            ].join(' · ')),
+            trailing: index == 0 && !d.isRolledBack && allowed
+                ? TextButton(
+                    key: ValueKey('deploy-rollback-${d.id}'),
+                    onPressed: _busy ? null : () => _rollback(workspace, d),
+                    child: Text(l10n.deploymentRollback),
+                  )
+                : null,
+          ),
+      ],
+    );
   }
 
   @override
@@ -294,6 +311,7 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     final to = workspace;
     final registry = _registry;
     final theme = Theme.of(context);
+    final readError = _readError;
     return Scaffold(
       appBar: pageBar(context,
         title: title,
@@ -306,12 +324,23 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
           ),
         ],
       ),
+      // #4795 -- a sectioned page: each group's name beside its ticks at the desk, above them on a phone; the one
+      // main action pinned under the page (at the end of its width at the desk, the bottom bar on a phone).
       body: registry == null
-          ? const LoadingView()
-          : ListView(
+          ? readError == null
+              ? const LoadingView()
+              : Padding(
+                  padding: AppSpacing.gutterAll,
+                  child: ReadFailureBanner(
+                    key: const ValueKey('deploy-read-failed'),
+                    error: readError,
+                    onRetry: () => unawaited(_load(workspace)),
+                  ),
+                )
+          : SectionedPage(
               key: const ValueKey('deploy-list'),
-              padding: AppSpacing.gutterAll,
-              children: [
+              id: 'deploy',
+              header: [
                 Text(
                   workspace.isDevelopment
                       ? (l10n.deploymentIntroFromProd)
@@ -319,7 +348,7 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const FormGap.small(),
                 if (twin == null)
                   InlineBanner(
                     key: const ValueKey('deploy-no-twin'),
@@ -334,8 +363,13 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
                         ? (l10n.deploymentNeedsProdPermission)
                         : (l10n.deploymentNeedsDevPermission),
                   ),
-                ..._entityGroups(registry, twin: twin, allowed: allowed),
-                const SizedBox(height: AppSpacing.md),
+                const FormGap(),
+              ],
+              sections: [
+                ..._entitySections(registry, twin: twin, allowed: allowed),
+                _journalSection(workspace, allowed: allowed),
+              ],
+              actions: [
                 FilledButton.icon(
                   key: const ValueKey('deploy-preview'),
                   onPressed: _busy ||
@@ -349,141 +383,8 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
                       ? (l10n.deploymentPullFromProd)
                       : (l10n.deploymentPullFromDev)),
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                Text(
-                  l10n.deploymentJournal,
-                  style: theme.textTheme.titleSmall,
-                ),
-                if (_journal.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                    child: Text(
-                      l10n.deploymentJournalEmpty,
-                      key: const ValueKey('deploy-journal-empty'),
-                    ),
-                  ),
-                ..._journalTiles(workspace, allowed: allowed),
               ],
             ),
     );
   }
 }
-
-class _PreviewSheet extends StatelessWidget {
-  const _PreviewSheet({
-    required this.preview,
-    required this.target,
-    this.notApplicable = const [],
-  });
-
-  final DeploymentPreview preview;
-  final Workspace target;
-
-  /// #2454 — features the deployment switches on that the target's country
-  /// does not offer: stored as set, not applicable there.
-  final List<WorkspaceFeature> notApplicable;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SafeArea(
-      child: Padding(
-        padding: AppSpacing.gutterAll,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              preview.direction == DeploymentDirection.devToProd
-                  ? (l10n.deploymentPreviewToProd)
-                  : (l10n.deploymentPreviewToDev),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Flexible(
-              child: ListView(
-                key: const ValueKey('deploy-preview-list'),
-                shrinkWrap: true,
-                children: [
-                  for (final e in preview.entries)
-                    ListTile(
-                      key: ValueKey('deploy-preview-${e.key}'),
-                      dense: true,
-                      title: Text(_deploymentEntityName(l10n, e.key)),
-                      subtitle: Text(e.isNoop
-                          ? (l10n.deploymentNoChange)
-                          : '+${e.added} · ~${e.changed} · −${e.removed}'),
-                    ),
-                  if (notApplicable.isNotEmpty)
-                    InlineBanner(
-                      key: const ValueKey('deploy-preview-not-applicable'),
-                      icon: Icons.public_off_outlined,
-                      text: l10n.deploymentFeaturesNotApplicable(
-                        target.countryCode,
-                        notApplicable.map((f) => featureName(l10n, f)).join(', '),
-                      ),
-                    ),
-                  if (preview.isNoop)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      child: Text(
-                        l10n.deploymentNothingToDo,
-                        key: const ValueKey('deploy-preview-noop'),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  key: const ValueKey('deployment-cancel'),
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text(l10n.commonCancel),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                FilledButton(
-                  key: const ValueKey('deploy-confirm'),
-                  onPressed: preview.isNoop
-                      ? null
-                      : () => Navigator.of(context).pop(true),
-                  child: Text(l10n.deploymentConfirm),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// #988 — the entity's name in the reader's language.
-String _deploymentEntityName(AppLocalizations l10n, String key) =>
-    switch (DeploymentEntity.fromWire(key)) {
-      DeploymentEntity.identity => l10n.deployEntityIdentity,
-      DeploymentEntity.vat => l10n.deployEntityVat,
-      DeploymentEntity.tariffs => l10n.deployEntityTariffs,
-      DeploymentEntity.services => l10n.deployEntityServices,
-      DeploymentEntity.packages => l10n.biSalesKindPackage,
-      DeploymentEntity.accessories => l10n.accessoriesTitle,
-      DeploymentEntity.sites => l10n.featureMultiSite,
-      DeploymentEntity.floorPlan => l10n.deployEntityFloorPlan,
-      DeploymentEntity.bookingRules => l10n.deployEntityBookingRules,
-      DeploymentEntity.validationRules => l10n.deployEntityValidationRules,
-      DeploymentEntity.roles => l10n.deployEntityRoles,
-      DeploymentEntity.paymentInstructions => l10n.deployEntityPaymentInstructions,
-      DeploymentEntity.reminders => l10n.deployEntityReminders,
-      DeploymentEntity.documentDesign => l10n.deployEntityDocumentDesign,
-      DeploymentEntity.documentLinks => l10n.deployEntityDocumentLinks,
-      DeploymentEntity.closureDays => l10n.availabilityClosureDays,
-      DeploymentEntity.invitations => l10n.deployEntityInvitations,
-      DeploymentEntity.features => l10n.deployEntityFeatures,
-      DeploymentEntity.branding => l10n.coloursTitle,
-      DeploymentEntity.fieldDefinitions => l10n.deployEntityFieldDefinitions,
-      DeploymentEntity.workspaceRoles => l10n.deployEntityWorkspaceRoles,
-      DeploymentEntity.creditProducts => l10n.deployEntityCreditProducts,
-      DeploymentEntity.unknown => key,
-    };
