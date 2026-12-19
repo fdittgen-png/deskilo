@@ -119,10 +119,12 @@ class NegotiatedTariff {
     this.discountPercent,
     this.validFrom,
     this.active = false,
+    this.applied = false,
   });
 
   factory NegotiatedTariff.fromJson(Map<String, dynamic> json) {
     final r = JsonReader(json, context: 'negotiated_tariff');
+    final active = r.boolOr('active', fallback: false);
     return NegotiatedTariff(
       defaultFeeCents: r.intOrNull('default_fee_cents') ?? 0,
       defaultOverageFeeCents: r.intOrNull('default_overage_fee_cents') ?? 0,
@@ -130,7 +132,9 @@ class NegotiatedTariff {
       overageFeeCents: r.intOrNull('overage_fee_cents'),
       discountPercent: r.doubleOrNull('discount_percent'),
       validFrom: r.dateTimeOrNull('valid_from'),
-      active: r.boolOr('active', fallback: false),
+      active: active,
+      // #5248 — a server before 1212 applied every active deal
+      applied: r.boolOr('applied', fallback: active),
     );
   }
 
@@ -140,5 +144,11 @@ class NegotiatedTariff {
   final int? overageFeeCents;
   final double? discountPercent;
   final DateTime? validFrom;
+
+  /// A deal is agreed and in force for the month.
   final bool active;
+
+  /// #5248 — the deal is applied: only while Price negotiations is on. Off,
+  /// an [active] deal is kept but the statement uses the tariff.
+  final bool applied;
 }

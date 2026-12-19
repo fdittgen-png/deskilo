@@ -6,10 +6,13 @@ import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
+import 'package:deskilo/features/workspace/domain/feature_resolution.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
+import '../workspace_repository.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -21,6 +24,14 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
   DemoMemberAccountCommands(this._m);
 
   final DemoMoney _m;
+
+  /// #5248 — the business whose Price negotiations switch a deal follows, as
+  /// negotiated_item_price reads it; unset, its registry defaults.
+  FakeWorkspaceRepository? business;
+
+  bool _dealsOn(String workspaceId) => effectiveFeatures(resolveEnabledFeatures(
+        business?.workspaces.where((w) => w.id == workspaceId).firstOrNull?.featureFlags ?? const {},
+      )).contains(WorkspaceFeature.priceNegotiations);
 
   /// #3556 — when set, the server's refusal of the next claims (a test's
   /// business already holds the invoices, say): nothing is recorded.
@@ -195,8 +206,8 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     if (!RegExp(r'^\d{4}-(0[1-9]|1[0-2])$').hasMatch(period)) {
       throw const PostgrestException(message: 'period must be a month YYYY-MM', code: DkCode.dkg11);
     }
-    // The deal in force on the day, as negotiated_item_price reads it.
-    final deal = _m.negotiations[subjectMemberId]?.active;
+    // The deal in force on the day, as negotiated_item_price reads it: only while the feature is on (#5248).
+    final deal = _dealsOn(workspaceId) ? _m.negotiations[subjectMemberId]?.active : null;
     final unit = (deal != null && !deal.validFrom.isAfter(_m.clock())
             ? deal.itemPrice('services', serviceId)
             : null) ??
