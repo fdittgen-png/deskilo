@@ -27,6 +27,10 @@ class InboxDocument {
     this.rejectReason = '',
     this.supplierId,
     this.supplierNumber = '',
+    this.netCents,
+    this.taxCents,
+    this.dueDate,
+    this.purchaseId,
   });
 
   factory InboxDocument.fromRow(Object? raw) {
@@ -44,6 +48,9 @@ class InboxDocument {
       supplierId: r.stringOrNull('supplier_id'),
       supplierNumber:
           r.objectOrNull('suppliers')?.stringOr('supplier_number') ?? '',
+      netCents: r.intOrNull('net_cents'),
+      taxCents: r.intOrNull('tax_cents'),
+      dueDate: r.stringOrNull('due_date'),
     );
   }
 
@@ -62,6 +69,43 @@ class InboxDocument {
   /// raw [supplierName] above stays what the document said.
   final String? supplierId;
   final String supplierNumber;
+
+  /// #5207 -- BT-109 and BT-110 as the inbox kept them; null: not read.
+  final int? netCents;
+  final int? taxCents;
+
+  /// #5207 -- BT-9, as `yyyy-mm-dd`; null when the document names none.
+  final String? dueDate;
+
+  /// #5207 -- the purchase this document is the evidence of
+  /// (`purchase_sources`); null while it funds none.
+  final String? purchaseId;
+
+  /// A credit note (UNTDID 381 or 384), not an invoice.
+  bool get isCreditNote => documentType == '381' || documentType == '384';
+
+  /// This document with what changed; every other fact kept.
+  InboxDocument copyWith({
+    String? purchaseId,
+    InboxStatus? status,
+    String? rejectReason,
+  }) => InboxDocument(
+    id: id,
+    number: number,
+    issueDate: issueDate,
+    currency: currency,
+    supplierName: supplierName,
+    grossCents: grossCents,
+    status: status ?? this.status,
+    documentType: documentType,
+    rejectReason: rejectReason ?? this.rejectReason,
+    supplierId: supplierId,
+    supplierNumber: supplierNumber,
+    netCents: netCents,
+    taxCents: taxCents,
+    dueDate: dueDate,
+    purchaseId: purchaseId ?? this.purchaseId,
+  );
 }
 
 /// A filed expense a document may be the invoice of.

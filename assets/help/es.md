@@ -1557,7 +1557,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
-- El contador de la campana y del icono de la app suma sus confirmaciones pendientes y sus mensajes sin leer.
+- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](app:/me?tab=messages).
 - Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Tus datos, tus derechos](help:user.privacy.consent)
@@ -4801,6 +4801,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y no ofrece **Las mías**. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
+4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
 
 **Conviene saber**
 
@@ -4810,6 +4811,31 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
+- Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.
+- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
+- Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
+
+### Reservar para un cliente
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Un profesional reserva una cita para un cliente desde el teléfono, en sus propias horas libres; el equipo reserva una con cualquier profesional.
+
+**Pasos**
+
+1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra.
+2. Escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
+3. En **Qué**, elija el servicio; en **Con quién**, el profesional.
+4. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+
+**Conviene saber**
+
+- Necesita el derecho **Reservar citas para mis clientes** para reservar con usted como profesional, o **Gestionar reservas de otros** o **Gestionar servicios y paquetes** para reservar con cualquier profesional. Nadie tiene el primero por defecto; un propietario lo concede en la gestión de roles.
+- Con el derecho para sus propios clientes, solo usted aparece en **Con quién**, y el servidor rechaza cualquier otro profesional: «Solo puede reservar sus propias citas.»
+- La búsqueda muestra solo nombres, con la última vez que tuvo al cliente en una sesión. No muestra ningún saldo ni expediente.
+- Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
+- Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
+- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
 
 ### Registros de privacidad
 
@@ -4920,6 +4946,29 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - Un terminal en su enlace USB (el CrowPanel P4) está listo cuando saluda tras el reinicio, dice en qué estado está y muestra su primera pantalla en su uso. Cada uno de estos pasos tiene su propia espera en **Esperas** › **Fin de una instalación**, y se nombra el paso que se espera. Un terminal en Wi-Fi está listo al reiniciarse.
 - **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
 - **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
+
+### Actualizar un terminal
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El firmware de un terminal se actualiza por el enlace que utiliza. Un terminal en Wi-Fi toma por sí mismo un firmware más reciente. Un terminal en su enlace USB (el CrowPanel P4) no lo busca: se actualiza desde la aplicación, por su cable. En ambos casos el terminal conserva sus ajustes, su identidad y sus ventas sin liquidar, y un firmware nuevo que no arranca bien lo deshace el propio terminal.
+
+**Pasos** (un terminal en su enlace USB)
+
+1. Conecte el terminal a este dispositivo con un cable USB que transmita datos. Aparece en **Terminales en este dispositivo** en [Dispositivos](app:/settings/devices) e indica el firmware que ejecuta.
+2. Toque **Actualizar** junto a su puerto.
+3. Toque **Elegir los archivos del paquete** y elija install.json y las imágenes que nombra, de una versión más reciente para el mismo modelo de terminal.
+4. Toque **Actualizar**. La aplicación muestra cada paso, como en una instalación, y el terminal está listo en cuanto se anuncia tras su reinicio y muestra su primera pantalla.
+
+**Conviene saber**
+
+- **Actualizar** solo escribe una versión más reciente que la que ejecuta el terminal. Un paquete que no es más reciente, o un terminal cuya versión aún no se conoce, se rechaza antes de escribir nada: conecte primero el terminal o instálelo.
+- **Por Wi-Fi**, un terminal busca una actualización un minuto después de arrancar y luego cada seis horas. Solo acepta una actualización firmada con una clave en la que confía su firmware, construida para su propio modelo de terminal y su chip, más reciente que la versión que ejecuta y no inferior a la versión más baja permitida. Un firmware que no confía en ninguna clave nunca acepta una actualización por Wi-Fi.
+- El terminal escribe el nuevo firmware junto al que ejecuta mientras sigue vendiendo, y lo comprueba entero antes de usarlo. Una descarga que se interrumpe se reintenta hasta tres veces; una fallida no cambia nada y el terminal sigue con su firmware.
+- El terminal solo se reinicia con el nuevo firmware cuando no hay nada en curso: ningún pago enviado y sin respuesta, ningún pago guardado y sin liquidar, ningún carrito ni pantalla en uso. Hasta entonces espera. No se borra nada para hacer sitio a la actualización.
+- **Vuelta atrás.** Tras el reinicio, el nuevo firmware está a prueba. Sus registros deben abrirse, y su pantalla y su táctil o sus teclas deben funcionar enseguida; el servidor debe responder en seis intentos, con 30 segundos de intervalo. Hasta entonces no se acepta ningún pago ni cambia ningún registro. Si una comprobación falla, o el terminal se reinicia antes de que el firmware se acepte, el terminal vuelve por sí mismo al firmware del que venía. Una actualización por Wi-Fi nunca trae una versión más antigua.
+- **Reparar** vuelve a escribir, por su cable, la versión que ejecuta el terminal, después de que no pudiera arrancar o superar sus comprobaciones: el camino de vuelta para un terminal que ya no arranca. Un terminal cuya versión no se conoce también se puede reparar. Un paquete de otra versión se rechaza.
+- **Actualizar** y **Reparar** conservan los ajustes, la identidad y las ventas sin liquidar del terminal, y no piden las redes Wi-Fi. Un paquete que los sobrescribiría se rechaza antes de escribir nada. Antes de escribir, la aplicación guarda una copia de seguridad de la memoria del terminal en este dispositivo, como en una instalación, y una actualización interrumpida ofrece **Reanudar** o **Empezar de nuevo** en el mismo puerto.
 
 ### Organización
 
@@ -5579,6 +5628,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Conviene saber**
 
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](help:user.members.reservation-limit) o más de una [reserva simultánea](help:user.members.simultaneous).
+- Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.
 

@@ -5,6 +5,8 @@
 // refused with the next free times, offered here at once. An answer that never came is sent again with the same request
 // (it is never booked twice). Times are the business's, on its clock. Opened to move an appointment ([moving]), it offers
 // that appointment's service only and moves it to the time picked (1196); its deposit and price follow it.
+// #4356 -- opened for a client ([forClient]), staff or a practitioner find the client by name or name a new one, and book
+// with a practitioner they may book with (their own, unless they book for any practitioner): the server checks it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,9 +30,11 @@ import '../application/session_booking_commands.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
+import '../providers/session_roster_providers.dart' show rosterDayProvider;
+import 'session_client_picker.dart';
 
 class AppointmentBookingScreen extends ConsumerWidget {
-  const AppointmentBookingScreen({super.key, this.moving, this.serviceId});
+  const AppointmentBookingScreen({super.key, this.moving, this.serviceId, this.forClient = false});
 
   /// The query parameters that open it to move an appointment: the booking, and its service.
   static const moveQuery = 'move';
@@ -42,26 +46,49 @@ class AppointmentBookingScreen extends ConsumerWidget {
   /// The service of the appointment moved: the only one offered while moving.
   final String? serviceId;
 
+  /// #4356 -- booked for a client, not for oneself.
+  final bool forClient;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final memberId = ref.watch(myMemberProvider).value?.id;
+    final services = switch (workspaceId) {
+      null => null,
+      final ws when forClient => bookForClientOptionsProvider(ws),
+      final ws => appointmentServicesProvider(ws),
+    };
     return Scaffold(
       appBar: pageBar(
         context,
-        title: moving == null ? l10n.appointmentTitle : l10n.appointmentMoveTitle,
-        actions: [HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments)],
+        title: forClient ? l10n.appointmentForClientAction : moving == null ? l10n.appointmentTitle : l10n.appointmentMoveTitle,
+        actions: [
+          if (forClient)
+            HelpDot(l10n.appointmentForClientAction, anchor: HelpAnchor.sessionBookForClient)
+          else
+            HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments),
+        ],
       ),
-      body: workspaceId == null || memberId == null
+      body: workspaceId == null || services == null || (memberId == null && !forClient)
           ? const SizedBox.shrink()
           : AsyncReadBody(
-              value: ref.watch(appointmentServicesProvider(workspaceId)),
-              onRetry: () => ref.invalidate(appointmentServicesProvider(workspaceId)),
+              value: ref.watch(services),
+              onRetry: () => ref.invalidate(services),
               data: (all) => switch ([for (final s in all) if (moving == null || s.id == serviceId) s]) {
-                final services when services.isEmpty =>
-                  Center(child: Text(l10n.appointmentNoServices, key: const ValueKey('appointment-no-services'))),
-                final services => _Picker(workspaceId: workspaceId, memberId: memberId, services: services, moving: moving),
+                final services when services.isEmpty => Center(
+                  child: Text(
+                    forClient ? l10n.appointmentForClientNoServices : l10n.appointmentNoServices,
+                    key: const ValueKey('appointment-no-services'),
+                  ),
+                ),
+                final services => _Picker(
+                  workspaceId: workspaceId,
+                  memberId: memberId,
+                  services: services,
+                  moving: moving,
+                  forClient: forClient,
+                ),
               },
             ),
     );
@@ -69,12 +96,21 @@ class AppointmentBookingScreen extends ConsumerWidget {
 }
 
 class _Picker extends ConsumerStatefulWidget {
-  const _Picker({required this.workspaceId, required this.memberId, required this.services, this.moving});
+  const _Picker({
+    required this.workspaceId,
+    required this.memberId,
+    required this.services,
+    this.moving,
+    this.forClient = false,
+  });
 
   final String workspaceId;
-  final String memberId;
+
+  /// The person booking for themselves; null when booking for a client.
+  final String? memberId;
   final List<AppointmentService> services;
   final String? moving;
+  final bool forClient;
 
   @override
   ConsumerState<_Picker> createState() => _PickerState();
@@ -86,8 +122,19 @@ const _daysOffered = 14;
 class _PickerState extends ConsumerState<_Picker> {
   late AppointmentService _service = widget.services.first;
 
-  /// null: anyone.
-  String? _practitionerId;
+  /// null: anyone. For a client, a practitioner is always named: the first one offered until another is picked.
+  late String? _practitionerId = _firstFor(_service);
+
+  /// #4356 -- the client booked for; null when booking for oneself.
+  late final ClientPickerController? _client = widget.forClient ? ClientPickerController() : null;
+
+  String? _firstFor(AppointmentService s) => widget.forClient ? s.practitioners.firstOrNull?.id : null;
+
+  @override
+  void dispose() {
+    _client?.dispose();
+    super.dispose();
+  }
   DateTime? _day;
   FreeTime? _time;
 
@@ -115,6 +162,10 @@ class _PickerState extends ConsumerState<_Picker> {
     return ListView(
       padding: AppSpacing.gutterAll,
       children: [
+        if (_client case final client?) ...[
+          SessionClientPicker(workspaceId: widget.workspaceId, controller: client),
+          const FormGap(),
+        ],
         Text(l10n.appointmentService, style: Theme.of(context).textTheme.titleSmall),
         Wrap(
           spacing: AppSpacing.sm,
@@ -126,7 +177,7 @@ class _PickerState extends ConsumerState<_Picker> {
                 selected: s.id == _service.id,
                 onSelected: (_) => _pick(() {
                   _service = s;
-                  _practitionerId = null;
+                  _practitionerId = _firstFor(s);
                 }),
               ),
           ],
@@ -136,12 +187,14 @@ class _PickerState extends ConsumerState<_Picker> {
         Wrap(
           spacing: AppSpacing.sm,
           children: [
-            ChoiceChip(
-              key: const ValueKey('appointment-anyone'),
-              label: Text(l10n.appointmentAnyone),
-              selected: _practitionerId == null,
-              onSelected: (_) => _pick(() => _practitionerId = null),
-            ),
+            // #4356 -- for a client, a practitioner is always named
+            if (!widget.forClient)
+              ChoiceChip(
+                key: const ValueKey('appointment-anyone'),
+                label: Text(l10n.appointmentAnyone),
+                selected: _practitionerId == null,
+                onSelected: (_) => _pick(() => _practitionerId = null),
+              ),
             for (final p in _service.practitioners)
               ChoiceChip(
                 key: ValueKey('appointment-practitioner-${p.id}'),
@@ -261,7 +314,23 @@ class _PickerState extends ConsumerState<_Picker> {
     _pick(() {}, time: time, sending: true);
     final commands = ref.read(sessionBookingCommandsProvider);
     final moving = widget.moving;
-    final outcome = moving != null
+    final client = _client?.choice;
+    final memberId = widget.memberId;
+    final practitionerId = _practitionerId;
+    if (widget.forClient && (client == null || practitionerId == null)) {
+      _pick(() {}, time: time);
+      AppSnack.error(context, l10n.sessionClientNameNeeded);
+      return;
+    }
+    final outcome = client != null && practitionerId != null
+        ? await commands.bookForClient(
+            widget.workspaceId,
+            serviceId: _service.id,
+            practitionerId: practitionerId,
+            startsAt: time.startsAt,
+            client: client,
+          )
+        : moving != null
         ? await commands.rescheduleAppointment(
             widget.workspaceId,
             bookingId: moving,
@@ -273,7 +342,7 @@ class _PickerState extends ConsumerState<_Picker> {
             serviceId: _service.id,
             practitionerId: _practitionerId,
             startsAt: time.startsAt,
-            memberId: widget.memberId,
+            memberId: memberId ?? '',
           );
     if (!context.mounted) return;
     ref.invalidate(freeTimesProvider);
@@ -282,8 +351,13 @@ class _PickerState extends ConsumerState<_Picker> {
         _pick(() {});
         ref
           ..invalidate(upcomingSessionsProvider(widget.workspaceId))
-          ..invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: widget.memberId)));
-        if (moving != null) {
+          ..invalidate(rosterDayProvider);
+        if (memberId != null) {
+          ref.invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: memberId)));
+        }
+        if (client != null) {
+          AppSnack.success(context, l10n.appointmentForClientBooked(client.display));
+        } else if (moving != null) {
           AppSnack.success(context, l10n.appointmentMoved);
         } else {
           _toldBooked(context, answer);

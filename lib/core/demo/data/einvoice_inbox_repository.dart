@@ -8,9 +8,18 @@ import '../../../features/money/domain/inbound_einvoice.dart';
 class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
   final List<InboxDocument> documents = [];
 
+  /// #5207 -- the purchase a document is the evidence of; the Demo's
+  /// purchases answer it (null: none is linked).
+  String? Function(String documentId) evidenceOf = (_) => null;
+
   @override
-  Future<List<InboxDocument>> fetchInbox(String workspaceId) async =>
-      List.unmodifiable(documents);
+  Future<List<InboxDocument>> fetchInbox(String workspaceId) async => [
+    for (final d in documents)
+      switch (evidenceOf(d.id)) {
+        final purchase? => d.copyWith(purchaseId: purchase),
+        null => d,
+      },
+  ];
 
   @override
   Future<void> ingest(
@@ -29,6 +38,9 @@ class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
         grossCents: parsed.grossCents,
         status: InboxStatus.received,
         documentType: parsed.documentType,
+        netCents: parsed.netCents,
+        taxCents: parsed.taxCents,
+        dueDate: parsed.dueDate,
       ),
     );
   }
@@ -43,19 +55,9 @@ class FakeEInvoiceInboxRepository implements EInvoiceInboxRepository {
   Future<void> reject(String documentId, String reason) async {
     final i = documents.indexWhere((d) => d.id == documentId);
     if (i < 0) return;
-    final d = documents[i];
-    documents[i] = InboxDocument(
-      id: d.id,
-      number: d.number,
-      issueDate: d.issueDate,
-      currency: d.currency,
-      supplierName: d.supplierName,
-      grossCents: d.grossCents,
+    documents[i] = documents[i].copyWith(
       status: InboxStatus.rejected,
-      documentType: d.documentType,
       rejectReason: reason,
-      supplierId: d.supplierId,
-      supplierNumber: d.supplierNumber,
     );
   }
 }

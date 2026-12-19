@@ -229,7 +229,7 @@ class TimetableClassCard extends ConsumerWidget {
             border: BorderDirectional(start: BorderSide(color: e.retired ? theme.colorScheme.outline : theme.colorScheme.primary, width: AppSpacing.xs)),
           ),
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.sm, AppSpacing.sm, 0, 0),
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm, top: AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

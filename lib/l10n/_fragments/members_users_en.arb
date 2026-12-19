@@ -28,5 +28,29 @@
   "membersGiveRoleChoose": "Which role? Each member is checked on their own; one who cannot be given it is listed with the reason.",
   "@membersGiveRoleChoose": {
     "description": "#3628 users on the members table: the task asks which role"
+  },
+  "membersPartyAll": "All",
+  "@membersPartyAll": {
+    "description": "Members page: party filter that shows every member"
+  },
+  "membersPartyPeople": "People",
+  "@membersPartyPeople": {
+    "description": "Members page: party filter and table chip: the people"
+  },
+  "membersPartyDevices": "Devices",
+  "@membersPartyDevices": {
+    "description": "Members page: party filter and table chip: devices signed in as a kiosk"
+  },
+  "membersPartyCompanies": "Companies",
+  "@membersPartyCompanies": {
+    "description": "Members page: party filter and table chip: companies run as a managed profile"
+  },
+  "memberPartyDevice": "Device",
+  "@memberPartyDevice": {
+    "description": "Members page: the word beside an entry that is a device, not a person"
+  },
+  "memberPartyCompany": "Company",
+  "@memberPartyCompany": {
+    "description": "Members page: the word beside an entry that is a company, not a person"
   }
 }
