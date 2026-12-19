@@ -30182,6 +30182,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewNeedsAttention => 'Needs attention';
 
   @override
+  String get overviewNew => 'New';
+
+  @override
+  String get overviewNewBooking => 'New booking';
+
+  @override
   String get overviewNoPinned =>
       'No tile is pinned: pin the figures you want to see here first.';
 

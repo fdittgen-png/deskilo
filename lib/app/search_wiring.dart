@@ -18,19 +18,15 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/list_detail_route.dart';
-import '../features/money/presentation/widgets/invoice_form_sheet.dart';
-import '../features/money/presentation/widgets/purchase_dialogs.dart';
 import '../features/money/providers/money_providers.dart';
-import '../features/money/providers/purchase_providers.dart';
 import '../features/money/providers/supplier_providers.dart';
 import '../features/search/domain/search_result.dart';
 import '../features/search/presentation/search_palette.dart';
-import '../features/workspace/domain/invite_uri.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
-import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'create_actions.dart';
 import 'search_guide_source.dart';
 import 'search_place_sources.dart';
 import 'shell/desk_frame.dart';
@@ -166,57 +162,22 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
   return fixed;
 }
 
-/// New invoice, New purchase, Invite a member: each where its sheet opens.
+/// New invoice, New purchase, Invite a member (createActions): each where its sheet opens.
 List<SearchOffer> _actions(
   BuildContext context,
   WidgetRef ref, {
   required BuildContext? Function() later,
   required WidgetRef appRef,
 }) {
-  final l10n = context.l10n;
-  final features = ref.watch(enabledFeaturesSyncProvider);
-  final perms = ref.watch(myPermissionsProvider);
-  final workspace = ref.watch(currentWorkspaceProvider).value;
-  SearchOffer action(
-    String id,
-    String title,
-    void Function(BuildContext) run,
-  ) => SearchOffer(
-    SearchResult(
-      id: 'action:$id',
-      kind: SearchKind.action,
-      source: 'actions',
-      title: title,
-      where: l10n.searchKindAction,
-    ),
-    () {
-      final at = later();
-      if (at != null && at.mounted) run(at);
-    },
-  );
-  final wsId = workspace?.id;
+  final where = context.l10n.searchKindAction;
   return [
-    if (features.contains(_F.invoicing) && perms.contains(_P.issueInvoices))
-      action(
-        'new-invoice',
-        l10n.invoiceCreate,
-        (at) => unawaited(showInvoiceIssueSheet(at, appRef)),
-      ),
-    if (wsId != null &&
-        features.contains(_F.purchases) &&
-        perms.contains(_P.managePurchases))
-      action('new-purchase', l10n.searchActionNewPurchase, (at) async {
-        final saved = await showPurchaseBillDialog(at, wsId);
-        if (saved ?? false) appRef.invalidate(purchasesProvider(wsId));
-      }),
-    if (workspace != null &&
-        perms.any({_P.manageMembers, _P.manageConfiguration}.contains))
-      action(
-        'invite',
-        l10n.searchActionInvite,
-        (at) => unawaited(
-          showInviteSheet(at, workspace: workspace, role: InviteRole.user),
-        ),
+    for (final a in createActions(context, ref, appRef: appRef))
+      SearchOffer(
+        SearchResult(id: 'action:${a.id}', kind: SearchKind.action, source: 'actions', title: a.label, where: where),
+        () {
+          final at = later();
+          if (at != null && at.mounted) a.run(at);
+        },
       ),
   ];
 }

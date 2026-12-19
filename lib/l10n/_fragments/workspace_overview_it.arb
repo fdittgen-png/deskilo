@@ -31,5 +31,7 @@
   "overviewPlacesRooms": "Sale riunioni",
   "overviewPlacesParking": "Posti auto",
   "overviewPlacesLine": "{kind}: {used, plural, =0{nessuno} one{1} other{{used}}} su {bookable, plural, one{1 occupato} other{{bookable} occupati}}",
-  "overviewPlacesNone": "La pianta non ha posti prenotabili."
+  "overviewPlacesNone": "La pianta non ha posti prenotabili.",
+  "overviewNew": "Nuovo",
+  "overviewNewBooking": "Nuova prenotazione"
 }

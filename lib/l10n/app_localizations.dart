@@ -47901,6 +47901,18 @@ abstract class AppLocalizations {
   /// **'Needs attention'**
   String get overviewNeedsAttention;
 
+  /// #4935 the Overview's one main action: opens a menu of what the person may create
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get overviewNew;
+
+  /// #4935 a line of the Overview's New menu: opens Reserve to book a place
+  ///
+  /// In en, this message translates to:
+  /// **'New booking'**
+  String get overviewNewBooking;
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:

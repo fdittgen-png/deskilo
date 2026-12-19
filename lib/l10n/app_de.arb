@@ -16922,6 +16922,8 @@
     }
   },
   "overviewNeedsAttention": "Zu erledigen",
+  "overviewNew": "Neu",
+  "overviewNewBooking": "Neue Buchung",
   "overviewNoPinned": "Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"

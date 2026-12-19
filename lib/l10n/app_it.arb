@@ -16922,6 +16922,8 @@
     }
   },
   "overviewNeedsAttention": "Da fare",
+  "overviewNew": "Nuovo",
+  "overviewNewBooking": "Nuova prenotazione",
   "overviewNoPinned": "Nessun riquadro fissato: fissi gli indicatori che vuole vedere qui per primi.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
