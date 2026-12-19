@@ -22557,6 +22557,12 @@ abstract class AppLocalizations {
   /// **'A session you booked starts soon'**
   String get eventSessionReminder;
 
+  /// #5255 events feed: which practitioner asks for a substitute for which class
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asks for a substitute for {service}'**
+  String eventSessionSubstituteLine(String actor, String service);
+
   /// #3510 the alert that a settlement report waits for review
   ///
   /// In en, this message translates to:
@@ -22868,6 +22874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session reminder'**
   String get eventTypeSessionReminder;
+
+  /// #5255 validation domain: a practitioner asks for a substitute for a session of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute for a session'**
+  String get eventTypeSessionSubstitute;
 
   /// #3510 the alert that a settlement report waits for review
   ///
@@ -58153,6 +58165,30 @@ abstract class AppLocalizations {
   /// **'This subscription changed since you opened it: reload it and try again.'**
   String get refusalSessionSubscriptionMoved;
 
+  /// #5255 refusal DKO14 asked: one open request per session
+  ///
+  /// In en, this message translates to:
+  /// **'A substitute has already been requested for this session.'**
+  String get refusalSessionSubstituteAsked;
+
+  /// #5255 refusal DKO14 not_scheduled: a substitute asked for a session closed or called off
+  ///
+  /// In en, this message translates to:
+  /// **'This session is no longer planned.'**
+  String get refusalSessionSubstituteNotScheduled;
+
+  /// #5255 refusal DKO14 note
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long.'**
+  String get refusalSessionSubstituteNote;
+
+  /// #5255 refusal DKO14 started
+  ///
+  /// In en, this message translates to:
+  /// **'This session has already started.'**
+  String get refusalSessionSubstituteStarted;
+
   /// #4352 practitioner engagements: the server refused a supplier of another business
   ///
   /// In en, this message translates to:
@@ -65175,6 +65211,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly subscriptions'**
   String get sessionSubscriptionsSection;
+
+  /// #5255 the roster's day, a session of the practitioner's own still to come: ask those who plan sessions for a substitute
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a substitute'**
+  String get sessionSubstituteAsk;
+
+  /// #5255 the substitute request sheet: what happens to the request (the session and its date and time)
+  ///
+  /// In en, this message translates to:
+  /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. You remain its practitioner until they change it.'**
+  String sessionSubstituteLead(String service, String when);
+
+  /// #5255 the substitute request's answer was lost; sending again uses the same request
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: the request is sent only once.'**
+  String get sessionSubstituteLost;
+
+  /// #5255 the substitute request sheet: the optional note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the planners'**
+  String get sessionSubstituteNote;
+
+  /// #5255 the substitute request sheet: helper under the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: what those who plan sessions should know.'**
+  String get sessionSubstituteNoteHelper;
+
+  /// #5255 the substitute request sheet: the confirming button, sends the request once
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get sessionSubstituteSend;
+
+  /// #5255 after the substitute request was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
+  String get sessionSubstituteSent;
 
   /// #3631 the timetable: sessionTimetableAdd
   ///

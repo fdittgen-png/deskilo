@@ -1,0 +1,15 @@
+{
+  "sessionSubstituteAsk": "Demander un remplaçant",
+  "sessionSubstituteLead": "Les personnes qui planifient les séances reçoivent votre demande pour {service} le {when} et en décident. Vous en restez l'intervenant jusqu'à ce qu'elles le changent.",
+  "sessionSubstituteNote": "Note pour la planification",
+  "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
+  "sessionSubstituteSend": "Envoyer la demande",
+  "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
+  "sessionSubstituteLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : la demande n'est envoyée qu'une fois.",
+  "eventTypeSessionSubstitute": "Remplaçant pour une séance",
+  "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
+  "refusalSessionSubstituteNotScheduled": "Cette séance n'est plus planifiée.",
+  "refusalSessionSubstituteStarted": "Cette séance a déjà commencé.",
+  "refusalSessionSubstituteAsked": "Un remplaçant a déjà été demandé pour cette séance.",
+  "refusalSessionSubstituteNote": "La note est trop longue."
+}

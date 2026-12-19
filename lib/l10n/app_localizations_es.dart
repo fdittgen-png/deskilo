@@ -14457,6 +14457,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventSessionReminder => 'Una sesión que reservó empieza pronto';
 
   @override
+  String eventSessionSubstituteLine(String actor, String service) {
+    return '$actor pide un sustituto para $service';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'el proveedor cambió sus costes después de registrarse',
@@ -14634,6 +14639,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Recordatorio de sesión';
+
+  @override
+  String get eventTypeSessionSubstitute => 'Sustituto para una sesión';
 
   @override
   String get eventTypeSettlementReview => 'Liquidación por revisar';
@@ -36953,6 +36961,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta suscripción cambió desde que la abrió: vuelva a cargarla e inténtelo de nuevo.';
 
   @override
+  String get refusalSessionSubstituteAsked =>
+      'Ya se ha pedido un sustituto para esta sesión.';
+
+  @override
+  String get refusalSessionSubstituteNotScheduled =>
+      'Esta sesión ya no está planificada.';
+
+  @override
+  String get refusalSessionSubstituteNote => 'La nota es demasiado larga.';
+
+  @override
+  String get refusalSessionSubstituteStarted => 'Esta sesión ya ha comenzado.';
+
+  @override
   String get refusalSessionSupplierElsewhere =>
       'Este proveedor pertenece a otro negocio';
 
@@ -41501,6 +41523,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Abonos mensuales';
+
+  @override
+  String get sessionSubstituteAsk => 'Pedir un sustituto';
+
+  @override
+  String sessionSubstituteLead(String service, String when) {
+    return 'Las personas que planifican las sesiones reciben su solicitud para $service el $when y deciden sobre ella. Usted sigue siendo quien la imparte hasta que lo cambien.';
+  }
+
+  @override
+  String get sessionSubstituteLost =>
+      'La respuesta no llegó. Volver a enviarla es seguro: la solicitud se envía una sola vez.';
+
+  @override
+  String get sessionSubstituteNote => 'Nota para la planificación';
+
+  @override
+  String get sessionSubstituteNoteHelper =>
+      'Opcional: lo que deben saber las personas que planifican las sesiones.';
+
+  @override
+  String get sessionSubstituteSend => 'Enviar la solicitud';
+
+  @override
+  String get sessionSubstituteSent =>
+      'Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.';
 
   @override
   String get sessionTimetableAdd => 'Añadir una clase a la semana';

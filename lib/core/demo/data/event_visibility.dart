@@ -68,6 +68,7 @@ const Map<String, List<String>> _viewers = {
   'session_booked': [],
   'session_called_off': [],
   'session_late_check_in': ['checkInSessions'],
+  'session_substitute': ['manageServices'],
   'session_moved': [],
   'session_place_offered': [],
   'session_reminder': [],

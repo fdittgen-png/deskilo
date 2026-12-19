@@ -67,6 +67,7 @@ String _specialLabel(AppLocalizations l10n, EventType type) => switch (type) {
   EventType.leaseChange => l10n.eventTypeLeaseChange,
   EventType.commitmentVariance => l10n.eventTypeCommitmentVariance,
   EventType.sessionLateCheckIn => l10n.eventTypeSessionLateCheckIn,
+  EventType.sessionSubstitute => l10n.eventTypeSessionSubstitute,
   _ => l10n.eventTypeUnknown,
 };
 

@@ -1,0 +1,15 @@
+{
+  "sessionSubstituteAsk": "Chiedere un sostituto",
+  "sessionSubstituteLead": "Le persone che pianificano le sessioni ricevono la Sua richiesta per {service} il {when} e decidono. Lei ne resta l'insegnante finché non lo cambiano.",
+  "sessionSubstituteNote": "Nota per la pianificazione",
+  "sessionSubstituteNoteHelper": "Facoltativo: ciò che le persone che pianificano le sessioni devono sapere.",
+  "sessionSubstituteSend": "Inviare la richiesta",
+  "sessionSubstituteSent": "La Sua richiesta di un sostituto è stata inviata. Lei resta l'insegnante di questa sessione finché la pianificazione non lo cambia.",
+  "sessionSubstituteLost": "La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.",
+  "eventTypeSessionSubstitute": "Sostituto per una sessione",
+  "eventSessionSubstituteLine": "{actor} chiede un sostituto per {service}",
+  "refusalSessionSubstituteNotScheduled": "Questa sessione non è più pianificata.",
+  "refusalSessionSubstituteStarted": "Questa sessione è già iniziata.",
+  "refusalSessionSubstituteAsked": "Per questa sessione è già stato chiesto un sostituto.",
+  "refusalSessionSubstituteNote": "La nota è troppo lunga."
+}

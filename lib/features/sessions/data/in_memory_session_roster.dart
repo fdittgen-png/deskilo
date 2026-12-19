@@ -34,6 +34,12 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// The request ids this port answered, for a test that proves a resend.
   int get answered => _answers.length;
 
+  /// #5255 -- [sessionId] when it is a session of the caller's practitioner, else null.
+  SessionRoster? ownSession(String sessionId) => _mine.contains(sessionId) ? _sessions[sessionId] : null;
+
+  /// The clock the rules read.
+  DateTime now() => _now();
+
   /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
   void close(String sessionId) {
     final s = _sessions[sessionId];
