@@ -238,6 +238,11 @@ const Map<String, String> _notExported = {
           'payment a customer declared, or to a refund paid on a credit note; it '
           'names who attached it (a member) but is an accounting history of the '
           'space, and posts nothing',
+  'bank_line_pairs':
+      '#5285 — the append-only record of two bank movements paired as a '
+          'transfer between the business\'s own accounts; it names who paired '
+          'them (a member) but is an accounting history of the space, and posts '
+          'nothing',
   'bank_line_payment_reversals':
       '#5136 — the append-only record of such a payment taken back; it names '
           'who took it back (a member) but is an accounting history of the '
