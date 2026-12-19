@@ -89,7 +89,7 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
 
   Future<void> _pick() async {
     final file = await ref.read(filePickerProvider)(_types);
-    if (file == null) return;
+    if (file == null || !mounted) return;
     await _take(file);
   }
 
