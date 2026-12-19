@@ -9520,6 +9520,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La période de facturation doit être un mois (AAAA-MM). Rien n\'a été enregistré.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'Le prix de ce service est désormais de $price. Rien n\'a été enregistré : vérifiez-le et enregistrez à nouveau.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'La quantité doit être comprise entre 1 et 999. Rien n\'a été enregistré.';
 
@@ -10006,6 +10011,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countryNameUS => 'États-Unis';
+
+  @override
+  String countryUnknownRecovery(String code) {
+    return 'Le pays de cet espace ($code) ne figure pas dans la liste de l\'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l\'espace.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'Le pays de cet espace ($code) demande une version plus récente de l\'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l\'application à jour.';
+  }
 
   @override
   String get courtesyHint =>
@@ -10696,7 +10711,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoExamplesTitle => 'Ou commencez par un exemple';
 
   @override
+  String get demoNameApplesCrate => 'Pommes, cagette';
+
+  @override
+  String get demoNameBackRoom => 'Arrière-boutique';
+
+  @override
   String get demoNameBakeryCounter => 'Comptoir boulangerie';
+
+  @override
+  String get demoNameBlue => 'Bleu';
 
   @override
   String get demoNameBoardroom => 'Salle de réunion';
@@ -10705,13 +10729,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameBottleDeposit => 'Consigne bouteille';
 
   @override
+  String get demoNameBranchShop => 'Boutique annexe';
+
+  @override
+  String get demoNameCentralDepot => 'Dépôt central';
+
+  @override
   String get demoNameCoffeeBeans => 'Café en grains';
+
+  @override
+  String get demoNameDepotReserve => 'Réserve du dépôt';
+
+  @override
+  String get demoNameEyeLevel => 'Hauteur des yeux';
 
   @override
   String get demoNameFirstFloor => 'Premier étage';
 
   @override
   String get demoNameFrontCounter => 'Comptoir';
+
+  @override
+  String get demoNameGiftBasket => 'Panier garni';
 
   @override
   String get demoNameGroundFloor => 'Rez-de-chaussée';
@@ -10721,6 +10760,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Salle principale';
+
+  @override
+  String get demoNameMainStore => 'Réserve principale';
 
   @override
   String get demoNameMarketStall => 'Stand du marché';
@@ -10733,6 +10775,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Places de stationnement';
+
+  @override
+  String get demoNameRed => 'Rouge';
+
+  @override
+  String get demoNameSalesFloor => 'Surface de vente';
+
+  @override
+  String get demoNameShelfA => 'Étagère A';
+
+  @override
+  String get demoNameSize => 'Taille';
 
   @override
   String get demoNameSyrup => 'Sirop';
@@ -28737,9 +28791,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Pas suspendu : non réactivé';
 
   @override
-  String get membersPartyAll => 'Tous';
-
-  @override
   String get membersPartyCompanies => 'Entreprises';
 
   @override
@@ -46039,6 +46090,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous n’avons pas pu confirmer l’émission de la facture. Vérifiez à nouveau avant d’en émettre une autre.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString jours',
+      one: '$countString jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'heure';
 
   @override
@@ -56961,6 +57027,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign =>
+      'Le papier de la mise en page de chaque document';
 
   @override
   String workspacePaperFollows(String paper, String country) {

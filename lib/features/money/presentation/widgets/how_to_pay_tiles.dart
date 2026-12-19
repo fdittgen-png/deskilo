@@ -47,9 +47,8 @@ if (instructions.bankCode.trim().isNotEmpty)
     key: const Key('howToPayBankCode'),
     icon: Icons.route_outlined,
     title: bankCodeLabelFor(
-      CountryCatalog.byCode(
-        ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
-      ).scheme,
+      // #5115 -- no business yet, or a country not listed: the plain name, no country's
+      CountryCatalog.lookup(ref.watch(currentWorkspaceProvider).value?.countryCode)?.scheme,
       sortCode: l10n.paymentSortCodeLabel,
       routingNumber:
           l10n.paymentRoutingNumberLabel,

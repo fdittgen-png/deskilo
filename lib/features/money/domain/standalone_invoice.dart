@@ -420,3 +420,6 @@ const lineUnitHour = 'h';
 /// #4817 -- the composer's own units by their code: its hour and its job (its piece is [lineUnitPiece]).
 const lineUnitComposerHour = 'hour';
 const lineUnitJob = 'job';
+
+/// #5281 -- the composer's day.
+const lineUnitDay = 'day';

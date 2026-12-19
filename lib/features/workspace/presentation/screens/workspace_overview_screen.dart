@@ -25,6 +25,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/house/house_prices.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
@@ -443,6 +444,7 @@ class _IndicatorTile extends ConsumerWidget {
       note: l10n.overviewThisMonth,
       trend: trend?.direction,
       trendChange: trend?.words,
+      trendPoints: trend?.points ?? const [],
       // #4924 -- the indicator chosen, asked as the tile asked it (this month):
       // the page opens on that analysis, not on the whole dashboard.
       onTap: () => context.push(
@@ -455,21 +457,19 @@ class _IndicatorTile extends ConsumerWidget {
   }
 }
 
-/// #4935 -- how this month compares with the one before, read from the module's own series and judged as its page
-/// judges it (biBasis): the arrow and the words, "≈" while the month runs; none for a module that compares nothing,
-/// a month without a figure, or a previous month unfinished or missing (a gap is never a zero).
+/// #4935 -- how this month compares with the one before, read from the module's own series (the analytics page's, so
+/// one read serves both) and judged as its page judges it (biBasis): the arrow and the words, "≈" while the month
+/// runs; none for a month without a figure or a previous month unfinished or missing (a gap is never a zero). The
+/// finished periods draw the tile's line; a module that compares nothing has neither.
 extension on _IndicatorTile {
-  ({KpiTrendDirection direction, String words})? _trend(
-    BuildContext context,
-    WidgetRef ref,
-    BiResult? result,
-    BiModuleView view,
-  ) {
+  ({KpiTrendDirection? direction, String? words, List<num?> points})? _trend(
+      BuildContext context, WidgetRef ref, BiResult? result, BiModuleView view) {
     if (result == null || !module.comparisons.contains(BiComparison.previousPeriod)) return null;
-    final series = ref
-        .watch(biModuleSeriesProvider(workspaceId, module.id, result.period.grain, result.period, 2))
-        .value;
+    final grain = result.period.grain;
+    final length = biSeriesLength(grain, ref.watch(activeSettingsProvider));
+    final series = ref.watch(biModuleSeriesProvider(workspaceId, module.id, grain, result.period, length)).value;
     if (series == null) return null;
+    final points = [for (final p in series.points) if (p.complete) p.value else null];
     final interval = biInterval(result.period);
     final compared = biChangeVsPrevious(
       series,
@@ -478,7 +478,7 @@ extension on _IndicatorTile {
       now: ref.read(clockProvider).now(),
       aggregation: module.aggregation,
     );
-    if (compared == null) return null;
+    if (compared == null) return (direction: null, words: null, points: points);
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
     final words = biChangeLabel(
@@ -492,9 +492,7 @@ extension on _IndicatorTile {
       BiDirection.down => KpiTrendDirection.down,
       BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
     };
-    return (
-      direction: direction,
-      words: l10n.biChangeVsPrevious('${compared.provisional ? '≈ ' : ''}$words'),
-    );
+    final said = l10n.biChangeVsPrevious('${compared.provisional ? '≈ ' : ''}$words');
+    return (direction: direction, words: said, points: points);
   }
 }

@@ -4973,6 +4973,15 @@
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
+  "consumptionRefusedPrice": "Der Preis dieser Leistung beträgt jetzt {price}. Nichts wurde erfasst: Prüfen Sie ihn und erfassen Sie erneut.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "Die Menge muss zwischen 1 und 999 liegen. Es wurde nichts erfasst.",
   "consumptionRefusedStock": "Nicht genug auf Lager. Es wurde nichts erfasst.",
   "conversationAddPeople": "Mitglieder hinzufügen",
@@ -5232,6 +5241,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
+  "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courtesyHint": "Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -5711,9 +5722,21 @@
   "demoExampleStudio": "Die Kurse der Woche planen",
   "demoExampleStudioWho": "Als Inhaber eines Studios",
   "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
+  "demoNameApplesCrate": "Äpfel, Kiste",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Lagerraum",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Bäckertheke",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blau",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Konferenzraum",
   "@demoNameBoardroom": {
@@ -5723,9 +5746,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Filiale",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Zentrallager",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Kaffeebohnen",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depotreserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Augenhöhe",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Erster Stock",
   "@demoNameFirstFloor": {
@@ -5734,6 +5773,10 @@
   "demoNameFrontCounter": "Ladentheke",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Geschenkkorb",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Erdgeschoss",
   "@demoNameGroundFloor": {
@@ -5746,6 +5789,10 @@
   "demoNameMainRoom": "Hauptraum",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Hauptlager",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Marktstand",
   "@demoNameMarketStall": {
@@ -5762,6 +5809,22 @@
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rot",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Verkaufsfläche",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Regal A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Größe",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Sirup",
   "@demoNameSyrup": {
@@ -16067,7 +16130,6 @@
   "membersOutcomeScheduled": "Wirksam am {date}",
   "membersOutcomeUnchanged": "Bereits so: nichts zu ändern",
   "membersOutcomeWrongStatus": "Nicht pausiert: nicht reaktiviert",
-  "membersPartyAll": "Alle",
   "membersPartyCompanies": "Unternehmen",
   "membersPartyDevices": "Geräte",
   "membersPartyPeople": "Personen",
@@ -25647,6 +25709,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -32017,6 +32080,7 @@
   },
   "workspaceNameLabel": "Name des Workspace",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "Das Papier des Layouts jedes Dokuments",
   "workspacePaperFollows": "{paper} (üblich: {country})",
   "workspacePaperHelper": "Eine Rechnung behält das Papier, auf dem sie ausgestellt wurde.",
   "workspacePaperLabel": "Papier der Dokumente",

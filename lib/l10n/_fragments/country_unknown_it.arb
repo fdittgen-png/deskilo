@@ -1,0 +1,5 @@
+{
+  "countryUnknownRecovery": "Il paese di questo spazio ({code}) non è nell'elenco dell'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.",
+  "countryUnsupportedRecovery": "Il paese di questo spazio ({code}) richiede una versione più recente dell'app. I dati che ne dipendono non sono proposti: aggiorni l'app.",
+  "workspacePaperByDesign": "La carta dell'impaginazione di ciascun documento"
+}

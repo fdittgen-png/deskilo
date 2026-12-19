@@ -9,7 +9,8 @@
 //   `# text`   → document title        `## text` → section heading
 //   `> text`   → small muted text      `---`     → accent divider
 //   `a | b`    → table row, cells after the first right-aligned
-//   `= a | b`  → bold table row (headers, totals)
+//   `= a | b`  → bold table row (headers, totals); so is `**a** | **b**`
+//   `**text**` → never printed as markers (#4861): dropped elsewhere
 //   blank line → vertical spacing      anything else → body text
 //   `![name]` → an image from the workspace's report-image library
 //   (#488) — the logo, a stamp, a signature scan; unresolved names
@@ -246,24 +247,29 @@ List<ReportBlock> _parseLines(List<String> lines) {
           trimmed.substring(2, trimmed.length - 1).trim()));
       continue;
     }
-    if (trimmed == '---') {
-      blocks.add(const ReportDivider());
-    } else if (trimmed.startsWith('## ')) {
-      blocks.add(ReportSubheading(trimmed.substring(3).trim()));
-    } else if (trimmed.startsWith('# ')) {
-      blocks.add(ReportHeading(trimmed.substring(2).trim()));
-    } else if (trimmed.startsWith('> ')) {
-      blocks.add(ReportMuted(trimmed.substring(2).trim()));
-    } else if (trimmed.contains('|')) {
-      final bold = trimmed.startsWith('= ');
-      final rowText = bold ? trimmed.substring(2) : trimmed;
-      blocks.add(ReportTableRow(
-        [for (final cell in rowText.split('|')) cell.trim()],
-        bold: bold,
-      ));
-    } else {
-      blocks.add(ReportText(trimmed));
-    }
+    blocks.add(_lineBlock(trimmed));
   }
   return blocks;
 }
+
+/// One line of markup that is neither a column group nor an image: a divider, a heading, a muted line, a table row or text.
+ReportBlock _lineBlock(String trimmed) {
+  if (trimmed == '---') return const ReportDivider();
+  if (trimmed.startsWith('## ')) return ReportSubheading(_plain(trimmed.substring(3).trim()));
+  if (trimmed.startsWith('# ')) return ReportHeading(_plain(trimmed.substring(2).trim()));
+  if (trimmed.startsWith('> ')) return ReportMuted(_plain(trimmed.substring(2).trim()));
+  if (!trimmed.contains('|')) return ReportText(_plain(trimmed));
+  final marked = trimmed.startsWith('= ');
+  final cells = [for (final cell in (marked ? trimmed.substring(2) : trimmed).split('|')) cell.trim()];
+  final filled = cells.where((c) => c.isNotEmpty);
+  return ReportTableRow(
+    [for (final cell in cells) _plain(cell)],
+    bold: marked || filled.isNotEmpty && filled.every(_strong),
+  );
+}
+
+/// #4861 -- `**text**`, the bold a person writes in a band, is never printed as such: a table row whose every filled cell is
+/// wrapped in it is a bold row (`= a | b`), and the markers are dropped from whatever else carries them.
+bool _strong(String cell) => cell.length > 4 && cell.startsWith('**') && cell.endsWith('**');
+
+String _plain(String text) => text.contains('**') ? text.replaceAll('**', '') : text;

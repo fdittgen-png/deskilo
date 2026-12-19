@@ -20,7 +20,8 @@ class OnboardingCountryField extends StatelessWidget {
     return AppDropdownField<String>(
       key: const ValueKey('onboarding-workspace-country-label'),
       label: l10n.workspaceCountryLabel,
-      value: countryCode,
+      // #5115 -- no suggestion, or one the catalogue does not list: none is chosen until the person picks one
+      value: CountryCatalog.isKnown(countryCode) ? countryCode.toUpperCase() : null,
       items: [for (final country in CountryCatalog.countries) (country.code, localizedCountryName(l10n, country.code))],
       onChanged: (code) {
         if (code != null) onChanged(code);

@@ -40,6 +40,10 @@ class DemoTillDrawer implements TillDrawerPort {
   DemoTseSigner? get tse => _t.tse;
   set tse(DemoTseSigner? signer) => _t.tse = signer;
 
+  /// #4819 -- the Demo's day, which signed cash is stamped with.
+  DateTime Function()? get clock => _t.clock;
+  set clock(DateTime Function()? read) => _t.clock = read;
+
   /// #4614 -- what the TSE signed for each entry, by its id.
   Map<String, Map<String, Object?>> get signedEntries => _t.signedEntries;
 

@@ -12321,6 +12321,15 @@
   "@consumptionRefusedPeriod": {
     "description": "#1449 consumption_refusals"
   },
+  "consumptionRefusedPrice": "The price of this service is now {price}. Nothing was recorded: check it and record again.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "The quantity must be between 1 and 999. Nothing was recorded.",
   "@consumptionRefusedQuantity": {
     "description": "#1449 consumption_refusals"
@@ -13038,6 +13047,24 @@
   "countryNameUS": "United States",
   "@countryNameUS": {
     "description": "Shown as the text in country names (core)."
+  },
+  "countryUnknownRecovery": "This workspace's country ({code}) is not in this app's list. The details that depend on it are not offered: choose the country in the workspace settings.",
+  "@countryUnknownRecovery": {
+    "description": "#5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "countryUnsupportedRecovery": "This workspace's country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.",
+  "@countryUnsupportedRecovery": {
+    "description": "#5115 the workspace's country is in the reference data with a banking scheme this app version has no form for",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "courtesyHint": "Printed before your name on documents. \"None\" prints the name alone.",
   "@courtesyHint": {
@@ -13997,9 +14024,21 @@
   "@demoExamplesTitle": {
     "description": "#4952 the Demo entry's examples: demoExamplesTitle"
   },
+  "demoNameApplesCrate": "Apples, crate",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Back room",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Bakery counter",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blue",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Boardroom",
   "@demoNameBoardroom": {
@@ -14009,9 +14048,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Branch shop",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Central depot",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Coffee beans",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depot reserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Eye level",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "First floor",
   "@demoNameFirstFloor": {
@@ -14020,6 +14075,10 @@
   "demoNameFrontCounter": "Front counter",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Gift basket",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Ground floor",
   "@demoNameGroundFloor": {
@@ -14032,6 +14091,10 @@
   "demoNameMainRoom": "Main room",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Main store",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Market stall",
   "@demoNameMarketStall": {
@@ -14048,6 +14111,22 @@
   "demoNameParking": "Parking",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Red",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Sales floor",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Shelf A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Size",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Syrup",
   "@demoNameSyrup": {
@@ -37503,10 +37582,6 @@
   "@membersOutcomeWrongStatus": {
     "description": "#3618 members at the desk: one member's outcome"
   },
-  "membersPartyAll": "All",
-  "@membersPartyAll": {
-    "description": "Members page: party filter that shows every member"
-  },
   "membersPartyCompanies": "Companies",
   "@membersPartyCompanies": {
     "description": "Members page: party filter and table chip: companies run as a managed profile"
@@ -59109,6 +59184,16 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "@standaloneUnitDaysCount": {
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitHour": "hour",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -73234,6 +73319,10 @@
   "workspacePaperA4": "A4",
   "@workspacePaperA4": {
     "description": "#3852 settings: the A4 paper"
+  },
+  "workspacePaperByDesign": "The paper of each document's design",
+  "@workspacePaperByDesign": {
+    "description": "#5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper"
   },
   "workspacePaperFollows": "{paper} (usual in {country})",
   "@workspacePaperFollows": {

@@ -51,19 +51,50 @@ void main() {
     );
   });
 
-  test('byCode answers every code, in either case', () {
+  test('lookup answers every code, in either case', () {
     for (final (code, currency, zone, scheme) in _golden) {
       for (final spelled in [code, code.toLowerCase()]) {
-        final c = CountryCatalog.byCode(spelled);
+        final c = CountryCatalog.lookup(spelled)!;
         expect((c.code, c.currencyCode, c.defaultTimezone, c.scheme), (code, currency, zone, scheme));
         expect(CountryCatalog.isKnown(spelled), isTrue);
       }
     }
   });
 
-  test('an unknown code reads as the fallback country, and is not known', () {
-    expect(CountryCatalog.byCode('ZZ').code, 'FR');
+  // #5115 -- the defect was `byCode('ZZ')` answering France: no code is ever read as another country.
+  test('an unknown code is unknown, never another country, and keeps its raw value', () {
+    expect(CountryCatalog.lookup('ZZ'), isNull);
+    expect(CountryCatalog.resolve(' zz '), isA<CountryUnknown>().having((u) => u.raw, 'raw', 'zz'));
     expect(CountryCatalog.isKnown('ZZ'), isFalse);
     expect(CountryCatalog.isKnown(''), isFalse);
+  });
+
+  test('no code (a business loading or missing) is missing, not a country', () {
+    expect(CountryCatalog.resolve(null), isA<CountryMissing>());
+    expect(CountryCatalog.resolve('  '), isA<CountryMissing>());
+    expect(CountryCatalog.lookup(null), isNull);
+  });
+
+  test('FR is France explicitly', () {
+    expect(CountryCatalog.resolve('fr'), isA<CountryKnown>().having((k) => k.country.code, 'code', 'FR'));
+  });
+
+  group('an installed catalogue', () {
+    tearDown(CountryCatalog.reset);
+
+    test('a store country of a scheme the app cannot bank in is unsupported, not unknown', () {
+      CountryCatalog.install(const [Country('BE', 'EUR', 'Europe/Brussels')], unsupported: {'au'});
+      expect(CountryCatalog.resolve('AU'), isA<CountryUnsupported>().having((u) => u.raw, 'raw', 'AU'));
+      expect(CountryCatalog.lookup('AU'), isNull);
+      expect(CountryCatalog.resolve('FR'), isA<CountryUnknown>(),
+          reason: 'the installed rows, not the bundled copy, say what is known');
+    });
+
+    test('an empty answer changes nothing, the unsupported codes included', () {
+      CountryCatalog.install(const [Country('BE', 'EUR', 'Europe/Brussels')], unsupported: {'AU'});
+      CountryCatalog.install(const [], unsupported: {'NZ'});
+      expect(CountryCatalog.resolve('AU'), isA<CountryUnsupported>());
+      expect(CountryCatalog.resolve('NZ'), isA<CountryUnknown>());
+    });
   });
 }

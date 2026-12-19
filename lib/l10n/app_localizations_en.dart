@@ -9418,6 +9418,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The billing period must be a month (YYYY-MM). Nothing was recorded.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'The price of this service is now $price. Nothing was recorded: check it and record again.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'The quantity must be between 1 and 999. Nothing was recorded.';
 
@@ -9902,6 +9907,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryNameUS => 'United States';
+
+  @override
+  String countryUnknownRecovery(String code) {
+    return 'This workspace\'s country ($code) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'This workspace\'s country ($code) needs a newer version of the app. The details that depend on it are not offered: please update the app.';
+  }
 
   @override
   String get courtesyHint =>
@@ -10580,7 +10595,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExamplesTitle => 'Or start with an example';
 
   @override
+  String get demoNameApplesCrate => 'Apples, crate';
+
+  @override
+  String get demoNameBackRoom => 'Back room';
+
+  @override
   String get demoNameBakeryCounter => 'Bakery counter';
+
+  @override
+  String get demoNameBlue => 'Blue';
 
   @override
   String get demoNameBoardroom => 'Boardroom';
@@ -10589,13 +10613,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameBottleDeposit => 'Bottle deposit';
 
   @override
+  String get demoNameBranchShop => 'Branch shop';
+
+  @override
+  String get demoNameCentralDepot => 'Central depot';
+
+  @override
   String get demoNameCoffeeBeans => 'Coffee beans';
+
+  @override
+  String get demoNameDepotReserve => 'Depot reserve';
+
+  @override
+  String get demoNameEyeLevel => 'Eye level';
 
   @override
   String get demoNameFirstFloor => 'First floor';
 
   @override
   String get demoNameFrontCounter => 'Front counter';
+
+  @override
+  String get demoNameGiftBasket => 'Gift basket';
 
   @override
   String get demoNameGroundFloor => 'Ground floor';
@@ -10605,6 +10644,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Main room';
+
+  @override
+  String get demoNameMainStore => 'Main store';
 
   @override
   String get demoNameMarketStall => 'Market stall';
@@ -10617,6 +10659,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameRed => 'Red';
+
+  @override
+  String get demoNameSalesFloor => 'Sales floor';
+
+  @override
+  String get demoNameShelfA => 'Shelf A';
+
+  @override
+  String get demoNameSize => 'Size';
 
   @override
   String get demoNameSyrup => 'Syrup';
@@ -28399,9 +28453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Not paused: not resumed';
 
   @override
-  String get membersPartyAll => 'All';
-
-  @override
   String get membersPartyCompanies => 'Companies';
 
   @override
@@ -45474,6 +45525,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'We could not confirm whether the invoice was issued. Look again before issuing anything else.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'hour';
 
   @override
@@ -56264,6 +56330,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign => 'The paper of each document\'s design';
 
   @override
   String workspacePaperFollows(String paper, String country) {

@@ -120,6 +120,11 @@ PaymentTermProfile? profileInForce(List<PaymentTermProfile> profiles, String? ow
     ? profiles.where((p) => p.isDefault).firstOrNull
     : profiles.where((p) => p.id == ownId).firstOrNull;
 
+/// #4862 -- the day a new invoice of service [day] is offered to fall due: after the [terms] in force where the business keeps
+/// profiles, else after the registered term of [days].
+DateTime offeredDueOn(DateTime day, PaymentTermProfile? terms, {required int days}) =>
+    terms?.dueOn(day) ?? paymentTermDueOn(day, days);
+
 /// The day a document dated [day] falls due after [days], to the end of that month when [endOfMonth] (`payment_term_due_on`).
 @visibleForTesting
 DateTime paymentTermDueOn(DateTime day, int days, {bool endOfMonth = false}) {

@@ -1,0 +1,24 @@
+{
+  "countryUnknownRecovery": "This workspace's country ({code}) is not in this app's list. The details that depend on it are not offered: choose the country in the workspace settings.",
+  "@countryUnknownRecovery": {
+    "description": "#5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "countryUnsupportedRecovery": "This workspace's country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.",
+  "@countryUnsupportedRecovery": {
+    "description": "#5115 the workspace's country is in the reference data with a banking scheme this app version has no form for",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "workspacePaperByDesign": "The paper of each document's design",
+  "@workspacePaperByDesign": {
+    "description": "#5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper"
+  }
+}

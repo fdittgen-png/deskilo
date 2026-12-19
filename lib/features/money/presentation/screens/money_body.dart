@@ -76,7 +76,7 @@ class MoneyBody extends ConsumerWidget {
             periodHeader: periodHeader,
             cards: content.cards(occurrenceCards, exposure),
             actions: content.faceActions(),
-            pages: content.pages(),
+            pages: content.pages(occurrenceCards, exposure),
           ),
         AsyncData() => classic,
         AsyncError(:final error) => ReadFailureBanner(

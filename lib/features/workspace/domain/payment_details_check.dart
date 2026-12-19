@@ -75,15 +75,16 @@ PaymentDetailProblem? _bicProblem(String raw) {
 }
 
 /// The problem of [raw] as the bank code of [scheme], or null when it is one (or empty). An IBAN country's
-/// bank code is part of its IBAN, so it is not checked on its own.
-PaymentDetailProblem? _bankCodeProblem(String raw, BankingScheme scheme) {
+/// bank code is part of its IBAN, so it is not checked on its own; #5115: nor is one of a country the app does not
+/// know (null), whose shape the server holds.
+PaymentDetailProblem? _bankCodeProblem(String raw, BankingScheme? scheme) {
   final code = _compact(raw);
   if (code.isEmpty) return null;
   final ok = switch (scheme) {
     BankingScheme.uk => RegExp(r'^[0-9]{6}$').hasMatch(code),
     BankingScheme.us => RegExp(r'^[0-9]{9}$').hasMatch(code) && _abaChecksum(code),
     BankingScheme.ca => RegExp(r'^[0-9]{8}$').hasMatch(code),
-    BankingScheme.sepa || BankingScheme.ch => true,
+    BankingScheme.sepa || BankingScheme.ch || null => true,
   };
   return ok ? null : PaymentDetailProblem.bankCodeShape;
 }
@@ -99,7 +100,8 @@ bool _abaChecksum(String digits) {
 }
 
 /// Every problem of [instructions] for a business banking by [scheme], by field name; empty when all is right.
-Map<String, PaymentDetailProblem> paymentDetailProblems(PaymentInstructions instructions, BankingScheme scheme) => {
+/// #5115 -- a null [scheme] (a country the app does not know) checks only what holds everywhere.
+Map<String, PaymentDetailProblem> paymentDetailProblems(PaymentInstructions instructions, BankingScheme? scheme) => {
       'iban': ?_ibanProblem(instructions.iban),
       if (scheme == BankingScheme.ch) 'qrIban': ?_qrIbanProblem(instructions.qrIban),
       'bic': ?_bicProblem(instructions.bic),

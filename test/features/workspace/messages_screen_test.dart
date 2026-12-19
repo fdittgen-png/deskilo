@@ -125,7 +125,7 @@ void main() {
       for (final path in const [
         'lib/features/members/presentation/screens/directory_screen.dart',
         'lib/features/events/presentation/widgets/note_row.dart',
-        'lib/features/workspace/presentation/screens/members_screen.dart',
+        'lib/features/workspace/presentation/widgets/member_sheet_tiles.dart',
         'lib/features/workspace/presentation/widgets/member_note_sheet.dart',
         'lib/features/reservations/presentation/widgets/message_reserver.dart',
       ]) {

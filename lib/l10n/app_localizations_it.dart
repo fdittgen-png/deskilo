@@ -9478,6 +9478,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il periodo di fatturazione deve essere un mese (AAAA-MM). Non è stato registrato nulla.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'Il prezzo di questo servizio è ora $price. Non è stato registrato nulla: verificalo e registra di nuovo.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'La quantità deve essere tra 1 e 999. Non è stato registrato nulla.';
 
@@ -9964,6 +9969,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get countryNameUS => 'Stati Uniti';
+
+  @override
+  String countryUnknownRecovery(String code) {
+    return 'Il paese di questo spazio ($code) non è nell\'elenco dell\'app. I dati che ne dipendono non sono proposti: scelga il paese nelle impostazioni dello spazio.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'Il paese di questo spazio ($code) richiede una versione più recente dell\'app. I dati che ne dipendono non sono proposti: aggiorni l\'app.';
+  }
 
   @override
   String get courtesyHint =>
@@ -10648,7 +10663,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoExamplesTitle => 'Oppure inizi con un esempio';
 
   @override
+  String get demoNameApplesCrate => 'Mele, cassetta';
+
+  @override
+  String get demoNameBackRoom => 'Retrobottega';
+
+  @override
   String get demoNameBakeryCounter => 'Banco della panetteria';
+
+  @override
+  String get demoNameBlue => 'Blu';
 
   @override
   String get demoNameBoardroom => 'Sala riunioni';
@@ -10657,13 +10681,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameBottleDeposit => 'Vuoto a rendere';
 
   @override
+  String get demoNameBranchShop => 'Negozio filiale';
+
+  @override
+  String get demoNameCentralDepot => 'Deposito centrale';
+
+  @override
   String get demoNameCoffeeBeans => 'Caffè in grani';
+
+  @override
+  String get demoNameDepotReserve => 'Riserva del deposito';
+
+  @override
+  String get demoNameEyeLevel => 'Altezza occhi';
 
   @override
   String get demoNameFirstFloor => 'Primo piano';
 
   @override
   String get demoNameFrontCounter => 'Bancone';
+
+  @override
+  String get demoNameGiftBasket => 'Cesto regalo';
 
   @override
   String get demoNameGroundFloor => 'Piano terra';
@@ -10673,6 +10712,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Sala principale';
+
+  @override
+  String get demoNameMainStore => 'Magazzino principale';
 
   @override
   String get demoNameMarketStall => 'Banco del mercato';
@@ -10685,6 +10727,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parcheggio';
+
+  @override
+  String get demoNameRed => 'Rosso';
+
+  @override
+  String get demoNameSalesFloor => 'Area vendita';
+
+  @override
+  String get demoNameShelfA => 'Scaffale A';
+
+  @override
+  String get demoNameSize => 'Taglia';
 
   @override
   String get demoNameSyrup => 'Sciroppo';
@@ -28648,9 +28702,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Non sospeso: non riattivato';
 
   @override
-  String get membersPartyAll => 'Tutti';
-
-  @override
   String get membersPartyCompanies => 'Aziende';
 
   @override
@@ -45896,6 +45947,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non abbiamo potuto confermare se la fattura è stata emessa. Verifichi di nuovo prima di emetterne un’altra.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString giorni',
+      one: '$countString giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'ora';
 
   @override
@@ -56796,6 +56862,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign =>
+      'La carta dell\'impaginazione di ciascun documento';
 
   @override
   String workspacePaperFollows(String paper, String country) {

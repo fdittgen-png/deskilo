@@ -4973,6 +4973,15 @@
   "consumptionRecorded": "Consommation enregistrée — en attente de confirmation.",
   "consumptionRefusedInactive": "Ce service n'est plus proposé. Rien n'a été enregistré.",
   "consumptionRefusedPeriod": "La période de facturation doit être un mois (AAAA-MM). Rien n'a été enregistré.",
+  "consumptionRefusedPrice": "Le prix de ce service est désormais de {price}. Rien n'a été enregistré : vérifiez-le et enregistrez à nouveau.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "La quantité doit être comprise entre 1 et 999. Rien n'a été enregistré.",
   "consumptionRefusedStock": "Stock insuffisant. Rien n'a été enregistré.",
   "conversationAddPeople": "Ajouter des membres",
@@ -5232,6 +5241,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "États-Unis",
+  "countryUnknownRecovery": "Le pays de cet espace ({code}) ne figure pas dans la liste de l'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l'espace.",
+  "countryUnsupportedRecovery": "Le pays de cet espace ({code}) demande une version plus récente de l'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l'application à jour.",
   "courtesyHint": "Imprimée devant votre nom sur les documents. « Aucune » n'imprime que le nom.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -5711,9 +5722,21 @@
   "demoExampleStudio": "Planifier les cours de la semaine",
   "demoExampleStudioWho": "En tant que propriétaire d'un studio",
   "demoExamplesTitle": "Ou commencez par un exemple",
+  "demoNameApplesCrate": "Pommes, cagette",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Arrière-boutique",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Comptoir boulangerie",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Bleu",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Salle de réunion",
   "@demoNameBoardroom": {
@@ -5723,9 +5746,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Boutique annexe",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Dépôt central",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Café en grains",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Réserve du dépôt",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Hauteur des yeux",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Premier étage",
   "@demoNameFirstFloor": {
@@ -5734,6 +5773,10 @@
   "demoNameFrontCounter": "Comptoir",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Panier garni",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Rez-de-chaussée",
   "@demoNameGroundFloor": {
@@ -5746,6 +5789,10 @@
   "demoNameMainRoom": "Salle principale",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Réserve principale",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Stand du marché",
   "@demoNameMarketStall": {
@@ -5762,6 +5809,22 @@
   "demoNameParking": "Places de stationnement",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rouge",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Surface de vente",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Étagère A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Taille",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Sirop",
   "@demoNameSyrup": {
@@ -16067,7 +16130,6 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
-  "membersPartyAll": "Tous",
   "membersPartyCompanies": "Entreprises",
   "membersPartyDevices": "Appareils",
   "membersPartyPeople": "Personnes",
@@ -25647,6 +25709,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} jour} other{{count} jours}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -32017,6 +32080,7 @@
   },
   "workspaceNameLabel": "Nom de l'espace",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "Le papier de la mise en page de chaque document",
   "workspacePaperFollows": "{paper} (usuel : {country})",
   "workspacePaperHelper": "Une facture garde le papier de son émission.",
   "workspacePaperLabel": "Papier des documents",
