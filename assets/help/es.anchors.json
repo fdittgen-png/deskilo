@@ -241,6 +241,7 @@
   "user.sessions.appointments": "Reservar una cita",
   "user.members.client-records": "Llevar el expediente de un cliente",
   "user.sessions.roster": "Lista de asistencia",
+  "user.sessions.book-for-client": "Reservar para un cliente",
   "user.workspace.settings.privacy-records": "Registros de privacidad",
   "user.workspace.settings.units": "Unidades de medida",
   "user.workspace.settings.devices": "Dispositivos",

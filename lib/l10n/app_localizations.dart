@@ -2258,6 +2258,24 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// #4356 my day: book an appointment for a client
+  ///
+  /// In en, this message translates to:
+  /// **'Book for a client'**
+  String get appointmentForClientAction;
+
+  /// #4356 an appointment booked for a client
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment of {name} is booked.'**
+  String appointmentForClientBooked(String name);
+
+  /// #4356 no service the caller may book for a client
+  ///
+  /// In en, this message translates to:
+  /// **'There is no service you can book for a client.'**
+  String get appointmentForClientNoServices;
+
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -49220,6 +49238,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// #4356 the roles page: what booking for one's clients allows
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for a client with oneself as the practitioner, and find one\'s clients by name. No balance and no client record is shown.'**
+  String get permAllowsBookOwnAppointments;
+
   /// #3635 the roles page: what checking people in allows
   ///
   /// In en, this message translates to:
@@ -49501,6 +49525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// #4356 the roles page: the right to book appointments for one's clients
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointments for my clients'**
+  String get permBookOwnAppointments;
 
   /// #3635 the roles page: the right to check people in
   ///
@@ -57043,6 +57073,12 @@ abstract class AppLocalizations {
   /// **'This booking cannot be cancelled here.'**
   String get refusalSessionCancelUnknown;
 
+  /// #3635 #4356 refusal: a new client without a name
+  ///
+  /// In en, this message translates to:
+  /// **'A new client needs a name.'**
+  String get refusalSessionClientName;
+
   /// #3631 a refusal of the timetable: refusalSessionClosedDay
   ///
   /// In en, this message translates to:
@@ -57150,6 +57186,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The place held for you has gone to the next person.'**
   String get refusalSessionOfferExpired;
+
+  /// #4356 refusal: only one's own appointments
+  ///
+  /// In en, this message translates to:
+  /// **'You can book only your own appointments.'**
+  String get refusalSessionOwnOnly;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
@@ -62999,6 +63041,60 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #3635 #4356 the client picker: choose another client
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get sessionClientChange;
+
+  /// #3635 #4356 the client picker: the client chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Client: {name}'**
+  String sessionClientChosen(String name);
+
+  /// #4356 the client picker: when the caller last had this client
+  ///
+  /// In en, this message translates to:
+  /// **'Last with you: {date}'**
+  String sessionClientLastWithMe(String date);
+
+  /// #3635 #4356 the client picker: no client chosen and no new name
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a client, or enter a new client\'s name.'**
+  String get sessionClientNameNeeded;
+
+  /// #3635 #4356 the client picker: add a new client with a name only
+  ///
+  /// In en, this message translates to:
+  /// **'New client'**
+  String get sessionClientNew;
+
+  /// #3635 #4356 the client picker: what a new client is
+  ///
+  /// In en, this message translates to:
+  /// **'A new client is kept with a name only: no sign-in, no subscription, no membership.'**
+  String get sessionClientNewNote;
+
+  /// #3635 #4356 the client picker: no client found
+  ///
+  /// In en, this message translates to:
+  /// **'No client of this name.'**
+  String get sessionClientNone;
+
+  /// #3635 #4356 the client picker: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s name'**
+  String get sessionClientSearch;
+
+  /// #3635 #4356 the client picker: helper under the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters.'**
+  String get sessionClientSearchHint;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -64467,6 +64563,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// #3635 the roster: add someone who walks in
+  ///
+  /// In en, this message translates to:
+  /// **'Add a walk-in'**
+  String get sessionWalkInAction;
+
+  /// #3635 the roster: a walk-in added and checked in
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is added and checked in.'**
+  String sessionWalkInDone(String name);
+
+  /// #3635 the walk-in sheet: book and check in
+  ///
+  /// In en, this message translates to:
+  /// **'Add and check in'**
+  String get sessionWalkInSubmit;
 
   /// #4932 till commissioning
   ///
