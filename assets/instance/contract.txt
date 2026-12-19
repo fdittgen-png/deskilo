@@ -5389,7 +5389,7 @@ routine public.member_rows_rebalance_credits() -> trigger | function | definer |
 routine public.member_share_as_of(p_member_id uuid, p_day date, p_current integer) -> integer | function | definer | stable | exec:service_role | body:6f723e876a8f
 routine public.member_share_at_once(p_member_id uuid, p_pct integer, p_actor uuid, p_event uuid) -> jsonb | function | definer | volatile | exec:service_role | body:baa772f7536b
 routine public.member_simultaneous_allowance(p_member_id uuid) -> integer | function | definer | stable | exec:service_role | body:f681a04fbf0b
-routine public.member_statement(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:065f0d056693
+routine public.member_statement(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:807bec433f11
 routine public.member_term_changes_decided() -> trigger | function | definer | volatile | exec:service_role | body:9fea1510c27f
 routine public.member_term_changes_rebalance() -> trigger | function | definer | volatile | exec:service_role | body:6be1f782e750
 routine public.member_terms_carry_paused(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:fd8bafae2bfd
@@ -5489,7 +5489,7 @@ routine public.national_channel_accepted(p_workspace_id uuid, p_country text) ->
 routine public.national_channel_binding(p_workspace_id uuid, p_channel text) -> text | function | definer | stable | exec:service_role | body:eb090529cdbf
 routine public.national_channel_from_transmission() -> trigger | function | definer | volatile | exec:service_role | body:f2d09592fbbb
 routine public.national_channel_from_verifactu() -> trigger | function | definer | volatile | exec:service_role | body:70ca77cbb29e
-routine public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:ec49e4e0e2a2
+routine public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e312e7b3d14a
 routine public.next_document_number(p_workspace_id uuid, p_journal text) -> text | function | definer | volatile | exec:service_role | body:fd6010808751
 routine public.note_push_mentions(p_note uuid) -> uuid[] | function | definer | stable | exec:service_role | body:323630271acb
 routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:c29f35cbeacb

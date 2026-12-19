@@ -30,7 +30,8 @@ import '../../providers/money_providers.dart';
 /// #5143 — the sheet saves before it closes: a refusal or a lost connection
 /// keeps it open with what was entered. The price shown is the price filed
 /// (the subject's deal in force, else the catalogue's), and one entry keeps
-/// one request id, so a second press or a retry never files twice.
+/// one request id, so a second press or a retry never files twice. #5248 —
+/// the deal applies only while Price negotiations is on.
 ///
 /// [subjectMemberId] is my own member id on the Money tab; admins/owner
 /// pass another member's id (with [subjectName] for the title) from the
@@ -64,6 +65,7 @@ Future<void> showConsumptionSheet(
     services: services,
     currency: appFormatOf(context).moneyIn(workspace.currencyCode),
     today: ref.read(clockProvider).now(),
+    dealsOn: ref.read(priceNegotiationsOnProvider),
   );
   await sheet.readDeal(ref);
   if (!context.mounted) return;
@@ -88,6 +90,7 @@ class _ConsumptionEntry {
     required this.services,
     required this.currency,
     required this.today,
+    required this.dealsOn,
   }) : service = services.first;
 
   final AppLocalizations l10n;
@@ -96,6 +99,9 @@ class _ConsumptionEntry {
   final List<ServiceItem> services;
   final MoneyFormat currency;
   final DateTime today;
+
+  /// #5248 — whether Price negotiations is on: off, no deal is read or applied.
+  final bool dealsOn;
 
   final _intent = SameIntent();
 
@@ -112,6 +118,7 @@ class _ConsumptionEntry {
   Object? _dealError;
 
   Future<void> readDeal(WidgetRef scope) async {
+    if (!dealsOn) return;
     final (deal, error) = await guardRead<(PriceNegotiation?, Object?)>(
       domain: 'money',
       message: 'negotiation lookup failed',
@@ -123,7 +130,7 @@ class _ConsumptionEntry {
   }
 
   int? unitOf(ServiceItem item) =>
-      _dealError != null ? null : _answered[item.id] ?? serviceUnitPrice(item, _deal, today: today);
+      _dealError != null ? null : _answered[item.id] ?? serviceUnitPrice(item, _deal, today: today, dealsOn: dealsOn);
 
   AppFormSheet form(WidgetRef scope, String title) {
     final fields = FormControllers({'consumptionPeriod': currentPeriod(today)});

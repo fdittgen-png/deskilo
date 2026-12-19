@@ -72,6 +72,9 @@ select is(pg_temp.charges(), 2, 'two charges are pending');
 select is(pg_temp.run_as(2, pg_temp.charge(3, 1, '2026-11', 120)), 'ERR DK409',
           'a unit price that is not the one that applies is refused');
 select is(pg_temp.charges(), 2, 'and files nothing');
+-- #5248: a deal applies only while Price negotiations is on
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb) || jsonb_build_object('priceNegotiations', true)
+ where id = pg_temp.u(100);
 insert into public.price_negotiations (workspace_id, member_id, items, valid_from, status)
 values (pg_temp.u(100), pg_temp.u(202), jsonb_build_object('services', jsonb_build_object(pg_temp.u(301)::text, 120)),
         date '2020-01-01', 'active');

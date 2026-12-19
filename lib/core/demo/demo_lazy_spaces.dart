@@ -217,7 +217,9 @@ class DemoLazySpaces {
     ..money.standaloneInvoiceCommands.business ??= space.workspaces
     // #4718 -- the space's catalogue reads its carnets and its people
     ..money.useCatalogue.credits ??= space.credits
-    ..money.useCatalogue.business ??= space.workspaces;
+    ..money.useCatalogue.business ??= space.workspaces
+    // #5248 -- a deal's price follows the space's Price negotiations switch
+    ..money.accountCommands.business ??= space.workspaces;
 
   /// #3846 — the spaces built so far: the main space, and each other space
   /// from its first read.

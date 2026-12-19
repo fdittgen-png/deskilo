@@ -16497,7 +16497,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada.';
+      'La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada. Con la función desactivada, los precios acordados se conservan pero no se aplican; los miembros pagan el precio del catálogo.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Negociaciones de precios';
