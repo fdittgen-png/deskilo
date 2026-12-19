@@ -6,6 +6,8 @@
 // Cancel (a draft Send and Discard) and each is the server's decision, the
 // editor saves a draft at its version and says a stale save, and a send of an
 // incomplete quote names what is missing.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
@@ -153,6 +155,33 @@ Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
+}
+
+/// The due date field of the conversion sheet.
+AppDateField _dueField(WidgetTester tester) =>
+    tester.widget<AppDateField>(find.byKey(const ValueKey('quote-convert-due-date')));
+
+/// The due date the conversion sheet proposes.
+DateTime? _dueProposed(WidgetTester tester) => _dueField(tester).value;
+
+/// Accepts quote-1 as the issuer records it, then opens its conversion sheet.
+Future<_Setup> _openConversion(
+  WidgetTester tester, {
+  List<Override> extra = const [],
+  PaymentTermProfileRepository? paymentTermProfiles,
+}) async {
+  final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'), extra: extra, paymentTermProfiles: paymentTermProfiles);
+  await setup.quotes.recordDecision(
+    setup.workspaceId,
+    'quote-1',
+    QuoteDecisionInput(accepted: true, revision: 1, decidedOn: setup.today, source: 'email'),
+  );
+  ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+      .invalidate(customerQuoteProvider((workspaceId: setup.workspaceId, quoteId: 'quote-1')));
+  await _settle(tester);
+  await tester.tap(find.byKey(const ValueKey('quote-convert')));
+  await _settle(tester);
+  return setup;
 }
 
 /// Presses [key] among the corrections behind the page's worded More.
@@ -615,19 +644,9 @@ void main() {
   });
 
   testWidgets('the conversion sheet offers the business\'s day as the service date and the payment term after it', (tester) async {
-    final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'), extra: _dayOverrides);
-    await setup.quotes.recordDecision(
-      setup.workspaceId,
-      'quote-1',
-      QuoteDecisionInput(accepted: true, revision: 1, decidedOn: setup.today, source: 'email'),
-    );
-    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
-        .invalidate(customerQuoteProvider((workspaceId: setup.workspaceId, quoteId: 'quote-1')));
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('quote-convert')));
-    await _settle(tester);
+    await _openConversion(tester, extra: _dayOverrides);
     expect(tester.widget<AppDateField>(find.byKey(const ValueKey('quote-convert-service-date'))).value, _businessDay);
-    expect(tester.widget<AppDateField>(find.byKey(const ValueKey('quote-convert-due-date'))).value, addCalendarDays(_businessDay, 21));
+    expect(_dueProposed(tester), addCalendarDays(_businessDay, 21));
   });
 
   testWidgets('#4405 what the server finds missing is worded, never shown as its raw keys, and no total is invented', (tester) async {
@@ -843,6 +862,28 @@ void main() {
       expect(saved.draft!.paymentTermProfileId, isNull);
     });
 
+    testWidgets("#4862 the conversion sheet proposes the due date after the business's default terms, not the reminder delay", (tester) async {
+      await _openConversion(tester, extra: [..._dayOverrides, ...profiles], paymentTermProfiles: _StarterProfiles());
+      expect(_dueProposed(tester), addCalendarDays(_businessDay, 30),
+          reason: 'Net 30 is the default profile; the 21 days of the first reminder are not a payment term');
+    });
+
+    testWidgets("#4862 a customer with terms of its own is proposed the due date they give", (tester) async {
+      await _openConversion(tester, extra: [..._dayOverrides, ...profiles], paymentTermProfiles: _CustomerOwnProfile());
+      expect(_dueProposed(tester), paymentTermDueOn(_businessDay, 45, endOfMonth: true));
+    });
+
+    testWidgets('#4862 a due date the issuer set stays theirs when the terms arrive', (tester) async {
+      final slow = _SlowProfiles();
+      await _openConversion(tester, extra: [..._dayOverrides, ...profiles], paymentTermProfiles: slow);
+      expect(_dueProposed(tester), addCalendarDays(_businessDay, 21), reason: 'before the profiles are read: the registered term');
+      _dueField(tester).onChanged((date: DateTime(2031, 6, 2), problem: null));
+      await _settle(tester);
+      slow.release();
+      await _settle(tester);
+      expect(_dueProposed(tester), DateTime(2031, 6, 2));
+    });
+
     testWidgets('an amendment starts from the terms the sent revision named', (tester) async {
       final setup = await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'quote-2'), extra: profiles, paymentTermProfiles: _StarterProfiles());
       final quotes = setup.quotes;
@@ -866,4 +907,23 @@ class _StarterProfiles extends InMemoryPaymentTermProfiles {
   @override
   Future<List<PaymentTermProfile>> profiles(String workspaceId) =>
       InMemoryPaymentTermProfiles.starter(workspaceId).profiles(workspaceId);
+}
+
+/// #4862 -- the starter profiles, and a customer who names 45 days end of month as its own.
+class _CustomerOwnProfile extends _StarterProfiles {
+  @override
+  Future<String?> memberProfileId(String workspaceId, String memberId) async => '$workspaceId-terms-45eom';
+}
+
+/// #4862 -- the starter profiles, read only once the test releases them.
+class _SlowProfiles extends _StarterProfiles {
+  final _released = Completer<void>();
+
+  void release() => _released.complete();
+
+  @override
+  Future<List<PaymentTermProfile>> profiles(String workspaceId) async {
+    await _released.future;
+    return super.profiles(workspaceId);
+  }
 }

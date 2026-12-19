@@ -72,7 +72,7 @@ class _SetupPaymentMethodsStepState
   Future<void> _save() async {
     final l10n = context.l10n;
     // #4647 -- a refused field shows its problem under itself and nothing is saved
-    if (!_draft.accepted(CountryCatalog.byCode(widget.workspace.countryCode).scheme)) return;
+    if (!_draft.accepted(CountryCatalog.lookup(widget.workspace.countryCode)?.scheme)) return;
     _busy.value = true;
     var saved = false;
     final save = ref.read(savePaymentInstructionsProvider);

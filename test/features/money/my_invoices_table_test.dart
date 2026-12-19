@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3627 — the Invoices face at the desk: my invoices as a records table, the
-// total per currency under it; the phone keeps its list.
+// total per currency under it; the phone keeps its list. #4856 -- the Payments
+// face shows what is owed and how to pay it beside its table.
+import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/presentation/widgets/my_credits_table.dart';
 import 'package:deskilo/features/money/presentation/widgets/usage_face.dart';
@@ -44,6 +46,39 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(MyCreditsTable), findsOneWidget);
+  });
+
+  // #4856 -- the desk shows what the phone shows above its actions: the balance, what is overdue and how to pay.
+  Future<void> deskPayments(WidgetTester tester, {required bool online, Size size = const Size(1440, 1000)}) async {
+    final money = DemoMoney()..dunningRules = const DunningRules();
+    await openInvoice(money, ageDays: 20);
+    await pumpFaces(tester, money: money, flags: {'onlinePayments': online}, size: size);
+    await face(tester, MoneyFace.payments);
+  }
+
+  testWidgets('#4856 at the desk the Payments face shows the balance, what is overdue and how to pay beside the table',
+      (tester) async {
+    await deskPayments(tester, online: true);
+    final owed = find.byKey(const ValueKey('money-payments-owed'));
+    expect(owed, findsOneWidget);
+    expect(find.descendant(of: owed, matching: find.byKey(const ValueKey('money-overdue-banner'))), findsOneWidget);
+    expect(find.descendant(of: owed, matching: find.text('Balance')), findsOneWidget);
+    expect(find.descendant(of: owed, matching: find.byKey(const Key('pay-online-button'))), findsOneWidget);
+    expect(find.byType(MyCreditsTable), findsOneWidget, reason: 'the payments table stays beside it');
+  });
+
+  testWidgets('#4856 at the desk without online payments there is no Pay online, and the balance is still said',
+      (tester) async {
+    await deskPayments(tester, online: false);
+    expect(find.byKey(const Key('pay-online-button')), findsNothing);
+    expect(find.descendant(of: find.byKey(const ValueKey('money-payments-owed')), matching: find.text('Balance')),
+        findsOneWidget);
+  });
+
+  testWidgets('#4856 on a phone the Payments face keeps its column: no side column', (tester) async {
+    await deskPayments(tester, online: true, size: const Size(390, 1400));
+    expect(find.byKey(const ValueKey('money-payments-owed')), findsNothing);
+    expect(find.byKey(const ValueKey('money-overdue-banner')), findsOneWidget);
   });
 
   testWidgets('at the desk the Usage face is the month\'s bookings as a '

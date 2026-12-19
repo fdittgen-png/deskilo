@@ -88,6 +88,7 @@ DemoSpaces<DemoTill> demoTills(
       .countryCode;
   // #4369, #4614 -- one TSE for the till and its drawer
   final signer = drawers.at(key).tse = demoTseSignerFor(country);
+  drawers.at(key).clock = () => fixture.seededAt; // #4819 signed cash on the Demo's day
   final till = DemoTill(
     drawer: drawers.at(key),
     country: country,

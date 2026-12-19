@@ -157,7 +157,7 @@ class _PaymentMethodsScreenState
                       ? null
                       // #4647 -- a refused field shows its problem under itself and nothing is saved
                       : () async {
-                          if (draft.accepted(CountryCatalog.byCode(workspace.countryCode).scheme)) {
+                          if (draft.accepted(CountryCatalog.lookup(workspace.countryCode)?.scheme)) {
                             await _save(workspace.id, draft.value);
                           }
                         },

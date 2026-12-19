@@ -9,6 +9,7 @@ import 'demo_drawer_rules.dart';
 import 'demo_drawer_setup.dart';
 import 'demo_drawer_store.dart';
 import 'demo_till_domain.dart';
+import 'demo_till_setup.dart';
 
 class DemoDrawerCash {
   DemoDrawerCash(this._t, this._s);
@@ -199,7 +200,7 @@ class DemoDrawerCash {
       final signedMinor = kind == 'paid_in' ? amountMinor : -amountMinor;
       _t.signedEntries[id] = signer.sign(
         number: id,
-        at: DateTime.utc(2026, 11, 23, 9),
+        at: demoTillStamp(_t.clock, 9), // #4819 the Demo's day, as its receipts
         grossMinor: signedMinor,
         currency: _t.currency,
         kind: 'AVTransfer',

@@ -28,6 +28,7 @@ abstract final class QuoteConversion {
       context,
       InvoiceFromDocument(
         keys: 'quote-convert',
+        terms: (workspaceId: workspaceId, profileId: accepted.paymentTermProfileId, memberId: quote.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
           title: l10n.quoteConvert,
           intro: l10n.quoteConvertIntro,
