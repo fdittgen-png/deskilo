@@ -26,7 +26,7 @@ const _golden = <(String, String, String, BankingScheme)>[
   ('PT', 'EUR', 'Europe/Lisbon', BankingScheme.sepa),
   ('SI', 'EUR', 'Europe/Ljubljana', BankingScheme.sepa),
   ('SK', 'EUR', 'Europe/Bratislava', BankingScheme.sepa),
-  ('BG', 'BGN', 'Europe/Sofia', BankingScheme.sepa),
+  ('BG', 'EUR', 'Europe/Sofia', BankingScheme.sepa),
   ('CZ', 'CZK', 'Europe/Prague', BankingScheme.sepa),
   ('DK', 'DKK', 'Europe/Copenhagen', BankingScheme.sepa),
   ('HU', 'HUF', 'Europe/Budapest', BankingScheme.sepa),
