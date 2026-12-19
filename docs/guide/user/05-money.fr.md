@@ -609,6 +609,30 @@ Un compte bancaire est un seul enregistrement de l'entreprise : le compte dans l
 - Un nom, un IBAN ou un identifiant n'appartient qu'à un seul compte.
 - Un compte qui ne sert plus est archivé : ses relevés le gardent.
 
+<!-- anchor: user.money.bank.lines -->
+### Affecter les mouvements bancaires
+
+**Public:** Administrateur·rice · Propriétaire
+
+Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est. Une suggestion n'est qu'une proposition : rien n'est décidé tant que vous ne l'avez pas confirmée.
+
+**Étapes**
+
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+2. Argent reçu : touchez le mouvement. Choisissez la facture qu'il règle (les suggestions d'abord, avec leur raison) et touchez **Confirmer**. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
+3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
+4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
+5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur, et touchez **Confirmer**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
+6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
+
+**Bon à savoir**
+
+- Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
+- **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
+- Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
+- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
+- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogue des abonnements et carnets
 
@@ -1557,6 +1581,8 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 - **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
+- Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
+- Quand vous choisissez **J'ai payé**, la confirmation demande le **Jour du virement** : aujourd'hui, dans le fuseau horaire de l'entreprise, sauf si vous le changez. Un jour à venir est refusé.
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 

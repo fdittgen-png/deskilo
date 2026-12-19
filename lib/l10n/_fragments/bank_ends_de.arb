@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "bankLineCustomerPayment": "Zahlung von {name}, in Rechnungen zuzuordnen",
+  "bankMatchAsPayment": "Noch keine Rechnung: Zahlung eines Kunden",
+  "bankPayerTitle": "Wessen Zahlung ist das?",
+  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
+  "bankPayerRequired": "Wählen Sie den Kunden.",
+  "bankPayerConfirm": "Zahlung erfassen",
+  "bankRecordedBody": "{amount} von {name} wartet in Rechnungen unter Zu tun. Ordnen Sie den Betrag dort zu, gleichen Sie ihn hier mit einer Rechnung ab oder nehmen Sie ihn zurück, wenn es nicht das Geld dieses Kunden ist.",
+  "bankRecordedOpenInvoices": "Rechnungen öffnen",
+  "bankRecordedMatch": "Mit einer Rechnung abgleichen",
+  "bankRecordedTakeBack": "Zurücknehmen",
+  "bankTakeBackTitle": "Diese Zahlung zurücknehmen?",
+  "bankTakeBackBody": "Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.",
+  "bankOutPaymentsHeading": "Als geleistet gemeldete Zahlungen",
+  "bankOutBillsHeading": "Offene Rechnungen, die sie bezahlt",
+  "bankOutBillLeft": "{what} · {amount} offen",
+  "bankOutBillDue": "fällig am {day}",
+  "bankBillBasisIban": "vorgeschlagen: IBAN des Lieferanten",
+  "bankBillBasisName": "vorgeschlagen: Name des Lieferanten",
+  "bankUndoReverseBill": "Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen"
+}

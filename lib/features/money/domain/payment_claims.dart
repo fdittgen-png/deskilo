@@ -101,6 +101,7 @@ class InvoiceClaim {
     required this.amountCents,
     required this.invoiceIds,
     this.standalone = false,
+    this.paidOn,
   });
 
   /// #4165 — a payment of invoices without a month: no period, the
@@ -110,6 +111,7 @@ class InvoiceClaim {
   const InvoiceClaim.standalone({
     required this.amountCents,
     required this.invoiceIds,
+    this.paidOn,
   }) : period = '',
        standalone = true;
 
@@ -119,4 +121,18 @@ class InvoiceClaim {
   final String period;
   final int amountCents;
   final List<String> invoiceIds;
+
+  /// #5212 — a declaration: the day the person made the transfer (a date,
+  /// the business's calendar), so the business finds the movement on its
+  /// statement. Null sends none and the server takes its today.
+  final DateTime? paidOn;
 }
+
+/// #5212 — whether [day] may be declared as the day a transfer was made,
+/// [today] being the business's: never a day still to come.
+bool declaredPaidOnAllowed(DateTime day, DateTime today) =>
+    day.year != today.year
+        ? day.year < today.year
+        : day.month != today.month
+        ? day.month < today.month
+        : day.day <= today.day;
