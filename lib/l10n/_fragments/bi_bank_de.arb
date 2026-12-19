@@ -1,0 +1,128 @@
+{
+  "biBasisBankBookingDate": "Buchungstag der Bank",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biCoverageStatementPeriods": "die Tage, die die importierten Kontoauszüge abdecken",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biEditorBasisBankBooking": "nach Buchungstag der Bank",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biEditorCoverageStatements": "nur importierte Kontoauszüge",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Eingänge auf der Bank",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Ausgänge von der Bank",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Noch ungeklärte Bankzeilen",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedDefinition": "Die im Zeitraum gebuchten Auszugszeilen, die noch niemand geklärt hat: noch offene oder zu prüfende Zeilen, bei Ausgängen der Teil, den keine Zahlung deckt.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} Eingang, {outAmount} Ausgang",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnexplainedPart": "davon {amount} noch ungeklärt",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankRecordedApart": "{amount} als Zahlung eines Kunden erfasst, dessen Rechnung noch zu nennen ist, hier mitgezählt.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} beiseitegelegt (Gebühr, Steuer, Überweisung, private Bewegung), hier mitgezählt.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account}: Die Auszüge decken {first} bis {last} ab.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "Die Auszüge decken nicht jeden Tag des Zeitraums ab: Ein Tag ohne Auszug ist unbekannt, nicht null.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankSeveralAccounts": "Mehrere Konten: Jedes wird für sich gezeigt. Konten und Währungen werden nie zusammengezählt.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankAccountFigure": "{account}: {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankNoStatements": "Es wurde kein Kontoauszug importiert.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "Eine Überweisung zwischen zwei eigenen Konten des Bereichs erscheint in beiden.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Nach Buchungstag der Bank, je Konto in seiner eigenen Währung.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  }
+}

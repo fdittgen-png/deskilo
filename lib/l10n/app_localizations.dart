@@ -5923,6 +5923,114 @@ abstract class AppLocalizations {
   /// **'The equipment register is off: no capital addition is known.'**
   String get biAssetsRegisterOff;
 
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: {amount}'**
+  String biBankAccountFigure(String account, String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: the statements cover {first} to {last}.'**
+  String biBankCoverage(String account, String first, String last);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'The statements do not cover every day of the period: a day without a statement is unknown, not zero.'**
+  String get biBankCoveragePartial;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Dated by the bank\'s booking day, per account in its own currency.'**
+  String get biBankDateBasis;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'What entered the account: every line of the imported statements booked in the period, duplicates left out.'**
+  String get biBankInflowsDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Into the bank'**
+  String get biBankInflowsTitle;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'No bank statement has been imported.'**
+  String get biBankNoStatements;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'What left the account: every line of the imported statements booked in the period, duplicates left out.'**
+  String get biBankOutflowsDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the bank'**
+  String get biBankOutflowsTitle;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer between two of the space\'s own accounts appears in both.'**
+  String get biBankOwnTransfers;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as a customer\'s payment whose invoice is still to be named, counted here.'**
+  String biBankRecordedApart(String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} set aside (a fee, a tax, a transfer, a private movement), counted here.'**
+  String biBankSetAsideApart(String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Several accounts: each is shown on its own. Accounts and currencies are never added together.'**
+  String get biBankSeveralAccounts;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{inAmount} in, {outAmount} out'**
+  String biBankUnallocatedBasis(String inAmount, String outAmount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.'**
+  String get biBankUnallocatedDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Bank lines not yet explained'**
+  String get biBankUnallocatedTitle;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it not yet explained'**
+  String biBankUnexplainedPart(String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'the bank\'s booking day'**
+  String get biBasisBankBookingDate;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -6289,6 +6397,12 @@ abstract class AppLocalizations {
   /// **'recorded history'**
   String get biCoverageRecordedHistory;
 
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'the days the imported statements cover'**
+  String get biCoverageStatementPeriods;
+
   /// Shown as a text in capacity evidence (workspace).
   ///
   /// In en, this message translates to:
@@ -6616,6 +6730,12 @@ abstract class AppLocalizations {
   /// **'Back to editing'**
   String get biEditorBackToEdit;
 
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'by the bank\'s booking day'**
+  String get biEditorBasisBankBooking;
+
   /// #2580 BI report editor
   ///
   /// In en, this message translates to:
@@ -6723,6 +6843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'recorded history'**
   String get biEditorCoverageHistory;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'imported statements only'**
+  String get biEditorCoverageStatements;
 
   /// #2580 BI report editor
   ///

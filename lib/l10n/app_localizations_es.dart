@@ -3727,6 +3727,80 @@ class AppLocalizationsEs extends AppLocalizations {
       'El registro de equipamiento está desactivado: no se conoce ningún alta de inmovilizado.';
 
   @override
+  String biBankAccountFigure(String account, String amount) {
+    return '$account: $amount';
+  }
+
+  @override
+  String biBankCoverage(String account, String first, String last) {
+    return '$account: los extractos cubren del $first al $last.';
+  }
+
+  @override
+  String get biBankCoveragePartial =>
+      'Los extractos no cubren todos los días del periodo: un día sin extracto es desconocido, no cero.';
+
+  @override
+  String get biBankDateBasis =>
+      'Por día de contabilización del banco, por cuenta en su propia moneda.';
+
+  @override
+  String get biBankInflowsDefinition =>
+      'Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.';
+
+  @override
+  String get biBankInflowsTitle => 'Entradas en el banco';
+
+  @override
+  String get biBankNoStatements =>
+      'No se ha importado ningún extracto bancario.';
+
+  @override
+  String get biBankOutflowsDefinition =>
+      'Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.';
+
+  @override
+  String get biBankOutflowsTitle => 'Salidas del banco';
+
+  @override
+  String get biBankOwnTransfers =>
+      'Una transferencia entre dos cuentas propias del espacio aparece en ambas.';
+
+  @override
+  String biBankRecordedApart(String amount) {
+    return '$amount registrados como pago de un cliente cuya factura falta por indicar, contados aquí.';
+  }
+
+  @override
+  String biBankSetAsideApart(String amount) {
+    return '$amount apartados (comisión, impuesto, transferencia, movimiento privado), contados aquí.';
+  }
+
+  @override
+  String get biBankSeveralAccounts =>
+      'Varias cuentas: cada una se muestra por separado. Las cuentas y las monedas nunca se suman.';
+
+  @override
+  String biBankUnallocatedBasis(String inAmount, String outAmount) {
+    return '$inAmount de entrada, $outAmount de salida';
+  }
+
+  @override
+  String get biBankUnallocatedDefinition =>
+      'Las líneas de extracto contabilizadas en el periodo que nadie ha explicado aún: líneas todavía abiertas o por revisar y, en una salida, la parte que ningún pago cubre.';
+
+  @override
+  String get biBankUnallocatedTitle => 'Líneas bancarias aún sin explicar';
+
+  @override
+  String biBankUnexplainedPart(String amount) {
+    return 'de ello $amount aún sin explicar';
+  }
+
+  @override
+  String get biBasisBankBookingDate => 'día de contabilización del banco';
+
+  @override
   String get biBasisBookValuePeriod => 'periodo de los valores contables';
 
   @override
@@ -4013,6 +4087,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biCoverageRecordedHistory => 'historial registrado';
 
   @override
+  String get biCoverageStatementPeriods =>
+      'los días que cubren los extractos importados';
+
+  @override
   String get biCurrentBasis =>
       'Se incluye el periodo completo. La comparación con un periodo terminado no tiene una base equivalente.';
 
@@ -4226,6 +4304,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biEditorBackToEdit => 'Volver a editar';
 
   @override
+  String get biEditorBasisBankBooking => 'por día de contabilización del banco';
+
+  @override
   String get biEditorBasisBookValue => 'según el periodo contable';
 
   @override
@@ -4282,6 +4363,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biEditorCoverageHistory => 'historial registrado';
+
+  @override
+  String get biEditorCoverageStatements => 'solo extractos importados';
 
   @override
   String get biEditorCoverageTodayOnly => 'solo hoy, sin historial';
