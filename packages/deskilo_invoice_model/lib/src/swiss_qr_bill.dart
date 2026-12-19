@@ -188,10 +188,44 @@ String paymentReferenceFor({
   Map<String, Object?>? legalSnapshot,
   required PaymentReferenceRules rules,
 }) {
-  if (creditNote || account.trim().isEmpty) return '';
-  if (isQrIban(account, rules: rules)) return _frozenQrrOf(legalSnapshot) ?? '';
-  return scorReferenceOf(invoiceNumber) ?? '';
+  if (account.trim().isEmpty) return '';
+  return invoicePayerReference(
+    toQrIban: isQrIban(account, rules: rules),
+    invoiceNumber: invoiceNumber,
+    creditNote: creditNote,
+    legalSnapshot: legalSnapshot,
+  );
 }
+
+/// #5209 — the reference an invoice asks its payer to quote, paid into a
+/// QR-IBAN ([toQrIban]) or an ordinary account: the QRR frozen at issue for
+/// the first, else the creditor reference (frozen, or the number's own for
+/// an older invoice). '' for a credit note, an unnumbered document, and a
+/// QR-IBAN without a frozen QRR.
+String invoicePayerReference({
+  required bool toQrIban,
+  required String invoiceNumber,
+  required bool creditNote,
+  Map<String, Object?>? legalSnapshot,
+}) {
+  if (creditNote || invoiceNumber.trim().isEmpty) return '';
+  if (toQrIban) return _frozenQrrOf(legalSnapshot) ?? '';
+  return invoiceRfOf(invoiceNumber, legalSnapshot) ?? '';
+}
+
+/// #5209 — the creditor reference of an invoice: the one frozen at issue in
+/// its legal snapshot (`legal_snapshot.rf`), else, for an invoice issued
+/// before it was frozen, the one derived from its number.
+String? invoiceRfOf(String number, Map<String, Object?>? legalSnapshot) =>
+    frozenRfOf(legalSnapshot) ?? scorReferenceOf(number);
+
+/// #5209 — the creditor reference frozen at issue in [legalSnapshot], when it
+/// holds a valid one.
+String? frozenRfOf(Map<String, Object?>? legalSnapshot) =>
+    switch (legalSnapshot?['rf']) {
+      final String r when isValidScor(r) => r,
+      _ => null,
+    };
 
 /// The QRR frozen at issue in [legalSnapshot], when it holds a valid one.
 String? _frozenQrrOf(Map<String, Object?>? legalSnapshot) =>
@@ -340,8 +374,9 @@ class SwissQrBill {
 
   /// The bill for an invoice of a Swiss seller, or null where none applies
   /// (no Swiss account, a credit note, a currency the bill does not carry,
-  /// an address the guidelines refuse). A QR-IBAN takes a QRR reference
-  /// built from [invoiceNumber]; an ordinary IBAN takes the SCOR.
+  /// an address the guidelines refuse). A QR-IBAN takes the QRR frozen at
+  /// issue ([frozenQrr]) or one built from [invoiceNumber]; an ordinary IBAN
+  /// takes the SCOR frozen at issue ([frozenRf]) or the number's own.
   static SwissQrBill? forInvoice({
     required PaymentAccount account,
     required SwissQrAddress creditor,
@@ -351,6 +386,7 @@ class SwissQrBill {
     required String invoiceNumber,
     String additionalInfo = '',
     String? frozenQrr,
+    String? frozenRf,
   }) {
     final rules = account.rules;
     final qr = account.qrIban.replaceAll(' ', '');
@@ -381,7 +417,10 @@ class SwissQrBill {
     if (qrRef != null && isQrIban(qr, rules: rules)) {
       bill = make(qr, 'QRR', qrRef, debtor);
     } else if (plain.isNotEmpty && !isQrIban(plain, rules: rules)) {
-      final scor = scorReferenceOf(invoiceNumber);
+      // #5209 — the creditor reference frozen at issue, when it has one.
+      final scor = frozenRf != null && isValidScor(frozenRf)
+          ? frozenRf
+          : scorReferenceOf(invoiceNumber);
       bill = make(plain, scor == null ? 'NON' : 'SCOR', scor ?? '', debtor);
     } else {
       return null;

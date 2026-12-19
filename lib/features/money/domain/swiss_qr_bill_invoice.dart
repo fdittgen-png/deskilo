@@ -70,5 +70,6 @@ SwissQrBill? swissQrBillOf(
     invoiceNumber: invoice.number,
     additionalInfo: invoice.number,
     frozenQrr: invoiceQrrOf(invoice.number, invoice.legalSnapshot),
+    frozenRf: frozenRfOf(invoice.legalSnapshot),
   );
 }
