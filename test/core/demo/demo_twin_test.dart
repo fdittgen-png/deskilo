@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/seed/demo_twin_seed.dart';
 import 'package:deskilo/features/calendar/providers/calendar_providers.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -155,8 +156,9 @@ void main() {
     fixture.becomePersona(DemoPersona.member);
     await enter(demoTwinSpaceId);
     final service = fixture.twin.money.services.firstWhere((s) => s.active);
-    await container.read(memberAccountCommandsProvider).recordServiceCharge(
-          workspaceId: demoTwinSpaceId, subjectMemberId: 'member-2', serviceId: service.id, quantity: 2);
+    await container.read(memberAccountCommandsProvider).recordServiceCharge(ServiceChargeRequest(
+          workspaceId: demoTwinSpaceId, subjectMemberId: 'member-2', serviceId: service.id, quantity: 2,
+          period: '2026-11', requestId: 'req-twin-1', expectedUnitCents: service.priceCents));
     final events = container.read(eventRepositoryProvider);
     final request = fixture.twin.events.events.single;
     expect(request.workspaceId, demoTwinSpaceId);

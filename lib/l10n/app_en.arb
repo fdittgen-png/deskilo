@@ -12202,6 +12202,15 @@
   "@consumptionRefusedPeriod": {
     "description": "#1449 consumption_refusals"
   },
+  "consumptionRefusedPrice": "The price of this service is now {price}. Nothing was recorded: check it and record again.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "The quantity must be between 1 and 999. Nothing was recorded.",
   "@consumptionRefusedQuantity": {
     "description": "#1449 consumption_refusals"
