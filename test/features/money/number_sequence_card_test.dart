@@ -3,6 +3,8 @@
 // #4859 -- one series card says one thing: a credit-note series not saved yet numbers nothing, so its preview is the
 // number it starts at once saved, beside the note that credit notes take invoice numbers until then; a saved one is
 // the next number. "Gapless — guaranteed" states the series, never a box to tick: no checked or selected state.
+// #5209 -- an invoice series whose number passes 21 letters and digits says, under its preview, that its invoices
+// would carry no payment reference; the default series says nothing.
 import 'package:deskilo/features/money/presentation/screens/number_sequences_screen.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
@@ -55,5 +57,19 @@ void main() {
     expect(node, isNot(isSemantics(hasCheckedState: true)));
     expect(node, isNot(isSemantics(hasSelectedState: true)));
     semantics.dispose();
+  });
+
+  testWidgets('#5209 a prefix and suffix that leave no room for a payment reference are said', (tester) async {
+    await _pumpCard(tester, NumberSequence.defaultsFor('invoice'));
+    expect(find.byKey(const ValueKey('number-sequence-no-reference')), findsNothing,
+        reason: 'INV-2026-0001 leaves room');
+    await tester.enterText(find.byKey(const ValueKey('number-sequence-prefix-invoice')), 'ATELIERNORD-');
+    await tester.enterText(find.byKey(const ValueKey('number-sequence-suffix-invoice')), '-LYON');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('number-sequence-no-reference')), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('number-sequence-suffix-invoice')), '');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('number-sequence-no-reference')), findsNothing,
+        reason: 'shortened, the reference fits again');
   });
 }

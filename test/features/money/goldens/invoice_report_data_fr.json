@@ -201,5 +201,6 @@
   "recovery_indemnity": "Indemnité forfaitaire pour frais de recouvrement : 40 €.",
   "escompte": "Aucun escompte pour paiement anticipé.",
   "insurance": "",
-  "special_mentions": ""
+  "special_mentions": "",
+  "invoice_reference": ""
 }

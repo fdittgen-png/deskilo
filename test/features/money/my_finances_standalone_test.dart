@@ -168,8 +168,9 @@ void main() {
         addTearDown(() => tester.binding.defaultBinaryMessenger
             .setMockMethodCallHandler(SystemChannels.platform, null));
         await _show(tester, size, overview: _withReferences);
-        final row = find.byKey(const ValueKey('finances-reference-r1'));
-        await tester.ensureVisible(row);
+        await tester.ensureVisible(
+            find.byKey(const ValueKey('finances-reference-copy-r1')));
+        await tester.pumpAndSettle();
         expect(find.text('Reference to quote: RF72 INV2 0260 060'), findsOneWidget);
         expect(find.byKey(const ValueKey('finances-reference-r3')), findsNothing,
             reason: 'a host that answers no reference shows no row and no error');
@@ -253,6 +254,8 @@ void main() {
           money.recordedPayments.map((p) => (p.period, p.amountCents)),
           [(null, 16500)],
         );
+        // #5212 — unchanged, the day paid is the business's today.
+        expect(money.recordedPayments.single.paidOn, DateTime(2026, 5, 13));
         expect(money.claims.values.single, unorderedEquals(['s1', 's2']));
         expect(find.text('Recorded. Atelier approves it.'), findsOneWidget);
         expect(find.byKey(const ValueKey('finances-selection-bar')), findsNothing);
