@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean)
+CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false)
  RETURNS session_bookings
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -38,11 +38,12 @@ begin
   end if;
   v_version := public.session_rule_version(p_workspace_id, v_s.service_id);
   v_rules := v_version.rules;
-  if now() < v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int) then
+  -- the booking window is for bookings made ahead; a person added at the door is judged by the check-in window
+  if not p_at_door and now() < v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'not_open',
       'opens_at', v_s.starts_at - make_interval(days => (v_rules ->> 'opens_days')::int)), 'booking is not open yet');
   end if;
-  if now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'closes_minutes')::int) then
+  if not p_at_door and now() >= v_s.starts_at - make_interval(mins => (v_rules ->> 'closes_minutes')::int) then
     perform public.refuse('DKO08', '{"reason": "closed"}'::jsonb, 'booking this session is closed');
   end if;
   -- the same person in another session at the same time
@@ -65,8 +66,9 @@ begin
   if coalesce(v_s.offered_price_minor, 0) > 0 and not public.feature_effective(p_workspace_id, 'sessionPasses') then
     perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb, 'this session is paid for and nothing here pays for it');
   end if;
+  -- a person checked in holds their place: once people come in (from the check-in's opening on), they count
   select count(*)::int into v_live from public.session_bookings b
-   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered');
+   where b.workspace_id = p_workspace_id and b.session_id = v_s.id and b.state in ('booked', 'held', 'offered', 'attended');
   if v_live >= v_s.capacity then
     if not p_may_wait or not (v_rules ->> 'waiting_list')::boolean then
       perform public.refuse('DKO08', '{"reason": "full"}'::jsonb, 'this session is full');

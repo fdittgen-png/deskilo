@@ -1586,6 +1586,8 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 - **Da pagare** mostra «Niente da pagare — sei in regola» quando non deve nulla.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
+- Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
+- Quando sceglie **Ho pagato**, la conferma chiede il **Giorno del bonifico**: oggi, nel fuso orario dell'azienda, salvo che Lei lo cambi. Un giorno ancora a venire viene rifiutato.
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices)
 

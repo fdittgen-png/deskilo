@@ -1586,6 +1586,8 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 - **Pendiente** muestra «Nada que pagar — está al día» cuando no debe nada.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
+- Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
+- Cuando elige **He pagado**, la confirmación pide el **Día de la transferencia**: hoy, en la zona horaria de la empresa, salvo que lo cambie. Un día que aún no ha llegado se rechaza.
 
 **Véase también:** [Sus facturas](help:user.money.invoices)
 

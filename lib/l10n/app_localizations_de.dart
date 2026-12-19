@@ -1344,6 +1344,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentDay => 'Tag';
 
   @override
+  String get appointmentForClientAction => 'Für einen Kunden buchen';
+
+  @override
+  String appointmentForClientBooked(String name) {
+    return 'Der Termin von $name ist gebucht.';
+  }
+
+  @override
+  String get appointmentForClientNoServices =>
+      'Es gibt keine Leistung, die Sie für einen Kunden buchen können.';
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Reserviert bis $time: Bezahlen Sie die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
@@ -17442,6 +17454,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Meldung konnte nicht erfasst werden. Versuchen Sie es erneut.';
 
   @override
+  String get financesDeclarePaidOn => 'Tag der Überweisung';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Eine Überweisung kann nicht an einem künftigen Tag erfolgt sein.';
+
+  @override
   String get financesDeclareSend => 'Als bezahlt erfassen';
 
   @override
@@ -17662,6 +17681,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Alle Zeiträume';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Anzugebende Referenz: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22409,6 +22433,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Seite';
+
+  @override
+  String get invoicePdfPaymentReference => 'Zahlungsreferenz';
 
   @override
   String get invoicePdfPayments => 'Zahlungen';
@@ -29926,6 +29953,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceNextOnceSaved => 'Nächste Nummer nach dem Speichern';
 
   @override
+  String get numberSequenceNoReference =>
+      'So nummeriert tragen Rechnungen keine Zahlungsreferenz: Eine Referenz fasst höchstens 21 Buchstaben und Ziffern. Kürzen Sie Präfix oder Suffix.';
+
+  @override
   String get numberSequencePrefix => 'Präfix';
 
   @override
@@ -31450,6 +31481,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die von einer Inventur vorgeschlagene Korrektur genehmigen.';
 
   @override
+  String get permAllowsBookOwnAppointments =>
+      'Einen Termin für einen Kunden mit sich selbst als Behandler buchen und die eigenen Kunden nach Namen finden. Weder Saldo noch Kundenakte werden angezeigt.';
+
+  @override
   String get permAllowsCheckInSessions =>
       'Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.';
 
@@ -31632,6 +31667,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Bestandskorrekturen genehmigen';
+
+  @override
+  String get permBookOwnAppointments => 'Termine für meine Kunden buchen';
 
   @override
   String get permCheckInSessions => 'Anwesenheit in Kursen erfassen';
@@ -36396,6 +36434,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Buchung kann hier nicht storniert werden.';
 
   @override
+  String get refusalSessionClientName => 'Ein neuer Kunde braucht einen Namen.';
+
+  @override
   String get refusalSessionClosedDay =>
       'Das Unternehmen ist an diesem Tag geschlossen.';
 
@@ -36473,6 +36514,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionOfferExpired =>
       'Der für Sie gehaltene Platz ist an die nächste Person gegangen.';
+
+  @override
+  String get refusalSessionOwnOnly =>
+      'Sie können nur Ihre eigenen Termine buchen.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -37685,6 +37730,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningInsurance => 'Der Hinweis zur Berufshaftpflicht';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt';
+
+  @override
   String get reportFieldMeaningIssued => 'Das Ausstellungsdatum';
 
   @override
@@ -37710,7 +37759,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was bisher bezahlt wurde, sobald etwas bezahlt ist';
 
   @override
-  String get reportFieldMeaningPaymentReference => 'Der Verwendungszweck';
+  String get reportFieldMeaningPaymentReference =>
+      'Der Verwendungszweck-Hinweis des Arbeitsbereichs, auf jeder Rechnung gleich';
 
   @override
   String get reportFieldMeaningPaymentTerms =>
@@ -40219,6 +40269,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Sie haben einen Platz';
 
   @override
+  String get sessionClientChange => 'Ändern';
+
+  @override
+  String sessionClientChosen(String name) {
+    return 'Kunde: $name';
+  }
+
+  @override
+  String sessionClientLastWithMe(String date) {
+    return 'Zuletzt bei Ihnen: $date';
+  }
+
+  @override
+  String get sessionClientNameNeeded =>
+      'Wählen Sie einen Kunden oder geben Sie den Namen eines neuen Kunden ein.';
+
+  @override
+  String get sessionClientNew => 'Neuer Kunde';
+
+  @override
+  String get sessionClientNewNote =>
+      'Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.';
+
+  @override
+  String get sessionClientNone => 'Kein Kunde mit diesem Namen.';
+
+  @override
+  String get sessionClientSearch => 'Name des Kunden';
+
+  @override
+  String get sessionClientSearchHint =>
+      'Geben Sie mindestens zwei Buchstaben ein.';
+
+  @override
   String get sessionEngagementAdd => 'Tätigkeitsverhältnis hinzufügen';
 
   @override
@@ -41274,6 +41358,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Von $min bis $max Wochen.';
   }
+
+  @override
+  String get sessionWalkInAction => 'Spontanen Teilnehmer hinzufügen';
+
+  @override
+  String sessionWalkInDone(String name) {
+    return '$name ist hinzugefügt und erfasst.';
+  }
+
+  @override
+  String get sessionWalkInSubmit => 'Hinzufügen und erfassen';
 
   @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Durchsetzen';
