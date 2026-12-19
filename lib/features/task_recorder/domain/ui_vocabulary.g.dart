@@ -2849,6 +2849,7 @@ const Set<String> uiKeys = {
   'kit-commit-busy',
   'kit-commit-failure',
   'kit-commit-undo',
+  'kpi-trend-line',
   'label-format-lost',
   'label-preview-pages',
   'label-preview-roll',
