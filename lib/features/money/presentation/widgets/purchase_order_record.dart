@@ -32,6 +32,7 @@ import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
+import 'purchase_labels.dart';
 import 'purchase_order_receipt_actions.dart';
 import 'purchase_order_send_actions.dart';
 import 'purchase_order_sheet.dart';
@@ -103,7 +104,10 @@ class PurchaseOrderRecord extends ConsumerWidget {
     final order = orders?.value
         ?.where((o) => o.id == orderId)
         .firstOrNull; // empty-ok: an order not read yet shows the loading view
-    final title = order?.reference ?? context.l10n.purchaseOrdersTitle;
+    final title = switch (order) {
+      final o? => purchaseOrderNumberText(context.l10n, o),
+      null => context.l10n.purchaseOrdersTitle,
+    };
     return Scaffold(
       appBar: switch (onClose) {
         final close? => recordPaneBar(context, title: title, onClose: close, closeKey: const ValueKey('purchase-order-close')),
@@ -234,7 +238,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                order.reference,
+                purchaseOrderNumberText(context.l10n, order),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),

@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# #5262 -- the till firmware's release packages, started by hand only: no schedule, no push, no pull request.
+#
+#   gh workflow run release-till-firmware.yml -f ref=master -f url_base=https://<instance>/till -f policy_seq=<n>
+#
+# Its first step refuses to start without the release signing secret. The images are built by `CI · Till firmware`
+# itself (called with the one commit resolved here, never a second recipe), then each is packaged with --production and
+# signed by the release key: never by a development key, and no key is generated here. Only a commit already on master
+# is built and signed, and the jobs that read the key run in the `till-release` environment, which holds the key behind
+# its reviewers and its master-only deployment rule (an owner step). The packages, the install images,
+# the licences and the build instructions are kept as an artifact of the run. Nothing is published: putting a package on
+# an instance's server is an operator step.
+name: Release · Till firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or SHA to build (it must be a commit already on master)
+        required: true
+        default: master
+      url_base:
+        description: Where the instance's server serves the packages (https), as written into each manifest
+        required: true
+      policy_seq:
+        description: The update policy's sequence number for this release (a whole number, higher than the last)
+        required: true
+      min_version:
+        description: The lowest version the policy still permits (empty means this release's own version)
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-till-firmware
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: till release · gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: till-release
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      # The first step of the run: without the release signing secret nothing is built, nothing is signed, and no
+      # other key takes its place
+      - name: Refuse without the release signing secret
+        env:
+          RELEASE_KEY: ${{ secrets.TILL_RELEASE_SIGNING_KEY }}
+          RELEASE_KEY_ID: ${{ vars.TILL_RELEASE_KEY_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RELEASE_KEY" ]; then
+            echo "::error::no release signing secret (TILL_RELEASE_SIGNING_KEY): a release is signed by the release key only, so nothing is built"
+            exit 1
+          fi
+          if [[ ! "$RELEASE_KEY_ID" =~ ^deskilo-rel-[a-z0-9-]{1,11}$ ]]; then
+            echo "::error::the release key id (variable TILL_RELEASE_KEY_ID) must read deskilo-rel-…, got '$RELEASE_KEY_ID'"
+            exit 1
+          fi
+          echo "The release signing secret is configured ($RELEASE_KEY_ID)."
+      - name: Pin the source
+        id: source
+        env:
+          REF: ${{ inputs.ref }}
+          URL_BASE: ${{ inputs.url_base }}
+          POLICY_SEQ: ${{ inputs.policy_seq }}
+          MIN_VERSION: ${{ inputs.min_version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$URL_BASE" =~ ^https://[^[:space:]]+$ ]] || { echo "::error::url_base must be an https address"; exit 1; }
+          [[ "$POLICY_SEQ" =~ ^[0-9]{1,9}$ ]] || { echo "::error::policy_seq must be a whole number"; exit 1; }
+          [ -z "$MIN_VERSION" ] || [[ "$MIN_VERSION" =~ ^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$ ]] \
+            || { echo "::error::min_version must read major.minor.patch"; exit 1; }
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$(jq -rn --arg r "$REF" '$r|@uri')" --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::the ref did not resolve to a commit (got '$sha')"; exit 1; }
+          # only reviewed code is signed: the commit must be master itself or one of its ancestors
+          # the branch's own head, by its full ref: a tag of the same name never stands in for it
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::master did not resolve to a commit"; exit 1; }
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$head" --jq .status)
+          [[ "$status" == identical || "$status" == behind ]] \
+            || { echo "::error::$sha is not on master ($status): a release is signed from merged code only"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Candidate: $sha"
+
+  build:
+    name: till release · images
+    needs: gate
+    uses: ./.github/workflows/till-firmware.yml
+    with:
+      source_sha: ${{ needs.gate.outputs.sha }}
+
+  package:
+    name: till release · packages
+    needs: [gate, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: till-release
+    env:
+      SOURCE_SHA: ${{ needs.gate.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/source-identity
+        with:
+          sha: ${{ needs.gate.outputs.sha }}
+          leg: till-release
+      - name: Take the images the build kept
+        uses: actions/download-artifact@v4
+        with:
+          pattern: till-firmware-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/images
+      - name: Package each image with the release key
+        env:
+          RELEASE_KEY: ${{ secrets.TILL_RELEASE_SIGNING_KEY }}
+          RELEASE_KEY_ID: ${{ vars.TILL_RELEASE_KEY_ID }}
+          URL_BASE: ${{ inputs.url_base }}
+          POLICY_SEQ: ${{ inputs.policy_seq }}
+          MIN_VERSION: ${{ inputs.min_version }}
+        run: |
+          set -euo pipefail
+          [ -n "$RELEASE_KEY" ] || { echo "::error::no release signing secret"; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/release-key.pem"
+          printf '%s\n' "$RELEASE_KEY" > "$key"
+          openssl ec -in "$key" -check -noout 2>/dev/null || { echo "::error::the release signing secret is not an EC private key"; exit 1; }
+          images="$RUNNER_TEMP/images"
+          out="$RUNNER_TEMP/release"
+          version="$(cat firmware/till/version.txt)"
+          for entry in build:lcdwiki_e32r40t_v1:esp32:partitions.csv build-ideaspark:ideaspark_st7789_v1:esp32:partitions.csv \
+                       build-e32r28t:lcdwiki_e32r28t_v1:esp32:partitions.csv build-crowpanel-p4:elecrow_p4_101_v1:esp32p4:partitions_p4.csv; do
+            IFS=: read -r dir profile chip table <<< "$entry"
+            python3 firmware/till/tools/package_release.py --production --image "$images/$dir/deskilo_till.bin" \
+              --partitions "firmware/till/$table" --profile "$profile" --chip "$chip" --version "$version" \
+              --min-version "${MIN_VERSION:-$version}" --commit "$SOURCE_SHA" --url-base "$URL_BASE" --key "$key" \
+              --key-id "$RELEASE_KEY_ID" --sdkconfig "$images/$dir/config/sdkconfig.h" --policy-seq "$POLICY_SEQ" \
+              --dev-key-marker "$RUNNER_TEMP/dev-update-key.pem" --out "$out/update/$profile"
+          done
+          cp -R "$images/install" "$out/install"
+          cp -R firmware/till/third_party "$out/licences"
+          cp firmware/till/README.md "$out/BUILDING.md"
+          (cd "$out" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/SHA256SUMS.all")
+          mv "$RUNNER_TEMP/SHA256SUMS.all" "$out/SHA256SUMS.all"
+      - name: Remove the release key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release-key.pem"
+      - name: Keep the release packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: till-release-${{ needs.gate.outputs.sha }}
+          if-no-files-found: error
+          retention-days: 90
+          path: ${{ runner.temp }}/release/

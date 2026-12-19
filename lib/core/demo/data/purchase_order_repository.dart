@@ -32,6 +32,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   /// #4964 -- the bills [billOrders] files under an order, read at each call from the space's purchase documents.
   List<MatchBill> Function(Map<String, String> billOrders, String orderId)? orderBills;
 
+  /// #5002 -- the next number of the space's purchase-order series (`demoDrawNumber`), drawn when a draft is sent;
+  /// unset (the money-less tests), an order shows its own reference.
+  String Function(String journal)? drawNumber;
+
   /// The space's suppliers and catalogue, read at each call.
   final List<Supplier> Function() suppliers;
   final List<ServiceItem> Function() services;
@@ -96,6 +100,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     cancelledAt: cancelledAt ?? o.cancelledAt,
     cancelReason: cancelReason ?? o.cancelReason,
     createdAt: o.createdAt,
+    // #5002 -- as the server's trigger: a draft leaving for its supplier takes the next number of its series
+    documentNumber: o.documentNumber ??
+        (o.state == PurchaseOrderState.draft && state != null && state != PurchaseOrderState.cancelled &&
+                state != PurchaseOrderState.draft
+            ? drawNumber?.call('purchase_order')
+            : null),
   );
 
   @override

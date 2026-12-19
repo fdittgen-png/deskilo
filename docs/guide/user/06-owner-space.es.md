@@ -1034,6 +1034,30 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
 - **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Actualizar un terminal
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El firmware de un terminal se actualiza por el enlace que utiliza. Un terminal en Wi-Fi toma por sí mismo un firmware más reciente. Un terminal en su enlace USB (el CrowPanel P4) no lo busca: se actualiza desde la aplicación, por su cable. En ambos casos el terminal conserva sus ajustes, su identidad y sus ventas sin liquidar, y un firmware nuevo que no arranca bien lo deshace el propio terminal.
+
+**Pasos** (un terminal en su enlace USB)
+
+1. Conecte el terminal a este dispositivo con un cable USB que transmita datos. Aparece en **Terminales en este dispositivo** en [Dispositivos](app:/settings/devices) e indica el firmware que ejecuta.
+2. Toque **Actualizar** junto a su puerto.
+3. Toque **Elegir los archivos del paquete** y elija install.json y las imágenes que nombra, de una versión más reciente para el mismo modelo de terminal.
+4. Toque **Actualizar**. La aplicación muestra cada paso, como en una instalación, y el terminal está listo en cuanto se anuncia tras su reinicio y muestra su primera pantalla.
+
+**Conviene saber**
+
+- **Actualizar** solo escribe una versión más reciente que la que ejecuta el terminal. Un paquete que no es más reciente, o un terminal cuya versión aún no se conoce, se rechaza antes de escribir nada: conecte primero el terminal o instálelo.
+- **Por Wi-Fi**, un terminal busca una actualización un minuto después de arrancar y luego cada seis horas. Solo acepta una actualización firmada con una clave en la que confía su firmware, construida para su propio modelo de terminal y su chip, más reciente que la versión que ejecuta y no inferior a la versión más baja permitida. Un firmware que no confía en ninguna clave nunca acepta una actualización por Wi-Fi.
+- El terminal escribe el nuevo firmware junto al que ejecuta mientras sigue vendiendo, y lo comprueba entero antes de usarlo. Una descarga que se interrumpe se reintenta hasta tres veces; una fallida no cambia nada y el terminal sigue con su firmware.
+- El terminal solo se reinicia con el nuevo firmware cuando no hay nada en curso: ningún pago enviado y sin respuesta, ningún pago guardado y sin liquidar, ningún carrito ni pantalla en uso. Hasta entonces espera. No se borra nada para hacer sitio a la actualización.
+- **Vuelta atrás.** Tras el reinicio, el nuevo firmware está a prueba. Sus registros deben abrirse, y su pantalla y su táctil o sus teclas deben funcionar enseguida; el servidor debe responder en seis intentos, con 30 segundos de intervalo. Hasta entonces no se acepta ningún pago ni cambia ningún registro. Si una comprobación falla, o el terminal se reinicia antes de que el firmware se acepte, el terminal vuelve por sí mismo al firmware del que venía. Una actualización por Wi-Fi nunca trae una versión más antigua.
+- **Reparar** vuelve a escribir, por su cable, la versión que ejecuta el terminal, después de que no pudiera arrancar o superar sus comprobaciones: el camino de vuelta para un terminal que ya no arranca. Un terminal cuya versión no se conoce también se puede reparar. Un paquete de otra versión se rechaza.
+- **Actualizar** y **Reparar** conservan los ajustes, la identidad y las ventas sin liquidar del terminal, y no piden las redes Wi-Fi. Un paquete que los sobrescribiría se rechaza antes de escribir nada. Antes de escribir, la aplicación guarda una copia de seguridad de la memoria del terminal en este dispositivo, como en una instalación, y una actualización interrumpida ofrece **Reanudar** o **Empezar de nuevo** en el mismo puerto.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organización
 

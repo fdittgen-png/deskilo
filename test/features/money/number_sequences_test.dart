@@ -83,6 +83,7 @@ void main() {
         'payment',
         'quote',
         'order',
+        'purchase_order',
       ]);
     });
   });
@@ -228,6 +229,13 @@ void main() {
           isFalse,
           reason: 'nothing issued, nothing to repeat');
     });
+  });
+
+  test('#5002 the purchase-order series starts as PO-, as the server defaults say', () {
+    expect(NumberSequence.defaultsFor('purchase_order').prefix, 'PO-');
+    final sql = File('supabase/schema/functions/number_sequence_defaults.sql').readAsStringSync();
+    expect(sql, contains("when 'purchase_order' then 'PO-'"));
+    expect(NumberJournal.fromWire('purchase_order'), NumberJournal.purchaseOrder);
   });
 
   group('#4996 — quotations and sales orders number from their own series', () {
