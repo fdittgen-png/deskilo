@@ -173,7 +173,8 @@ void main() {
       await _pumpInbox(tester, repo,
           picked: over, drop: FakeFileDrop(), settings: _limit(65536));
       await tester.tap(find.byKey(const ValueKey('inbox-add')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text(en.fileReadRefusedTooLarge), findsOneWidget);
       expect(over.read, isFalse);
       expect(repo.documents, isEmpty);
@@ -183,7 +184,8 @@ void main() {
       await _pumpInbox(tester, repo,
           picked: under, drop: FakeFileDrop(), settings: _limit(131072));
       await tester.tap(find.byKey(const ValueKey('inbox-add')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       expect(under.read, isTrue);
       expect(find.text(en.fileReadRefusedTooLarge), findsNothing);
     });
