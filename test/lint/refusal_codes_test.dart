@@ -103,6 +103,18 @@ List<String> uncodedRaises(String sql, {bool legacyQuotes = true}) {
   ];
 }
 
+/// #5247 -- a function restated through the old-text quote (`$o$`) would hide its refusals from the rules above,
+/// which read `$o$` as text as it stood. The anchored patches quote their old text with it; a whole definition never
+/// goes inside it. RATCHET at 0, only falls: none was ever needed (1204 restated create_series in its correct form).
+const _oQuotedRestatements = 0;
+final _executeOQuote = RegExp(r'execute\s+\$o\$', caseSensitive: false);
+final _definitionWord = RegExp(r'create\s+(?:or\s+replace\s+)?function\b', caseSensitive: false);
+
+/// The restatements a migration hides in an old-text quote: an `execute $o$`, or a whole definition quoted as old text.
+int oQuotedRestatements(String sql) =>
+    _executeOQuote.allMatches(sql).length +
+    _oldQuote.allMatches(sql).where((q) => _definitionWord.hasMatch(q.group(0)!)).length;
+
 void main() {
   test(
     'a raise without its code is seen; one with it, or a comment, is not',
@@ -241,6 +253,32 @@ void main() {
       sentences,
       _bookingSentenceBudget,
       reason: 'it fell: lower _bookingSentenceBudget to $sentences',
+    );
+  });
+  test('#5247 no migration from 0740 on restates a function inside an old-text quote', () {
+    final found = <String>[];
+    for (final file in sqlFiles('supabase/migrations')) {
+      final name = file.uri.pathSegments.last;
+      final m = _fileName.firstMatch(name);
+      if (m == null || int.parse(m.group(1)!) < _from) continue;
+      if (oQuotedRestatements(file.readAsStringSync()) > 0) found.add(name);
+    }
+    expect(found.length, lessThanOrEqualTo(_oQuotedRestatements),
+        reason: 'a function is restated in its correct form, its refusals coded, never through '
+            '`execute \$o\$…\$o\$` or a definition quoted as old text: ${found.join(', ')}');
+  });
+
+  test('#5247 the old-text quote guard can fail, and an anchored patch passes', () {
+    expect(oQuotedRestatements(r"do $r$ begin execute $o$ create or replace function public.f() $o$; end $r$;"), 2);
+    expect(oQuotedRestatements(r"do $r$ begin execute $o$ select 1 $o$; end $r$;"), 1);
+    expect(
+      oQuotedRestatements(r"v_def := pg_temp.anchor_replace(v_def, $o$ raise exception 'x'; $o$, $n$ y $n$);"),
+      0,
+    );
+    expect(
+      oQuotedRestatements(r"select anchor_replace(v, $o$ a $o$, $n$ b $n$); create or replace function public.g() as $f$ $f$;"),
+      0,
+      reason: 'a definition after an anchored patch is not inside its quote',
     );
   });
 }
