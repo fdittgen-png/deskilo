@@ -213,38 +213,8 @@ begin
     begin
       perform public.enforce_booking_rules(
         p_workspace_id, v_starts, v_ends, p_action = 'check_in', p_seat_id);
-      if tstzrange(coalesce(v_seat.blocked_from, '-infinity'::timestamptz),
-                   coalesce(v_seat.blocked_to, 'infinity'::timestamptz))
-         && tstzrange(v_starts, v_ends)
-         and (v_seat.blocked_from is not null or v_seat.blocked_to is not null) then
-        raise exception 'seat is blocked in that period' using errcode = 'DKK07';
-      end if;
-      -- 0059: the seat's DESK reserved as a whole blocks the walk-up too.
-      if exists (
-        select 1 from public.reservations r
-        where r.desk_id = v_seat.desk_id
-          and r.status in ('reserved','checked_in')
-          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-      ) then
-        raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
-      end if;
-      select d.office_id into v_office_id from public.desks d where d.id = v_seat.desk_id;
-      if exists (
-        select 1 from public.reservations r
-        where r.office_id = v_office_id
-          and r.status in ('reserved','checked_in')
-          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-      ) then
-        raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
-      end if;
-      if exists (
-        select 1 from public.reservations r
-        where r.level_id = (select o.level_id from public.offices o where o.id = v_office_id)
-          and r.status in ('reserved','checked_in')
-          and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-      ) then
-        raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-      end if;
+      -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+      perform public.assert_place_free(v_seat.id, null, null, v_starts, v_ends);
 
       insert into public.reservations
         (workspace_id, seat_id, member_id, starts_at, ends_at, status, checked_in_at)

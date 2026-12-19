@@ -42,6 +42,12 @@ String? _refusalWords(
     l10n.bookingSimultaneousLimit(
       refusal.limit ?? BookingPolicies.defaultSimultaneous,
     ),
+  // #5158 — a place it belongs to is taken (the seat's desk, office or level
+  // reserved as a whole): the hierarchy guard's words (#1908), whichever path
+  // refused it first.
+  ReservationRefusalKind.coded
+      when refusal.code == DkCode.dkk26 && refusal.parentTaken =>
+    l10n.bookingSpaceChainTaken,
   ReservationRefusalKind.coded => _words[refusal.code]?.call(
     l10n,
     refusal.minutes,
