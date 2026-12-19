@@ -20,8 +20,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
@@ -50,9 +49,9 @@ class SessionTimetableScreen extends ConsumerWidget {
         final board = constraints.maxWidth >= _boardMinWidth;
         void add() => TimetableEditor.open(context, ref, workspace!.id, null);
         return Scaffold(
-          appBar: AppBar(
-            leading: PageBackButton.fallback(context),
-            title: PageTitle(l10n.sessionTimetableTitle),
+          appBar: pageBar(
+            context,
+            title: l10n.sessionTimetableTitle,
             actions: [
               IconButton(
                 key: const ValueKey('session-timetable-calendar'),
