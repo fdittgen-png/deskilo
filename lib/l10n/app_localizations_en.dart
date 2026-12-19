@@ -6504,6 +6504,194 @@ class AppLocalizationsEn extends AppLocalizations {
       'What was written did not read back, so the board was not restarted on it. Try again.';
 
   @override
+  String get boardSetupBackupFailed =>
+      'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.';
+
+  @override
+  String get boardSetupBackupNote =>
+      'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.';
+
+  @override
+  String boardSetupChip(String chip, String revision, String mac) {
+    return 'Chip: $chip, revision $revision, address $mac';
+  }
+
+  @override
+  String get boardSetupChipUnknown =>
+      'The board\'s chip is not one this app knows.';
+
+  @override
+  String get boardSetupConfigure => 'Configure';
+
+  @override
+  String get boardSetupConfigureChoose => 'Choose its use';
+
+  @override
+  String get boardSetupConfigureIntro =>
+      'Changes the board\'s use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.';
+
+  @override
+  String get boardSetupConfigureNoBoard =>
+      'No board has said who it is on this port yet: Connect it first.';
+
+  @override
+  String get boardSetupConfigureUnknown =>
+      'This board is not connected to your business yet: connect it with its QR code first.';
+
+  @override
+  String get boardSetupKeptOverlap =>
+      'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.';
+
+  @override
+  String boardSetupModelBody(String chip) {
+    return 'Several board models are built on the $chip chip. Choose the one printed on this board: nothing is written before you do.';
+  }
+
+  @override
+  String get boardSetupModelNotConfirmed =>
+      'No board model was chosen. Nothing was written.';
+
+  @override
+  String get boardSetupModelTitle => 'Which board is this?';
+
+  @override
+  String boardSetupNoHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not say who it is within $_temp0 of its restart. Check that it shows a screen and that its cable carries data, then Resume.';
+  }
+
+  @override
+  String boardSetupNoReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not draw its first screen within $_temp0. Look at its screen, then Resume.';
+  }
+
+  @override
+  String boardSetupNoState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not say where it stands with your installation within $_temp0. Check its cable, then Resume.';
+  }
+
+  @override
+  String boardSetupNotNewer(String version) {
+    return 'This package is not newer than the version the board runs ($version). Nothing was written.';
+  }
+
+  @override
+  String boardSetupNotSame(String version) {
+    return 'A repair writes the version the board runs ($version) again; this package is another. Nothing was written.';
+  }
+
+  @override
+  String boardSetupOtherBoard(String id) {
+    return 'Another board ($id) answered instead of the one written. Unplug the other boards, then Resume.';
+  }
+
+  @override
+  String get boardSetupOtherRevision =>
+      'The board started on older settings than the ones written. Install it again.';
+
+  @override
+  String boardSetupOtherRole(String use) {
+    return 'The board is ready, but on another use ($use) than the one chosen.';
+  }
+
+  @override
+  String get boardSetupRepair => 'Repair';
+
+  @override
+  String boardSetupRepairIntro(String port) {
+    return 'Writes the same firmware again on the board plugged into $port, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.';
+  }
+
+  @override
+  String get boardSetupResume => 'Resume';
+
+  @override
+  String get boardSetupStartAgain => 'Start again';
+
+  @override
+  String boardSetupStepBackingUp(String percent) {
+    return 'Reading the board\'s memory into the backup: $percent';
+  }
+
+  @override
+  String get boardSetupStepDoneReady =>
+      'Done: the board is ready and shows its first screen.';
+
+  @override
+  String get boardSetupStepDoneWifi =>
+      'Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.';
+
+  @override
+  String get boardSetupStepVerifying =>
+      'Reading back what was written and comparing it…';
+
+  @override
+  String boardSetupStepWaitingHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to say who it is after its restart (up to $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to draw its first screen (up to $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to say where it stands with your installation (up to $_temp0)…';
+  }
+
+  @override
+  String get boardSetupUnfinished =>
+      'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.';
+
+  @override
+  String get boardSetupUpdate => 'Update';
+
+  @override
+  String boardSetupUpdateIntro(String port) {
+    return 'Writes a newer firmware of the same model on the board plugged into $port. It keeps its settings, its identity and any sale it has not settled.';
+  }
+
+  @override
+  String get boardSetupVersionUnknown =>
+      'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.';
+
+  @override
   String get bookAccountAdd => 'Add an account';
 
   @override
@@ -10971,6 +11159,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'Status';
+
+  @override
+  String get devicesReadyBackupDays => 'Days a backup left behind is kept';
+
+  @override
+  String get devicesReadyHello => 'Its hello after the restart';
+
+  @override
+  String get devicesReadyHint =>
+      'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.';
+
+  @override
+  String devicesReadyInvalid(int min, int max) {
+    return 'A whole number from $min to $max.';
+  }
+
+  @override
+  String get devicesReadyReady => 'Its first screen drawn';
+
+  @override
+  String get devicesReadyState => 'Where it stands with the installation';
+
+  @override
+  String get devicesReadyTitle => 'Finishing an install';
 
   @override
   String get devicesSearchFirst => 'First try after (seconds)';

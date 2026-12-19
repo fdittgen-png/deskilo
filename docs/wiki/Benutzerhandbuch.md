@@ -5144,6 +5144,12 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 - Jedes Abbild wird nach dem Schreiben vom Terminal zurückgelesen. Liest sich eines nicht gleich zurück, wird das Terminal nicht damit neu gestartet: Versuchen Sie es erneut.
 - Was das Terminal enthielt, wird ersetzt, auch seine WLAN-Netze. Verbinden Sie es danach mit seinem QR-Code, wie oben.
 - Unter Windows braucht der USB-Chip des Terminals zuerst seinen Treiber (die meisten Terminals haben einen CH340 oder einen CP2102). Ein Terminal ohne Treiber, ein Anschluss, den eine andere App nutzt, und ein Anschluss, den der Computer verweigert, werden jeweils in Worten gesagt.
+- Bevor etwas geschrieben wird, liest die App den ganzen Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie ist verschlüsselt, nur dieses Gerät kann sie lesen, und sie wird gelöscht, sobald die Installation abgeschlossen ist, wenn das Terminal vergessen wird, oder nach den Tagen, die unter **Wartezeiten** › **Abschluss einer Installation** eingestellt sind.
+- Die App liest den Chip des Terminals, seine Revision und seine Adresse und zeigt sie an. Mehrere Terminalmodelle teilen sich einen Chip: Dann fragt die App **Welches Terminal ist das?**, bevor etwas geschrieben wird.
+- Eine unterbrochene Installation (Kabel gezogen, Computer im Ruhezustand) bietet am selben Anschluss **Fortsetzen** an: Sie geht ab ihrem letzten zurückgelesenen Schritt weiter. **Neu beginnen** gibt sie auf und löscht ihre Sicherung.
+- Ein Terminal an seiner USB-Verbindung (das CrowPanel P4) ist fertig, sobald es sich nach dem Neustart meldet, seinen Stand nennt und seinen ersten Bildschirm in seiner Verwendung zeigt. Jeder dieser Schritte hat seine eigene Wartezeit unter **Wartezeiten** › **Abschluss einer Installation**, und der Schritt, auf den gewartet wird, wird genannt. Ein Terminal im WLAN ist mit seinem Neustart fertig.
+- **Aktualisieren** schreibt ein neueres Paket desselben Terminals und behält seine Einstellungen, seine Identität und seine nicht abgerechneten Verkäufe. **Reparieren** schreibt dieselbe Version erneut und behält sie ebenfalls. Beide fragen nicht nach den Netzen.
+- **Konfigurieren**, neben einem Terminal, das sich gemeldet hat, wählt seine Verwendung, seinen Ort oder seine Anzeige wie auf seiner Karte, ohne es zu beschreiben; dann wartet die App, bis das Terminal seine neue Verwendung zeigt.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

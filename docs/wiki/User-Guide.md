@@ -5135,7 +5135,7 @@ A new board, or one to start again, is installed from the computer it is plugged
 3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
 4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.
 5. Type up to three Wi-Fi networks and their passwords, in the order the board tries them.
-6. Tap **Install**. The app shows each step: the board in its download mode, the package checked, the writing, the restart.
+6. Tap **Install**. The app shows each step: the board in its download mode, the chip read, the package checked, the backup, the writing and reading back, the restart and, on a USB link, the board coming up.
 
 **Good to know**
 
@@ -5144,6 +5144,12 @@ A new board, or one to start again, is installed from the computer it is plugged
 - Each image is read back by the board after it is written. When one does not read back, the board is not restarted on it: try again.
 - What the board held is replaced, its Wi-Fi networks included. Then connect it with its QR code, as above.
 - On Windows, the board's USB chip needs its driver installed first (most boards carry a CH340 or a CP2102). A board plugged in without it, a port another app holds and a port the computer refuses are each said in words.
+- Before anything is written, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is encrypted, only this device can read it, and it is deleted once the install is done, when the board is forgotten, or after the days set under **Waits** › **Finishing an install**.
+- The app reads the board's chip, its revision and its address, and shows them. Several board models share one chip: then the app asks **Which board is this?** before anything is written.
+- An install that stopped (the cable pulled, the computer asleep) offers **Resume** on the same port: it goes on from its last step read back. **Start again** gives it up and deletes its backup.
+- A board on its USB link (the CrowPanel P4) is done once it says hello after the restart, says where it stands and shows its first screen on its use. Each of these has its own wait under **Waits** › **Finishing an install**, and the step it waits for is named. A board on Wi-Fi is done at its restart.
+- **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
+- **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

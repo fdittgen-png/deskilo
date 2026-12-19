@@ -11,6 +11,7 @@
 // board: a board heard on a second port keeps the first. A port another program holds is never taken: its refusal is
 // kept for the person to read. While the installer writes a board, its port is lent to it; once written, the board is
 // taken on its link port as it starts.
+// #5127 -- a board taken so is told on [UsbLinkHost.adopted]: the installer waits on it for the board it wrote.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -129,6 +130,7 @@ class UsbLinkHost extends ChangeNotifier {
   final _hosted = <String, String>{};
   final _sought = <String, _Search>{};
   final _adoptions = <_Adoption>[];
+  final _adopted = StreamController<UsbLinkBoardHello>.broadcast();
   StreamSubscription<void>? _changes;
   Timer? _next;
   bool _searching = false;
@@ -138,6 +140,9 @@ class UsbLinkHost extends ChangeNotifier {
 
   /// #5124 -- the installation this app is signed in to: the only place a board's streams go.
   String get installation => _installationHost();
+
+  /// #5127 -- the hello of each board taken on its link port after the installer wrote it.
+  Stream<UsbLinkBoardHello> get adopted => _adopted.stream;
 
   /// Whether this computer can host a board at all (a native app with serial ports; never the web).
   bool get available => _ports != null && _connect != null;
@@ -327,6 +332,7 @@ class UsbLinkHost extends ChangeNotifier {
         return;
       }
       _adoptions.remove(adoption);
+      if (adoption != null) _adopted.add(hello);
     }
     _boards[path] = UsbLinkBoard(path, hello: hello);
     _keep(path, held);
@@ -459,6 +465,7 @@ class UsbLinkHost extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _next?.cancel();
+    unawaited(_adopted.close());
     unawaited(_changes?.cancel());
     for (final path in [..._relays.keys]) {
       unawaited(_end(path, seek: false));

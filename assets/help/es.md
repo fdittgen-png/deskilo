@@ -4893,6 +4893,12 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - El terminal vuelve a leer cada imagen después de escribirla. Si una no se lee igual, el terminal no se reinicia con ella: inténtelo de nuevo.
 - Lo que contenía el terminal se sustituye, también sus redes Wi-Fi. Después, conéctelo con su código QR, como arriba.
 - En Windows, el chip USB del terminal necesita antes su controlador (la mayoría de los terminales llevan un CH340 o un CP2102). Un terminal conectado sin controlador, un puerto que usa otra aplicación y un puerto que el ordenador rechaza se dicen cada uno con palabras.
+- Antes de escribir nada, la aplicación lee toda la memoria del terminal en una copia de seguridad en este dispositivo. La copia contiene el inicio de sesión del terminal y su configuración Wi-Fi: está cifrada, solo este dispositivo puede leerla y se elimina en cuanto termina la instalación, cuando se olvida el terminal o tras los días fijados en **Esperas** › **Fin de una instalación**.
+- La aplicación lee el chip del terminal, su revisión y su dirección, y los muestra. Varios modelos de terminal comparten un chip: entonces la aplicación pregunta **¿Qué terminal es este?** antes de escribir nada.
+- Una instalación interrumpida (cable desconectado, ordenador en reposo) ofrece **Reanudar** en el mismo puerto: continúa desde su último paso verificado. **Empezar de nuevo** la abandona y elimina su copia de seguridad.
+- Un terminal en su enlace USB (el CrowPanel P4) está listo cuando saluda tras el reinicio, dice en qué estado está y muestra su primera pantalla en su uso. Cada uno de estos pasos tiene su propia espera en **Esperas** › **Fin de una instalación**, y se nombra el paso que se espera. Un terminal en Wi-Fi está listo al reiniciarse.
+- **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
+- **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
 
 ### Organización
 

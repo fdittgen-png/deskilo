@@ -8,6 +8,7 @@
 // under its field and nothing is kept, a valid set is kept on this device.
 import 'dart:async';
 
+import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/board_usb_ids.dart';
 import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/core/devices/pairing_waits.dart';
@@ -82,7 +83,7 @@ void main() {
           overrides: [
             usbLinkHostProvider.overrideWithValue(host),
             pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
-            recoveryWaitsStoreProvider.overrideWithValue(store),
+            recoveryWaitsStoreProvider.overrideWithValue(store), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
           ],
         );
         await tester.pump();

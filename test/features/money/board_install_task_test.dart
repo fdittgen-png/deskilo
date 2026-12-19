@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha256;
-import 'package:deskilo/core/devices/esp_rom/board_install.dart';
+import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/esp_rom/board_settings.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
 import 'package:deskilo/core/devices/usb_serial_refusal.dart';
@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_file_drop.dart';
 import '../../helpers/pump_app.dart';
+import 'board_setup_fakes.dart';
 
 final _en = AppLocalizationsEn();
 const _path = '/dev/cu.usbserial-0001';
@@ -43,37 +44,13 @@ Map<String, Uint8List> _package() => {
   'deskilo_till.bin': _image,
 };
 
-/// What the installer was asked, and what it does: each step with half the bytes written, then [error] if given.
-class _Installer {
-  _Installer({this.error});
-
-  final Object? error;
-  final calls = <(String, BoardInstallJob)>[];
-
-  Future<void> call(
-    String path,
-    BoardInstallJob job, {
-    void Function(BoardInstallStep step)? step,
-    void Function(int written, int total)? progress,
-  }) async {
-    calls.add((path, job));
-    step?.call(BoardInstallStep.connecting);
-    step?.call(BoardInstallStep.checking);
-    step?.call(BoardInstallStep.writing);
-    progress?.call(50, 100);
-    if (error case final e?) return Future<void>.error(e);
-    step?.call(BoardInstallStep.restarting);
-    step?.call(BoardInstallStep.done);
-  }
-}
-
-Future<_Installer> _pump(
+Future<FakeInstaller> _pump(
   WidgetTester tester, {
   Object? error,
   Map<String, Uint8List>? picked,
   BoardInstallTarget? target = _target,
 }) async {
-  final installer = _Installer(error: error);
+  final installer = FakeInstaller(error: error);
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -82,7 +59,8 @@ Future<_Installer> _pump(
     const Scaffold(body: SingleChildScrollView(child: BoardInstallTask(path: _path))),
     overrides: [
       boardInstallTargetProvider.overrideWithValue(target),
-      boardInstallerProvider.overrideWithValue(installer.call),
+      boardInstallerProvider.overrideWithValue(installer),
+      readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
       boardPackagePickerProvider.overrideWithValue(
         () async => [
           for (final MapEntry(:key, :value) in (picked ?? _package()).entries) FakeDroppedFile(key, bytes: value),

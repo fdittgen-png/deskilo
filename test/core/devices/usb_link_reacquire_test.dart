@@ -11,25 +11,18 @@
 @TestOn('mac-os || linux')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
-
 import 'package:deskilo/core/devices/board_usb_ids.dart';
 import 'package:deskilo/core/devices/device_code.dart';
 import 'package:deskilo/core/devices/usb_hosted_boards.dart';
-import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_link_host.dart';
-import 'package:deskilo/core/devices/usb_link_relay.dart';
 import 'package:deskilo/core/devices/usb_port_info.dart';
 import 'package:deskilo/core/devices/usb_recovery_waits.dart';
-import 'package:deskilo/core/devices/usb_serial.dart';
 import 'package:deskilo/core/devices/usb_serial_native.dart';
 import 'package:deskilo/core/devices/usb_serial_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/real_async.dart';
+import 'pty_boards.dart';
 
 const _limit = Duration(seconds: 10);
 
@@ -40,114 +33,12 @@ const _helloEvery = Duration(milliseconds: 15);
 
 const _a = 'a2fa6c72-0000-4000-8000-00000000000a', _b = 'a2fa6c72-0000-4000-8000-00000000000b';
 
-typedef _OpenptyC = Int32 Function(Pointer<Int32>, Pointer<Int32>, Pointer<Uint8>, Pointer<Void>, Pointer<Void>);
-typedef _OpenptyD = int Function(Pointer<Int32>, Pointer<Int32>, Pointer<Uint8>, Pointer<Void>, Pointer<Void>);
-
-_OpenptyD _openpty() {
-  for (final open in [DynamicLibrary.process, if (Platform.isLinux) () => DynamicLibrary.open('libutil.so.1')]) {
-    try {
-      return open().lookupFunction<_OpenptyC, _OpenptyD>('openpty');
-    } on ArgumentError {
-      continue;
-    }
-  }
-  throw StateError('no openpty');
-}
-
-/// A board on the board's end of a pseudo-terminal: it names itself as [id] again and again; [unplug] pulls its cable.
-class _Board {
-  _Board(this.fd, this.tty, this.id) {
-    _poll = Timer.periodic(_helloEvery, (_) => _tick());
-  }
-
-  final int fd;
-
-  /// The app's end, as the computer names it.
-  final String tty;
-  final String id;
-  late final Timer _poll;
-  bool unplugged = false;
-
-  void _tick() {
-    final c = PosixLibc.instance;
-    final buf = c.malloc(4096);
-    try {
-      c.read(fd, buf, 4096); // what the app sends is not this board's test
-    } finally {
-      c.free(buf);
-    }
-    final hello = UsbLinkFrame(stream: 0, kind: UsbLinkKind.hello, payload: utf8.encode('{"id":"$id","fw":"1.4.0"}'));
-    final data = hello.encode();
-    final out = c.malloc(data.length);
-    out.asTypedList(data.length).setAll(0, data);
-    c
-      ..write(fd, out, data.length)
-      ..free(out);
-  }
-
-  void unplug() {
-    if (unplugged) return;
-    unplugged = true;
-    _poll.cancel();
-    PosixLibc.instance.close(fd);
-  }
-}
-
-/// This computer's ports by the name the app sees, each a pseudo-terminal opened by its path, held for this app alone;
-/// [kinds] says what a port is, as the computer describes it.
-class _Ports implements UsbSerialPorts, UsbSerialDescribe {
-  final present = <String, _Board>{};
-  final kinds = <String, UsbPortInfo>{};
-  final opened = <String>[];
-
-  @override
-  List<String> list() => [...present.keys]..sort();
-
-  @override
-  UsbSerialPort open(String path) {
-    final board = present[path];
-    if (board == null) throw UsbSerialRefused(path, UsbSerialProblem.gone);
-    final port = PosixSerialPorts().open(board.tty);
-    opened.add(path);
-    return port;
-  }
-
-  @override
-  List<UsbPortInfo> describe() => [for (final p in list()) kinds[p] ?? UsbPortInfo(path: p)];
-}
-
-class _Socket implements UsbLinkSocket {
-  @override
-  Stream<List<int>> get bytes => const Stream.empty();
-
-  @override
-  Future<void> add(List<int> data) async {}
-
-  @override
-  Future<void> close() async {}
-}
-
-/// The hosted boards kept in memory.
-class InMemoryHostedBoardsStore implements HostedBoardsStore {
-  InMemoryHostedBoardsStore([Map<String, String>? boards]) : boards = {...?boards};
-
-  final Map<String, String> boards;
-
-  @override
-  Future<Map<String, String>> read() async => {...boards};
-
-  @override
-  Future<void> write(Map<String, String> next) async => boards
-    ..clear()
-    ..addAll(next);
-}
-
 UsbPortInfo _kind(String path, int vendor, int product) =>
     UsbPortInfo(path: path, vendorId: vendor, productId: product, boards: boardUsbMatches(vendor, product));
 
 void main() {
-  final boards = <_Board>[];
-  late _Ports ports;
+  final boards = <PtyBoard>[];
+  late PtyPorts ports;
   late InMemoryHostedBoardsStore hosted;
   final hosts = <UsbLinkHost>[];
   var waits = RecoveryWaits();
@@ -155,7 +46,7 @@ void main() {
   UsbLinkHost newHost({HostedBoardsStore? store}) {
     final host = UsbLinkHost(
       ports: ports,
-      connect: (h, p) async => _Socket(),
+      connect: (h, p) async => NullLinkSocket(),
       installationHost: () => 'ref.supabase.co',
       hosted: store ?? hosted,
       recovery: () async => waits,
@@ -166,7 +57,7 @@ void main() {
   }
 
   setUp(() {
-    ports = _Ports();
+    ports = PtyPorts();
     hosted = InMemoryHostedBoardsStore();
     waits = RecoveryWaits();
   });
@@ -184,20 +75,8 @@ void main() {
   });
 
   /// A board named [id] plugged in on [path]: a new pseudo-terminal, as a cable plugged in is a new device.
-  _Board plug(String path, String id) {
-    final c = PosixLibc.instance;
-    final fds = c.malloc(8).cast<Int32>();
-    final name = c.malloc(128);
-    expect(_openpty()(fds, fds + 1, name, nullptr, nullptr), 0);
-    final boardFd = fds[0], appFd = fds[1];
-    final tty = String.fromCharCodes(name.asTypedList(128).takeWhile((b) => b != 0));
-    c
-      ..free(fds.cast())
-      ..free(name);
-    expect(c.makeRaw(boardFd) && c.makeNonBlocking(boardFd), isTrue);
-    // the app opens the port by its path, as it opens a serial port: the opener's own end is not kept
-    c.close(appFd);
-    final board = _Board(boardFd, tty, id);
+  PtyBoard plug(String path, String id) {
+    final board = PtyBoard.open(id, every: _helloEvery);
     boards.add(board);
     ports.present[path] = board;
     return board;

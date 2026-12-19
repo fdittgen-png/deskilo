@@ -1005,6 +1005,12 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 - Il terminale rilegge ogni immagine dopo averla scritta. Se una non si rilegge uguale, il terminale non viene riavviato: riprovi.
 - Ciò che il terminale conteneva viene sostituito, comprese le sue reti Wi-Fi. Poi lo colleghi con il suo codice QR, come sopra.
 - Su Windows, il chip USB del terminale ha prima bisogno del suo driver (la maggior parte dei terminali ha un CH340 o un CP2102). Un terminale collegato senza driver, una porta usata da un'altra app e una porta che il computer rifiuta vengono detti ciascuno a parole.
+- Prima di scrivere qualsiasi cosa, l'app legge tutta la memoria del terminale in un backup su questo dispositivo. Il backup contiene l'accesso del terminale e le sue impostazioni Wi-Fi: è cifrato, solo questo dispositivo può leggerlo, e viene eliminato appena l'installazione è conclusa, quando il terminale viene dimenticato, o dopo i giorni impostati in **Attese** › **Fine di un'installazione**.
+- L'app legge il chip del terminale, la sua revisione e il suo indirizzo, e li mostra. Più modelli di terminale condividono un chip: allora l'app chiede **Quale terminale è questo?** prima di scrivere qualsiasi cosa.
+- Un'installazione interrotta (cavo staccato, computer in stop) propone **Riprendi** sulla stessa porta: riparte dall'ultimo passo riletto. **Ricomincia** la abbandona ed elimina il suo backup.
+- Un terminale sul suo collegamento USB (il CrowPanel P4) è pronto quando si presenta dopo il riavvio, dice a che punto è e mostra la sua prima schermata nel suo uso. Ognuno di questi passi ha la sua attesa in **Attese** › **Fine di un'installazione**, e il passo atteso viene nominato. Un terminale in Wi-Fi è pronto al riavvio.
+- **Aggiorna** scrive un pacchetto più recente dello stesso terminale e mantiene le sue impostazioni, la sua identità e le sue vendite non chiuse. **Ripara** riscrive la stessa versione e li mantiene anch'esso. Nessuno dei due chiede le reti.
+- **Configura**, accanto a un terminale che si è presentato, sceglie il suo uso, il suo posto o ciò che mostra, come sulla sua scheda, senza scriverlo; poi l'app attende che il terminale mostri il suo nuovo uso.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organizzazione

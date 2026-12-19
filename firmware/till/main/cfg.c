@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "cfg.h"
+#include <stdlib.h>
 #include <string.h>
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -34,6 +35,10 @@ esp_err_t cfg_load(void) {
     get(h, "anon", g_cfg.anon, sizeof g_cfg.anon);
     get(h, "ws_name", g_cfg.workspace_name, sizeof g_cfg.workspace_name);
     get(h, "lang", g_cfg.lang, sizeof g_cfg.lang);
+    // the revision of these settings, written by the app beside them: said in the board's hello once it is ready
+    char rev[12];
+    get(h, "rev", rev, sizeof rev);
+    g_cfg.rev = (int)strtol(rev, NULL, 10);
     nvs_close(h);
     return ESP_OK;
 }

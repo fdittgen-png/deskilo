@@ -4893,6 +4893,12 @@ Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'or
 - Chaque image est relue par le terminal après son écriture. Si l'une ne se relit pas à l'identique, le terminal n'est pas redémarré dessus : réessayez.
 - Ce que le terminal contenait est remplacé, y compris ses réseaux Wi-Fi. Connectez-le ensuite avec son code QR, comme ci-dessus.
 - Sous Windows, la puce USB du terminal a d'abord besoin de son pilote (la plupart des terminaux ont un CH340 ou un CP2102). Un terminal branché sans pilote, un port qu'une autre application utilise et un port que l'ordinateur refuse sont chacun dits en mots.
+- Avant toute écriture, l'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient la connexion du terminal et ses réglages Wi-Fi : elle est chiffrée, seul cet appareil peut la lire, et elle est supprimée dès que l'installation est terminée, quand le terminal est oublié, ou après les jours réglés sous **Délais d'attente** › **Fin d'une installation**.
+- L'application lit la puce du terminal, sa révision et son adresse, et les affiche. Plusieurs modèles de terminal partagent une puce : l'application demande alors **Quel terminal est-ce ?** avant toute écriture.
+- Une installation interrompue (câble débranché, ordinateur en veille) propose **Reprendre** sur le même port : elle repart de sa dernière étape relue. **Recommencer** l'abandonne et supprime sa sauvegarde.
+- Un terminal sur sa liaison USB (le CrowPanel P4) est prêt quand il se présente après le redémarrage, dit où il en est et affiche son premier écran sur son usage. Chacune de ces étapes a son propre délai sous **Délais d'attente** › **Fin d'une installation**, et l'étape attendue est nommée. Un terminal en Wi-Fi est prêt à son redémarrage.
+- **Mettre à jour** écrit un paquet plus récent du même terminal et garde ses réglages, son identité et ses ventes non clôturées. **Réparer** réécrit la même version et les garde aussi. Aucun des deux ne demande les réseaux.
+- **Configurer**, à côté d'un terminal qui s'est présenté, choisit son usage, son emplacement ou ce qu'il affiche, comme sur sa fiche, sans l'écrire ; puis l'application attend que le terminal affiche son nouvel usage.
 
 ### Organisation
 

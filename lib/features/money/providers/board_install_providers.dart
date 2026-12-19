@@ -2,15 +2,15 @@
 //
 // #4466 -- what installing a board from Settings › Devices needs from outside the screen: where the board will reach its
 // business (the server the app is signed in to and its public key), the way to write a board on a port of this
-// computer, and the files the person picks as the package. Unwired there is no target and no installer (tests and the
+// computer (#5127: and to update, repair and configure it), and the files the person picks as the package. Unwired there is no target and no installer (tests and the
 // Demo never reach the machine's ports); the app wires them (board_install_wiring.dart).
 import 'package:file_selector/file_selector.dart' show XFile, openFiles;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../../core/devices/board_setup.dart';
 import '../../../core/devices/data/firmware_package_files.dart';
 import '../../../core/devices/data/firmware_package_pick.dart';
-import '../../../core/devices/esp_rom/board_install.dart';
 import '../../../core/devices/esp_rom/firmware_package.dart';
 
 /// Where an installed board reaches its business: the server's address and its public key.
@@ -18,15 +18,7 @@ typedef BoardInstallTarget = ({String server, String publicKey});
 
 final boardInstallTargetProvider = Provider<BoardInstallTarget?>((ref) => null);
 
-/// Writes [job] on the board at the port [path], telling [step] each step and [progress] the bytes written.
-typedef BoardInstaller =
-    Future<void> Function(
-      String path,
-      BoardInstallJob job, {
-      void Function(BoardInstallStep step)? step,
-      void Function(int written, int total)? progress,
-    });
-
+/// #5127 -- Install, Update, Repair and Configure on a port of this computer (board_setup.dart).
 final boardInstallerProvider = Provider<BoardInstaller?>((ref) => null);
 
 /// The files the person picks as a package, not yet read; empty when nothing is picked.
