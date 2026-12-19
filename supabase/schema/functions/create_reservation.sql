@@ -63,39 +63,8 @@ begin
           v_seat := null;
         end if;
         if v_seat.id is null then raise exception 'unknown seat'; end if;
-        if tstzrange(coalesce(v_seat.blocked_from, '-infinity'::timestamptz),
-                     coalesce(v_seat.blocked_to, 'infinity'::timestamptz))
-           && tstzrange(v_starts, v_ends)
-           and (v_seat.blocked_from is not null or v_seat.blocked_to is not null) then
-          raise exception 'seat is blocked in that period' using errcode = 'DKK07';
-        end if;
-        -- 0059: the seat's DESK reserved as a whole blocks the seat.
-        if exists (
-          select 1 from public.reservations r
-          where r.desk_id = v_seat.desk_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
-        select d.office_id into v_office_id from public.desks d where d.id = v_seat.desk_id;
-        if exists (
-          select 1 from public.reservations r
-          where r.office_id = v_office_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
-        select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
-        if exists (
-          select 1 from public.reservations r
-          where r.level_id = v_level_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
+        -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
+        perform public.assert_place_free(v_seat.id, null, null, v_starts, v_ends);
       elsif p_desk_id is not null then
         -- Whole-DESK path (0059): the level/office gates, desk-scale.
         if not public.level_booking_enabled(p_workspace_id) then
@@ -115,33 +84,8 @@ begin
         ) then
           raise exception 'desk not bookable as a whole' using errcode = 'DKK22';
         end if;
-        if exists (
-          select 1 from public.reservations r
-          join public.seats s on s.id = r.seat_id
-          where s.desk_id = p_desk_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
-        end if;
-        select d.office_id into v_office_id from public.desks d where d.id = p_desk_id;
-        if exists (
-          select 1 from public.reservations r
-          where r.office_id = v_office_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
-        select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
-        if exists (
-          select 1 from public.reservations r
-          where r.level_id = v_level_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
+        -- #5158: a seat on the desk, its office or level taken: one helper, one code (DKK26)
+        perform public.assert_place_free(null, p_desk_id, null, v_starts, v_ends);
       elsif p_office_id is not null then
         -- Whole-space gates (0057): feature + personal grant, like levels.
         if not public.level_booking_enabled(p_workspace_id) then
@@ -161,35 +105,8 @@ begin
         ) then
           raise exception 'office not bookable as a whole' using errcode = 'DKK22';
         end if;
-        if exists (
-          select 1 from public.reservations r
-          join public.seats s on s.id = r.seat_id
-          join public.desks d on d.id = s.desk_id
-          where d.office_id = p_office_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
-        end if;
-        -- 0059: a desk inside reserved as a whole blocks the office too.
-        if exists (
-          select 1 from public.reservations r
-          join public.desks d on d.id = r.desk_id
-          where d.office_id = p_office_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
-        end if;
-        select o.level_id into v_level_id from public.offices o where o.id = p_office_id;
-        if exists (
-          select 1 from public.reservations r
-          where r.level_id = v_level_id
-            and r.status in ('reserved','checked_in')
-            and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_starts, v_ends)
-        ) then
-          raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-        end if;
+        -- #5158: a seat or a desk in the office, its level taken: one helper, one code (DKK26)
+        perform public.assert_place_free(null, null, p_office_id, v_starts, v_ends);
       else
         -- Level path: feature on, level bookable, member personally allowed.
         if not public.level_booking_enabled(p_workspace_id) then

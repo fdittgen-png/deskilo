@@ -2758,6 +2758,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankBillBasisIban => 'sugerida: IBAN del proveedor';
+
+  @override
+  String get bankBillBasisName => 'sugerida: nombre del proveedor';
+
+  @override
   String get bankChooseMovement =>
       'Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.';
 
@@ -2968,6 +2974,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLineCustomerPayment(String name) {
+    return 'Pago de $name, por asignar en Facturas';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicado';
 
   @override
@@ -3025,6 +3036,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankMatchAsPayment => 'Aún sin factura: pago de un cliente';
+
+  @override
   String get bankMatchConfirm => 'Confirmar';
 
   @override
@@ -3047,8 +3061,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankNoticeMap => 'Asignar sus movimientos';
 
   @override
+  String bankOutBillDue(String day) {
+    return 'vence el $day';
+  }
+
+  @override
+  String bankOutBillLeft(String what, String amount) {
+    return '$what · quedan $amount';
+  }
+
+  @override
+  String get bankOutBillsHeading => 'Facturas abiertas que paga';
+
+  @override
   String get bankOutNone =>
       'No hay ningún pago de este importe registrado como realizado.';
+
+  @override
+  String get bankOutPaymentsHeading => 'Pagos declarados como hechos';
 
   @override
   String get bankOutTitle => 'El pago registrado como realizado';
@@ -3076,6 +3106,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Extractos importados';
+
+  @override
+  String get bankPayerBody =>
+      'El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.';
+
+  @override
+  String get bankPayerConfirm => 'Registrar el pago';
+
+  @override
+  String get bankPayerRequired => 'Elija el cliente.';
+
+  @override
+  String get bankPayerTitle => '¿De quién es este pago?';
 
   @override
   String get bankPreviewAccount => 'Cuenta bancaria';
@@ -3240,6 +3283,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fecha valor guardada (puede usar la fecha contable)';
 
   @override
+  String bankRecordedBody(String amount, String name) {
+    return '$amount de $name espera en Facturas, Pendiente. Asígnelo allí, concílielo aquí con una factura o retírelo si no es dinero de este cliente.';
+  }
+
+  @override
+  String get bankRecordedMatch => 'Conciliar con una factura';
+
+  @override
+  String get bankRecordedOpenInvoices => 'Abrir Facturas';
+
+  @override
+  String get bankRecordedTakeBack => 'Retirar';
+
+  @override
   String bankRefusedAtLine(String reason, int line) {
     return '$reason (línea $line)';
   }
@@ -3347,6 +3404,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankStatementsTitle => 'Extractos bancarios';
 
   @override
+  String get bankTakeBackBody =>
+      'El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.';
+
+  @override
+  String get bankTakeBackTitle => '¿Retirar este pago?';
+
+  @override
   String get bankUnattachedAssign => 'Añadir a una cuenta';
 
   @override
@@ -3380,6 +3444,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indique por qué se deshace la conciliación.';
+
+  @override
+  String get bankUndoReverseBill =>
+      'Anular también el pago de la factura: la factura vuelve a estar abierta';
 
   @override
   String get bankUndoTitle => '¿Deshacer esta conciliación?';

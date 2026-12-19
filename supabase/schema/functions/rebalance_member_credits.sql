@@ -31,8 +31,9 @@ begin
   end if;
   select timezone into v_tz from public.workspaces where id = v_member.workspace_id;
   v_period := to_char(p_at at time zone v_tz, 'YYYY-MM');
-  v_from := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  v_to := (to_timestamp(v_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+  -- #5246: the month from local midnight to local midnight, as member_month_units reads it
+  v_from := to_date(v_period || '-01', 'YYYY-MM-DD')::timestamp at time zone v_tz;
+  v_to := (to_date(v_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz;
 
   v_need := public.member_quota_shortfall(p_member_id, p_at);
   v_held := public.member_credit_uses_in_period(p_member_id, v_from, v_to);

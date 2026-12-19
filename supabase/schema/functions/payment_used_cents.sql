@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.payment_used_cents(p_ledger uuid)
 AS $function$
   select case
            when exists (select 1 from public.counter_payment_reversals r where r.payment_ledger_id = p_ledger)
+             or exists (select 1 from public.bank_line_payment_reversals b where b.payment_ledger_id = p_ledger)
              then (select le.amount_cents from public.ledger_entries le where le.id = p_ledger)::bigint
            else (select coalesce(sum(amount_cents), 0)::bigint
                    from public.invoice_match_payments where payment_ledger_id = p_ledger)

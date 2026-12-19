@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../domain/credit_move.dart';
 
-/// #2380 — `move_payment_credit_v1` (0688).
+/// #2380 — `move_payment_credit_v1` (0688); #5136 — the payments taken back from a bank line.
 class SupabaseCreditMoveRepository implements CreditMoveRepository {
   SupabaseCreditMoveRepository(this._client);
 
@@ -42,9 +42,23 @@ class SupabaseCreditMoveRepository implements CreditMoveRepository {
           .eq('workspace_id', workspaceId)
           .order('id', ascending: true),
     );
+    // #5136 L3 -- a customer's payment taken back from its bank line is
+    // reversed the same way: neither it nor its correction is money to assign.
+    final takenBack = await fetchAllPages(
+      table: 'bank_line_payment_reversals',
+      build: () => _client
+          .from('bank_line_payment_reversals')
+          .select('payment_ledger_id, reversal_ledger_id')
+          .eq('workspace_id', workspaceId)
+          .order('id', ascending: true),
+    );
     return {
       for (final row in rows) ...[
         row['from_credit_id'] as String,
+        row['reversal_ledger_id'] as String,
+      ],
+      for (final row in takenBack) ...[
+        row['payment_ledger_id'] as String,
         row['reversal_ledger_id'] as String,
       ],
     };
