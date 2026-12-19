@@ -31,6 +31,7 @@ import '../screens/money_online_payment.dart';
 import 'billing_access_accept_dialog.dart';
 import 'finance_document_views.dart'
     show financeDueText, financePaymentStateText;
+import 'finance_reference_row.dart';
 import 'finance_selection_confirm.dart';
 
 /// What closes the Outstanding tab: the documents read through a grant, when
@@ -176,8 +177,9 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
     if (_busy) return;
     final l10n = context.l10n;
     final commands = ref.read(financeSelectionCommandsProvider);
-    final confirmed = await confirmFinanceSelection(context, selection, declare: true);
-    if (confirmed != true || !mounted) return;
+    // #5212 — the confirmation asks the day the person paid.
+    final paidOn = await confirmFinanceDeclaration(context, selection);
+    if (paidOn == null || !mounted) return;
     setState(() => _busy = true);
     ClaimRefusal? refused;
     bool? done;
@@ -189,7 +191,7 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
         errorText: l10n.financesDeclareFailed,
         action: () async {
           try {
-            done = await commands.declare(selection);
+            done = await commands.declare(selection, paidOn: paidOn);
           } on ClaimRefused catch (r, st) {
             TraceLogger.instance.warn('money', 'billed claim refused: ${r.reason.code}', error: r, stackTrace: st);
             refused = r.reason;
@@ -249,7 +251,7 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.xs),
-            for (final i in group.invoices)
+            for (final i in group.invoices) ...[
               ListTile(
                 key: ValueKey('billed-invoice-${i.id}'),
                 contentPadding: EdgeInsets.zero,
@@ -268,6 +270,9 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
                       ),
                 ),
               ),
+              // #5212 — the reference to quote, with its copy action.
+              FinanceReferenceRow(i),
+            ],
             if (!declarable.isEmpty)
               Align(
                 alignment: AlignmentDirectional.centerEnd,

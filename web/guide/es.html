@@ -2259,6 +2259,10 @@
 <li>Un pago de cliente pendiente de asignar: tóquelo y luego <strong>Abrir Facturas</strong> para asignarlo en <strong>Pendiente</strong> a una o varias facturas, <strong>Conciliar con una factura</strong> para saldar aquí una factura, o <strong>Retirar</strong> si no es dinero de ese cliente.</li>
 <li>Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en <strong>Facturas abiertas que paga</strong>, la factura del proveedor, y toque <strong>Confirmar</strong>. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.</li>
 <li>Un movimiento que se parece a uno de otro extracto: tóquelo y diga <strong>Es un duplicado</strong> o <strong>Conservarlo</strong>.</li>
+<li>Dinero recibido de un proveedor de pagos: toque el movimiento y luego <strong>Ha llegado una liquidación de un proveedor</strong>. Elija la liquidación y toque <strong>Marcarla como recibida</strong>. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.</li>
+<li>Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego <strong>Apartar</strong>. Elija <strong>Qué es</strong>, añada una <strong>Nota</strong> (necesaria para <strong>Otro</strong>) y toque <strong>Apartar</strong>.</li>
+<li>Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En <strong>Pagos declarados por el cliente</strong> aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque <strong>Confirmar</strong>.</li>
+<li>Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en <strong>Reembolsos de facturas rectificativas</strong> y toque <strong>Confirmar</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
@@ -2266,6 +2270,11 @@
 <li><strong>Retirar</strong> anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.</li>
 <li>Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.</li>
 <li>El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, <strong>Pendiente</strong>, hasta que se asigna.</li>
+<li>Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.</li>
+<li>Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.</li>
+<li><strong>Reabrir</strong> vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.</li>
+<li>Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. <strong>Separar</strong> vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.</li>
+<li>El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, que debe estar reembolsada por ese importe y confirmada. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.</li>
 <li>Pagar una factura o deshacer ese pago requiere <strong>Registrar pagos a miembros</strong>; conciliar dinero recibido o registrar el pago de un cliente requiere <strong>Emitir facturas y conciliar pagos</strong>.</li>
 </ul>
 </div></article><article class="section no-media" id="user.money.use.catalogue" data-roles="admin owner"><header><h3>Catálogo de abonos y bonos <a class="permalink" href="#user.money.use.catalogue" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Todo lo que un cliente compra para usar la empresa aparece en una sola página: los abonos, los bonos de un número de usos y los usos únicos, los del coworking y los del estudio. Cada entrada indica qué es un uso (media jornada, una sesión, un día o una hora), cuántos usos contiene o qué parte del mes permite un abono, cuánto tiempo son válidos los usos y el precio.</p>
@@ -2826,6 +2835,8 @@
 <li><strong>Pendiente</strong> muestra «Nada que pagar — está al día» cuando no debe nada.</li>
 <li><strong>Recordatorios</strong> enumera los recordatorios que ha recibido, con su nivel.</li>
 <li>Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.</li>
+<li>Una factura aún por pagar muestra <strong>Referencia que indicar</strong>: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.</li>
+<li>Cuando elige <strong>He pagado</strong>, la confirmación pide el <strong>Día de la transferencia</strong>: hoy, en la zona horaria de la empresa, salvo que lo cambie. Un día que aún no ha llegado se rechaza.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.invoices">Sus facturas</a></p>
 </div></article><article class="section no-media" id="user.money.finances.billed" data-roles="member"><header><h3>Facturas que una empresa emitió a su nombre como cliente <a class="permalink" href="#user.money.finances.billed" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Miembro</span></div></header><div class="body"><p>Una empresa que le factura puede darle un código para que lea lo que le factura desde su propia cuenta, sin unirse a ella.</p>

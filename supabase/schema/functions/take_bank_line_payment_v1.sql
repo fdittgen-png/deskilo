@@ -38,6 +38,10 @@ begin
   if v_line.state = 'duplicate' then
     raise exception 'a duplicate movement is nobody''s payment' using errcode = 'DKB02';
   end if;
+  -- #5136 L6, L8: a payout's arrival or a line set aside is reopened first.
+  if v_line.state in ('payout', 'set_aside') then
+    raise exception 'this movement was decided meanwhile: reopen it first' using errcode = 'DKB01';
+  end if;
   if v_line.amount_cents <= 0 then
     raise exception 'money out is no customer''s payment' using errcode = 'DKB02';
   end if;

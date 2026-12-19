@@ -624,6 +624,10 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
 5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur, et touchez **Confirmer**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
 6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
+7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
+8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
+9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
+10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez **Confirmer**.
 
 **Bon à savoir**
 
@@ -631,6 +635,11 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
 - Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
+- Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
+- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter.
+- **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
+- Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
+- Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, qui doit être remboursé de ce montant et confirmé. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -1581,6 +1590,8 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 - **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
+- Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
+- Quand vous choisissez **J'ai payé**, la confirmation demande le **Jour du virement** : aujourd'hui, dans le fuseau horaire de l'entreprise, sauf si vous le changez. Un jour à venir est refusé.
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 

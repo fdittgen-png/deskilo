@@ -23,7 +23,9 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 /// the invoice's member and is matched through the demo's own match, money
 /// out reconciles a reported payment, and that reconciliation is undone
 /// once, with a reason, giving the payment back to the candidates.
-class FakeBankStatementRepository with DemoBankLineEnds implements BankStatementRepository {
+class FakeBankStatementRepository
+    with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks
+    implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
   @override
@@ -33,7 +35,7 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
 
   /// The payments reported as made and not yet reconciled: what a movement
   /// out of the same amount and currency may reconcile.
-  final reportedPayments = <({OutgoingCandidate payment, String currency})>[];
+  final reportedPayments = <DemoReportedPayment>[];
   final statements = <StoredBankStatement>[];
   final _lines = <String, List<StoredBankLine>>{};
   final _sources = <String, String>{};
@@ -84,21 +86,28 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    for (final l in _lines[statementId] ?? const <StoredBankLine>[])
-      if (l.isMoneyIn || l.status != BankLineStatus.open) l else _withCandidates(l),
+    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill)) // #5201
+      if (l.status != BankLineStatus.open)
+        l
+      else if (l.isMoneyIn)
+        // #5136 L6, BK1 (#5213)
+        l.copyWith(payoutCandidates: payoutCandidatesOf(l, allLines), declaredCandidates: declaredCandidatesOf(l))
+      else
+        // BK1 (#5204) -- a refund only for a movement that carries nothing yet.
+        _withCandidates(l).copyWith(refundCandidates: l.payments.isEmpty ? refundCandidatesOf(l) : const []),
   ];
 
+  @override
+  Iterable<StoredBankLine> get allLines => _lines.values.expand((l) => l);
+
+  /// #5202 -- the payments up to what is left of [l], and every open bill of its currency.
   StoredBankLine _withCandidates(StoredBankLine l) => l.copyWith(
     outgoingCandidates: [
       for (final r in [...reportedPayments, ...unlinkedBillPayments])
-        if (r.currency == l.currency && r.payment.amountCents == -l.amountCents)
+        if (r.currency == l.currency && r.payment.amountCents <= l.leftCents)
           r.payment,
     ],
-    // #5136 L5 -- the open bills of its currency of which at least the movement remains.
-    billCandidates: [
-      for (final b in bills?.openBills(l.currency) ?? const <BillCandidate>[])
-        if (b.remainingCents >= -l.amountCents) b,
-    ],
+    billCandidates: [...?bills?.openBills(l.currency)],
   );
 
   /// #2380 — the originals kept, by workspace and digest.
@@ -252,6 +261,7 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
     ({String? id, String? number})? invoice,
     ({String? memberId})? payment,
     bool? billPayment,
+    ({PayoutCandidate? payout, BankSetAside? setAside})? end,
   }) {
     final (statement, i) = _find(lineId);
     final memberId = payment?.memberId;
@@ -266,9 +276,21 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
       billPayment: billPayment,
       outgoingCandidates: const [],
       billCandidates: const [],
+      end: end,
     );
     return status;
   }
+
+  @override
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change) {
+    final (statement, i) = _find(lineId);
+    final changed = change(_lines[statement]![i]);
+    _lines[statement]![i] = changed;
+    return changed.status;
+  }
+
+  @override
+  String statementOf(String lineId) => _find(lineId).$1;
 
   @override
   StoredBankLine lineOf(String lineId) {
@@ -370,16 +392,18 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
     if (!line.outgoingCandidates.any((c) => c.id == outgoingPaymentId)) {
       throw StateError('unknown outgoing payment');
     }
-    final i = reportedPayments.indexWhere(
-      (r) => r.payment.id == outgoingPaymentId,
+    // #5202 -- from either list a movement out may take it from.
+    final isReported = reportedPayments.any((r) => r.payment.id == outgoingPaymentId);
+    final from = isReported ? reportedPayments : unlinkedBillPayments;
+    final reported = from.firstWhere((r) => r.payment.id == outgoingPaymentId);
+    from.remove(reported);
+    final p = reported.payment;
+    return mapPart(
+      lineId,
+      BankLinePayment(id: p.id, amountCents: p.amountCents, payee: p.payee, reference: p.reference),
+      reported: reported,
     );
-    _reconciled[lineId] = reportedPayments.removeAt(i);
-    return setLine(lineId, BankLineStatus.reconciled);
   }
-
-  /// The reported payment each reconciled movement out took.
-  final _reconciled =
-      <String, ({OutgoingCandidate payment, String currency})>{};
 
   /// The reconciliations undone, as the server records them: the line, the
   /// payment let go and why, by request id.
@@ -392,6 +416,7 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) async {
     final done = unreconciliations[requestId];
     if (done != null) {
@@ -400,23 +425,21 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
           'this request id was already used for a different request',
         );
       }
-      return BankLineStatus.open;
+      return lineOf(lineId).status;
     }
     if (reason.trim().isEmpty) {
       throw StateError('state why the reconciliation is undone');
     }
-    if (unlinkBill(lineId, requestId, reason.trim())) return setLine(lineId, BankLineStatus.open, billPayment: false);
-    final payment = _reconciled.remove(lineId);
-    if (payment == null) {
-      throw StateError('this movement reconciles no payment');
+    // #5202 -- the payment named, or the line's only one.
+    final part = takePart(lineId, paymentId);
+    final reported = part.reported;
+    if (reported == null) {
+      unlinkBill(lineId, part, requestId, reason.trim()); // the bill stays paid
+    } else {
+      reportedPayments.add(reported);
+      unreconciliations[requestId] = (lineId: lineId, paymentId: reported.payment.id, reason: reason.trim());
     }
-    reportedPayments.add(payment);
-    unreconciliations[requestId] = (
-      lineId: lineId,
-      paymentId: payment.payment.id,
-      reason: reason.trim(),
-    );
-    return setLine(lineId, BankLineStatus.open);
+    return dropPart(lineId, part);
   }
 
   final unmatches = <String, DemoUnmatch>{}; // #2380, by request id
@@ -441,6 +464,9 @@ class FakeBankStatementRepository with DemoBankLineEnds implements BankStatement
       return lineOf(lineId).status;
     }
     if (lineOf(lineId).isCustomerPayment) return takeBack(lineId, why, requestId); // #5136 L3
+    if (lineOf(lineId).declaredPayment != null || unlinks.containsKey(requestId)) {
+      return detach(lineId, why, requestId); // BK1 (#5213)
+    }
     final target = demoUnmatchTarget(money: money, line: lineOf(lineId),
         paymentId: paymentsByLine[lineId], closedThrough: booksClosedThrough);
     demoApplyUnmatch(money, target, actingMemberId(), today, reason: why);

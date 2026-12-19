@@ -12,6 +12,12 @@ AS $function$
      where l.workspace_id = p_workspace_id
        and l.outgoing_payment_id is not null
        and l.outgoing_payment_id = p_payment_id
+    union all
+    select l.value_date, l.reference
+      from public.bank_line_payments b
+      join public.bank_statement_lines l on l.id = b.line_id
+     where b.workspace_id = p_workspace_id
+       and b.outgoing_payment_id = p_payment_id
   )
   select case when (select count(*) from lines) = 1 then
     (select jsonb_build_object('value_date', value_date)

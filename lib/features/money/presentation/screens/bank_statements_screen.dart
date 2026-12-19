@@ -20,6 +20,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/bank/bank_records.dart';
+import '../../domain/purchase.dart' show purchaseManagePermission;
 import '../../providers/bank_statement_providers.dart';
 import '../widgets/bank_lines_sheet.dart';
 import '../widgets/bank_notice.dart';
@@ -70,6 +71,9 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
     final held = {for (final p in ref.watch(myPermissionsProvider)) p.wireName};
     final canMatch = owner || held.contains(bankMatchPermission);
     final canReconcile = owner || held.contains(bankReconcilePermission);
+    // #5201 -- a debit with nothing to match becomes a supplier's bill for who captures them.
+    final canRecordBill = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases) &&
+        (owner || held.contains(purchaseManagePermission));
     // A statement just imported is the one to map: it is chosen by itself.
     ref.listen(bankNoticeProvider(workspace.id), (_, next) {
       final imported = next?.statementId;
@@ -102,6 +106,7 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
                     statement: chosen,
                     canMatch: canMatch,
                     canReconcile: canReconcile,
+                    canRecordBill: canRecordBill,
                     // content-fit: the movements' own two panes beside the statements
                     panes: room.maxWidth >= _panesFrom,
                     onClose: () => _choose(null),

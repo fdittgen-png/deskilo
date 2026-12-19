@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "bankLineLeftToMap": "{left} di {total} ancora da abbinare",
+  "bankLineBillAwaiting": "Fattura in attesa di approvazione",
+  "bankLineBillApproved": "Approvata: pagare con questo movimento",
+  "bankOutRecordBill": "Registrare la fattura del fornitore",
+  "bankOutOpenBill": "Aprire la fattura",
+  "bankOutUndoPayment": "Annullare un pagamento",
+  "bankUndoWhichPayment": "Quale pagamento viene annullato?",
+  "purchaseBillNoCategory": "Nessuna categoria",
+  "purchaseBankFrom": "Registrata dal movimento bancario del {day}: {amount}",
+  "purchaseBankPaidBy": "Pagata con il movimento bancario del {day}: {amount}"
+}

@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "bankLineDeclared": "Pagamento dichiarato da {payer} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
+  "bankLineRefund": "Rimborso della nota di credito {number}",
+  "bankMatchDeclaredHeading": "Pagamenti dichiarati dal cliente",
+  "bankMatchDeclaredLine": "Pagato il {day} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
+  "bankOutRefundsHeading": "Rimborsi su note di credito",
+  "bankOutRefundLine": "Nota di credito {number} · rimborsata il {day}",
+  "bankDetachTitle": "Staccare dal pagamento dichiarato?",
+  "bankDetachBody": "Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com'è e conserva le fatture che ha saldato. Il motivo resta registrato.",
+  "bankDetachConfirm": "Stacca",
+  "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati."
+}

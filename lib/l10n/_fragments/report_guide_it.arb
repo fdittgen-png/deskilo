@@ -229,7 +229,7 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
-  "reportFieldMeaningPaymentReference": "La causale del pagamento",
+  "reportFieldMeaningPaymentReference": "L'indicazione di riferimento dello spazio, uguale su ogni fattura",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },

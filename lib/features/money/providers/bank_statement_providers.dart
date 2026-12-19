@@ -97,6 +97,13 @@ final unattachedBankNamesProvider = FutureProvider.autoDispose.family<List<Unatt
   retry: (_, _) => null,
 );
 
+/// #5201 -- the bank lines of a purchase: the debit it was recorded from and the lines that paid it.
+final purchaseBankLinesProvider = FutureProvider.autoDispose
+    .family<PurchaseBankLines, ({String workspaceId, String purchaseId})>(
+      (ref, key) => ref.watch(bankStatementRepositoryProvider).fetchPurchaseLines(key.workspaceId, key.purchaseId),
+      retry: (_, _) => null,
+    );
+
 /// #4496 -- what is done to the bank accounts.
 final bankAccountCommandsProvider = Provider<BankAccountCommands>(
   (ref) => BankAccountCommands(ref.watch(bankAccountRepositoryProvider)),

@@ -81,3 +81,177 @@ enum BillMatchBasis { iban, name }
   ];
   return byName.length == 1 ? (bill: byName.single, basis: BillMatchBasis.name) : null;
 }
+
+/// #5136 L6 -- a provider's payout money in may be the arrival of, as the
+/// server lists it for the person who may say so: of the movement's currency
+/// and exact amount, not failed, arrived by no other movement. Also the
+/// payout a movement already names.
+@immutable
+class PayoutCandidate {
+  const PayoutCandidate({
+    required this.id,
+    required this.provider,
+    required this.reference,
+    required this.amountCents,
+    this.arrivalDate,
+  });
+
+  factory PayoutCandidate.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank payout');
+    final day = r.dateTimeOrNull('arrival_date');
+    return PayoutCandidate(
+      id: r.string('id'),
+      provider: r.stringOr('provider'),
+      reference: r.stringOr('reference'),
+      amountCents: r.integer('amount_cents'),
+      arrivalDate: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+    );
+  }
+
+  /// provider_payouts.id.
+  final String id;
+
+  /// The provider's wire name (stripe, paypal, mollie).
+  final String provider;
+
+  /// The provider's own id of the payout.
+  final String reference;
+  final int amountCents;
+
+  /// The day the provider said it arrives; null when it did not say.
+  final DateTime? arrivalDate;
+}
+
+/// The payout suggested for money in that arrived on [valueDate]: the only
+/// one of [payouts] (already of its amount and currency) whose arrival day is
+/// within [windowDays] of it. Null when none or several: the person picks.
+PayoutCandidate? suggestedPayout(
+  List<PayoutCandidate> payouts, {
+  required DateTime valueDate,
+  required int windowDays,
+}) {
+  final near = [
+    for (final p in payouts)
+      if (p.arrivalDate case final day? when day.difference(valueDate).inDays.abs() <= windowDays) p,
+  ];
+  return near.length == 1 ? near.single : null;
+}
+
+/// #5136 L8 -- what a movement set aside is (decision 6 of #5136): it needs
+/// no match. Set aside records no expense and balances no transfer.
+enum BankSetAsideKind {
+  bankFee('bank_fee'),
+  tax('tax'),
+  ownTransfer('own_transfer'),
+  private('private'),
+  other('other');
+
+  const BankSetAsideKind(this.wire);
+
+  final String wire;
+
+  /// The kind [wire] names; [other] for one this build does not know.
+  static BankSetAsideKind fromWire(String? wire) =>
+      values.where((k) => k.wire == wire).firstOrNull ?? other;
+}
+
+/// #5136 L8 -- the kind and the note of a movement set aside.
+@immutable
+class BankSetAside {
+  const BankSetAside({required this.kind, this.note = ''});
+
+  factory BankSetAside.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank set aside');
+    return BankSetAside(kind: BankSetAsideKind.fromWire(r.stringOrNull('kind')), note: r.stringOr('note'));
+  }
+
+  final BankSetAsideKind kind;
+  final String note;
+}
+
+/// The longest note of a movement set aside (`bank_line_closures.note`).
+const int bankSetAsideNoteWidth = 300;
+
+/// BK1 (#5213) -- a payment a customer declared and the business confirmed,
+/// as the server lists it for the person who may attach money in to it: of
+/// the movement's exact amount in the business's currency, held by no other
+/// movement. Also the declared payment a movement is attached to. Attaching
+/// records nothing new: the payment already settled the invoices it names.
+@immutable
+class DeclaredPayment {
+  const DeclaredPayment({
+    required this.id,
+    required this.memberId,
+    required this.payer,
+    required this.amountCents,
+    this.paidOn,
+    this.invoiceNumbers = const [],
+  });
+
+  factory DeclaredPayment.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank declared payment');
+    final day = r.dateTimeOrNull('paid_on');
+    return DeclaredPayment(
+      id: r.string('id'),
+      memberId: r.stringOr('member_id'),
+      payer: r.stringOr('payer'),
+      amountCents: r.integer('amount_cents'),
+      paidOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+      invoiceNumbers: [
+        for (final n in r.list('invoice_numbers'))
+          if (n is String) n,
+      ],
+    );
+  }
+
+  /// The payment's credit (ledger_entries.id).
+  final String id;
+  final String memberId;
+
+  /// The customer's name; empty when the server could not name them.
+  final String payer;
+  final int amountCents;
+
+  /// The day the customer said they paid.
+  final DateTime? paidOn;
+
+  /// The invoices the payment settled, in their order.
+  final List<String> invoiceNumbers;
+}
+
+/// BK1 (#5204) -- a credit note refunded for the amount of a movement out,
+/// in its currency, that no movement paid back yet, as the server lists it
+/// for the person who may reconcile the movement.
+@immutable
+class RefundCandidate {
+  const RefundCandidate({
+    required this.invoiceId,
+    required this.number,
+    required this.customer,
+    required this.amountCents,
+    this.refundedOn,
+  });
+
+  factory RefundCandidate.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank refund');
+    final day = r.dateTimeOrNull('refunded_on');
+    return RefundCandidate(
+      invoiceId: r.string('id'),
+      number: r.stringOr('number'),
+      customer: r.stringOr('customer'),
+      amountCents: r.integer('amount_cents'),
+      refundedOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+    );
+  }
+
+  /// The credit note (invoices.id).
+  final String invoiceId;
+  final String number;
+  final String customer;
+
+  /// What was paid back, positive.
+  final int amountCents;
+
+  /// The day the refund was recorded.
+  final DateTime? refundedOn;
+}
