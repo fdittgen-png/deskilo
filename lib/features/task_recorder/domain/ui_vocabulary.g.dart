@@ -3501,6 +3501,7 @@ const Set<String> uiKeys = {
   'notice-reason',
   'notice-save',
   'number-sequence-credit-note-unsaved',
+  'number-sequence-no-reference',
   'ny-landlord',
   'ny-lease',
   'ny-rent',
