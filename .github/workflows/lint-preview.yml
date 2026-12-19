@@ -118,6 +118,14 @@ jobs:
           flutter gen-l10n
           git diff --exit-code -- lib/l10n \
             || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+      # Quality resolves every package in its package steps before it analyzes the root, and the root analysis
+      # reads the packages' tests too: resolve them all first, or a package nobody touched fails on its imports.
+      - name: Resolve every package
+        run: |
+          for d in packages/*/; do
+            [ -f "$d/pubspec.yaml" ] || continue
+            (cd "$d" && flutter pub get >/dev/null) || { echo "::error::pub get failed in $d"; exit 1; }
+          done
       - name: Analyze (lib + test)
         run: dart analyze --fatal-infos
       - name: Code health ratchet
