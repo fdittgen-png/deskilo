@@ -3,9 +3,10 @@
 // #4746 -- the conversation thread's rules, apart from its state: when an older page may be asked for, who may be
 // mentioned and is named, who may post in a group, and whose name a bubble carries. No widget, no provider.
 import '../../../domain/conversation.dart';
+import '../../../domain/message_order.dart' show conversationPageSize;
 
 /// The newest page holds this many messages when it is full (one fewer still counts as full).
-const _pageSize = 200;
+const _pageSize = conversationPageSize;
 
 /// #821 — "Load earlier" is offered on a hub thread whose newest page is full, until a page comes back empty.
 bool offersEarlierPage({required bool hub, required int newest, required bool exhausted, required bool loading}) =>

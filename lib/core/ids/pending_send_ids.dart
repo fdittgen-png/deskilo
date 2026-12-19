@@ -5,7 +5,7 @@
 // after a lost answer carries the same id, and the server writes it once. A
 // changed text is another request. Nothing here deduplicates by text or by a
 // time window: only the server's answer settles a request.
-import '../../../core/ids/request_id.dart';
+import 'request_id.dart';
 
 class PendingSendIds {
   PendingSendIds([String Function()? newId]) : _newId = newId ?? newRequestId;

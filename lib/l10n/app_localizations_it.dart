@@ -28550,23 +28550,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get messageRequestsTitle => 'Richieste di messaggio';
 
   @override
-  String get messageSearchColumnFound => 'Risultato';
-
-  @override
-  String get messageSearchGroups => 'Gruppi';
-
-  @override
-  String get messageSearchHint => 'Membri, gruppi, messaggi';
-
-  @override
   String get messageSearchNothing => 'Nessun risultato.';
-
-  @override
-  String get messageSearchPeople => 'Membri';
-
-  @override
-  String get messageSearchPrompt =>
-      'Cerca membri, gruppi e ciò che è stato detto.';
 
   @override
   String get messageSearchTitle => 'Cerca';

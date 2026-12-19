@@ -197,3 +197,34 @@ String readLibrary(File file) {
     for (final m in parts) File('${file.parent.path}/${m.group(1)}').readAsStringSync(),
   ].join('\n');
 }
+
+/// #5150 — each `.catchError(` handler of [content]: its 1-based line and the
+/// text between the call's parentheses, found by bracket matching (a handler
+/// is often several lines). [withComment] adds the comment lines directly
+/// above the call's line, where a one-line tail carries its marker.
+List<(int, String)> catchErrorHandlers(String content, {bool withComment = false}) {
+  final out = <(int, String)>[];
+  for (final m in RegExp(r'\.catchError\(').allMatches(content)) {
+    var depth = 0;
+    var end = content.length;
+    for (var i = m.end - 1; i < content.length; i++) {
+      if (content[i] == '(') depth++;
+      if (content[i] == ')' && --depth == 0) {
+        end = i;
+        break;
+      }
+    }
+    final line = '\n'.allMatches(content.substring(0, m.start)).length + 1;
+    var text = content.substring(m.end, end);
+    if (withComment) {
+      final lines = content.substring(0, m.start).split('\n')..removeLast();
+      final above = <String>[];
+      for (var i = lines.length - 1; i >= 0 && lines[i].trimLeft().startsWith('//'); i--) {
+        above.add(lines[i]);
+      }
+      text = '${above.reversed.join('\n')}\n$text';
+    }
+    out.add((line, text));
+  }
+  return out;
+}
