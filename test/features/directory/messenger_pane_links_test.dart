@@ -101,12 +101,13 @@ class _Workspaces extends FakeWorkspaceRepository {
   @override
   Future<void> sendConversationMessage(
     String conversationId,
-    String body,
-  ) async {
+    String body, {
+    String? requestId,
+  }) async {
     sends++;
     await hold?.future;
     if (refuse) throw StateError('refused');
-    return super.sendConversationMessage(conversationId, body);
+    return super.sendConversationMessage(conversationId, body, requestId: requestId);
   }
 }
 

@@ -28383,22 +28383,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageRequestsTitle => 'Message requests';
 
   @override
-  String get messageSearchColumnFound => 'Result';
-
-  @override
-  String get messageSearchGroups => 'Groups';
-
-  @override
-  String get messageSearchHint => 'People, groups, messages';
-
-  @override
   String get messageSearchNothing => 'Nothing matched.';
-
-  @override
-  String get messageSearchPeople => 'People';
-
-  @override
-  String get messageSearchPrompt => 'Search people, groups and what was said.';
 
   @override
   String get messageSearchTitle => 'Search';
@@ -28931,6 +28916,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myInvoicesTitle => 'My invoices';
+
+  @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included half-days included',
+      one: '$included half-day included',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used used',
+      one: '$used used',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left left',
+      one: '$left left',
+    );
+    return '$_temp0 this month: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Your plan: a $share share';
+  }
 
   @override
   String get myReservationsActionFailed =>
