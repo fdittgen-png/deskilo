@@ -25,4 +25,4 @@ on conflict (key) do nothing;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1299);
+select public.set_deskilo_schema_version(1205);
