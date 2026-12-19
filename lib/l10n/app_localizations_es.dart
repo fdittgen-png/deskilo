@@ -2768,6 +2768,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.';
 
   @override
+  String get bankChooseOtherEnd => 'No es una factura: otras opciones';
+
+  @override
   String bankConfirmReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2882,6 +2885,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankCsvValueDate => 'Columna de la fecha valor';
 
   @override
+  String get bankDetachBody =>
+      'El movimiento vuelve a estar abierto. El pago declarado por el cliente queda como está y conserva las facturas que saldó. El motivo queda registrado.';
+
+  @override
+  String get bankDetachConfirm => 'Separar';
+
+  @override
+  String get bankDetachTitle => '¿Separar del pago declarado?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2979,6 +2992,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+      zero: 'ninguna factura',
+    );
+    return 'Pago declarado por $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicado';
 
   @override
@@ -3017,6 +3042,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineOpen => 'Por conciliar';
 
   @override
+  String bankLinePayout(String provider, String reference) {
+    return 'Liquidación de $provider $reference recibida';
+  }
+
+  @override
   String bankLinePending(String number) {
     return '$number: pendiente de aprobación';
   }
@@ -3028,7 +3058,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineRecorded => 'Pago registrado, aún sin factura';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Reembolso de la factura rectificativa $number';
+  }
+
+  @override
   String get bankLineReview => 'Posiblemente ya importado: revíselo';
+
+  @override
+  String bankLineSetAside(String kind) {
+    return 'Apartado: $kind';
+  }
 
   @override
   String bankLineSuggested(String number, String why) {
@@ -3039,7 +3079,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankMatchAsPayment => 'Aún sin factura: pago de un cliente';
 
   @override
+  String get bankMatchAsPayout => 'Ha llegado una liquidación de un proveedor';
+
+  @override
   String get bankMatchConfirm => 'Confirmar';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Pagos declarados por el cliente';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+      zero: 'ninguna factura',
+    );
+    return 'Pagado el $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3081,6 +3139,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Pagos declarados como hechos';
 
   @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Rectificativa $number · reembolsada el $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Reembolsos de facturas rectificativas';
+
+  @override
   String get bankOutTitle => 'El pago registrado como realizado';
 
   @override
@@ -3119,6 +3185,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankPayerTitle => '¿De quién es este pago?';
+
+  @override
+  String get bankPayoutBody =>
+      'El movimiento se marca como la llegada de esta liquidación. Los pagos que contiene quedan saldados por el informe del proveedor, que también registra la liquidación en los libros: aquí no se registra nada.';
+
+  @override
+  String get bankPayoutConfirm => 'Marcarla como recibida';
+
+  @override
+  String bankPayoutLine(String reference, String day) {
+    return '$reference · prevista el $day';
+  }
+
+  @override
+  String bankPayoutSuggested(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '$days día',
+    );
+    return 'sugerida: mismo importe, prevista con $_temp0 de margen';
+  }
+
+  @override
+  String get bankPayoutTitle => '¿Qué liquidación ha llegado?';
 
   @override
   String get bankPreviewAccount => 'Cuenta bancaria';
@@ -3352,6 +3444,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankReopenBody =>
+      'El movimiento vuelve a estar abierto y espera su conciliación. Lo que era queda registrado con su motivo.';
+
+  @override
+  String get bankReopenConfirm => 'Reabrir';
+
+  @override
+  String get bankReopenTitle => '¿Reabrir este movimiento?';
+
+  @override
   String get bankReviewBody =>
       'Otro extracto contiene un movimiento con el mismo día, importe y datos, y el banco no dio identificador a ninguno de los dos. Consérvelo si se trata de un segundo pago.';
 
@@ -3363,6 +3465,40 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankReviewTitle => '¿Ya importado?';
+
+  @override
+  String get bankSetAsideAction => 'Apartar';
+
+  @override
+  String get bankSetAsideBody =>
+      'Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.';
+
+  @override
+  String get bankSetAsideKindBankFee => 'Comisión bancaria';
+
+  @override
+  String get bankSetAsideKindLabel => 'Qué es';
+
+  @override
+  String get bankSetAsideKindOther => 'Otro';
+
+  @override
+  String get bankSetAsideKindOwnTransfer => 'Traspaso entre cuentas propias';
+
+  @override
+  String get bankSetAsideKindPrivate => 'Privado';
+
+  @override
+  String get bankSetAsideKindTax => 'Impuesto';
+
+  @override
+  String get bankSetAsideNoteLabel => 'Nota';
+
+  @override
+  String get bankSetAsideNoteRequired => 'Diga qué es este movimiento.';
+
+  @override
+  String get bankSetAsideTitle => '¿Apartar este movimiento?';
 
   @override
   String bankStatementCounts(int count, int open) {
@@ -3444,6 +3580,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indique por qué se deshace la conciliación.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados.';
 
   @override
   String get bankUndoReverseBill =>
@@ -41452,7 +41592,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintBankMatchWindowDays =>
-      'Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Siempre confirma una persona.';
+      'Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.';
 
   @override
   String get settingHintBiBatchMaxRequests =>

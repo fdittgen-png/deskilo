@@ -8,6 +8,8 @@ CREATE OR REPLACE FUNCTION public.bank_line_status(l bank_statement_lines)
 AS $function$
   select case
     when l.outgoing_payment_id is not null then 'reconciled'
+    -- BK1 (#5204): money out that paid back a refunded credit note names it.
+    when l.amount_cents < 0 and l.invoice_id is not null then 'reconciled'
     when l.payment_ledger_id is not null then coalesce(
       (select case when bool_or(e.status = 'pending') then 'pending'
                    when sum(imp.amount_cents) >= max(le.amount_cents) then 'matched'
