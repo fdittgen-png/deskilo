@@ -323,6 +323,7 @@ You want to know, before the first invoice, what you will not be able to change 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
+- An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
 

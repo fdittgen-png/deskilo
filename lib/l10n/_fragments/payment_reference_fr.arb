@@ -1,0 +1,8 @@
+{
+  "invoicePdfPaymentReference": "Référence de paiement",
+  "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
+  "financesReferenceToQuote": "Référence à indiquer : {reference}",
+  "financesDeclarePaidOn": "Jour du virement",
+  "financesDeclarePaidOnFuture": "Un virement ne peut pas avoir été fait un jour à venir.",
+  "numberSequenceNoReference": "Numérotées ainsi, les factures ne portent aucune référence de paiement : une référence compte au plus 21 lettres et chiffres. Raccourcissez le préfixe ou le suffixe."
+}
