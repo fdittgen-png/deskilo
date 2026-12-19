@@ -365,7 +365,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/accounting/exports', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616
   RouteRule('/money/accounting/chart', RouteClass.workspace, namesRole: true, place: 'drawer-book-chart', measure: PageMeasure.work), // #4645
   RouteRule('/accounting/connected', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.reading), // #3906: a target's sign-in, completed
-  RouteRule('/money/repartition-wizard', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.form),
+  RouteRule('/money/repartition-wizard', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work), // #4795: a long task
   RouteRule('/settings/wording', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/colours', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/roles-of-this-space', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
