@@ -21,6 +21,10 @@ export 'bank_line_ends.dart' show DemoPurchaseBankBills;
 /// The demo's account at its bank (a valid Swiss IBAN of the demo).
 const _demoAccount = 'CH9300762011623852957';
 
+/// #5285 -- the Demo's savings account, and the 2,000.00 the current account moves to it.
+const _demoSavings = 'CH5604835012345678009';
+const _demoSavingsCents = 200000;
+
 /// #5136 -- made-up amounts of the Demo's statement: the card provider's payout and the bank's fee.
 const _demoPayoutCents = 18640;
 const _demoBankFeeCents = 950;
@@ -114,6 +118,11 @@ FakeBankStatementRepository seedDemoBankStatements(
     // #5202 -- one transfer for two bills of the space: each is paid from it in turn.
     if (pair.length == 2)
       line(11, -(pair[0].remainingCents + pair[1].remainingCents), text: 'Two invoices', payer: pair[0].supplier),
+    // #5285 -- 2,000.00 to the savings account, two days before it arrives there (below).
+    BankLine(position: 12, bookingDate: day.subtract(const Duration(days: 2)),
+        valueDate: day.subtract(const Duration(days: 2)), amountCents: -_demoSavingsCents, currency: currency,
+        transactionId: 'DEMO-12', counterpartyName: 'Atelier du Marché', remittance: 'To savings',
+        kind: BankLineKind.transfer),
     // BK1 (#5204) -- the refund paid on a credit note, when the space refunded one.
     if (_refunded(money, currency) case final r?)
       line(9, -r.amountCents, text: 'Refund ${r.number}', payer: r.customer),
@@ -157,12 +166,26 @@ FakeBankStatementRepository seedDemoBankStatements(
     statementId: 'DEMO-NTFCTN-1',
     lines: lines,
   );
-  // The seed is the import of one file, by the same rules as any other.
-  repo.seedStatement(
-    statement,
-    sha256.convert(utf8.encode('demo-statement')).toString(),
-    'demo-camt054.xml',
+  // #5285 -- the savings account's statement: the 2,000.00 arrives, the other side of line 12.
+  final savings = BankStatement(
+    format: BankFileFormat.camt054,
+    account: _demoSavings,
+    currency: currency,
+    statementId: 'DEMO-SAVINGS-1',
+    lines: [
+      line(1, _demoSavingsCents,
+          text: 'From the current account', payer: 'Atelier du Marché', kind: BankLineKind.transfer),
+    ],
   );
+  // The seed is the import of one file, by the same rules as any other.
+  repo
+    ..seedStatement(statement, sha256.convert(utf8.encode('demo-statement')).toString(), 'demo-camt054.xml')
+    ..seedStatement(
+      savings,
+      sha256.convert(utf8.encode('demo-savings-statement')).toString(),
+      'demo-savings-camt054.xml',
+    )
+    ..accountNames.addAll({'name:$_demoAccount': 'Postfinance', 'name:$_demoSavings': 'Savings'});
   // Synthetic report source; these balances are fixture facts.
   final reportBytes = utf8.encode(demoReconciliationStatementXml);
   final reportDigest = sha256.convert(reportBytes).toString();
@@ -210,6 +233,16 @@ class FakeBankAccountRepository implements BankAccountRepository {
         name: 'Postfinance',
         iban: _demoAccount,
         currency: of.first.currency,
+      );
+    }
+    // #5285 -- the savings account the current account transfers to.
+    final savings = _bank.statements.where((s) => bankAccountKey(s.account) == _demoSavings);
+    if (savings.isNotEmpty) {
+      _accounts['demo-bank-account-savings'] = BankAccount(
+        id: 'demo-bank-account-savings',
+        name: 'Savings',
+        iban: _demoSavings,
+        currency: savings.first.currency,
       );
     }
   }

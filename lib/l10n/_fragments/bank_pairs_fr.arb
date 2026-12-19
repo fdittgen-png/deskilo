@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "bankLinePaired": "Virement avec {account} du {day}",
+  "bankPairTitle": "Un virement entre vos propres comptes ?",
+  "bankPairBody": "Ce mouvement est peut-être un côté d'un virement entre les comptes de l'entreprise. Appariés, les deux mouvements sont mis de côté comme virement et n'attendent aucun rapprochement. Rien n'est enregistré en comptabilité. Rouvrir l'un rouvre les deux.",
+  "bankPairLine": "{account} · {day}",
+  "bankPairConfirm": "Les apparier",
+  "bankPairElse": "Décider autrement"
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "it",
+  "bankLinePaired": "Giroconto con {account} del {day}",
+  "bankPairTitle": "Un giroconto tra i vostri conti?",
+  "bankPairBody": "Questo movimento può essere un lato di un giroconto tra i conti dell'azienda. Abbinati, entrambi i movimenti sono messi da parte come giroconto e non richiedono riconciliazione. Nulla viene registrato in contabilità. Riaprirne uno li riapre entrambi.",
+  "bankPairLine": "{account} · {day}",
+  "bankPairConfirm": "Abbinarli",
+  "bankPairElse": "Decidere diversamente"
+}

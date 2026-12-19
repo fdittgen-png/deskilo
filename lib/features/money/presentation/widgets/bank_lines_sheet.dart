@@ -406,7 +406,7 @@ class _LineTile extends StatelessWidget {
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
     final status = best == null || !line.status.isOpen
-        ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor)
+        ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor, date: day.format)
         : l10n.bankLineSuggested(
             best.invoice.number,
             bankMatchBasisLabel(l10n, best.basis),

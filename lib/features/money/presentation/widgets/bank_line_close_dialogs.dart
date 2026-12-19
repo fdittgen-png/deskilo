@@ -3,8 +3,9 @@
 // #5136 checkpoint 4b -- the last two ends of a movement, each one choice in a
 // dialog: which provider's payout money in is the arrival of (L6), suggested
 // when one alone is expected within the matching window and always confirmed
-// by the person; and what a movement set aside is, with its note (L8). Neither
-// records anything in the books, and each dialog says so.
+// by the person; and what a movement set aside is, with its note (L8); #5285
+// the other side of a transfer between own accounts, the first proposed line
+// chosen. None records anything in the books, and each dialog says so.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -179,6 +180,88 @@ class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
           key: const ValueKey('bank-set-aside-confirm'),
           onPressed: _submit,
           child: Text(l10n.bankSetAsideAction),
+        ),
+      ],
+    );
+  }
+}
+
+/// #5285 -- the person's answer to a proposed transfer between own accounts:
+/// [other] the line chosen as the other side, or null to decide otherwise.
+typedef BankPairChoice = ({BankPairLine? other});
+
+/// #5285 -- proposes the lines of the other accounts that could be the other
+/// side of [line], the first one chosen; null when the person keeps it.
+Future<BankPairChoice?> showBankPairDialog(BuildContext context, StoredBankLine line) =>
+    showAppDialog<BankPairChoice>(context: context, builder: (_) => _BankPairDialog(line: line));
+
+class _BankPairDialog extends StatefulWidget {
+  const _BankPairDialog({required this.line});
+
+  final StoredBankLine line;
+
+  @override
+  State<_BankPairDialog> createState() => _BankPairDialogState();
+}
+
+class _BankPairDialogState extends State<_BankPairDialog> {
+  late String? _id = widget.line.pairCandidates.firstOrNull?.id;
+
+  BankPairLine? get _choice => widget.line.pairCandidates.where((p) => p.id == _id).firstOrNull;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(widget.line.currency);
+    final day = appFormatOf(context).dates(DateShape.date);
+    return AlertDialog(
+      title: Text(l10n.bankPairTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.bankPairBody),
+            const FormGap.small(),
+            RadioGroup<String>(
+              key: const ValueKey('bank-pair-group'),
+              groupValue: _id,
+              onChanged: (v) => setState(() => _id = v),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final p in widget.line.pairCandidates)
+                    RadioListTile<String>(
+                      key: ValueKey('bank-pair-${p.id}'),
+                      value: p.id,
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.bankPairLine(p.account, day.format(p.valueDate))),
+                      subtitle: Text(
+                        [money.formatMinor(p.amountCents), if (p.counterpartyName.isNotEmpty) p.counterpartyName]
+                            .join(' · '),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('bank-pair-cancel'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        TextButton(
+          key: const ValueKey('bank-pair-else'),
+          onPressed: () => Navigator.of(context).pop<BankPairChoice>((other: null)),
+          child: Text(l10n.bankPairElse),
+        ),
+        FilledButton(
+          key: const ValueKey('bank-pair-confirm'),
+          onPressed: _choice == null ? null : () => Navigator.of(context).pop<BankPairChoice>((other: _choice)),
+          child: Text(l10n.bankPairConfirm),
         ),
       ],
     );
