@@ -81,6 +81,8 @@ Future<(String, ProviderContainer)> _row(
       personalPreferences: preferences,
       deviceLocale: device,
     ),
+    // a phone: the row is a card whose line reads the date and the amount together
+    size: const Size(400, 900),
   );
   await tester.pumpAndSettle();
   final row = find.descendant(
