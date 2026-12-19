@@ -30440,6 +30440,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewNeedsAttention => 'Pendiente';
 
   @override
+  String get overviewNew => 'Nuevo';
+
+  @override
+  String get overviewNewBooking => 'Nueva reserva';
+
+  @override
   String get overviewNoPinned =>
       'No hay ningún mosaico fijado: fije las cifras que quiere ver aquí primero.';
 

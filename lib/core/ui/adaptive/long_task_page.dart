@@ -135,7 +135,9 @@ class _LongTaskPageState extends State<LongTaskPage> {
       return;
     }
     final router = GoRouter.of(context);
-    if (_session.changed && !await confirmDiscardChanges(context)) return;
+    // #4795 -- a page inside its own UnsavedChangesGuard is asked by the route's onExit, once.
+    final asks = _session.changed && !UnsavedChangesGuard.around(context);
+    if (asks && !await confirmDiscardChanges(context)) return;
     if (mounted) router.go(widget.fallbackAddress);
   }
 
