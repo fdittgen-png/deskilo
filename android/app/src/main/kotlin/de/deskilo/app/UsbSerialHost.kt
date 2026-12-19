@@ -46,7 +46,9 @@ import java.util.concurrent.atomic.AtomicInteger
  * [MAX_WRITING] are refused.
  */
 class UsbSerialHost(private val activity: Activity) {
-    private val usb = activity.getSystemService(Context.USB_SERVICE) as UsbManager
+    // Looked up on first use: an Activity has no system services before onCreate(),
+    // and MainActivity builds this host as a field (Android boot check, master red 19 Dec).
+    private val usb by lazy { activity.getSystemService(Context.USB_SERVICE) as UsbManager }
     private val main = Handler(Looper.getMainLooper())
     private val ports = HashMap<String, CdcAcmPort>()
     private val asking = HashMap<String, MutableList<MethodChannel.Result>>()

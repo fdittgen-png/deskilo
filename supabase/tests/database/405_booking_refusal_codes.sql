@@ -67,7 +67,8 @@ create temporary table booking_fns on commit drop as
                        'check_in_reservation', 'check_out_reservation', 'assert_member_quota',
                        'assert_workspace_open', 'assert_seat_not_blocked', 'enforce_reservation_limit',
                        'enforce_one_place', 'my_active_member', 'create_series', 'kiosk_act',
-                       'admin_create_reservation_for', 'create_reservation_once');
+                       'admin_create_reservation_for', 'create_reservation_once',
+                       'assert_place_free');
 
 create temporary table booking_raises on commit drop as
   select f.proname, m[1] as stmt from booking_fns f,
