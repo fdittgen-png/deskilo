@@ -24,10 +24,6 @@
   "@developerEmpty": {
     "description": "Placeholder when the trace list is empty"
   },
-  "developerFilterAll": "All",
-  "@developerFilterAll": {
-    "description": "Filter chip showing every trace level"
-  },
   "developerFilterErrors": "Errors",
   "@developerFilterErrors": {
     "description": "Filter chip showing only error-level entries"
@@ -35,6 +31,14 @@
   "developerFilterWarnings": "Warnings+",
   "@developerFilterWarnings": {
     "description": "Filter chip showing warnings and errors"
+  },
+  "developerColumnMessage": "Entry",
+  "@developerColumnMessage": {
+    "description": "Column of the trace table: what the app wrote"
+  },
+  "developerColumnArea": "Area",
+  "@developerColumnArea": {
+    "description": "Column of the trace table: the part of the app that wrote the entry"
   },
   "pushStatusRegistered": "Push notifications are active",
   "@pushStatusRegistered": {

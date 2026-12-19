@@ -1,0 +1,44 @@
+{
+ "label": "deskilo-usb-proof-v1",
+ "min_challenge": 16,
+ "max_challenge": 64,
+ "valid": [
+  {
+   "name": "the demo board, 32-byte challenge",
+   "challenge_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "id": "11111111-1111-4111-8111-111111111111",
+   "host": "ref.supabase.co",
+   "secret_hash": "ab12cd3400000000000000000000000000000000000000000000000000000000",
+   "mac": "6553f2b68858c9293b80e314ead09d8c95912c4d1297bf6ae85dd9902a46c5b9",
+   "answer": "{\"c\":\"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\"id\":\"11111111-1111-4111-8111-111111111111\",\"host\":\"ref.supabase.co\",\"mac\":\"6553f2b68858c9293b80e314ead09d8c95912c4d1297bf6ae85dd9902a46c5b9\"}"
+  },
+  {
+   "name": "another board, 16-byte challenge",
+   "challenge_hex": "f0e1d2c3b4a5968778695a4b3c2d1e0f",
+   "id": "a2fa6c72-0000-4000-8000-00000000beef",
+   "host": "deskilo.example.org",
+   "secret_hash": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+   "mac": "a90e19a2b8f09e4d1aa743fa3c5ee504495ca4845e158ef35d1e81040ca3574d",
+   "answer": "{\"c\":\"f0e1d2c3b4a5968778695a4b3c2d1e0f\",\"id\":\"a2fa6c72-0000-4000-8000-00000000beef\",\"host\":\"deskilo.example.org\",\"mac\":\"a90e19a2b8f09e4d1aa743fa3c5ee504495ca4845e158ef35d1e81040ca3574d\"}"
+  },
+  {
+   "name": "the longest challenge",
+   "challenge_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+   "id": "11111111-1111-4111-8111-111111111111",
+   "host": "ref.supabase.co",
+   "secret_hash": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+   "mac": "21edc5941682cd50a7bc5509e548a34125fda4afffb2d6255f93bd4d10705e83",
+   "answer": "{\"c\":\"5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a\",\"id\":\"11111111-1111-4111-8111-111111111111\",\"host\":\"ref.supabase.co\",\"mac\":\"21edc5941682cd50a7bc5509e548a34125fda4afffb2d6255f93bd4d10705e83\"}"
+  }
+ ],
+ "unanswered": [
+  {
+   "name": "a challenge too short",
+   "challenge_hex": "000000000000000000000000000000"
+  },
+  {
+   "name": "a challenge too long",
+   "challenge_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ]
+}

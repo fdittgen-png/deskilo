@@ -88,7 +88,7 @@ class _HostSectionState extends ConsumerState<_HostSection> {
                       'host-activity-${entry.workspaceId}-${entry.id}',
                     ),
                     title: Text(entry.workspaceName),
-                    subtitle: Text(_line(context, l10n, entry)),
+                    subtitle: Text(activityLine(context, l10n, entry)),
                   ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -135,8 +135,8 @@ class _HostSectionState extends ConsumerState<_HostSection> {
 
 /// One row's facts: reference, description, the provider's own status
 /// (an issued invoice is not a paid one), the day, the amount in its own
-/// currency, the minutes.
-String _line(
+/// currency, the minutes. The account screen's phone card says the same.
+String activityLine(
   BuildContext context,
   AppLocalizations l10n,
   AccountActivity entry,

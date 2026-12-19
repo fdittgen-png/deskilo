@@ -11,7 +11,9 @@ import '../core/backend/auth_secret_store.dart';
 import '../core/devices/connected_boards_provider.dart';
 import '../core/devices/data/supabase_device_boards.dart';
 import '../core/devices/device_board.dart' show TillBoardPlace;
+import '../core/devices/usb_hosted_boards.dart';
 import '../core/devices/usb_link_host.dart';
+import '../core/devices/usb_recovery_waits.dart';
 import '../core/devices/usb_serial.dart';
 import '../core/settings/settings.dart' show SettingScope;
 import '../core/text/collation.dart' show compareNames;
@@ -250,12 +252,15 @@ final Override deviceScopeFromApp = deviceScopeProvider.overrideWith(
 final Override tillBoardPortFromApp = tillBoardPortProvider.overrideWith((ref) => SupabaseTillBoards(ref.watch(selectedWorkspaceClientProvider)));
 
 /// #4906 -- this computer hosts boards on its cables: its serial ports, its way to the installation, and the installation
-/// the app is signed in to as the only place a board's stream may go.
+/// the app is signed in to as the only place a board's stream may go. #5125 -- it finds its boards again by itself.
 final Override usbLinkHostFromApp = usbLinkHostProvider.overrideWith((ref) {
   final host = UsbLinkHost(
     ports: usbSerialPorts(),
     connect: usbLinkConnect(),
     installationHost: () => Uri.parse(ref.read(selectedWorkspaceClientProvider).rest.url).host,
+    // #5125 -- the boards it hosted are looked for again when the app starts, within this device's search limits
+    hosted: const SharedHostedBoardsStore(),
+    recovery: () => ref.read(recoveryWaitsProvider.future),
   );
   ref.onDispose(host.dispose);
   return host;

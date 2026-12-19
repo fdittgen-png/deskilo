@@ -18,7 +18,6 @@ enum BoardRole { till, roll, tag, seat, kiosk, auto }
 const _languages = ['en', 'de', 'fr', 'es', 'it'];
 
 /// Where the settings partition is in every board's partition table, and its size.
-@visibleForTesting
 const int boardSettingsOffset = 0x9000, boardSettingsSize = 0x6000;
 
 /// Why settings are not written.
@@ -34,6 +33,7 @@ class BoardSettings {
     required this.server,
     required this.publicKey,
     this.needsNetwork = true,
+    this.revision = 0,
   });
 
   final BoardRole role;
@@ -44,6 +44,10 @@ class BoardSettings {
 
   /// #4906 -- false for a board without Wi-Fi (it reaches its installation over its USB cable): no network is asked for.
   final bool needsNetwork;
+
+  /// #5127 -- which writing of the settings this is (0: none named): the board says it back once it is ready, so the app
+  /// knows it started on these settings and not on older ones.
+  final int revision;
 
   static const _netKeys = [('ssid', 'wifi_pass'), ('ssid2', 'wifi_pass2'), ('ssid3', 'wifi_pass3')];
 
@@ -71,6 +75,7 @@ class BoardSettings {
     ],
     ('url', server),
     ('anon', publicKey),
+    if (revision > 0) ('rev', '$revision'),
   ];
 
   /// The settings partition to write with the firmware. Throws [StateError] when [problem] is not null.

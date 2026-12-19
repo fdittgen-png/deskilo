@@ -5015,6 +5015,28 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - Pour le commerce : sur la page **Prestations**, **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
 - Dans **Moi**, un rendez-vous apparaît comme tel, à côté de vos cours et de vos places. Un assistant que vous avez connecté peut prendre un rendez-vous pour vous, selon les mêmes règles.
 
+<!-- anchor: user.members.client-records -->
+### Tenir le dossier client d’un client
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Le dossier client d’un client garde des notes sur lui pour une finalité, et les consentements qu’il a donnés. Il se trouve sur la fiche du membre, onglet **Dossier client**, et sur la fiche d’un client facturé, sous **Dossiers clients**.
+
+**Étapes**
+
+1. Ouvrez le client, puis **Dossier client**.
+2. Touchez **Nouveau dossier**, dites à quoi il sert, puis **Enregistrer**.
+3. Ouvrez le dossier et touchez **Ajouter une note** ; touchez une note pour la corriger.
+4. Touchez **Enregistrer un consentement** : la finalité, la version du document, la décision et, si vous l’enregistrez pour le client, où il l’a donné.
+
+**Bon à savoir**
+
+- Un praticien lit le dossier d’un client tant qu’un rendez-vous avec lui est à venir, et quelques mois après le dernier ; l’étape de configuration **Dossiers clients : délai de lecture** fixe combien. Un rendez-vous compte quand quelqu’un d’autre l’a réservé, ou quand le client y est venu.
+- Au-delà, seule l’attribution par l’administrateur des dossiers ouvre le dossier. Une note marquée sensible n’est lue que par son auteur, un praticien attribué et l’administrateur.
+- Une correction n’écrase jamais : chaque version reste. Si quelqu’un a modifié la note depuis que vous l’avez ouverte, vous en êtes averti et la rouvrez.
+- Chaque ouverture d’un dossier est enregistrée. Une page que vous ne pouvez pas ouvrir dit seulement qu’elle vous est fermée.
+- Un consentement couvre la version du document qu’il nomme ; une nouvelle version se demande à nouveau. Un retrait est une nouvelle décision, et les précédentes restent.
+
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
 
@@ -5104,6 +5126,10 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
 - Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
 - Un terminal sans Wi-Fi (pour l'instant l'Elecrow CrowPanel Advance 10.1) joint l'entreprise par l'appareil auquel il est branché. Branchez-le sur un ordinateur, un téléphone ou une tablette où DesKilo est ouvert et, sur cet appareil, touchez **Connecter par cet appareil** sous **Terminaux sur cet appareil** ; reliez-le ensuite avec son code QR comme tout terminal, tant que cet appareil reste allumé.
+- **Vérifié sur son propre appareil**. Avant qu'un terminal sans Wi-Fi reçoive un code, l'appareil auquel il est branché lui demande, par le câble, de prouver qu'il est le terminal dont vous avez scanné le code QR, et vérifie que le serveur de votre entreprise répond. Scannez son code QR sur cet appareil : sur tout autre, Appareils nomme l'appareil à utiliser et ne donne aucun code. Quand la vérification s'arrête, Appareils dit pourquoi : aucun terminal de ce nom n'est connecté par cet appareil, un port est tenu par une autre application, le serveur est injoignable, le terminal sur le câble est un autre terminal ou est configuré pour un autre serveur, ou rien n'a répondu à temps. **Réessayer** le vérifie de nouveau. Un code donné et pas encore pris est montré de nouveau quand vous scannez à nouveau le terminal, jamais un second ; l'application attend que le terminal le prenne, et **Attendre encore** attend une fois de plus.
+- **Délais d'attente** sous **Terminaux sur cet appareil** règle, en secondes, combien de temps cet appareil attend la réponse du terminal à sa vérification, celle du serveur, et la prise du code par le terminal (10, 10 et 120 par défaut, chacun de 3 à 900). Ils sont gardés sur cet appareil seulement.
+- **Retrouvé de lui-même.** Un terminal relié par cet appareil est relié de nouveau de lui-même quand il revient : après que son câble a été débranché puis rebranché, après la veille de l'ordinateur, sur un autre port, ou quand DesKilo redémarre. Entre-temps, **Terminaux sur cet appareil** indique qu'il est recherché, avec le nombre d'essais ; une fois la recherche terminée, il indique que le terminal n'a pas été retrouvé, et **Oublier** arrête de le chercher. **Arrêter** sur un terminal met aussi fin à cela. Un terminal que vous venez d'installer depuis cet appareil est relié dès qu'il démarre, sans appuyer de nouveau sur **Connecter par cet appareil**. Chaque port indique ce qu'il est (le port d'installation du terminal, son USB propre, ou un port de type inconnu) et pourquoi il ne peut pas servir : une autre application l'utilise, l'ordinateur le refuse, ou le pilote de la puce USB du terminal n'est pas installé. Dans la même fenêtre **Délais d'attente**, **Retrouver un terminal** règle le premier essai (après 2 secondes), la pause la plus longue entre deux essais (60 secondes), quand arrêter de chercher (après 60 minutes) et combien de temps un port attend qu'un terminal se nomme (12 secondes). Ils sont gardés sur cet appareil seulement.
+- Un terminal à écran tactile réglé pour suivre l'application (son usage **auto**) affiche lui aussi un code QR qui change, et se connecte de lui-même comme un terminal sans écran tactile : touchez **Connecter**, rien à taper.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
 - Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
@@ -5139,6 +5165,13 @@ Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'or
 - Un paquet construit pour un autre modèle de terminal ou une autre puce est refusé avant toute écriture. De même pour une image qui ne correspond pas à ce qu'annonce le paquet.
 - Chaque image est relue par le terminal après son écriture. Si l'une ne se relit pas à l'identique, le terminal n'est pas redémarré dessus : réessayez.
 - Ce que le terminal contenait est remplacé, y compris ses réseaux Wi-Fi. Connectez-le ensuite avec son code QR, comme ci-dessus.
+- Sous Windows, la puce USB du terminal a d'abord besoin de son pilote (la plupart des terminaux ont un CH340 ou un CP2102). Un terminal branché sans pilote, un port qu'une autre application utilise et un port que l'ordinateur refuse sont chacun dits en mots.
+- Avant toute écriture, l'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient la connexion du terminal et ses réglages Wi-Fi : elle est chiffrée, seul cet appareil peut la lire, et elle est supprimée dès que l'installation est terminée, quand le terminal est oublié, ou après les jours réglés sous **Délais d'attente** › **Fin d'une installation**.
+- L'application lit la puce du terminal, sa révision et son adresse, et les affiche. Plusieurs modèles de terminal partagent une puce : l'application demande alors **Quel terminal est-ce ?** avant toute écriture.
+- Une installation interrompue (câble débranché, ordinateur en veille) propose **Reprendre** sur le même port : elle repart de sa dernière étape relue. **Recommencer** l'abandonne et supprime sa sauvegarde.
+- Un terminal sur sa liaison USB (le CrowPanel P4) est prêt quand il se présente après le redémarrage, dit où il en est et affiche son premier écran sur son usage. Chacune de ces étapes a son propre délai sous **Délais d'attente** › **Fin d'une installation**, et l'étape attendue est nommée. Un terminal en Wi-Fi est prêt à son redémarrage.
+- **Mettre à jour** écrit un paquet plus récent du même terminal et garde ses réglages, son identité et ses ventes non clôturées. **Réparer** réécrit la même version et les garde aussi. Aucun des deux ne demande les réseaux.
+- **Configurer**, à côté d'un terminal qui s'est présenté, choisit son usage, son emplacement ou ce qu'il affiche, comme sur sa fiche, sans l'écrire ; puis l'application attend que le terminal affiche son nouvel usage.
 
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation

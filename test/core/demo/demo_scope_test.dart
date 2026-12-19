@@ -305,6 +305,7 @@ const Set<String> demoOverriddenProviders = {
   'planResourceRepositoryProvider', // #2631
   'bookProfileRepositoryProvider', // #1869
   'retentionHoldRepositoryProvider', // #2571
+  'clientRecordRepositoryProvider', // #4182
   'bankStatementRepositoryProvider', // #2380
   'invoiceOriginalRepositoryProvider', // #3853
   'salesTaxRepositoryProvider', // #2362

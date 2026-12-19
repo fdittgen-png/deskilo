@@ -6330,6 +6330,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The board refused a step of the install. Unplug it, plug it in again and try again.';
 
   @override
+  String get boardInstallDriverMissing =>
+      'The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.';
+
+  @override
   String get boardInstallFailed =>
       'The install stopped. Check the cable, close any other app that uses this port, and try again.';
 
@@ -6411,6 +6415,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'install.json and the images it names, as the firmware build packages them.';
 
   @override
+  String get boardInstallPortDenied =>
+      'This computer refuses this port: it is switched off in the device manager or blocked by the computer\'s policy.';
+
+  @override
+  String get boardInstallPortGone =>
+      'The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.';
+
+  @override
+  String get boardInstallPortInUse =>
+      'Another app is using this port. Close it (a serial monitor, another installer) and try again.';
+
+  @override
   String boardInstallRefusedDuplicateName(String file) {
     return 'Two of the files chosen are named $file. Nothing was written: choose the package\'s files once each.';
   }
@@ -6486,6 +6502,194 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardInstallVerifyFailed =>
       'What was written did not read back, so the board was not restarted on it. Try again.';
+
+  @override
+  String get boardSetupBackupFailed =>
+      'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.';
+
+  @override
+  String get boardSetupBackupNote =>
+      'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.';
+
+  @override
+  String boardSetupChip(String chip, String revision, String mac) {
+    return 'Chip: $chip, revision $revision, address $mac';
+  }
+
+  @override
+  String get boardSetupChipUnknown =>
+      'The board\'s chip is not one this app knows.';
+
+  @override
+  String get boardSetupConfigure => 'Configure';
+
+  @override
+  String get boardSetupConfigureChoose => 'Choose its use';
+
+  @override
+  String get boardSetupConfigureIntro =>
+      'Changes the board\'s use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.';
+
+  @override
+  String get boardSetupConfigureNoBoard =>
+      'No board has said who it is on this port yet: Connect it first.';
+
+  @override
+  String get boardSetupConfigureUnknown =>
+      'This board is not connected to your business yet: connect it with its QR code first.';
+
+  @override
+  String get boardSetupKeptOverlap =>
+      'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.';
+
+  @override
+  String boardSetupModelBody(String chip) {
+    return 'Several board models are built on the $chip chip. Choose the one printed on this board: nothing is written before you do.';
+  }
+
+  @override
+  String get boardSetupModelNotConfirmed =>
+      'No board model was chosen. Nothing was written.';
+
+  @override
+  String get boardSetupModelTitle => 'Which board is this?';
+
+  @override
+  String boardSetupNoHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not say who it is within $_temp0 of its restart. Check that it shows a screen and that its cable carries data, then Resume.';
+  }
+
+  @override
+  String boardSetupNoReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not draw its first screen within $_temp0. Look at its screen, then Resume.';
+  }
+
+  @override
+  String boardSetupNoState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'The board did not say where it stands with your installation within $_temp0. Check its cable, then Resume.';
+  }
+
+  @override
+  String boardSetupNotNewer(String version) {
+    return 'This package is not newer than the version the board runs ($version). Nothing was written.';
+  }
+
+  @override
+  String boardSetupNotSame(String version) {
+    return 'A repair writes the version the board runs ($version) again; this package is another. Nothing was written.';
+  }
+
+  @override
+  String boardSetupOtherBoard(String id) {
+    return 'Another board ($id) answered instead of the one written. Unplug the other boards, then Resume.';
+  }
+
+  @override
+  String get boardSetupOtherRevision =>
+      'The board started on older settings than the ones written. Install it again.';
+
+  @override
+  String boardSetupOtherRole(String use) {
+    return 'The board is ready, but on another use ($use) than the one chosen.';
+  }
+
+  @override
+  String get boardSetupRepair => 'Repair';
+
+  @override
+  String boardSetupRepairIntro(String port) {
+    return 'Writes the same firmware again on the board plugged into $port, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.';
+  }
+
+  @override
+  String get boardSetupResume => 'Resume';
+
+  @override
+  String get boardSetupStartAgain => 'Start again';
+
+  @override
+  String boardSetupStepBackingUp(String percent) {
+    return 'Reading the board\'s memory into the backup: $percent';
+  }
+
+  @override
+  String get boardSetupStepDoneReady =>
+      'Done: the board is ready and shows its first screen.';
+
+  @override
+  String get boardSetupStepDoneWifi =>
+      'Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.';
+
+  @override
+  String get boardSetupStepVerifying =>
+      'Reading back what was written and comparing it…';
+
+  @override
+  String boardSetupStepWaitingHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to say who it is after its restart (up to $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to draw its first screen (up to $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Waiting for the board to say where it stands with your installation (up to $_temp0)…';
+  }
+
+  @override
+  String get boardSetupUnfinished =>
+      'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.';
+
+  @override
+  String get boardSetupUpdate => 'Update';
+
+  @override
+  String boardSetupUpdateIntro(String port) {
+    return 'Writes a newer firmware of the same model on the board plugged into $port. It keeps its settings, its identity and any sale it has not settled.';
+  }
+
+  @override
+  String get boardSetupVersionUnknown =>
+      'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.';
 
   @override
   String get bookAccountAdd => 'Add an account';
@@ -8502,6 +8706,117 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classWorkspacePublic =>
       'Allow public classes for registered users';
+
+  @override
+  String clientConsentByStaff(String evidence) {
+    return 'Recorded by staff for the customer: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject =>
+      'Recorded by the customer in their account';
+
+  @override
+  String get clientConsentDocumentVersion => 'Document version';
+
+  @override
+  String get clientConsentEvidence => 'Where it was given (paper form, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Say where the customer gave it.';
+
+  @override
+  String get clientConsentGiven => 'Given';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Only a consent given can be withdrawn.';
+
+  @override
+  String get clientConsentRecord => 'Record a consent';
+
+  @override
+  String get clientConsentRefused => 'Refused';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Name the purpose and the version of the document.';
+
+  @override
+  String get clientConsentUnknown => 'Not known to this version of the app';
+
+  @override
+  String get clientConsentWithdrawn => 'Withdrawn';
+
+  @override
+  String get clientConsentsNone => 'No consent recorded.';
+
+  @override
+  String get clientConsentsTitle => 'Consents';
+
+  @override
+  String get clientRecordArchived => 'Archived';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'This record is archived and takes no new note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Someone changed this since you opened it. Open it again to see their change.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Not saved: the answer did not come. Save again: it is never recorded twice.';
+
+  @override
+  String get clientRecordNoteBody => 'Note';
+
+  @override
+  String get clientRecordNoteEdit => 'Correct the note';
+
+  @override
+  String get clientRecordNoteRequired => 'Write the note.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Sensitive note';
+
+  @override
+  String get clientRecordNotesNone => 'No note yet.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'A sensitive note is kept in a sensitive record, under its retention policy.';
+
+  @override
+  String get clientRecordPurpose => 'Purpose';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Say what it is for, in at most 200 characters.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Kept under no policy: to review';
+
+  @override
+  String get clientRecordSensitive => 'Sensitive';
+
+  @override
+  String get clientRecordsClosed => 'This page is closed to you.';
+
+  @override
+  String get clientRecordsEmpty => 'No client record yet.';
+
+  @override
+  String get clientRecordsNew => 'New record';
+
+  @override
+  String get clientRecordsOpen => 'Open the client records';
 
   @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
@@ -10553,6 +10868,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developerClear => 'Clear trace';
 
   @override
+  String get developerColumnArea => 'Area';
+
+  @override
+  String get developerColumnMessage => 'Entry';
+
+  @override
   String get developerEmpty => 'No trace entries yet.';
 
   @override
@@ -10568,9 +10889,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.';
-
-  @override
-  String get developerFilterAll => 'All';
 
   @override
   String get developerFilterErrors => 'Errors';
@@ -10610,6 +10928,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingCheck => 'Check the code';
+
+  @override
+  String get devicePairingChecking =>
+      'Checking the board on this device\'s cable…';
+
+  @override
+  String get devicePairingClaimTaken =>
+      'The board took its code. Approve it in the list, comparing its fingerprint.';
+
+  @override
+  String devicePairingClaimTimedOut(String time) {
+    return 'The board has not taken its code yet. The code stays valid until $time: wait again, or withdraw it.';
+  }
 
   @override
   String devicePairingCode(String code) {
@@ -10864,6 +11195,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingStatusPending => 'Waiting for your approval';
 
   @override
+  String get devicePairingStopNoRelay =>
+      'This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.';
+
+  @override
+  String get devicePairingStopOtherDevice =>
+      'Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board\'s QR code there. No code is given here.';
+
+  @override
+  String get devicePairingStopPortBusy =>
+      'A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.';
+
+  @override
+  String get devicePairingStopRefused =>
+      'The board on this device\'s cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.';
+
+  @override
+  String get devicePairingStopServerFailure =>
+      'This device cannot reach your business\'s server now. Check its connection, then try again.';
+
+  @override
+  String get devicePairingStopTimedOut =>
+      'Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.';
+
+  @override
+  String get devicePairingStopWaiting => 'Stop waiting';
+
+  @override
   String get devicePairingSubtitle =>
       'Till boards: connect one by its QR code or its code';
 
@@ -10891,7 +11249,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.';
+      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.';
+
+  @override
+  String get devicePairingWaitAgain => 'Wait again';
+
+  @override
+  String get devicePairingWaitingClaim =>
+      'Waiting for the board to take its code…';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -10910,6 +11275,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesColStatus => 'Status';
 
   @override
+  String get devicesReadyBackupDays => 'Days a backup left behind is kept';
+
+  @override
+  String get devicesReadyHello => 'Its hello after the restart';
+
+  @override
+  String get devicesReadyHint =>
+      'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.';
+
+  @override
+  String devicesReadyInvalid(int min, int max) {
+    return 'A whole number from $min to $max.';
+  }
+
+  @override
+  String get devicesReadyReady => 'Its first screen drawn';
+
+  @override
+  String get devicesReadyState => 'Where it stands with the installation';
+
+  @override
+  String get devicesReadyTitle => 'Finishing an install';
+
+  @override
+  String get devicesSearchFirst => 'First try after (seconds)';
+
+  @override
+  String get devicesSearchGiveUp => 'Stop looking after (minutes)';
+
+  @override
+  String get devicesSearchHello =>
+      'Wait for a board to name itself on a port (seconds)';
+
+  @override
+  String get devicesSearchHint =>
+      'When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.';
+
+  @override
+  String devicesSearchInvalid(int min, int max) {
+    return 'A whole number, from $min to $max.';
+  }
+
+  @override
+  String get devicesSearchLongest => 'Longest pause between tries (seconds)';
+
+  @override
+  String get devicesSearchShorterThanFirst => 'Not shorter than the first try.';
+
+  @override
+  String get devicesSearchTitle => 'Finding a board again';
+
+  @override
   String devicesUsbBoard(String id, String firmware) {
     return 'Board $id, firmware $firmware: connected through this device';
   }
@@ -10918,8 +11335,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesUsbConnect => 'Connect through this device';
 
   @override
+  String devicesUsbDriverMissing(String model) {
+    return 'A $model is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.';
+  }
+
+  @override
   String get devicesUsbFailed =>
       'This port could not be opened. Check the cable, or close another app that uses it.';
+
+  @override
+  String get devicesUsbForget => 'Forget';
 
   @override
   String get devicesUsbHint =>
@@ -10937,6 +11362,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'This device was not allowed to use this USB port. Connect again and allow it when Android asks.';
 
   @override
+  String get devicesUsbRoleFlash =>
+      'Flash port: the board\'s USB-to-serial chip';
+
+  @override
+  String get devicesUsbRoleNative =>
+      'The board\'s own USB: where its link runs';
+
+  @override
+  String get devicesUsbRoleUnknown => 'A port of unknown kind';
+
+  @override
+  String get devicesUsbSearching =>
+      'Looking here for a board this device hosts.';
+
+  @override
+  String devicesUsbSought(String id, int tries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tries,
+      locale: localeName,
+      other: '$tries tries so far',
+      one: '1 try so far',
+      zero: 'no try yet',
+    );
+    return 'Board $id is away from this device. Looking for it again: $_temp0.';
+  }
+
+  @override
+  String devicesUsbSoughtGaveUp(String id) {
+    return 'Board $id was not found again. Plug it in and connect it through this device.';
+  }
+
+  @override
   String get devicesUsbStop => 'Stop';
 
   @override
@@ -10945,6 +11402,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicesUsbWaiting =>
       'Connected through this device. Waiting for the board to say which it is.';
+
+  @override
+  String get devicesWaitClaim => 'The board taking its code';
+
+  @override
+  String get devicesWaitHandshake => 'The board\'s answer to its check';
+
+  @override
+  String get devicesWaitReach => 'The server\'s answer';
+
+  @override
+  String get devicesWaitsHint =>
+      'How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.';
+
+  @override
+  String devicesWaitsInvalid(int min, int max) {
+    return 'A whole number of seconds, from $min to $max.';
+  }
+
+  @override
+  String get devicesWaitsOpen => 'Waits';
+
+  @override
+  String get devicesWaitsSaved => 'The waits are kept on this device.';
+
+  @override
+  String get devicesWaitsTitle => 'Waits while connecting a board';
 
   @override
   String get diagnosticsErrorsTab => 'Errors';
@@ -14725,6 +15209,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureChangedMeanwhile =>
       'The features changed meanwhile, so nothing was written. Check the list and switch again.';
+
+  @override
+  String get featureClientRecordsDesc =>
+      'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.';
+
+  @override
+  String get featureClientRecordsTitle => 'Client records';
 
   @override
   String get featureCoOwner => 'Co-owners';
@@ -27780,6 +28271,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersTabBookings => 'Bookings';
 
   @override
+  String get membersTabClientRecord => 'Client record';
+
+  @override
   String get membersTabNotes => 'Notes';
 
   @override
@@ -30466,8 +30960,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permAccessProd => 'Enter the production workspace';
 
   @override
+  String get permAdministerClientRecords => 'Administer client records';
+
+  @override
   String get permAllowsAccessProd =>
       'Enter the production side of a development and production pair.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Read every client record, assign practitioners to customers, and set the record policy and its holds.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30592,6 +31093,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Request a change of a member\'s payment conditions; validation decides.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Read a customer\'s client record around one\'s own appointments with them, or when assigned to them.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Record and reverse the cash paid out to a member for an approved claim.';
 
@@ -30640,6 +31149,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Edit the space\'s identity, booking rules and features.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Write and correct notes in a customer\'s client record, within the same scope as reading it.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30760,6 +31273,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permPaymentTermsEdit => 'Request payment-condition changes';
 
   @override
+  String get permReadClientRecords => 'Read client records';
+
+  @override
+  String get permRecordClientConsent => 'Record consents';
+
+  @override
   String get permRecordOutgoingPayments => 'Record payments to members';
 
   @override
@@ -30797,6 +31316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Edit workspace settings';
+
+  @override
+  String get permWriteClientRecords => 'Write in client records';
 
   @override
   String get personalBirthday => 'Birthday';
@@ -40397,6 +40919,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.';
 
@@ -41018,6 +41544,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Calendar range';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Client records: months after the last appointment';
 
   @override
   String get settingLabelCounterBlindCount => 'Count the drawer blind';
@@ -43579,6 +44109,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'What the space is called and where it is: dates, money and holidays follow from it.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'For how long after their last appointment a practitioner still reads a customer\'s client record. The rights to read, write and administer the records are given on the roles page.';
+
+  @override
   String get setupStepHintDocuments =>
       'Your letterhead on invoices and letters.';
 
@@ -43740,6 +44274,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Name, country and time zone';
+
+  @override
+  String get setupStepTitleClientRecords => 'Client records: reading window';
 
   @override
   String get setupStepTitleDocuments => 'Invoice look';

@@ -15,6 +15,7 @@ import 'dart:typed_data';
 
 import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_serial_native.dart';
+import 'package:deskilo/core/devices/usb_serial_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/real_async.dart';
@@ -154,7 +155,7 @@ void main() {
   test('a path that is no port is refused when opened', () {
     expect(
       () => PosixSerialPorts().open('/dev/null-no-such-port'),
-      throwsA(isA<FileSystemException>()),
+      throwsA(isA<UsbSerialRefused>().having((r) => r.problem, 'problem', UsbSerialProblem.gone)),
     );
   });
 }

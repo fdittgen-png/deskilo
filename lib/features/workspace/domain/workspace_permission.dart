@@ -180,7 +180,21 @@ enum WorkspacePermission {
   viewRoster,
 
   /// #3635 — check a person in to a session and mark who did not come, before the attendance closes. An admin default.
-  checkInSessions;
+  checkInSessions,
+
+  /// #4182 — read a customer's client record within its scope: around one's own appointments with the customer, or by
+  /// an explicit assignment. Never an admin default; billing, rosters and finances grant nothing of it.
+  readClientRecords,
+
+  /// #4182 — write notes in a customer's client record within the same scope. Never an admin default.
+  writeClientRecords,
+
+  /// #4182 — record a customer's consent given on paper or by e-mail, or its withdrawal. Never an admin default.
+  recordClientConsent,
+
+  /// #4182 — administer the client records: every record, the assignments, the record policy and its holds. Never an
+  /// admin default.
+  administerClientRecords;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
@@ -392,3 +406,11 @@ String? configureWorkspaceRoute({
   }
   return null;
 }
+
+/// #4182 -- whether the client records are offered at all: the feature on and one of their rights held. The server
+/// still decides, customer by customer, whether the page is open.
+bool clientRecordsShown({required bool featureOn, required Set<WorkspacePermission> held}) =>
+    featureOn &&
+    (held.contains(WorkspacePermission.readClientRecords) ||
+        held.contains(WorkspacePermission.administerClientRecords) ||
+        held.contains(WorkspacePermission.recordClientConsent));
