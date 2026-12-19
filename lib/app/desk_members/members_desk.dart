@@ -35,6 +35,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/domain/workspace_role.dart';
 import '../../features/workspace/presentation/subscription_text.dart';
 import '../../features/workspace/presentation/widgets/member_identity.dart';
+import '../../features/workspace/presentation/widgets/member_party_filter.dart';
 import '../../features/workspace/presentation/widgets/member_roles_card.dart';
 import '../../features/workspace/providers/member_term_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -303,6 +304,7 @@ class _MembersView {
       label: _l.membersChipManaged,
       keeps: (m) => m.isManaged,
     ),
+    ...memberPartyChips(_l),
   ];
 
   /// [m]'s roles as the set they hold: ownership and the Administrator

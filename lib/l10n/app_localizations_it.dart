@@ -28087,6 +28087,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Azienda';
+
+  @override
+  String get memberPartyDevice => 'Dispositivo';
+
+  @override
   String get memberPause => 'Sospendi l\'iscrizione';
 
   @override
@@ -28493,6 +28499,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Non sospeso: non riattivato';
+
+  @override
+  String get membersPartyAll => 'Tutti';
+
+  @override
+  String get membersPartyCompanies => 'Aziende';
+
+  @override
+  String get membersPartyDevices => 'Dispositivi';
+
+  @override
+  String get membersPartyPeople => 'Persone';
 
   @override
   String get membersPauseFrom => 'Sospeso dal';

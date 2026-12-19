@@ -36730,6 +36730,14 @@
       }
     }
   },
+  "memberPartyCompany": "Company",
+  "@memberPartyCompany": {
+    "description": "Members page: the word beside an entry that is a company, not a person"
+  },
+  "memberPartyDevice": "Device",
+  "@memberPartyDevice": {
+    "description": "Members page: the word beside an entry that is a device, not a person"
+  },
   "memberPause": "Pause membership",
   "@memberPause": {
     "description": "Member sheet action: pause an active membership (formerly a hidden long-press)"
@@ -37282,6 +37290,22 @@
   "membersOutcomeWrongStatus": "Not paused: not resumed",
   "@membersOutcomeWrongStatus": {
     "description": "#3618 members at the desk: one member's outcome"
+  },
+  "membersPartyAll": "All",
+  "@membersPartyAll": {
+    "description": "Members page: party filter that shows every member"
+  },
+  "membersPartyCompanies": "Companies",
+  "@membersPartyCompanies": {
+    "description": "Members page: party filter and table chip: companies run as a managed profile"
+  },
+  "membersPartyDevices": "Devices",
+  "@membersPartyDevices": {
+    "description": "Members page: party filter and table chip: devices signed in as a kiosk"
+  },
+  "membersPartyPeople": "People",
+  "@membersPartyPeople": {
+    "description": "Members page: party filter and table chip: the people"
   },
   "membersPauseFrom": "Paused from",
   "@membersPauseFrom": {

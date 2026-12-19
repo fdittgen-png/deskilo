@@ -28128,6 +28128,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Unternehmen';
+
+  @override
+  String get memberPartyDevice => 'Gerät';
+
+  @override
   String get memberPause => 'Mitgliedschaft pausieren';
 
   @override
@@ -28532,6 +28538,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Nicht pausiert: nicht reaktiviert';
+
+  @override
+  String get membersPartyAll => 'Alle';
+
+  @override
+  String get membersPartyCompanies => 'Unternehmen';
+
+  @override
+  String get membersPartyDevices => 'Geräte';
+
+  @override
+  String get membersPartyPeople => 'Personen';
 
   @override
   String get membersPauseFrom => 'Pausiert ab';

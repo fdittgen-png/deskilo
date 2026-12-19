@@ -27843,6 +27843,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Company';
+
+  @override
+  String get memberPartyDevice => 'Device';
+
+  @override
   String get memberPause => 'Pause membership';
 
   @override
@@ -28245,6 +28251,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Not paused: not resumed';
+
+  @override
+  String get membersPartyAll => 'All';
+
+  @override
+  String get membersPartyCompanies => 'Companies';
+
+  @override
+  String get membersPartyDevices => 'Devices';
+
+  @override
+  String get membersPartyPeople => 'People';
 
   @override
   String get membersPauseFrom => 'Paused from';

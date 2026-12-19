@@ -15903,6 +15903,8 @@
       }
     }
   },
+  "memberPartyCompany": "Entreprise",
+  "memberPartyDevice": "Appareil",
   "memberPause": "Mettre l'adhésion en pause",
   "memberPlanEstCredits": "Avoirs confirmés",
   "memberPlanEstOverage": "Demi-journées en plus",
@@ -16026,6 +16028,10 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
+  "membersPartyAll": "Tous",
+  "membersPartyCompanies": "Entreprises",
+  "membersPartyDevices": "Appareils",
+  "membersPartyPeople": "Personnes",
   "membersPauseFrom": "Suspendu à partir du",
   "membersPauseUntil": "De nouveau actif le",
   "membersPauseUntilHelper": "Laisser vide : jusqu'à la reprise",
