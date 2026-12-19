@@ -5692,9 +5692,21 @@
   "demoExampleStudio": "Die Kurse der Woche planen",
   "demoExampleStudioWho": "Als Inhaber eines Studios",
   "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
+  "demoNameApplesCrate": "Äpfel, Kiste",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Lagerraum",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Bäckertheke",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blau",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Konferenzraum",
   "@demoNameBoardroom": {
@@ -5704,9 +5716,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Filiale",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Zentrallager",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Kaffeebohnen",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depotreserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Augenhöhe",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Erster Stock",
   "@demoNameFirstFloor": {
@@ -5715,6 +5743,10 @@
   "demoNameFrontCounter": "Ladentheke",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Geschenkkorb",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Erdgeschoss",
   "@demoNameGroundFloor": {
@@ -5727,6 +5759,10 @@
   "demoNameMainRoom": "Hauptraum",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Hauptlager",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Marktstand",
   "@demoNameMarketStall": {
@@ -5743,6 +5779,22 @@
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rot",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Verkaufsfläche",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Regal A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Größe",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Sirup",
   "@demoNameSyrup": {

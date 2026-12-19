@@ -10627,7 +10627,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoExamplesTitle => 'Ou commencez par un exemple';
 
   @override
+  String get demoNameApplesCrate => 'Pommes, cagette';
+
+  @override
+  String get demoNameBackRoom => 'Arrière-boutique';
+
+  @override
   String get demoNameBakeryCounter => 'Comptoir boulangerie';
+
+  @override
+  String get demoNameBlue => 'Bleu';
 
   @override
   String get demoNameBoardroom => 'Salle de réunion';
@@ -10636,13 +10645,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameBottleDeposit => 'Consigne bouteille';
 
   @override
+  String get demoNameBranchShop => 'Boutique annexe';
+
+  @override
+  String get demoNameCentralDepot => 'Dépôt central';
+
+  @override
   String get demoNameCoffeeBeans => 'Café en grains';
+
+  @override
+  String get demoNameDepotReserve => 'Réserve du dépôt';
+
+  @override
+  String get demoNameEyeLevel => 'Hauteur des yeux';
 
   @override
   String get demoNameFirstFloor => 'Premier étage';
 
   @override
   String get demoNameFrontCounter => 'Comptoir';
+
+  @override
+  String get demoNameGiftBasket => 'Panier garni';
 
   @override
   String get demoNameGroundFloor => 'Rez-de-chaussée';
@@ -10652,6 +10676,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Salle principale';
+
+  @override
+  String get demoNameMainStore => 'Réserve principale';
 
   @override
   String get demoNameMarketStall => 'Stand du marché';
@@ -10664,6 +10691,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Places de stationnement';
+
+  @override
+  String get demoNameRed => 'Rouge';
+
+  @override
+  String get demoNameSalesFloor => 'Surface de vente';
+
+  @override
+  String get demoNameShelfA => 'Étagère A';
+
+  @override
+  String get demoNameSize => 'Taille';
 
   @override
   String get demoNameSyrup => 'Sirop';

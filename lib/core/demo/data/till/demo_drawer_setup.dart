@@ -3,6 +3,7 @@
 // #4367, #4614, #4668 -- what the Demo drawer reads from the app when an act needs it: the business currency, the
 // German TSE that signs cash moved in and out (and what it signed), the business's drawer settings, who may see the
 // finances or pay out above the limit, the signed-in member, and the places a till may sell from.
+import '../../demo_names.dart';
 import '../demo_stock_ids.dart';
 import '../demo_tse_signer.dart';
 import 'demo_till_domain.dart';
@@ -15,6 +16,9 @@ class DemoDrawerSetup {
 
   /// #4614 -- the TSE of a German business: cash paid in or out is signed first, as a transfer; null elsewhere.
   DemoTseSigner? tse;
+
+  /// #4819 -- the Demo's day, which the cash a TSE signs is stamped with; null keeps the till tests' fixed day.
+  DateTime Function()? clock;
 
   /// #4614 -- what the TSE signed for each entry, by its id.
   final Map<String, Map<String, Object?>> signedEntries = {};
@@ -36,25 +40,26 @@ class DemoDrawerSetup {
   String Function() me = () => 'demo-member';
 
   /// The places a till may be given: those of the Demo's main store that hold stock (demo_stock_config_commands.dart).
-  TillSellingPlaces Function() places = () => const TillSellingPlaces(
+  /// #4819 -- named in the language the Demo was entered in.
+  TillSellingPlaces Function() places = () => TillSellingPlaces(
     defaultCode: 'MAIN',
     places: [
       TillSellingPlace(
         id: DemoStockPlace.main,
         code: 'MAIN',
-        name: 'Main store',
+        name: DemoNames.of(DemoName.mainStore),
         path: ['MAIN'],
       ),
       TillSellingPlace(
         id: DemoStockPlace.sales,
         code: 'SALES',
-        name: 'Sales floor',
+        name: DemoNames.of(DemoName.salesFloor),
         path: ['MAIN', 'SALES'],
       ),
       TillSellingPlace(
         id: DemoStockPlace.shelf,
         code: 'SHELF-A',
-        name: 'Shelf A',
+        name: DemoNames.of(DemoName.shelfA),
         path: ['MAIN', 'SHELF-A'],
       ),
     ],

@@ -9,6 +9,7 @@ import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_tags.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../demo_names.dart';
 import '../demo_replay.dart';
 import 'demo_stock_ids.dart';
 
@@ -49,7 +50,9 @@ class DemoStockTags implements StockTags {
   /// The item a piece tag names (already normalised), or null: the Demo's pieces are all in the main store.
   String? pieceItemOf(String code) => _active.where((t) => t.code == code && t.pieceId != null).firstOrNull?.owner.itemId;
 
-  static const _mainPlace = BulkPlace(id: DemoStockPlace.main, code: 'MAIN', name: 'Main store');
+  /// #4819 -- named in the language the Demo was entered in.
+  static BulkPlace get _mainPlace =>
+      BulkPlace(id: DemoStockPlace.main, code: 'MAIN', name: DemoNames.of(DemoName.mainStore));
 
   final List<_Bound> _active = [];
 

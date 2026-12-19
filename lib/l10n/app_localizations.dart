@@ -16497,11 +16497,29 @@ abstract class AppLocalizations {
   /// **'Or start with an example'**
   String get demoExamplesTitle;
 
+  /// #4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Apples, crate'**
+  String get demoNameApplesCrate;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Back room'**
+  String get demoNameBackRoom;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Bakery counter'**
   String get demoNameBakeryCounter;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get demoNameBlue;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16515,11 +16533,35 @@ abstract class AppLocalizations {
   /// **'Bottle deposit'**
   String get demoNameBottleDeposit;
 
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Branch shop'**
+  String get demoNameBranchShop;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Central depot'**
+  String get demoNameCentralDepot;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Depot reserve'**
+  String get demoNameDepotReserve;
+
+  /// #4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Eye level'**
+  String get demoNameEyeLevel;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16532,6 +16574,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Front counter'**
   String get demoNameFrontCounter;
+
+  /// #4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Gift basket'**
+  String get demoNameGiftBasket;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16550,6 +16598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Main room'**
   String get demoNameMainRoom;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Main store'**
+  String get demoNameMainStore;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -16574,6 +16628,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get demoNameRed;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Sales floor'**
+  String get demoNameSalesFloor;
+
+  /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf A'**
+  String get demoNameShelfA;
+
+  /// #4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get demoNameSize;
 
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
