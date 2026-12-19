@@ -2987,6 +2987,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankLineBillApproved => 'Aprobada: pagar con este movimiento';
+
+  @override
+  String get bankLineBillAwaiting => 'Factura pendiente de aprobación';
+
+  @override
   String bankLineCustomerPayment(String name) {
     return 'Pago de $name, por asignar en Facturas';
   }
@@ -3029,6 +3035,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankLineKindTransfer => 'Transferencia';
+
+  @override
+  String bankLineLeftToMap(String left, String total) {
+    return '$left de $total aún por conciliar';
+  }
 
   @override
   String bankLineMatched(String number) {
@@ -3136,7 +3147,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay ningún pago de este importe registrado como realizado.';
 
   @override
+  String get bankOutOpenBill => 'Abrir la factura';
+
+  @override
   String get bankOutPaymentsHeading => 'Pagos declarados como hechos';
+
+  @override
+  String get bankOutRecordBill => 'Registrar la factura del proveedor';
 
   @override
   String bankOutRefundLine(String number, String day) {
@@ -3148,6 +3165,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'El pago registrado como realizado';
+
+  @override
+  String get bankOutUndoPayment => 'Deshacer un pago';
 
   @override
   String get bankPageBack => 'Volver a los extractos';
@@ -3591,6 +3611,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankUndoTitle => '¿Deshacer esta conciliación?';
+
+  @override
+  String get bankUndoWhichPayment => '¿Qué pago se deshace?';
 
   @override
   String get bankUnmatchBody =>
@@ -34286,9 +34309,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String purchaseBankFrom(String day, String amount) {
+    return 'Registrada desde el movimiento bancario del $day: $amount';
+  }
+
+  @override
+  String purchaseBankPaidBy(String day, String amount) {
+    return 'Pagada con el movimiento bancario del $day: $amount';
+  }
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Pedido de compra $reference';
   }
+
+  @override
+  String get purchaseBillNoCategory => 'Sin categoría';
 
   @override
   String get purchaseBillNoOrder => 'Ningún pedido';

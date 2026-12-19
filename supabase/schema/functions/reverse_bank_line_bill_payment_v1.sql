@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.reverse_bank_line_bill_payment_v1(p_line_id uuid, p_reason text, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.reverse_bank_line_bill_payment_v1(p_line_id uuid, p_reason text, p_request_id uuid, p_outgoing_payment_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -13,6 +13,7 @@ declare
   v_done public.bank_line_unreconciliations;
   v_alloc public.purchase_settlement_allocations;
   v_ob public.purchase_obligations;
+  v_target uuid;
   v_unlinked jsonb;
   v_reversed jsonb;
 begin
@@ -39,9 +40,20 @@ begin
   if v_line.outgoing_payment_id is null then
     raise exception 'this movement reconciles no payment' using errcode = 'DKB01';
   end if;
+  -- #5202: the payment named, or the line's only one.
+  if p_outgoing_payment_id is null then
+    if exists (select 1 from public.bank_line_payments b where b.line_id = v_line.id) then
+      raise exception 'this movement carries several payments: name the one to undo' using errcode = 'DKB02';
+    end if;
+    v_target := v_line.outgoing_payment_id;
+  elsif public.bank_line_carries(v_line.id, p_outgoing_payment_id) then
+    v_target := p_outgoing_payment_id;
+  else
+    raise exception 'this movement does not carry that payment' using errcode = 'DKB02';
+  end if;
   select a.* into v_alloc from public.purchase_settlement_allocations a
     join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id
-   where a.workspace_id = v_ws and a.payment_id = v_line.outgoing_payment_id and a.kind = 'payment'
+   where a.workspace_id = v_ws and a.payment_id = v_target and a.kind = 'payment'
      and o.creditor_kind = 'supplier'
      and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id);
   if v_alloc.id is null then
@@ -49,7 +61,7 @@ begin
   end if;
   select * into v_ob from public.purchase_obligations where id = v_alloc.obligation_id;
   -- The bank line first (the payment is reported again), then the payment of the bill is reversed: both called.
-  v_unlinked := public.unreconcile_bank_line_out_v1(p_line_id, p_reason, p_request_id);
+  v_unlinked := public.unreconcile_bank_line_out_v1(p_line_id, p_reason, p_request_id, v_target);
   v_reversed := public.reverse_purchase_allocation_v1(v_ws, v_alloc.id, v_ob.revision, p_reason, p_request_id);
   select * into v_line from public.bank_statement_lines where id = p_line_id;
   return jsonb_build_object('id', p_line_id, 'outgoing_payment_id', v_alloc.payment_id,

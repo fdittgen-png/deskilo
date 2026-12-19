@@ -39,6 +39,9 @@ abstract class DemoPurchaseBook {
   /// The purchase each document request answered.
   final Map<String, String> requests = {};
 
+  /// #5201 -- the bank debit each bill was recorded from, by purchase.
+  final Map<String, String> sourceLines = {};
+
   /// The obligation each settlement request answered.
   final Map<String, PurchaseObligation> settled = {};
 

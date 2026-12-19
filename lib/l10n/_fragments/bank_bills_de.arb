@@ -1,0 +1,13 @@
+{
+  "@@locale": "de",
+  "bankLineLeftToMap": "{left} von {total} noch zuzuordnen",
+  "bankLineBillAwaiting": "Rechnung wartet auf Freigabe",
+  "bankLineBillApproved": "Freigegeben: mit dieser Buchung bezahlen",
+  "bankOutRecordBill": "Lieferantenrechnung erfassen",
+  "bankOutOpenBill": "Rechnung öffnen",
+  "bankOutUndoPayment": "Eine Zahlung rückgängig machen",
+  "bankUndoWhichPayment": "Welche Zahlung wird rückgängig gemacht?",
+  "purchaseBillNoCategory": "Keine Kategorie",
+  "purchaseBankFrom": "Erfasst aus der Bankbuchung vom {day}: {amount}",
+  "purchaseBankPaidBy": "Bezahlt mit der Bankbuchung vom {day}: {amount}"
+}

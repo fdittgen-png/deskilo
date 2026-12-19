@@ -11,10 +11,12 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
+export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
 export 'bank_statement_store.dart';
 
@@ -113,7 +115,7 @@ class OutgoingCandidate {
 
 /// One imported movement.
 @immutable
-class StoredBankLine {
+class StoredBankLine implements StoredBankLineFacts {
   const StoredBankLine({
     required this.id,
     required this.position,
@@ -141,6 +143,9 @@ class StoredBankLine {
     this.declaredPayment,
     this.declaredCandidates = const [],
     this.refundCandidates = const [],
+    this.remainingCents,
+    this.payments = const [],
+    this.lineBill,
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -196,11 +201,19 @@ class StoredBankLine {
       refundCandidates: [
         for (final c in r.list('refund_candidates')) RefundCandidate.fromJson(c),
       ],
+      remainingCents: r.intOrNull('remaining_cents'),
+      payments: [for (final p in r.list('payments')) BankLinePayment.fromJson(p)],
+      lineBill: switch (r.raw('line_bill')) {
+        null => null,
+        final b => BankLineBill.fromJson(b),
+      },
     );
   }
 
+  @override
   final String id;
   final int position;
+  @override
   final DateTime bookingDate;
   final DateTime valueDate;
 
@@ -209,10 +222,13 @@ class StoredBankLine {
   final String currency;
   final BankLineStatus status;
   final String transactionId;
+  @override
   final String counterpartyName;
   final String counterpartyIban;
+  @override
   final String reference;
   final String endToEndId;
+  @override
   final String remittance;
 
   /// The invoice the movement was confirmed against (kept when the
@@ -252,7 +268,27 @@ class StoredBankLine {
   /// paid back (for a person who may reconcile it).
   final List<RefundCandidate> refundCandidates;
 
+  /// #5202 -- what is left of a movement out to map; null from a server
+  /// before 1208, which maps a movement whole.
+  final int? remainingCents;
+
+  /// #5202 -- the payments out a movement out carries, first one first.
+  final List<BankLinePayment> payments;
+
+  /// #5201 -- the supplier's bill recorded from this debit, while it lives.
+  final BankLineBill? lineBill;
+
   bool get isMoneyIn => amountCents > 0;
+
+  /// #5202 -- what is left of a movement out to map: all of it while it is
+  /// open and nothing once reconciled, unless the server says otherwise.
+  @override
+  int get leftCents => isMoneyIn
+      ? 0
+      : remainingCents ?? (status == BankLineStatus.reconciled ? 0 : -amountCents);
+
+  /// #5202 -- money out that carries payments and still has something left.
+  bool get isPartlyMapped => !isMoneyIn && status == BankLineStatus.open && payments.isNotEmpty && leftCents > 0;
 
   /// BK1 (#5204) -- money out that paid back the refund of the credit note
   /// [invoiceNumber]; its undo reopens it.
@@ -275,6 +311,8 @@ class StoredBankLine {
     ({DeclaredPayment? payment})? declared,
     List<DeclaredPayment>? declaredCandidates,
     List<RefundCandidate>? refundCandidates,
+    ({int? remaining, List<BankLinePayment> payments})? parts,
+    ({BankLineBill? bill})? bill,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -302,6 +340,9 @@ class StoredBankLine {
     declaredPayment: declared == null ? declaredPayment : declared.payment,
     declaredCandidates: declaredCandidates ?? this.declaredCandidates,
     refundCandidates: refundCandidates ?? this.refundCandidates,
+    remainingCents: parts == null ? remainingCents : parts.remaining,
+    payments: parts == null ? payments : parts.payments,
+    lineBill: bill == null ? lineBill : bill.bill,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

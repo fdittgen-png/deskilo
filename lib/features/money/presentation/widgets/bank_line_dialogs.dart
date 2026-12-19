@@ -42,21 +42,38 @@ Future<bool?> showBankReviewDialog(BuildContext context) => showAppDialog<bool>(
   },
 );
 
+/// #5201, #5202 -- what the person does next from a movement out instead of
+/// mapping it: record the supplier's bill, open the bill recorded from it,
+/// or undo one of its payments.
+enum BankOutNext { recordBill, openBill, undo }
+
 /// What a movement out becomes: a payment reported as made it reconciles
 /// ([paymentId]), or #5136 L5 an open bill it pays ([bill]), or L8 set aside,
-/// or BK1 (#5204) the refund paid on a credit note ([refund]).
-typedef BankOutChoice = ({String? paymentId, BillCandidate? bill, bool setAside, RefundCandidate? refund});
+/// or BK1 (#5204) the refund paid on a credit note ([refund]), or [next].
+typedef BankOutChoice = ({
+  String? paymentId,
+  BillCandidate? bill,
+  bool setAside,
+  RefundCandidate? refund,
+  BankOutNext? next,
+});
 
 /// What a movement out reconciles or pays; null when nothing is chosen.
-Future<BankOutChoice?> showBankOutDialog(BuildContext context, StoredBankLine line) => showAppDialog<BankOutChoice>(
-  context: context,
-  builder: (_) => _BankOutDialog(line: line),
-);
+/// #5201 -- [canRecordBill]: the person may record a supplier's bill.
+Future<BankOutChoice?> showBankOutDialog(BuildContext context, StoredBankLine line, {bool canRecordBill = false}) =>
+    showAppDialog<BankOutChoice>(
+      context: context,
+      builder: (_) => _BankOutDialog(line: line, canRecordBill: canRecordBill),
+    );
+
+BankOutChoice _next(BankOutNext next) =>
+    (paymentId: null, bill: null, setAside: false, refund: null, next: next);
 
 class _BankOutDialog extends StatefulWidget {
-  const _BankOutDialog({required this.line});
+  const _BankOutDialog({required this.line, this.canRecordBill = false});
 
   final StoredBankLine line;
+  final bool canRecordBill;
 
   @override
   State<_BankOutDialog> createState() => _BankOutDialogState();
@@ -69,8 +86,14 @@ class _BankOutDialogState extends State<_BankOutDialog> {
     counterpartyName: widget.line.counterpartyName,
   );
 
+  /// #5201 -- the approved bill recorded from the line, when it is among the bills it may pay.
+  late final _ownBill = widget.line.billCandidates
+      .where((b) => b.obligationId == widget.line.lineBill?.obligationId)
+      .firstOrNull;
+
   /// `p:<payment id>`, `b:<bill id>` or `r:<credit note id>`: one choice across the lists.
   late String? _id = switch ((widget.line.outgoingCandidates, _suggested)) {
+    _ when _ownBill != null => 'b:${_ownBill.obligationId}',
     _ when widget.line.refundCandidates.isNotEmpty => null,
     ([final only], _) when widget.line.billCandidates.isEmpty => 'p:${only.id}',
     ([], final s?) => 'b:${s.bill.obligationId}',
@@ -87,86 +110,65 @@ class _BankOutDialogState extends State<_BankOutDialog> {
       bill: bill,
       setAside: false,
       refund: refund,
+      next: null,
     );
+  }
+
+  /// #5201, #5202 -- what the person does next instead of mapping the line.
+  List<Widget> _nextActions(BuildContext context, StoredBankLine line) {
+    final l10n = context.l10n;
+    return [
+      // #5201 -- a debit with no bill behind it: the supplier's bill, recorded from the line.
+      if (widget.canRecordBill && line.lineBill == null)
+        TextButton(
+          key: const ValueKey('bank-out-record-bill'),
+          onPressed: () => Navigator.of(context).pop(_next(BankOutNext.recordBill)),
+          child: Text(l10n.bankOutRecordBill),
+        ),
+      if (line.lineBill != null)
+        TextButton(
+          key: const ValueKey('bank-out-open-bill'),
+          onPressed: () => Navigator.of(context).pop(_next(BankOutNext.openBill)),
+          child: Text(l10n.bankOutOpenBill),
+        ),
+      // #5202 -- a debit partly mapped is undone payment by payment; it is not set aside.
+      if (line.payments.isNotEmpty)
+        TextButton(
+          key: const ValueKey('bank-out-undo'),
+          onPressed: () => Navigator.of(context).pop(_next(BankOutNext.undo)),
+          child: Text(l10n.bankOutUndoPayment),
+        )
+      else
+        // #5136 L8 -- a fee, a tax, a transfer between own accounts: set aside, with no payment.
+        TextButton(
+          key: const ValueKey('bank-out-set-aside'),
+          onPressed: () => Navigator.of(context).pop<BankOutChoice>(
+            (paymentId: null, bill: null, setAside: true, refund: null, next: null),
+          ),
+          child: Text(l10n.bankSetAsideAction),
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(widget.line.currency);
-    final day = appFormatOf(context).dates(DateShape.date);
-    final candidates = widget.line.outgoingCandidates;
-    final bills = widget.line.billCandidates;
-    final refunds = widget.line.refundCandidates;
-    final style = Theme.of(context).textTheme.titleSmall;
-    String billLine(BillCandidate b) {
-      final due = b.dueOn;
-      final what = [
-        if (b.reference.isNotEmpty) b.reference,
-        if (due != null) l10n.bankOutBillDue(day.format(due)),
-        if (_suggested?.bill == b) bankBillBasisLabel(l10n, _suggested!.basis),
-      ].join(' · ');
-      return l10n.bankOutBillLeft(what, money.formatMinor(b.remainingCents));
-    }
-
+    final line = widget.line;
+    final none = line.outgoingCandidates.isEmpty && line.billCandidates.isEmpty && line.refundCandidates.isEmpty;
     return AlertDialog(
       title: Text(l10n.bankOutTitle),
       content: SingleChildScrollView(
-        child: candidates.isEmpty && bills.isEmpty && refunds.isEmpty
+        child: none
             ? Text(l10n.bankOutNone, key: const ValueKey('bank-out-none'))
             : RadioGroup<String>(
                 key: const ValueKey('bank-out-group'),
                 groupValue: _id,
                 onChanged: (v) => setState(() => _id = v),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (candidates.isNotEmpty && (bills.isNotEmpty || refunds.isNotEmpty))
-                      Text(l10n.bankOutPaymentsHeading, style: style),
-                    for (final c in candidates)
-                      RadioListTile<String>(
-                        key: ValueKey('bank-out-${c.id}'),
-                        value: 'p:${c.id}',
-                        contentPadding: EdgeInsets.zero,
-                        title: Text('${c.payee} · ${money.formatMinor(c.amountCents)}'),
-                        subtitle: Text(
-                          c.reference.isEmpty ? day.format(c.paidOn) : '${day.format(c.paidOn)} · ${c.reference}',
-                        ),
-                      ),
-                    if (bills.isNotEmpty) Text(l10n.bankOutBillsHeading, style: style),
-                    for (final b in bills)
-                      RadioListTile<String>(
-                        key: ValueKey('bank-out-bill-${b.obligationId}'),
-                        value: 'b:${b.obligationId}',
-                        contentPadding: EdgeInsets.zero,
-                        title: Text('${b.supplier} · ${money.formatMinor(b.amountCents)}'),
-                        subtitle: Text(billLine(b)),
-                      ),
-                    // BK1 (#5204) -- a refund paid on a credit note: none is chosen for the person.
-                    if (refunds.isNotEmpty) Text(l10n.bankOutRefundsHeading, style: style),
-                    for (final r in refunds)
-                      RadioListTile<String>(
-                        key: ValueKey('bank-out-refund-${r.invoiceId}'),
-                        value: 'r:${r.invoiceId}',
-                        contentPadding: EdgeInsets.zero,
-                        title: Text('${r.customer} · ${money.formatMinor(r.amountCents)}'),
-                        subtitle: Text(
-                          l10n.bankOutRefundLine(r.number, r.refundedOn == null ? '' : day.format(r.refundedOn!)),
-                        ),
-                      ),
-                  ],
-                ),
+                child: _BankOutOptions(line: line, suggested: _suggested?.bill, basis: _suggested?.basis),
               ),
       ),
       actions: [
-        // #5136 L8 -- a fee, a tax, a transfer between own accounts: set aside, with no payment.
-        TextButton(
-          key: const ValueKey('bank-out-set-aside'),
-          onPressed: () =>
-              Navigator.of(context).pop<BankOutChoice>((paymentId: null, bill: null, setAside: true, refund: null)),
-          child: Text(l10n.bankSetAsideAction),
-        ),
+        ..._nextActions(context, line),
         TextButton(
           key: const ValueKey('bank-out-cancel'),
           onPressed: () => Navigator.of(context).pop(),
@@ -182,9 +184,82 @@ class _BankOutDialogState extends State<_BankOutDialog> {
   }
 }
 
+/// The payments, bills and refunds a movement out may take, each a radio of
+/// the dialog's group; #5202 first how much of the movement is left.
+class _BankOutOptions extends StatelessWidget {
+  const _BankOutOptions({required this.line, this.suggested, this.basis});
+
+  final StoredBankLine line;
+  final BillCandidate? suggested;
+  final BillMatchBasis? basis;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(line.currency);
+    final day = appFormatOf(context).dates(DateShape.date);
+    final candidates = line.outgoingCandidates;
+    final bills = line.billCandidates;
+    final refunds = line.refundCandidates;
+    final style = Theme.of(context).textTheme.titleSmall;
+    String billLine(BillCandidate b) {
+      final due = b.dueOn;
+      final what = [
+        if (b.reference.isNotEmpty) b.reference,
+        if (due != null) l10n.bankOutBillDue(day.format(due)),
+        if (suggested == b && basis != null) bankBillBasisLabel(l10n, basis!),
+      ].join(' · ');
+      return l10n.bankOutBillLeft(what, money.formatMinor(b.remainingCents));
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // #5202 -- a debit partly mapped: how much of it is left.
+        if (line.isPartlyMapped)
+          Text(
+            l10n.bankLineLeftToMap(money.formatMinor(line.leftCents), money.formatMinor(-line.amountCents)),
+            key: const ValueKey('bank-out-left'),
+          ),
+        if (candidates.isNotEmpty && (bills.isNotEmpty || refunds.isNotEmpty))
+          Text(l10n.bankOutPaymentsHeading, style: style),
+        for (final c in candidates)
+          RadioListTile<String>(
+            key: ValueKey('bank-out-${c.id}'),
+            value: 'p:${c.id}',
+            contentPadding: EdgeInsets.zero,
+            title: Text('${c.payee} · ${money.formatMinor(c.amountCents)}'),
+            subtitle: Text(c.reference.isEmpty ? day.format(c.paidOn) : '${day.format(c.paidOn)} · ${c.reference}'),
+          ),
+        if (bills.isNotEmpty) Text(l10n.bankOutBillsHeading, style: style),
+        for (final b in bills)
+          RadioListTile<String>(
+            key: ValueKey('bank-out-bill-${b.obligationId}'),
+            value: 'b:${b.obligationId}',
+            contentPadding: EdgeInsets.zero,
+            title: Text('${b.supplier} · ${money.formatMinor(b.amountCents)}'),
+            subtitle: Text(billLine(b)),
+          ),
+        // BK1 (#5204) -- a refund paid on a credit note: none is chosen for the person.
+        if (refunds.isNotEmpty) Text(l10n.bankOutRefundsHeading, style: style),
+        for (final r in refunds)
+          RadioListTile<String>(
+            key: ValueKey('bank-out-refund-${r.invoiceId}'),
+            value: 'r:${r.invoiceId}',
+            contentPadding: EdgeInsets.zero,
+            title: Text('${r.customer} · ${money.formatMinor(r.amountCents)}'),
+            subtitle: Text(l10n.bankOutRefundLine(r.number, r.refundedOn == null ? '' : day.format(r.refundedOn!))),
+          ),
+      ],
+    );
+  }
+}
+
 /// Why a decision is undone, and #5136 L5 whether the payment of the bill
-/// the movement paid is reversed too.
-typedef BankUndoChoice = ({String reason, bool reverseBill});
+/// the movement paid is reversed too; #5202 [paymentId] the payment undone
+/// of a movement that carries several (null: its only one).
+typedef BankUndoChoice = ({String reason, bool reverseBill, String? paymentId});
 
 /// Why the reconciliation of a movement out is undone (or, with [ofMatch],
 /// the match of a movement in; with [takeBack], a customer's payment taken
@@ -192,23 +267,40 @@ typedef BankUndoChoice = ({String reason, bool reverseBill});
 /// reopened; BK1 with [link], a movement detached from a declared payment or
 /// a refund's movement reopened); [offerBillReversal] offers to
 /// reverse the bill's payment too. Null when the person keeps it.
-Future<BankUndoChoice?> showBankUndoDialog(
-  BuildContext context, {
-  bool ofMatch = false,
-  bool takeBack = false,
-  bool offerBillReversal = false,
-  bool reopen = false,
-  BankLinkUndo? link,
-}) => showAppDialog<BankUndoChoice>(
-  context: context,
-  builder: (_) => _BankUndoDialog(
-    ofMatch: ofMatch,
-    takeBack: takeBack,
-    offerBillReversal: offerBillReversal,
-    reopen: reopen,
-    link: link,
-  ),
-);
+Future<BankUndoChoice?> showBankUndoDialog(BuildContext context, {BankUndoAsk ask = const BankUndoAsk()}) =>
+    showAppDialog<BankUndoChoice>(
+      context: context,
+      builder: (_) => _BankUndoDialog(
+        ofMatch: ask.ofMatch,
+        takeBack: ask.takeBack,
+        offerBillReversal: ask.offerBillReversal,
+        reopen: ask.reopen,
+        link: ask.link,
+        payments: ask.several?.payments ?? const [],
+        currency: ask.several?.currency ?? '',
+      ),
+    );
+
+/// What an undo asks about: the words of what is undone, whether the bill's
+/// payment may be reversed too, and #5202 the payments of a movement that
+/// carries several, in its currency.
+class BankUndoAsk {
+  const BankUndoAsk({
+    this.ofMatch = false,
+    this.takeBack = false,
+    this.offerBillReversal = false,
+    this.reopen = false,
+    this.link,
+    this.several,
+  });
+
+  final bool ofMatch;
+  final bool takeBack;
+  final bool offerBillReversal;
+  final bool reopen;
+  final BankLinkUndo? link;
+  final ({List<BankLinePayment> payments, String currency})? several;
+}
 
 /// BK1 -- the undo of a link: a movement detached from a declared payment
 /// (#5213), or a refund's movement reopened (#5204).
@@ -221,7 +313,13 @@ class _BankUndoDialog extends StatefulWidget {
     this.offerBillReversal = false,
     this.reopen = false,
     this.link,
+    this.payments = const [],
+    this.currency = '',
   });
+
+  /// #5202 -- the payments of a movement that carries several: one is picked, in [currency].
+  final List<BankLinePayment> payments;
+  final String currency;
 
   /// BK1 -- the words of a link undone.
   final BankLinkUndo? link;
@@ -247,6 +345,16 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
   String? _error;
   bool _reverseBill = false;
 
+  /// #5202 -- the payment undone, when the movement carries several.
+  late String? _payment = widget.payments.length == 1 ? widget.payments.single.id : null;
+
+  bool get _several => widget.payments.length > 1;
+
+  /// Whether the bill's payment may be reversed too: the one picked pays a bill.
+  bool get _offersBill => _several
+      ? widget.payments.any((p) => p.id == _payment && p.billPayment)
+      : widget.offerBillReversal;
+
   @override
   void dispose() {
     _reason.dispose();
@@ -264,7 +372,12 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
       );
       return;
     }
-    Navigator.of(context).pop<BankUndoChoice>((reason: reason, reverseBill: _reverseBill));
+    if (_several && _payment == null) return;
+    Navigator.of(context).pop<BankUndoChoice>((
+      reason: reason,
+      reverseBill: _reverseBill && _offersBill,
+      paymentId: _several ? _payment : null,
+    ));
   }
 
   /// The title, body and button of what is undone.
@@ -309,7 +422,29 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(words.body),
-            if (widget.offerBillReversal)
+            if (_several) ...[
+              const FormGap.small(),
+              Text(l10n.bankUndoWhichPayment),
+              RadioGroup<String>(
+                key: const ValueKey('bank-undo-payments'),
+                groupValue: _payment,
+                onChanged: (v) => setState(() => _payment = v),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final p in widget.payments)
+                      RadioListTile<String>(
+                        key: ValueKey('bank-undo-payment-${p.id}'),
+                        value: p.id,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text([p.payee, if (p.reference.isNotEmpty) p.reference].join(' · ')),
+                        subtitle: Text(appFormatOf(context).moneyIn(widget.currency).formatMinor(p.amountCents)),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+            if (_offersBill)
               SwitchListTile(
                 key: const ValueKey('bank-undo-reverse-bill'),
                 contentPadding: EdgeInsets.zero,

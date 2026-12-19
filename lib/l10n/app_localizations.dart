@@ -4813,6 +4813,18 @@ abstract class AppLocalizations {
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
 
+  /// #5201 Movement status: the bill recorded from this debit is approved and is paid from it.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved: pay with this line'**
+  String get bankLineBillApproved;
+
+  /// #5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill awaiting approval'**
+  String get bankLineBillAwaiting;
+
   /// #5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.
   ///
   /// In en, this message translates to:
@@ -4878,6 +4890,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer'**
   String get bankLineKindTransfer;
+
+  /// #5202 Movement status: a debit partly mapped; both amounts arrive formatted in the line's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {total} still to map'**
+  String bankLineLeftToMap(String left, String total);
 
   /// #2380 Movement status: matched to an invoice.
   ///
@@ -5029,11 +5047,23 @@ abstract class AppLocalizations {
   /// **'No payment of this amount is recorded as made.'**
   String get bankOutNone;
 
+  /// #5201 Money-out dialog action: open the bill recorded from this debit.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the bill'**
+  String get bankOutOpenBill;
+
   /// #5136 4a Money-out dialog heading: the payments reported as made it may reconcile.
   ///
   /// In en, this message translates to:
   /// **'Payments reported as made'**
   String get bankOutPaymentsHeading;
+
+  /// #5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the supplier\'s bill'**
+  String get bankOutRecordBill;
 
   /// BK1 #5204 Second line of a refunded credit note offered for money out: its number (a reference) and the day the refund was recorded.
   ///
@@ -5052,6 +5082,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5202 Money-out dialog action on a debit partly mapped: undo one of its payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo a payment'**
+  String get bankOutUndoPayment;
 
   /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
   ///
@@ -5712,6 +5748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this reconciliation?'**
   String get bankUndoTitle;
+
+  /// #5202 Undo dialog: the debit carries several payments; the person picks one.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payment is undone?'**
+  String get bankUndoWhichPayment;
 
   /// #2380 money-in unmatch: what the undoing does
   ///
@@ -53880,11 +53922,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Approve {count} document} other{Approve {count} documents}}'**
   String purchaseApproveSelected(int count);
 
+  /// #5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded from the bank line of {day}: {amount}'**
+  String purchaseBankFrom(String day, String amount);
+
+  /// #5201 Purchase detail: a bank line that carries a payment of this bill; {day} and {amount} arrive formatted, {amount} being what of the bill it paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the bank line of {day}: {amount}'**
+  String purchaseBankPaidBy(String day, String amount);
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
+
+  /// #5201 Bill dialog: the category choice that files the bill under none.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get purchaseBillNoCategory;
 
   /// #3307 goods receipts
   ///
