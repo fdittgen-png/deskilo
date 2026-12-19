@@ -175,7 +175,7 @@
   "@biAllocationTitle": {
     "description": "#2582 cost allocation"
   },
-  "biAllocationDefinition": "The operating costs of the months, spread over levels and offices by the allocation rule in force on each document's date, by largest remainder to the cent. Direct, shared and unallocated always add up to the operating costs.",
+  "biAllocationDefinition": "The operating costs of the months, each cost line spread once over levels, offices, desks and seats by the allocation rule in force on its document's date, by largest remainder to the cent, so a quarter is the sum of its months. A line that names its resource is counted there; one that names only its site and that no rule spreads is counted on the site. Direct, shared and unallocated always add up to the operating costs.",
   "@biAllocationDefinition": {
     "description": "#2582 cost allocation"
   },
@@ -203,7 +203,7 @@
       }
     }
   },
-  "biAllocationConflicts": "{count, plural, one{1 line is claimed by two rules and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules and stay unallocated until one of them goes.}}",
+  "biAllocationConflicts": "{count, plural, one{1 line is claimed by two rules, or by a rule and the place it names, and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules, or by a rule and the place they name, and stay unallocated until one of them goes.}}",
   "@biAllocationConflicts": {
     "description": "#2582 cost allocation",
     "placeholders": {
@@ -339,5 +339,66 @@
   },
   "@biForecastDefinition": {
     "description": "#2582 forecast ladder"
+  },
+  "allocationLinesButton": "Lines behind the amounts",
+  "@allocationLinesButton": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesTitle": "The cost lines behind each amount",
+  "@allocationLinesTitle": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesEmpty": "No amount in these months.",
+  "@allocationLinesEmpty": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationResourcesHeading": "Resources",
+  "@allocationResourcesHeading": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationSitesHeading": "Sites (never added to the resources)",
+  "@allocationSitesHeading": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationSiteSummary": "{placed} placed on the site, {received} received by its resources",
+  "@allocationSiteSummary": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "placed": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "allocationLineByRule": "{basis}, revision {revision}",
+  "@allocationLineByRule": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "allocationLinePlaced": "The line names this place",
+  "@allocationLinePlaced": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLineOnSite": "The line names the site and no rule spreads it",
+  "@allocationLineOnSite": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesTruncated": "{count, plural, one{1 line; the earliest are shown.} other{{count} lines; the earliest are shown.}}",
+  "@allocationLinesTruncated": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

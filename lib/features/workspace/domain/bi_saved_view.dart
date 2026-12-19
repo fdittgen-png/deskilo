@@ -259,6 +259,21 @@ class BiViewCheck {
 /// Callers open a stored view through [BiSavedView.check].
 /// [withheld] figures the server already left out count as unavailable: a
 /// view left with no card of its own is refused, never widened to "all".
+/// The oldest saved version each card's current version still shows the same
+/// way: the card, its filters and its figure mean what they meant (#5208).
+/// A card not named here reads its own version only.
+const _readsSavedFrom = <String, int>{
+  // v2 spreads each cost line once; a v1 card asked the same question.
+  'finance.cost_allocation': 1,
+};
+
+/// Whether a card saved at [saved] opens as the current version of [card].
+bool _kpiReadsSaved(String card, int saved) {
+  final now = kpiDefinitionOf(card)?.version ?? 1;
+  return saved == now ||
+      (saved < now && saved >= (_readsSavedFrom[card] ?? now));
+}
+
 @visibleForTesting
 BiViewCheck checkView(
   BiViewDefinition? definition,
@@ -272,8 +287,7 @@ BiViewCheck checkView(
       unreadable: true,
     );
   }
-  bool current(String c) =>
-      definition.savedVersion(c) == (kpiDefinitionOf(c)?.version ?? 1);
+  bool current(String c) => _kpiReadsSaved(c, definition.savedVersion(c));
   final kept = [
     for (final c in definition.cards)
       if (visible.contains(c) && current(c)) c,

@@ -1033,6 +1033,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get agreementExtraHalfDay => 'Media jornada extra';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, revisión $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'La línea nombra la sede y ninguna regla la reparte';
+
+  @override
+  String get allocationLinePlaced => 'La línea nombra este lugar';
+
+  @override
+  String get allocationLinesButton => 'Líneas detrás de los importes';
+
+  @override
+  String get allocationLinesEmpty => 'Ningún importe en estos meses.';
+
+  @override
+  String get allocationLinesTitle =>
+      'Las líneas de coste detrás de cada importe';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas; se muestran las primeras.',
+      one: '1 línea; se muestran las primeras.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Recursos';
+
+  @override
   String get allocationRuleBasis => 'Base (por qué estos pesos)';
 
   @override
@@ -1098,6 +1134,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Reglas de reparto';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed en la sede, $received recibidos por sus recursos';
+  }
+
+  @override
+  String get allocationSitesHeading => 'Sedes (nunca sumadas a los recursos)';
 
   @override
   String get amenityDock => 'Estación de acoplamiento';
@@ -3655,15 +3699,15 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count líneas las reclaman dos reglas y quedan sin repartir mientras sigan ambas.',
-      one: '1 línea la reclaman dos reglas y queda sin repartir mientras sigan ambas.',
+          '$count líneas las reclaman dos reglas, o una regla y el lugar que nombran, y quedan sin repartir mientras sigan ambos.',
+      one: '1 línea la reclaman dos reglas, o una regla y el lugar que nombra, y queda sin repartir mientras sigan ambos.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'Los gastos de explotación de los meses, repartidos entre plantas y oficinas según la regla vigente en la fecha de cada documento, por el mayor resto al céntimo. Directo, compartido y sin repartir suman siempre los gastos de explotación.';
+      'Los gastos de explotación de los meses, cada línea de coste repartida una sola vez entre plantas, oficinas, mesas y puestos según la regla vigente en la fecha de su documento, por el mayor resto al céntimo, de modo que un trimestre es la suma de sus meses. Una línea que nombra su recurso cuenta en él; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. Directo, compartido y sin repartir suman siempre los gastos de explotación.';
 
   @override
   String get biAllocationNotBilled =>

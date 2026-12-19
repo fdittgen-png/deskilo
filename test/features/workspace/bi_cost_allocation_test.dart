@@ -397,6 +397,20 @@ class _Rules implements CostAllocationRepository {
   }) async => costAllocationFromJson(_march());
 
   @override
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
+  }) async => const CostAllocationLines(
+    currency: 'EUR',
+    lines: [],
+    lineCount: 0,
+    truncated: false,
+  );
+
+  @override
   Future<List<AllocationRule>> rules(String workspaceId) async => existing;
 
   @override

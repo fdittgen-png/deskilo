@@ -153,6 +153,112 @@ final class CostAllocationFamily extends $Family
   String toString() => r'costAllocationProvider';
 }
 
+/// #5208 — the shares behind one resource's or one site's amount.
+
+@ProviderFor(costAllocationLines)
+final costAllocationLinesProvider = CostAllocationLinesFamily._();
+
+/// #5208 — the shares behind one resource's or one site's amount.
+
+final class CostAllocationLinesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CostAllocationLines>,
+          CostAllocationLines,
+          FutureOr<CostAllocationLines>
+        >
+    with
+        $FutureModifier<CostAllocationLines>,
+        $FutureProvider<CostAllocationLines> {
+  /// #5208 — the shares behind one resource's or one site's amount.
+  CostAllocationLinesProvider._({
+    required CostAllocationLinesFamily super.from,
+    required (String, String, String, String, String) super.argument,
+  }) : super(
+         retry: kpiRetry,
+         name: r'costAllocationLinesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$costAllocationLinesHash();
+
+  @override
+  String toString() {
+    return r'costAllocationLinesProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<CostAllocationLines> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<CostAllocationLines> create(Ref ref) {
+    final argument = this.argument as (String, String, String, String, String);
+    return costAllocationLines(
+      ref,
+      argument.$1,
+      argument.$2,
+      argument.$3,
+      argument.$4,
+      argument.$5,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CostAllocationLinesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$costAllocationLinesHash() =>
+    r'e856bf0a104428a9ba13392ff2b746c9f5618f5e';
+
+/// #5208 — the shares behind one resource's or one site's amount.
+
+final class CostAllocationLinesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<CostAllocationLines>,
+          (String, String, String, String, String)
+        > {
+  CostAllocationLinesFamily._()
+    : super(
+        retry: kpiRetry,
+        name: r'costAllocationLinesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// #5208 — the shares behind one resource's or one site's amount.
+
+  CostAllocationLinesProvider call(
+    String workspaceId,
+    String fromMonth,
+    String toMonth,
+    String resourceKind,
+    String resourceId,
+  ) => CostAllocationLinesProvider._(
+    argument: (workspaceId, fromMonth, toMonth, resourceKind, resourceId),
+    from: this,
+  );
+
+  @override
+  String toString() => r'costAllocationLinesProvider';
+}
+
 /// Every revision of the workspace's rules; the editor invalidates it
 /// after a save.
 

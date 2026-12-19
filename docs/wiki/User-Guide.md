@@ -8166,6 +8166,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 - Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation, payroll or bank charges are in it. **Paid out (recorded)** is recorded payments, not a reconciled bank balance.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
+- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
 - Allocation rules need **Manage tariffs and billing rules**.
 
 **See also:** [Business analytics](#business-analytics) · [The equipment register](#the-equipment-register)

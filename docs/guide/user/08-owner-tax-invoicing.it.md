@@ -1564,6 +1564,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 - Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti, stipendi né spese bancarie. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.
+- Ogni riga di costo è ripartita una sola volta: un trimestre è quindi, al centesimo, la somma dei suoi mesi. Una riga d'acquisto che indica la sua scrivania, il suo ufficio o il suo piano conta lì prima di ogni regola di categoria; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. **Righe dietro gli importi** apre, per ogni risorsa e ogni sede, le righe di costo che formano il suo importo, con la regola e la revisione che hanno ripartito ciascuna.
 - Le regole di ripartizione richiedono **Gestire tariffe e regole di fatturazione**.
 
 **Vedi anche:** [Analisi aziendale](help:user.invoicing.bi) · [Il registro delle attrezzature](help:user.money.purchases.equipment)
