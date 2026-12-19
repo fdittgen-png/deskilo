@@ -38,14 +38,14 @@ void main() {
     test('the import sends the kind by its name, and no key without one', () {
       expect(line(1, -1250, kind: BankLineKind.fee).toJson()['kind'], 'fee');
       expect(line(2, 4000, kind: BankLineKind.returnedDirectDebit).toJson()['kind'], 'returnedDirectDebit');
-      expect(line(3, 4000).toJson().containsKey('kind'), isFalse, reason: 'a server before 1211 is sent what it knew');
+      expect(line(3, 4000).toJson().containsKey('kind'), isFalse, reason: 'a server before 1210 is sent what it knew');
     });
 
     test('the stored line reads its kind; none, null and an unknown name read as none', () {
       expect(StoredBankLine.fromJson(row('fee'))!.kind, BankLineKind.fee);
       expect(StoredBankLine.fromJson(row(null))!.kind, isNull);
       expect(StoredBankLine.fromJson(row('a kind of a later server'))!.kind, isNull);
-      expect(StoredBankLine.fromJson(row('fee')..remove('kind'))!.kind, isNull, reason: 'a server before 1211');
+      expect(StoredBankLine.fromJson(row('fee')..remove('kind'))!.kind, isNull, reason: 'a server before 1210');
       final kept = StoredBankLine.fromJson(row('card'))!.copyWith(status: BankLineStatus.review);
       expect(kept.kind, BankLineKind.card, reason: 'a decision keeps the kind');
     });

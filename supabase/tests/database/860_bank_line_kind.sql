@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5205 PR 0 (1211): a bank line keeps its kind. A movement the app sends as a fee is stored as a fee and read back
+-- #5205 PR 0 (1210): a bank line keeps its kind. A movement the app sends as a fee is stored as a fee and read back
 -- as one by bank_statement_lines_v1; a movement without a kind reads null; a kind of another shape is stored as none
 -- and refuses nothing; import_bank_statement_v1 passes it through. The kind is in neither hash: the same file twice
 -- adds nothing, and the same movements in another file, with or without their kind, are known. A member who imports
