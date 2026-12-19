@@ -96,7 +96,7 @@ select is(pg_temp.units(211), '31 days, used 0, included 4, extended 0', 'an emp
 select is((select to_char(q.period_end - q.period_start, 'DD HH24')
              from public.member_month_units(pg_temp.u(211), '2027-03') q), '31 01',
   'the bounds of March as the copies computed them: midnight UTC read as Paris time on the 1st of each month '
-  || '(today''s answer, kept; the offset is its own issue)');
+  || '(today''s answer, kept: #5246)');
 select ok(not has_function_privilege('authenticated', 'public.member_month_units(uuid,text)', 'execute')
           and not has_function_privilege('anon', 'public.member_month_units(uuid,text)', 'execute'),
   'member_month_units is not executable by a signed-in client or an anonymous caller');
