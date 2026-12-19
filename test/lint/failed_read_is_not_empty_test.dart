@@ -12,6 +12,7 @@
 // `// empty-ok: <reason>` comment on the line).
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart' show catchErrorHandlers;
 import 'literal_ratchet.dart';
 
 /// The shapes that read an async value and invent an empty answer when it has
@@ -48,6 +49,17 @@ final _shapes = [
   ),
 ];
 
+/// #5150 — a read whose `.catchError(` answers an empty collection: "the
+/// places could not be read" becomes "there are no places". Read over the
+/// whole handler, which is often several lines; `empty-ok:` inside it gives
+/// the reason an empty answer is right there.
+final _emptyAnswer = RegExp(r'(=>|\breturn)\s*(const\s*)?(<[^>]*>\s*)?(\[\s*\]|\{\s*\})');
+
+int _emptyCatchErrors(String content) => [
+      for (final (_, handler) in catchErrorHandlers(content))
+        if (_emptyAnswer.hasMatch(handler) && !handler.contains('empty-ok:')) handler,
+    ].length;
+
 /// The ceiling per area, as measured on 11 Nov 2026 (it only falls).
 /// #4017 — every area has one, measured on 15 Nov 2026 with `?? 0` counted.
 const _ceilings = <String, int>{
@@ -80,7 +92,7 @@ const _ceilings = <String, int>{
   'lib/features/stock': 4,
   'lib/features/task_recorder': 4,
   'lib/features/visits': 1,
-  'lib/features/workspace': 49,
+  'lib/features/workspace': 45, // #5153 the search page without a caller left, with its four
 };
 
 int _count(String area) {
@@ -89,6 +101,7 @@ int _count(String area) {
   );
   var n = 0;
   for (final f in files) {
+    n += _emptyCatchErrors(f.readAsStringSync());
     for (final line in codeLines(f)) {
       if (line.contains('empty-ok:')) continue;
       for (final k in _shapes) {
@@ -145,6 +158,13 @@ void main() {
     for (final line in planted) {
       expect(_shapes.any((k) => k.pattern.hasMatch(line)), isTrue, reason: line);
     }
+    // #5150 — the room form's read of its places, on one line and on several.
+    expect(_emptyCatchErrors('ref.read(p.future).catchError((Object _) => const <TillBoardPlace>[]);'), 1);
+    expect(_emptyCatchErrors('ref.read(p.future).catchError(\n  (_) => const [],\n);'), 1);
+    expect(_emptyCatchErrors('f.catchError((Object e, StackTrace st) {\n  log(e);\n  return <String, int>{};\n});'), 1);
+    expect(_emptyCatchErrors('f.catchError((Object e, StackTrace st) {\n  return const []; // empty-ok: a warm-up\n});'), 0,
+        reason: 'the marker inside the handler gives the reason');
+    expect(_emptyCatchErrors('f.catchError((Object e, StackTrace st) => failureOf(e));'), 0);
     expect(
       _shapes.any((k) => k.pattern.hasMatch('final a = v.value ?? 0;')),
       isFalse,

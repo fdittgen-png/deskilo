@@ -170,24 +170,8 @@
   "@conversationLeft": {
     "description": "#687 - messaging centre"
   },
-  "messageSearchHint": "People, groups, messages",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Search people, groups and what was said.",
-  "@messageSearchPrompt": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nothing matched.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "People",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchGroups": "Groups",
-  "@messageSearchGroups": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Search",
@@ -585,9 +569,5 @@
   "groupNameTaken": "A group already has this name.",
   "@groupNameTaken": {
     "description": "#4810 a group name another group (one of mine, Favorites or Other) already has."
-  },
-  "messageSearchColumnFound": "Result",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
   }
 }

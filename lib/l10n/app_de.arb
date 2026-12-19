@@ -16053,28 +16053,8 @@
   },
   "messageRequestsHint": "Diese Personen gehören nicht zu denen, von denen Sie erreichbar sein wollten. Sie erfahren Ihre Entscheidung nicht.",
   "messageRequestsTitle": "Nachrichtenanfragen",
-  "messageSearchColumnFound": "Ergebnis",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Gruppen",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Mitglieder, Gruppen, Nachrichten",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nichts gefunden.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Mitglieder",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Suchen Sie nach Mitgliedern, Gruppen und Gesagtem.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Suchen",

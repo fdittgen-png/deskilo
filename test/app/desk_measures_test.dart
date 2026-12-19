@@ -62,7 +62,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/suppliers', _work, ''),
   ('/money/sales', _work, ''),
   ('/money/cash', _work, ''),
-  ('/money/repartition-wizard', _form, '/money/repartition-wizard'),
+  ('/money/repartition-wizard', _work, '/money/repartition-wizard'),
   ('/settings/wording', _form, '/settings/wording'),
   ('/settings/colours', _form, '/settings/colours'),
   ('/settings/roles-of-this-space', _work, '/settings/roles-of-this-space'), // #4795 a records page

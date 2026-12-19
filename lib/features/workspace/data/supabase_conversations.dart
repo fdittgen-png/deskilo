@@ -5,6 +5,7 @@ import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../domain/conversation.dart';
 import '../domain/member_note.dart';
+import 'conversation_send.dart';
 
 /// The conversation half of the workspace repository (#687, #2597 W1): a
 /// mixin composed into `SupabaseWorkspaceRepository`.
@@ -105,16 +106,16 @@ mixin SupabaseConversations {
         'p_avatar_path': avatarPath,
       });
 
-    Future<void> sendConversationMessage(String conversationId, String body) =>
-      conversationClient.rpc<void>('send_conversation_message', params: {
-        'p_conversation_id': conversationId,
-        'p_body': body,
-      });
+    // #5153 -- with a request id, a send repeated after a lost answer is written once.
+    Future<void> sendConversationMessage(String conversationId, String body, {String? requestId}) =>
+      sendConversationOnce((name, params) => conversationClient.rpc<void>(name, params: params),
+          conversationId: conversationId, body: body, requestId: requestId);
 
     Future<List<MemberNote>> fetchConversationMessages(
     String conversationId, {
     int limit = 200,
     DateTime? before,
+    String? beforeId,
   }) async {
     // #821 — the NEWEST page, not the whole history: a thread of a
     // thousand messages used to be fetched on every rebuild. Older
@@ -124,10 +125,15 @@ mixin SupabaseConversations {
         .select()
         .eq('conversation_id', conversationId);
     if (before != null) {
-      query = query.lt('created_at', before.toUtc().toIso8601String());
+      // #5153 -- by time, then by id, as the page is ordered: a message of the same time as the cursor is on one page.
+      final at = '"${before.toUtc().toIso8601String()}"';
+      query = beforeId == null
+          ? query.lt('created_at', before.toUtc().toIso8601String())
+          : query.or('created_at.lt.$at,and(created_at.eq.$at,id.lt.$beforeId)');
     }
     final rows = await query
         .order('created_at', ascending: false)
+        .order('id', ascending: false)
         .limit(limit);
     return [
       for (final row in rows.reversed)

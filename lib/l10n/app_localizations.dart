@@ -44812,41 +44812,11 @@ abstract class AppLocalizations {
   /// **'Message requests'**
   String get messageRequestsTitle;
 
-  /// Column of what the messaging search found: a person, a group or a message (#4795)
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get messageSearchColumnFound;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Groups'**
-  String get messageSearchGroups;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People, groups, messages'**
-  String get messageSearchHint;
-
   /// #687 - messaging search
   ///
   /// In en, this message translates to:
   /// **'Nothing matched.'**
   String get messageSearchNothing;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'People'**
-  String get messageSearchPeople;
-
-  /// #687 - messaging search
-  ///
-  /// In en, this message translates to:
-  /// **'Search people, groups and what was said.'**
-  String get messageSearchPrompt;
 
   /// #687 - messaging search
   ///
