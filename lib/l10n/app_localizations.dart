@@ -27441,6 +27441,18 @@ abstract class AppLocalizations {
   /// **'The declaration could not be recorded. Try again.'**
   String get financesDeclareFailed;
 
+  /// Me, declaring invoices paid: the field for the day the transfer was made
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the transfer'**
+  String get financesDeclarePaidOn;
+
+  /// Me, declaring invoices paid: refusal of a day still to come
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer cannot be made on a day still to come.'**
+  String get financesDeclarePaidOnFuture;
+
   /// #3556 Confirmation: records the declaration(s)
   ///
   /// In en, this message translates to:
@@ -27764,6 +27776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All periods'**
   String get financesPeriodAll;
+
+  /// Me, My finances: on an invoice still to pay, the reference the person quotes with a bank transfer; the reference
+  ///
+  /// In en, this message translates to:
+  /// **'Reference to quote: {reference}'**
+  String financesReferenceToQuote(String reference);
 
   /// Me › Finances. The number is not a count: it is a multiplier written with the times sign, which has no plural. The number count is a multiplier written with the times sign, which has no plural. [not a count: count]
   ///
@@ -34770,6 +34788,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page'**
   String get invoicePdfPage;
+
+  /// Label before the invoice's own payment reference in the bank block of the printed invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get invoicePdfPaymentReference;
 
   /// PDF subtotal caption: sum of credits
   ///
@@ -46737,6 +46761,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next number once saved'**
   String get numberSequenceNextOnceSaved;
+
+  /// Numbering screen, invoice series: the number previewed leaves no room for a payment reference (at most 21 letters and digits)
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.'**
+  String get numberSequenceNoReference;
 
   /// #925 number sequences: numberSequencePrefix
   ///
@@ -58957,6 +58987,12 @@ abstract class AppLocalizations {
   /// **'The professional insurance mention'**
   String get reportFieldMeaningInsurance;
 
+  /// #966 report guide: meaning of invoice_reference
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice\'s own payment reference, fixed when it was issued'**
+  String get reportFieldMeaningInvoiceReference;
+
   /// #966 report guide: meaning of issued
   ///
   /// In en, this message translates to:
@@ -59008,7 +59044,7 @@ abstract class AppLocalizations {
   /// #966 report guide: meaning of payment_reference
   ///
   /// In en, this message translates to:
-  /// **'The reference to quote when paying'**
+  /// **'The workspace\'s reference hint, the same on every invoice'**
   String get reportFieldMeaningPaymentReference;
 
   /// #966 report guide: meaning of payment_terms

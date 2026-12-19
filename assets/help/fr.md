@@ -3840,6 +3840,8 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 - **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
+- Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
+- Quand vous choisissez **J'ai payé**, la confirmation demande le **Jour du virement** : aujourd'hui, dans le fuseau horaire de l'entreprise, sauf si vous le changez. Un jour à venir est refusé.
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 
@@ -10049,6 +10051,7 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 - Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
+- La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.
 
 **Voir aussi:** [Le registre des factures](help:user.invoicing.register) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone)
 

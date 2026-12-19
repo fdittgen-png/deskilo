@@ -17327,6 +17327,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'La déclaration n’a pas pu être enregistrée. Réessayez.';
 
   @override
+  String get financesDeclarePaidOn => 'Jour du virement';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Un virement ne peut pas avoir été fait un jour à venir.';
+
+  @override
   String get financesDeclareSend => 'Enregistrer comme payé';
 
   @override
@@ -17546,6 +17553,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Toutes les périodes';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Référence à indiquer : $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22288,6 +22300,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Page';
+
+  @override
+  String get invoicePdfPaymentReference => 'Référence de paiement';
 
   @override
   String get invoicePdfPayments => 'Paiements';
@@ -29815,6 +29830,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get numberSequenceNextOnceSaved =>
       'Prochain numéro une fois enregistrée';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numérotées ainsi, les factures ne portent aucune référence de paiement : une référence compte au plus 21 lettres et chiffres. Raccourcissez le préfixe ou le suffixe.';
 
   @override
   String get numberSequencePrefix => 'Préfixe';
@@ -37571,6 +37590,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La mention d\'assurance professionnelle';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'La référence de paiement propre à la facture, fixée à son émission';
+
+  @override
   String get reportFieldMeaningIssued => 'La date d\'émission';
 
   @override
@@ -37598,7 +37621,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPaymentReference =>
-      'La référence à indiquer au paiement';
+      'L\'indication de référence de l\'espace, la même sur chaque facture';
 
   @override
   String get reportFieldMeaningPaymentTerms =>

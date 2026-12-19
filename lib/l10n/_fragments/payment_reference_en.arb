@@ -1,0 +1,31 @@
+{
+  "invoicePdfPaymentReference": "Payment reference",
+  "@invoicePdfPaymentReference": {
+    "description": "Label before the invoice's own payment reference in the bank block of the printed invoice"
+  },
+  "reportFieldMeaningInvoiceReference": "The invoice's own payment reference, fixed when it was issued",
+  "@reportFieldMeaningInvoiceReference": {
+    "description": "#966 report guide: meaning of invoice_reference"
+  },
+  "financesReferenceToQuote": "Reference to quote: {reference}",
+  "@financesReferenceToQuote": {
+    "description": "Me, My finances: on an invoice still to pay, the reference the person quotes with a bank transfer; the reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "financesDeclarePaidOn": "Day of the transfer",
+  "@financesDeclarePaidOn": {
+    "description": "Me, declaring invoices paid: the field for the day the transfer was made"
+  },
+  "financesDeclarePaidOnFuture": "A transfer cannot be made on a day still to come.",
+  "@financesDeclarePaidOnFuture": {
+    "description": "Me, declaring invoices paid: refusal of a day still to come"
+  },
+  "numberSequenceNoReference": "Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.",
+  "@numberSequenceNoReference": {
+    "description": "Numbering screen, invoice series: the number previewed leaves no room for a payment reference (at most 21 letters and digits)"
+  }
+}

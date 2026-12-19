@@ -4,7 +4,8 @@
 // same records the workspaces hold: the overview, the invoices, the payments
 // and the usage agree; every human has documents in at least two currencies;
 // currencies stay apart; the wall tablet owns nothing; a reset rebuilds the
-// same data and one space's change never reaches another's.
+// same data and one space's change never reaches another's. #5212 -- an
+// invoice still to pay carries the reference to quote, a settled one none.
 //
 // The expectations are literals taken from the seed's facts (how many months
 // each business has billed) or sums taken straight from the spaces' records,
@@ -15,6 +16,7 @@ import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_access_seed.dart';
 import 'package:deskilo/features/money/domain/account_activity.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -275,5 +277,21 @@ void main() {
     // Her documents in francs and euros are two figures, never one.
     final owed = demoFinanceOverview(f).owedByCurrency;
     expect(owed.keys, containsAll(['EUR', 'CHF']));
+  });
+
+  test('#5212 an invoice still to pay carries its reference to quote, a settled one none', () {
+    final overview = demoFinanceOverview(fixture);
+    // A billed customer's open and paid invoices, as the Demo answers them.
+    final billed = demoBilledInvoices(now: fixture.seededAt, held: const {'demo-customer-weiss'},
+        workspaceName: 'Kessler', timezone: null);
+    final all = [...overview.invoices, ...overview.billed, ...billed];
+    final toPay = all.where((i) => i.toPay && !i.isCreditNote).toList();
+    expect(toPay, isNotEmpty);
+    for (final i in toPay) {
+      expect(i.referenceToQuote, scorReferenceOf(i.number), reason: i.number);
+    }
+    for (final i in all.where((i) => !i.state.owed)) {
+      expect(i.referenceToQuote, isNull, reason: i.number);
+    }
   });
 }
