@@ -17,3 +17,11 @@ bool usb_link_start(const char *server_url, const char *device_id, const char *s
 // the answer's body into [out] (at most [cap] - 1 bytes, NUL-terminated). The answer's status, or -1 when there is none
 // (no computer relaying, a refused server, a cut cable, a time-out): a request is never sent twice.
 int usb_link_http(const char *method, const char *path, const char *anon, const char *body, char *out, size_t cap);
+
+// Where the board stands with its installation, said in its hello from now on ("enroll", "pending", "asking",
+// "selling": ulh_link_name). May be called before the link starts.
+void usb_link_state(const char *link);
+
+// The first screen of the board's use ([role]) is drawn, with the settings of revision [rev]: its hello says it is
+// ready from now on (usb_link_hello.h). May be called before the link starts.
+void usb_link_ready(const char *role, int rev);

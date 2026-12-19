@@ -19,6 +19,7 @@ typedef struct {
     char workspace_name[48];
     char till[40];       // the till: a uuid, from the server's answer
     char lang[6];        // the screen's language: en, de, fr, es or it (English when unset)
+    int rev;             // the revision the app wrote with these settings (0 when none): said once the board is ready
 } cfg_t;
 
 extern cfg_t g_cfg;

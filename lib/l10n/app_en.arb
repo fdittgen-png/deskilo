@@ -8571,6 +8571,231 @@
   "@boardInstallVerifyFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardSetupBackupFailed": "The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.",
+  "@boardSetupBackupFailed": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupBackupNote": "Before writing, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.",
+  "@boardSetupBackupNote": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupChip": "Chip: {chip}, revision {revision}, address {mac}",
+  "@boardSetupChip": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      },
+      "mac": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupChipUnknown": "The board's chip is not one this app knows.",
+  "@boardSetupChipUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigure": "Configure",
+  "@boardSetupConfigure": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureChoose": "Choose its use",
+  "@boardSetupConfigureChoose": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureIntro": "Changes the board's use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.",
+  "@boardSetupConfigureIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureNoBoard": "No board has said who it is on this port yet: Connect it first.",
+  "@boardSetupConfigureNoBoard": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupConfigureUnknown": "This board is not connected to your business yet: connect it with its QR code first.",
+  "@boardSetupConfigureUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupKeptOverlap": "This package would write over the board's settings, identity or unsettled sales. Nothing was written.",
+  "@boardSetupKeptOverlap": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupModelBody": "Several board models are built on the {chip} chip. Choose the one printed on this board: nothing is written before you do.",
+  "@boardSetupModelBody": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupModelNotConfirmed": "No board model was chosen. Nothing was written.",
+  "@boardSetupModelNotConfirmed": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupModelTitle": "Which board is this?",
+  "@boardSetupModelTitle": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupNoHello": "The board did not say who it is within {seconds, plural, one{1 second} other{{seconds} seconds}} of its restart. Check that it shows a screen and that its cable carries data, then Resume.",
+  "@boardSetupNoHello": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNoReady": "The board did not draw its first screen within {seconds, plural, one{1 second} other{{seconds} seconds}}. Look at its screen, then Resume.",
+  "@boardSetupNoReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNoState": "The board did not say where it stands with your installation within {seconds, plural, one{1 second} other{{seconds} seconds}}. Check its cable, then Resume.",
+  "@boardSetupNoState": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupNotNewer": "This package is not newer than the version the board runs ({version}). Nothing was written.",
+  "@boardSetupNotNewer": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupNotSame": "A repair writes the version the board runs ({version}) again; this package is another. Nothing was written.",
+  "@boardSetupNotSame": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupOtherBoard": "Another board ({id}) answered instead of the one written. Unplug the other boards, then Resume.",
+  "@boardSetupOtherBoard": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupOtherRevision": "The board started on older settings than the ones written. Install it again.",
+  "@boardSetupOtherRevision": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupOtherRole": "The board is ready, but on another use ({use}) than the one chosen.",
+  "@boardSetupOtherRole": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "use": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupRepair": "Repair",
+  "@boardSetupRepair": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupRepairIntro": "Writes the same firmware again on the board plugged into {port}, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.",
+  "@boardSetupRepairIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupResume": "Resume",
+  "@boardSetupResume": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStartAgain": "Start again",
+  "@boardSetupStartAgain": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepBackingUp": "Reading the board's memory into the backup: {percent}",
+  "@boardSetupStepBackingUp": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupStepDoneReady": "Done: the board is ready and shows its first screen.",
+  "@boardSetupStepDoneReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepDoneWifi": "Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.",
+  "@boardSetupStepDoneWifi": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepVerifying": "Reading back what was written and comparing it…",
+  "@boardSetupStepVerifying": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepWaitingHello": "Waiting for the board to say who it is after its restart (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingHello": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupStepWaitingReady": "Waiting for the board to draw its first screen (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingReady": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupStepWaitingState": "Waiting for the board to say where it stands with your installation (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…",
+  "@boardSetupStepWaitingState": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "boardSetupUnfinished": "A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.",
+  "@boardSetupUnfinished": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupUpdate": "Update",
+  "@boardSetupUpdate": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupUpdateIntro": "Writes a newer firmware of the same model on the board plugged into {port}. It keeps its settings, its identity and any sale it has not settled.",
+  "@boardSetupUpdateIntro": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupVersionUnknown": "The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.",
+  "@boardSetupVersionUnknown": {
+    "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
   "bookAccountAdd": "Add an account",
   "@bookAccountAdd": {
     "description": "#4645 chart of accounts page"
@@ -14652,6 +14877,42 @@
   "devicesColStatus": "Status",
   "@devicesColStatus": {
     "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
+  },
+  "devicesReadyBackupDays": "Days a backup left behind is kept",
+  "@devicesReadyBackupDays": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyHello": "Its hello after the restart",
+  "@devicesReadyHello": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyHint": "How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.",
+  "@devicesReadyHint": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyInvalid": "A whole number from {min} to {max}.",
+  "@devicesReadyInvalid": {
+    "description": "#5127 Settings › Devices › Waits: the bounds of a wait or of the days a backup is kept. The numbers are not counts: they are the ends of a range, read as values; the sentence has no noun to agree with. [not a count: min, max]",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesReadyReady": "Its first screen drawn",
+  "@devicesReadyReady": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyState": "Where it stands with the installation",
+  "@devicesReadyState": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
+  },
+  "devicesReadyTitle": "Finishing an install",
+  "@devicesReadyTitle": {
+    "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
   },
   "devicesSearchFirst": "First try after (seconds)",
   "@devicesSearchFirst": {

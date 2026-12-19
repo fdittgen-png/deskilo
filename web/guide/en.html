@@ -3584,7 +3584,7 @@
 <li>Tap <strong>Choose the package files</strong> and pick install.json and the images it names, as the firmware build packages them for your board.</li>
 <li>Check the <strong>Board model</strong>, as printed on the board. Choose its <strong>Use</strong> and the <strong>Language of its screen</strong>.</li>
 <li>Type up to three Wi-Fi networks and their passwords, in the order the board tries them.</li>
-<li>Tap <strong>Install</strong>. The app shows each step: the board in its download mode, the package checked, the writing, the restart.</li>
+<li>Tap <strong>Install</strong>. The app shows each step: the board in its download mode, the chip read, the package checked, the backup, the writing and reading back, the restart and, on a USB link, the board coming up.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -3593,6 +3593,12 @@
 <li>Each image is read back by the board after it is written. When one does not read back, the board is not restarted on it: try again.</li>
 <li>What the board held is replaced, its Wi-Fi networks included. Then connect it with its QR code, as above.</li>
 <li>On Windows, the board's USB chip needs its driver installed first (most boards carry a CH340 or a CP2102). A board plugged in without it, a port another app holds and a port the computer refuses are each said in words.</li>
+<li>Before anything is written, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is encrypted, only this device can read it, and it is deleted once the install is done, when the board is forgotten, or after the days set under <strong>Waits</strong> › <strong>Finishing an install</strong>.</li>
+<li>The app reads the board's chip, its revision and its address, and shows them. Several board models share one chip: then the app asks <strong>Which board is this?</strong> before anything is written.</li>
+<li>An install that stopped (the cable pulled, the computer asleep) offers <strong>Resume</strong> on the same port: it goes on from its last step read back. <strong>Start again</strong> gives it up and deletes its backup.</li>
+<li>A board on its USB link (the CrowPanel P4) is done once it says hello after the restart, says where it stands and shows its first screen on its use. Each of these has its own wait under <strong>Waits</strong> › <strong>Finishing an install</strong>, and the step it waits for is named. A board on Wi-Fi is done at its restart.</li>
+<li><strong>Update</strong> writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. <strong>Repair</strong> writes the same version again, and keeps them too. Neither asks for the networks.</li>
+<li><strong>Configure</strong>, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.</li>
 </ul>
 </div></article><article class="section no-media" id="user.workspace.settings.organisation" data-roles="owner"><header><h3>Organisation <a class="permalink" href="#user.workspace.settings.organisation" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>Your business has sites abroad, in another country or another currency. Each of them is a house: a business of its own with its country's rules, its currency and its own books. Together they form one organisation with one head.</p>
 <h4 class="lbl lbl-steps">Steps</h4>

@@ -10,10 +10,15 @@
 // tell, and why it could not be opened (another program holds it, the computer refuses it, it is gone); a known board
 // plugged in without its driver is named. A board this device hosts that went away is shown while it is looked for
 // again, and once the search ended; Forget stops it.
+// #5127 -- each port offers Install, Update and Repair; a port whose board said who it is offers Configure (for the
+// business's owner) instead of Install. Forget also gives up a write of that board that never finished, with its backup.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/board_usb_ids.dart';
+import '../../../../core/devices/esp_rom/board_install_journal.dart';
 import '../../../../core/devices/usb_link_host.dart';
 import '../../../../core/devices/usb_port_info.dart';
 import '../../../../core/devices/usb_serial_refusal.dart';
@@ -24,28 +29,44 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/board_install_providers.dart';
 import '../../providers/usb_link_providers.dart';
+import 'board_configure_task.dart';
 import 'board_install_task.dart';
 import 'pairing_waits_sheet.dart';
 
 class UsbBoardsPanel extends ConsumerWidget {
-  const UsbBoardsPanel({super.key});
+  const UsbBoardsPanel({super.key, this.workspaceId});
+
+  /// #5127 -- the business a board is configured for; null when the person is not its owner.
+  final String? workspaceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final host = ref.watch(usbLinkHostProvider);
     if (!host.available) return const SizedBox.shrink();
-    final installable = ref.watch(boardInstallerProvider) != null;
+    final installer = ref.watch(boardInstallerProvider);
     return ListenableBuilder(
       listenable: host,
-      builder: (context, _) => _Panel(host: host, installable: installable),
+      builder: (context, _) => _Panel(
+        host: host,
+        installable: installer != null,
+        workspaceId: workspaceId,
+        forget: (id) {
+          host.forget(id);
+          if (installer != null) unawaited(installer.forgetBoard(id));
+        },
+      ),
     );
   }
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.host, required this.installable});
+  const _Panel({required this.host, required this.installable, required this.workspaceId, required this.forget});
 
   final UsbLinkHost host;
+  final String? workspaceId;
+
+  /// #5127 -- stops looking for a board, and gives up a write of it that never finished.
+  final void Function(String id) forget;
 
   /// #4466 -- whether a board may be installed on a free port from here.
   final bool installable;
@@ -97,7 +118,7 @@ class _Panel extends StatelessWidget {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               key: ValueKey('devices-usb-forget-$id'),
-              onPressed: () => host.forget(id),
+              onPressed: () => forget(id),
               child: Text(l10n.devicesUsbForget),
             ),
           ),
@@ -139,30 +160,49 @@ class _Panel extends StatelessWidget {
             Text(_problem(l10n, problem), key: ValueKey('devices-usb-problem-$path')),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: board == null
-                ? Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.xs,
-                    children: [
-                      if (installable)
-                        TextButton(
-                          key: ValueKey('devices-usb-install-$path'),
-                          onPressed: () => _install(context, path),
-                          child: Text(l10n.boardInstallOpen),
-                        ),
-                      FilledButton.tonal(
-                        key: ValueKey('devices-usb-connect-$path'),
-                        onPressed: () => _start(context, path),
-                        child: Text(l10n.devicesUsbConnect),
-                      ),
-                    ],
+            child: Wrap(
+              alignment: WrapAlignment.end,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                if (installable) ...[
+                  if (hello == null)
+                    TextButton(
+                      key: ValueKey('devices-usb-install-$path'),
+                      onPressed: () => _write(context, path, BoardAction.install),
+                      child: Text(l10n.boardInstallOpen),
+                    )
+                  else if (workspaceId case final workspace?)
+                    TextButton(
+                      key: ValueKey('devices-usb-configure-$path'),
+                      onPressed: () => _configure(context, path, workspace),
+                      child: Text(l10n.boardSetupConfigure),
+                    ),
+                  TextButton(
+                    key: ValueKey('devices-usb-update-$path'),
+                    onPressed: () => _write(context, path, BoardAction.update),
+                    child: Text(l10n.boardSetupUpdate),
+                  ),
+                  TextButton(
+                    key: ValueKey('devices-usb-repair-$path'),
+                    onPressed: () => _write(context, path, BoardAction.repair),
+                    child: Text(l10n.boardSetupRepair),
+                  ),
+                ],
+                if (board == null)
+                  FilledButton.tonal(
+                    key: ValueKey('devices-usb-connect-$path'),
+                    onPressed: () => _start(context, path),
+                    child: Text(l10n.devicesUsbConnect),
                   )
-                : TextButton(
+                else
+                  TextButton(
                     key: ValueKey('devices-usb-stop-$path'),
                     onPressed: () => host.stop(path),
                     child: Text(l10n.devicesUsbStop),
                   ),
+              ],
+            ),
           ),
         ],
       ),
@@ -184,12 +224,20 @@ class _Panel extends StatelessWidget {
     UsbSerialProblem.timedOut || UsbSerialProblem.failed => l10n.devicesUsbFailed,
   };
 
-  /// #4466 -- installing is a task: a side panel at the desk, a sheet on a phone.
-  Future<void> _install(BuildContext context, String path) => showTask<void>(
+  /// #4466 -- installing is a task: a side panel at the desk, a sheet on a phone. #5127: updating and repairing too.
+  Future<void> _write(BuildContext context, String path, BoardAction action) => showTask<void>(
     context,
     size: TaskSize.standard,
-    sessionKey: ('board-install', path),
-    builder: (_) => BoardInstallTask(path: path),
+    sessionKey: ('board-${action.name}', path),
+    builder: (_) => BoardInstallTask(path: path, action: action),
+  );
+
+  /// #5127 -- configuring the board on [path] for the business [workspaceId].
+  Future<void> _configure(BuildContext context, String path, String workspaceId) => showTask<void>(
+    context,
+    size: TaskSize.standard,
+    sessionKey: ('board-configure', path),
+    builder: (_) => BoardConfigureTask(path: path, workspaceId: workspaceId),
   );
 
   /// A refused port says so on its row; a port that cannot be opened says so once.

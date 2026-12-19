@@ -6574,6 +6574,194 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce qui a été écrit ne s\'est pas relu à l\'identique : le terminal n\'a pas été redémarré dessus. Réessayez.';
 
   @override
+  String get boardSetupBackupFailed =>
+      'La sauvegarde du terminal n\'a pas pu être conservée sur cet appareil : rien n\'a été écrit. Libérez de l\'espace et réessayez.';
+
+  @override
+  String get boardSetupBackupNote =>
+      'Avant d\'écrire, l\'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient l\'identifiant de connexion du terminal et ses réglages Wi-Fi : elle est conservée chiffrée et supprimée dès que le terminal est prêt.';
+
+  @override
+  String boardSetupChip(String chip, String revision, String mac) {
+    return 'Puce : $chip, révision $revision, adresse $mac';
+  }
+
+  @override
+  String get boardSetupChipUnknown =>
+      'Cette application ne connaît pas la puce du terminal.';
+
+  @override
+  String get boardSetupConfigure => 'Configurer';
+
+  @override
+  String get boardSetupConfigureChoose => 'Choisir son usage';
+
+  @override
+  String get boardSetupConfigureIntro =>
+      'Change l\'usage du terminal, sa place et ce qu\'il affiche, sans l\'écrire. Le terminal les reçoit de votre installation et affiche son nouveau premier écran.';
+
+  @override
+  String get boardSetupConfigureNoBoard =>
+      'Aucun terminal n\'a encore dit qui il est sur ce port : reliez-le d\'abord.';
+
+  @override
+  String get boardSetupConfigureUnknown =>
+      'Ce terminal n\'est pas encore relié à votre entreprise : reliez-le d\'abord avec son code QR.';
+
+  @override
+  String get boardSetupKeptOverlap =>
+      'Ce paquet écraserait les réglages, l\'identité ou les ventes non réglées du terminal. Rien n\'a été écrit.';
+
+  @override
+  String boardSetupModelBody(String chip) {
+    return 'Plusieurs modèles de terminal sont construits sur la puce $chip. Choisissez celui imprimé sur ce terminal : rien n\'est écrit avant.';
+  }
+
+  @override
+  String get boardSetupModelNotConfirmed =>
+      'Aucun modèle de terminal n\'a été choisi. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupModelTitle => 'Quel terminal est-ce ?';
+
+  @override
+  String boardSetupNoHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Le terminal n\'a pas dit qui il est dans les $_temp0 suivant son redémarrage. Vérifiez qu\'il affiche un écran et que son câble transmet des données, puis choisissez Reprendre.';
+  }
+
+  @override
+  String boardSetupNoReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Le terminal n\'a pas affiché son premier écran en $_temp0. Regardez son écran, puis choisissez Reprendre.';
+  }
+
+  @override
+  String boardSetupNoState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Le terminal n\'a pas dit où il en est avec votre installation en $_temp0. Vérifiez son câble, puis choisissez Reprendre.';
+  }
+
+  @override
+  String boardSetupNotNewer(String version) {
+    return 'Ce paquet n\'est pas plus récent que la version du terminal ($version). Rien n\'a été écrit.';
+  }
+
+  @override
+  String boardSetupNotSame(String version) {
+    return 'Une réparation réécrit la version du terminal ($version) ; ce paquet en est une autre. Rien n\'a été écrit.';
+  }
+
+  @override
+  String boardSetupOtherBoard(String id) {
+    return 'Un autre terminal ($id) a répondu à la place de celui écrit. Débranchez les autres terminaux, puis choisissez Reprendre.';
+  }
+
+  @override
+  String get boardSetupOtherRevision =>
+      'Le terminal a démarré avec des réglages plus anciens que ceux écrits. Installez-le à nouveau.';
+
+  @override
+  String boardSetupOtherRole(String use) {
+    return 'Le terminal est prêt, mais pour un autre usage ($use) que celui choisi.';
+  }
+
+  @override
+  String get boardSetupRepair => 'Réparer';
+
+  @override
+  String boardSetupRepairIntro(String port) {
+    return 'Réécrit le même micrologiciel sur le terminal branché sur $port, après un démarrage ou une vérification échoués. Il garde ses réglages, son identité et toute vente non réglée.';
+  }
+
+  @override
+  String get boardSetupResume => 'Reprendre';
+
+  @override
+  String get boardSetupStartAgain => 'Recommencer';
+
+  @override
+  String boardSetupStepBackingUp(String percent) {
+    return 'Lecture de la mémoire du terminal dans la sauvegarde : $percent';
+  }
+
+  @override
+  String get boardSetupStepDoneReady =>
+      'Terminé : le terminal est prêt et affiche son premier écran.';
+
+  @override
+  String get boardSetupStepDoneWifi =>
+      'Terminé : le terminal a redémarré sur ce qui a été écrit. Il se connecte en Wi-Fi ; Appareils l\'affiche dès qu\'il l\'est.';
+
+  @override
+  String get boardSetupStepVerifying =>
+      'Relecture et comparaison de ce qui a été écrit…';
+
+  @override
+  String boardSetupStepWaitingHello(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Attente que le terminal dise qui il est après son redémarrage (jusqu\'à $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingReady(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Attente que le terminal affiche son premier écran (jusqu\'à $_temp0)…';
+  }
+
+  @override
+  String boardSetupStepWaitingState(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes',
+      one: '$seconds seconde',
+    );
+    return 'Attente que le terminal dise où il en est avec votre installation (jusqu\'à $_temp0)…';
+  }
+
+  @override
+  String get boardSetupUnfinished =>
+      'Une écriture sur ce port s\'est arrêtée avant que le terminal soit prêt. Reprendre continue après sa dernière étape vérifiée ; Recommencer repart du début et supprime sa sauvegarde.';
+
+  @override
+  String get boardSetupUpdate => 'Mettre à jour';
+
+  @override
+  String boardSetupUpdateIntro(String port) {
+    return 'Écrit un micrologiciel plus récent du même modèle sur le terminal branché sur $port. Il garde ses réglages, son identité et toute vente non réglée.';
+  }
+
+  @override
+  String get boardSetupVersionUnknown =>
+      'La version de ce terminal n\'est pas connue : une mise à jour ne peut pas savoir si le paquet est plus récent. Reliez d\'abord le terminal, ou installez-le.';
+
+  @override
   String get bookAccountAdd => 'Ajouter un compte';
 
   @override
@@ -11203,6 +11391,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'État';
+
+  @override
+  String get devicesReadyBackupDays =>
+      'Jours de conservation d\'une sauvegarde laissée';
+
+  @override
+  String get devicesReadyHello => 'Son bonjour après le redémarrage';
+
+  @override
+  String get devicesReadyHint =>
+      'Combien de temps cet appareil attend, en secondes, chaque signe d\'un terminal qu\'il a écrit, et combien de jours une sauvegarde laissée par une installation jamais terminée est conservée.';
+
+  @override
+  String devicesReadyInvalid(int min, int max) {
+    return 'Un nombre entier de $min à $max.';
+  }
+
+  @override
+  String get devicesReadyReady => 'Son premier écran affiché';
+
+  @override
+  String get devicesReadyState => 'Où il en est avec l\'installation';
+
+  @override
+  String get devicesReadyTitle => 'Fin d\'une installation';
 
   @override
   String get devicesSearchFirst => 'Premier essai après (secondes)';

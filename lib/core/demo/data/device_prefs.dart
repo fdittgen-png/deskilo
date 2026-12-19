@@ -25,6 +25,7 @@
 // (new fixture) and are dropped on Leave (the fixture is dropped).
 import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
+import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/pairing_waits.dart';
 import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
@@ -195,6 +196,9 @@ class DemoDevicePrefs {
 
   /// #5125 — the limits of the search for a board this device hosts.
   final InMemoryRecoveryWaitsStore recoveryWaits = InMemoryRecoveryWaitsStore();
+
+  /// #5127 — the waits for a board just written, and how long a backup left behind is kept.
+  final InMemoryReadyWaitsStore readyWaits = InMemoryReadyWaitsStore();
 
   /// #1914 — push opt-out, kept in the demonstration's own memory.
   final InMemoryPushOptOutStore pushOptOut = InMemoryPushOptOutStore();

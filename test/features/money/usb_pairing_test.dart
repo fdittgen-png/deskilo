@@ -13,6 +13,7 @@ import 'dart:io';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/core/devices/board_proof.dart';
+import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/data/usb_link_hello.dart';
 import 'package:deskilo/core/devices/device_board.dart';
@@ -138,7 +139,7 @@ Future<({_Boards port, void Function(String) scan})> _pump(WidgetTester tester, 
       usbLinkHostProvider.overrideWithValue(host),
       clockProvider.overrideWithValue(FixedClock(kTestNow)),
       pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
-      recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()),
+      recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
       tillBoardPortProvider.overrideWithValue(port),
       tillDrawerProvider('ws-1').overrideWith((ref) async => const [DrawerTill(id: 't1', name: 'Front counter', active: true)]),
       frontCameraStoreProvider.overrideWithValue(InMemoryFrontCameraStore()),
@@ -269,7 +270,7 @@ void main() {
           overrides: [
             usbLinkHostProvider.overrideWithValue(_Host(board: false)),
             pairingWaitsStoreProvider.overrideWithValue(store),
-            recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()),
+            recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
             clockProvider.overrideWithValue(FixedClock(kTestNow)),
             tillBoardPortProvider.overrideWithValue(_Boards()),
           ],
@@ -294,7 +295,7 @@ void main() {
     await pumpApp(
       tester,
       Builder(builder: (context) => TextButton(onPressed: () => showPairingWaits(context, const PairingWaits(), RecoveryWaits()), child: const Text('open'))),
-      overrides: [pairingWaitsStoreProvider.overrideWithValue(_Unwritable()), recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore())],
+      overrides: [pairingWaitsStoreProvider.overrideWithValue(_Unwritable()), recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore())],
     );
     await tester.tap(find.text('open'));
     await _frames(tester);
@@ -309,7 +310,7 @@ void main() {
     await pumpApp(
       tester,
       const PairingWaitsButton(),
-      overrides: [pairingWaitsStoreProvider.overrideWithValue(_Unwritable(readable: false)), recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore())],
+      overrides: [pairingWaitsStoreProvider.overrideWithValue(_Unwritable(readable: false)), recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()), readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore())],
     );
     await _frames(tester);
     expect(find.byKey(const ValueKey('devices-waits-open')), findsNothing);

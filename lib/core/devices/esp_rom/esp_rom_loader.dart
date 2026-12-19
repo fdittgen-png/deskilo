@@ -5,6 +5,9 @@
 // the browser's Web Serial, a phone's USB-OTG). It puts the chip in its download mode with the two control lines, writes
 // each image in blocks of 1 KiB, has the chip compute the MD5 of what it wrote and compares it with the image's own, and
 // only then restarts the board: a write that does not read back the same is said, never taken for a flashed board.
+// #5127 -- it also reads the board's flash back whole (the backup taken before a write), reads any register (the chip's
+// revision and its MAC address, esp_chip_info.dart), and writes and checks one image at a time, so an install can
+// resume after its last image read back.
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -42,7 +45,13 @@ typedef EspImage = ({int offset, Uint8List bytes});
 abstract final class EspOp {
   static const flashBegin = 0x02, flashData = 0x03, flashEnd = 0x04, sync = 0x08, readReg = 0x0a;
   static const spiSetParams = 0x0b, spiAttach = 0x0d, changeBaudRate = 0x0f, spiFlashMd5 = 0x13, securityInfo = 0x14;
+
+  /// #5127 -- the ROM's own flash read: at most [_espReadBlock] bytes an answer.
+  static const readFlashSlow = 0x0e;
 }
+
+/// #5127 -- the most the ROM's flash read answers at once.
+const int _espReadBlock = 64;
 
 /// The board did not answer: not in download mode, not plugged, or another program holds the port.
 class EspNoAnswer implements TypedRefusal {
@@ -120,6 +129,9 @@ class EspRomLoader {
 
   /// The value a command answers with (READ_REG's register).
   Future<int> _value(int op, List<int> data) async => (await _exchange(op, data)).value;
+
+  /// #5127 -- the 32-bit register at [address].
+  Future<int> readReg(int address) => _value(EspOp.readReg, _words([address]));
 
   Future<({int value, Uint8List body})> _exchange(int op, List<int> data,
       {int checksum = 0, Duration timeout = _answerTime}) async {
@@ -216,16 +228,16 @@ class EspRomLoader {
     final total = images.fold(0, (a, i) => a + i.bytes.length);
     var written = 0;
     for (final image in images) {
-      await _write(image, (n) => progress?.call(written + n, total));
+      await writeImage(image, progress: (n) => progress?.call(written + n, total));
       written += image.bytes.length;
     }
     for (final image in images) {
-      final held = await flashMd5(image.offset, image.bytes.length);
-      if (held != md5.convert(image.bytes).toString()) throw EspVerifyFailed(image.offset);
+      await verifyImage(image);
     }
   }
 
-  Future<void> _write(EspImage image, void Function(int written) progress) async {
+  /// #5127 -- writes one [image], [progress] told its bytes written.
+  Future<void> writeImage(EspImage image, {void Function(int written)? progress}) async {
     final size = image.bytes.length;
     final blocks = (size + espBlock - 1) ~/ espBlock;
     // erasing takes the board time: about a second per 64 KiB, with a margin
@@ -237,8 +249,31 @@ class EspRomLoader {
         ..fillRange(0, espBlock, 0xff)
         ..setRange(0, (size - from).clamp(0, espBlock), image.bytes, from);
       await command(EspOp.flashData, [..._words([espBlock, seq, 0, 0]), ...block], checksum: espChecksum(block));
-      progress((from + espBlock).clamp(0, size));
+      progress?.call((from + espBlock).clamp(0, size));
     }
+  }
+
+  /// #5127 -- whether the board's flash holds [image] where it goes, by the MD5 the board computes of what it reads back.
+  Future<bool> holds(EspImage image) async =>
+      await flashMd5(image.offset, image.bytes.length) == md5.convert(image.bytes).toString();
+
+  /// #5127 -- throws [EspVerifyFailed] when the board's flash does not read back as [image].
+  Future<void> verifyImage(EspImage image) async {
+    if (!await holds(image)) throw EspVerifyFailed(image.offset);
+  }
+
+  /// #5127 -- [size] bytes of the board's flash from [offset], read back by the ROM [_espReadBlock] bytes at a time;
+  /// [progress] told the bytes read.
+  Future<Uint8List> readFlash(int offset, int size, {void Function(int read)? progress}) async {
+    final out = Uint8List(size);
+    for (var at = 0; at < size; at += _espReadBlock) {
+      final n = size - at < _espReadBlock ? size - at : _espReadBlock;
+      final block = await command(EspOp.readFlashSlow, _words([offset + at, n]));
+      if (block.length < n) throw const EspNoAnswer(EspOp.readFlashSlow);
+      out.setRange(at, at + n, block);
+      progress?.call(at + n);
+    }
+    return out;
   }
 
   /// The MD5 (lower-case hex) the board computes of [size] bytes of its flash from [offset].

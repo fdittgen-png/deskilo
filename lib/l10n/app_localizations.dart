@@ -10241,6 +10241,222 @@ abstract class AppLocalizations {
   /// **'What was written did not read back, so the board was not restarted on it. Try again.'**
   String get boardInstallVerifyFailed;
 
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.'**
+  String get boardSetupBackupFailed;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.'**
+  String get boardSetupBackupNote;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Chip: {chip}, revision {revision}, address {mac}'**
+  String boardSetupChip(String chip, String revision, String mac);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s chip is not one this app knows.'**
+  String get boardSetupChipUnknown;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Configure'**
+  String get boardSetupConfigure;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Choose its use'**
+  String get boardSetupConfigureChoose;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the board\'s use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.'**
+  String get boardSetupConfigureIntro;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'No board has said who it is on this port yet: Connect it first.'**
+  String get boardSetupConfigureNoBoard;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not connected to your business yet: connect it with its QR code first.'**
+  String get boardSetupConfigureUnknown;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.'**
+  String get boardSetupKeptOverlap;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Several board models are built on the {chip} chip. Choose the one printed on this board: nothing is written before you do.'**
+  String boardSetupModelBody(String chip);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'No board model was chosen. Nothing was written.'**
+  String get boardSetupModelNotConfirmed;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Which board is this?'**
+  String get boardSetupModelTitle;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not say who it is within {seconds, plural, one{1 second} other{{seconds} seconds}} of its restart. Check that it shows a screen and that its cable carries data, then Resume.'**
+  String boardSetupNoHello(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not draw its first screen within {seconds, plural, one{1 second} other{{seconds} seconds}}. Look at its screen, then Resume.'**
+  String boardSetupNoReady(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not say where it stands with your installation within {seconds, plural, one{1 second} other{{seconds} seconds}}. Check its cable, then Resume.'**
+  String boardSetupNoState(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This package is not newer than the version the board runs ({version}). Nothing was written.'**
+  String boardSetupNotNewer(String version);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'A repair writes the version the board runs ({version}) again; this package is another. Nothing was written.'**
+  String boardSetupNotSame(String version);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Another board ({id}) answered instead of the one written. Unplug the other boards, then Resume.'**
+  String boardSetupOtherBoard(String id);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board started on older settings than the ones written. Install it again.'**
+  String get boardSetupOtherRevision;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board is ready, but on another use ({use}) than the one chosen.'**
+  String boardSetupOtherRole(String use);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get boardSetupRepair;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Writes the same firmware again on the board plugged into {port}, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.'**
+  String boardSetupRepairIntro(String port);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get boardSetupResume;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get boardSetupStartAgain;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the board\'s memory into the backup: {percent}'**
+  String boardSetupStepBackingUp(String percent);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the board is ready and shows its first screen.'**
+  String get boardSetupStepDoneReady;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.'**
+  String get boardSetupStepDoneWifi;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Reading back what was written and comparing it…'**
+  String get boardSetupStepVerifying;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to say who it is after its restart (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingHello(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to draw its first screen (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingReady(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to say where it stands with your installation (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingState(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.'**
+  String get boardSetupUnfinished;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get boardSetupUpdate;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Writes a newer firmware of the same model on the board plugged into {port}. It keeps its settings, its identity and any sale it has not settled.'**
+  String boardSetupUpdateIntro(String port);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.'**
+  String get boardSetupVersionUnknown;
+
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
@@ -17498,6 +17714,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get devicesColStatus;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days a backup left behind is kept'**
+  String get devicesReadyBackupDays;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Its hello after the restart'**
+  String get devicesReadyHello;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.'**
+  String get devicesReadyHint;
+
+  /// #5127 Settings › Devices › Waits: the bounds of a wait or of the days a backup is kept. The numbers are not counts: they are the ends of a range, read as values; the sentence has no noun to agree with. [not a count: min, max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from {min} to {max}.'**
+  String devicesReadyInvalid(int min, int max);
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Its first screen drawn'**
+  String get devicesReadyReady;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Where it stands with the installation'**
+  String get devicesReadyState;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing an install'**
+  String get devicesReadyTitle;
 
   /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
   ///

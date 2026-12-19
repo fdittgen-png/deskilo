@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
+import 'board_setup_fakes.dart';
 
 final _en = AppLocalizationsEn();
 const _path = '/dev/cu.usbmodem21201';
@@ -80,7 +81,7 @@ Future<_Ports> _pump(
     tester,
     const Scaffold(body: UsbBoardsPanel()),
     overrides: [
-      if (installs) boardInstallerProvider.overrideWithValue((path, job, {step, progress}) async {}),
+      if (installs) boardInstallerProvider.overrideWithValue(FakeInstaller()),
       usbLinkHostProvider.overrideWithValue(
         UsbLinkHost(
           ports: available ? ports : null,
