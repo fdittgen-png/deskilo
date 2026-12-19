@@ -162,7 +162,34 @@ class SupabaseFloorPlanRepository
 
   /// #2011 — a level's plan, complete: a row past the server's cap was a
   /// seat drawn as missing, or its booking as free capacity.
+  ///
+  /// #4822 — the images do not depend on the rooms, so they are read
+  /// beside the room → desk → seat chain instead of after it: one round
+  /// trip fewer before the plan shows.
+  ///
+  /// #5277 — each table read counts its first page, so a table that fits in
+  /// one page is one round trip, not a page and the empty page after it.
   Future<Map<String, dynamic>> _fetchPlanRows(String levelId) async {
+    final imagesRead = fetchAllPages(
+      table: 'plan_images',
+      build: () => _client
+          .from(ServerTable.planImages)
+          .select()
+          .eq('level_id', levelId)
+          .order('id', ascending: true),
+      countFirstPage: true,
+    );
+    // Future.wait, not a record's `.wait`: a failure keeps its own type,
+    // which the cache's read-failure classification depends on.
+    final rows = await Future.wait<Map<String, Object>>([
+      _fetchRoomRows(levelId),
+      imagesRead.then((images) => {'images': images}),
+    ]);
+    return {...rows[0], ...rows[1]};
+  }
+
+  /// The rooms of [levelId], then their desks, then those desks' seats.
+  Future<Map<String, Object>> _fetchRoomRows(String levelId) async {
     final officeRows = await fetchAllPages(
       table: 'offices',
       build: () => _client
@@ -170,6 +197,7 @@ class SupabaseFloorPlanRepository
           .select()
           .eq('level_id', levelId)
           .order('id', ascending: true),
+      countFirstPage: true,
     );
     final officeIds =
         officeRows.map((row) => row['id'] as String).toList();
@@ -181,6 +209,7 @@ class SupabaseFloorPlanRepository
         table: 'desks',
         ids: officeIds,
         build: (chunk) => _client.from(ServerTable.desks).select().inFilter('office_id', chunk).order('id', ascending: true),
+        countFirstPage: true,
       );
       final deskIds = deskRows.map((row) => row['id'] as String).toList();
       if (deskIds.isNotEmpty) {
@@ -188,22 +217,14 @@ class SupabaseFloorPlanRepository
           table: 'seats',
           ids: deskIds,
           build: (chunk) => _client.from(ServerTable.seats).select().inFilter('desk_id', chunk).order('id', ascending: true),
+          countFirstPage: true,
         );
       }
     }
-    final imageRows = await fetchAllPages(
-      table: 'plan_images',
-      build: () => _client
-          .from(ServerTable.planImages)
-          .select()
-          .eq('level_id', levelId)
-          .order('id', ascending: true),
-    );
     return {
       'offices': officeRows,
       'desks': deskRows,
       'seats': seatRows,
-      'images': imageRows,
     };
   }
 }

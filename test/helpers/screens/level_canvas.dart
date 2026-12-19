@@ -51,6 +51,10 @@ Future<FakeFloorPlanRepository> pumpCanvas(
   await switchToPlanTab(tester);
   await tapShellBarControl(tester, 'shell-editor-button');
   await tester.pumpAndSettle();
+  // At twice the text size on a phone the level's card can sit below the fold: bring it into view as a user
+  // would scroll to it.
+  await tester.ensureVisible(find.text('Ground floor'));
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Ground floor'));
   await tester.pumpAndSettle();
   return plans;

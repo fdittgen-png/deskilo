@@ -26,6 +26,7 @@ import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_layout_actions.dart';
 import 'screens/money_view_data.dart';
+import 'widgets/purchase_labels.dart';
 
 /// Prints a purchase order of the space.
 class PurchaseOrderPrint {
@@ -93,7 +94,7 @@ class PurchaseOrderPrint {
         data: data,
         language: locale.language,
       ),
-      title: l10n.reportDocPurchaseOrderTitle(order.reference),
+      title: l10n.reportDocPurchaseOrderTitle(purchaseOrderNumberText(l10n, order)),
       contact: contact?.name ?? '',
     );
   }
@@ -154,7 +155,7 @@ class PurchaseOrderPrint {
     final who = doc.contact;
     return (
       subject: doc.title,
-      text: who.isEmpty ? l10n.purchaseOrderMailText(order.reference, letterhead.name) : l10n.purchaseOrderMailTextTo(order.reference, letterhead.name, who),
+      text: who.isEmpty ? l10n.purchaseOrderMailText(purchaseOrderNumberText(l10n, order), letterhead.name) : l10n.purchaseOrderMailTextTo(order.reference, letterhead.name, who),
       pdfBase64: base64Encode(pdf.bytes),
       fileName: pdf.fileName,
     );

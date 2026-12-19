@@ -1061,6 +1061,30 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 - **Aktualisieren** schreibt ein neueres Paket desselben Terminals und behält seine Einstellungen, seine Identität und seine nicht abgerechneten Verkäufe. **Reparieren** schreibt dieselbe Version erneut und behält sie ebenfalls. Beide fragen nicht nach den Netzen.
 - **Konfigurieren**, neben einem Terminal, das sich gemeldet hat, wählt seine Verwendung, seinen Ort oder seine Anzeige wie auf seiner Karte, ohne es zu beschreiben; dann wartet die App, bis das Terminal seine neue Verwendung zeigt.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Ein Terminal aktualisieren
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Die Firmware eines Terminals wird über die Verbindung aktualisiert, die es nutzt. Ein Terminal im WLAN holt sich eine neuere Firmware selbst. Ein Terminal an seiner USB-Verbindung (das CrowPanel P4) sucht nicht danach: Es wird aus der App über sein Kabel aktualisiert. In beiden Fällen behält das Terminal seine Einstellungen, seine Identität und seine nicht abgeschlossenen Verkäufe, und eine neue Firmware, die nicht richtig startet, macht das Terminal selbst wieder rückgängig.
+
+**Schritte** (ein Terminal an seiner USB-Verbindung)
+
+1. Stecken Sie das Terminal mit einem datenfähigen USB-Kabel an dieses Gerät. Es erscheint unter **Terminals an diesem Gerät** in [Geräte](app:/settings/devices) und nennt die Firmware, die es ausführt.
+2. Tippen Sie neben seinem Anschluss auf **Aktualisieren**.
+3. Tippen Sie auf **Paketdateien wählen** und wählen Sie install.json und die darin genannten Abbilder einer neueren Version für dasselbe Terminalmodell.
+4. Tippen Sie auf **Aktualisieren**. Die App zeigt jeden Schritt wie bei einer Installation, und das Terminal ist fertig, sobald es sich nach dem Neustart meldet und seinen ersten Bildschirm zeigt.
+
+**Gut zu wissen**
+
+- **Aktualisieren** schreibt nur eine neuere Version als die, die das Terminal ausführt. Ein Paket, das nicht neuer ist, oder ein Terminal, dessen Version noch nicht bekannt ist, wird abgelehnt, bevor etwas geschrieben wird: Verbinden Sie das Terminal zuerst oder installieren Sie es.
+- **Über WLAN** sucht ein Terminal eine Minute nach dem Start nach einer Aktualisierung, danach alle sechs Stunden. Es nimmt nur eine Aktualisierung an, die mit einem Schlüssel signiert ist, dem seine Firmware vertraut, die für sein eigenes Terminalmodell und seinen Chip gebaut ist, neuer ist als die laufende Version und nicht unter der niedrigsten erlaubten Version liegt. Eine Firmware, die keinem Schlüssel vertraut, nimmt nie eine Aktualisierung über WLAN an.
+- Das Terminal schreibt die neue Firmware neben die laufende, während es weiter verkauft, und prüft sie vollständig, bevor es sie verwendet. Ein abgebrochener Download wird bis zu dreimal erneut versucht; ein gescheiterter ändert nichts, und das Terminal läuft mit seiner Firmware weiter.
+- Das Terminal startet erst in die neue Firmware neu, wenn nichts im Gang ist: keine gesendete und unbeantwortete Zahlung, keine aufbewahrte und nicht abgeschlossene Zahlung, kein Warenkorb und kein Bildschirm in Benutzung. Bis dahin wartet es. Für die Aktualisierung wird nichts gelöscht.
+- **Rückkehr zur vorherigen Firmware.** Nach dem Neustart ist die neue Firmware auf Probe. Ihre Aufzeichnungen müssen sich öffnen lassen, und ihr Bildschirm sowie ihre Touch-Eingabe oder Tasten müssen sofort funktionieren; der Server muss innerhalb von sechs Versuchen im Abstand von 30 Sekunden antworten. Bis dahin wird keine Zahlung angenommen und keine Aufzeichnung geändert. Schlägt eine Prüfung fehl oder startet das Terminal neu, bevor die Firmware angenommen wurde, kehrt das Terminal selbst zu der Firmware zurück, von der es kam. Eine Aktualisierung über WLAN bringt nie eine ältere Version.
+- **Reparieren** schreibt die Version, die das Terminal ausführt, über sein Kabel erneut, nachdem es nicht starten konnte oder seine Prüfungen nicht bestanden hat: der Weg zurück für ein Terminal, das nicht mehr hochfährt. Auch ein Terminal, dessen Version nicht bekannt ist, lässt sich reparieren. Ein Paket einer anderen Version wird abgelehnt.
+- **Aktualisieren** und **Reparieren** behalten die Einstellungen, die Identität und die nicht abgeschlossenen Verkäufe des Terminals und fragen nicht nach den WLAN-Netzen. Ein Paket, das sie überschreiben würde, wird abgelehnt, bevor etwas geschrieben wird. Vor dem Schreiben legt die App wie bei einer Installation eine Sicherung des Terminalspeichers auf diesem Gerät an, und eine abgebrochene Aktualisierung bietet am selben Anschluss **Fortsetzen** oder **Neu beginnen** an.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 

@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/record_row_action.dart';
 
 Reservation _reservation({String? seatId, String? spaceLabel}) => Reservation(
       id: 'res-1',
@@ -67,10 +68,7 @@ void main() {
     await switchToPlanTab(tester);
     await tester.tap(find.byIcon(Icons.design_services_outlined));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete').first);
-    await tester.pumpAndSettle();
+    await tapRowAction(tester, 'editor-level', 'delete', plans.levels.single.id);
   }
 
   testWidgets(

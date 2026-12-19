@@ -75,5 +75,57 @@
   "demoNameTrialClass": "Trial class",
   "@demoNameTrialClass": {
     "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Main store",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Shelf A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Central depot",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Sales floor",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Back room",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depot reserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Eye level",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBranchShop": "Branch shop",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Gift basket",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameApplesCrate": "Apples, crate",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Size",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameRed": "Red",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blue",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   }
 }

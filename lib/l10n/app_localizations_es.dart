@@ -9635,6 +9635,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El periodo de facturación debe ser un mes (AAAA-MM). No se registró nada.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'El precio de este servicio es ahora $price. No se ha registrado nada: compruébelo y vuelva a registrar.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'La cantidad debe estar entre 1 y 999. No se registró nada.';
 
@@ -10122,6 +10127,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get countryNameUS => 'Estados Unidos';
+
+  @override
+  String countryUnknownRecovery(String code) {
+    return 'El país de este espacio ($code) no figura en la lista de la aplicación. No se ofrecen los datos que dependen de él: elija el país en los ajustes del espacio.';
+  }
+
+  @override
+  String countryUnsupportedRecovery(String code) {
+    return 'El país de este espacio ($code) requiere una versión más reciente de la aplicación. No se ofrecen los datos que dependen de él: actualice la aplicación.';
+  }
 
   @override
   String get courtesyHint =>
@@ -10802,7 +10817,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoExamplesTitle => 'O empiece con un ejemplo';
 
   @override
+  String get demoNameApplesCrate => 'Manzanas, caja';
+
+  @override
+  String get demoNameBackRoom => 'Trastienda';
+
+  @override
   String get demoNameBakeryCounter => 'Mostrador de panadería';
+
+  @override
+  String get demoNameBlue => 'Azul';
 
   @override
   String get demoNameBoardroom => 'Sala de juntas';
@@ -10811,13 +10835,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameBottleDeposit => 'Depósito de botella';
 
   @override
+  String get demoNameBranchShop => 'Tienda sucursal';
+
+  @override
+  String get demoNameCentralDepot => 'Depósito central';
+
+  @override
   String get demoNameCoffeeBeans => 'Café en grano';
+
+  @override
+  String get demoNameDepotReserve => 'Reserva del depósito';
+
+  @override
+  String get demoNameEyeLevel => 'Altura de los ojos';
 
   @override
   String get demoNameFirstFloor => 'Primera planta';
 
   @override
   String get demoNameFrontCounter => 'Mostrador';
+
+  @override
+  String get demoNameGiftBasket => 'Cesta de regalo';
 
   @override
   String get demoNameGroundFloor => 'Planta baja';
@@ -10827,6 +10866,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoNameMainRoom => 'Sala principal';
+
+  @override
+  String get demoNameMainStore => 'Almacén principal';
 
   @override
   String get demoNameMarketStall => 'Puesto de mercado';
@@ -10839,6 +10881,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Aparcamiento';
+
+  @override
+  String get demoNameRed => 'Rojo';
+
+  @override
+  String get demoNameSalesFloor => 'Zona de venta';
+
+  @override
+  String get demoNameShelfA => 'Estante A';
+
+  @override
+  String get demoNameSize => 'Talla';
 
   @override
   String get demoNameSyrup => 'Jarabe';
@@ -12520,6 +12574,54 @@ class AppLocalizationsEs extends AppLocalizations {
       'La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.';
 
   @override
+  String get eInvoiceDraftAct => 'Crear la compra';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Esta factura ya es el justificante de otra compra.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Crear el borrador';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Borrador de compra $number creado.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'No se creó el borrador. Inténtelo de nuevo: se conserva el mismo borrador, nunca duplicado.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'La compra se guarda como borrador con estos importes, y la factura queda como su justificante. Complete el borrador entre las compras.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'La factura nombra a $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Neto';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Solo una factura recibida que no sea un abono se convierte en compra.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Elija el proveedor: la factura nombra a $name y ningún proveedor de este espacio está vinculado a ella.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'IVA';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Compra desde la factura $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Dirección electrónica';
 
   @override
@@ -12640,6 +12742,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Rechazada.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Compra creada';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Conciliada con un gasto';
@@ -28300,6 +28405,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Empresa';
+
+  @override
+  String get memberPartyDevice => 'Dispositivo';
+
+  @override
   String get memberPause => 'Pausar la membresía';
 
   @override
@@ -28707,6 +28818,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'No está en pausa: no reactivado';
 
   @override
+  String get membersPartyCompanies => 'Empresas';
+
+  @override
+  String get membersPartyDevices => 'Dispositivos';
+
+  @override
+  String get membersPartyPeople => 'Personas';
+
+  @override
   String get membersPauseFrom => 'En pausa desde';
 
   @override
@@ -28762,22 +28882,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get messageRequestsTitle => 'Solicitudes de mensaje';
 
   @override
-  String get messageSearchColumnFound => 'Resultado';
-
-  @override
-  String get messageSearchGroups => 'Grupos';
-
-  @override
-  String get messageSearchHint => 'Miembros, grupos, mensajes';
-
-  @override
   String get messageSearchNothing => 'Sin resultados.';
-
-  @override
-  String get messageSearchPeople => 'Miembros';
-
-  @override
-  String get messageSearchPrompt => 'Busque miembros, grupos y lo que se dijo.';
 
   @override
   String get messageSearchTitle => 'Buscar';
@@ -29312,6 +29417,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myInvoicesTitle => 'Mis facturas';
 
   @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included medias jornadas incluidas',
+      one: '$included media jornada incluida',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used usadas',
+      one: '$used usada',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'quedan $left',
+      one: 'queda $left',
+    );
+    return '$_temp0 este mes: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Su plan: una cuota del $share';
+  }
+
+  @override
   String get myReservationsActionFailed =>
       'No se ha podido hacer. Vuelva a intentarlo en un momento.';
 
@@ -29491,6 +29624,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myReservationsView => 'Ver';
+
+  @override
+  String mySessionsSourceFailed(String source) {
+    return 'No se han podido leer las clases de $source.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Asistida';
+
+  @override
+  String get mySessionsStateMissed => 'Perdida';
+
+  @override
+  String get mySessionsStateUnknown =>
+      'Se muestra en una versión más reciente de la aplicación';
 
   @override
   String get mySpacesAll => 'Todos mis lugares';
@@ -29918,6 +30066,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get numberSequenceJournalMember => 'Socios';
+
+  @override
+  String get numberSequenceJournalPurchaseOrder => 'Órdenes de compra';
 
   @override
   String get numberSequenceJournalQuote => 'Presupuestos';
@@ -30549,6 +30700,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get overviewNeedsAttention => 'Pendiente';
+
+  @override
+  String get overviewNew => 'Nuevo';
+
+  @override
+  String get overviewNewBooking => 'Nueva reserva';
 
   @override
   String get overviewNoPinned =>
@@ -45910,6 +46067,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos confirmar si la factura se emitió. Compruebe de nuevo antes de emitir otra.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString días',
+      one: '$countString día',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'hora';
 
   @override
@@ -56783,6 +56955,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspacePaperA4 => 'A4';
+
+  @override
+  String get workspacePaperByDesign => 'El papel del diseño de cada documento';
 
   @override
   String workspacePaperFollows(String paper, String country) {

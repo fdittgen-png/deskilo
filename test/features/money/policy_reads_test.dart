@@ -21,7 +21,6 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override, ProviderBase;
@@ -171,18 +170,11 @@ void main() {
       ], const RepartitionWizardScreen()),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.enterText(
-      find.byKey(const ValueKey('wizard-title')),
-      'Internet',
-    );
-    await tester.enterText(find.byKey(const ValueKey('wizard-amount')), '100');
-    await tester.pump();
-    await tester.tap(find.text('Next'));
-    await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+    // #4795 -- one page: the form waits for the rule, so nothing can be booked on a guessed one
     expect(find.textContaining('could not be loaded'), findsWidgets);
-    expect(find.byType(RepartitionMethod), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-method')), findsNothing);
+    expect(find.byKey(const ValueKey('wizard-book')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

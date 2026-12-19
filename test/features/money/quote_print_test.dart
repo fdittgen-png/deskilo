@@ -238,6 +238,7 @@ void main() {
       quantity: (text) => text,
       price: (text) => text,
       percent: (p) => '${p.toStringAsFixed(0)} %',
+      unitQuantity: (_, _) => null,
     );
 
     CustomerQuote quoteOf() {

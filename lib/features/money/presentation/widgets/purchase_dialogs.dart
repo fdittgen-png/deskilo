@@ -243,7 +243,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     _gross.text = centsToMajor(order.totalCents);
     _tax.text = centsToMajor(order.vatCents);
     if (_description.text.trim().isEmpty) {
-      _description.text = context.l10n.purchaseBillForOrder(order.reference);
+      _description.text = context.l10n.purchaseBillForOrder(purchaseOrderNumberText(context.l10n, order));
     }
     _pickSupplier(order.supplierId);
   }

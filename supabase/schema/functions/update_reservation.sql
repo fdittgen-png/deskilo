@@ -37,10 +37,9 @@ begin
     raise exception 'only upcoming reservations can be edited' using errcode = 'DKK33';
   end if;
 
-  if v_res.seat_id is not null then
-    perform public.assert_seat_not_blocked(
-      v_res.seat_id, p_starts_at, p_ends_at);
-  end if;
+  -- #5158: a blocked seat, a taken parent or child place at the new times, the booking itself left out: one helper,
+  -- one code (DKK07, DKK26); a level's booking is left to the hierarchy guard
+  perform public.assert_place_free(v_res.seat_id, v_res.desk_id, v_res.office_id, p_starts_at, p_ends_at, v_res.id);
   update public.reservations
     set starts_at = p_starts_at, ends_at = p_ends_at
     where id = p_reservation_id;

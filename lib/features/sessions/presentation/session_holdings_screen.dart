@@ -14,15 +14,17 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/kit_card.dart';
+import '../../../core/ui/kit/master_list_page.dart' show MasterListMetrics;
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../providers/session_holding_providers.dart';
 import 'session_product_words.dart';
+import 'widgets/session_setup_grid.dart';
 
 class SessionHoldingsScreen extends ConsumerWidget {
   const SessionHoldingsScreen({super.key});
@@ -33,33 +35,37 @@ class SessionHoldingsScreen extends ConsumerWidget {
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final memberId = ref.watch(myMemberProvider).value?.id;
     final today = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
+    // #4794 -- the page's own bar (its way back where it was reached by a link), and the cards side by side as wide as
+    // the page is, never a phone's column in the middle of the desk
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.sessionHoldingsTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.sessionHoldingsTitle,
         actions: [HelpDot(l10n.sessionHoldingsTitle, anchor: HelpAnchor.sessionHoldings)],
       ),
       body: workspaceId == null || memberId == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.sessionHoldingsSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<SessionHoldings>.part(
-                        value: ref.watch(memberSessionHoldingsProvider((workspaceId: workspaceId, memberId: memberId))),
-                        onRetry: () => ref.invalidate(
-                          memberSessionHoldingsProvider((workspaceId: workspaceId, memberId: memberId)),
-                        ),
-                        data: (holdings) => _Holdings(holdings: holdings, today: today),
-                      ),
-                    ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+                      child: Text(l10n.sessionHoldingsSubtitle),
+                    ),
                   ),
-                ),
+                  const FormGap(),
+                  AsyncReadBody<SessionHoldings>.part(
+                    value: ref.watch(memberSessionHoldingsProvider((workspaceId: workspaceId, memberId: memberId))),
+                    onRetry: () => ref.invalidate(
+                      memberSessionHoldingsProvider((workspaceId: workspaceId, memberId: memberId)),
+                    ),
+                    data: (holdings) => _Holdings(holdings: holdings, today: today),
+                  ),
+                ],
               ),
             ),
     );
@@ -83,19 +89,22 @@ class _Holdings extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final e in held) _entitlement(l10n, format, e),
+        SessionSetupGrid(active: [for (final e in held) _entitlement(l10n, format, e)], retired: const []),
         if (holdings.subscriptions.isNotEmpty) ...[
           const FormGap.large(),
           Text(l10n.sessionSubscriptionsSection, style: titles),
           Text(l10n.sessionSubscriptionHowToChange, style: Theme.of(context).textTheme.bodySmall),
           const FormGap.small(),
-          for (final s in holdings.subscriptions) _subscription(l10n, format, s),
+          SessionSetupGrid(
+            active: [for (final s in holdings.subscriptions) _subscription(l10n, format, s)],
+            retired: const [],
+          ),
         ],
         if (over.isNotEmpty) ...[
           const FormGap.large(),
           Text(l10n.sessionHeldOverSection, style: titles),
           const FormGap.small(),
-          for (final e in over) _entitlement(l10n, format, e),
+          SessionSetupGrid(active: [for (final e in over) _entitlement(l10n, format, e)], retired: const []),
         ],
       ],
     );
@@ -121,10 +130,7 @@ class _Holdings extends StatelessWidget {
       for (final f in e.freezesFrom(today))
         l10n.sessionHeldFrozen(format.calendarDay(f.from), format.calendarDay(f.to)),
     ];
-    return Card(
-      key: ValueKey('session-held-${e.id}'),
-      child: ListTile(title: Text(e.name), subtitle: Text(lines.join('\n'))),
-    );
+    return _HeldCard(key: ValueKey('session-held-${e.id}'), title: e.name, lines: lines);
   }
 
   Widget _subscription(AppLocalizations l10n, AppFormat format, HeldSubscription s) {
@@ -142,9 +148,28 @@ class _Holdings extends StatelessWidget {
       else
         l10n.sessionSubscriptionNoNext,
     ];
-    return Card(
-      key: ValueKey('session-subscription-${s.id}'),
-      child: ListTile(title: Text(s.name), subtitle: Text(lines.join('\n'))),
+    return _HeldCard(key: ValueKey('session-subscription-${s.id}'), title: s.name, lines: lines);
+  }
+}
+
+/// #4794 -- one thing held as the kit's card: its name, and what is left of it and until when below.
+class _HeldCard extends StatelessWidget {
+  const _HeldCard({super.key, required this.title, required this.lines});
+
+  final String title;
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return KitCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: theme.textTheme.titleSmall),
+          Text(lines.join('\n'), style: theme.textTheme.bodyMedium),
+        ],
+      ),
     );
   }
 }

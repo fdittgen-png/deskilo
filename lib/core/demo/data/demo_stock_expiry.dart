@@ -30,19 +30,19 @@ class _Lot {
 /// #4819 -- built when read: the oat milk is named in the Demo's language.
 List<_Lot> get _lots => [
   _Lot('demo-item-milk', DemoNames.of(DemoName.oatMilk), 'MILK-09', -6, '2', 'l',
-      DemoStockPlace.main, 'MAIN', 'Main store'),
+      DemoStockPlace.main, 'MAIN', DemoNames.of(DemoName.mainStore)),
   _Lot('demo-item-milk', DemoNames.of(DemoName.oatMilk), 'MILK-12', 4, '6', 'l',
-      DemoStockPlace.main, 'MAIN', 'Main store'),
-  const _Lot('demo-item-apples', 'Apples, crate', 'APPLES-OLD', -2, '1', 'piece',
-      DemoStockPlace.shelf, 'SHELF-A', 'Shelf A'),
-  const _Lot('demo-item-apples', 'Apples, crate', 'APPLES-1', 12, '1', 'piece',
-      DemoStockPlace.back, 'BACK', 'Back room'),
+      DemoStockPlace.main, 'MAIN', DemoNames.of(DemoName.mainStore)),
+  _Lot('demo-item-apples', DemoNames.of(DemoName.applesCrate), 'APPLES-OLD', -2, '1', 'piece',
+      DemoStockPlace.shelf, 'SHELF-A', DemoNames.of(DemoName.shelfA)),
+  _Lot('demo-item-apples', DemoNames.of(DemoName.applesCrate), 'APPLES-1', 12, '1', 'piece',
+      DemoStockPlace.back, 'BACK', DemoNames.of(DemoName.backRoom)),
 ];
 
 /// The gift basket's lot expires this many days after the Demo's day.
 const _basketLife = 9;
 const _basketItem = 'demo-item-basket';
-const _basketName = 'Gift basket';
+String get _basketName => DemoNames.of(DemoName.giftBasket); // #4819
 const _basketLot = 'BASKET-1';
 
 class DemoStockExpiry implements StockExpiry {
@@ -102,7 +102,7 @@ class DemoStockExpiry implements StockExpiry {
         quantity: ExactQuantity.parse('1'),
         unit: 'piece',
         locationCode: 'BACK',
-        locationName: 'Back room',
+        locationName: DemoNames.of(DemoName.backRoom),
         pieceId: t.pieceId,
         tag: t.code,
       ));

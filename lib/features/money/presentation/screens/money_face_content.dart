@@ -61,8 +61,8 @@ class MoneyFaceContent {
   bool get _atDesk =>
       WindowClass.of(context).index >= WindowClass.expanded.index;
 
-  /// #3627 — the faces drawn as pages of their own at the desk.
-  Map<MoneyFace, Widget> pages() => {
+  /// #3627 — the faces drawn as pages of their own at the desk. [occurrenceCards] and [exposure] as [cards] takes them.
+  Map<MoneyFace, Widget> pages(List<Widget> occurrenceCards, InvoiceExposure? exposure) => {
     if (data.statement case final statement? when _atDesk)
       MoneyFace.statement: StatementDesk(
         statement: statement,
@@ -86,25 +86,7 @@ class MoneyFaceContent {
         ],
       ),
     if (_atDesk && data.member != null)
-      MoneyFace.payments: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _compactTools([
-            actions.recordPayment,
-            ?actions.buyPackage,
-            ...actions.requestButtons,
-            ...actions.purchaseButtons,
-          ]),
-          const SizedBox(height: AppSpacing.md),
-          Expanded(
-            child: MyCreditsTable(
-              ledger: data.ledger,
-              memberId: data.member!.id,
-              currencyCode: data.currencyCode,
-            ),
-          ),
-        ],
-      ),
+      MoneyFace.payments: _paymentsDesk(_payCards(occurrenceCards, exposure)),
     if (_atDesk && data.usageRecordsOn)
       MoneyFace.usage: UsageTable(period: ops.period),
     if (_atDesk && data.member != null)
@@ -117,6 +99,64 @@ class MoneyFaceContent {
         ],
       ),
   };
+
+  /// The width of one card of what is owed above the payments table at the desk.
+  static const double _owedCardWidth = 380;
+
+  /// The most height what is owed takes above the payments table at the desk; more scrolls within it.
+  static const double _owedMaxHeight = 320;
+
+  /// #4856 -- the desk's Payments: what is owed and how to pay it ([owed]: the overdue call-out, the online attempts,
+  /// the month's balance with the payment instructions and Pay online) above the payments table, side by side as wide
+  /// cards, so the table keeps the page's whole width (the desk guard's table share).
+  Widget _paymentsDesk(List<Widget> owed) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _compactTools([
+        actions.recordPayment,
+        ?actions.buyPackage,
+        ...actions.requestButtons,
+        ...actions.purchaseButtons,
+      ]),
+      const SizedBox(height: AppSpacing.md),
+      if (owed.isNotEmpty) ...[
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: _owedMaxHeight),
+          child: SingleChildScrollView(
+            key: const ValueKey('money-payments-owed'),
+            child: Wrap(
+              spacing: AppSpacing.lg,
+              runSpacing: AppSpacing.md,
+              children: [for (final card in owed) SizedBox(width: _owedCardWidth, child: card)],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
+      Expanded(
+        child: MyCreditsTable(
+          ledger: data.ledger,
+          memberId: data.member!.id,
+          currencyCode: data.currencyCode,
+        ),
+      ),
+    ],
+  );
+
+  /// The Payments face's cards: what is overdue across the member's invoices ([exposure]), the online attempts, the
+  /// occurrences awaiting the member, and the month's bill as the Payments face shows it (balance, how to pay).
+  List<Widget> _payCards(List<Widget> occurrenceCards, InvoiceExposure? exposure) => [
+    if (exposure != null && exposure.overdue.isNotEmpty) ...[
+      OverdueBanner(exposure: exposure),
+      const SizedBox(height: AppSpacing.sm),
+    ],
+    ...data.attemptsCard,
+    ...occurrenceCards,
+    if (data.statement != null) ...[
+      moneySectionLabel(context, _l10n.moneySectionPay),
+      bill(MoneyFace.payments),
+    ],
+  ];
 
   /// The face's tools as one compact row: the buttons keep their meaning,
   /// not the phone's 56 dp height, and wrap rather than push the table.
@@ -236,9 +276,6 @@ class MoneyFaceContent {
     final account = data.account;
     final statement = data.statement;
     final member = data.member;
-    final overdueBanner = exposure == null || exposure.overdue.isEmpty
-        ? null
-        : OverdueBanner(exposure: exposure);
     return {
       MoneyFace.statement: [
         ...data.attemptsCard,
@@ -252,13 +289,7 @@ class MoneyFaceContent {
               collapsible: true),
         ],
       ],
-      MoneyFace.payments: [
-        if (overdueBanner != null) ...[overdueBanner, const SizedBox(height: AppSpacing.sm)],
-        ...data.attemptsCard,
-        ...occurrenceCards,
-        moneySectionLabel(context, _l10n.moneySectionPay),
-        if (statement != null) bill(MoneyFace.payments),
-      ],
+      MoneyFace.payments: _payCards(occurrenceCards, exposure),
       MoneyFace.invoices: [
         if (actions.hasWorkspaceTools)
           MoneyWorkspaceTools(actions: actions.workspaceTools),

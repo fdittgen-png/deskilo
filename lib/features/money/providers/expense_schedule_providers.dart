@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/navigation/event_sources.dart';
@@ -7,6 +8,7 @@ import '../../../core/trace/traced.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/expense_schedule.dart';
+import '../domain/purchase.dart' show purchaseManagePermission;
 import '../presentation/purchase_source_opener.dart';
 import 'money_providers.dart';
 import 'purchase_providers.dart';
@@ -64,4 +66,16 @@ final eventSourceOpenersFromMoney = eventSourceOpenersProvider.overrideWith(
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases)
       ? {'expense': PurchaseSourceOpener(ref.watch(purchaseRepositoryProvider))}
       : const <String, EventSourceOpener>{},
+);
+
+/// #5207 -- whether the person may capture supplier bills: purchases on and
+/// managePurchases held. The server decides again.
+final mayCapturePurchasesProvider = Provider<bool>(
+  (ref) =>
+      ref
+          .watch(enabledFeaturesSyncProvider)
+          .contains(WorkspaceFeature.purchases) &&
+      ref
+          .watch(myPermissionsProvider)
+          .any((p) => p.wireName == purchaseManagePermission),
 );

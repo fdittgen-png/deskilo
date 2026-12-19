@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/data/server_error.dart';
+import '../../../core/ids/pending_send_ids.dart';
 import '../domain/account_group.dart';
 import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
 import '../domain/messenger.dart';
 import '../domain/messenger_repository.dart';
-import '../domain/pending_send_ids.dart';
 
 /// #1824 — what a person asks the messenger to do, decided once.
 ///
@@ -159,7 +159,10 @@ class MessengerActions {
         return contextId;
       case MessageContextKind.space:
         if (contextId.isEmpty) throw ArgumentError('conversation required');
-        await repository.sendSpaceMessage(contextId, text);
+        // #5153 -- one id per draft until the server answers, as an inquiry reply.
+        final key = 'space:$contextId';
+        await repository.sendSpaceMessage(contextId, text, requestId: _sendIds.idFor(key, text));
+        _sendIds.settled(key);
         return contextId;
       case MessageContextKind.accountGroup:
         if (contextId.isEmpty) throw ArgumentError('group required');

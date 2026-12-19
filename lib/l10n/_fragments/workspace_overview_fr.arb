@@ -31,5 +31,7 @@
   "overviewPlacesRooms": "Salles de réunion",
   "overviewPlacesParking": "Places de parking",
   "overviewPlacesLine": "{kind} : {used, plural, =0{aucune} one{1} other{{used}}} sur {bookable, plural, one{{bookable} occupée} other{{bookable} occupées}}",
-  "overviewPlacesNone": "Le plan n'a aucune place à réserver."
+  "overviewPlacesNone": "Le plan n'a aucune place à réserver.",
+  "overviewNew": "Nouveau",
+  "overviewNewBooking": "Nouvelle réservation"
 }

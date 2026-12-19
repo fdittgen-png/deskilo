@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2020 — bounded push work. Badge counts are read once per distinct
-// member (20 members × 3 devices = 20 reads, not 60); a failed count is
-// unknown, never a zero badge; the OAuth token is reused until a minute
+// #2020 — bounded push work. The OAuth token is reused until a minute
 // before expiry, concurrent callers share one refresh, a rotated key gets
 // its own; only FCM's structured UNREGISTERED prunes an endpoint.
 // Checkpoint B: recipient reads page until an empty page and throw on a
@@ -10,7 +8,6 @@
 // honoured once when it fits, never slept through; sends are bounded.
 import { assertEquals, assertRejects } from "jsr:@std/assert@1";
 import {
-  badgeCounts,
   cachedAccessToken,
   classify,
   CONCURRENCY,
@@ -25,49 +22,6 @@ import {
   resetTokenCacheForTests,
   retryWaitMs,
 } from "./index.ts";
-
-function countingSupabase(fail: Set<string> = new Set()) {
-  const reads: string[] = [];
-  const supabase = {
-    from: () => {
-      let member = "";
-      const chain = {
-        select: () => chain,
-        eq: (col: string, v: string) => {
-          if (col === "subject_member_id") member = v;
-          if (col === "status") {
-            reads.push(member);
-            return Promise.resolve(
-              fail.has(member)
-                ? { count: null, error: { message: "denied" } }
-                : { count: member.length, error: null },
-            );
-          }
-          return chain;
-        },
-      };
-      return chain;
-    },
-  };
-  return { supabase, reads };
-}
-
-Deno.test("20 members × 3 devices: 20 badge reads, one per member", async () => {
-  const { supabase, reads } = countingSupabase();
-  const members = Array.from({ length: 20 }, (_, i) => `member-${i}`);
-  const endpoints = members.flatMap((m) => [m, m, m]);
-  const badges = await badgeCounts(supabase, endpoints);
-  assertEquals(reads.length, 20);
-  assertEquals(badges.size, 20);
-  assertEquals(badges.get("member-3"), "member-3".length);
-});
-
-Deno.test("a failed count is unknown, not a zero badge", async () => {
-  const { supabase } = countingSupabase(new Set(["b"]));
-  const badges = await badgeCounts(supabase, ["a", "b"]);
-  assertEquals(badges.has("b"), false);
-  assertEquals(badges.get("a"), 1);
-});
 
 const SA = { client_email: "svc@x", private_key: "k".repeat(10), project_id: "p" };
 

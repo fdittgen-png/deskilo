@@ -5,6 +5,7 @@
 // the lists.
 import 'package:go_router/go_router.dart';
 
+import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/availability_search_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
@@ -52,6 +53,7 @@ List<RouteBase> directoryRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: '/settings/public-page',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #5148 any way out asks as Back does
       redirect: env.guard(
         // #3870 — the owner reaches the editor whatever the flag says: a
         // withdrawn page is prepared here for its next publication.

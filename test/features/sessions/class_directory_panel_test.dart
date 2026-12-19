@@ -4,7 +4,8 @@
 // empty directory) and Try again reads the page; a person books a class with places left and the page then offers its
 // cancellation; a manager publishes a class to its members, while "all accounts" stays closed until the business and
 // its teacher allow public classes. #5000 -- the three publication choices are the kit's committing controls: a refused
-// publication shows its refusal under the switch, which shows the saved value again.
+// publication shows its refusal under the switch, which shows the saved value again. #4951 -- each act names its class
+// to a screen reader: two classes of one day are told apart.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -194,6 +195,21 @@ void main() {
     await tester.tap(_key('class-calendar-c1'));
     await _frames(tester);
     expect(_saved, hasLength(1));
+  });
+
+  testWidgets('each act names its class, its time, its business and its teacher to a screen reader', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final directory = _Directory([ClassFeed(items: [_yoga(state: SessionBookingState.booked), _pilates()])]);
+    await _open(tester, directory);
+
+    final cancel = tester.getSemantics(_key('class-cancel-c1')).label;
+    final calendar = tester.getSemantics(_key('class-calendar-c1')).label;
+    final book = tester.getSemantics(_key('class-book-c2')).label;
+    expect(cancel, allOf(startsWith('Cancel booking: Yoga, '), contains('04:00'), contains('Studio Lumière'), endsWith('Ana')));
+    expect(calendar, startsWith('Add to my calendar: Yoga, '));
+    expect(book, allOf(startsWith('Book: Pilates, '), endsWith('Tom')));
+    expect({cancel, calendar, book}, hasLength(3));
+    semantics.dispose();
   });
 
   testWidgets('the service, the teacher and the level narrow the classes; nothing matching says so', (tester) async {

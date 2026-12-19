@@ -22,8 +22,13 @@ import '../mock_providers.dart';
 /// The Demo studio opened on Me's Discover: its fixture, and the calendar files handed out by name.
 typedef StudioInMe = ({DemoFixture fixture, Map<String, String> saved});
 
-/// Pumps Me at [size] over the Demo's reference studio, on Discover; [more] adds overrides after the studio's.
-Future<StudioInMe> pumpStudioInMe(WidgetTester tester, {required Size size, List<Override> more = const []}) async {
+/// Pumps Me at [size] over the Demo's reference studio, on Discover or at [at]; [more] adds overrides after the studio's.
+Future<StudioInMe> pumpStudioInMe(
+  WidgetTester tester, {
+  required Size size,
+  List<Override> more = const [],
+  String at = '/me/discover',
+}) async {
   final fixture = DemoFixture.build();
   final saved = <String, String>{};
   final rows = {for (final w in fixture.workspaces.workspaces) w.id: w};
@@ -48,7 +53,7 @@ Future<StudioInMe> pumpStudioInMe(WidgetTester tester, {required Size size, List
       ...more,
     ],
   );
-  await goTo(tester, router, '/me/discover');
+  await goTo(tester, router, at);
   return (fixture: fixture, saved: saved);
 }
 

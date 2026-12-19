@@ -42,7 +42,7 @@ class DirectoryLookups {
           error: e.runtimeType,
           stackTrace: st,
         );
-        return <String, DirectoryLocation>{};
+        return <String, DirectoryLocation>{}; // empty-ok: nothing remembered, so every place is asked again
       });
 
   /// Where [address] is. A remembered place answers at once; otherwise

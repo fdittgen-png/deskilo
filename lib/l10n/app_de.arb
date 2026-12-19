@@ -5013,6 +5013,15 @@
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
+  "consumptionRefusedPrice": "Der Preis dieser Leistung beträgt jetzt {price}. Nichts wurde erfasst: Prüfen Sie ihn und erfassen Sie erneut.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "Die Menge muss zwischen 1 und 999 liegen. Es wurde nichts erfasst.",
   "consumptionRefusedStock": "Nicht genug auf Lager. Es wurde nichts erfasst.",
   "conversationAddPeople": "Mitglieder hinzufügen",
@@ -5272,6 +5281,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
+  "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courtesyHint": "Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -5751,9 +5762,21 @@
   "demoExampleStudio": "Die Kurse der Woche planen",
   "demoExampleStudioWho": "Als Inhaber eines Studios",
   "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
+  "demoNameApplesCrate": "Äpfel, Kiste",
+  "@demoNameApplesCrate": {
+    "description": "#4819 an item the Demo sells (apples, by the crate) in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameBackRoom": "Lagerraum",
+  "@demoNameBackRoom": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameBakeryCounter": "Bäckertheke",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBlue": "Blau",
+  "@demoNameBlue": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameBoardroom": "Konferenzraum",
   "@demoNameBoardroom": {
@@ -5763,9 +5786,25 @@
   "@demoNameBottleDeposit": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameBranchShop": "Filiale",
+  "@demoNameBranchShop": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCentralDepot": "Zentrallager",
+  "@demoNameCentralDepot": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Kaffeebohnen",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameDepotReserve": "Depotreserve",
+  "@demoNameDepotReserve": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameEyeLevel": "Augenhöhe",
+  "@demoNameEyeLevel": {
+    "description": "#4819 a stock place (a shelf at eye level) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameFirstFloor": "Erster Stock",
   "@demoNameFirstFloor": {
@@ -5774,6 +5813,10 @@
   "demoNameFrontCounter": "Ladentheke",
   "@demoNameFrontCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGiftBasket": "Geschenkkorb",
+  "@demoNameGiftBasket": {
+    "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameGroundFloor": "Erdgeschoss",
   "@demoNameGroundFloor": {
@@ -5786,6 +5829,10 @@
   "demoNameMainRoom": "Hauptraum",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainStore": "Hauptlager",
+  "@demoNameMainStore": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameMarketStall": "Marktstand",
   "@demoNameMarketStall": {
@@ -5802,6 +5849,22 @@
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameRed": "Rot",
+  "@demoNameRed": {
+    "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSalesFloor": "Verkaufsfläche",
+  "@demoNameSalesFloor": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameShelfA": "Regal A",
+  "@demoNameShelfA": {
+    "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameSize": "Größe",
+  "@demoNameSize": {
+    "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
   "demoNameSyrup": "Sirup",
   "@demoNameSyrup": {
@@ -6747,6 +6810,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.",
+  "eInvoiceDraftAct": "Einkauf anlegen",
+  "eInvoiceDraftAlreadyLinked": "Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.",
+  "eInvoiceDraftCreate": "Entwurf anlegen",
+  "eInvoiceDraftCreated": "Einkaufsentwurf {number} angelegt.",
+  "eInvoiceDraftFailed": "Der Entwurf wurde nicht angelegt. Versuchen Sie es erneut: Derselbe Entwurf bleibt erhalten, nie doppelt.",
+  "eInvoiceDraftIntro": "Der Einkauf wird mit diesen Zahlen als Entwurf gespeichert, die Rechnung bleibt sein Beleg. Den Entwurf vervollständigen Sie bei den Einkäufen.",
+  "eInvoiceDraftNamed": "Die Rechnung nennt {name}.",
+  "eInvoiceDraftNet": "Netto",
+  "eInvoiceDraftNotOpen": "Nur eine empfangene Rechnung, die keine Gutschrift ist, wird zu einem Einkauf.",
+  "eInvoiceDraftSupplierUnmapped": "Wählen Sie den Lieferanten: Die Rechnung nennt {name}, und kein Lieferant dieses Bereichs ist mit ihr verknüpft.",
+  "eInvoiceDraftTax": "USt.",
+  "eInvoiceDraftTitle": "Einkauf aus Rechnung {number}",
   "eInvoiceEndpointIdField": "Elektronische Adresse",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6904,6 +6979,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Einkauf angelegt",
   "eInvoiceInboxStatusMatched": "Einer Ausgabe zugeordnet",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15969,6 +16045,8 @@
       }
     }
   },
+  "memberPartyCompany": "Unternehmen",
+  "memberPartyDevice": "Gerät",
   "memberPause": "Mitgliedschaft pausieren",
   "memberPlanEstCredits": "Bestätigte Gutschriften",
   "memberPlanEstOverage": "Zusätzliche Halbtage",
@@ -16092,6 +16170,9 @@
   "membersOutcomeScheduled": "Wirksam am {date}",
   "membersOutcomeUnchanged": "Bereits so: nichts zu ändern",
   "membersOutcomeWrongStatus": "Nicht pausiert: nicht reaktiviert",
+  "membersPartyCompanies": "Unternehmen",
+  "membersPartyDevices": "Geräte",
+  "membersPartyPeople": "Personen",
   "membersPauseFrom": "Pausiert ab",
   "membersPauseUntil": "Wieder aktiv am",
   "membersPauseUntilHelper": "Leer lassen: bis zur Wiederaufnahme",
@@ -16119,28 +16200,8 @@
   },
   "messageRequestsHint": "Diese Personen gehören nicht zu denen, von denen Sie erreichbar sein wollten. Sie erfahren Ihre Entscheidung nicht.",
   "messageRequestsTitle": "Nachrichtenanfragen",
-  "messageSearchColumnFound": "Ergebnis",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Gruppen",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Mitglieder, Gruppen, Nachrichten",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Nichts gefunden.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Mitglieder",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Suchen Sie nach Mitgliedern, Gruppen und Gesagtem.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Suchen",
@@ -16334,6 +16395,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} Halbtag inklusive} other{{included} Halbtage inklusive}} in diesem Monat: {used, plural, one{{used} genutzt} other{{used} genutzt}}, {left, plural, one{{left} übrig} other{{left} übrig}}",
+  "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
   "myReservationsCancelBody": "Der Server seines Bereichs storniert sie. Der Platz ist dann für andere wieder frei.",
@@ -16384,6 +16447,27 @@
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
   "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
   "myReservationsView": "Ansehen",
+  "mySessionsSourceFailed": "Die Kurse von {source} konnten nicht gelesen werden.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Teilgenommen",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Verpasst",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "In einer neueren Version der App angezeigt",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Alle meine Orte",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
   "mySpacesDiscover": "Orte entdecken",
@@ -16640,6 +16724,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Bestellungen",
   "numberSequenceJournalQuote": "Angebote",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -16945,6 +17030,8 @@
     }
   },
   "overviewNeedsAttention": "Zu erledigen",
+  "overviewNew": "Neu",
+  "overviewNewBooking": "Neue Buchung",
   "overviewNoPinned": "Keine Kachel angeheftet: Heften Sie die Kennzahlen an, die Sie hier zuerst sehen möchten.",
   "@overviewNoPinned": {
     "description": "#2583 C2 overview layout"
@@ -25665,6 +25752,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -32035,6 +32123,7 @@
   },
   "workspaceNameLabel": "Name des Workspace",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "Das Papier des Layouts jedes Dokuments",
   "workspacePaperFollows": "{paper} (üblich: {country})",
   "workspacePaperHelper": "Eine Rechnung behält das Papier, auf dem sie ausgestellt wurde.",
   "workspacePaperLabel": "Papier der Dokumente",

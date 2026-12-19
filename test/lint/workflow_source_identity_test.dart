@@ -278,7 +278,11 @@ void main() {
     // reservations is its own shard and restores the same lockfile-keyed pub cache: 15.
     // 2026-12-14: lint-preview (the whole test/lint and test/i18n on a branch in CI, by dispatch, so a lane does not
     // hold the shared local test lock) restores the same lockfile-keyed pub cache: 16.
-    expect(seen, 16, reason: 'cache steps counted on 2026-11-02: pub x7, '
+    // 2026-12-18: lint-preview's two new jobs (the static gates and the codegen gate Quality runs, so an item merges on
+    // its preview) each restore the same lockfile-keyed pub cache: 18.
+    // 2026-12-19: lint-preview's cross-cutting folders job (test/a11y, test/app, test/tool and the task recorder for an
+    // item that touches presentation or routes) restores the same lockfile-keyed pub cache: 19.
+    expect(seen, 19, reason: 'cache steps counted on 2026-11-02: pub x7, '
         'pods, avd — a new one is a deliberate decision, bump with a reason');
   });
 }

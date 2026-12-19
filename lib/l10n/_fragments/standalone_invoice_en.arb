@@ -95,6 +95,16 @@
       }
     }
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "@standaloneUnitDaysCount": {
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
   "@standaloneUnitJobsCount": {
     "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",

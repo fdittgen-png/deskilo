@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
@@ -6,12 +7,16 @@ import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
 /// port of that space reads and writes the same store.
+/// #5143 — the service charges filed per request id, per Demo backend.
+final _serviceChargeRequests = Expando<Map<String, ({String digest, String eventId})>>();
+
 class DemoMemberAccountCommands implements MemberAccountCommands {
   DemoMemberAccountCommands(this._m);
 
@@ -167,13 +172,19 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
   }
 
   @override
-  Future<void> recordServiceCharge({
-    required String workspaceId,
-    required String subjectMemberId,
-    required String serviceId,
-    required int quantity,
-    String? period,
-  }) async {
+  Future<String> recordServiceCharge(ServiceChargeRequest charge) async {
+    // #5143 — as record_service_charge_v1: once per request id, the same id
+    // with another entry refused, a month 01 to 12, the price shown.
+    final requests = _serviceChargeRequests[_m] ??= {};
+    final ServiceChargeRequest(:workspaceId, :subjectMemberId, :serviceId, :quantity, :period) = charge;
+    final digest = '$subjectMemberId|$serviceId|$quantity|$period|${charge.expectedUnitCents}';
+    if (requests[charge.requestId] case final done?) {
+      if (done.digest != digest) {
+        throw const PostgrestException(
+            message: 'this request id already holds another request', code: DkCode.dkg30);
+      }
+      return done.eventId;
+    }
     final service = _m.services.firstWhere(
       (s) => s.id == serviceId,
       orElse: () => throw StateError('unknown service'),
@@ -182,6 +193,21 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     if (quantity < 1 || quantity > 999) {
       throw StateError('quantity must be between 1 and 999');
     }
+    if (!RegExp(r'^\d{4}-(0[1-9]|1[0-2])$').hasMatch(period)) {
+      throw const PostgrestException(message: 'period must be a month YYYY-MM', code: DkCode.dkg11);
+    }
+    // The deal in force on the day, as negotiated_item_price reads it.
+    final deal = _m.negotiations[subjectMemberId]?.active;
+    final unit = (deal != null && !deal.validFrom.isAfter(_m.clock())
+            ? deal.itemPrice('services', serviceId)
+            : null) ??
+        service.priceCents;
+    if (unit != charge.expectedUnitCents) {
+      throw PostgrestException(
+          message: 'the unit price is not the one shown',
+          code: DkCode.dk409,
+          details: '{"field": "price", "unit_cents": $unit}');
+    }
     _m.recordedServiceCharges.add((
       workspaceId: workspaceId,
       subjectMemberId: subjectMemberId,
@@ -189,14 +215,15 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       quantity: quantity,
       period: period,
     ));
+    final eventId = 'evt-service-${_m.recordedServiceCharges.length}';
+    requests[charge.requestId] = (digest: digest, eventId: eventId);
     // Mirror the record_service_charge RPC: it only files a PENDING
     // service_charge event — the ledger charge appears on confirmation.
     final events = _m.eventRepository;
     if (events != null) {
-      final now = events.now();
       events.events.add(
         WorkspaceEvent(
-          id: 'evt-service-${_m.recordedServiceCharges.length}',
+          id: eventId,
           workspaceId: workspaceId,
           type: EventType.serviceCharge,
           action: EventAction.submitted,
@@ -207,17 +234,19 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
           payload: {
             'service_id': serviceId,
             'name': service.name,
-            'price_cents': service.priceCents,
+            'price_cents': unit,
+            'catalogue_price_cents': service.priceCents,
             'quantity': quantity,
-            'amount_cents': service.priceCents * quantity,
+            'amount_cents': unit * quantity,
             'vat_percent': _vatPercentOf(service.vatRateId),
-            'period': period ?? yearMonth(now.year, now.month),
+            'period': period,
           },
           status: EventStatus.pending,
-          createdAt: now,
+          createdAt: events.now(),
         ),
       );
     }
+    return eventId;
   }
 
   @override

@@ -3,12 +3,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/einvoice_inbox.dart';
 import '../domain/inbound_einvoice.dart';
+import 'supabase_purchase_repository.dart';
 
 /// #2358 — the inbox table and its three RPCs (0415).
 class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
-  const SupabaseEInvoiceInboxRepository(this._client);
+  const SupabaseEInvoiceInboxRepository(this._client, this._purchases);
 
   final SupabaseClient _client;
+  final SupabasePurchaseRepository _purchases;
 
   @override
   Future<List<InboxDocument>> fetchInbox(String workspaceId) async {
@@ -17,12 +19,23 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
         .select(
           'id, invoice_number, issue_date, currency, supplier_name, '
           'gross_cents, status, document_type, reject_reason, supplier_id, '
-          'suppliers(supplier_number)',
+          'net_cents, tax_cents, due_date, suppliers(supplier_number)',
         )
         .eq('workspace_id', workspaceId)
         .order('issue_date', ascending: false)
         .limit(100);
-    return [for (final r in rows) InboxDocument.fromRow(r)];
+    final documents = [for (final r in rows) InboxDocument.fromRow(r)];
+    if (documents.isEmpty) return documents;
+    // #5207 -- the purchase each document is the evidence of, read under
+    // the purchases' own policy (one source funds one purchase, 0461).
+    final funded = await _purchases.purchasesFiledFrom(
+      workspaceId,
+      sourceKind: 'inbox',
+      sourceIds: [for (final d in documents) d.id],
+    );
+    return [
+      for (final d in documents) d.copyWith(purchaseId: funded[d.id]),
+    ];
   }
 
   @override
