@@ -4,8 +4,11 @@
 // visitor saw when the Demo was entered or reset, and keep that language until
 // the next Reset; anything built without a language reads them in English.
 import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioPasses;
+import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/till/demo_drawer_rules.dart';
+import 'package:deskilo/core/demo/data/till/demo_drawer_setup.dart';
 import 'package:deskilo/core/demo/data/till/demo_till_rules.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_names.dart';
@@ -51,6 +54,21 @@ void main() {
     DemoNames.language = 'de';
     expect(demoStudioPasses.map((p) => p.name), ['10er-Karte', 'Probestunde']);
     expect(demoSessionProducts['ws-1']!.map((p) => p.name), containsAll(['10er-Karte', 'Probestunde']));
+  });
+
+  test('built in German, the stock places, the variants and the tagged goods read in German', () async {
+    DemoNames.language = 'de';
+    final config = DemoStockConfigCommands('ws-1');
+    expect(
+      [for (final id in [DemoStockPlace.main, DemoStockPlace.shelf, DemoStockPlace.back]) config.placeMap[id]!.name],
+      ['Hauptlager', 'Regal A', 'Lagerraum'],
+    );
+    final dimensions = await config.dimensions('ws-1');
+    expect(dimensions.map((d) => d.name), containsAll(['Farbe', 'Größe']));
+    expect(dimensions.expand((d) => d.values).map((v) => v.label), containsAll(['Rot', 'Blau']));
+    expect(DemoStockLedger.items.map((i) => i.name), containsAll(['Geschenkkorb', 'Äpfel, Kiste']));
+    expect(demoTillBasketName, 'Geschenkkorb');
+    expect(DemoDrawerSetup('EUR').places().places.map((p) => p.name), ['Hauptlager', 'Verkaufsfläche', 'Regal A']);
   });
 
   test('built without a language, they read in English', () {

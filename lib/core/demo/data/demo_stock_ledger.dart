@@ -60,8 +60,8 @@ StockItem get _bottle =>
 // A T-shirt with no stock yet: the item the Demo's variants are edited on.
 const _shirt = StockItem(id: 'demo-item-shirt', name: 'T-shirt', unit: 'piece');
 // #4362 -- a gift basket, each piece tagged one by one, and a crate of apples, one tag per crate.
-const _basket = StockItem(id: 'demo-item-basket', name: 'Gift basket', unit: 'piece');
-const _apples = StockItem(id: 'demo-item-apples', name: 'Apples, crate', unit: 'piece');
+StockItem get _basket => StockItem(id: 'demo-item-basket', name: DemoNames.of(DemoName.giftBasket), unit: 'piece');
+StockItem get _apples => StockItem(id: 'demo-item-apples', name: DemoNames.of(DemoName.applesCrate), unit: 'piece');
 // #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
 StockItem get _cable => StockItem(id: 'demo-item-cable', name: DemoNames.of(DemoName.installationCable), unit: 'm');
 
