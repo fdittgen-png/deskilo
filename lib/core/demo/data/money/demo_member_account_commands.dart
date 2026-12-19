@@ -45,6 +45,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       workspaceId: workspaceId,
       memberId: memberId,
       amountCents: claim.amountCents,
+      paidOn: claim.paidOn,
       period: claim.standalone ? null : claim.period,
     );
     if (claim.standalone) _spendOnlyByAllocations(id);

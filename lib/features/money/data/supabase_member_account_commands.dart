@@ -88,7 +88,7 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
             'p_amount_cents': claim.amountCents,
             'p_note': '',
             'p_method': '',
-            'p_paid_on': null,
+            'p_paid_on': _dayOf(claim.paidOn),
             'p_invoice_ids': claim.invoiceIds,
           },
           function: 'record_standalone_payment_v1',
@@ -104,7 +104,7 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
           'p_amount_cents': claim.amountCents,
           'p_note': '',
           'p_method': '',
-          'p_paid_on': null,
+          'p_paid_on': _dayOf(claim.paidOn),
           'p_period': claim.period,
           'p_invoice_ids': claim.invoiceIds,
         },
@@ -204,3 +204,7 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
     return id as String;
   }
 }
+
+/// #5212 — a declared day as the server's `date` reads it (`yyyy-MM-dd`);
+/// null leaves the server's today.
+String? _dayOf(DateTime? day) => day == null ? null : isoDay(day);

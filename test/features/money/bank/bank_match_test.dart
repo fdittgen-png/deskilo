@@ -296,4 +296,88 @@ void main() {
       expect(bill?.reference, fFrozen);
     });
   });
+
+  group('#5209 the creditor reference frozen at issue', () {
+    // A stored value that differs from the one the number derives, as a
+    // later change of the derivation would leave it.
+    const stored = 'RF18539007547034';
+    final frozen = _invoice('INV-2026-0007', currency: 'EUR').copyWith(
+      legalSnapshot: const {'rf': stored},
+    );
+    final older = _invoice('INV-2025-0001', total: 3000, currency: 'EUR');
+
+    test('the stored value is a valid creditor reference and not the derived '
+        'one', () {
+      expect(isValidScor(stored), isTrue);
+      expect(scorReferenceOf(frozen.number), isNot(stored));
+      expect(invoiceRfOf(frozen.number, frozen.legalSnapshot), stored);
+      expect(invoiceRfOf(older.number, older.legalSnapshot),
+          scorReferenceOf('INV-2025-0001'));
+      // A snapshot holding no valid reference is not trusted.
+      expect(frozenRfOf(const {'rf': 'RF00X'}), isNull);
+    });
+
+    test('an invoice is found by its stored reference, not by the derived '
+        'one', () {
+      final open = openInvoices([frozen, older], const {});
+      final byStored = _line(currency: 'EUR', reference: stored);
+      expect(referenceMatchOf(byStored, open, windowDays: 60)?.invoice.number,
+          'INV-2026-0007');
+      expect(
+        suggestMatches(byStored, open, windowDays: 60).first.basis,
+        BankMatchBasis.creditorReference,
+      );
+      final byDerived = _line(
+        currency: 'EUR',
+        reference: scorReferenceOf(frozen.number)!,
+      );
+      expect(
+        suggestMatches(byDerived, open, windowDays: 60)
+            .where((x) => x.basis == BankMatchBasis.creditorReference),
+        isEmpty,
+      );
+    });
+
+    test('an invoice without a stored reference is found by the derived one, '
+        'as before', () {
+      final open = openInvoices([frozen, older], const {});
+      final line = _line(
+        amount: 3000,
+        currency: 'EUR',
+        reference: scorReferenceOf(older.number)!,
+      );
+      final match = referenceMatchOf(line, open, windowDays: 60);
+      expect(match?.invoice.number, 'INV-2025-0001');
+      expect(match?.basis, BankMatchBasis.creditorReference);
+    });
+
+    test('the QR-bill and the e-invoice reference print the stored value', () {
+      final bill = SwissQrBill.forInvoice(
+        account: const PaymentAccount(rules: _rules, iban: 'CH93 0076 2011 6238 5295 7'),
+        creditor: SwissQrAddress.fromLines(country: 'CH',
+          name: 'Space',
+          streetLine: 'Rue 1',
+          postalCode: '1000',
+          city: 'Lausanne',
+        ),
+        debtor: null,
+        totalCents: 12000,
+        currency: 'CHF',
+        invoiceNumber: frozen.number,
+        frozenRf: stored,
+      );
+      expect(bill?.referenceType, 'SCOR');
+      expect(bill?.reference, stored);
+      expect(
+        paymentReferenceFor(
+          account: 'FR76 3000 6000 0112 3456 7890 189',
+          invoiceNumber: frozen.number,
+          creditNote: false,
+          legalSnapshot: frozen.legalSnapshot,
+          rules: _rules,
+        ),
+        stored,
+      );
+    });
+  });
 }
