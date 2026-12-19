@@ -13,11 +13,10 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../plan/domain/level.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -57,7 +56,11 @@ Future<String?> _promptName(
 }
 
 /// Owner-only workspace editor (spec §10). This screen manages levels;
-/// tapping a level opens its grid canvas (#34).
+/// opening a level opens its grid canvas (#34).
+///
+/// #4795 -- a Records page: the levels in their order as a table at the desk (cards on a phone), "Add level" in the
+/// bar; a row opens its canvas, and its menu (the card's buttons on a phone) books it as a whole, renames it, moves
+/// it up or down and deletes it.
 class EditorScreen extends ConsumerWidget {
   const EditorScreen({super.key});
 
@@ -66,206 +69,219 @@ class EditorScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final levelsAsync = ref.watch(levelsProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-
-    return Scaffold(
+    final commands = _LevelCommands(context, ref);
+    return MasterListPage(
+      title: l10n.editorTitle,
       // #4795 -- the page's one main action is worded in its bar, never a floating button
-      appBar: pageBar(context,
-        title: l10n.editorTitle,
-        actions: [
-          pageBarAction(
-            key: const ValueKey('editor-add-level'),
-            label: l10n.editorAddLevel,
-            onPressed: workspace == null
+      create: ListNew(
+        key: const ValueKey('editor-add-level'),
+        label: l10n.editorAddLevel,
+        onPressed: workspace == null
             ? null
-            : () async {
-                final name = await _promptName(
-                  context,
-                  title: l10n.editorAddLevel,
-                );
-                if (name == null || name.isEmpty) return;
-                final count = levelsAsync.value?.length ?? 0;
-                await ref
-                    .read(floorPlanRepositoryProvider)
-                    .createLevel(workspace.id, name, count);
-                ref.invalidate(levelsProvider);
-              },
+            : () => commands.add(workspace.id, levelsAsync.value?.length ?? 0),
+      ),
+      // #606 — the editor's contextual how-to; gated inside the widget.
+      table: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const HelpHint(HelpHintId.editor),
+          Expanded(child: _LevelsTable(read: levelsAsync, commands: commands)),
+        ],
+      ),
+    );
+  }
+}
+
+/// What the rows of the levels do, each write guarded: a refusal or a failure is said and the list read again.
+class _LevelCommands {
+  const _LevelCommands(this.context, this.ref);
+
+  final BuildContext context;
+  final WidgetRef ref;
+
+  Future<void> _write(String message, Future<void> Function() action) async {
+    await runGuarded(
+      context,
+      domain: 'plan',
+      message: message,
+      errorText: context.l10n.kitCommitFailed,
+      action: action,
+    );
+    ref.invalidate(levelsProvider);
+  }
+
+  Future<void> add(String workspaceId, int count) async {
+    final name = await _promptName(context, title: context.l10n.editorAddLevel);
+    if (name == null || name.isEmpty || !context.mounted) return;
+    await _write(
+      'create level failed',
+      () => ref.read(floorPlanRepositoryProvider).createLevel(workspaceId, name, count),
+    );
+  }
+
+  Future<void> rename(Level level) async {
+    final name = await _promptName(
+      context,
+      title: context.l10n.editorRenameLevel,
+      initial: level.name,
+    );
+    if (name == null || name.isEmpty || !context.mounted) return;
+    await _write(
+      'rename level failed',
+      () => ref.read(floorPlanRepositoryProvider).renameLevel(level.id, name),
+    );
+  }
+
+  Future<void> delete(Level level) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.commonDelete),
+        content: Text(deleteLevelConfirmText(ref, l10n)),
+        actions: [
+          TextButton(
+            key: const ValueKey('editor-delete-cancel'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('editor-delete-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
-      // #606 — the editor's contextual how-to; gated inside the widget.
-      body: Column(children: [
-        const HelpHint(HelpHintId.editor),
-        Expanded(child: switch (levelsAsync) {
-        AsyncData(value: final levels) when levels.isEmpty => Center(
-            child: Padding(
-              padding: AppSpacing.xlAll,
-              child: Text(
-                l10n.editorNoLevels,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-        AsyncData(value: final levels) => _LevelList(levels: levels),
-        AsyncError(:final error) => ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(levelsProvider),
-        ),
-        _ => const LoadingView(),
-        }),
-      ]),
     );
+    if (confirmed != true || !context.mounted) return;
+    await _write(
+      'delete level failed',
+      () => ref.read(floorPlanRepositoryProvider).deleteLevel(level.id),
+    );
+  }
+
+  /// Moves the level at [from] of [levels] to [to].
+  // #2010 — one atomic command carrying the order it was made from; a conflict or refusal saved nothing and says so,
+  // and the list re-reads what the server holds.
+  Future<void> move(List<Level> levels, int from, int to) async {
+    final expected = levels.map((l) => l.id).toList();
+    final ids = [...expected];
+    ids.insert(to, ids.removeAt(from));
+    bool? saved;
+    await _write('reorder levels failed', () async {
+      saved = (await ref.read(floorPlanRepositoryProvider).reorderLevels(
+            levels.first.workspaceId,
+            ids,
+            expected: expected,
+          ))
+          .isSaved;
+    });
+    if (saved == false && context.mounted) {
+      AppSnack.error(context, context.l10n.levelReorderStale);
+    }
   }
 }
 
-class _LevelList extends ConsumerWidget {
-  const _LevelList({required this.levels});
+/// The levels of [read] in their order: the order is the building's, so the table keeps it and never sorts.
+class _LevelsTable extends StatelessWidget {
+  const _LevelsTable({required this.read, required this.commands});
 
-  final List<Level> levels;
+  final AsyncValue<List<Level>> read;
+  final _LevelCommands commands;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ReorderableListView.builder(
-      itemCount: levels.length,
-      buildDefaultDragHandles: false,
-      // #667 — onReorder was deprecated after Flutter 3.41. onReorderItem
-      // ALREADY applies the removed-item adjustment, so the historical
-      // `newIndex > oldIndex ? newIndex - 1 : newIndex` correction must go
-      // with it: keeping both would shift every downward drag by one.
-      onReorderItem: (oldIndex, newIndex) async {
-        final expected = levels.map((l) => l.id).toList();
-        final ids = [...expected];
-        final id = ids.removeAt(oldIndex);
-        ids.insert(newIndex, id);
-        // #2010 — one atomic command; a conflict or refusal saved nothing
-        // and says so, and the list re-reads what the server holds.
-        bool? saved;
-        await runGuarded(
-          context,
-          domain: 'plan',
-          message: 'reorder levels failed',
-          action: () async {
-            saved = (await ref.read(floorPlanRepositoryProvider).reorderLevels(
-                  levels.first.workspaceId,
-                  ids,
-                  expected: expected,
-                ))
-                .isSaved;
-          },
-        );
-        ref.invalidate(levelsProvider);
-        if (!context.mounted || saved == null) return;
-        if (saved == false) {
-          AppSnack.error(
-            context,
-            l10n.levelReorderStale,
-          );
-        }
-      },
-      itemBuilder: (context, index) {
-        final level = levels[index];
-        return ListTile(
-          key: ValueKey(level.id),
-          leading: ReorderableDragStartListener(
-            index: index,
-            child: const Icon(Icons.drag_handle),
+    final levels = read.recordRows;
+    final place = {for (final (i, l) in levels.indexed) l.id: i};
+    String booking(Level l) =>
+        l.bookableAsWhole ? l10n.editorLevelBookableOn : l10n.editorLevelBookableOff;
+    List<RecordAction<Level>> actions(Level l) {
+      final i = place[l.id]!;
+      return [
+        // #466 — the whole-level booking is one tap away, its state said on the row.
+        RecordAction(
+          id: 'booking',
+          label: l10n.levelBookableToggle,
+          icon: l.bookableAsWhole ? Icons.layers : Icons.layers_outlined,
+          onRun: (l) => _openLevelBooking(context, l),
+        ),
+        RecordAction(
+          id: 'rename',
+          label: l10n.editorRenameLevel,
+          icon: Icons.edit_outlined,
+          onRun: commands.rename,
+        ),
+        if (i > 0)
+          RecordAction(
+            id: 'up',
+            label: l10n.spaceMoveUp,
+            icon: Icons.arrow_upward,
+            onRun: (_) => commands.move(levels, i, i - 1),
           ),
-          title: Text(level.name),
-          // #466: the whole-level booking state was invisible (buried
-          // in the ⋮ menu) — say it on the row and open the tool with
-          // one tap on the layers icon.
-          subtitle: Text(
-            level.bookableAsWhole
-                ? (l10n.editorLevelBookableOn)
-                : (l10n.editorLevelBookableOff),
+        if (i < levels.length - 1)
+          RecordAction(
+            id: 'down',
+            label: l10n.spaceMoveDown,
+            icon: Icons.arrow_downward,
+            onRun: (_) => commands.move(levels, i, i + 1),
           ),
-          onTap: () => context.push(Routes.editorLevel(level.id)),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                key: ValueKey('editor-level-booking-${level.id}'),
-                tooltip: l10n.levelBookableToggle,
-                icon: Icon(
-                  level.bookableAsWhole ? Icons.layers : Icons.layers_outlined,
-                ),
-                onPressed: () => _openLevelBooking(context, level),
-              ),
-              MenuAnchor(
-            builder: (context, controller, child) => IconButton(
-              key: ValueKey('editor-level-actions-$index'),
-              icon: const Icon(Icons.more_vert),
-              tooltip: l10n.editorLevelActions,
-              onPressed: () =>
-                  controller.isOpen ? controller.close() : controller.open(),
-            ),
-            menuChildren: [
-              MenuItemButton(
-                key: ValueKey('editor-rename-level-$index'),
-                onPressed: () async {
-                  final name = await _promptName(
-                    context,
-                    title: l10n.editorRenameLevel,
-                    initial: level.name,
-                  );
-                  if (name == null || name.isEmpty) return;
-                  await ref
-                      .read(floorPlanRepositoryProvider)
-                      .renameLevel(level.id, name);
-                  ref.invalidate(levelsProvider);
-                },
-                child: Text(l10n.editorRenameLevel),
-              ),
-              // Whole-level booking (0050): bookable toggle + half-day
-              // price, per level.
-              MenuItemButton(
-                key: ValueKey('editor-level-bookable-toggle-$index'),
-                onPressed: () => _openLevelBooking(context, level),
-                child: Text(
-                  l10n.levelBookableToggle,
-                ),
-              ),
-              MenuItemButton(
-                key: ValueKey('editor-delete-2-$index'),
-                onPressed: () async {
-                  final confirmed = await showAppDialog<bool>(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                      title: Text(l10n.commonDelete),
-                      content:
-                          Text(deleteLevelConfirmText(ref, l10n)),
-                      actions: [
-                        TextButton(
-                          key: ValueKey('editor-cancel-2-$index'),
-                          onPressed: () => Navigator.of(context).pop(false),
-                          child: Text(l10n.commonCancel),
-                        ),
-                        FilledButton(
-                          key: ValueKey('editor-delete-$index'),
-                          onPressed: () => Navigator.of(context).pop(true),
-                          child: Text(l10n.commonDelete),
-                        ),
-                      ],
-                    ),
-                  );
-                  if (confirmed != true) return;
-                  await ref
-                      .read(floorPlanRepositoryProvider)
-                      .deleteLevel(level.id);
-                  ref.invalidate(levelsProvider);
-                },
-                child: Text(l10n.commonDelete),
-              ),
-            ],
-              ),
-            ],
+        RecordAction(
+          id: 'delete',
+          label: l10n.commonDelete,
+          icon: Icons.delete_outline,
+          destructive: true,
+          onRun: commands.delete,
+        ),
+      ];
+    }
+
+    return RecordsTable<Level>(
+      tableId: 'editor-levels',
+      rows: levels,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => commands.ref.invalidate(levelsProvider),
+      keyOf: (l) => l.id,
+      searchText: (l) => l.name,
+      onOpen: (l) => context.push(Routes.editorLevel(l.id)),
+      empty: Center(
+        child: Padding(
+          padding: AppSpacing.xlAll,
+          child: Text(
+            l10n.editorNoLevels,
+            key: const ValueKey('editor-no-levels'),
+            textAlign: TextAlign.center,
           ),
-        );
-      },
+        ),
+      ),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.editorLevelNameLabel,
+          flex: 3,
+          hideable: false,
+          cell: (_, l) => Text(l.name, key: ValueKey('editor-level-open-${l.id}'), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'booking',
+          label: l10n.levelBookableToggle,
+          flex: 2,
+          cell: (_, l) => Text(booking(l)),
+        ),
+      ],
+      rowActions: actions,
+      cardBuilder: (context, l) => RecordCard<Level>(
+        key: ValueKey('editor-level-open-${l.id}'),
+        row: l,
+        title: l.name,
+        subtitle: booking(l),
+        actions: actions(l),
+        keyOf: (a) => ValueKey('editor-level-${a.id}-${l.id}'),
+      ),
     );
   }
 }
-
 
 /// Opens [level]'s whole-level booking as a short task.
 Future<void> _openLevelBooking(BuildContext context, Level level) =>

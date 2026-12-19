@@ -393,7 +393,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/members/privacy/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3628
   RouteRule('/payment-methods', RouteClass.workspace, namesRole: true, place: 'drawer-payment-methods', measure: PageMeasure.work), // #4644 sections beside their cards
   RouteRule('/legal-identity', RouteClass.workspace, namesRole: true, place: 'drawer-legal-identity', measure: PageMeasure.work), // #4644 sections beside their cards
-  RouteRule('/deployment', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
+  RouteRule('/deployment', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/vat-declarations', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work),
   RouteRule('/vat-declarations/:id', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work), // #3616: a long task
   RouteRule('/vat', RouteClass.workspace, namesRole: true, place: 'drawer-vat', measure: PageMeasure.work), // #3948: a settings form

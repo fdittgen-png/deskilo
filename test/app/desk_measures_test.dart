@@ -80,7 +80,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/members/privacy', _work, '/members/privacy'),
   ('/payment-methods', _work, '/payment-methods'), // #4644 sections beside their cards
   ('/legal-identity', _work, '/legal-identity'), // #4644 sections beside their cards
-  ('/deployment', _form, ''),
+  ('/deployment', _work, ''), // #4795 sections beside their ticks
   ('/vat-declarations', _work, '/vat-declarations'),
   ('/vat', _work, '/vat'),
   ('/accessories', _work, '/accessories'),
