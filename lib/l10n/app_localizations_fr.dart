@@ -29386,6 +29386,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myReservationsView => 'Voir';
 
   @override
+  String mySessionsSourceFailed(String source) {
+    return 'Les cours de $source n\'ont pas pu être lus.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Suivi';
+
+  @override
+  String get mySessionsStateMissed => 'Manqué';
+
+  @override
+  String get mySessionsStateUnknown =>
+      'Affiché dans une version plus récente de l\'application';
+
+  @override
   String get mySpacesAll => 'Tous mes lieux';
 
   @override

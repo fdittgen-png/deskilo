@@ -47,8 +47,14 @@ import 'my_reservations_layout.dart';
 /// a navigation bound of the dialog, not a limit on what the host answers.
 const int _pickerYears = 10;
 
+/// #3634 -- what Me shows under a tab's place bookings (the classes); [orElse] when the places hold nothing either.
+typedef MyReservationsBeside = Widget Function(
+    MyReservationsQuery query, MyReservationsTab tab, String? source, Widget? orElse);
+
 class MyReservationsBody extends ConsumerWidget {
-  const MyReservationsBody({super.key});
+  const MyReservationsBody({super.key, this.beside});
+
+  final MyReservationsBeside? beside;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,7 +64,7 @@ class MyReservationsBody extends ConsumerWidget {
         ? ref.watch(myPastReservationsWindowControllerProvider)
         : ref.watch(myReservationsWindowControllerProvider);
     return switch (window) {
-      AsyncData(:final value) => _Feed(window: value, filter: filter),
+      AsyncData(:final value) => _Feed(window: value, filter: filter, beside: beside),
       // #4414 kept: _Problem is the shared read failure (ReadFailureBanner)
       AsyncError(:final error) => _Problem(
           error: error,
@@ -93,10 +99,11 @@ String problemWords(AppLocalizations l10n, Object error) => switch (error) {
     };
 
 class _Feed extends ConsumerWidget {
-  const _Feed({required this.window, required this.filter});
+  const _Feed({required this.window, required this.filter, this.beside});
 
   final MyReservationsWindow window;
   final MyReservationsFilter filter;
+  final MyReservationsBeside? beside;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -132,13 +139,13 @@ class _Feed extends ConsumerWidget {
         source: filter.source,
         now: now,
       );
-      body = shown.empty && visits.isEmpty
-          ? EmptyState(
-              key: const ValueKey('my-reservations-empty'),
-              icon: Icons.event_busy_outlined,
-              title: l10n.myReservationsEmpty,
-            )
-          : _List(query: query, composition: loaded, shown: shown, visits: visits);
+      final empty = EmptyState(key: const ValueKey('my-reservations-empty'),
+          icon: Icons.event_busy_outlined, title: l10n.myReservationsEmpty);
+      final nothing = shown.empty && visits.isEmpty;
+      body = nothing && beside == null
+          ? empty
+          : _List(query: query, composition: loaded, shown: shown, visits: visits,
+              beside: beside == null ? null : beside!(query, filter.tab, filter.source, nothing ? empty : null));
     } else if (composed.hasError) { // #4414 kept: shown by _Problem below
       body = _Problem(
         error: composed.error!,
@@ -331,6 +338,7 @@ class _List extends ConsumerWidget {
     required this.composition,
     required this.shown,
     required this.visits,
+    this.beside,
   });
 
   final MyReservationsQuery query;
@@ -339,6 +347,7 @@ class _List extends ConsumerWidget {
 
   /// C4 -- the guest visits of the tab and period, their own kind.
   final List<GuestParticipation> visits;
+  final Widget? beside;
 
   /// C4 -- every host read again, each keeping what it showed until it
   /// answers; the visits too.
@@ -406,6 +415,7 @@ class _List extends ConsumerWidget {
             layout: layout,
           ),
         ],
+        ?beside, // #3634 -- the classes of the tab, under the places
         for (final slot in shown.slots)
           if (slot.state == MyReservationsSlotState.read && slot.failure != null) ...[
             const SizedBox(height: AppSpacing.sm),
