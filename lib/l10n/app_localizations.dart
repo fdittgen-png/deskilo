@@ -46072,6 +46072,30 @@ abstract class AppLocalizations {
   /// **'View'**
   String get myReservationsView;
 
+  /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of {source} could not be read.'**
+  String mySessionsSourceFailed(String source);
+
+  /// #3634 in Me's list: the person came to this class
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get mySessionsStateAttended;
+
+  /// #3634 in Me's list: the person did not come to this class (marked absent)
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get mySessionsStateMissed;
+
+  /// #3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a newer version of the app'**
+  String get mySessionsStateUnknown;
+
   /// #2554 Overview: link to the full My spaces list
   ///
   /// In en, this message translates to:

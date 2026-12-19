@@ -38445,6 +38445,27 @@
   "@myReservationsView": {
     "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
   },
+  "mySessionsSourceFailed": "The classes of {source} could not be read.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Attended",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Missed",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Shown in a newer version of the app",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "All my places",
   "@mySpacesAll": {
     "description": "#2554 Overview: link to the full My spaces list"

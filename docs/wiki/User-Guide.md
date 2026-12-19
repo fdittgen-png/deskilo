@@ -401,6 +401,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
 
+**Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
