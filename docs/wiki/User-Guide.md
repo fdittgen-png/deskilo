@@ -5173,6 +5173,30 @@ A new board, or one to start again, is installed from the computer it is plugged
 - **Update** writes a newer package of the same board and keeps its settings, its identity and its unsettled sales. **Repair** writes the same version again, and keeps them too. Neither asks for the networks.
 - **Configure**, beside a board that said who it is, chooses its use, its place or what it shows, as on its card, without writing it; then the app waits until the board shows its new use.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Update a board
+
+**Audience:** Owner · Administrator with the permission
+
+A board's firmware is updated by the link it uses. A board on Wi-Fi takes a newer firmware by itself. A board on its USB link (the CrowPanel P4) does not look for one: it is updated from the app, over its cable. Either way the board keeps its settings, its identity and its unsettled sales, and a new firmware that does not start well is undone by the board itself.
+
+**Steps** (a board on its USB link)
+
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](https://fdittgen-png.github.io/deskilo/#/settings/devices) and says which firmware it runs.
+2. Tap **Update** beside its port.
+3. Tap **Choose the package files** and pick install.json and the images it names, of a newer version for the same board model.
+4. Tap **Update**. The app shows each step, as for an install, and the board is done once it says hello after its restart and shows its first screen.
+
+**Good to know**
+
+- **Update** writes only a newer version than the board runs. A package that is not newer, or a board whose version is not known yet, is refused before anything is written: connect the board first, or install it.
+- **Over Wi-Fi**, a board looks for an update a minute after it starts, then every six hours. It takes only an update signed by a key its firmware trusts, built for its own board model and chip, newer than the version it runs, and not below the lowest version allowed. A firmware that trusts no key never takes an update over Wi-Fi.
+- The board writes the new firmware beside the one it runs while it goes on selling, and checks it whole before it uses it. A download that stops is tried again, up to three times; a failed one changes nothing, and the board keeps running its firmware.
+- The board restarts into the new firmware only when nothing is in progress: no payment sent and not answered, no payment kept and not settled, and no basket or screen in use. Until then it waits. Nothing is deleted to make room for the update.
+- **Rollback.** After the restart the new firmware is on trial. Its records must open, and its screen and its touch or keys must work at once; the server must answer within six tries, 30 seconds apart. Until then no payment is taken and no record changes. When a check fails, or the board restarts before the firmware was accepted, the board goes back by itself to the firmware it came from. An update over Wi-Fi never brings an older version.
+- **Repair** writes the version the board runs again, over its cable, after it failed to start or to pass its checks: the way back for a board that no longer comes up. A board whose version is not known can be repaired too. A package of another version is refused.
+- **Update** and **Repair** keep the board's settings, its identity and its unsettled sales, and do not ask for the Wi-Fi networks. A package that would write over them is refused before anything is written. Before writing, the app keeps a backup of the board's memory on this device, as for an install, and an update that stopped offers **Resume** or **Start again** on the same port.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 
