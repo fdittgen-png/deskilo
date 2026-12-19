@@ -115,7 +115,6 @@
     "lib/features/money/presentation/widgets/book_profile_sheet.dart::showTask>_BookProfileSheet": 1,
     "lib/features/money/presentation/widgets/carnets_editor.dart::showTask>inline": 1,
     "lib/features/money/presentation/widgets/command_unknown_dialog.dart::showAppDialog>_CommandUnknown": 1,
-    "lib/features/money/presentation/widgets/consumption_sheet.dart::showTask>inline": 1,
     "lib/features/money/presentation/widgets/e_invoice_sheet.dart::showAppSheet>_EInvoiceBody": 1,
     "lib/features/money/presentation/widgets/einvoice_environment_picker.dart::showAppSheet>inline": 1,
     "lib/features/money/presentation/widgets/einvoice_inbox_section.dart::showAppDialog>_RejectDialog": 1,

@@ -99,13 +99,8 @@ class _AccountCommands implements MemberAccountCommands {
   }) async => calls.add('take back:$eventId');
 
   @override
-  Future<void> recordServiceCharge({
-    required String workspaceId,
-    required String subjectMemberId,
-    required String serviceId,
-    required int quantity,
-    String? period,
-  }) => throw UnimplementedError();
+  Future<String> recordServiceCharge(ServiceChargeRequest charge) =>
+      throw UnimplementedError();
 
   @override
   Future<String> buyPackage(String workspaceId, String packageId) =>

@@ -9107,6 +9107,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'Der Preis dieser Leistung beträgt jetzt $price. Nichts wurde erfasst: Prüfen Sie ihn und erfassen Sie erneut.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'Die Menge muss zwischen 1 und 999 liegen. Es wurde nichts erfasst.';
 
