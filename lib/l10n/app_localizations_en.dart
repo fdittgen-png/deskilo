@@ -10478,6 +10478,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developerClear => 'Clear trace';
 
   @override
+  String get developerColumnArea => 'Area';
+
+  @override
+  String get developerColumnMessage => 'Entry';
+
+  @override
   String get developerEmpty => 'No trace entries yet.';
 
   @override
@@ -10493,9 +10499,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.';
-
-  @override
-  String get developerFilterAll => 'All';
 
   @override
   String get developerFilterErrors => 'Errors';

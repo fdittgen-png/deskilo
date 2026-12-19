@@ -6027,6 +6027,8 @@
   "deskNavExpand": "Ensanchar el menú",
   "deskSupplementLabel": "Reservas de mesa",
   "developerClear": "Vaciar registro",
+  "developerColumnArea": "Ámbito",
+  "developerColumnMessage": "Entrada",
   "developerEmpty": "Aún no hay entradas de registro.",
   "developerExport": "Exportar registro",
   "developerExportReservations": "Exportar reservas",
@@ -6041,7 +6043,6 @@
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
   },
-  "developerFilterAll": "Todo",
   "developerFilterErrors": "Errores",
   "developerFilterWarnings": "Avisos+",
   "developerMode": "Modo desarrollador",

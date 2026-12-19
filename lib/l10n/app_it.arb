@@ -6027,6 +6027,8 @@
   "deskNavExpand": "Allarga il menu",
   "deskSupplementLabel": "Prenotazioni di tavolo",
   "developerClear": "Svuota registro",
+  "developerColumnArea": "Ambito",
+  "developerColumnMessage": "Voce",
   "developerEmpty": "Ancora nessuna voce nel registro.",
   "developerExport": "Esporta registro",
   "developerExportReservations": "Esporta le prenotazioni",
@@ -6041,7 +6043,6 @@
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
   },
-  "developerFilterAll": "Tutto",
   "developerFilterErrors": "Errori",
   "developerFilterWarnings": "Avvisi+",
   "developerMode": "Modalità sviluppatore",

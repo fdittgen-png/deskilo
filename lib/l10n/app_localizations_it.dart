@@ -10545,6 +10545,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get developerClear => 'Svuota registro';
 
   @override
+  String get developerColumnArea => 'Ambito';
+
+  @override
+  String get developerColumnMessage => 'Voce';
+
+  @override
   String get developerEmpty => 'Ancora nessuna voce nel registro.';
 
   @override
@@ -10560,9 +10566,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Le sue prenotazioni e i suoi check-in, in ogni stato, in CSV — esportare tutto lo spazio richiede il permesso di esportazione dati.';
-
-  @override
-  String get developerFilterAll => 'Tutto';
 
   @override
   String get developerFilterErrors => 'Errori';

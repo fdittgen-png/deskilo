@@ -13896,6 +13896,14 @@
   "@developerClear": {
     "description": "App-bar action emptying the trace buffer and file"
   },
+  "developerColumnArea": "Area",
+  "@developerColumnArea": {
+    "description": "Column of the trace table: the part of the app that wrote the entry"
+  },
+  "developerColumnMessage": "Entry",
+  "@developerColumnMessage": {
+    "description": "Column of the trace table: what the app wrote"
+  },
   "developerEmpty": "No trace entries yet.",
   "@developerEmpty": {
     "description": "Placeholder when the trace list is empty"
@@ -13915,10 +13923,6 @@
   "developerExportReservationsOwnHint": "Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.",
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
-  },
-  "developerFilterAll": "All",
-  "@developerFilterAll": {
-    "description": "Filter chip showing every trace level"
   },
   "developerFilterErrors": "Errors",
   "@developerFilterErrors": {

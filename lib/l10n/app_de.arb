@@ -6027,6 +6027,8 @@
   "deskNavExpand": "Menü breiter",
   "deskSupplementLabel": "Tisch-Reservierungen",
   "developerClear": "Protokoll leeren",
+  "developerColumnArea": "Bereich",
+  "developerColumnMessage": "Eintrag",
   "developerEmpty": "Noch keine Protokolleinträge.",
   "developerExport": "Protokoll exportieren",
   "developerExportReservations": "Reservierungen exportieren",
@@ -6041,7 +6043,6 @@
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
   },
-  "developerFilterAll": "Alle",
   "developerFilterErrors": "Fehler",
   "developerFilterWarnings": "Warnungen+",
   "developerMode": "Entwicklermodus",

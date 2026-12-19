@@ -6027,6 +6027,8 @@
   "deskNavExpand": "Élargir le menu",
   "deskSupplementLabel": "Réservations de table",
   "developerClear": "Vider le journal",
+  "developerColumnArea": "Domaine",
+  "developerColumnMessage": "Entrée",
   "developerEmpty": "Aucune entrée de journal pour l'instant.",
   "developerExport": "Exporter le journal",
   "developerExportReservations": "Exporter les réservations",
@@ -6041,7 +6043,6 @@
   "@developerExportReservationsOwnHint": {
     "description": "#1310 - the developer reservation export without the exportData permission"
   },
-  "developerFilterAll": "Tout",
   "developerFilterErrors": "Erreurs",
   "developerFilterWarnings": "Avertissements+",
   "developerMode": "Mode développeur",
