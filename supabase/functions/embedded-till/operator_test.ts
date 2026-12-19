@@ -298,3 +298,83 @@ Deno.test("a request id held by another cashier's request, or by other values, l
   const res = await handle(post(command("finalize", { request_id: REQUEST, receipt_id: REQUEST, expected_revision: 2, tenders: [] })), d.deps);
   assertEquals(await res.json(), { ok: false, reason: "refused", code: "DKL04", detail: null });
 });
+
+// #4457 -- the till's session through the board's command: each to its board function with the lease's till (1206)
+Deno.test("a session command goes to its board function with the lease's till, every value under its own name (#4457)", async () => {
+  const S = "88888888-8888-4888-8888-888888888888";
+  const base = `"p_workspace_id":"${WS}","p_till_id":"${TILL}"`;
+  for (const [op, args, fn, body] of [
+    ["session", {}, "counter_board_session_v1", `{${base}}`],
+    ["session_open", { request_id: REQUEST, float_minor: 5000, denominations: { "2000": 2, "500": 2 } }, "counter_board_session_open_v1",
+      `{${base},"p_request_id":"${REQUEST}","p_float_minor":5000,"p_denominations":{"500":2,"2000":2}}`],
+    ["session_open", { request_id: REQUEST, float_minor: 0 }, "counter_board_session_open_v1",
+      `{${base},"p_request_id":"${REQUEST}","p_float_minor":0,"p_denominations":null}`],
+    ["cash_entry", { request_id: REQUEST, session_id: S, kind: "paid_out", amount_minor: 300, reason: "expense" }, "counter_board_cash_entry_v1",
+      `{${base},"p_request_id":"${REQUEST}","p_session_id":"${S}","p_kind":"paid_out","p_amount_minor":300,"p_reason":"expense"}`],
+    ["session_expected", { session_id: S }, "counter_board_session_expected_v1", `{${base},"p_session_id":"${S}"}`],
+    ["session_close", { request_id: REQUEST, session_id: S, counted_minor: 5600, difference_reason: "counting_error" },
+      "counter_board_session_close_v1",
+      `{${base},"p_request_id":"${REQUEST}","p_session_id":"${S}","p_counted_minor":5600,"p_denominations":null,"p_difference_reason":"counting_error"}`],
+    ["day_close", { request_id: REQUEST, business_date: "2026-12-18" }, "counter_board_day_close_v1",
+      `{${base},"p_request_id":"${REQUEST}","p_business_date":"2026-12-18"}`],
+    ["day_report", { day_close_id: S }, "counter_board_day_report_v1", `{${base},"p_day_close_id":"${S}"}`],
+  ] as const) {
+    const d = deps(await lease(), { status: 200, text: '{"session_id":"s"}' });
+    const res = await handle(post(command(op, args)), d.deps);
+    assertEquals((await res.json()).ok, true, op);
+    assertEquals([d.restCalls[0].fn, d.restCalls[0].body], [fn, body], op);
+  }
+  for (const [op, spec] of Object.entries(COMMANDS)) {
+    if (spec.fn.includes("session") || spec.fn.includes("day_") || spec.fn.includes("cash_entry")) {
+      assertEquals(spec.fn.startsWith("counter_board_"), true, op);
+    }
+  }
+});
+
+Deno.test("a session command of the wrong form is refused before the database (#4457)", async () => {
+  const S = "88888888-8888-4888-8888-888888888888";
+  for (const [op, args] of [
+    ["session", { till_id: TILL }],
+    ["session_open", { request_id: REQUEST, float_minor: -1 }],
+    ["session_open", { request_id: REQUEST, float_minor: 100, denominations: { "0": 1 } }],
+    ["session_open", { request_id: REQUEST, float_minor: 100, denominations: [100] }],
+    ["session_open", { request_id: REQUEST, float_minor: 100, till_id: TILL }],
+    ["cash_entry", { request_id: REQUEST, session_id: S, kind: "refund", amount_minor: 100, reason: "change" }],
+    ["cash_entry", { request_id: REQUEST, session_id: S, kind: "paid_in", amount_minor: 0, reason: "change" }],
+    ["cash_entry", { request_id: REQUEST, session_id: S, kind: "paid_in", amount_minor: 100, reason: "Not A Code" }],
+    ["cash_entry", { request_id: REQUEST, kind: "paid_in", amount_minor: 100, reason: "change" }],
+    ["session_expected", { session_id: "not-a-uuid" }],
+    ["session_close", { request_id: REQUEST, session_id: S, counted_minor: 1.5 }],
+    ["day_close", { request_id: REQUEST }],
+    ["day_close", { request_id: REQUEST, business_date: "18.12.2026" }],
+    ["day_report", {}],
+  ] as const) {
+    const d = deps(await lease());
+    const res = await handle(post(command(op, args)), d.deps);
+    assertEquals([(await res.json()).reason, d.rpcCalls.length, d.restCalls.length], ["protocol_unsupported", 0, 0], `${op} ${JSON.stringify(args)}`);
+  }
+});
+
+Deno.test("a session write whose answer was lost, or whose request id is held elsewhere, is uncertain; a read is refused (#4457)", async () => {
+  const S = "88888888-8888-4888-8888-888888888888";
+  const writes = [
+    command("session_open", { request_id: REQUEST, float_minor: 0 }),
+    command("cash_entry", { request_id: REQUEST, session_id: S, kind: "paid_in", amount_minor: 100, reason: "change" }),
+    command("session_close", { request_id: REQUEST, session_id: S, counted_minor: 0 }),
+    command("day_close", { request_id: REQUEST, business_date: "2026-12-18" }),
+  ];
+  for (const w of writes) {
+    for (const rest of [new Error("timeout"), { status: 503, text: "" }, { status: 400, text: '{"code":"DKG31"}' }]) {
+      const d = deps(await lease(), rest);
+      assertEquals((await (await handle(post(w), d.deps)).json()).reason, "uncertain", `${w} ${JSON.stringify(rest)}`);
+    }
+    // the answer names the request it is for, so the board takes only its own attempt's answer
+    const d = deps(await lease(), { status: 200, text: '{"session_id":"s"}' });
+    assertEquals((await (await handle(post(w), d.deps)).json()).result.scope.request_id, REQUEST, w);
+  }
+  const d = deps(await lease(), { status: 400, text: '{"code":"XX000"}' });
+  assertEquals((await (await handle(post(command("session")), d.deps)).json()).reason, "refused");
+  const closed = deps(await lease(), { status: 400, text: '{"code":"DKL12","details":"{\\"reason\\": \\"closed\\"}"}' });
+  assertEquals(await (await handle(post(command("session_close", { request_id: REQUEST, session_id: S, counted_minor: 0 })), closed.deps)).json(),
+    { ok: false, reason: "refused", code: "DKL12", detail: '{"reason": "closed"}' });
+});
