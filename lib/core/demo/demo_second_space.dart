@@ -9,27 +9,22 @@
 // being looked at (`demo_space_routing.dart`). The list of spaces is the
 // one thing both share: `workspaces.workspaces` is the same list, so a
 // change made to the Leipzig row is the change Me › Home lists.
-import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
-import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/plan_resource_repository.dart';
-import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
-import 'data/workspace_roles_repository.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_second_space_money_seed.dart';
 import 'seed/demo_second_space_seed.dart';
 
-class DemoSecondSpaceData implements DemoSpaceParts {
+class DemoSecondSpaceData with DemoOwnStores {
   DemoSecondSpaceData._({
     required this.workspaces,
     required this.floorPlan,
@@ -111,20 +106,4 @@ class DemoSecondSpaceData implements DemoSpaceParts {
   final FakeCalendarRepository calendar;
   @override
   final DemoMoney money;
-
-  /// The features a new space keeps off, so these stay empty: they exist
-  /// so that nothing of the main space answers for Leipzig.
-  @override
-  final credits = FakeCreditRepository();
-  @override
-  final accessories = FakeAccessoryRepository();
-  @override
-  final chargingStations = FakeChargingStationRepository();
-  @override
-  final fields = FakeWorkspaceFields();
-  @override
-  final roles = FakeWorkspaceRoles();
-  @override
-  late final planResources = FakePlanResourceRepository(floorPlan);
-
 }

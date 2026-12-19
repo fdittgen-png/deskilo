@@ -89,5 +89,9 @@
         "type": "int"
       }
     }
+  },
+  "attentionColumnAbout": "About",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   }
 }

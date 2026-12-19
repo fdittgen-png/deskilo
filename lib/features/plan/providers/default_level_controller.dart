@@ -66,13 +66,4 @@ class SelectedLevelId extends _$SelectedLevelId {
           error: e, stackTrace: st);
     }
   }
-
-  /// Shows [levelId] WITHOUT writing the store (#182): the calendar's
-  /// "Show on plan" jump is a one-off navigation — it must not silently
-  /// overwrite the default level the member chose deliberately via
-  /// [select]. The transient choice lasts until the next [select] or
-  /// until this notifier rebuilds (e.g. workspace switch).
-  void showTransient(String levelId) {
-    state = AsyncData(levelId);
-  }
 }

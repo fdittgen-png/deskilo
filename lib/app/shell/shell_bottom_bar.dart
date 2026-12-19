@@ -84,9 +84,6 @@ abstract final class ShellBarMetrics {
       MediaQuery.sizeOf(context).height < shortScreenHeight
           ? barHeightShort
           : barHeight;
-
-  static double shownHeightOf(BuildContext context) =>
-      barHeightOf(context) + rise;
 }
 
 /// One flat tab of the [ShellBottomBar] — icon, label, selected state.

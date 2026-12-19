@@ -42,5 +42,13 @@
   "applicationReplyFailed": "Your message was not sent. Your draft is kept; please try again.",
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
+  },
+  "applicationsColumnWorkspace": "Workspace",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
+  "applicationsColumnDate": "Requested on",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
   }
 }

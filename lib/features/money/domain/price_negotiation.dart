@@ -91,8 +91,6 @@ class PriceNegotiation {
   final NegotiationDeal? active;
   final NegotiationDeal? pending;
 
-  bool get isOnTariff => active == null && pending == null;
-
   PriceNegotiation copyWith({NegotiationDeal? active, NegotiationDeal? pending}) =>
       PriceNegotiation(
         defaultFeeCents: defaultFeeCents,

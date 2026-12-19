@@ -24,6 +24,7 @@ String firmwarePackageRefusalText(AppLocalizations l10n, FirmwarePackageRefused 
   FirmwarePackageProblem.otherChip => l10n.boardInstallRefusedOtherChip,
   FirmwarePackageProblem.imageChanged => l10n.boardInstallRefusedImageChanged,
   FirmwarePackageProblem.imageMissing => l10n.boardInstallRefusedImageMissing(refused.detail),
+  FirmwarePackageProblem.duplicateName => l10n.boardInstallRefusedDuplicateName(refused.detail),
 };
 
 /// Why the settings are not written; null for a problem the form cannot have (it offers three networks and the board's

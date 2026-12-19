@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Solicitado el",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Espacio de trabajo",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No hay solicitudes de acceso.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -735,6 +743,10 @@
   "attentionAdmit": "{count, plural, one{Admitir a 1 persona que pide unirse} other{Admitir a {count} personas que piden unirse}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Asunto",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirmar el idioma de los documentos",
   "attentionDecide": "Decidir: {subject}",
@@ -3428,6 +3440,15 @@
   "boardInstallPackageRequired": "Elija los archivos del paquete.",
   "boardInstallPick": "Elegir los archivos del paquete",
   "boardInstallPickHelper": "install.json y las imágenes que nombra, tal como las empaqueta la compilación del firmware.",
+  "boardInstallRefusedDuplicateName": "Dos de los archivos elegidos se llaman {file}. No se ha escrito nada: elija cada archivo del paquete una sola vez.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "boardInstallRefusedImageChanged": "Una imagen no es lo que dice el paquete. No se ha escrito nada: vuelva a obtener el paquete.",
   "boardInstallRefusedImageMissing": "El paquete nombra {file}, que no se eligió con él.",
   "boardInstallRefusedOtherBoard": "Este paquete está hecho para otro modelo de terminal. No se ha escrito nada.",
@@ -9724,11 +9745,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "El archivo no es un texto que esta aplicación pueda leer (no está en UTF-8). No se ha cambiado nada.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "El archivo es más grande de lo que admite este lugar. No se ha cambiado nada.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "No se pudo abrir el archivo: este navegador o dispositivo no lo entregó. No se ha cambiado nada. Vuelva a elegir el archivo; si vuelve a ocurrir, guárdelo en este dispositivo y elíjalo desde allí.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "No se pudo guardar el archivo: {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "No se pudo guardar el archivo, y el archivo que debía sustituir no se pudo restaurar. Su contenido anterior se conserva en {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -15891,6 +15933,10 @@
   },
   "messageRequestsHint": "Estas personas no están entre quienes eligió para poder contactarle. No se les avisa de su decisión.",
   "messageRequestsTitle": "Solicitudes de mensaje",
+  "messageSearchColumnFound": "Resultado",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Grupos",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"

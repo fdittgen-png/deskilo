@@ -1315,6 +1315,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Nachricht wurde nicht gesendet. Ihr Entwurf bleibt erhalten; bitte versuchen Sie es erneut.';
 
   @override
+  String get applicationsColumnDate => 'Angefragt am';
+
+  @override
+  String get applicationsColumnWorkspace => 'Arbeitsbereich';
+
+  @override
   String get applicationsEmpty => 'Keine Arbeitsplatzanfragen.';
 
   @override
@@ -1735,6 +1741,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Betrifft';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -6460,6 +6469,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json und die darin genannten Abbilder, so wie der Firmware-Build sie packt.';
+
+  @override
+  String boardInstallRefusedDuplicateName(String file) {
+    return 'Zwei der gewählten Dateien heißen $file. Nichts wurde geschrieben: Wählen Sie jede Datei des Pakets nur einmal.';
+  }
 
   @override
   String get boardInstallRefusedImageChanged =>
@@ -16648,8 +16662,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fileOpenSaved => 'Öffnen';
 
   @override
+  String get fileReadRefusedNotText =>
+      'Die Datei ist kein Text, den diese App lesen kann (sie ist nicht UTF-8). Nichts wurde geändert.';
+
+  @override
+  String get fileReadRefusedTooLarge =>
+      'Die Datei ist größer, als diese Stelle liest. Nichts wurde geändert.';
+
+  @override
+  String get fileReadRefusedUnreadable =>
+      'Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde geändert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.';
+
+  @override
   String fileSaveFailedBecause(String reason) {
     return 'Datei konnte nicht gespeichert werden: $reason.';
+  }
+
+  @override
+  String fileSaveFailedEarlierKept(String path) {
+    return 'Die Datei konnte nicht gespeichert werden, und die Datei, die sie ersetzen sollte, konnte nicht wiederhergestellt werden. Ihr früherer Inhalt liegt in $path.';
   }
 
   @override
@@ -28055,6 +28086,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Nachrichtenanfragen';
+
+  @override
+  String get messageSearchColumnFound => 'Ergebnis';
 
   @override
   String get messageSearchGroups => 'Gruppen';

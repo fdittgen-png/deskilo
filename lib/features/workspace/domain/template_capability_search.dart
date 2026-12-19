@@ -153,8 +153,6 @@ class TemplateMatch {
   /// state, so "disabled" and "unspecified" read differently.
   final List<String> unmet;
   final int score;
-
-  bool get satisfiesAll => unmet.isEmpty;
 }
 
 /// Each template against [query]. Templates failing a requirement or

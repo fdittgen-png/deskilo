@@ -14,10 +14,8 @@ import '../../features/plan/domain/level.dart';
 import '../../features/plan/domain/office.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/workspace/domain/workspace_role.dart';
-import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
-import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
 import 'data/einvoice_inbox_repository.dart';
@@ -25,10 +23,8 @@ import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/plan_resource_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/supplier_repository.dart';
-import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
 import 'data/workspace_roles_repository.dart';
 import 'demo_space_listing.dart';
@@ -61,7 +57,7 @@ class DemoTwinSource {
   final Map<String, List<String>> assignments;
 }
 
-class DemoTwinData implements DemoSpaceParts {
+class DemoTwinData with DemoOwnStores {
   DemoTwinData._({
     required this.workspaces,
     required this.floorPlan,
@@ -174,18 +170,4 @@ class DemoTwinData implements DemoSpaceParts {
 
   /// Its own (empty) suppliers, received invoices and purchases.
   final DemoPurchasing purchasing;
-
-  @override
-  final credits = FakeCreditRepository();
-  @override
-  final accessories = FakeAccessoryRepository();
-  @override
-  final chargingStations = FakeChargingStationRepository();
-  @override
-  final fields = FakeWorkspaceFields();
-  @override
-  @override
-  final roles = FakeWorkspaceRoles();
-  @override
-  late final planResources = FakePlanResourceRepository(floorPlan);
 }

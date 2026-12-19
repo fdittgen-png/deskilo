@@ -48,5 +48,9 @@
   "@featureCustomFieldsDesc": {
     "description": "#1288 custom fields: featureCustomFieldsDesc"
   },
-  "attentionReviewReversals": "{count, plural, one{Esaminare 1 pagamento stornato dal fornitore} other{Esaminare {count} pagamenti stornati dal fornitore}}"
+  "attentionReviewReversals": "{count, plural, one{Esaminare 1 pagamento stornato dal fornitore} other{Esaminare {count} pagamenti stornati dal fornitore}}",
+  "attentionColumnAbout": "Oggetto",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
+  }
 }

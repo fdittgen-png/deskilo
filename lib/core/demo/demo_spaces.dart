@@ -52,7 +52,8 @@ enum DemoSpaceKey {
   /// freelancer's business (#4168), which only its owner, Bruno, belongs to.
   static List<DemoSpaceKey> get listedAtStart => [
     for (final key in values)
-      if (key != house && key != freelancer && key != shop && key != studio) key,
+      if (key != house && key != freelancer && key != shop && key != studio)
+        key,
   ];
 
   final String id;
@@ -86,6 +87,25 @@ abstract interface class DemoSpaceParts {
   FakeWorkspaceFields get fields;
   FakeWorkspaceRoles get roles;
   FakePlanResourceRepository get planResources;
+}
+
+/// #5163 — the stores every space other than the main one starts with empty:
+/// its own instances, made with the space, so nothing of another space
+/// answers for it. A space that has data for one (a city's roles, its
+/// charger) seeds it into these after it is made.
+mixin DemoOwnStores implements DemoSpaceParts {
+  @override
+  final credits = FakeCreditRepository();
+  @override
+  final accessories = FakeAccessoryRepository();
+  @override
+  final chargingStations = FakeChargingStationRepository();
+  @override
+  final fields = FakeWorkspaceFields();
+  @override
+  final roles = FakeWorkspaceRoles();
+  @override
+  late final planResources = FakePlanResourceRepository(floorPlan);
 }
 
 /// One value for each of the Demo's spaces, each made when it is first asked
@@ -135,8 +155,7 @@ extension DemoFixtureSpaces on DemoFixture {
   DemoSpaces<FakeWorkspaceRepository> get spaceWorkspaces =>
       DemoSpaces((key) => space(key).workspaces);
 
-  DemoSpaces<DemoMoney> get spaceMoney =>
-      DemoSpaces((key) => space(key).money);
+  DemoSpaces<DemoMoney> get spaceMoney => DemoSpaces((key) => space(key).money);
 
   DemoSpaces<FakeFloorPlanRepository> get spaceFloorPlans =>
       DemoSpaces((key) => space(key).floorPlan);

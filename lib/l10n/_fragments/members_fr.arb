@@ -415,5 +415,9 @@
   "groupNewTitle": "Nouveau groupe",
   "groupNameLabel": "Nom",
   "groupNameNeeded": "Donnez un nom au groupe.",
-  "groupNameTaken": "Un groupe porte déjà ce nom."
+  "groupNameTaken": "Un groupe porte déjà ce nom.",
+  "messageSearchColumnFound": "Résultat",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  }
 }

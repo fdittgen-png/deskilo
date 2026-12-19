@@ -56,7 +56,8 @@ Future<_Calls> _pump(
   WidgetTester tester, {
   String? from,
   String? to,
-  Size size = const Size(800, 1400),
+  // #4795 -- a phone: the rows are the table's cards; the desk's table has its own group below.
+  Size size = const Size(400, 1400),
 }) async {
   final calls = _Calls();
   await pumpStateScreen(

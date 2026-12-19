@@ -20,6 +20,7 @@
 // not mistaken for a Dart function.
 import 'dart:io';
 
+part 'reach.dart';
 part 'surface.dart';
 
 /// Why a declaration is listed.
