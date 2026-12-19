@@ -189,10 +189,13 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) => _status('unreconcile_bank_line_out_v1', {
     'p_line_id': lineId,
     'p_reason': reason,
     'p_request_id': requestId,
+    // #5202 -- the four-parameter overload only when a payment is named.
+    'p_outgoing_payment_id': ?paymentId,
   });
 
   @override
@@ -234,7 +237,86 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) => _status('reverse_bank_line_bill_payment_v1', {
+    'p_line_id': lineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+    'p_outgoing_payment_id': ?paymentId,
+  });
+
+  @override
+  Future<BankLineStatus?> linkPayout(
+    String lineId, {
+    required String payoutId,
+    required String requestId,
+  }) => _status('link_bank_line_payout_v1', {
+    'p_line_id': lineId,
+    'p_payout_id': payoutId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> setAside(
+    String lineId, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  }) => _status('set_aside_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_kind': kind.wire,
+    'p_note': note,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> reopen(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  }) => _status('reopen_bank_line_v1', {
+    'p_line_id': lineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> attachDeclared(
+    String lineId, {
+    required String paymentLedgerId,
+    required String requestId,
+  }) => _status('attach_bank_line_payment_v1', {
+    'p_line_id': lineId,
+    'p_payment_ledger_id': paymentLedgerId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> reconcileRefund(
+    String lineId, {
+    required String invoiceId,
+    required String requestId,
+  }) => _status('reconcile_bank_line_refund_v1', {
+    'p_line_id': lineId,
+    'p_invoice_id': invoiceId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async =>
+      PurchaseBankLines.fromJson(
+        await _client.rpc<Object?>(
+          'purchase_bank_lines_v1',
+          params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
+        ),
+      );
+
+  @override
+  Future<BankLineStatus?> unreconcileRefund(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  }) => _status('unreconcile_bank_line_refund_v1', {
     'p_line_id': lineId,
     'p_reason': reason,
     'p_request_id': requestId,

@@ -24,6 +24,8 @@ declare
   v_cat_given text := nullif(btrim(coalesce(p_payload ->> 'category', '')), '');
   v_cat_id uuid;
   v_cat_text text;
+  -- #5201: the bank debit a new bill is recorded from.
+  v_source_line uuid := nullif(p_payload ->> 'source_bank_line_id', '')::uuid;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   select m.id into v_me from public.members m
@@ -83,6 +85,26 @@ begin
 
   if v_id is null then
     if coalesce(p_expected_revision, 0) <> 0 then raise exception 'stale revision'; end if;
+    -- #5201: an open debit of this space with something left, which no other live bill names.
+    if v_source_line is not null then
+      -- The gate of the other bank writes: no assistant's token, the bank import on, and the right to read it.
+      if public.mcp_is_delegated() or not public.feature_effective(p_workspace_id, 'bankImport')
+         or not (public.bank_statement_reader(p_workspace_id)
+                 or public.has_permission(p_workspace_id, 'recordOutgoingPayments')) then
+        raise exception 'you may not read the bank statements' using errcode = '42501';
+      end if;
+      if v_kind <> 'bill' or not exists (
+           select 1 from public.bank_statement_lines l
+            where l.id = v_source_line and l.workspace_id = p_workspace_id and l.amount_cents < 0
+              and l.state = 'open' and l.invoice_id is null and public.bank_line_left_cents(l) > 0) then
+        raise exception 'a bill is recorded from an open debit of this space''s bank' using errcode = 'DKB02';
+      end if;
+      if exists (select 1 from public.purchase_documents d
+                  where d.workspace_id = p_workspace_id and d.source_bank_line_id = v_source_line
+                    and d.state not in ('rejected', 'cancelled')) then
+        raise exception 'this bank movement already has a bill' using errcode = 'DKB01';
+      end if;
+    end if;
     -- #4512: a category named by identity or by its code is one of the business's own; none is a draft not yet categorised
     if nullif(p_payload ->> 'category_id', '') is not null or v_cat_given is not null then
       select r.category_id, r.snapshot into v_cat_id, v_cat_text
@@ -91,13 +113,13 @@ begin
     insert into public.purchase_documents
       (workspace_id, kind, currency, category, category_id, supplier_id, original_reference, original_date,
        received_on, service_from, service_to, due_on, submitter_member_id, payer_kind,
-       payer_member_id, original_document_id)
+       payer_member_id, original_document_id, source_bank_line_id)
     values
       (p_workspace_id, v_kind, v_currency, coalesce(v_cat_text, ''), v_cat_id,
        v_supplier, left(coalesce(p_payload ->> 'original_reference', ''), 200),
        nullif(p_payload ->> 'original_date', '')::date, nullif(p_payload ->> 'received_on', '')::date,
        nullif(p_payload ->> 'service_from', '')::date, nullif(p_payload ->> 'service_to', '')::date,
-       nullif(p_payload ->> 'due_on', '')::date, v_me, v_payer, v_payer_member, v_original)
+       nullif(p_payload ->> 'due_on', '')::date, v_me, v_payer, v_payer_member, v_original, v_source_line)
     returning * into v_doc;
   else
     select * into v_doc from public.purchase_documents

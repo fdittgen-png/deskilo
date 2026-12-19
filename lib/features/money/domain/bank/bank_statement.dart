@@ -188,7 +188,7 @@ class BankLine {
   final String remittance;
 
   /// #5067 -- what the bank's label names it (a transfer, a card payment, ...), read from the label's prefix; null when
-  /// the file says nothing of it. Shown, not stored.
+  /// the file says nothing of it. #5205 -- stored with the line by its name, and read back on the stored line.
   final BankLineKind? kind;
 
   /// The line as the import RPC stores it (`import_bank_statement`).
@@ -204,6 +204,7 @@ class BankLine {
     'reference': reference,
     'end_to_end_id': endToEndId,
     'remittance': remittance,
+    if (kind case final k?) 'kind': k.name,
   };
 }
 

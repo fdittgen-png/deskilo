@@ -5,7 +5,9 @@
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
 // Once the attendance is closed the page says so, and a person left as not come can only be reported as checked in late:
 // a request validators decide (1178), the place unchanged until they do. #3635 -- and someone who walks in is added
-// from here: booked and checked in in one step.
+// from here: booked and checked in in one step. #5254 -- a command whose answer was lost waits on the device: its place
+// says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
+// review" until someone has seen it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,6 +30,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_roster_commands.dart';
+import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'session_roster_words.dart';
@@ -104,6 +107,14 @@ class _Places extends ConsumerWidget {
         .watch(myPermissionsProvider)
         .contains(WorkspacePermission.checkInSessions);
     final started = !ref.watch(clockProvider).now().isBefore(roster.startsAt);
+    final key = (workspaceId: workspaceId, sessionId: roster.sessionId);
+    final queued = {
+      // what waits on the device only adds marks; unread, the roster stands as the server says
+      for (final e
+          in ref.watch(rosterOutboxEntriesProvider(key)).value ?? const <RosterOutboxEntry>[]) // empty-ok: marks only
+        e.bookingId: e,
+    };
+    final unsent = queued.values.where((e) => e.mark == RosterOutboxMark.unsent).length;
     final where = [
       if (roster.room case final room? when room.isNotEmpty) room,
       roster.practitioner,
@@ -140,6 +151,20 @@ class _Places extends ConsumerWidget {
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.sm),
+        // #5254 -- what waits on the device, and sending it now (the roster's read delivers it)
+        if (unsent > 0)
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            children: [
+              Text(l10n.sessionRosterNotSentCount(unsent), key: const ValueKey('roster-unsent')),
+              TextButton(
+                key: const ValueKey('roster-send-queued'),
+                onPressed: () => ref.invalidate(sessionRosterProvider(key)),
+                child: Text(l10n.sessionRosterSendAgain),
+              ),
+            ],
+          ),
         // #3635 -- someone who walks in: booked and checked in in one step, while the attendance is open
         if (mayCheckIn && !roster.closed)
           Align(
@@ -164,6 +189,8 @@ class _Places extends ConsumerWidget {
               acts: mayCheckIn && !roster.closed,
               reportsLate: mayCheckIn && roster.closed,
               started: started,
+              sessionId: roster.sessionId,
+              queued: queued[p.bookingId],
             ),
       ],
     );
@@ -177,9 +204,15 @@ class _PlaceTile extends ConsumerWidget {
     required this.acts,
     required this.reportsLate,
     required this.started,
+    required this.sessionId,
+    this.queued,
   });
 
   final RosterPlace place;
+  final String sessionId;
+
+  /// #5254 -- this place's command kept on the device, if any.
+  final RosterOutboxEntry? queued;
   final String workspaceId;
 
   /// The person may act and the attendance is open.
@@ -203,6 +236,7 @@ class _PlaceTile extends ConsumerWidget {
             ?rosterViaWords(l10n, place.path),
           ].join(' · ')
         : rosterStateWords(l10n, state);
+    final waits = queued?.mark == RosterOutboxMark.unsent;
     return Card(
       key: ValueKey('roster-place-${place.bookingId}'),
       child: Padding(
@@ -212,7 +246,9 @@ class _PlaceTile extends ConsumerWidget {
           children: [
             Text(place.person, style: Theme.of(context).textTheme.titleSmall),
             Text(status, key: ValueKey('roster-state-${place.bookingId}')),
+            if (queued case final q?) _QueuedNote(entry: q, workspaceId: workspaceId),
             if (acts &&
+                !waits &&
                 (state.canCheckIn ||
                     state.canMarkAbsent ||
                     state == RosterPlaceState.noShow)) ...[
@@ -244,7 +280,7 @@ class _PlaceTile extends ConsumerWidget {
                 ],
               ),
             ],
-            if (reportsLate && state == RosterPlaceState.noShow) ...[
+            if (reportsLate && !waits && state == RosterPlaceState.noShow) ...[
               const SizedBox(height: AppSpacing.sm),
               Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -273,7 +309,7 @@ class _PlaceTile extends ConsumerWidget {
     ref,
     () => ref
         .read(sessionRosterCommandsProvider)
-        .checkIn(workspaceId, bookingId: place.bookingId),
+        .checkIn(workspaceId, bookingId: place.bookingId, sessionId: sessionId),
     (l10n) => l10n.sessionRosterCheckedIn(place.person),
   );
 
@@ -286,7 +322,7 @@ class _PlaceTile extends ConsumerWidget {
     ref,
     () => ref
         .read(sessionRosterCommandsProvider)
-        .markAttendance(workspaceId, bookingId: place.bookingId, came: came),
+        .markAttendance(workspaceId, bookingId: place.bookingId, came: came, sessionId: sessionId),
     (l10n) => came
         ? l10n.sessionRosterBookedAgain(place.person)
         : l10n.sessionRosterMarkedAbsent(place.person),
@@ -314,6 +350,10 @@ class _PlaceTile extends ConsumerWidget {
           context,
           knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed,
         );
+      case RosterCommandQueued():
+        // kept on the device: the place says so, and the roster's next read sends it
+        ref.invalidate(rosterOutboxEntriesProvider);
+        AppSnack.info(context, l10n.sessionRosterQueued(place.person));
       case RosterCommandLost():
         AppSnack.error(
           context,
@@ -325,5 +365,40 @@ class _PlaceTile extends ConsumerWidget {
           ),
         );
     }
+  }
+}
+
+/// #5254 -- a place's command kept on the device: not sent yet, or delivered after the close and waiting for a decision
+/// (seen, the note goes).
+class _QueuedNote extends ConsumerWidget {
+  const _QueuedNote({required this.entry, required this.workspaceId});
+
+  final RosterOutboxEntry entry;
+  final String workspaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final id = entry.bookingId;
+    if (entry.mark == RosterOutboxMark.unsent) {
+      return Text(l10n.sessionRosterNotSent, key: ValueKey('roster-not-sent-$id'));
+    }
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      children: [
+        Text(l10n.sessionRosterNeedsReview, key: ValueKey('roster-needs-review-$id')),
+        TextButton(
+          key: ValueKey('roster-review-seen-$id'),
+          onPressed: () async {
+            final owner = ref.read(rosterOutboxOwnerProvider)(workspaceId);
+            if (owner == null) return;
+            await ref.read(rosterOutboxProvider).dismiss(owner, entry.requestId);
+            ref.invalidate(rosterOutboxEntriesProvider);
+          },
+          child: Text(l10n.commonOk),
+        ),
+      ],
+    );
   }
 }

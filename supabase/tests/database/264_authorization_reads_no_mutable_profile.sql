@@ -44,7 +44,9 @@ language sql immutable as $q$
     ('get_setup_step_draft',
      'renders updated_by_name through profile_full_name; the match is the draft row''s own v.updated_at, not the profile''s'),
     ('move_payment_credit_v1',
-     'reads the receiving member''s name only for the moved credit''s ledger description; access is decided before, by bank_import_actor(issueInvoices), never by a profile column');
+     'reads the receiving member''s name only for the moved credit''s ledger description; access is decided before, by bank_import_actor(issueInvoices), never by a profile column'),
+    ('bank_statement_lines_v1',
+     'shows the customer''s name through profile_full_name beside a payment and, BK1 (#5213), a declared payment; access is decided before, by the statement''s workspace rights (viewFinances, issueInvoices, recordOutgoingPayments), never by a profile column');
 $q$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 

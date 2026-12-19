@@ -2744,6 +2744,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose a movement of money in on the left: its open invoices are listed here.';
 
   @override
+  String get bankChooseOtherEnd => 'Not an invoice: other choices';
+
+  @override
   String bankConfirmReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2856,6 +2859,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankCsvValueDate => 'Value date column';
 
   @override
+  String get bankDetachBody =>
+      'The movement becomes open again. The customer\'s declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.';
+
+  @override
+  String get bankDetachConfirm => 'Detach';
+
+  @override
+  String get bankDetachTitle => 'Detach from the declared payment?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2948,8 +2961,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankLineBillApproved => 'Approved: pay with this line';
+
+  @override
+  String get bankLineBillAwaiting => 'Bill awaiting approval';
+
+  @override
   String bankLineCustomerPayment(String name) {
     return '$name\'s payment, to assign in Invoices';
+  }
+
+  @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+      zero: 'no invoice',
+    );
+    return 'Declared payment of $payer · $_temp0';
   }
 
   @override
@@ -2980,6 +3011,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineKindTransfer => 'Transfer';
 
   @override
+  String bankLineLeftToMap(String left, String total) {
+    return '$left of $total still to map';
+  }
+
+  @override
   String bankLineMatched(String number) {
     return 'Settles $number';
   }
@@ -2989,6 +3025,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineOpen => 'To match';
+
+  @override
+  String bankLinePayout(String provider, String reference) {
+    return '$provider payout $reference arrived';
+  }
 
   @override
   String bankLinePending(String number) {
@@ -3002,7 +3043,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineRecorded => 'Payment recorded, no invoice yet';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Refund of credit note $number';
+  }
+
+  @override
   String get bankLineReview => 'Possibly imported already: review it';
+
+  @override
+  String bankLineSetAside(String kind) {
+    return 'Set aside: $kind';
+  }
 
   @override
   String bankLineSuggested(String number, String why) {
@@ -3013,7 +3064,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankMatchAsPayment => 'No invoice yet: a customer\'s payment';
 
   @override
+  String get bankMatchAsPayout => 'A provider\'s payout arrived';
+
+  @override
   String get bankMatchConfirm => 'Confirm';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Payments the customer declared';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+      zero: 'no invoice',
+    );
+    return 'Paid $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3050,10 +3119,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutNone => 'No payment of this amount is recorded as made.';
 
   @override
+  String get bankOutOpenBill => 'Open the bill';
+
+  @override
   String get bankOutPaymentsHeading => 'Payments reported as made';
 
   @override
+  String get bankOutRecordBill => 'Record the supplier\'s bill';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Credit note $number · refunded $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Refunds paid on credit notes';
+
+  @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankOutUndoPayment => 'Undo a payment';
 
   @override
   String get bankPageBack => 'Back to the statements';
@@ -3091,6 +3177,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankPayerTitle => 'Whose payment is it?';
+
+  @override
+  String get bankPayoutBody =>
+      'The movement is marked as the arrival of this payout. The payments it carries are settled by the provider\'s report, which also records the payout in the books: nothing is recorded here.';
+
+  @override
+  String get bankPayoutConfirm => 'Mark it arrived';
+
+  @override
+  String bankPayoutLine(String reference, String day) {
+    return '$reference · expected $day';
+  }
+
+  @override
+  String bankPayoutSuggested(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+    );
+    return 'suggested: same amount, expected within $_temp0';
+  }
+
+  @override
+  String get bankPayoutTitle => 'Which payout arrived?';
 
   @override
   String get bankPreviewAccount => 'Bank account';
@@ -3324,6 +3436,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankReopenBody =>
+      'The movement is open again and waits to be mapped. What it was stays on record with your reason.';
+
+  @override
+  String get bankReopenConfirm => 'Reopen';
+
+  @override
+  String get bankReopenTitle => 'Reopen this movement?';
+
+  @override
   String get bankReviewBody =>
       'Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.';
 
@@ -3335,6 +3457,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReviewTitle => 'Imported already?';
+
+  @override
+  String get bankSetAsideAction => 'Set aside';
+
+  @override
+  String get bankSetAsideBody =>
+      'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.';
+
+  @override
+  String get bankSetAsideKindBankFee => 'Bank fee';
+
+  @override
+  String get bankSetAsideKindLabel => 'What it is';
+
+  @override
+  String get bankSetAsideKindOther => 'Other';
+
+  @override
+  String get bankSetAsideKindOwnTransfer => 'Transfer between own accounts';
+
+  @override
+  String get bankSetAsideKindPrivate => 'Private';
+
+  @override
+  String get bankSetAsideKindTax => 'Tax';
+
+  @override
+  String get bankSetAsideNoteLabel => 'Note';
+
+  @override
+  String get bankSetAsideNoteRequired => 'Say what this movement is.';
+
+  @override
+  String get bankSetAsideTitle => 'Set this movement aside?';
 
   @override
   String bankStatementCounts(int count, int open) {
@@ -3417,11 +3573,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankUndoReasonRequired => 'Say why the reconciliation is undone.';
 
   @override
+  String get bankUndoRefundBody =>
+      'The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.';
+
+  @override
   String get bankUndoReverseBill =>
       'Also reverse the payment of the bill: the bill is open again';
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';
+
+  @override
+  String get bankUndoWhichPayment => 'Which payment is undone?';
 
   @override
   String get bankUnmatchBody =>
@@ -3532,6 +3695,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get biAssetsRegisterOff =>
       'The equipment register is off: no capital addition is known.';
+
+  @override
+  String biBankAccountFigure(String account, String amount) {
+    return '$account: $amount';
+  }
+
+  @override
+  String biBankCoverage(String account, String first, String last) {
+    return '$account: the statements cover $first to $last.';
+  }
+
+  @override
+  String get biBankCoveragePartial =>
+      'The statements do not cover every day of the period: a day without a statement is unknown, not zero.';
+
+  @override
+  String get biBankDateBasis =>
+      'Dated by the bank\'s booking day, per account in its own currency.';
+
+  @override
+  String get biBankInflowsDefinition =>
+      'What entered the account: every line of the imported statements booked in the period, duplicates left out.';
+
+  @override
+  String get biBankInflowsTitle => 'Into the bank';
+
+  @override
+  String get biBankNoStatements => 'No bank statement has been imported.';
+
+  @override
+  String get biBankOutflowsDefinition =>
+      'What left the account: every line of the imported statements booked in the period, duplicates left out.';
+
+  @override
+  String get biBankOutflowsTitle => 'Out of the bank';
+
+  @override
+  String get biBankOwnTransfers =>
+      'A transfer between two of the space\'s own accounts appears in both.';
+
+  @override
+  String biBankRecordedApart(String amount) {
+    return '$amount recorded as a customer\'s payment whose invoice is still to be named, counted here.';
+  }
+
+  @override
+  String biBankSetAsideApart(String amount) {
+    return '$amount set aside (a fee, a tax, a transfer, a private movement), counted here.';
+  }
+
+  @override
+  String get biBankSeveralAccounts =>
+      'Several accounts: each is shown on its own. Accounts and currencies are never added together.';
+
+  @override
+  String biBankUnallocatedBasis(String inAmount, String outAmount) {
+    return '$inAmount in, $outAmount out';
+  }
+
+  @override
+  String get biBankUnallocatedDefinition =>
+      'The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.';
+
+  @override
+  String get biBankUnallocatedTitle => 'Bank lines not yet explained';
+
+  @override
+  String biBankUnexplainedPart(String amount) {
+    return '$amount of it not yet explained';
+  }
+
+  @override
+  String get biBasisBankBookingDate => 'the bank\'s booking day';
 
   @override
   String get biBasisBookValuePeriod => 'period of the book values';
@@ -3818,6 +4054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biCoverageRecordedHistory => 'recorded history';
 
   @override
+  String get biCoverageStatementPeriods =>
+      'the days the imported statements cover';
+
+  @override
   String get biCurrentBasis =>
       'The whole period is included. Comparison with a completed period is not like-for-like.';
 
@@ -4030,6 +4270,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorBackToEdit => 'Back to editing';
 
   @override
+  String get biEditorBasisBankBooking => 'by the bank\'s booking day';
+
+  @override
   String get biEditorBasisBookValue => 'by book period';
 
   @override
@@ -4085,6 +4328,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorCoverageHistory => 'recorded history';
+
+  @override
+  String get biEditorCoverageStatements => 'imported statements only';
 
   @override
   String get biEditorCoverageTodayOnly => 'today only, no history';
@@ -33905,9 +34151,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseBankFrom(String day, String amount) {
+    return 'Recorded from the bank line of $day: $amount';
+  }
+
+  @override
+  String purchaseBankPaidBy(String day, String amount) {
+    return 'Paid by the bank line of $day: $amount';
+  }
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Purchase order $reference';
   }
+
+  @override
+  String get purchaseBillNoCategory => 'No category';
 
   @override
   String get purchaseBillNoOrder => 'No order';
@@ -40722,10 +40981,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterMine => 'Mine';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'Needs review: the check-in arrived after the attendance closed and waits for a decision.';
+
+  @override
   String get sessionRosterNextDay => 'Next day';
 
   @override
   String get sessionRosterNone => 'No class on this day.';
+
+  @override
+  String get sessionRosterNotSent => 'Not sent yet';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes not sent yet',
+      one: '$count change not sent yet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Participants';
@@ -40736,6 +41013,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person: not sent yet. It is sent when the connection is back.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Report a late check-in';
@@ -41140,6 +41422,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
@@ -41153,7 +41439,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintBankMatchWindowDays =>
-      'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.';
+      'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.';
 
   @override
   String get settingHintBiBatchMaxRequests =>
@@ -41330,6 +41616,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'A larger file is refused before it is read, and nothing is received.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -41538,6 +41828,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'A larger design or layout file is refused before it is read, and the design is not changed.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -41752,6 +42046,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'A larger file is refused before it is read, and nothing is restored.';
+
+  @override
   String get settingHistory => 'History';
 
   @override
@@ -41783,6 +42081,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Support window for older apps';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Largest valuation file';
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
@@ -41948,6 +42250,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Days before a first reminder';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Largest supplier e-invoice file';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42135,6 +42441,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'Unreferenced invoice PDFs';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Largest report design file';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42331,6 +42641,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelVatViesEvidenceDays => 'VAT-number check freshness';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Largest configuration file to restore';
 
   @override
   String settingMaxOnly(String max, String unit) {

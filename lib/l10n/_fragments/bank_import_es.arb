@@ -82,7 +82,7 @@
   "settingLabelBankImportMaxLines": "Movimientos por extracto bancario",
   "settingHintBankImportMaxLines": "Un extracto con más se rechaza entero; divídalo por periodo en el banco.",
   "settingLabelBankMatchWindowDays": "Ventana de facturas para un pago sin referencia",
-  "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Siempre confirma una persona.",
+  "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.",
   "bankCsvColumn": "Columna {n} ({first})",
   "bankCsvHeader": "La primera fila nombra las columnas",
   "bankCsvCurrencyColumn": "Columna de la moneda, si el archivo la tiene",

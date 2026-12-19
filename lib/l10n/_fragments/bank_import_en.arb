@@ -419,7 +419,7 @@
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
   },
-  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.",
+  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider's payout is suggested when its expected day is as many days from the payment. A person always confirms.",
   "@settingHintBankMatchWindowDays": {
     "description": "#2380 Settings hint: the window of a suggestion by amount."
   },

@@ -76,6 +76,7 @@ BankImportPreview _previewBankImport(
         reference: l.reference,
         endToEndId: l.endToEndId,
         remittance: l.remittance,
+        kind: l.kind,
       ),
   ];
   final work = BankWorkList(stored, open, windowDays: windowDays);

@@ -2965,6 +2965,10 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
 5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor, y toque **Confirmar**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
 6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
+7. Dinero recibido de un proveedor de pagos: toque el movimiento y luego **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
+8. Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego **Apartar**. Elija **Qué es**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**.
+9. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
+10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque **Confirmar**.
 
 **Conviene saber**
 
@@ -2972,6 +2976,11 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
 - El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, **Pendiente**, hasta que se asigna.
+- Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.
+- Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.
+- **Reabrir** vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.
+- Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. **Separar** vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.
+- El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, que debe estar reembolsada por ese importe y confirmada. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
 
 ### Catálogo de abonos y bonos
@@ -10609,6 +10618,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 | La protección de la serie de numeración | Se rechaza un reinicio más frecuente que la fecha impresa en el número. | [Series de numeración](app:/settings/number-sequences), al guardar |
 | El control de madurez | Una función evaluada como **Alfa** o **Beta**. | Una confirmación antes de activarla y una insignia en cada interruptor |
 | El control de sustitución del plano | Sustituir el plano o los ajustes desde un archivo. | Un aviso de que no se puede deshacer. El plano se rechaza cuando ya existen reservas |
+| El control del tamaño de los archivos | Un archivo mayor de lo que el espacio lee: un extracto bancario, una configuración para restaurar, una factura electrónica de proveedor, un diseño o una maquetación de documento, las valoraciones del contable. Se rechaza antes de leerse y nada cambia. Los límites son **Tamaño máximo de un extracto bancario** (5 MiB salvo cambio), **Tamaño máximo de un archivo de configuración para restaurar** (10 MiB), **Tamaño máximo de una factura electrónica de proveedor** (10 MiB), **Tamaño máximo de un archivo de diseño de documento** (2 MiB) y **Tamaño máximo de un archivo de valoraciones** (2 MiB), que fija el operador de la plataforma. | «El archivo es más grande de lo que admite este lugar. No se ha cambiado nada.» Los límites: [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Ajustes de la plataforma (valores por defecto)**, en **Negocio** y **Ciclos de facturación** |
 
 **Conviene saber**
 

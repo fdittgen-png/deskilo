@@ -25,6 +25,7 @@ import '../domain/bi_report_snapshot.dart' show biPeriodMonths;
 import '../domain/bi_result.dart';
 import '../domain/bi_saved_view.dart';
 import '../domain/kpi_contract.dart';
+import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
 import 'bi_item_reader.dart';
@@ -155,6 +156,15 @@ Future<BiResult> biModuleResult(
     'vendors.payment_punctuality' ||
     'vendors.billing_lag' ||
     'vendors.delivery' => biVendorResult(
+      ref,
+      workspaceId,
+      moduleId,
+      period,
+      compared,
+    ),
+    'cash.bank_inflows' ||
+    'cash.bank_outflows' ||
+    'cash.bank_unallocated' => biBankResult(
       ref,
       workspaceId,
       moduleId,

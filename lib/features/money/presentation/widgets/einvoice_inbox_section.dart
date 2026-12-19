@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_limits.dart';
 import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -48,8 +49,10 @@ class EInvoiceInboxSection extends ConsumerWidget {
   /// Receives [file] — picked or dropped alike (#3623).
   Future<void> _receive(BuildContext context, WidgetRef ref, XFile file) async {
     final l10n = context.l10n;
-    // No size limit is configured for a supplier e-invoice yet.
-    final xml = await contentOrSay(context, readPickedText(file, maxBytes: null));
+    final maxBytes =
+        ref.read(pickedFileLimitProvider(PickedFileKind.supplierEInvoice));
+    final xml =
+        await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
     if (xml == null || !context.mounted) return;
     ReceivedEInvoice? received;
     final ok = await runGuarded(

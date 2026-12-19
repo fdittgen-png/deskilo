@@ -3566,6 +3566,10 @@
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
   },
+  "bankChooseOtherEnd": "Not an invoice: other choices",
+  "@bankChooseOtherEnd": {
+    "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
+  },
   "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
   "@bankConfirmReferences": {
     "description": "#2380 Lines sheet: confirm every match by structured reference.",
@@ -3705,6 +3709,18 @@
   "@bankCsvValueDate": {
     "description": "#2380 CSV sheet: the value date column."
   },
+  "bankDetachBody": "The movement becomes open again. The customer's declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.",
+  "@bankDetachBody": {
+    "description": "BK1 #5213 Body of the dialog that detaches a movement from a declared payment: what changes and what does not."
+  },
+  "bankDetachConfirm": "Detach",
+  "@bankDetachConfirm": {
+    "description": "BK1 #5213 Button that detaches a movement from a declared payment."
+  },
+  "bankDetachTitle": "Detach from the declared payment?",
+  "@bankDetachTitle": {
+    "description": "BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
@@ -3821,12 +3837,32 @@
       }
     }
   },
+  "bankLineBillApproved": "Approved: pay with this line",
+  "@bankLineBillApproved": {
+    "description": "#5201 Movement status: the bill recorded from this debit is approved and is paid from it."
+  },
+  "bankLineBillAwaiting": "Bill awaiting approval",
+  "@bankLineBillAwaiting": {
+    "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
   "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
   "@bankLineCustomerPayment": {
     "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
     "placeholders": {
       "name": {
         "type": "String"
+      }
+    }
+  },
+  "bankLineDeclared": "Declared payment of {payer} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}",
+  "@bankLineDeclared": {
+    "description": "BK1 #5213 Movement status: money in attached to a payment the customer declared and the business confirmed. payer is the customer's name, count the number of invoices the payment settled.",
+    "placeholders": {
+      "payer": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -3866,6 +3902,18 @@
   "@bankLineKindTransfer": {
     "description": "#5067 Bank import preview: a movement's kind from its bank label."
   },
+  "bankLineLeftToMap": "{left} of {total} still to map",
+  "@bankLineLeftToMap": {
+    "description": "#5202 Movement status: a debit partly mapped; both amounts arrive formatted in the line's currency.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineMatched": "Settles {number}",
   "@bankLineMatched": {
     "description": "#2380 Movement status: matched to an invoice.",
@@ -3882,6 +3930,18 @@
   "bankLineOpen": "To match",
   "@bankLineOpen": {
     "description": "#2380 Movement status: money in to match."
+  },
+  "bankLinePayout": "{provider} payout {reference} arrived",
+  "@bankLinePayout": {
+    "description": "#5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "bankLinePending": "{number}: awaiting approval",
   "@bankLinePending": {
@@ -3900,9 +3960,27 @@
   "@bankLineRecorded": {
     "description": "#2380 Movement status: the payment exists, settles no invoice yet."
   },
+  "bankLineRefund": "Refund of credit note {number}",
+  "@bankLineRefund": {
+    "description": "BK1 #5204 Movement status: money out that paid back the refund recorded on a credit note. number is the credit note's number, a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineReview": "Possibly imported already: review it",
   "@bankLineReview": {
     "description": "#2380 Movement status: it resembles a movement of another statement."
+  },
+  "bankLineSetAside": "Set aside: {kind}",
+  "@bankLineSetAside": {
+    "description": "#5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   },
   "bankLineSuggested": "Suggested: {number} ({why})",
   "@bankLineSuggested": {
@@ -3920,9 +3998,29 @@
   "@bankMatchAsPayment": {
     "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
   },
+  "bankMatchAsPayout": "A provider's payout arrived",
+  "@bankMatchAsPayout": {
+    "description": "#5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout."
+  },
   "bankMatchConfirm": "Confirm",
   "@bankMatchConfirm": {
     "description": "#2380 Match and reconcile dialogs: confirm."
+  },
+  "bankMatchDeclaredHeading": "Payments the customer declared",
+  "@bankMatchDeclaredHeading": {
+    "description": "BK1 #5213 Heading above the payments customers declared and the business confirmed, of the movement's amount, offered before any invoice."
+  },
+  "bankMatchDeclaredLine": "Paid {day} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}",
+  "@bankMatchDeclaredLine": {
+    "description": "BK1 #5213 Second line of a declared payment offered for money in: the day the customer said they paid, and the number of invoices it settled.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "bankMatchFailed": "The movement could not be matched. Nothing was changed.",
   "@bankMatchFailed": {
@@ -3978,13 +4076,41 @@
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."
   },
+  "bankOutOpenBill": "Open the bill",
+  "@bankOutOpenBill": {
+    "description": "#5201 Money-out dialog action: open the bill recorded from this debit."
+  },
   "bankOutPaymentsHeading": "Payments reported as made",
   "@bankOutPaymentsHeading": {
     "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
   },
+  "bankOutRecordBill": "Record the supplier's bill",
+  "@bankOutRecordBill": {
+    "description": "#5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed."
+  },
+  "bankOutRefundLine": "Credit note {number} · refunded {day}",
+  "@bankOutRefundLine": {
+    "description": "BK1 #5204 Second line of a refunded credit note offered for money out: its number (a reference) and the day the refund was recorded.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutRefundsHeading": "Refunds paid on credit notes",
+  "@bankOutRefundsHeading": {
+    "description": "BK1 #5204 Heading above the refunded credit notes a movement out may have paid back."
+  },
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
     "description": "#2380 Reconcile dialog title for money out."
+  },
+  "bankOutUndoPayment": "Undo a payment",
+  "@bankOutUndoPayment": {
+    "description": "#5202 Money-out dialog action on a debit partly mapped: undo one of its payments."
   },
   "bankPageBack": "Back to the statements",
   "@bankPageBack": {
@@ -4029,6 +4155,39 @@
   "bankPayerTitle": "Whose payment is it?",
   "@bankPayerTitle": {
     "description": "#5136 4a Dialog title: whose payment the money in is."
+  },
+  "bankPayoutBody": "The movement is marked as the arrival of this payout. The payments it carries are settled by the provider's report, which also records the payout in the books: nothing is recorded here.",
+  "@bankPayoutBody": {
+    "description": "#5136 4b Dialog text: what marking a payout arrived does and does not do."
+  },
+  "bankPayoutConfirm": "Mark it arrived",
+  "@bankPayoutConfirm": {
+    "description": "#5136 4b Dialog button: mark the chosen payout arrived by this movement."
+  },
+  "bankPayoutLine": "{reference} · expected {day}",
+  "@bankPayoutLine": {
+    "description": "#5136 4b Dialog row: a payout's own id and the day the provider said it arrives.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPayoutSuggested": "suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}",
+  "@bankPayoutSuggested": {
+    "description": "#5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPayoutTitle": "Which payout arrived?",
+  "@bankPayoutTitle": {
+    "description": "#5136 4b Dialog title: which payment provider's payout this money in is."
   },
   "bankPreviewAccount": "Bank account",
   "@bankPreviewAccount": {
@@ -4316,6 +4475,18 @@
       }
     }
   },
+  "bankReopenBody": "The movement is open again and waits to be mapped. What it was stays on record with your reason.",
+  "@bankReopenBody": {
+    "description": "#5136 4b Dialog text: what reopening a movement does."
+  },
+  "bankReopenConfirm": "Reopen",
+  "@bankReopenConfirm": {
+    "description": "#5136 4b Dialog button: reopen the movement."
+  },
+  "bankReopenTitle": "Reopen this movement?",
+  "@bankReopenTitle": {
+    "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
   "bankReviewBody": "Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.",
   "@bankReviewBody": {
     "description": "#2380 Review dialog: why the movement waits."
@@ -4331,6 +4502,50 @@
   "bankReviewTitle": "Imported already?",
   "@bankReviewTitle": {
     "description": "#2380 Review dialog title."
+  },
+  "bankSetAsideAction": "Set aside",
+  "@bankSetAsideAction": {
+    "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
+  },
+  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "@bankSetAsideBody": {
+    "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
+  },
+  "bankSetAsideKindBankFee": "Bank fee",
+  "@bankSetAsideKindBankFee": {
+    "description": "#5136 4b Kind of a movement set aside: a fee the bank charged."
+  },
+  "bankSetAsideKindLabel": "What it is",
+  "@bankSetAsideKindLabel": {
+    "description": "#5136 4b Dialog field label: the kind of the movement set aside."
+  },
+  "bankSetAsideKindOther": "Other",
+  "@bankSetAsideKindOther": {
+    "description": "#5136 4b Kind of a movement set aside: anything else; a note says what."
+  },
+  "bankSetAsideKindOwnTransfer": "Transfer between own accounts",
+  "@bankSetAsideKindOwnTransfer": {
+    "description": "#5136 4b Kind of a movement set aside: money moved between two accounts of the business."
+  },
+  "bankSetAsideKindPrivate": "Private",
+  "@bankSetAsideKindPrivate": {
+    "description": "#5136 4b Kind of a movement set aside: a private movement of the owner, not the business's."
+  },
+  "bankSetAsideKindTax": "Tax",
+  "@bankSetAsideKindTax": {
+    "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideNoteLabel": "Note",
+  "@bankSetAsideNoteLabel": {
+    "description": "#5136 4b Dialog field label: a note on the movement set aside."
+  },
+  "bankSetAsideNoteRequired": "Say what this movement is.",
+  "@bankSetAsideNoteRequired": {
+    "description": "#5136 4b Dialog error: a movement set aside as Other needs a note."
+  },
+  "bankSetAsideTitle": "Set this movement aside?",
+  "@bankSetAsideTitle": {
+    "description": "#5136 4b Dialog title: set a bank movement aside."
   },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
@@ -4430,6 +4645,10 @@
   "@bankUndoReasonRequired": {
     "description": "#2380 Undo dialog: the error when no reason is given."
   },
+  "bankUndoRefundBody": "The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.",
+  "@bankUndoRefundBody": {
+    "description": "BK1 #5204 Body of the dialog that undoes the reconciliation of a refund's movement: what changes and what does not."
+  },
   "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
   "@bankUndoReverseBill": {
     "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
@@ -4437,6 +4656,10 @@
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
     "description": "#2380 Undo dialog: the title, asking to undo a reconciliation of money out."
+  },
+  "bankUndoWhichPayment": "Which payment is undone?",
+  "@bankUndoWhichPayment": {
+    "description": "#5202 Undo dialog: the debit carries several payments; the person picks one."
   },
   "bankUnmatchBody": "The invoice becomes open again. The payment stays recorded, and this movement can be matched to it again. The match and why it was undone stay on record. The payment stays with this member: it can be matched again to one of their invoices, not to another member's.",
   "@bankUnmatchBody": {
@@ -4583,6 +4806,120 @@
   "biAssetsRegisterOff": "The equipment register is off: no capital addition is known.",
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
+  },
+  "biBankAccountFigure": "{account}: {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account}: the statements cover {first} to {last}.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "The statements do not cover every day of the period: a day without a statement is unknown, not zero.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Dated by the bank's booking day, per account in its own currency.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates left out.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Into the bank",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankNoStatements": "No bank statement has been imported.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates left out.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Out of the bank",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "A transfer between two of the space's own accounts appears in both.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankRecordedApart": "{amount} recorded as a customer's payment whose invoice is still to be named, counted here.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} set aside (a fee, a tax, a transfer, a private movement), counted here.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSeveralAccounts": "Several accounts: each is shown on its own. Accounts and currencies are never added together.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} in, {outAmount} out",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnallocatedDefinition": "The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Bank lines not yet explained",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnexplainedPart": "{amount} of it not yet explained",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBasisBankBookingDate": "the bank's booking day",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biBasisBookValuePeriod": "period of the book values",
   "@biBasisBookValuePeriod": {
@@ -4925,6 +5262,10 @@
   "@biCoverageRecordedHistory": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biCoverageStatementPeriods": "the days the imported statements cover",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biCurrentBasis": "The whole period is included. Comparison with a completed period is not like-for-like.",
   "@biCurrentBasis": {
     "description": "Shown as a text in capacity evidence (workspace)."
@@ -5247,6 +5588,10 @@
   "@biEditorBackToEdit": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisBankBooking": "by the bank's booking day",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biEditorBasisBookValue": "by book period",
   "@biEditorBasisBookValue": {
     "description": "#2580 BI report editor"
@@ -5323,6 +5668,10 @@
   "biEditorCoverageHistory": "recorded history",
   "@biEditorCoverageHistory": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorCoverageStatements": "imported statements only",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biEditorCoverageTodayOnly": "today only, no history",
   "@biEditorCoverageTodayOnly": {
@@ -44569,6 +44918,30 @@
       }
     }
   },
+  "purchaseBankFrom": "Recorded from the bank line of {day}: {amount}",
+  "@purchaseBankFrom": {
+    "description": "#5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBankPaidBy": "Paid by the bank line of {day}: {amount}",
+  "@purchaseBankPaidBy": {
+    "description": "#5201 Purchase detail: a bank line that carries a payment of this bill; {day} and {amount} arrive formatted, {amount} being what of the bill it paid.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseBillForOrder": "Purchase order {reference}",
   "@purchaseBillForOrder": {
     "description": "#3307 goods receipts",
@@ -44577,6 +44950,10 @@
         "type": "String"
       }
     }
+  },
+  "purchaseBillNoCategory": "No category",
+  "@purchaseBillNoCategory": {
+    "description": "#5201 Bill dialog: the category choice that files the bill under none."
   },
   "purchaseBillNoOrder": "No order",
   "@purchaseBillNoOrder": {
@@ -53248,6 +53625,10 @@
   "@sessionRosterMine": {
     "description": "#3635 the roster: the day list of my own sessions"
   },
+  "sessionRosterNeedsReview": "Needs review: the check-in arrived after the attendance closed and waits for a decision.",
+  "@sessionRosterNeedsReview": {
+    "description": "#5254 the roster: a queued check-in delivered after the close became a late check-in to review"
+  },
   "sessionRosterNextDay": "Next day",
   "@sessionRosterNextDay": {
     "description": "#3635 the roster: next day button"
@@ -53255,6 +53636,19 @@
   "sessionRosterNone": "No class on this day.",
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
+  },
+  "sessionRosterNotSent": "Not sent yet",
+  "@sessionRosterNotSent": {
+    "description": "#5254 the roster: a place whose command waits on the device"
+  },
+  "sessionRosterNotSentCount": "{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}",
+  "@sessionRosterNotSentCount": {
+    "description": "#5254 the roster: how many commands wait on the device",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sessionRosterParticipants": "Participants",
   "@sessionRosterParticipants": {
@@ -53267,6 +53661,15 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterQueued": "{person}: not sent yet. It is sent when the connection is back.",
+  "@sessionRosterQueued": {
+    "description": "#5254 the roster: a command kept on the device after its answer was lost",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
   },
   "sessionRosterReportLate": "Report a late check-in",
   "@sessionRosterReportLate": {
@@ -53798,6 +54201,10 @@
   "@settingHintAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: what it decides, under its name"
   },
+  "settingHintAssetsValuationImportMaxBytes": "A larger file of the accountant's valuations is refused before it is read, and nothing is imported.",
+  "@settingHintAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest file of valuations an import reads."
+  },
   "settingHintAssetsValuationMaxRows": "The most rows one batch of the accountant's valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -53810,7 +54217,7 @@
   "@settingHintBankImportMaxLines": {
     "description": "#2380 Settings hint: the most movements per import."
   },
-  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.",
+  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider's payout is suggested when its expected day is as many days from the payment. A person always confirms.",
   "@settingHintBankMatchWindowDays": {
     "description": "#2380 Settings hint: the window of a suggestion by amount."
   },
@@ -53989,6 +54396,10 @@
   "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
+  },
+  "settingHintEinvoiceInboxMaxBytes": "A larger file is refused before it is read, and nothing is received.",
+  "@settingHintEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings hint: the largest supplier e-invoice the inbox reads."
   },
   "settingHintEinvoiceStuckAttemptMinutes": "How many minutes an e-invoice may stay prepared, with no dispatch started, before the owner is told that its attempt stopped. A dispatch that was started and has no outcome is told as soon as its own time is up.",
   "@settingHintEinvoiceStuckAttemptMinutes": {
@@ -54197,6 +54608,10 @@
   "settingHintRecordsInvoiceOriginalsSweep": "report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.",
   "@settingHintRecordsInvoiceOriginalsSweep": {
     "description": "#3985 what report and remove do; the two values are the setting’s own words"
+  },
+  "settingHintReportsDesignImportMaxBytes": "A larger design or layout file is refused before it is read, and the design is not changed.",
+  "@settingHintReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest report design or layout file an import reads."
   },
   "settingHintRetentionUsYears": "Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.",
   "@settingHintRetentionUsYears": {
@@ -54410,6 +54825,10 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "A larger file is refused before it is read, and nothing is restored.",
+  "@settingHintWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings hint: the largest configuration file a restore reads."
+  },
   "settingHistory": "History",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -54454,6 +54873,10 @@
   "settingLabelAppsSupportWindowDays": "Support window for older apps",
   "@settingLabelAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: its name in the settings editor"
+  },
+  "settingLabelAssetsValuationImportMaxBytes": "Largest valuation file",
+  "@settingLabelAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings: the largest file of valuations an import reads."
   },
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
@@ -54646,6 +55069,10 @@
   "settingLabelDunningFirstAfterDays": "Days before a first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
+  },
+  "settingLabelEinvoiceInboxMaxBytes": "Largest supplier e-invoice file",
+  "@settingLabelEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
   "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
@@ -54854,6 +55281,10 @@
   "settingLabelRecordsInvoiceOriginalsSweep": "Unreferenced invoice PDFs",
   "@settingLabelRecordsInvoiceOriginalsSweep": {
     "description": "#3985 the operator switch of the sweep of unreferenced invoice PDFs"
+  },
+  "settingLabelReportsDesignImportMaxBytes": "Largest report design file",
+  "@settingLabelReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
@@ -55066,6 +55497,10 @@
   "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
+  },
+  "settingLabelWorkspaceRestoreMaxBytes": "Largest configuration file to restore",
+  "@settingLabelWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings: the largest configuration file a restore reads."
   },
   "settingMaxOnly": "At most {max} {unit}",
   "@settingMaxOnly": {

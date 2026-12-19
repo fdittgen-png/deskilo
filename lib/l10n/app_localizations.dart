@@ -4489,6 +4489,12 @@ abstract class AppLocalizations {
   /// **'Choose a movement of money in on the left: its open invoices are listed here.'**
   String get bankChooseMovement;
 
+  /// #5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside).
+  ///
+  /// In en, this message translates to:
+  /// **'Not an invoice: other choices'**
+  String get bankChooseOtherEnd;
+
   /// #2380 Lines sheet: confirm every match by structured reference.
   ///
   /// In en, this message translates to:
@@ -4651,6 +4657,24 @@ abstract class AppLocalizations {
   /// **'Value date column'**
   String get bankCsvValueDate;
 
+  /// BK1 #5213 Body of the dialog that detaches a movement from a declared payment: what changes and what does not.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement becomes open again. The customer\'s declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.'**
+  String get bankDetachBody;
+
+  /// BK1 #5213 Button that detaches a movement from a declared payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Detach'**
+  String get bankDetachConfirm;
+
+  /// BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared.
+  ///
+  /// In en, this message translates to:
+  /// **'Detach from the declared payment?'**
+  String get bankDetachTitle;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
@@ -4789,11 +4813,29 @@ abstract class AppLocalizations {
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
 
+  /// #5201 Movement status: the bill recorded from this debit is approved and is paid from it.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved: pay with this line'**
+  String get bankLineBillApproved;
+
+  /// #5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill awaiting approval'**
+  String get bankLineBillAwaiting;
+
   /// #5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.
   ///
   /// In en, this message translates to:
   /// **'{name}\'s payment, to assign in Invoices'**
   String bankLineCustomerPayment(String name);
+
+  /// BK1 #5213 Movement status: money in attached to a payment the customer declared and the business confirmed. payer is the customer's name, count the number of invoices the payment settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared payment of {payer} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}'**
+  String bankLineDeclared(String payer, int count);
 
   /// #2380 Movement status: a duplicate, settles nothing.
   ///
@@ -4849,6 +4891,12 @@ abstract class AppLocalizations {
   /// **'Transfer'**
   String get bankLineKindTransfer;
 
+  /// #5202 Movement status: a debit partly mapped; both amounts arrive formatted in the line's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {total} still to map'**
+  String bankLineLeftToMap(String left, String total);
+
   /// #2380 Movement status: matched to an invoice.
   ///
   /// In en, this message translates to:
@@ -4866,6 +4914,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To match'**
   String get bankLineOpen;
+
+  /// #5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} payout {reference} arrived'**
+  String bankLinePayout(String provider, String reference);
 
   /// #2380 Movement status: its match awaits the validators.
   ///
@@ -4885,11 +4939,23 @@ abstract class AppLocalizations {
   /// **'Payment recorded, no invoice yet'**
   String get bankLineRecorded;
 
+  /// BK1 #5204 Movement status: money out that paid back the refund recorded on a credit note. number is the credit note's number, a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of credit note {number}'**
+  String bankLineRefund(String number);
+
   /// #2380 Movement status: it resembles a movement of another statement.
   ///
   /// In en, this message translates to:
   /// **'Possibly imported already: review it'**
   String get bankLineReview;
+
+  /// #5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside: {kind}'**
+  String bankLineSetAside(String kind);
 
   /// #2380 Movement: the suggested invoice and why.
   ///
@@ -4903,11 +4969,29 @@ abstract class AppLocalizations {
   /// **'No invoice yet: a customer\'s payment'**
   String get bankMatchAsPayment;
 
+  /// #5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout.
+  ///
+  /// In en, this message translates to:
+  /// **'A provider\'s payout arrived'**
+  String get bankMatchAsPayout;
+
   /// #2380 Match and reconcile dialogs: confirm.
   ///
   /// In en, this message translates to:
   /// **'Confirm'**
   String get bankMatchConfirm;
+
+  /// BK1 #5213 Heading above the payments customers declared and the business confirmed, of the movement's amount, offered before any invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments the customer declared'**
+  String get bankMatchDeclaredHeading;
+
+  /// BK1 #5213 Second line of a declared payment offered for money in: the day the customer said they paid, and the number of invoices it settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {day} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}'**
+  String bankMatchDeclaredLine(String day, int count);
 
   /// #2380 Snack: the server refused the decision.
   ///
@@ -4963,17 +5047,47 @@ abstract class AppLocalizations {
   /// **'No payment of this amount is recorded as made.'**
   String get bankOutNone;
 
+  /// #5201 Money-out dialog action: open the bill recorded from this debit.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the bill'**
+  String get bankOutOpenBill;
+
   /// #5136 4a Money-out dialog heading: the payments reported as made it may reconcile.
   ///
   /// In en, this message translates to:
   /// **'Payments reported as made'**
   String get bankOutPaymentsHeading;
 
+  /// #5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the supplier\'s bill'**
+  String get bankOutRecordBill;
+
+  /// BK1 #5204 Second line of a refunded credit note offered for money out: its number (a reference) and the day the refund was recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} · refunded {day}'**
+  String bankOutRefundLine(String number, String day);
+
+  /// BK1 #5204 Heading above the refunded credit notes a movement out may have paid back.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds paid on credit notes'**
+  String get bankOutRefundsHeading;
+
   /// #2380 Reconcile dialog title for money out.
   ///
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5202 Money-out dialog action on a debit partly mapped: undo one of its payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo a payment'**
+  String get bankOutUndoPayment;
 
   /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
   ///
@@ -5040,6 +5154,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whose payment is it?'**
   String get bankPayerTitle;
+
+  /// #5136 4b Dialog text: what marking a payout arrived does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is marked as the arrival of this payout. The payments it carries are settled by the provider\'s report, which also records the payout in the books: nothing is recorded here.'**
+  String get bankPayoutBody;
+
+  /// #5136 4b Dialog button: mark the chosen payout arrived by this movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark it arrived'**
+  String get bankPayoutConfirm;
+
+  /// #5136 4b Dialog row: a payout's own id and the day the provider said it arrives.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · expected {day}'**
+  String bankPayoutLine(String reference, String day);
+
+  /// #5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}'**
+  String bankPayoutSuggested(int days);
+
+  /// #5136 4b Dialog title: which payment provider's payout this money in is.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payout arrived?'**
+  String get bankPayoutTitle;
 
   /// #5067 Bank import preview: the bank account the file lands on, a label.
   ///
@@ -5377,6 +5521,24 @@ abstract class AppLocalizations {
   /// **'{max, plural, one{The file has more than {max} movement. Split it by period at the bank. Nothing was imported.} other{The file has more than {max} movements. Split it by period at the bank. Nothing was imported.}}'**
   String bankRefusedTooManyLines(int max);
 
+  /// #5136 4b Dialog text: what reopening a movement does.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and waits to be mapped. What it was stays on record with your reason.'**
+  String get bankReopenBody;
+
+  /// #5136 4b Dialog button: reopen the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get bankReopenConfirm;
+
+  /// #5136 4b Dialog title: undo a payout's arrival or a movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen this movement?'**
+  String get bankReopenTitle;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
@@ -5400,6 +5562,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported already?'**
   String get bankReviewTitle;
+
+  /// #5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match).
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get bankSetAsideAction;
+
+  /// #5136 4b Dialog text: what setting a movement aside does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
+  String get bankSetAsideBody;
+
+  /// #5136 4b Kind of a movement set aside: a fee the bank charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankSetAsideKindBankFee;
+
+  /// #5136 4b Dialog field label: the kind of the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get bankSetAsideKindLabel;
+
+  /// #5136 4b Kind of a movement set aside: anything else; a note says what.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get bankSetAsideKindOther;
+
+  /// #5136 4b Kind of a movement set aside: money moved between two accounts of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer between own accounts'**
+  String get bankSetAsideKindOwnTransfer;
+
+  /// #5136 4b Kind of a movement set aside: a private movement of the owner, not the business's.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get bankSetAsideKindPrivate;
+
+  /// #5136 4b Kind of a movement set aside: a tax paid or refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get bankSetAsideKindTax;
+
+  /// #5136 4b Dialog field label: a note on the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get bankSetAsideNoteLabel;
+
+  /// #5136 4b Dialog error: a movement set aside as Other needs a note.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what this movement is.'**
+  String get bankSetAsideNoteRequired;
+
+  /// #5136 4b Dialog title: set a bank movement aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this movement aside?'**
+  String get bankSetAsideTitle;
 
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
@@ -5503,6 +5731,12 @@ abstract class AppLocalizations {
   /// **'Say why the reconciliation is undone.'**
   String get bankUndoReasonRequired;
 
+  /// BK1 #5204 Body of the dialog that undoes the reconciliation of a refund's movement: what changes and what does not.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.'**
+  String get bankUndoRefundBody;
+
   /// #5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid.
   ///
   /// In en, this message translates to:
@@ -5514,6 +5748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this reconciliation?'**
   String get bankUndoTitle;
+
+  /// #5202 Undo dialog: the debit carries several payments; the person picks one.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payment is undone?'**
+  String get bankUndoWhichPayment;
 
   /// #2380 money-in unmatch: what the undoing does
   ///
@@ -5682,6 +5922,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The equipment register is off: no capital addition is known.'**
   String get biAssetsRegisterOff;
+
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: {amount}'**
+  String biBankAccountFigure(String account, String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: the statements cover {first} to {last}.'**
+  String biBankCoverage(String account, String first, String last);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'The statements do not cover every day of the period: a day without a statement is unknown, not zero.'**
+  String get biBankCoveragePartial;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Dated by the bank\'s booking day, per account in its own currency.'**
+  String get biBankDateBasis;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'What entered the account: every line of the imported statements booked in the period, duplicates left out.'**
+  String get biBankInflowsDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Into the bank'**
+  String get biBankInflowsTitle;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'No bank statement has been imported.'**
+  String get biBankNoStatements;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'What left the account: every line of the imported statements booked in the period, duplicates left out.'**
+  String get biBankOutflowsDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the bank'**
+  String get biBankOutflowsTitle;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer between two of the space\'s own accounts appears in both.'**
+  String get biBankOwnTransfers;
+
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as a customer\'s payment whose invoice is still to be named, counted here.'**
+  String biBankRecordedApart(String amount);
+
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} set aside (a fee, a tax, a transfer, a private movement), counted here.'**
+  String biBankSetAsideApart(String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Several accounts: each is shown on its own. Accounts and currencies are never added together.'**
+  String get biBankSeveralAccounts;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'{inAmount} in, {outAmount} out'**
+  String biBankUnallocatedBasis(String inAmount, String outAmount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.'**
+  String get biBankUnallocatedDefinition;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'Bank lines not yet explained'**
+  String get biBankUnallocatedTitle;
+
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it not yet explained'**
+  String biBankUnexplainedPart(String amount);
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'the bank\'s booking day'**
+  String get biBasisBankBookingDate;
 
   /// #2581 analytical report print layout and exports
   ///
@@ -6049,6 +6397,12 @@ abstract class AppLocalizations {
   /// **'recorded history'**
   String get biCoverageRecordedHistory;
 
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'the days the imported statements cover'**
+  String get biCoverageStatementPeriods;
+
   /// Shown as a text in capacity evidence (workspace).
   ///
   /// In en, this message translates to:
@@ -6376,6 +6730,12 @@ abstract class AppLocalizations {
   /// **'Back to editing'**
   String get biEditorBackToEdit;
 
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'by the bank\'s booking day'**
+  String get biEditorBasisBankBooking;
+
   /// #2580 BI report editor
   ///
   /// In en, this message translates to:
@@ -6483,6 +6843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'recorded history'**
   String get biEditorCoverageHistory;
+
+  /// #5206 bank figures on the analytics page
+  ///
+  /// In en, this message translates to:
+  /// **'imported statements only'**
+  String get biEditorCoverageStatements;
 
   /// #2580 BI report editor
   ///
@@ -53682,11 +54048,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Approve {count} document} other{Approve {count} documents}}'**
   String purchaseApproveSelected(int count);
 
+  /// #5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded from the bank line of {day}: {amount}'**
+  String purchaseBankFrom(String day, String amount);
+
+  /// #5201 Purchase detail: a bank line that carries a payment of this bill; {day} and {amount} arrive formatted, {amount} being what of the bill it paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the bank line of {day}: {amount}'**
+  String purchaseBankPaidBy(String day, String amount);
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
+
+  /// #5201 Bill dialog: the category choice that files the bill under none.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get purchaseBillNoCategory;
 
   /// #3307 goods receipts
   ///
@@ -64444,6 +64828,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get sessionRosterMine;
 
+  /// #5254 the roster: a queued check-in delivered after the close became a late check-in to review
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review: the check-in arrived after the attendance closed and waits for a decision.'**
+  String get sessionRosterNeedsReview;
+
   /// #3635 the roster: next day button
   ///
   /// In en, this message translates to:
@@ -64455,6 +64845,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No class on this day.'**
   String get sessionRosterNone;
+
+  /// #5254 the roster: a place whose command waits on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get sessionRosterNotSent;
+
+  /// #5254 the roster: how many commands wait on the device
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}'**
+  String sessionRosterNotSentCount(int count);
 
   /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
   ///
@@ -64473,6 +64875,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous day'**
   String get sessionRosterPreviousDay;
+
+  /// #5254 the roster: a command kept on the device after its answer was lost
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: not sent yet. It is sent when the connection is back.'**
+  String sessionRosterQueued(String person);
 
   /// #3635 the roster of a closed class: ask that a person marked as not come counts as checked in
   ///
@@ -65062,6 +65470,12 @@ abstract class AppLocalizations {
   /// **'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.'**
   String get settingHintAppsSupportWindowDays;
 
+  /// #5145 Settings hint: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.'**
+  String get settingHintAssetsValuationImportMaxBytes;
+
   /// #2576 valuation settings
   ///
   /// In en, this message translates to:
@@ -65083,7 +65497,7 @@ abstract class AppLocalizations {
   /// #2380 Settings hint: the window of a suggestion by amount.
   ///
   /// In en, this message translates to:
-  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.'**
+  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.'**
   String get settingHintBankMatchWindowDays;
 
   /// #2578 BI settings
@@ -65349,6 +65763,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
   String get settingHintDunningFirstAfterDays;
+
+  /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is received.'**
+  String get settingHintEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting hint.
   ///
@@ -65661,6 +66081,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.'**
   String get settingHintRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings hint: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger design or layout file is refused before it is read, and the design is not changed.'**
+  String get settingHintReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -65980,6 +66406,12 @@ abstract class AppLocalizations {
   /// **'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.'**
   String get settingHintVatViesEvidenceDays;
 
+  /// #5145 Settings hint: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is restored.'**
+  String get settingHintWorkspaceRestoreMaxBytes;
+
   /// #2484 settings: History button.
   ///
   /// In en, this message translates to:
@@ -66039,6 +66471,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support window for older apps'**
   String get settingLabelAppsSupportWindowDays;
+
+  /// #5145 Settings: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest valuation file'**
+  String get settingLabelAssetsValuationImportMaxBytes;
 
   /// #2576 valuation settings
   ///
@@ -66327,6 +66765,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days before a first reminder'**
   String get settingLabelDunningFirstAfterDays;
+
+  /// #5145 Settings: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest supplier e-invoice file'**
+  String get settingLabelEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting label.
   ///
@@ -66639,6 +67083,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unreferenced invoice PDFs'**
   String get settingLabelRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest report design file'**
+  String get settingLabelReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -66957,6 +67407,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT-number check freshness'**
   String get settingLabelVatViesEvidenceDays;
+
+  /// #5145 Settings: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest configuration file to restore'**
+  String get settingLabelWorkspaceRestoreMaxBytes;
 
   /// #2484 settings: Upper bound.
   ///

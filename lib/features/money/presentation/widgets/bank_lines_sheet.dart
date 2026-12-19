@@ -34,6 +34,7 @@ import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
 import 'bank_line_decisions.dart';
+import 'bank_match_task.dart' show bankDeclaredChoice;
 import 'bank_reconciliation_button.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
@@ -47,6 +48,7 @@ class BankLinesView extends ConsumerStatefulWidget {
     required this.statement,
     required this.canMatch,
     required this.canReconcile,
+    this.canRecordBill = false,
     this.panes = false,
     this.onClose,
     super.key,
@@ -70,6 +72,9 @@ class BankLinesView extends ConsumerStatefulWidget {
 
   /// The person may reconcile money out (recordOutgoingPayments).
   final bool canReconcile;
+
+  /// #5201 -- purchases are on and the person captures supplier bills (managePurchases).
+  final bool canRecordBill;
 
   @override
   ConsumerState<BankLinesView> createState() => _BankLinesViewState();
@@ -135,6 +140,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankLineStatus.reconciled => widget.canReconcile,
     // #2380 — a confirmed match of money in is undone by whoever matches.
     BankLineStatus.matched => line.isMoneyIn && widget.canMatch,
+    // #5136 L9 -- a payout's arrival or a movement set aside is reopened by the right of its direction.
+    BankLineStatus.payout || BankLineStatus.setAside => line.isMoneyIn ? widget.canMatch : widget.canReconcile,
     _ => false,
   };
 
@@ -162,18 +169,27 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   }) async {
     final action = await askBankLineDecision(
       context,
-      commands: ref.read(bankImportCommandsProvider),
-      item: item,
-      others: _others(list, item),
-      proposed: proposed,
-      names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
+      BankLineAsk(
+        commands: ref.read(bankImportCommandsProvider),
+        item: item,
+        others: _others(list, item),
+        proposed: proposed,
+        names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
+        bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
+      ),
     );
     if (action == null) return;
     if (!mounted) return;
     final ok = await _guarded('bank line decision failed', action);
     if (!ok || !mounted) return;
     AppSnack.success(context, context.l10n.billingSaved);
+    // #5202 -- a debit partly mapped stays in hand until nothing is left of it.
+    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
+    if (!mounted) return;
+    final again = fresh.items.where((i) => i.line.id == item.line.id && i.line.isPartlyMapped).firstOrNull;
+    if (again != null && widget.canReconcile) await _decide(fresh, again);
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -308,6 +324,24 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : ListView(
                   key: const ValueKey('bank-candidates'),
                   children: [
+                    // #5136 -- money in that pays no invoice: a customer's payment, a payout, set aside.
+                    if (item.line.status == BankLineStatus.open)
+                      ListTile(
+                        key: const ValueKey('bank-other-end'),
+                        leading: const Icon(Icons.more_horiz),
+                        title: Text(l10n.bankChooseOtherEnd),
+                        onTap: _busy ? null : () => _decide(list, item),
+                      ),
+                    // BK1 (#5213) -- the payments customers declared of its amount, before any invoice.
+                    for (final p in item.line.declaredCandidates)
+                      ListTile(
+                        key: ValueKey('bank-candidate-declared-${p.id}'),
+                        leading: const Icon(Icons.how_to_reg_outlined),
+                        title: Text(p.payer),
+                        subtitle: Text(context.l10n.bankMatchDeclaredHeading),
+                        trailing: Text(appFormatOf(context).moneyIn(item.line.currency).formatMinor(p.amountCents)),
+                        onTap: _busy ? null : () => _decide(list, item, proposed: bankDeclaredChoice(p.id)),
+                      ),
                     for (final s in item.suggestions)
                       _candidate(list, item, s.invoice, suggested: true),
                     for (final i in _others(list, item))
@@ -362,6 +396,8 @@ class _LineTile extends StatelessWidget {
     final money = appFormatOf(context).moneyIn(line.currency);
     final day = appFormatOf(context).dates(DateShape.date);
     final what = [
+      // #5205 -- what the bank's label named the movement, as the preview said it.
+      if (line.kind case final k?) bankLineKindLabel(l10n, k),
       if (line.counterpartyName.isNotEmpty) line.counterpartyName,
       if (line.reference.isNotEmpty)
         line.reference
@@ -370,7 +406,7 @@ class _LineTile extends StatelessWidget {
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
     final status = best == null || !line.status.isOpen
-        ? bankLineStatusLabel(l10n, line, names: names)
+        ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor)
         : l10n.bankLineSuggested(
             best.invoice.number,
             bankMatchBasisLabel(l10n, best.basis),

@@ -205,6 +205,8 @@ class PurchaseBillDraft implements PurchaseDraft {
     this.currency,
     this.exchangeRate,
     this.item,
+    this.sourceBankLineId,
+    this.categoryId,
   });
 
   @override
@@ -212,6 +214,12 @@ class PurchaseBillDraft implements PurchaseDraft {
   @override
   final int expectedRevision;
   final String? supplierId;
+
+  /// #5201 -- the bank debit a new bill is recorded from; null for none.
+  final String? sourceBankLineId;
+
+  /// #5201 -- the expense category the bill is filed under; null for none.
+  final String? categoryId;
   @override
   final String reference;
   final String description;
@@ -270,6 +278,8 @@ class PurchaseBillDraft implements PurchaseDraft {
     'lines': [for (final l in lines) l.toJson()],
     'currency': ?currency,
     'exchange_rate': ?exchangeRate?.toJson(),
+    'source_bank_line_id': ?sourceBankLineId,
+    'category_id': ?categoryId,
   };
 }
 

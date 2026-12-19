@@ -1,0 +1,13 @@
+{
+  "@@locale": "es",
+  "bankLineDeclared": "Pago declarado por {payer} · {count, plural, =0{ninguna factura} one{{count} factura} other{{count} facturas}}",
+  "bankLineRefund": "Reembolso de la factura rectificativa {number}",
+  "bankMatchDeclaredHeading": "Pagos declarados por el cliente",
+  "bankMatchDeclaredLine": "Pagado el {day} · {count, plural, =0{ninguna factura} one{{count} factura} other{{count} facturas}}",
+  "bankOutRefundsHeading": "Reembolsos de facturas rectificativas",
+  "bankOutRefundLine": "Rectificativa {number} · reembolsada el {day}",
+  "bankDetachTitle": "¿Separar del pago declarado?",
+  "bankDetachBody": "El movimiento vuelve a estar abierto. El pago declarado por el cliente queda como está y conserva las facturas que saldó. El motivo queda registrado.",
+  "bankDetachConfirm": "Separar",
+  "bankUndoRefundBody": "El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados."
+}

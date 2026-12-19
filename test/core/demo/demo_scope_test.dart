@@ -388,6 +388,7 @@ const Set<String> demoOverriddenProviders = {
   'financeKpiRepositoryProvider', // #1924
   'recordedPaymentsRepositoryProvider', // #2578
   'purchaseKpiRepositoryProvider', // #2582
+  'bankKpiRepositoryProvider', // #5206
   'customerKpiRepositoryProvider', // #3294
   'vendorKpiRepositoryProvider', // #3294 step 2
   'salesKpiRepositoryProvider', // #3294 step 3

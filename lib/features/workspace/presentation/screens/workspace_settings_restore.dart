@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_limits.dart';
 import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -127,10 +128,11 @@ class WorkspaceSettingsRestore {
     final file = dropped ?? await ref.read(filePickerProvider)(_xmlTypes(l10n));
     if (file == null) return null; // cancelled
     if (!context.mounted) return null;
-    // The export declares UTF-8 (#164); no size limit is configured for a
-    // configuration file yet.
+    // The export declares UTF-8 (#164); a file over the limit is not read.
+    final maxBytes =
+        ref.read(pickedFileLimitProvider(PickedFileKind.workspaceRestore));
     final content =
-        await contentOrSay(context, readPickedText(file, maxBytes: null));
+        await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
     if (content == null || !context.mounted) return null;
 
     final WorkspaceXmlData data;

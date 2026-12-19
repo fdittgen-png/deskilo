@@ -28,7 +28,7 @@ const List<Country> bundledCountries = [
   Country('PT', 'EUR', 'Europe/Lisbon'),
   Country('SI', 'EUR', 'Europe/Ljubljana'),
   Country('SK', 'EUR', 'Europe/Bratislava'),
-  Country('BG', 'BGN', 'Europe/Sofia'),
+  Country('BG', 'EUR', 'Europe/Sofia'),
   Country('CZ', 'CZK', 'Europe/Prague'),
   Country('DK', 'DKK', 'Europe/Copenhagen'),
   Country('HU', 'HUF', 'Europe/Budapest'),

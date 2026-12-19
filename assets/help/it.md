@@ -2965,6 +2965,10 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
 5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore, e tocca **Confermi**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
 6. Un movimento simile a uno di un altro estratto: toccalo e scegli **È un duplicato** o **Conservarlo**.
+7. Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi **È arrivato un versamento di un fornitore di pagamenti**. Scegli il versamento e tocca **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
+8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
+9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
+10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate **Confermi**.
 
 **Da sapere**
 
@@ -2972,6 +2976,11 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
 - Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, **Da fare**, finché non è assegnato.
+- Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.
+- Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.
+- **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
+- Un movimento collegato a un pagamento dichiarato non registra nulla di nuovo: il pagamento ha già saldato le sue fatture. Due pagamenti dichiarati dello stesso importo sono mostrati entrambi e nessuno è scelto per voi. **Stacca** riapre il movimento, con un motivo che resta registrato; il pagamento conserva le sue fatture.
+- Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, che deve essere rimborsata per quell'importo e confermata. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
 
 ### Catalogo di abbonamenti e carnet
@@ -10609,6 +10618,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 | La protezione delle serie di numerazione | Un azzeramento più frequente della data stampata nel numero viene rifiutato. | [Serie di numerazione](app:/settings/number-sequences), al salvataggio |
 | Il controllo di maturità | Una funzione valutata **Alfa** o **Beta**. | Una conferma prima di attivarla e un contrassegno su ogni interruttore |
 | Il controllo di sostituzione della planimetria | Sostituire la planimetria o le impostazioni da un file. | Un avviso che non si può annullare. La planimetria viene rifiutata quando esistono prenotazioni |
+| Il controllo della dimensione dei file | Un file più grande di quanto lo spazio legga: un estratto conto, una configurazione da ripristinare, una fattura elettronica del fornitore, un modello o un'impaginazione di documento, le valutazioni del commercialista. Viene rifiutato prima di essere letto e nulla cambia. I limiti sono **Dimensione massima di un estratto conto** (5 MiB salvo modifica), **Dimensione massima di un file di configurazione da ripristinare** (10 MiB), **Dimensione massima di una fattura elettronica del fornitore** (10 MiB), **Dimensione massima di un file di modello di documento** (2 MiB) e **Dimensione massima di un file di valutazioni** (2 MiB), fissati dall'operatore della piattaforma. | «Il file è più grande di quanto questo punto accetti. Non è stato modificato nulla.» I limiti: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Impostazioni della piattaforma (valori predefiniti)**, sotto **Attività** e **Cicli di fatturazione** |
 
 **Da sapere**
 

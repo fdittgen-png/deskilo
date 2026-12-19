@@ -196,6 +196,10 @@ jobs:
             dirs: test/app
           - group: tool
             dirs: test/tool
+            # 19 Dec: an item previewed before its final migration number always fails this one test by design (the
+            # numbers below it are not on int yet). The lane preview leaves it out; the queue's train still judges it
+            # with the real number.
+            skip: the migrations measure agrees with the schema version the app needs
           - group: task_recorder
             dirs: test/features/task_recorder
           - group: ux
@@ -236,9 +240,12 @@ jobs:
         if: steps.scope.outputs.run == 'true'
         env:
           DIRS: ${{ matrix.dirs }}
+          SKIP: ${{ matrix.skip }}
         run: |
           set -o pipefail
-          flutter test --concurrency=4 --timeout=120s --reporter=expanded \
+          name=()
+          if [ -n "$SKIP" ]; then name=(--name "^(?!.*$SKIP)"); echo "left out in the preview: $SKIP"; fi
+          flutter test --concurrency=4 --timeout=120s --reporter=expanded "${name[@]}" \
             $DIRS 2>&1 | tee crosscut-preview.log
       - if: failure()
         name: the failing tests

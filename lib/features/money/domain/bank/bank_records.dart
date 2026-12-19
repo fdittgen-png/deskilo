@@ -6,18 +6,19 @@
 // open (to match), review (it resembles a movement of another statement and
 // a person decides), duplicate, recorded (its payment exists and settles no
 // invoice yet), pending (its match awaits the validators), matched, or
-// reconciled (money out, with the payment reported as made). Pure Dart.
-import 'dart:typed_data';
-
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+// reconciled (money out, with the payment reported as made); #5136 payout (the
+// arrival of a provider's payout) or set aside (it needs no match). Pure Dart.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
+export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
+export 'bank_statement_store.dart';
 
 /// The private original could not be found or accessed. Storage intentionally
 /// does not distinguish a missing object from a concealed permission refusal.
@@ -57,13 +58,26 @@ enum BankLineStatus {
   recorded,
   pending,
   matched,
-  reconciled;
+  reconciled,
+
+  /// #5136 L6 -- money in that is the arrival of a provider's payout.
+  payout,
+
+  /// #5136 L8 -- set aside with a kind: it needs no match, and records nothing.
+  setAside;
 
   /// The status [wire] names; null for one this build does not know
   /// (#3913): its row is left out of a list and counted, never read as a
   /// status it is not.
-  static BankLineStatus? fromWire(String? wire) =>
-      values.where((s) => s.name == wire).firstOrNull;
+  static BankLineStatus? fromWire(String? wire) => wire == 'set_aside'
+      ? setAside
+      : values.where((s) => s != setAside && s.name == wire).firstOrNull;
+
+  /// The name the server gives the status (`bank_line_status`).
+  String get wire => this == setAside ? 'set_aside' : name;
+
+  /// #5136 L6, L8 -- an end reopened with a reason (reopen_bank_line_v1).
+  bool get isClosed => this == payout || this == setAside;
 
   /// Still waiting for a person on the bank's side: to match or to review.
   /// #5136 decision 7 -- a customer's payment with no invoice yet
@@ -104,7 +118,7 @@ class OutgoingCandidate {
 
 /// One imported movement.
 @immutable
-class StoredBankLine {
+class StoredBankLine implements StoredBankLineFacts {
   const StoredBankLine({
     required this.id,
     required this.position,
@@ -119,6 +133,7 @@ class StoredBankLine {
     this.reference = '',
     this.endToEndId = '',
     this.remittance = '',
+    this.kind,
     this.invoiceId,
     this.invoiceNumber,
     this.outgoingCandidates = const [],
@@ -126,6 +141,15 @@ class StoredBankLine {
     this.paymentMemberName = '',
     this.billPayment = false,
     this.billCandidates = const [],
+    this.payout,
+    this.payoutCandidates = const [],
+    this.setAside,
+    this.declaredPayment,
+    this.declaredCandidates = const [],
+    this.refundCandidates = const [],
+    this.remainingCents,
+    this.payments = const [],
+    this.lineBill,
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -148,6 +172,7 @@ class StoredBankLine {
       reference: r.stringOr('reference'),
       endToEndId: r.stringOr('end_to_end_id'),
       remittance: r.stringOr('remittance'),
+      kind: BankLineKind.values.asNameMap()[r.stringOrNull('kind')],
       invoiceId: r.stringOrNull('invoice_id'),
       invoiceNumber: r.stringOrNull('invoice_number'),
       outgoingCandidates: [
@@ -160,11 +185,40 @@ class StoredBankLine {
       billCandidates: [
         for (final c in r.list('bill_candidates')) BillCandidate.fromJson(c),
       ],
+      payout: switch (r.raw('payout')) {
+        null => null,
+        final p => PayoutCandidate.fromJson(p),
+      },
+      payoutCandidates: [
+        for (final c in r.list('payout_candidates')) PayoutCandidate.fromJson(c),
+      ],
+      setAside: switch (r.raw('set_aside')) {
+        null => null,
+        final a => BankSetAside.fromJson(a),
+      },
+      declaredPayment: switch (r.raw('declared_payment')) {
+        null => null,
+        final p => DeclaredPayment.fromJson(p),
+      },
+      declaredCandidates: [
+        for (final c in r.list('declared_candidates')) DeclaredPayment.fromJson(c),
+      ],
+      refundCandidates: [
+        for (final c in r.list('refund_candidates')) RefundCandidate.fromJson(c),
+      ],
+      remainingCents: r.intOrNull('remaining_cents'),
+      payments: [for (final p in r.list('payments')) BankLinePayment.fromJson(p)],
+      lineBill: switch (r.raw('line_bill')) {
+        null => null,
+        final b => BankLineBill.fromJson(b),
+      },
     );
   }
 
+  @override
   final String id;
   final int position;
+  @override
   final DateTime bookingDate;
   final DateTime valueDate;
 
@@ -173,11 +227,18 @@ class StoredBankLine {
   final String currency;
   final BankLineStatus status;
   final String transactionId;
+  @override
   final String counterpartyName;
   final String counterpartyIban;
+  @override
   final String reference;
   final String endToEndId;
+  @override
   final String remittance;
+
+  /// #5205 -- what the bank's label named the movement at its import; null
+  /// for a line imported before 1209, or of a name this build does not know.
+  final BankLineKind? kind;
 
   /// The invoice the movement was confirmed against (kept when the
   /// validators rejected the match: the payment stays recorded).
@@ -198,7 +259,49 @@ class StoredBankLine {
   /// for a person who may pay them.
   final List<BillCandidate> billCandidates;
 
+  /// #5136 L6 -- the payout whose arrival the movement is, and the payouts
+  /// money in still open could be the arrival of (for a person who may say so).
+  final PayoutCandidate? payout;
+  final List<PayoutCandidate> payoutCandidates;
+
+  /// #5136 L8 -- the kind and note of a movement set aside.
+  final BankSetAside? setAside;
+
+  /// BK1 (#5213) -- the payment a customer declared that money in is attached
+  /// to, and the declared payments money in still open could be (for a person
+  /// who may attach them).
+  final DeclaredPayment? declaredPayment;
+  final List<DeclaredPayment> declaredCandidates;
+
+  /// BK1 (#5204) -- the refunded credit notes money out still open could have
+  /// paid back (for a person who may reconcile it).
+  final List<RefundCandidate> refundCandidates;
+
+  /// #5202 -- what is left of a movement out to map; null from a server
+  /// before 1208, which maps a movement whole.
+  final int? remainingCents;
+
+  /// #5202 -- the payments out a movement out carries, first one first.
+  final List<BankLinePayment> payments;
+
+  /// #5201 -- the supplier's bill recorded from this debit, while it lives.
+  final BankLineBill? lineBill;
+
   bool get isMoneyIn => amountCents > 0;
+
+  /// #5202 -- what is left of a movement out to map: all of it while it is
+  /// open and nothing once reconciled, unless the server says otherwise.
+  @override
+  int get leftCents => isMoneyIn
+      ? 0
+      : remainingCents ?? (status == BankLineStatus.reconciled ? 0 : -amountCents);
+
+  /// #5202 -- money out that carries payments and still has something left.
+  bool get isPartlyMapped => !isMoneyIn && status == BankLineStatus.open && payments.isNotEmpty && leftCents > 0;
+
+  /// BK1 (#5204) -- money out that paid back the refund of the credit note
+  /// [invoiceNumber]; its undo reopens it.
+  bool get isRefund => !isMoneyIn && invoiceId != null && status == BankLineStatus.reconciled;
 
   /// This movement with its decision changed (the Demo keeps its lines so).
   StoredBankLine copyWith({
@@ -212,6 +315,13 @@ class StoredBankLine {
     bool clearPayment = false,
     bool? billPayment,
     List<BillCandidate>? billCandidates,
+    List<PayoutCandidate>? payoutCandidates,
+    ({PayoutCandidate? payout, BankSetAside? setAside})? end,
+    ({DeclaredPayment? payment})? declared,
+    List<DeclaredPayment>? declaredCandidates,
+    List<RefundCandidate>? refundCandidates,
+    ({int? remaining, List<BankLinePayment> payments})? parts,
+    ({BankLineBill? bill})? bill,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -226,6 +336,7 @@ class StoredBankLine {
     reference: reference,
     endToEndId: endToEndId,
     remittance: remittance,
+    kind: kind,
     invoiceId: clearInvoice ? null : invoiceId ?? this.invoiceId,
     invoiceNumber: clearInvoice ? null : invoiceNumber ?? this.invoiceNumber,
     outgoingCandidates: outgoingCandidates ?? this.outgoingCandidates,
@@ -233,6 +344,15 @@ class StoredBankLine {
     paymentMemberName: clearPayment ? '' : paymentMemberName ?? this.paymentMemberName,
     billPayment: billPayment ?? this.billPayment,
     billCandidates: billCandidates ?? this.billCandidates,
+    payout: end == null ? payout : end.payout,
+    payoutCandidates: payoutCandidates ?? this.payoutCandidates,
+    setAside: end == null ? setAside : end.setAside,
+    declaredPayment: declared == null ? declaredPayment : declared.payment,
+    declaredCandidates: declaredCandidates ?? this.declaredCandidates,
+    refundCandidates: refundCandidates ?? this.refundCandidates,
+    remainingCents: parts == null ? remainingCents : parts.remaining,
+    payments: parts == null ? payments : parts.payments,
+    lineBill: bill == null ? lineBill : bill.bill,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in
@@ -333,111 +453,6 @@ class BankImportResult {
   final int created;
   final int known;
   final int review;
-}
-
-/// The statements of a space, the movements of one, and the person's
-/// decisions on them. The server checks the flag and every right.
-abstract interface class BankStatementRepository {
-  Future<List<StoredBankStatement>> fetchStatements(String workspaceId);
-
-  Future<List<StoredBankLine>> fetchLines(String statementId);
-
-  /// #2380 — keeps the file's [bytes] as the original of the statement
-  /// read from it, under its digest [sourceSha256]. Keeping the same file
-  /// again is not an error: the bytes are the same.
-  Future<void> storeOriginal(
-    String workspaceId, {
-    required String sourceSha256,
-    required List<int> bytes,
-  });
-
-  /// #2380 — the original file of a statement, as it was imported.
-  Future<Uint8List> fetchOriginal(String workspaceId, String sourceSha256);
-
-  /// Imports [statement] read from a file whose bytes digest to
-  /// [sourceSha256]; the same digest imports nothing a second time.
-  /// #4496 -- into the bank account [bankAccountId]: its earlier movements are
-  /// found whichever name their files gave the account. Null: the account the
-  /// statement's own name names.
-  Future<BankImportResult> importStatement(
-    String workspaceId, {
-    required BankStatement statement,
-    required String sourceSha256,
-    required String fileName,
-    String? bankAccountId,
-  });
-
-  /// The writes below answer the line's status after them; null when the
-  /// write was done but its status is one this build does not know (#3913):
-  /// the write is not refused, and the list is read again.
-  ///
-  /// Confirms money in against [invoiceId] with the resolution its amount
-  /// demands.
-  Future<BankLineStatus?> matchLine(
-    String lineId, {
-    required String invoiceId,
-    required MatchResolution resolution,
-    required String note,
-  });
-
-  /// A movement that resembled another statement's: a duplicate, or a
-  /// second genuine movement.
-  Future<BankLineStatus?> reviewLine(String lineId, {required bool duplicate});
-
-  /// Money out confirmed against a payment reported as made.
-  Future<BankLineStatus?> reconcileOut(
-    String lineId, {
-    required String outgoingPaymentId,
-  });
-
-  /// Undoes the reconciliation of money out, once, for [reason]: the
-  /// movement is open again and its payment reported again; the undoing is
-  /// kept on record. The same [requestId] again changes nothing.
-  Future<BankLineStatus?> unreconcileOut(
-    String lineId, {
-    required String reason,
-    required String requestId,
-  });
-
-  /// Undoes the match of money in to an invoice, once, for [reason] (0650):
-  /// the invoice is open again, the movement keeps its payment and reads
-  /// [BankLineStatus.recorded], and the undoing is kept on record. Only the
-  /// exact, single-payment, open-period match is undone: the server refuses
-  /// the others with a known code. The same [requestId] again changes
-  /// nothing.
-  Future<BankLineStatus?> unmatchIn(
-    String lineId, {
-    required String reason,
-    required String requestId,
-  });
-
-  /// #5136 L3 -- money in becomes [memberId]'s payment with no invoice yet:
-  /// it reads [BankLineStatus.recorded] and waits in /invoices "To do". Its
-  /// undo is [unmatchIn], which reverses the payment and opens the line again.
-  /// The same [requestId] again changes nothing.
-  Future<BankLineStatus?> takeAsPayment(
-    String lineId, {
-    required String memberId,
-    required String requestId,
-  });
-
-  /// #5136 L5 -- money out pays the supplier's bill [bill]: the payment is
-  /// reported on the line's value day and reconciled with it in one act.
-  /// The same [requestId] again changes nothing.
-  Future<BankLineStatus?> payBill(
-    String lineId, {
-    required BillCandidate bill,
-    required String requestId,
-  });
-
-  /// #5136 L5 -- undoes a movement out that pays a bill AND reverses that
-  /// payment, for [reason]: the movement is open again and the bill too.
-  /// [unreconcileOut] undoes the link alone and leaves the bill paid.
-  Future<BankLineStatus?> reverseBillPayment(
-    String lineId, {
-    required String reason,
-    required String requestId,
-  });
 }
 
 /// A calendar day of the wire (`YYYY-MM-DD`) at UTC midnight.

@@ -1,0 +1,13 @@
+{
+  "@@locale": "es",
+  "bankLineLeftToMap": "{left} de {total} aún por conciliar",
+  "bankLineBillAwaiting": "Factura pendiente de aprobación",
+  "bankLineBillApproved": "Aprobada: pagar con este movimiento",
+  "bankOutRecordBill": "Registrar la factura del proveedor",
+  "bankOutOpenBill": "Abrir la factura",
+  "bankOutUndoPayment": "Deshacer un pago",
+  "bankUndoWhichPayment": "¿Qué pago se deshace?",
+  "purchaseBillNoCategory": "Sin categoría",
+  "purchaseBankFrom": "Registrada desde el movimiento bancario del {day}: {amount}",
+  "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}"
+}

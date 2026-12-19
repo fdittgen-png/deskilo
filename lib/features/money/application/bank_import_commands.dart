@@ -182,13 +182,16 @@ class BankImportCommands {
     StoredBankLine line, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) async {
     final why = reason.trim();
-    if (line.status != BankLineStatus.reconciled || why.isEmpty) return null;
+    // #5202 -- a movement partly mapped is undone payment by payment too.
+    if ((line.status != BankLineStatus.reconciled && !line.isPartlyMapped) || why.isEmpty) return null;
     return _repository.unreconcileOut(
       line.id,
       reason: _cut(why, BankColumnWidths.unreconcileReason),
       requestId: requestId,
+      paymentId: paymentId,
     );
   }
 
@@ -203,8 +206,9 @@ class BankImportCommands {
     required String requestId,
   }) async {
     final why = reason.trim();
-    // #5136 L3 -- a customer's payment with no invoice is taken back the same way.
-    final undoable = line.status == BankLineStatus.matched || line.isCustomerPayment;
+    // #5136 L3 -- a customer's payment with no invoice is taken back the same way; BK1 (#5213) a line attached
+    // to a declared payment is detached.
+    final undoable = line.status == BankLineStatus.matched || line.isCustomerPayment || line.declaredPayment != null;
     if (!undoable || !line.isMoneyIn || why.isEmpty) {
       return null;
     }
@@ -230,14 +234,14 @@ class BankImportCommands {
   }
 
   /// #5136 L5 -- [line], money out still open, pays [bill]; null when nothing
-  /// was sent: it is not open money out, the bill is in another currency's
-  /// list, or less than the movement remains of it.
+  /// was sent: it is not open money out, nothing is left of it, or nothing
+  /// remains of the bill. #5202 -- the server pays the least of the two.
   Future<BankLineStatus?> payBill(
     StoredBankLine line, {
     required BillCandidate bill,
     required String requestId,
   }) async {
-    if (line.isMoneyIn || line.status != BankLineStatus.open || bill.remainingCents < -line.amountCents) {
+    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0 || bill.remainingCents <= 0) {
       return null;
     }
     return _repository.payBill(line.id, bill: bill, requestId: requestId);
@@ -250,10 +254,111 @@ class BankImportCommands {
     StoredBankLine line, {
     required String reason,
     required String requestId,
+    String? paymentId,
   }) async {
     final why = reason.trim();
-    if (line.status != BankLineStatus.reconciled || !line.billPayment || why.isEmpty) return null;
+    // #5202 -- the payment named pays a bill, else the line's only one does.
+    final paysBill = paymentId == null
+        ? line.billPayment
+        : line.payments.any((p) => p.id == paymentId && p.billPayment);
+    if ((line.status != BankLineStatus.reconciled && !line.isPartlyMapped) || !paysBill || why.isEmpty) return null;
     return _repository.reverseBillPayment(
+      line.id,
+      reason: _cut(why, BankColumnWidths.unreconcileReason),
+      requestId: requestId,
+      paymentId: paymentId,
+    );
+  }
+
+  /// #5136 L6 -- [line], money in still open, is the arrival of [payout]; null
+  /// when nothing was sent: it is not open money in, or the payout is not of
+  /// its amount.
+  Future<BankLineStatus?> linkPayout(
+    StoredBankLine line, {
+    required PayoutCandidate payout,
+    required String requestId,
+  }) async {
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || payout.amountCents != line.amountCents) {
+      return null;
+    }
+    return _repository.linkPayout(line.id, payoutId: payout.id, requestId: requestId);
+  }
+
+  /// #5136 L8 -- [line], still open, is set aside as [kind] with [note]; null
+  /// when nothing was sent: it is not open, or [BankSetAsideKind.other] has no
+  /// note. A note longer than its column is cut to it.
+  Future<BankLineStatus?> setAside(
+    StoredBankLine line, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  }) async {
+    final said = note.trim();
+    if (line.status != BankLineStatus.open || (kind == BankSetAsideKind.other && said.isEmpty)) return null;
+    return _repository.setAside(
+      line.id,
+      kind: kind,
+      note: _cut(said, bankSetAsideNoteWidth),
+      requestId: requestId,
+    );
+  }
+
+  /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
+  /// [reason]; null when nothing was sent: it is neither, or no reason is
+  /// given. A reason longer than its column is cut to it.
+  Future<BankLineStatus?> reopen(
+    StoredBankLine line, {
+    required String reason,
+    required String requestId,
+  }) async {
+    final why = reason.trim();
+    if (!line.status.isClosed || why.isEmpty) return null;
+    return _repository.reopen(
+      line.id,
+      reason: _cut(why, BankColumnWidths.unreconcileReason),
+      requestId: requestId,
+    );
+  }
+
+  /// BK1 (#5213) -- [line], money in still open, is attached to the declared
+  /// payment [payment]; null when nothing was sent: it is not open money in, or
+  /// the payment is not of its amount.
+  Future<BankLineStatus?> attachDeclared(
+    StoredBankLine line, {
+    required DeclaredPayment payment,
+    required String requestId,
+  }) async {
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || payment.amountCents != line.amountCents) {
+      return null;
+    }
+    return _repository.attachDeclared(line.id, paymentLedgerId: payment.id, requestId: requestId);
+  }
+
+  /// BK1 (#5204) -- [line], money out still open, paid back [refund]; null when
+  /// nothing was sent: it is not open money out, or the refund is not of its
+  /// amount.
+  Future<BankLineStatus?> reconcileRefund(
+    StoredBankLine line, {
+    required RefundCandidate refund,
+    required String requestId,
+  }) async {
+    if (line.isMoneyIn || line.status != BankLineStatus.open || refund.amountCents != -line.amountCents) {
+      return null;
+    }
+    return _repository.reconcileRefund(line.id, invoiceId: refund.invoiceId, requestId: requestId);
+  }
+
+  /// BK1 (#5204) -- [line]'s refund undone for [reason]; null when nothing was
+  /// sent: it paid back no refund, or no reason is given. A reason longer than
+  /// its column is cut to it.
+  Future<BankLineStatus?> unreconcileRefund(
+    StoredBankLine line, {
+    required String reason,
+    required String requestId,
+  }) async {
+    final why = reason.trim();
+    if (!line.isRefund || why.isEmpty) return null;
+    return _repository.unreconcileRefund(
       line.id,
       reason: _cut(why, BankColumnWidths.unreconcileReason),
       requestId: requestId,

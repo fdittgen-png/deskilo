@@ -244,3 +244,240 @@ void demoApplyUnmatch(
     ),
   );
 }
+
+// BK1 of #5136 -- below, the Demo's two more ends of a bank line, by the server's
+// rules (attach_bank_line_payment_v1 and its undo in unmatch_bank_line_in_v1,
+// reconcile_bank_line_refund_v1, unreconcile_bank_line_refund_v1): money in is
+// attached to a payment a customer declared and the business confirmed, of
+// its amount and currency, held by no other line (#5213); money out is the
+// refund paid on a credit note refunded for its amount (#5204). Neither
+// records anything new: the payment already settled its invoices, the refund
+// is already recorded. Each is undone with a reason. Every refusal is the
+// server's.
+/// One link of a line, by request id: the line, and the payment or credit note it names.
+typedef DemoBankLink = ({String lineId, String? paymentId, String? invoiceId});
+
+/// The refusal of a request id used for another line.
+Never _reused() => throw _refusal(DkCode.dkg30, 'this request id was already used for a different request');
+
+/// The commands of BK1 over the Demo's bank repository.
+mixin DemoBankLineLinks implements BankStatementRepository {
+  DemoMoney get money;
+  StoredBankLine lineOf(String lineId);
+  bool Function() get mayUnmatch;
+  Iterable<StoredBankLine> get allLines;
+  BankLineStatus setLine(
+    String lineId,
+    BankLineStatus status, {
+    ({String? id, String? number})? invoice,
+    ({String? memberId})? payment,
+    bool? billPayment,
+    ({PayoutCandidate? payout, BankSetAside? setAside})? end,
+  });
+
+  /// [change] applied to the line [lineId]; its new status.
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change);
+
+  /// The payments customers declared and the business confirmed, with their currency.
+  final declaredPayments = <({DeclaredPayment payment, String currency})>[];
+
+  /// The lines attached or reconciled, and those undone, by request id.
+  final links = <String, DemoBankLink>{};
+  final unlinks = <String, ({String lineId, String reason})>{};
+
+  /// The declared payments of [line]'s amount and currency that no line holds.
+  List<DeclaredPayment> declaredCandidatesOf(StoredBankLine line) {
+    final held = {for (final l in allLines) ?l.declaredPayment?.id};
+    return [
+      for (final d in declaredPayments)
+        if (d.currency == line.currency && d.payment.amountCents == line.amountCents && !held.contains(d.payment.id))
+          d.payment,
+    ];
+  }
+
+  /// The credit notes refunded for [line]'s amount (money out) and confirmed, that no line paid back yet.
+  List<RefundCandidate> refundCandidatesOf(StoredBankLine line) {
+    final held = {
+      for (final l in allLines)
+        if (l.isRefund) ?l.invoiceId,
+    };
+    return [
+      for (final i in money.invoices)
+        if (i.totalCents < 0 && !i.isVoided && i.currency == line.currency && !held.contains(i.id))
+          if (money.invoiceMatchesStore[i.id] case final m?
+              when m.settles == MatchResolution.refunded && !m.pending && m.paidCents == -line.amountCents)
+            RefundCandidate(
+              invoiceId: i.id,
+              number: i.number,
+              customer: i.memberName,
+              amountCents: m.paidCents,
+              refundedOn: DateTime.utc(m.matchedAt.year, m.matchedAt.month, m.matchedAt.day),
+            ),
+    ];
+  }
+
+  /// The answer to a request already answered; null for a new one.
+  BankLineStatus? _replayed(String requestId, DemoBankLink asked) {
+    final done = links[requestId];
+    if (done == null) return null;
+    if (done != asked) throw _refusal(DkCode.dkg30, 'this request id was already used for a different request');
+    return lineOf(asked.lineId).status;
+  }
+
+  void _requireOpen(StoredBankLine line) {
+    if (line.status == BankLineStatus.review || line.status == BankLineStatus.duplicate) {
+      throw _refusal(DkCode.dkb02, 'review this movement first');
+    }
+    if (line.status != BankLineStatus.open) throw _refusal(DkCode.dkb01, 'this movement is not open');
+  }
+
+  @override
+  Future<BankLineStatus?> attachDeclared(
+    String lineId, {
+    required String paymentLedgerId,
+    required String requestId,
+  }) async {
+    demoRequireIssueRight(allowed: mayUnmatch());
+    final asked = (lineId: lineId, paymentId: paymentLedgerId, invoiceId: null);
+    if (_replayed(requestId, asked) case final s?) return s;
+    final line = lineOf(lineId);
+    if (!line.isMoneyIn) throw _refusal(DkCode.dkb02, 'money out is no customer\'s payment');
+    _requireOpen(line);
+    final declared = declaredPayments.where((d) => d.payment.id == paymentLedgerId).firstOrNull;
+    if (declared == null || declared.currency != line.currency || declared.payment.amountCents != line.amountCents) {
+      throw _refusal(DkCode.dkb02, 'the declared payment and the movement differ');
+    }
+    if (allLines.any((l) => l.declaredPayment?.id == paymentLedgerId)) {
+      throw _refusal(DkCode.dkb01, 'this payment is already held by another movement');
+    }
+    links[requestId] = asked;
+    // The declaration settled its invoices when it was accepted: the line reads matched.
+    return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.matched, declared: (payment: declared.payment)));
+  }
+
+  /// The undo of [attachDeclared] for [reason]: the line is open again, the payment keeps its invoices.
+  BankLineStatus detach(String lineId, String reason, String requestId) {
+    if (unlinks[requestId] case final done?) {
+      if (done.lineId != lineId) _reused();
+      return lineOf(lineId).status;
+    }
+    if (reason.trim().isEmpty) throw _refusal(DkCode.dkb02, 'state why the movement is detached');
+    if (lineOf(lineId).declaredPayment == null) throw _refusal(DkCode.dkb01, 'this movement is attached to nothing');
+    unlinks[requestId] = (lineId: lineId, reason: reason.trim());
+    return changeLine(lineId, (l) => l.copyWith(status: BankLineStatus.open, declared: (payment: null)));
+  }
+
+  @override
+  Future<BankLineStatus?> reconcileRefund(String lineId, {required String invoiceId, required String requestId}) async {
+    final asked = (lineId: lineId, paymentId: null, invoiceId: invoiceId);
+    if (_replayed(requestId, asked) case final s?) return s;
+    final line = lineOf(lineId);
+    if (line.isMoneyIn) throw _refusal(DkCode.dkb02, 'money in pays back no refund');
+    _requireOpen(line);
+    if (allLines.any((l) => l.isRefund && l.invoiceId == invoiceId)) {
+      throw _refusal(DkCode.dkb01, 'this refund was paid by another movement');
+    }
+    final refund = refundCandidatesOf(line).where((r) => r.invoiceId == invoiceId).firstOrNull;
+    if (refund == null) throw _refusal(DkCode.dkb02, 'this credit note was not refunded for this amount');
+    links[requestId] = asked;
+    return setLine(lineId, BankLineStatus.reconciled, invoice: (id: refund.invoiceId, number: refund.number));
+  }
+
+  @override
+  Future<BankLineStatus?> unreconcileRefund(String lineId, {required String reason, required String requestId}) async {
+    if (unlinks[requestId] case final done?) {
+      if (done.lineId != lineId) _reused();
+      return lineOf(lineId).status;
+    }
+    if (reason.trim().isEmpty) throw _refusal(DkCode.dkb02, 'state why the movement is reopened');
+    if (!lineOf(lineId).isRefund) throw _refusal(DkCode.dkb01, 'this movement paid back no refund');
+    unlinks[requestId] = (lineId: lineId, reason: reason.trim());
+    return setLine(lineId, BankLineStatus.open, invoice: (id: null, number: null));
+  }
+}
+
+// #5202 -- the Demo's payments out of a movement out, by the server's rules
+// (reconcile_bank_line_out_v1, unreconcile_bank_line_out_v1 and
+// pay_bill_from_bank_line_v1 of 1208): a movement carries payments up to its
+// amount, reads reconciled once nothing is left and open otherwise, and its
+// undo names the payment it unlinks (none named: its only one). #5201 -- the
+// bill recorded from a debit, as the line reads it.
+/// A payment reported as made, with its currency, as a movement out may reconcile it.
+typedef DemoReportedPayment = ({OutgoingCandidate payment, String currency});
+
+/// One payment a movement out carries: a reported payment it reconciled, or (null) a bill's payment.
+typedef DemoLinePart = ({BankLinePayment payment, DemoReportedPayment? reported});
+
+/// The bookkeeping of the payments each movement out carries.
+mixin DemoBankLineParts {
+  StoredBankLine lineOf(String lineId);
+  BankLineStatus changeLine(String lineId, StoredBankLine Function(StoredBankLine line) change);
+
+  /// #5201 -- the live bill recorded from [lineId], wired by the space.
+  BankLineBill? Function(String lineId) billOfLine = (_) => null;
+
+  /// The payments each movement out carries, first one first.
+  final lineParts = <String, List<DemoLinePart>>{};
+
+  /// [lineId] carries [payment] too; refused when more than what is left.
+  BankLineStatus mapPart(String lineId, BankLinePayment payment, {DemoReportedPayment? reported}) {
+    final line = lineOf(lineId);
+    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0) {
+      throw const PostgrestException(message: 'this movement already reconciles a payment', code: DkCode.dkb01);
+    }
+    if (payment.amountCents > line.leftCents) {
+      throw const PostgrestException(
+        message: 'the payment and the movement differ in amount or currency',
+        code: DkCode.dkb02,
+      );
+    }
+    (lineParts[lineId] ??= []).add((payment: payment, reported: reported));
+    return refreshParts(lineId);
+  }
+
+  /// The payment [paymentId] (null: the only one) [lineId] lets go.
+  DemoLinePart takePart(String lineId, String? paymentId) {
+    final parts = lineParts[lineId] ?? const <DemoLinePart>[];
+    if (parts.isEmpty) {
+      throw const PostgrestException(message: 'this movement reconciles no payment', code: DkCode.dkb01);
+    }
+    if (paymentId == null && parts.length > 1) {
+      throw const PostgrestException(
+        message: 'this movement carries several payments: name the one to unlink',
+        code: DkCode.dkb02,
+      );
+    }
+    final part = paymentId == null ? parts.single : parts.where((p) => p.payment.id == paymentId).firstOrNull;
+    if (part == null) {
+      throw const PostgrestException(message: 'this movement does not carry that payment', code: DkCode.dkb02);
+    }
+    return part;
+  }
+
+  /// [lineId] no longer carries [part]; answers where the line stands.
+  BankLineStatus dropPart(String lineId, DemoLinePart part) {
+    lineParts[lineId]?.remove(part);
+    return refreshParts(lineId);
+  }
+
+  /// [lineId] as its payments make it: reconciled once nothing is left.
+  BankLineStatus refreshParts(String lineId) {
+    final parts = lineParts[lineId] ?? const <DemoLinePart>[];
+    final line = lineOf(lineId);
+    final left = -line.amountCents - parts.fold<int>(0, (sum, p) => sum + p.payment.amountCents);
+    return changeLine(
+      lineId,
+      (l) => l.copyWith(
+        status: parts.isNotEmpty && left == 0 ? BankLineStatus.reconciled : BankLineStatus.open,
+        billPayment: parts.firstOrNull?.payment.billPayment ?? false,
+        outgoingCandidates: const [],
+        billCandidates: const [],
+        parts: (remaining: left, payments: [for (final p in parts) p.payment]),
+      ),
+    );
+  }
+
+  /// The money-out [line] with the bill recorded from it.
+  StoredBankLine withLineBill(StoredBankLine line) =>
+      line.isMoneyIn ? line : line.copyWith(bill: (bill: billOfLine(line.id)));
+}

@@ -20,6 +20,7 @@ import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
+import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_providers.dart';
@@ -36,20 +37,20 @@ import 'supplier_order_defaults.dart';
 /// Captures a supplier bill as a draft and saves it. True once the server
 /// has it; a refusal keeps the dialog and every entry, and a retry of the
 /// same entries sends the same request id, so it never saves twice.
-Future<bool?> showPurchaseBillDialog(
-  BuildContext context,
-  String workspaceId,
-) => showTask<bool>(
-  // #3615 — a standard task: a side panel beside the purchases at the desk.
-  context,
-  size: TaskSize.standard,
-  builder: (_) => _BillDialog(workspaceId: workspaceId),
-);
+/// #5201 -- [proposal]: a bank debit's amount, day, text, supplier and line; never a reference or a tax.
+Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal}) =>
+    showTask<bool>(
+      // #3615 — a standard task: a side panel beside the purchases at the desk.
+      context,
+      size: TaskSize.standard,
+      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal),
+    );
 
 class _BillDialog extends ConsumerStatefulWidget {
-  const _BillDialog({required this.workspaceId});
+  const _BillDialog({required this.workspaceId, this.proposal});
 
   final String workspaceId;
+  final BankBillProposal? proposal;
 
   @override
   ConsumerState<_BillDialog> createState() => _BillDialogState();
@@ -84,6 +85,20 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final Map<String, FocusNode> _focus = {};
 
   FocusNode _nodeFor(String key) => _focus.putIfAbsent(key, FocusNode.new);
+
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.proposal;
+    if (p == null) return;
+    _gross.text = centsToMajor(p.grossCents);
+    _description.text = p.description;
+    _invoiceDate = (date: p.day, problem: null);
+    unawaited(ref.read(suppliersProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
+      final id = p.supplierAmong([for (final s in all) if (s.isActive) (id: s.id, name: s.name)]);
+      if (mounted && id != null && _supplierId == null) _pickSupplier(id);
+    }));
+  }
 
   @override
   void dispose() {
@@ -167,6 +182,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       currency: _money.currency,
       exchangeRate: _money.rate,
       item: item,
+      sourceBankLineId: widget.proposal?.lineId,
     );
   }
 

@@ -1162,6 +1162,7 @@
   "bankBillBasisIban": "suggérée : IBAN du fournisseur",
   "bankBillBasisName": "suggérée : nom du fournisseur",
   "bankChooseMovement": "Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.",
+  "bankChooseOtherEnd": "Pas une facture : autres choix",
   "bankConfirmReferences": "{count, plural, one{Confirmer {count} rapprochement par référence} other{Confirmer {count} rapprochements par référence}}",
   "bankConfirmedReferences": "{count, plural, one{{count} paiement rapproché.} other{{count} paiements rapprochés.}}",
   "bankCsvAccount": "Compte (IBAN)",
@@ -1189,6 +1190,9 @@
   "bankCsvTitle": "Lire le tableur",
   "bankCsvTransactionId": "Colonne de l'identifiant bancaire",
   "bankCsvValueDate": "Colonne de la date de valeur",
+  "bankDetachBody": "Le mouvement redevient ouvert. Le paiement déclaré par le client reste tel quel et garde les factures qu'il a réglées. La raison du détachement reste enregistrée.",
+  "bankDetachConfirm": "Détacher",
+  "bankDetachTitle": "Détacher du paiement déclaré ?",
   "bankFileSaid": "{file} : {message}",
   "bankFileTypeLabel": "Relevé bancaire",
   "bankFileUnreadable": "Le fichier n'a pas pu être ouvert : ce navigateur ou cet appareil ne l'a pas transmis. Rien n'a été importé. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis là.",
@@ -1212,7 +1216,10 @@
   "bankImportRepeated": "Ce fichier a déjà été importé. Rien n'a été ajouté.",
   "bankImported": "Importé : {created, plural, one{{created} nouvelle écriture} other{{created} nouvelles écritures}}, {known, plural, one{{known} déjà connue} other{{known} déjà connues}}, {review} à vérifier.",
   "bankImportedOriginalLost": "{imported} Le fichier lui-même n'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.",
+  "bankLineBillApproved": "Approuvée : payer avec cette ligne",
+  "bankLineBillAwaiting": "Facture en attente d'approbation",
   "bankLineCustomerPayment": "Paiement de {name}, à affecter dans Factures",
+  "bankLineDeclared": "Paiement déclaré par {payer} · {count, plural, =0{aucune facture} one{{count} facture} other{{count} factures}}",
   "bankLineDuplicate": "Doublon",
   "bankLineKindCard": "Paiement par carte",
   "bankLineKindCashWithdrawal": "Retrait d'espèces",
@@ -1222,16 +1229,23 @@
   "bankLineKindInstantTransfer": "Virement instantané",
   "bankLineKindReturnedDirectDebit": "Prélèvement impayé",
   "bankLineKindTransfer": "Virement",
+  "bankLineLeftToMap": "{left} sur {total} encore à rapprocher",
   "bankLineMatched": "Règle {number}",
   "bankLineMoneyOut": "Sortie, à rapprocher",
   "bankLineOpen": "À rapprocher",
+  "bankLinePayout": "Versement {provider} {reference} arrivé",
   "bankLinePending": "{number} : en attente de validation",
   "bankLineReconciled": "Rapproché d'un paiement enregistré",
   "bankLineRecorded": "Paiement enregistré, sans facture",
+  "bankLineRefund": "Remboursement de l'avoir {number}",
   "bankLineReview": "Peut-être déjà importé : à vérifier",
+  "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
   "bankMatchAsPayment": "Pas encore de facture : paiement d'un client",
+  "bankMatchAsPayout": "Un versement d'un prestataire est arrivé",
   "bankMatchConfirm": "Confirmer",
+  "bankMatchDeclaredHeading": "Paiements déclarés par le client",
+  "bankMatchDeclaredLine": "Payé le {day} · {count, plural, =0{aucune facture} one{{count} facture} other{{count} factures}}",
   "bankMatchFailed": "Le mouvement n'a pas pu être rapproché. Rien n'a changé.",
   "bankMatchNoInvoice": "Aucune facture ouverte dans cette devise.",
   "bankMatchPick": "La facture que règle ce paiement",
@@ -1241,8 +1255,13 @@
   "bankOutBillLeft": "{what} · reste {amount}",
   "bankOutBillsHeading": "Factures ouvertes qu'il règle",
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
+  "bankOutOpenBill": "Ouvrir la facture",
   "bankOutPaymentsHeading": "Paiements déclarés effectués",
+  "bankOutRecordBill": "Saisir la facture du fournisseur",
+  "bankOutRefundLine": "Avoir {number} · remboursé le {day}",
+  "bankOutRefundsHeading": "Remboursements d'avoirs",
   "bankOutTitle": "Le paiement enregistré comme effectué",
+  "bankOutUndoPayment": "Annuler un paiement",
   "bankPageBack": "Retour aux relevés",
   "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",
   "bankPageLoadHint": "Choisissez le fichier que produit votre banque (OFX, QFX, camt, MT940, CODA, CFONB, QIF ou CSV), ou déposez-le sur cette page. Vous voyez ce qui a été lu avant tout import.",
@@ -1254,6 +1273,11 @@
   "bankPayerConfirm": "Enregistrer le paiement",
   "bankPayerRequired": "Choisissez le client.",
   "bankPayerTitle": "À qui est ce paiement ?",
+  "bankPayoutBody": "Le mouvement est marqué comme l'arrivée de ce versement. Les paiements qu'il porte sont réglés par le relevé du prestataire, qui inscrit aussi le versement dans les livres : rien n'est enregistré ici.",
+  "bankPayoutConfirm": "Le marquer arrivé",
+  "bankPayoutLine": "{reference} · attendu le {day}",
+  "bankPayoutSuggested": "suggéré : même montant, attendu à {days, plural, one{{days} jour} other{{days} jours}} près",
+  "bankPayoutTitle": "Quel versement est arrivé ?",
   "bankPreviewAccount": "Compte bancaire",
   "bankPreviewAccountAddNew": "Ajouter {account} comme nouveau compte",
   "bankPreviewAccountFailed": "Le compte bancaire n'a pas pu être enregistré. Rien n'a été importé.",
@@ -1382,10 +1406,24 @@
   "bankRefusedTooLarge": "Le fichier dépasse la taille que ce serveur importe. Rien n'a été importé.",
   "bankRefusedTooLong": "Un compte ou un identifiant bancaire du fichier est plus long que ce qu'un relevé conserve. Rien n'a été importé.",
   "bankRefusedTooManyLines": "{max, plural, one{Le fichier contient plus de {max} mouvement. Scindez-le par période à la banque. Rien n'a été importé.} other{Le fichier contient plus de {max} mouvements. Scindez-le par période à la banque. Rien n'a été importé.}}",
+  "bankReopenBody": "Le mouvement est de nouveau ouvert et attend d'être rapproché. Ce qu'il était reste consigné avec votre raison.",
+  "bankReopenConfirm": "Rouvrir",
+  "bankReopenTitle": "Rouvrir ce mouvement ?",
   "bankReviewBody": "Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n'a donné d'identifiant à aucun des deux. Conservez-le s'il s'agit d'un second paiement.",
   "bankReviewDuplicate": "C'est un doublon",
   "bankReviewKeep": "Le conserver",
   "bankReviewTitle": "Déjà importé ?",
+  "bankSetAsideAction": "Mettre de côté",
+  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
+  "bankSetAsideKindBankFee": "Frais bancaires",
+  "bankSetAsideKindLabel": "Ce que c'est",
+  "bankSetAsideKindOther": "Autre",
+  "bankSetAsideKindOwnTransfer": "Virement entre comptes propres",
+  "bankSetAsideKindPrivate": "Privé",
+  "bankSetAsideKindTax": "Impôt ou taxe",
+  "bankSetAsideNoteLabel": "Remarque",
+  "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",
+  "bankSetAsideTitle": "Mettre ce mouvement de côté ?",
   "bankStatementCounts": "{count, plural, one{{count} mouvement} other{{count} mouvements}}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
   "bankStatementOriginal": "Télécharger le fichier d'origine",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -1403,8 +1441,10 @@
   "bankUndoConfirm": "Annuler le rapprochement",
   "bankUndoReasonLabel": "Pourquoi il est annulé",
   "bankUndoReasonRequired": "Indiquez pourquoi le rapprochement est annulé.",
+  "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.",
   "bankUndoReverseBill": "Annuler aussi le paiement de la facture : la facture est de nouveau ouverte",
   "bankUndoTitle": "Annuler ce rapprochement ?",
+  "bankUndoWhichPayment": "Quel paiement est annulé ?",
   "bankUnmatchBody": "La facture redevient ouverte. Le paiement reste enregistré, et ce mouvement peut de nouveau lui être rapproché. Le rapprochement et la raison de son annulation restent conservés. Le paiement reste chez ce membre : il peut de nouveau être rapproché d'une de ses factures, pas de celle d'un autre membre.",
   "@bankUnmatchBody": {
     "description": "#2380 money-in unmatch: what the undoing does"
@@ -1486,6 +1526,120 @@
   "biAssetsRegisterOff": "Le registre des équipements est désactivé : aucune immobilisation n'est connue.",
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
+  },
+  "biBankAccountFigure": "{account} : {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account} : les relevés couvrent du {first} au {last}.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "Les relevés ne couvrent pas chaque jour de la période : un jour sans relevé est inconnu, pas nul.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Par jour de comptabilisation de la banque, par compte dans sa propre devise.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Entrées en banque",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankNoStatements": "Aucun relevé bancaire n'a été importé.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Sorties de banque",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "Un virement entre deux comptes de l'espace apparaît dans les deux.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankRecordedApart": "{amount} enregistrés comme paiement d'un client dont la facture reste à désigner, comptés ici.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} mis de côté (frais, impôt, virement, mouvement privé), comptés ici.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSeveralAccounts": "Plusieurs comptes : chacun est présenté séparément. Les comptes et les devises ne sont jamais additionnés.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} en entrée, {outAmount} en sortie",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnallocatedDefinition": "Les lignes de relevé comptabilisées dans la période que personne n'a encore expliquées : lignes encore ouvertes ou à vérifier, et pour une sortie la part qu'aucun paiement ne couvre.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Lignes bancaires encore inexpliquées",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnexplainedPart": "dont {amount} encore inexpliqués",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBasisBankBookingDate": "jour de comptabilisation par la banque",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biBasisBookValuePeriod": "période des valeurs comptables",
   "@biBasisBookValuePeriod": {
@@ -1660,6 +1814,10 @@
   "@biCoverageRecordedHistory": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biCoverageStatementPeriods": "les jours couverts par les relevés importés",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biCurrentBasis": "La période entière est incluse. La comparaison avec une période terminée ne porte pas sur une base équivalente.",
   "biCustomerCohortHeld": "Suspendues",
   "biCustomerCohortLate": "Payées en retard",
@@ -1744,6 +1902,10 @@
   "@biEditorBackToEdit": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisBankBooking": "par jour de comptabilisation bancaire",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biEditorBasisBookValue": "selon la période comptable",
   "@biEditorBasisBookValue": {
     "description": "#2580 BI report editor"
@@ -1814,6 +1976,10 @@
   "biEditorCoverageHistory": "historique enregistré",
   "@biEditorCoverageHistory": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorCoverageStatements": "relevés importés uniquement",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biEditorCoverageTodayOnly": "aujourd’hui seulement, sans historique",
   "@biEditorCoverageTodayOnly": {
@@ -18716,7 +18882,10 @@
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
   "purchaseApproveSelected": "{count, plural, one{Approuver {count} document} other{Approuver {count} documents}}",
+  "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
+  "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
   "purchaseBillForOrder": "Bon de commande {reference}",
+  "purchaseBillNoCategory": "Sans catégorie",
   "purchaseBillNoOrder": "Aucune commande",
   "purchaseBillOptional": "{label} (facultatif)",
   "purchaseBillOrder": "Bon de commande",
@@ -23219,11 +23388,15 @@
   "sessionRosterLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : personne n'est pointé deux fois.",
   "sessionRosterMarkedAbsent": "{person} est marqué(e) comme absent(e).",
   "sessionRosterMine": "Les miennes",
+  "sessionRosterNeedsReview": "À examiner : le pointage est arrivé après la clôture des présences et attend une décision.",
   "sessionRosterNextDay": "Jour suivant",
   "sessionRosterNone": "Aucun cours ce jour-là.",
+  "sessionRosterNotSent": "Pas encore envoyé",
+  "sessionRosterNotSentCount": "{count, plural, one{{count} modification pas encore envoyée} other{{count} modifications pas encore envoyées}}",
   "sessionRosterParticipants": "Participants",
   "sessionRosterPeopleNone": "Personne n'est encore inscrit à cette séance.",
   "sessionRosterPreviousDay": "Jour précédent",
+  "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
   "sessionRosterReportLate": "Signaler un pointage tardif",
   "sessionRosterSendAgain": "Renvoyer",
   "sessionRosterStateAttended": "Présent",
@@ -23462,13 +23635,14 @@
   },
   "settingHintAppsPromises": "Si cette installation promet ses applications sur ce canal. L'application la plus ancienne acceptée n'est relevée qu'une fois qu'une application plus récente est disponible sur chaque canal promis depuis le délai de prise en charge, compté à partir des justificatifs de Disponibilité des applications.",
   "settingHintAppsSupportWindowDays": "Combien de jours une ancienne application reste acceptée après qu'une plus récente est disponible sur le canal de distribution le plus lent. L'application la plus ancienne acceptée par cette installation n'est relevée qu'une fois ce nombre de jours écoulé, pour que chaque membre ait le temps de la mettre à jour.",
+  "settingHintAssetsValuationImportMaxBytes": "Un fichier d'évaluations du comptable plus grand est refusé avant d'être lu, et rien n'est importé.",
   "settingHintAssetsValuationMaxRows": "Le plus grand nombre de lignes d'un lot de valorisations du comptable, une par bien. Un fichier plus grand est refusé en entier ; scindez-le avant l'import.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
   },
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
-  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Une personne confirme toujours.",
+  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
   "settingHintBiBatchMaxRequests": "Le plus grand nombre de chiffres qu'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -23567,6 +23741,7 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
+  "settingHintEinvoiceInboxMaxBytes": "Un fichier plus grand est refusé avant d'être lu, et rien n'est reçu.",
   "settingHintEinvoiceStuckAttemptMinutes": "Combien de minutes une facture électronique peut rester préparée, sans envoi commencé, avant que le propriétaire soit prévenu que sa tentative s’est arrêtée. Un envoi commencé sans résultat est signalé dès que son propre délai est écoulé.",
   "settingHintFederationAnswerWaitSeconds": "Secondes pendant lesquelles un serveur attend la réponse à un message signé envoyé à un autre serveur avant de renvoyer le même message. Au moins 30 ; gardez-la sous la durée de validité du statut.",
   "settingHintFederationFactDrainBatch": "Le nombre maximal de faits d'adhésion qu'un serveur d'espaces envoie à son domicile personnel en une minute. Un serveur renouvelle chaque relation vivante une fois par actualisation du statut d'identité : il suit au plus ce nombre multiplié par les secondes d'actualisation divisées par 60 relations (500 et 300 secondes : 2 500). Augmentez-le quand le médecin d'instance signale un retard d'envoi.",
@@ -23685,6 +23860,7 @@
   "settingHintRecordsCraReference": "Pour une entreprise canadienne : la référence de l'autorisation de l'ARC (LTA art. 286, LIR art. 230) lorsque ses registres sont conservés hors du Canada. Vide signifie qu'aucune n'est enregistrée.",
   "settingHintRecordsHostingCountry": "Deux lettres (ISO 3166), par ex. CA ou DE, selon ce que votre contrat d'hébergement indique pour la base de données et ses sauvegardes. Vide signifie non déclaré : l'application n'indique alors aucun lieu.",
   "settingHintRecordsInvoiceOriginalsSweep": "report ou remove. Ce que fait la maintenance nocturne d'un PDF de facture téléversé qu'aucun original enregistré ne nomme, un jour après son téléversement : report le cite dans le journal de maintenance et ne supprime rien ; remove le supprime, ce qui est irréversible.",
+  "settingHintReportsDesignImportMaxBytes": "Un fichier de modèle ou de mise en page plus grand est refusé avant d'être lu, et le modèle n'est pas modifié.",
   "settingHintRetentionUsYears": "Années pendant lesquelles un espace américain conserve ses pièces quand son État demande plus que la règle fédérale. Une durée plus longue s'applique à toutes les pièces ; une durée plus courte ne change rien. 0 signifie que la règle de conservation s'applique. Pas un conseil juridique : vérifiez le délai de votre État.",
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -23792,6 +23968,7 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "Un fichier plus grand est refusé avant d'être lu, et rien n'est restauré.",
   "settingHistory": "Historique",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -23808,6 +23985,7 @@
   "settingLabelAppsPromisesWeb": "Promise sur l'application web",
   "settingLabelAppsPromisesWindows": "Promise comme application Windows",
   "settingLabelAppsSupportWindowDays": "Délai de prise en charge des anciennes applications",
+  "settingLabelAssetsValuationImportMaxBytes": "Taille maximale d'un fichier d'évaluations",
   "settingLabelAssetsValuationMaxRows": "Lignes de valorisation par lot",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23913,6 +24091,7 @@
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
+  "settingLabelEinvoiceInboxMaxBytes": "Taille maximale d'une facture électronique fournisseur",
   "settingLabelEinvoiceStuckAttemptMinutes": "Tentative de facture électronique interrompue",
   "settingLabelFederationAnswerWaitSeconds": "Attente de réponse entre serveurs",
   "settingLabelFederationFactDrainBatch": "Faits d'adhésion envoyés par minute",
@@ -24031,6 +24210,7 @@
   "settingLabelRecordsCraReference": "Autorisation de l'ARC de conserver les registres hors du Canada",
   "settingLabelRecordsHostingCountry": "Pays où cette installation conserve ses données",
   "settingLabelRecordsInvoiceOriginalsSweep": "PDF de factures non référencés",
+  "settingLabelReportsDesignImportMaxBytes": "Taille maximale d'un fichier de modèle de document",
   "settingLabelRetentionUsYears": "Conservation aux États-Unis, État (années)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -24138,6 +24318,7 @@
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingLabelWorkspaceRestoreMaxBytes": "Taille maximale d'un fichier de configuration à restaurer",
   "settingMaxOnly": "Au plus {max} {unit}",
   "@settingMaxOnly": {
     "description": "#2484 settings: Upper bound.",
