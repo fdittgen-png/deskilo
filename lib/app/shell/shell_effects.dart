@@ -11,7 +11,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/badge/app_badge.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/workspace_currency.dart';
 import '../../core/l10n/lexicon.dart';
@@ -26,6 +25,7 @@ import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_time.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/app_snack.dart';
+import '../../features/events/providers/attention_providers.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/mcp/presentation/mcp_operation_labels.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
@@ -51,7 +51,6 @@ void watchShellEffects(WidgetRef ref, AppLocalizations l10n) {
   _watchAmbientProviders(ref);
   _mirrorPendingEvents(ref, l10n);
   _announceMemberNotes(ref, l10n, session);
-  _syncUnreadBadge(ref);
   _installWorkspaceAmbients(ref);
   _scheduleCheckInReminders(ref, l10n);
   _announceWebMcpActions(ref, l10n);
@@ -124,25 +123,19 @@ void _watchAmbientProviders(WidgetRef ref) {
     ..watch(realtimeInvalidatorProvider(RealtimeTarget.account))
     // #2504 — the page's tools for an in-browser assistant; it offers
     // nothing unless every condition holds (web, feature, device switch).
-    ..watch(webMcpRegistryProvider);
+    ..watch(webMcpRegistryProvider)
+    // #5193 — the app icon shows the inbox's number, from one writer.
+    ..watch(appBadgeSyncProvider);
 }
 
 void _mirrorPendingEvents(WidgetRef ref, AppLocalizations l10n) {
-  // App-icon badge (#426) + notification mirror (#432): launchers
-  // like One UI ignore app-set badge numbers and count ACTIVE
-  // notifications instead — so each pending confirmation is mirrored
-  // as one notification (resolved ones vanish), and the explicit
-  // count still serves iOS/macOS and honoring launchers.
+  // Notification mirror (#432): launchers like One UI ignore app-set badge
+  // numbers and count ACTIVE notifications instead — so each pending
+  // confirmation is mirrored as one notification (resolved ones vanish).
+  // The icon's number itself is written by appBadgeSyncProvider (#5193).
   ref.listen(myPendingEventsProvider, (_, next) {
     final pending = next.value;
     if (pending == null) return;
-    unawaited(
-      ref
-          .read(appBadgeProvider)
-          .update(
-            pending.length + (ref.read(unreadNoteCountProvider).value ?? 0),
-          ),
-    );
     unawaited(
       ref.read(notificationServiceProvider).syncPendingNotifications([
         for (final e in pending)
@@ -226,17 +219,6 @@ Future<void> _announce(WidgetRef ref, AppLocalizations l10n) =>
 
 DateTime _later(DateTime? current, DateTime candidate) =>
     current == null || candidate.isAfter(current) ? candidate : current;
-
-void _syncUnreadBadge(WidgetRef ref) {
-  // Unread notes count on the app icon too (#464) — refresh the
-  // badge when unread changes without a pending-events change.
-  ref.listen(unreadNoteCountProvider, (_, next) {
-    final unread = next.value;
-    if (unread == null) return;
-    final pending = ref.read(myPendingEventsProvider).value?.length ?? 0;
-    unawaited(ref.read(appBadgeProvider).update(pending + unread));
-  });
-}
 
 void _installWorkspaceAmbients(WidgetRef ref) {
   // Day-based booking windows anchor to the WORKSPACE clock — install
