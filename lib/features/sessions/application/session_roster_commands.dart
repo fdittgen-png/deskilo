@@ -6,6 +6,7 @@
 // ends the intent; the next tap is a new one.
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/session_clients.dart';
 import '../domain/session_roster.dart';
 
 /// The outcome of a roster command: the server's [answer], or [refused] with its error, or [lost] when the answer never
@@ -80,6 +81,17 @@ class SessionRosterCommands {
   }) => _run(
     'late:$bookingId',
     (id) => _port.reportLateCheckIn(workspaceId, requestId: id, bookingId: bookingId),
+  );
+
+  /// #3635 -- [client], who walks in, booked into [sessionId] and checked in in one step. The same client for the same
+  /// session is one intent: resent after a lost answer, it is never booked twice.
+  Future<RosterCommandOutcome> walkIn(
+    String workspaceId, {
+    required String sessionId,
+    required ClientChoice client,
+  }) => _run(
+    'walk-in:$sessionId:${client.intent}',
+    (id) => _port.walkIn(workspaceId, requestId: id, sessionId: sessionId, client: client),
   );
 
   Future<RosterCommandOutcome> _run(

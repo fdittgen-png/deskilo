@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3637 (studio S8) -- the way from Classes to an appointment in a practitioner's free time: shown only while the
-// business's appointments are on.
+// business's appointments are on. #4356 -- and the way from Roster to an appointment booked for a client: shown to whoever
+// books for their own clients or for any practitioner.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +10,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
 
 class AppointmentBookButton extends ConsumerWidget {
   const AppointmentBookButton({super.key});
@@ -24,6 +26,31 @@ class AppointmentBookButton extends ConsumerWidget {
       tooltip: context.l10n.appointmentTitle,
       icon: const Icon(Icons.event_available_outlined),
       onPressed: () => context.push(Routes.sessionAppointment),
+    );
+  }
+}
+
+/// #4356 -- whether [permissions] book an appointment for a client: one's own clients, or any practitioner's (the server
+/// decides with whom).
+bool mayBookForClient(Set<WorkspacePermission> permissions) =>
+    permissions.contains(WorkspacePermission.bookOwnAppointments) ||
+    permissions.contains(WorkspacePermission.manageReservations) ||
+    permissions.contains(WorkspacePermission.manageServices);
+
+class AppointmentForClientButton extends ConsumerWidget {
+  const AppointmentForClientButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) ||
+        !mayBookForClient(ref.watch(myPermissionsProvider))) {
+      return const SizedBox.shrink();
+    }
+    return IconButton(
+      key: const ValueKey('appointment-for-client'),
+      tooltip: context.l10n.appointmentForClientAction,
+      icon: const Icon(Icons.person_add_alt_1_outlined),
+      onPressed: () => context.push(Routes.sessionAppointmentForClient),
     );
   }
 }
