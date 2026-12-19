@@ -28776,6 +28776,14 @@
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
   },
+  "invoiceMissingSellerSiteChanged": "The site or the business changed while this invoice was being prepared: try again.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "invoiceMissingSellerTaxNumber": "The business's VAT number or tax number (the registration field holds the Steuernummer or the NIF)",
   "@invoiceMissingSellerTaxNumber": {
     "description": "#2356: invoiceMissingSellerTaxNumber"
@@ -47178,6 +47186,10 @@
   "readinessReasonRecentExport": "A recent export is on record",
   "@readinessReasonRecentExport": {
     "description": "#1636 workspace_readiness recovery evidence"
+  },
+  "readinessReasonSiteNeedsHouse": "A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "readinessReasonStaleExport": "The last recorded export is older than the recent-export window",
   "@readinessReasonStaleExport": {

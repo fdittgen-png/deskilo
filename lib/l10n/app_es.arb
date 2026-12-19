@@ -12342,6 +12342,14 @@
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
   },
+  "invoiceMissingSellerSiteChanged": "La sede o la empresa cambió mientras se preparaba esta factura: inténtelo de nuevo.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "La sede del miembro está en otro país cuya moneda no es la de la empresa: es una casa, no una sede. Añada una casa en el extranjero para ella o asigne al miembro una sede del país de la empresa.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "invoiceMissingSellerTaxNumber": "El número de IVA o el NIF de la empresa (el campo de registro lleva el NIF)",
   "@invoiceMissingSellerTaxNumber": {
     "description": "#2356: invoiceMissingSellerTaxNumber"
@@ -19908,6 +19916,10 @@
   "readinessReasonNoPolicies": "Ninguna solicitud espera a un validador",
   "readinessReasonNotExposed": "Este espacio aún no expone nada a los asistentes",
   "readinessReasonRecentExport": "Hay una exportación reciente registrada",
+  "readinessReasonSiteNeedsHouse": "Una sede está en otro país cuya moneda no es la de la empresa: sus miembros no se facturan hasta que añada una casa en el extranjero para ella, le dé el país de la empresa o los asigne a otra sede.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "La última exportación registrada es anterior a la ventana de exportación reciente",
   "readinessReasonTooFewValidators": "Una regla pide más validadores de los que tiene este espacio",
   "readinessSetAside": "Dejado para más tarde",

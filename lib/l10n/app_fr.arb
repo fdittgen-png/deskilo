@@ -12342,6 +12342,14 @@
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
   },
+  "invoiceMissingSellerSiteChanged": "Le site ou l’entreprise a changé pendant la préparation de cette facture : réessayez.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "Le site du membre se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : c’est une maison, pas un site. Ajoutez une maison à l’étranger pour lui, ou rattachez le membre à un site du pays de l’entreprise.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "invoiceMissingSellerTaxNumber": "Le numéro de TVA ou le numéro fiscal de l'entreprise (le champ d'immatriculation porte la Steuernummer ou le NIF)",
   "@invoiceMissingSellerTaxNumber": {
     "description": "#2356: invoiceMissingSellerTaxNumber"
@@ -19908,6 +19916,10 @@
   "readinessReasonNoPolicies": "Aucune demande n’attend de validateur",
   "readinessReasonNotExposed": "Cet espace n’expose encore rien aux assistants",
   "readinessReasonRecentExport": "Un export récent est enregistré",
+  "readinessReasonSiteNeedsHouse": "Un site se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : ses membres ne sont pas facturés tant que vous n’ajoutez pas une maison à l’étranger pour lui, ne lui donnez pas le pays de l’entreprise ou ne les rattachez pas à un autre site.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "Le dernier export enregistré est plus ancien que la fenêtre d’export récent",
   "readinessReasonTooFewValidators": "Une règle demande plus de validateurs que cet espace n’en compte",
   "readinessSetAside": "Mis de côté pour plus tard",

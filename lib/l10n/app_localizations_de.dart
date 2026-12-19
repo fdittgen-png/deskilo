@@ -22107,6 +22107,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen';
 
   @override
+  String get invoiceMissingSellerSiteChanged =>
+      'Der Standort oder das Unternehmen wurde geändert, während diese Rechnung vorbereitet wurde: Versuchen Sie es erneut.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'Der Standort des Mitglieds liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Er ist ein Haus, kein Standort. Fügen Sie dafür ein Haus im Ausland hinzu oder ordnen Sie das Mitglied einem Standort im Land des Unternehmens zu.';
+
+  @override
   String get invoiceMissingSellerTaxNumber =>
       'Die USt-IdNr. oder die Steuernummer des Betriebs (das Feld Registrierung trägt die Steuernummer)';
 
@@ -36122,6 +36130,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get readinessReasonRecentExport => 'Ein aktueller Export ist erfasst';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Ein Standort liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Seine Mitglieder werden erst abgerechnet, wenn Sie dafür ein Haus im Ausland hinzufügen, ihm das Land des Unternehmens geben oder sie einem anderen Standort zuordnen.';
 
   @override
   String get readinessReasonStaleExport =>
