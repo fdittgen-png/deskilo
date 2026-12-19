@@ -235,6 +235,9 @@ enum ReadinessReason {
   membersCannotBook('members_cannot_book'),
   invoicingNeedsIdentity('invoicing_needs_identity'),
   sellerRegion('seller_region'),
+
+  /// #5113 (1211) -- a site in another country with another currency: a house, not a site.
+  siteNeedsHouse('site_needs_house'),
   noPolicies('no_policies'),
   noEvidence('no_evidence'),
   recentExport('recent_export'),

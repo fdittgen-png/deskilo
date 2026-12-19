@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "invoiceMissingSellerSiteNeedsHouse": "Le site du membre se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : c’est une maison, pas un site. Ajoutez une maison à l’étranger pour lui, ou rattachez le membre à un site du pays de l’entreprise.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteChanged": "Le site ou l’entreprise a changé pendant la préparation de cette facture : réessayez.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "readinessReasonSiteNeedsHouse": "Un site se trouve dans un autre pays dont la monnaie n’est pas celle de l’entreprise : ses membres ne sont pas facturés tant que vous n’ajoutez pas une maison à l’étranger pour lui, ne lui donnez pas le pays de l’entreprise ou ne les rattachez pas à un autre site.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  }
+}

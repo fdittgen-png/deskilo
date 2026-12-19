@@ -21712,6 +21712,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'La región de la dirección de la empresa: la provincia en Italia, el distrito en Rumanía, el estado o la provincia de un vendedor en Estados Unidos o Canadá — indíquela en la identidad legal, en «Dirección de facturación electrónica»';
 
   @override
+  String get invoiceMissingSellerSiteChanged =>
+      'La sede o la empresa cambió mientras se preparaba esta factura: inténtelo de nuevo.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'La sede del miembro está en otro país cuya moneda no es la de la empresa: es una casa, no una sede. Añada una casa en el extranjero para ella o asigne al miembro una sede del país de la empresa.';
+
+  @override
   String get invoiceMissingSellerTaxNumber =>
       'El número de IVA o el NIF de la empresa (el campo de registro lleva el NIF)';
 
@@ -35667,6 +35675,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get readinessReasonRecentExport =>
       'Hay una exportación reciente registrada';
+
+  @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Una sede está en otro país cuya moneda no es la de la empresa: sus miembros no se facturan hasta que añada una casa en el extranjero para ella, le dé el país de la empresa o los asigne a otra sede.';
 
   @override
   String get readinessReasonStaleExport =>
