@@ -1,0 +1,5 @@
+{
+  "@@locale": "fr",
+  "myMembershipPlanShare": "Votre formule : une part de {share}",
+  "myMembershipAllowance": "{included, plural, one{{included} demi-journée incluse} other{{included} demi-journées incluses}} ce mois-ci : {used, plural, one{{used} utilisée} other{{used} utilisées}}, {left, plural, one{{left} restante} other{{left} restantes}}"
+}

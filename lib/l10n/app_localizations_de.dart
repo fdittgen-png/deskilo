@@ -29226,6 +29226,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myInvoicesTitle => 'Meine Rechnungen';
 
   @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included Halbtage inklusive',
+      one: '$included Halbtag inklusive',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used genutzt',
+      one: '$used genutzt',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left übrig',
+      one: '$left übrig',
+    );
+    return '$_temp0 in diesem Monat: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Ihr Tarif: ein Anteil von $share';
+  }
+
+  @override
   String get myReservationsActionFailed =>
       'Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.';
 

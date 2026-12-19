@@ -16290,6 +16290,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} mezza giornata inclusa} other{{included} mezze giornate incluse}} questo mese: {used, plural, one{{used} usata} other{{used} usate}}, {left, plural, one{{left} rimasta} other{{left} rimaste}}",
+  "myMembershipPlanShare": "Il suo piano: una quota del {share}",
   "myReservationsActionFailed": "Non è stato possibile farlo. Riprovi tra un momento.",
   "myReservationsCancel": "Annulla la prenotazione",
   "myReservationsCancelBody": "Il server del suo spazio la annulla. Il posto torna libero per gli altri.",
