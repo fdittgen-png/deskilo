@@ -2766,6 +2766,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.';
 
   @override
+  String get bankChooseOtherEnd => 'Pas une facture : autres choix';
+
+  @override
   String bankConfirmReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3016,6 +3019,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineOpen => 'À rapprocher';
 
   @override
+  String bankLinePayout(String provider, String reference) {
+    return 'Versement $provider $reference arrivé';
+  }
+
+  @override
   String bankLinePending(String number) {
     return '$number : en attente de validation';
   }
@@ -3030,6 +3038,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineReview => 'Peut-être déjà importé : à vérifier';
 
   @override
+  String bankLineSetAside(String kind) {
+    return 'Mis de côté : $kind';
+  }
+
+  @override
   String bankLineSuggested(String number, String why) {
     return 'Proposé : $number ($why)';
   }
@@ -3037,6 +3050,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankMatchAsPayment =>
       'Pas encore de facture : paiement d\'un client';
+
+  @override
+  String get bankMatchAsPayout => 'Un versement d\'un prestataire est arrivé';
 
   @override
   String get bankMatchConfirm => 'Confirmer';
@@ -3118,6 +3134,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPayerTitle => 'À qui est ce paiement ?';
+
+  @override
+  String get bankPayoutBody =>
+      'Le mouvement est marqué comme l\'arrivée de ce versement. Les paiements qu\'il porte sont réglés par le relevé du prestataire, qui inscrit aussi le versement dans les livres : rien n\'est enregistré ici.';
+
+  @override
+  String get bankPayoutConfirm => 'Le marquer arrivé';
+
+  @override
+  String bankPayoutLine(String reference, String day) {
+    return '$reference · attendu le $day';
+  }
+
+  @override
+  String bankPayoutSuggested(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+    );
+    return 'suggéré : même montant, attendu à $_temp0 près';
+  }
+
+  @override
+  String get bankPayoutTitle => 'Quel versement est arrivé ?';
 
   @override
   String get bankPreviewAccount => 'Compte bancaire';
@@ -3351,6 +3393,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankReopenBody =>
+      'Le mouvement est de nouveau ouvert et attend d\'être rapproché. Ce qu\'il était reste consigné avec votre raison.';
+
+  @override
+  String get bankReopenConfirm => 'Rouvrir';
+
+  @override
+  String get bankReopenTitle => 'Rouvrir ce mouvement ?';
+
+  @override
   String get bankReviewBody =>
       'Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n\'a donné d\'identifiant à aucun des deux. Conservez-le s\'il s\'agit d\'un second paiement.';
 
@@ -3362,6 +3414,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReviewTitle => 'Déjà importé ?';
+
+  @override
+  String get bankSetAsideAction => 'Mettre de côté';
+
+  @override
+  String get bankSetAsideBody =>
+      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
+
+  @override
+  String get bankSetAsideKindBankFee => 'Frais bancaires';
+
+  @override
+  String get bankSetAsideKindLabel => 'Ce que c\'est';
+
+  @override
+  String get bankSetAsideKindOther => 'Autre';
+
+  @override
+  String get bankSetAsideKindOwnTransfer => 'Virement entre comptes propres';
+
+  @override
+  String get bankSetAsideKindPrivate => 'Privé';
+
+  @override
+  String get bankSetAsideKindTax => 'Impôt ou taxe';
+
+  @override
+  String get bankSetAsideNoteLabel => 'Remarque';
+
+  @override
+  String get bankSetAsideNoteRequired => 'Dites ce qu\'est ce mouvement.';
+
+  @override
+  String get bankSetAsideTitle => 'Mettre ce mouvement de côté ?';
 
   @override
   String bankStatementCounts(int count, int open) {
@@ -41382,7 +41468,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintBankMatchWindowDays =>
-      'Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d\'après le seul montant et le payeur. Une personne confirme toujours.';
+      'Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d\'après le seul montant et le payeur. Un versement d\'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.';
 
   @override
   String get settingHintBiBatchMaxRequests =>

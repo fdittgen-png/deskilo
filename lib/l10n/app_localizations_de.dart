@@ -2762,6 +2762,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.';
 
   @override
+  String get bankChooseOtherEnd => 'Keine Rechnung: andere Möglichkeiten';
+
+  @override
   String bankConfirmReferences(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3009,6 +3012,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineOpen => 'Zuzuordnen';
 
   @override
+  String bankLinePayout(String provider, String reference) {
+    return '$provider-Auszahlung $reference eingegangen';
+  }
+
+  @override
   String bankLinePending(String number) {
     return '$number: wartet auf Freigabe';
   }
@@ -3023,12 +3031,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineReview => 'Möglicherweise bereits importiert: prüfen';
 
   @override
+  String bankLineSetAside(String kind) {
+    return 'Beiseitegelegt: $kind';
+  }
+
+  @override
   String bankLineSuggested(String number, String why) {
     return 'Vorschlag: $number ($why)';
   }
 
   @override
   String get bankMatchAsPayment => 'Noch keine Rechnung: Zahlung eines Kunden';
+
+  @override
+  String get bankMatchAsPayout =>
+      'Eine Auszahlung eines Anbieters ist eingegangen';
 
   @override
   String get bankMatchConfirm => 'Bestätigen';
@@ -3110,6 +3127,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankPayerTitle => 'Wessen Zahlung ist das?';
+
+  @override
+  String get bankPayoutBody =>
+      'Die Bewegung wird als Eingang dieser Auszahlung markiert. Die darin enthaltenen Zahlungen sind durch die Abrechnung des Anbieters beglichen, die die Auszahlung auch in die Bücher einträgt: Hier wird nichts gebucht.';
+
+  @override
+  String get bankPayoutConfirm => 'Als eingegangen markieren';
+
+  @override
+  String bankPayoutLine(String reference, String day) {
+    return '$reference · erwartet am $day';
+  }
+
+  @override
+  String bankPayoutSuggested(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tagen',
+      one: '$days Tag',
+    );
+    return 'vorgeschlagen: gleicher Betrag, erwartet innerhalb von $_temp0';
+  }
+
+  @override
+  String get bankPayoutTitle => 'Welche Auszahlung ist eingegangen?';
 
   @override
   String get bankPreviewAccount => 'Bankkonto';
@@ -3343,6 +3386,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bankReopenBody =>
+      'Die Bewegung ist wieder offen und wartet auf ihre Zuordnung. Was sie war, bleibt mit Ihrem Grund festgehalten.';
+
+  @override
+  String get bankReopenConfirm => 'Wieder öffnen';
+
+  @override
+  String get bankReopenTitle => 'Diese Bewegung wieder öffnen?';
+
+  @override
   String get bankReviewBody =>
       'Ein anderer Auszug enthält eine Bewegung mit demselben Tag, Betrag und denselben Angaben, und die Bank hat keiner von beiden eine Kennung gegeben. Behalten Sie sie, wenn es eine zweite Zahlung ist.';
 
@@ -3354,6 +3407,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReviewTitle => 'Bereits importiert?';
+
+  @override
+  String get bankSetAsideAction => 'Beiseitelegen';
+
+  @override
+  String get bankSetAsideBody =>
+      'Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.';
+
+  @override
+  String get bankSetAsideKindBankFee => 'Bankgebühr';
+
+  @override
+  String get bankSetAsideKindLabel => 'Was es ist';
+
+  @override
+  String get bankSetAsideKindOther => 'Sonstiges';
+
+  @override
+  String get bankSetAsideKindOwnTransfer => 'Übertrag zwischen eigenen Konten';
+
+  @override
+  String get bankSetAsideKindPrivate => 'Privat';
+
+  @override
+  String get bankSetAsideKindTax => 'Steuer';
+
+  @override
+  String get bankSetAsideNoteLabel => 'Notiz';
+
+  @override
+  String get bankSetAsideNoteRequired => 'Sagen Sie, was diese Bewegung ist.';
+
+  @override
+  String get bankSetAsideTitle => 'Diese Bewegung beiseitelegen?';
 
   @override
   String bankStatementCounts(int count, int open) {
@@ -41328,7 +41415,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintBankMatchWindowDays =>
-      'Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Bestätigt wird immer von einer Person.';
+      'Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Eine Auszahlung eines Anbieters wird vorgeschlagen, wenn ihr erwarteter Tag höchstens so viele Tage von der Zahlung entfernt ist. Bestätigt wird immer von einer Person.';
 
   @override
   String get settingHintBiBatchMaxRequests =>

@@ -2963,6 +2963,8 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
 5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore, e tocca **Confermi**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
 6. Un movimento simile a uno di un altro estratto: toccalo e scegli **È un duplicato** o **Conservarlo**.
+7. Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi **È arrivato un versamento di un fornitore di pagamenti**. Scegli il versamento e tocca **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
+8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
 
 **Da sapere**
 
@@ -2970,6 +2972,9 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
 - Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, **Da fare**, finché non è assegnato.
+- Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.
+- Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.
+- **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
 
 ### Catalogo di abbonamenti e carnet

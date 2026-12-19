@@ -42,8 +42,8 @@ Future<bool?> showBankReviewDialog(BuildContext context) => showAppDialog<bool>(
 );
 
 /// What a movement out becomes: a payment reported as made it reconciles
-/// ([paymentId]), or #5136 L5 an open bill it pays ([bill]).
-typedef BankOutChoice = ({String? paymentId, BillCandidate? bill});
+/// ([paymentId]), or #5136 L5 an open bill it pays ([bill]), or L8 set aside.
+typedef BankOutChoice = ({String? paymentId, BillCandidate? bill, bool setAside});
 
 /// What a movement out reconciles or pays; null when nothing is chosen.
 Future<BankOutChoice?> showBankOutDialog(BuildContext context, StoredBankLine line) =>
@@ -79,7 +79,7 @@ class _BankOutDialogState extends State<_BankOutDialog> {
     final id = _id;
     if (id == null) return null;
     final bill = widget.line.billCandidates.where((b) => 'b:${b.obligationId}' == id).firstOrNull;
-    return (paymentId: bill == null ? id.substring(2) : null, bill: bill);
+    return (paymentId: bill == null ? id.substring(2) : null, bill: bill, setAside: false);
   }
 
   @override
@@ -140,6 +140,12 @@ class _BankOutDialogState extends State<_BankOutDialog> {
               ),
       ),
       actions: [
+        // #5136 L8 -- a fee, a tax, a transfer between own accounts: set aside, with no payment.
+        TextButton(
+          key: const ValueKey('bank-out-set-aside'),
+          onPressed: () => Navigator.of(context).pop<BankOutChoice>((paymentId: null, bill: null, setAside: true)),
+          child: Text(l10n.bankSetAsideAction),
+        ),
         TextButton(
           key: const ValueKey('bank-out-cancel'),
           onPressed: () => Navigator.of(context).pop(),
@@ -161,20 +167,31 @@ typedef BankUndoChoice = ({String reason, bool reverseBill});
 
 /// Why the reconciliation of a movement out is undone (or, with [ofMatch],
 /// the match of a movement in; with [takeBack], a customer's payment taken
-/// back); [offerBillReversal] offers to reverse the bill's payment too. Null
-/// when the person keeps it.
+/// back; #5136 with [reopen], a payout's arrival or a movement set aside
+/// reopened); [offerBillReversal] offers to reverse the bill's payment too.
+/// Null when the person keeps it.
 Future<BankUndoChoice?> showBankUndoDialog(
   BuildContext context, {
   bool ofMatch = false,
   bool takeBack = false,
   bool offerBillReversal = false,
+  bool reopen = false,
 }) => showAppDialog<BankUndoChoice>(
   context: context,
-  builder: (_) => _BankUndoDialog(ofMatch: ofMatch, takeBack: takeBack, offerBillReversal: offerBillReversal),
+  builder: (_) =>
+      _BankUndoDialog(ofMatch: ofMatch, takeBack: takeBack, offerBillReversal: offerBillReversal, reopen: reopen),
 );
 
 class _BankUndoDialog extends StatefulWidget {
-  const _BankUndoDialog({required this.ofMatch, this.takeBack = false, this.offerBillReversal = false});
+  const _BankUndoDialog({
+    required this.ofMatch,
+    this.takeBack = false,
+    this.offerBillReversal = false,
+    this.reopen = false,
+  });
+
+  /// #5136 L6, L8 -- the words of a movement reopened.
+  final bool reopen;
 
   /// Money in: the words are those of a match, not of a reconciliation.
   final bool ofMatch;
@@ -219,7 +236,9 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(
-        widget.takeBack
+        widget.reopen
+            ? l10n.bankReopenTitle
+            : widget.takeBack
             ? l10n.bankTakeBackTitle
             : widget.ofMatch
             ? l10n.bankUnmatchTitle
@@ -231,7 +250,9 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.takeBack
+              widget.reopen
+                  ? l10n.bankReopenBody
+                  : widget.takeBack
                   ? l10n.bankTakeBackBody
                   : widget.ofMatch
                   ? l10n.bankUnmatchBody
@@ -267,7 +288,9 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
           key: const ValueKey('bank-undo-confirm'),
           onPressed: _submit,
           child: Text(
-            widget.takeBack
+            widget.reopen
+                ? l10n.bankReopenConfirm
+                : widget.takeBack
                 ? l10n.bankRecordedTakeBack
                 : widget.ofMatch
                 ? l10n.bankUnmatchConfirm

@@ -4471,6 +4471,12 @@ abstract class AppLocalizations {
   /// **'Choose a movement of money in on the left: its open invoices are listed here.'**
   String get bankChooseMovement;
 
+  /// #5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside).
+  ///
+  /// In en, this message translates to:
+  /// **'Not an invoice: other choices'**
+  String get bankChooseOtherEnd;
+
   /// #2380 Lines sheet: confirm every match by structured reference.
   ///
   /// In en, this message translates to:
@@ -4849,6 +4855,12 @@ abstract class AppLocalizations {
   /// **'To match'**
   String get bankLineOpen;
 
+  /// #5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} payout {reference} arrived'**
+  String bankLinePayout(String provider, String reference);
+
   /// #2380 Movement status: its match awaits the validators.
   ///
   /// In en, this message translates to:
@@ -4873,6 +4885,12 @@ abstract class AppLocalizations {
   /// **'Possibly imported already: review it'**
   String get bankLineReview;
 
+  /// #5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside: {kind}'**
+  String bankLineSetAside(String kind);
+
   /// #2380 Movement: the suggested invoice and why.
   ///
   /// In en, this message translates to:
@@ -4884,6 +4902,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No invoice yet: a customer\'s payment'**
   String get bankMatchAsPayment;
+
+  /// #5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout.
+  ///
+  /// In en, this message translates to:
+  /// **'A provider\'s payout arrived'**
+  String get bankMatchAsPayout;
 
   /// #2380 Match and reconcile dialogs: confirm.
   ///
@@ -5022,6 +5046,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whose payment is it?'**
   String get bankPayerTitle;
+
+  /// #5136 4b Dialog text: what marking a payout arrived does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is marked as the arrival of this payout. The payments it carries are settled by the provider\'s report, which also records the payout in the books: nothing is recorded here.'**
+  String get bankPayoutBody;
+
+  /// #5136 4b Dialog button: mark the chosen payout arrived by this movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark it arrived'**
+  String get bankPayoutConfirm;
+
+  /// #5136 4b Dialog row: a payout's own id and the day the provider said it arrives.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · expected {day}'**
+  String bankPayoutLine(String reference, String day);
+
+  /// #5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}'**
+  String bankPayoutSuggested(int days);
+
+  /// #5136 4b Dialog title: which payment provider's payout this money in is.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payout arrived?'**
+  String get bankPayoutTitle;
 
   /// #5067 Bank import preview: the bank account the file lands on, a label.
   ///
@@ -5359,6 +5413,24 @@ abstract class AppLocalizations {
   /// **'{max, plural, one{The file has more than {max} movement. Split it by period at the bank. Nothing was imported.} other{The file has more than {max} movements. Split it by period at the bank. Nothing was imported.}}'**
   String bankRefusedTooManyLines(int max);
 
+  /// #5136 4b Dialog text: what reopening a movement does.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and waits to be mapped. What it was stays on record with your reason.'**
+  String get bankReopenBody;
+
+  /// #5136 4b Dialog button: reopen the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get bankReopenConfirm;
+
+  /// #5136 4b Dialog title: undo a payout's arrival or a movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen this movement?'**
+  String get bankReopenTitle;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
@@ -5382,6 +5454,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported already?'**
   String get bankReviewTitle;
+
+  /// #5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match).
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get bankSetAsideAction;
+
+  /// #5136 4b Dialog text: what setting a movement aside does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
+  String get bankSetAsideBody;
+
+  /// #5136 4b Kind of a movement set aside: a fee the bank charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankSetAsideKindBankFee;
+
+  /// #5136 4b Dialog field label: the kind of the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get bankSetAsideKindLabel;
+
+  /// #5136 4b Kind of a movement set aside: anything else; a note says what.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get bankSetAsideKindOther;
+
+  /// #5136 4b Kind of a movement set aside: money moved between two accounts of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer between own accounts'**
+  String get bankSetAsideKindOwnTransfer;
+
+  /// #5136 4b Kind of a movement set aside: a private movement of the owner, not the business's.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get bankSetAsideKindPrivate;
+
+  /// #5136 4b Kind of a movement set aside: a tax paid or refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get bankSetAsideKindTax;
+
+  /// #5136 4b Dialog field label: a note on the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get bankSetAsideNoteLabel;
+
+  /// #5136 4b Dialog error: a movement set aside as Other needs a note.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what this movement is.'**
+  String get bankSetAsideNoteRequired;
+
+  /// #5136 4b Dialog title: set a bank movement aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this movement aside?'**
+  String get bankSetAsideTitle;
 
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
@@ -64705,7 +64843,7 @@ abstract class AppLocalizations {
   /// #2380 Settings hint: the window of a suggestion by amount.
   ///
   /// In en, this message translates to:
-  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.'**
+  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.'**
   String get settingHintBankMatchWindowDays;
 
   /// #2578 BI settings
