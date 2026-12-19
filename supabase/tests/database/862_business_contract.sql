@@ -156,7 +156,7 @@ end
 $bills$;
 select ok(pg_temp.match(current_setting('t.jan'), 3500, 1, 10) ? 'match_ids',
   'with no lease and no rented room, the January bill is matched to January''s telephone');
-select is((select coalesce(sum(allocated_cents), 0) from public.purchase_commitment_matches where occurrence_id = pg_temp.occ(1)),
+select is((select coalesce(sum(allocated_cents), 0)::bigint from public.purchase_commitment_matches where occurrence_id = pg_temp.occ(1)),
   3500::bigint, 'January is matched in full: 35.00');
 select ok(pg_temp.match(current_setting('t.other'), 3500, 2, 11) ? 'error',
   'a bill of another supplier is not matched to the contract');
