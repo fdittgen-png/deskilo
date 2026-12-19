@@ -5190,7 +5190,7 @@ routine public.member_first_open_period(p_member_id uuid, p_day date) -> date | 
 routine public.member_frozen_terms(p_member_id uuid, p_first date) -> member_period_terms | function | definer | stable | exec:service_role | body:f8146efdc728
 routine public.member_has_permission(p_member_id uuid, perm text) -> boolean | function | definer | stable | exec:service_role | body:4fad33110336
 routine public.member_may_give_role(p_giver uuid, p_role workspace_roles) -> boolean | function | definer | stable | exec:service_role | body:cdf8bdeace64
-routine public.member_month_units(p_member_id uuid, p_period text, OUT period_start timestamp with time zone, OUT period_end timestamp with time zone, OUT open_days integer, OUT used_units integer, OUT included_units integer, OUT extended_units integer) -> record | function | definer | stable | exec:service_role | body:2883e7e0825b
+routine public.member_month_units(p_member_id uuid, p_period text, OUT period_start timestamp with time zone, OUT period_end timestamp with time zone, OUT open_days integer, OUT used_units integer, OUT included_units integer, OUT extended_units integer) -> record | function | definer | stable | exec:service_role | body:0b29d8a5911c
 routine public.member_months_extra_half_days(p_workspace_id uuid, p_members uuid[], p_periods text[]) -> TABLE(member_id uuid, period text, extra_half_days integer) | function | definer | stable | exec:service_role | body:87b45428a154
 routine public.member_notes_announce_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7358450eb8ce
 routine public.member_notes_mentions_guard() -> trigger | function | definer | volatile | exec:service_role | body:890b2c3ae02a
