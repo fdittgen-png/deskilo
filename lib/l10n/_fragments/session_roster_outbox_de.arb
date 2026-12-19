@@ -1,0 +1,7 @@
+{
+  "@@locale": "de",
+  "sessionRosterNotSent": "Noch nicht gesendet",
+  "sessionRosterNotSentCount": "{count, plural, one{{count} Änderung noch nicht gesendet} other{{count} Änderungen noch nicht gesendet}}",
+  "sessionRosterQueued": "{person}: noch nicht gesendet. Es wird gesendet, sobald die Verbindung zurück ist.",
+  "sessionRosterNeedsReview": "Zu prüfen: Das Einchecken kam nach dem Schließen der Anwesenheit an und wartet auf eine Entscheidung."
+}

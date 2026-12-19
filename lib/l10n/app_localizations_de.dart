@@ -41322,10 +41322,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRosterMine => 'Meine';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'Zu prüfen: Das Einchecken kam nach dem Schließen der Anwesenheit an und wartet auf eine Entscheidung.';
+
+  @override
   String get sessionRosterNextDay => 'Nächster Tag';
 
   @override
   String get sessionRosterNone => 'An diesem Tag findet kein Kurs statt.';
+
+  @override
+  String get sessionRosterNotSent => 'Noch nicht gesendet';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Änderungen noch nicht gesendet',
+      one: '$count Änderung noch nicht gesendet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Teilnehmende';
@@ -41336,6 +41354,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Vorheriger Tag';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person: noch nicht gesendet. Es wird gesendet, sobald die Verbindung zurück ist.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Verspätetes Einchecken melden';

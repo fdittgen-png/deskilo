@@ -53499,6 +53499,10 @@
   "@sessionRosterMine": {
     "description": "#3635 the roster: the day list of my own sessions"
   },
+  "sessionRosterNeedsReview": "Needs review: the check-in arrived after the attendance closed and waits for a decision.",
+  "@sessionRosterNeedsReview": {
+    "description": "#5254 the roster: a queued check-in delivered after the close became a late check-in to review"
+  },
   "sessionRosterNextDay": "Next day",
   "@sessionRosterNextDay": {
     "description": "#3635 the roster: next day button"
@@ -53506,6 +53510,19 @@
   "sessionRosterNone": "No class on this day.",
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
+  },
+  "sessionRosterNotSent": "Not sent yet",
+  "@sessionRosterNotSent": {
+    "description": "#5254 the roster: a place whose command waits on the device"
+  },
+  "sessionRosterNotSentCount": "{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}",
+  "@sessionRosterNotSentCount": {
+    "description": "#5254 the roster: how many commands wait on the device",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sessionRosterParticipants": "Participants",
   "@sessionRosterParticipants": {
@@ -53518,6 +53535,15 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterQueued": "{person}: not sent yet. It is sent when the connection is back.",
+  "@sessionRosterQueued": {
+    "description": "#5254 the roster: a command kept on the device after its answer was lost",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
   },
   "sessionRosterReportLate": "Report a late check-in",
   "@sessionRosterReportLate": {

@@ -40898,10 +40898,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterMine => 'Mine';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'Needs review: the check-in arrived after the attendance closed and waits for a decision.';
+
+  @override
   String get sessionRosterNextDay => 'Next day';
 
   @override
   String get sessionRosterNone => 'No class on this day.';
+
+  @override
+  String get sessionRosterNotSent => 'Not sent yet';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes not sent yet',
+      one: '$count change not sent yet',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Participants';
@@ -40912,6 +40930,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person: not sent yet. It is sent when the connection is back.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Report a late check-in';
