@@ -3212,7 +3212,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bankPairTitle => 'Un giroconto tra i vostri conti?';
+  String get bankPairTitle => 'Un giroconto tra i Suoi conti?';
 
   @override
   String get bankPayerBody =>

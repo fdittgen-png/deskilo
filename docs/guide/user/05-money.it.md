@@ -628,7 +628,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
 9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate **Confermi**.
-11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i vostri conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
+11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
 
 **Da sapere**
 

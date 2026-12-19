@@ -9,7 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_line_ends.dart';
-import 'bank_line_pairs.dart';
+import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
 
@@ -87,7 +87,8 @@ class FakeBankStatementRepository
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill).map(withPairCandidates)) // #5201, #5285
+    // #5201, #5285
+    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill).map(withPairCandidates))
       if (l.status != BankLineStatus.open)
         l
       else if (l.isMoneyIn)

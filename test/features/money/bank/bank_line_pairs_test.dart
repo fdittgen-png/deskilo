@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_line_close_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -233,6 +234,57 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bank-pair-confirm')));
       await tester.pumpAndSettle();
       expect((await lineAt('a', 1)).status, BankLineStatus.open);
+    });
+  });
+
+  group('the proposal dialog', () {
+    testWidgets('answers the chosen line, nothing to decide otherwise, and null when cancelled', (tester) async {
+      final answers = <BankPairChoice?>[];
+      final line = StoredBankLine(
+        id: 'l1',
+        position: 1,
+        bookingDate: DateTime.utc(2026, 12, 31),
+        valueDate: DateTime.utc(2026, 12, 31),
+        amountCents: -200000,
+        currency: 'EUR',
+        status: BankLineStatus.open,
+        pairCandidates: [
+          BankPairLine(id: 'b1', statementId: 's2', valueDate: DateTime.utc(2027, 1, 2), amountCents: 200000,
+              account: 'Savings'),
+          BankPairLine(id: 'c1', statementId: 's3', valueDate: DateTime.utc(2027, 1, 2), amountCents: 200000,
+              account: 'Reserve'),
+        ],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => answers.add(await showBankPairDialog(context, line)),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      Future<void> answer(String key) async {
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('bank-pair-c1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('bank-pair-confirm')));
+      await tester.pumpAndSettle();
+      await answer('bank-pair-else');
+      await answer('bank-pair-cancel');
+      expect(answers.map((a) => a == null ? 'kept' : a.other?.id ?? 'otherwise'), ['c1', 'otherwise', 'kept']);
     });
   });
 }

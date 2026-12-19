@@ -1274,7 +1274,7 @@
   "bankPairConfirm": "Abbinarli",
   "bankPairElse": "Decidere diversamente",
   "bankPairLine": "{account} · {day}",
-  "bankPairTitle": "Un giroconto tra i vostri conti?",
+  "bankPairTitle": "Un giroconto tra i Suoi conti?",
   "bankPayerBody": "Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Attende poi in Fatture, Da fare, dove viene assegnato a una o più fatture.",
   "bankPayerConfirm": "Registra il pagamento",
   "bankPayerRequired": "Scegli il cliente.",
