@@ -35,8 +35,9 @@ begin
   return query
   with pairs as (
     select distinct t.m, t.p,
-           (to_timestamp(t.p || '-01', 'YYYY-MM-DD') at time zone v_tz)::timestamptz as ps,
-           ((to_timestamp(t.p || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz)::timestamptz as pe,
+           -- #5246: the month from local midnight to local midnight, as member_month_units reads it
+           (to_date(t.p || '-01', 'YYYY-MM-DD')::timestamp at time zone v_tz) as ps,
+           ((to_date(t.p || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz) as pe,
            to_date(t.p || '-01', 'YYYY-MM-DD') as first
       from unnest(p_members, p_periods) as t(m, p)
      where t.m is not null and t.p is not null
