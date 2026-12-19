@@ -10614,6 +10614,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get developerClear => 'Vaciar registro';
 
   @override
+  String get developerColumnArea => 'Ámbito';
+
+  @override
+  String get developerColumnMessage => 'Entrada';
+
+  @override
   String get developerEmpty => 'Aún no hay entradas de registro.';
 
   @override
@@ -10629,9 +10635,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Sus propias reservas y entradas, en cualquier estado, como CSV: exportar todo el espacio requiere el permiso de exportación de datos.';
-
-  @override
-  String get developerFilterAll => 'Todo';
 
   @override
   String get developerFilterErrors => 'Errores';

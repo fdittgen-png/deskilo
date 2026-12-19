@@ -19,6 +19,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
@@ -114,24 +115,22 @@ class _SetupGuideBody extends ConsumerWidget {
 
     final actions = (reload: reload, act: act);
     return switch (status) {
+      // #4795 -- a sectioned page: where the space stands and its next step
+      // above, the steps by where they stand, then going live
       AsyncData(:final value) => RefreshIndicator(
         onRefresh: reload,
-        child: ListView(
+        child: SectionedPage(
           key: const ValueKey('setup-guide-list'),
-          padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
+          id: 'setup-guide',
+          header: [
             SetupConfigurationOverview(
               workspaceName: workspaceName,
               status: value,
               onChoose: () => _openLevels(context, reload),
             ),
-            const SizedBox(height: AppSpacing.md),
             if (value.nextMilestone case final next?
                 when value.toDo.isNotEmpty &&
-                    value.toDo.every(
-                      (s) => s.state == SetupStepState.needsConfiguration,
-                    )) ...[
-              const SizedBox(height: AppSpacing.sm),
+                    value.toDo.every((s) => s.state == SetupStepState.needsConfiguration))
               Text(
                 l10n.setupGuideUntil(
                   value.toNextMilestone.low,
@@ -140,31 +139,44 @@ class _SetupGuideBody extends ConsumerWidget {
                 ),
                 key: const ValueKey('setup-guide-until'),
               ),
-            ],
-            ..._sections(context, value, actions),
-            ExpansionTile(
-              key: const ValueKey('setup-outcome-details'),
-              title: Text(l10n.setupOutcomeProgress),
-              children: [SetupGuideMilestones(status: value)],
+            ..._next(context, value, actions),
+          ],
+          sections: [
+            PageSection(
+              id: 'steps',
+              title: _allDone(value) ? l10n.setupGuideOptional : l10n.setupGuideToDo,
+              padded: true,
+              children: _steps(context, value, actions),
             ),
-            const SetupAdvancedSettings(),
-            SetupNoInvoicingBanner(reload: reload),
-            // #2876 — check the answers and go live.
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('setup-guide-launch'),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: Text(l10n.setupLaunchLink),
-                onPressed: () async {
-                  await context.push(Routes.setupLaunch);
-                  await reload();
-                },
-              ),
+            PageSection(
+              id: 'launch',
+              title: l10n.setupLaunchGroupLaunch,
+              card: false,
+              children: [
+                ExpansionTile(
+                  key: const ValueKey('setup-outcome-details'),
+                  title: Text(l10n.setupOutcomeProgress),
+                  children: [SetupGuideMilestones(status: value)],
+                ),
+                const SetupAdvancedSettings(),
+                SetupNoInvoicingBanner(reload: reload),
+                // #2876 — check the answers and go live.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('setup-guide-launch'),
+                    icon: const Icon(Icons.fact_check_outlined),
+                    label: Text(l10n.setupLaunchLink),
+                    onPressed: () async {
+                      await context.push(Routes.setupLaunch);
+                      await reload();
+                    },
+                  ),
+                ),
+                SampleDataCard(workspaceId: workspaceId),
+                const DemoSetupCard(),
+              ],
             ),
-            const SizedBox(height: AppSpacing.md),
-            SampleDataCard(workspaceId: workspaceId),
-            const DemoSetupCard(),
           ],
         ),
       ),
@@ -182,37 +194,25 @@ class _SetupGuideBody extends ConsumerWidget {
     };
   }
 
-  List<Widget> _sections(
+  /// Every milestone the owner chose is reached.
+  static bool _allDone(SetupStatus status) =>
+      status.nextMilestone == null && status.goal != null;
+
+  /// The next step, or what the space waits for, or that all is done.
+  List<Widget> _next(
     BuildContext context,
     SetupStatus status,
     _Actions actions,
   ) {
     final l10n = context.l10n;
     final next = status.nextStep;
-    if (status.nextMilestone == null && status.goal != null) {
-      // Every milestone the owner chose is reached: say so, and keep what
-      // more the space could use within reach.
-      return [
-        SetupGuideAllDone(text: l10n.setupGuideAllDone),
-        for (final (id, title, steps) in [
-          ('optional', l10n.setupGuideOptional, status.optional),
-          ('deferred', l10n.setupGuideDeferred, status.deferred),
-          ('done', l10n.setupGuideDone, status.done),
-        ])
-          _Folded(id: id, title: title, steps: steps, actions: actions),
-        SetupGuideAddMore(
-          steps: status.addable,
-          onAdd: () => _openLevels(context, actions.reload),
-        ),
-      ];
+    if (_allDone(status)) {
+      return [SetupGuideAllDone(text: l10n.setupGuideAllDone)];
     }
     return [
       if (next != null) ...[
         if (!status.toDo.contains(next) && status.toDo.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Text(l10n.setupNextIndependent),
-          ),
+          Text(l10n.setupNextIndependent),
         _NextCard(step: next, actions: actions),
       ] else if (status.nextMilestone != null)
         InlineBanner(
@@ -221,16 +221,39 @@ class _SetupGuideBody extends ConsumerWidget {
           text: status.toDo.any((s) => s.state == SetupStepState.unknown)
               ? l10n.setupOverviewUnchecked
               : l10n.setupOverviewWaiting,
-          actionLabel: MaterialLocalizations.of(context)
-              .refreshIndicatorSemanticLabel,
+          actionLabel: MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
           onAction: actions.reload,
         ),
+    ];
+  }
+
+  /// The steps by where they stand; once all is done, what more the space
+  /// could use stays within reach.
+  List<Widget> _steps(
+    BuildContext context,
+    SetupStatus status,
+    _Actions actions,
+  ) {
+    final l10n = context.l10n;
+    final addMore = SetupGuideAddMore(
+      steps: status.addable,
+      onAdd: () => _openLevels(context, actions.reload),
+    );
+    if (_allDone(status)) {
+      return [
+        for (final (id, title, steps) in [
+          ('optional', l10n.setupGuideOptional, status.optional),
+          ('deferred', l10n.setupGuideDeferred, status.deferred),
+          ('done', l10n.setupGuideDone, status.done),
+        ])
+          _Folded(id: id, title: title, steps: steps, actions: actions),
+        addMore,
+      ];
+    }
+    return [
       // #3629 — beside the steps on the desk, the lists are those steps.
-      if (!listBeside) ..._lists(l10n, status, next, actions),
-      SetupGuideAddMore(
-        steps: status.addable,
-        onAdd: () => _openLevels(context, actions.reload),
-      ),
+      if (!listBeside) ..._lists(l10n, status, status.nextStep, actions),
+      addMore,
     ];
   }
 
@@ -248,12 +271,8 @@ class _SetupGuideBody extends ConsumerWidget {
         if (s != next) s,
     ];
     return [
-      if (toDo.isNotEmpty) ...[
-        const SizedBox(height: AppSpacing.md),
-        SetupGuideHeader(text: l10n.setupGuideToDo),
-        for (final s in toDo)
-          _StepTile(step: s, status: status, actions: actions),
-      ],
+      for (final s in toDo)
+        _StepTile(step: s, status: status, actions: actions),
       _Folded(
         id: 'waiting',
         title: l10n.setupGuideWaiting,

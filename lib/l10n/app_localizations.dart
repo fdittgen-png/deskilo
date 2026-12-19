@@ -16681,6 +16681,18 @@ abstract class AppLocalizations {
   /// **'Clear trace'**
   String get developerClear;
 
+  /// Column of the trace table: the part of the app that wrote the entry
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get developerColumnArea;
+
+  /// Column of the trace table: what the app wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get developerColumnMessage;
+
   /// Placeholder when the trace list is empty
   ///
   /// In en, this message translates to:
@@ -16710,12 +16722,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.'**
   String get developerExportReservationsOwnHint;
-
-  /// Filter chip showing every trace level
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get developerFilterAll;
 
   /// Filter chip showing only error-level entries
   ///

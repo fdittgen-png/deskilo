@@ -30,6 +30,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/stored_guide.dart';
 import '../../domain/stored_recording.dart';
@@ -45,7 +46,6 @@ import 'guide_draft_screen.dart';
 import 'recording_review_screen.dart';
 import 'task_wizard/task_wizard_add_guide.dart';
 import 'task_wizard_empty_line.dart';
-import 'task_wizard_section_header.dart';
 
 class TaskWizardScreen extends ConsumerWidget {
   const TaskWizardScreen({super.key});
@@ -63,80 +63,82 @@ class TaskWizardScreen extends ConsumerWidget {
         typeGroup: taskFileTypes(l10n),
         enabled: ref.watch(guideStoreProvider) != null,
         onFile: (file) async => openGuideFromTaskFile(context, file, ref),
-        child: ListView(
-        key: const ValueKey('task-wizard'),
-        padding: AppSpacing.gutterAll,
-        children: [
-          Text(
-            l10n.taskWizardIntro,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          TaskWizardSectionHeader(
-            key: const ValueKey('task-wizard-builtin'),
-            title: l10n.taskWizardBuiltIn,
-          ),
-          for (final g in BuiltinGuide.values)
-            ListTile(
-              key: ValueKey('task-wizard-builtin-${g.name}'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.assistant_navigation),
-              title: Text(builtinGuideTitle(l10n, g)),
-              trailing: FilledButton.tonal(
-                key: ValueKey('task-wizard-start-builtin-${g.name}'),
-                onPressed: () => _start(context, ref, builtinGuide(l10n, g)),
-                child: Text(l10n.guideStart),
+        // #4795 -- a sectioned page: the guides that come with the app, my
+        // guides, my recordings and the tools, each with its one action
+        child: SectionedPage(
+          key: const ValueKey('task-wizard'),
+          id: 'task-wizard',
+          header: [Text(l10n.taskWizardIntro)],
+          sections: [
+            PageSection(
+              id: 'builtin',
+              title: l10n.taskWizardBuiltIn,
+              padded: true,
+              children: [
+                for (final g in BuiltinGuide.values)
+                  ListTile(
+                    key: ValueKey('task-wizard-builtin-${g.name}'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.assistant_navigation),
+                    title: Text(builtinGuideTitle(l10n, g)),
+                    trailing: FilledButton.tonal(
+                      key: ValueKey('task-wizard-start-builtin-${g.name}'),
+                      onPressed: () => _start(context, ref, builtinGuide(l10n, g)),
+                      child: Text(l10n.guideStart),
+                    ),
+                  ),
+                if (!available)
+                  Text(
+                    l10n.taskWizardUnavailable,
+                    key: const ValueKey('task-wizard-unavailable'),
+                    style: text.bodySmall,
+                  ),
+              ],
+            ),
+            PageSection(
+              id: 'guides',
+              title: l10n.taskWizardGuides,
+              padded: true,
+              action: Builder(
+                builder: (button) => FilledButton.tonalIcon(
+                  key: const ValueKey('task-wizard-add-guide'),
+                  onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref), anchor: button),
+                  icon: const Icon(Icons.library_add_outlined),
+                  label: Text(l10n.taskWizardAddGuide),
+                ),
               ),
+              children: const [_MyGuides()],
             ),
-          if (!available)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: Text(
-                l10n.taskWizardUnavailable,
-                key: const ValueKey('task-wizard-unavailable'),
-                style: text.bodySmall,
+            PageSection(
+              id: 'recordings',
+              title: l10n.taskWizardRecordings,
+              padded: true,
+              action: FilledButton.tonalIcon(
+                key: const ValueKey('task-wizard-record'),
+                onPressed: () => context.push(taskRecorderRoute),
+                icon: const Icon(Icons.fiber_manual_record_outlined),
+                label: Text(l10n.taskRecorderRecordATask),
               ),
+              children: const [_Recordings()],
             ),
-          const SizedBox(height: AppSpacing.lg),
-          TaskWizardSectionHeader(
-            key: const ValueKey('task-wizard-guides'),
-            title: l10n.taskWizardGuides,
-            action: Builder(
-              builder: (button) => FilledButton.tonalIcon(
-                key: const ValueKey('task-wizard-add-guide'),
-                onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref), anchor: button),
-                icon: const Icon(Icons.library_add_outlined),
-                label: Text(l10n.taskWizardAddGuide),
-              ),
+            PageSection(
+              id: 'tools',
+              title: l10n.taskWizardTools,
+              padded: true,
+              children: [
+                ListTile(
+                  key: const ValueKey('task-wizard-open-file'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.file_open_outlined),
+                  title: Text(l10n.taskWorkbenchOpen),
+                  subtitle: Text(l10n.taskWizardOpenFileHint),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(taskWorkbenchRoute),
+                ),
+              ],
             ),
-          ),
-          const _MyGuides(),
-          const SizedBox(height: AppSpacing.lg),
-          TaskWizardSectionHeader(
-            key: const ValueKey('task-wizard-recordings'),
-            title: l10n.taskWizardRecordings,
-            action: FilledButton.tonalIcon(
-              key: const ValueKey('task-wizard-record'),
-              onPressed: () => context.push(taskRecorderRoute),
-              icon: const Icon(Icons.fiber_manual_record_outlined),
-              label: Text(l10n.taskRecorderRecordATask),
-            ),
-          ),
-          const _Recordings(),
-          const SizedBox(height: AppSpacing.lg),
-          TaskWizardSectionHeader(title: l10n.taskWizardTools),
-          ListTile(
-            key: const ValueKey('task-wizard-open-file'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.file_open_outlined),
-            title: Text(l10n.taskWorkbenchOpen),
-            subtitle: Text(
-              l10n.taskWizardOpenFileHint,
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(taskWorkbenchRoute),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }

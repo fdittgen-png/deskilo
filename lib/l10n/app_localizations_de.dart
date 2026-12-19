@@ -10647,6 +10647,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get developerClear => 'Protokoll leeren';
 
   @override
+  String get developerColumnArea => 'Bereich';
+
+  @override
+  String get developerColumnMessage => 'Eintrag';
+
+  @override
   String get developerEmpty => 'Noch keine Protokolleinträge.';
 
   @override
@@ -10662,9 +10668,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Ihre eigenen Buchungen und Check-ins, jeder Zustand, als CSV — der Export des ganzen Bereichs braucht die Datenexport-Berechtigung.';
-
-  @override
-  String get developerFilterAll => 'Alle';
 
   @override
   String get developerFilterErrors => 'Fehler';

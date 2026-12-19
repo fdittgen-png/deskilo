@@ -10667,6 +10667,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get developerClear => 'Vider le journal';
 
   @override
+  String get developerColumnArea => 'Domaine';
+
+  @override
+  String get developerColumnMessage => 'Entrée';
+
+  @override
   String get developerEmpty => 'Aucune entrée de journal pour l\'instant.';
 
   @override
@@ -10682,9 +10688,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get developerExportReservationsOwnHint =>
       'Vos propres réservations et arrivées, tous états, en CSV — exporter tout l’espace demande la permission d’export de données.';
-
-  @override
-  String get developerFilterAll => 'Tout';
 
   @override
   String get developerFilterErrors => 'Erreurs';
