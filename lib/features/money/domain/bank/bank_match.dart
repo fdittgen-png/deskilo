@@ -3,8 +3,8 @@
 // Which open invoice a movement of money in may settle, and why. The
 // strongest reason first: the structured reference the payer typed (the
 // invoice's Swiss QR reference or its ISO 11649 `RF` creditor reference,
-// both derived from the invoice number exactly as the invoice prints
-// them), then the invoice number written in the remittance text, then the
+// each the one frozen at issue, or for an older invoice derived from its
+// number exactly as the invoice prints it), then the invoice number written in the remittance text, then the
 // same amount from a payer whose name is the member's, issued within the
 // space's window before the movement. A suggestion is only ever a
 // suggestion: a person confirms it, and the server checks it again. Pure
@@ -44,6 +44,7 @@ class OpenInvoice {
     required this.issuedAt,
     required this.dueCents,
     this.frozenQrr,
+    this.frozenRf,
   });
 
   final String id;
@@ -51,6 +52,10 @@ class OpenInvoice {
 
   /// #2380 — the QRR frozen at issue (0677); null on an older invoice.
   final String? frozenQrr;
+
+  /// #5209 — the creditor reference frozen at issue; null on an older
+  /// invoice, which is found by the one derived from its number.
+  final String? frozenRf;
   final String memberName;
   final String currency;
   final DateTime issuedAt;
@@ -82,6 +87,7 @@ List<OpenInvoice> openInvoices(
             final String q when isValidQrr(q) => q,
             _ => null,
           },
+          frozenRf: frozenRfOf(i.legalSnapshot),
         ),
 ];
 
@@ -114,7 +120,9 @@ class _OpenIndex {
       if (i.frozenQrr ?? qrrReferenceOf(i.number) case final r?) {
         (byQr[r] ??= []).add(i);
       }
-      if (scorReferenceOf(i.number) case final r?) (byRf[r] ??= []).add(i);
+      if (i.frozenRf ?? scorReferenceOf(i.number) case final r?) {
+        (byRf[r] ??= []).add(i);
+      }
       final n = i.number.trim().toUpperCase();
       if (n.isNotEmpty && n.contains(RegExp('[0-9]'))) numbers[i.id] = n;
     }
@@ -183,7 +191,12 @@ class _OpenIndex {
 /// still due: what a person may confirm for many movements at once. Null
 /// when the reference names none or several, or the amount differs (then
 /// the resolution is the person's to choose, one by one).
-BankMatchSuggestion? _referenceMatch(
+///
+/// #5210 (held for the owner's decision) — this is the one condition an
+/// exact reference match is; anything that ever settles without a press
+/// reads it here or states it again from the stored references
+/// (`legal_snapshot.qrr` / `rf`), never a second ranking.
+BankMatchSuggestion? exactReferenceMatch(
   StoredBankLine line,
   List<BankMatchSuggestion> suggestions,
 ) {
@@ -228,7 +241,7 @@ class BankWorkList {
     final index = _OpenIndex(open);
     BankWorkItem item(StoredBankLine l) {
       final s = index.suggest(l, windowDays);
-      return BankWorkItem(l, s, _referenceMatch(l, s));
+      return BankWorkItem(l, s, exactReferenceMatch(l, s));
     }
 
     return [for (final l in lines) item(l)];

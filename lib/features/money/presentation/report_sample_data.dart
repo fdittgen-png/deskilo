@@ -111,6 +111,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'bank_code': '',
       'account_holder': 'Demo Coworking',
       'payment_reference': 'INV-2026-0007',
+      'invoice_reference': 'RF48INV20260007',
       'seller_vat_id': 'FR 39 680 357 910',
       'seller_legal_id': '680 357 910',
       'exemption_reason': '',

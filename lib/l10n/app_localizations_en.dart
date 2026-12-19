@@ -2722,6 +2722,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankBillBasisIban => 'suggested: the supplier\'s IBAN';
+
+  @override
+  String get bankBillBasisName => 'suggested: the supplier\'s name';
+
+  @override
   String get bankChooseMovement =>
       'Choose a movement of money in on the left: its open invoices are listed here.';
 
@@ -2930,6 +2936,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankLineCustomerPayment(String name) {
+    return '$name\'s payment, to assign in Invoices';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicate';
 
   @override
@@ -2987,6 +2998,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankMatchAsPayment => 'No invoice yet: a customer\'s payment';
+
+  @override
   String get bankMatchConfirm => 'Confirm';
 
   @override
@@ -3008,7 +3022,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankNoticeMap => 'Map its movements';
 
   @override
+  String bankOutBillDue(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String bankOutBillLeft(String what, String amount) {
+    return '$what · $amount left';
+  }
+
+  @override
+  String get bankOutBillsHeading => 'Open bills it pays';
+
+  @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
+
+  @override
+  String get bankOutPaymentsHeading => 'Payments reported as made';
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
@@ -3036,6 +3066,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Imported statements';
+
+  @override
+  String get bankPayerBody =>
+      'The money is recorded as this customer\'s payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.';
+
+  @override
+  String get bankPayerConfirm => 'Record the payment';
+
+  @override
+  String get bankPayerRequired => 'Choose the customer.';
+
+  @override
+  String get bankPayerTitle => 'Whose payment is it?';
 
   @override
   String get bankPreviewAccount => 'Bank account';
@@ -3200,6 +3243,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stored value date (may default to booking date)';
 
   @override
+  String bankRecordedBody(String amount, String name) {
+    return '$amount from $name waits in Invoices, To do. Assign it there, match it to an invoice here, or take it back if it is not this customer\'s money.';
+  }
+
+  @override
+  String get bankRecordedMatch => 'Match to an invoice';
+
+  @override
+  String get bankRecordedOpenInvoices => 'Open Invoices';
+
+  @override
+  String get bankRecordedTakeBack => 'Take back';
+
+  @override
   String bankRefusedAtLine(String reason, int line) {
     return '$reason (line $line)';
   }
@@ -3307,6 +3364,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankStatementsTitle => 'Bank statements';
 
   @override
+  String get bankTakeBackBody =>
+      'The payment is reversed on the customer\'s account by a correction and the movement is open again. Why it was taken back stays on record.';
+
+  @override
+  String get bankTakeBackTitle => 'Take back this payment?';
+
+  @override
   String get bankUnattachedAssign => 'Add to an account';
 
   @override
@@ -3339,6 +3403,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankUndoReasonRequired => 'Say why the reconciliation is undone.';
+
+  @override
+  String get bankUndoReverseBill =>
+      'Also reverse the payment of the bill: the bill is open again';
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';
@@ -17119,6 +17187,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The declaration could not be recorded. Try again.';
 
   @override
+  String get financesDeclarePaidOn => 'Day of the transfer';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'A transfer cannot be made on a day still to come.';
+
+  @override
   String get financesDeclareSend => 'Record as paid';
 
   @override
@@ -17335,6 +17410,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'All periods';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Reference to quote: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22021,6 +22101,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Page';
+
+  @override
+  String get invoicePdfPaymentReference => 'Payment reference';
 
   @override
   String get invoicePdfPayments => 'Payments';
@@ -29474,6 +29557,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberSequenceNextOnceSaved => 'Next number once saved';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.';
 
   @override
   String get numberSequencePrefix => 'Prefix';
@@ -37149,6 +37236,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The professional insurance mention';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'The invoice\'s own payment reference, fixed when it was issued';
+
+  @override
   String get reportFieldMeaningIssued => 'The issue date';
 
   @override
@@ -37176,7 +37267,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPaymentReference =>
-      'The reference to quote when paying';
+      'The workspace\'s reference hint, the same on every invoice';
 
   @override
   String get reportFieldMeaningPaymentTerms => 'The payment terms mention';

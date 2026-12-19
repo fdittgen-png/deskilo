@@ -31,6 +31,7 @@ import '../../providers/finance_selection_provider.dart';
 import '../../providers/invoice_group_providers.dart';
 import 'dev_label.dart';
 import 'finance_claim_state.dart';
+import 'finance_reference_row.dart';
 import 'invoice_group_sheet.dart';
 import 'own_finance_export_menu.dart';
 
@@ -267,7 +268,7 @@ class _FinanceDocument extends ConsumerWidget {
                 flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [number, period],
+                  children: [number, period, FinanceReferenceRow(invoice)],
                 ),
               ),
               Expanded(flex: 3, child: workspace),
@@ -316,6 +317,7 @@ class _FinanceDocument extends ConsumerWidget {
                           child: workspace,
                         ),
                         states,
+                        FinanceReferenceRow(invoice),
                       ],
                     ),
                   ),

@@ -62,6 +62,7 @@
 # review {"path":"test/features/money/einvoice_inbox_section_test.dart","before":0,"after":10,"invariant":"#5145 a received invoice that is not UTF-8 or cannot be read is refused by the one picked-file reader, picked and dropped: the section settles, the pick or drop is delivered and settles, the refusal is read and nothing is imported","cost":"two tests in about 3 s locally"}
 # review {"path":"test/features/profile/profile_photo_edit_test.dart","before":0,"after":14,"invariant":"#5152 a photo upload stopped half-way keeps the earlier photo: the sheet opens, the photo is picked and settles, the failure is read, and the photo shown is still the earlier one","cost":"two tests in about 3 s locally"}
 # review {"path":"test/features/workspace/workspace_xml_import_screen_test.dart","before":14,"after":15,"invariant":"#5145 a restore file that is not UTF-8, picked as well as dropped, is refused before any preview: the pick settles once before the refusal is read","cost":"one settle, under 1 s locally"}
+# review {"path":"test/features/money/bank/bank_line_ends_test.dart","before":0,"after":14,"invariant":"#5136 4a a line taken as a customer's payment and taken back, a bill paid from a line and reversed, and the two dialogs of a waiting payment: each tap opens a dialog or sends a decision that settles before it is read","cost":"four widget tests in about 3 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -117,6 +118,7 @@
 11 test/features/money/accountant_handoff_flow_test.dart
 11 test/features/money/asset_register_test.dart
 11 test/features/money/asset_valuations_screen_test.dart
+14 test/features/money/bank/bank_line_ends_test.dart
 11 test/features/money/billing_customers_screen_test.dart
 17 test/features/money/billing_party_links_screens_test.dart
 11 test/features/money/billing_v2_integration_test.dart

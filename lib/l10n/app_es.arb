@@ -1156,6 +1156,8 @@
   "bankBatchSettles": "Liquida {invoice} de {member}",
   "bankBatchTitle": "¿Confirmar estas conciliaciones?",
   "bankBatchTotal": "Total en {currency}: {amount}",
+  "bankBillBasisIban": "sugerida: IBAN del proveedor",
+  "bankBillBasisName": "sugerida: nombre del proveedor",
   "bankChooseMovement": "Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.",
   "bankConfirmReferences": "{count, plural, one{Confirmar 1 conciliación por referencia} other{Confirmar {count} conciliaciones por referencia}}",
   "bankConfirmedReferences": "{count, plural, one{1 pago conciliado.} other{{count} pagos conciliados.}}",
@@ -1207,6 +1209,7 @@
   "bankImportRepeated": "Este archivo ya se había importado. No se ha añadido nada.",
   "bankImported": "Importado: {created, plural, one{1 entrada nueva} other{{created} entradas nuevas}}, {known, plural, one{1 ya conocida} other{{known} ya conocidas}}, {review} por revisar.",
   "bankImportedOriginalLost": "{imported} El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.",
+  "bankLineCustomerPayment": "Pago de {name}, por asignar en Facturas",
   "bankLineDuplicate": "Duplicado",
   "bankLineKindCard": "Pago con tarjeta",
   "bankLineKindCashWithdrawal": "Retirada de efectivo",
@@ -1224,13 +1227,18 @@
   "bankLineRecorded": "Pago registrado, aún sin factura",
   "bankLineReview": "Posiblemente ya importado: revíselo",
   "bankLineSuggested": "Propuesta: {number} ({why})",
+  "bankMatchAsPayment": "Aún sin factura: pago de un cliente",
   "bankMatchConfirm": "Confirmar",
   "bankMatchFailed": "No se ha podido conciliar el movimiento. No se ha cambiado nada.",
   "bankMatchNoInvoice": "No hay ninguna factura abierta en esta moneda.",
   "bankMatchPick": "La factura que liquida este pago",
   "bankMatchTitle": "Conciliar {amount}",
   "bankNoticeMap": "Asignar sus movimientos",
+  "bankOutBillDue": "vence el {day}",
+  "bankOutBillLeft": "{what} · quedan {amount}",
+  "bankOutBillsHeading": "Facturas abiertas que paga",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
+  "bankOutPaymentsHeading": "Pagos declarados como hechos",
   "bankOutTitle": "El pago registrado como realizado",
   "bankPageBack": "Volver a los extractos",
   "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
@@ -1239,6 +1247,10 @@
   "bankPageMapHint": "Una entrada de dinero liquida una factura. Una salida se concilia con un pago registrado como efectuado. No se escribe nada hasta que usted confirma.",
   "bankPageMapTitle": "2 · Asignar los movimientos",
   "bankPageStatements": "Extractos importados",
+  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
+  "bankPayerConfirm": "Registrar el pago",
+  "bankPayerRequired": "Elija el cliente.",
+  "bankPayerTitle": "¿De quién es este pago?",
   "bankPreviewAccount": "Cuenta bancaria",
   "bankPreviewAccountAddNew": "Añadir {account} como cuenta nueva",
   "bankPreviewAccountFailed": "No se pudo guardar la cuenta bancaria. No se importó nada.",
@@ -1352,6 +1364,10 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} de {name} espera en Facturas, Pendiente. Asígnelo allí, concílielo aquí con una factura o retírelo si no es dinero de este cliente.",
+  "bankRecordedMatch": "Conciliar con una factura",
+  "bankRecordedOpenInvoices": "Abrir Facturas",
+  "bankRecordedTakeBack": "Retirar",
   "bankRefusedAtLine": "{reason} (línea {line})",
   "bankRefusedBadAmount": "Un importe del archivo no es válido. No se ha importado nada.",
   "bankRefusedBadCurrency": "El archivo contiene una moneda desconocida o varias monedas en una misma cuenta. No se ha importado nada.",
@@ -1374,6 +1390,8 @@
   "bankStatementsIntro": "Importe los archivos que genera su banco. Cada movimiento se lee una sola vez; los pagos se concilian con sus facturas cuando usted confirma.",
   "bankStatementsLoadFailed": "No se han podido cargar los extractos bancarios.",
   "bankStatementsTitle": "Extractos bancarios",
+  "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
+  "bankTakeBackTitle": "¿Retirar este pago?",
   "bankUnattachedAssign": "Añadir a una cuenta",
   "bankUnattachedHint": "Estos nombres aún no pertenecen a ninguna cuenta: añada cada uno a los nombres de su cuenta.",
   "bankUnattachedRow": "{name} ({currency}): {count, plural, one{{count} extracto} other{{count} extractos}}",
@@ -1382,6 +1400,7 @@
   "bankUndoConfirm": "Deshacer",
   "bankUndoReasonLabel": "Por qué se deshace",
   "bankUndoReasonRequired": "Indique por qué se deshace la conciliación.",
+  "bankUndoReverseBill": "Anular también el pago de la factura: la factura vuelve a estar abierta",
   "bankUndoTitle": "¿Deshacer esta conciliación?",
   "bankUnmatchBody": "La factura vuelve a estar abierta. El pago sigue registrado y este movimiento puede conciliarse de nuevo con él. La conciliación y el motivo por el que se deshizo quedan registrados. El pago sigue con este miembro: puede conciliarse de nuevo con una de sus facturas, no con la de otro miembro.",
   "@bankUnmatchBody": {
@@ -9951,6 +9970,8 @@
   "financesCoverageWorkspace": "{workspace}: {count, plural, one{1 documento} other{{count} documentos}}",
   "financesDeclareEachMonth": "Se registra una declaración por mes; cada una espera la aprobación del negocio.",
   "financesDeclareFailed": "No se pudo registrar la declaración. Vuelva a intentarlo.",
+  "financesDeclarePaidOn": "Día de la transferencia",
+  "financesDeclarePaidOnFuture": "Una transferencia no puede haberse hecho un día que aún no ha llegado.",
   "financesDeclareSend": "Registrar como pagado",
   "financesDeclareTitle": "Pagado a {business}",
   "financesDeclaredPart": "Registrado: {recorded}. No registrado: {rest}. {reason}",
@@ -10114,6 +10135,7 @@
     }
   },
   "financesPeriodAll": "Todos los periodos",
+  "financesReferenceToQuote": "Referencia que indicar: {reference}",
   "financesRemindedTimes": "Recordada ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
@@ -12500,6 +12522,7 @@
   "invoicePdfIssuedOn": "Emitida el",
   "invoicePdfIssuedOnDate": "Emitida el {date}",
   "invoicePdfPage": "Página",
+  "invoicePdfPaymentReference": "Referencia de pago",
   "invoicePdfPayments": "Pagos",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
@@ -16592,6 +16615,7 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numeradas así, las facturas no llevan referencia de pago: una referencia admite como máximo 21 letras y cifras. Acorte el prefijo o el sufijo.",
   "numberSequencePrefix": "Prefijo",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -20790,6 +20814,7 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "La referencia de pago propia de la factura, fijada al emitirla",
   "reportFieldMeaningIssued": "La fecha de emisión",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -20822,7 +20847,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "La referencia a indicar al pagar",
+  "reportFieldMeaningPaymentReference": "La indicación de referencia del espacio, la misma en cada factura",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },

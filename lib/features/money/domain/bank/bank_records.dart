@@ -13,8 +13,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
-import '../../../../core/failure/app_failure.dart' show TypedRefusal;
+import 'bank_line_targets.dart';
 import 'bank_statement.dart';
+
+export 'bank_account_records.dart';
+export 'bank_line_targets.dart';
 
 /// The private original could not be found or accessed. Storage intentionally
 /// does not distinguish a missing object from a concealed permission refusal.
@@ -62,9 +65,11 @@ enum BankLineStatus {
   static BankLineStatus? fromWire(String? wire) =>
       values.where((s) => s.name == wire).firstOrNull;
 
-  /// Still waiting for a person: to match, to review, or a payment that
-  /// settles nothing yet.
-  bool get isOpen => this == open || this == review || this == recorded;
+  /// Still waiting for a person on the bank's side: to match or to review.
+  /// #5136 decision 7 -- a customer's payment with no invoice yet
+  /// ([recorded]) waits in /invoices "To do", not here: the server's count
+  /// (bank_statements_v1) and the Books tile leave it out the same way.
+  bool get isOpen => this == open || this == review;
 }
 
 /// A payment reported as made that a movement out may reconcile: same
@@ -117,6 +122,10 @@ class StoredBankLine {
     this.invoiceId,
     this.invoiceNumber,
     this.outgoingCandidates = const [],
+    this.paymentMemberId,
+    this.paymentMemberName = '',
+    this.billPayment = false,
+    this.billCandidates = const [],
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -145,6 +154,12 @@ class StoredBankLine {
         for (final c in r.list('outgoing_candidates'))
           OutgoingCandidate.fromJson(c),
       ],
+      paymentMemberId: r.stringOrNull('payment_member_id'),
+      paymentMemberName: r.stringOr('payment_member_name'),
+      billPayment: r.boolOr('bill_payment', fallback: false),
+      billCandidates: [
+        for (final c in r.list('bill_candidates')) BillCandidate.fromJson(c),
+      ],
     );
   }
 
@@ -170,7 +185,60 @@ class StoredBankLine {
   final String? invoiceNumber;
   final List<OutgoingCandidate> outgoingCandidates;
 
+  /// #5136 L3 -- the member whose payment a line that names no invoice is
+  /// (null when it is nobody's payment), and their name.
+  final String? paymentMemberId;
+  final String paymentMemberName;
+
+  /// #5136 L5 -- the payment a reconciled movement out names pays a
+  /// supplier's bill: its undo may reverse that payment too.
+  final bool billPayment;
+
+  /// #5136 L5 -- the open bills of the movement's currency it could pay,
+  /// for a person who may pay them.
+  final List<BillCandidate> billCandidates;
+
   bool get isMoneyIn => amountCents > 0;
+
+  /// This movement with its decision changed (the Demo keeps its lines so).
+  StoredBankLine copyWith({
+    BankLineStatus? status,
+    String? invoiceId,
+    String? invoiceNumber,
+    bool clearInvoice = false,
+    List<OutgoingCandidate>? outgoingCandidates,
+    String? paymentMemberId,
+    String? paymentMemberName,
+    bool clearPayment = false,
+    bool? billPayment,
+    List<BillCandidate>? billCandidates,
+  }) => StoredBankLine(
+    id: id,
+    position: position,
+    bookingDate: bookingDate,
+    valueDate: valueDate,
+    amountCents: amountCents,
+    currency: currency,
+    status: status ?? this.status,
+    transactionId: transactionId,
+    counterpartyName: counterpartyName,
+    counterpartyIban: counterpartyIban,
+    reference: reference,
+    endToEndId: endToEndId,
+    remittance: remittance,
+    invoiceId: clearInvoice ? null : invoiceId ?? this.invoiceId,
+    invoiceNumber: clearInvoice ? null : invoiceNumber ?? this.invoiceNumber,
+    outgoingCandidates: outgoingCandidates ?? this.outgoingCandidates,
+    paymentMemberId: clearPayment ? null : paymentMemberId ?? this.paymentMemberId,
+    paymentMemberName: clearPayment ? '' : paymentMemberName ?? this.paymentMemberName,
+    billPayment: billPayment ?? this.billPayment,
+    billCandidates: billCandidates ?? this.billCandidates,
+  );
+
+  /// #5136 L3 -- a customer's payment with no invoice yet: it waits in
+  /// /invoices "To do".
+  bool get isCustomerPayment =>
+      status == BankLineStatus.recorded && invoiceId == null && paymentMemberId != null;
 }
 
 /// One imported file.
@@ -342,121 +410,38 @@ abstract interface class BankStatementRepository {
     required String reason,
     required String requestId,
   });
+
+  /// #5136 L3 -- money in becomes [memberId]'s payment with no invoice yet:
+  /// it reads [BankLineStatus.recorded] and waits in /invoices "To do". Its
+  /// undo is [unmatchIn], which reverses the payment and opens the line again.
+  /// The same [requestId] again changes nothing.
+  Future<BankLineStatus?> takeAsPayment(
+    String lineId, {
+    required String memberId,
+    required String requestId,
+  });
+
+  /// #5136 L5 -- money out pays the supplier's bill [bill]: the payment is
+  /// reported on the line's value day and reconciled with it in one act.
+  /// The same [requestId] again changes nothing.
+  Future<BankLineStatus?> payBill(
+    String lineId, {
+    required BillCandidate bill,
+    required String requestId,
+  });
+
+  /// #5136 L5 -- undoes a movement out that pays a bill AND reverses that
+  /// payment, for [reason]: the movement is open again and the bill too.
+  /// [unreconcileOut] undoes the link alone and leaves the bill paid.
+  Future<BankLineStatus?> reverseBillPayment(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
 }
 
 /// A calendar day of the wire (`YYYY-MM-DD`) at UTC midnight.
 DateTime _day(JsonReader r, String key) {
   final d = r.dateTime(key);
   return DateTime.utc(d.year, d.month, d.day);
-}
-
-// ── #4496 -- a bank account of the business (`bank_accounts`, migration 0987): the account a statement is imported
-// into, with the names it is known by (its name, its IBAN, other identifiers, aliases), its currency and the ledger
-// account it books to. A statement imported under a name no account carries yet is an [UnattachedBankName] until an
-// account is known by it.
-
-/// The longest name of an account (bank_accounts.name, 0987).
-const bankAccountNameWidth = 64;
-
-/// A name as an account is matched by it: upper case, without its spaces (an IBAN in groups of four is the IBAN).
-String bankAccountKey(String name) => name.replaceAll(RegExp(r'\s+'), '').toUpperCase();
-
-@immutable
-class BankAccount {
-  const BankAccount({
-    required this.id,
-    required this.name,
-    required this.currency,
-    this.iban = '',
-    this.identifiers = const [],
-    this.aliases = const [],
-    this.bookAccountId,
-    this.archived = false,
-  });
-
-  /// A row of `bank_accounts`.
-  factory BankAccount.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'bank_accounts');
-    List<String> list(String key) => [
-      for (final v in (r.json[key] as List<Object?>? ?? const []))
-        if (v is String) v,
-    ];
-    return BankAccount(
-      id: r.string('id'),
-      name: r.string('name'),
-      currency: r.string('currency'),
-      iban: r.stringOr('iban'),
-      identifiers: list('identifiers'),
-      aliases: list('aliases'),
-      bookAccountId: r.stringOrNull('book_account_id'),
-      archived: r.boolOr('archived', fallback: false),
-    );
-  }
-
-  final String id;
-  final String name;
-  final String currency;
-  final String iban;
-  final List<String> identifiers;
-  final List<String> aliases;
-  final String? bookAccountId;
-  final bool archived;
-
-  /// Every name the account is known by, as keys.
-  Set<String> get keys => {
-    for (final n in [name, iban, ...identifiers, ...aliases])
-      if (bankAccountKey(n).isNotEmpty) bankAccountKey(n),
-  };
-
-  /// Whether a statement imported under [name] is of this account.
-  bool knownBy(String name) => keys.contains(bankAccountKey(name));
-}
-
-/// A name statements were imported under that no account carries yet.
-@immutable
-class UnattachedBankName {
-  const UnattachedBankName({required this.name, required this.currency, required this.statements});
-
-  factory UnattachedBankName.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'bank_import_names_unattached');
-    return UnattachedBankName(
-      name: r.string('name'),
-      currency: r.string('currency'),
-      statements: r.integer('statements'),
-    );
-  }
-
-  final String name;
-  final String currency;
-  final int statements;
-}
-
-/// Why the server refused an account or an import into one (0987: DKL02 / DKB03 with its reason).
-enum BankAccountRefusal { name, iban, currency, taken, bookAccount, none, otherAccount, other }
-
-class BankAccountRefused implements TypedRefusal {
-  const BankAccountRefused(this.reason, {this.name = ''});
-
-  final BankAccountRefusal reason;
-
-  /// The name another account is known by (taken) or the file names (another account).
-  final String name;
-
-  @override
-  String toString() => 'BankAccountRefused($reason, $name)';
-}
-
-/// The bank accounts of a business, read and written.
-abstract interface class BankAccountRepository {
-  /// The accounts, active first, by name.
-  Future<List<BankAccount>> accounts(String workspaceId);
-
-  /// Creates ([BankAccount.id] empty) or changes an account; answers its id and how many statements it took on.
-  Future<({String id, int attached})> save(String workspaceId, BankAccount account);
-
-  /// Archives an account: its statements keep it, it is offered no more.
-  Future<bool> archive(String workspaceId, String accountId);
-
-  /// The names statements were imported under that no account carries yet.
-  Future<List<UnattachedBankName>> unattached(String workspaceId);
 }

@@ -2756,6 +2756,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankBillBasisIban => 'suggérée : IBAN du fournisseur';
+
+  @override
+  String get bankBillBasisName => 'suggérée : nom du fournisseur';
+
+  @override
   String get bankChooseMovement =>
       'Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.';
 
@@ -2967,6 +2973,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLineCustomerPayment(String name) {
+    return 'Paiement de $name, à affecter dans Factures';
+  }
+
+  @override
   String get bankLineDuplicate => 'Doublon';
 
   @override
@@ -3024,6 +3035,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankMatchAsPayment =>
+      'Pas encore de facture : paiement d\'un client';
+
+  @override
   String get bankMatchConfirm => 'Confirmer';
 
   @override
@@ -3045,8 +3060,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankNoticeMap => 'Affecter ses mouvements';
 
   @override
+  String bankOutBillDue(String day) {
+    return 'échéance $day';
+  }
+
+  @override
+  String bankOutBillLeft(String what, String amount) {
+    return '$what · reste $amount';
+  }
+
+  @override
+  String get bankOutBillsHeading => 'Factures ouvertes qu\'il règle';
+
+  @override
   String get bankOutNone =>
       'Aucun paiement de ce montant n\'est enregistré comme effectué.';
+
+  @override
+  String get bankOutPaymentsHeading => 'Paiements déclarés effectués';
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
@@ -3074,6 +3105,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Relevés importés';
+
+  @override
+  String get bankPayerBody =>
+      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.';
+
+  @override
+  String get bankPayerConfirm => 'Enregistrer le paiement';
+
+  @override
+  String get bankPayerRequired => 'Choisissez le client.';
+
+  @override
+  String get bankPayerTitle => 'À qui est ce paiement ?';
 
   @override
   String get bankPreviewAccount => 'Compte bancaire';
@@ -3238,6 +3282,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Date de valeur enregistrée (par défaut, date comptable)';
 
   @override
+  String bankRecordedBody(String amount, String name) {
+    return '$amount de $name attend dans Factures, À faire. Affectez-le là-bas, rapprochez-le ici d\'une facture, ou reprenez-le si ce n\'est pas l\'argent de ce client.';
+  }
+
+  @override
+  String get bankRecordedMatch => 'Rapprocher d\'une facture';
+
+  @override
+  String get bankRecordedOpenInvoices => 'Ouvrir Factures';
+
+  @override
+  String get bankRecordedTakeBack => 'Reprendre';
+
+  @override
   String bankRefusedAtLine(String reason, int line) {
     return '$reason (ligne $line)';
   }
@@ -3345,6 +3403,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankStatementsTitle => 'Relevés bancaires';
 
   @override
+  String get bankTakeBackBody =>
+      'Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.';
+
+  @override
+  String get bankTakeBackTitle => 'Reprendre ce paiement ?';
+
+  @override
   String get bankUnattachedAssign => 'Ajouter à un compte';
 
   @override
@@ -3378,6 +3443,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indiquez pourquoi le rapprochement est annulé.';
+
+  @override
+  String get bankUndoReverseBill =>
+      'Annuler aussi le paiement de la facture : la facture est de nouveau ouverte';
 
   @override
   String get bankUndoTitle => 'Annuler ce rapprochement ?';
@@ -17327,6 +17396,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'La déclaration n’a pas pu être enregistrée. Réessayez.';
 
   @override
+  String get financesDeclarePaidOn => 'Jour du virement';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Un virement ne peut pas avoir été fait un jour à venir.';
+
+  @override
   String get financesDeclareSend => 'Enregistrer comme payé';
 
   @override
@@ -17546,6 +17622,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Toutes les périodes';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Référence à indiquer : $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22288,6 +22369,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Page';
+
+  @override
+  String get invoicePdfPaymentReference => 'Référence de paiement';
 
   @override
   String get invoicePdfPayments => 'Paiements';
@@ -29818,6 +29902,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get numberSequenceNextOnceSaved =>
       'Prochain numéro une fois enregistrée';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numérotées ainsi, les factures ne portent aucune référence de paiement : une référence compte au plus 21 lettres et chiffres. Raccourcissez le préfixe ou le suffixe.';
 
   @override
   String get numberSequencePrefix => 'Préfixe';
@@ -37574,6 +37662,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La mention d\'assurance professionnelle';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'La référence de paiement propre à la facture, fixée à son émission';
+
+  @override
   String get reportFieldMeaningIssued => 'La date d\'émission';
 
   @override
@@ -37601,7 +37693,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPaymentReference =>
-      'La référence à indiquer au paiement';
+      'L\'indication de référence de l\'espace, la même sur chaque facture';
 
   @override
   String get reportFieldMeaningPaymentTerms =>
