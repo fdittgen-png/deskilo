@@ -229,7 +229,7 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
-  "reportFieldMeaningPaymentReference": "La référence à indiquer au paiement",
+  "reportFieldMeaningPaymentReference": "L'indication de référence de l'espace, la même sur chaque facture",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },

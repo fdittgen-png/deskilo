@@ -229,7 +229,7 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
-  "reportFieldMeaningPaymentReference": "Der Verwendungszweck",
+  "reportFieldMeaningPaymentReference": "Der Verwendungszweck-Hinweis des Arbeitsbereichs, auf jeder Rechnung gleich",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },

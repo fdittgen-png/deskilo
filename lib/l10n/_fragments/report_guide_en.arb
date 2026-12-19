@@ -229,7 +229,7 @@
   "@reportFieldMeaningAccountHolder": {
     "description": "#966 report guide: meaning of account_holder"
   },
-  "reportFieldMeaningPaymentReference": "The reference to quote when paying",
+  "reportFieldMeaningPaymentReference": "The workspace's reference hint, the same on every invoice",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },

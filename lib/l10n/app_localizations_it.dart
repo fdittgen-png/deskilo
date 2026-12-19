@@ -17447,6 +17447,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile registrare la dichiarazione. Riprovi.';
 
   @override
+  String get financesDeclarePaidOn => 'Giorno del bonifico';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Un bonifico non può essere stato fatto in un giorno ancora a venire.';
+
+  @override
   String get financesDeclareSend => 'Registra come pagato';
 
   @override
@@ -17663,6 +17670,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Tutti i periodi';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Riferimento da indicare: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22394,6 +22406,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Pagina';
+
+  @override
+  String get invoicePdfPaymentReference => 'Riferimento di pagamento';
 
   @override
   String get invoicePdfPayments => 'Pagamenti';
@@ -29959,6 +29974,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get numberSequenceNextOnceSaved => 'Prossimo numero una volta salvata';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numerate così, le fatture non riportano alcun riferimento di pagamento: un riferimento contiene al massimo 21 lettere e cifre. Accorciate il prefisso o il suffisso.';
 
   @override
   String get numberSequencePrefix => 'Prefisso';
@@ -37714,6 +37733,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La dicitura dell\'assicurazione professionale';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'Il riferimento di pagamento proprio della fattura, fissato alla sua emissione';
+
+  @override
   String get reportFieldMeaningIssued => 'La data di emissione';
 
   @override
@@ -37740,7 +37763,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto pagato finora, appena è stato pagato qualcosa';
 
   @override
-  String get reportFieldMeaningPaymentReference => 'La causale del pagamento';
+  String get reportFieldMeaningPaymentReference =>
+      'L\'indicazione di riferimento dello spazio, uguale su ogni fattura';
 
   @override
   String get reportFieldMeaningPaymentTerms =>

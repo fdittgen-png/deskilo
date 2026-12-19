@@ -309,6 +309,7 @@ Map<String, Object?> _sampleData(String kind) {
     'iban': 'FR76 1027 8090 5300 0206 7120 122',
     'account_holder': 'COWORKONTI',
     'payment_reference': 'INV-2026-0050',
+    'invoice_reference': 'RF51INV20260050',
   };
   return {
     ...InvoicePdfTemplate.placeholderDefaults,
