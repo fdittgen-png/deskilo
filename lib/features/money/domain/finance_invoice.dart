@@ -94,6 +94,7 @@ class FinanceInvoice {
     this.financialSubjectId,
     this.billingOnly = false,
     this.paymentReference,
+    this.billedAs,
   });
 
   final String id, workspaceId, workspaceName, number, currency;
@@ -134,6 +135,7 @@ class FinanceInvoice {
     financialSubjectId: financialSubjectId,
     billingOnly: billingOnly,
     paymentReference: paymentReference,
+    billedAs: billedAs,
   );
 
   /// #4164 B2 (0911) — the financial subject this invoice is owed by: the
@@ -150,6 +152,12 @@ class FinanceInvoice {
   /// invoice was issued; the server answers it only while something is to
   /// pay. Null from a host that does not answer it, and for an older invoice.
   final String? paymentReference;
+
+  /// #4950 (1214) — the debtor of a document read through a grant, as the
+  /// seller names it (company, then first and last name). Null for the
+  /// account's own documents, for a debtor the seller names nobody for, and
+  /// from a host that does not answer it.
+  final String? billedAs;
 
   /// [paymentReference] as it is copied: no spaces, nothing when absent.
   String? get referenceToQuote => switch (paymentReference?.replaceAll(' ', '')) {
@@ -275,6 +283,7 @@ class FinanceInvoice {
       financialSubjectId: r.stringOrNull('financial_subject_id'),
       billingOnly: r.stringOrNull('access') == 'billing_grant',
       paymentReference: r.stringOrNull('payment_reference'),
+      billedAs: r.stringOrNull('billed_as'),
     );
   }
 }

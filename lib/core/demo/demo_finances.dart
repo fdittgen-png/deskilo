@@ -34,7 +34,10 @@ FinanceOverview demoFinanceOverview(DemoFixture fixture) {
       if (key != DemoSpaceKey.twin)
         _overviewOf(fixture.space(key).money, fixture.actor.memberId, names, zones),
   ];
-  final held = fixture.stores.home.billingAccess.heldGrants;
+  final access = fixture.stores.home.billingAccess;
+  final held = access.heldGrants;
+  // #4950 -- each row names its debtor as the business keeps it, as the server's `billed_as` does.
+  String? billedAsOf(String workspaceId, String subject) => access.customerOf(workspaceId, subject)?.displayName;
   return FinanceOverview(
     invoices: [for (final p in parts) ...p.invoices],
     reminders: [for (final p in parts) ...p.reminders],
@@ -48,6 +51,7 @@ FinanceOverview demoFinanceOverview(DemoFixture fixture) {
         },
         workspaceName: names[demoFirstSpaceId] ?? '',
         timezone: zones[demoFirstSpaceId],
+        billedAsOf: (subject) => billedAsOf(demoFirstSpaceId, subject),
       ),
       // #4168 — another business's grants read that business's own invoices,
       // the very rows its owner issued, so the two sides never disagree.
@@ -55,7 +59,8 @@ FinanceOverview demoFinanceOverview(DemoFixture fixture) {
         if (key != DemoSpaceKey.home && key != DemoSpaceKey.twin)
           for (final g in held)
             if (g.workspaceId == key.id)
-              ..._billedOf(fixture.space(key).money, g.subjectId, names, zones),
+              ..._billedOf(fixture.space(key).money, g.subjectId, names, zones,
+                  billedAs: billedAsOf(key.id, g.subjectId)),
     ],
   );
 }
@@ -69,8 +74,9 @@ List<FinanceInvoice> _billedOf(
   DemoMoney money,
   String subject,
   Map<String, String> names,
-  Map<String, String> zones,
-) => [
+  Map<String, String> zones, {
+  String? billedAs,
+}) => [
   for (final i in _overviewOf(money, subject, names, zones).invoices)
     FinanceInvoice(
       id: i.id,
@@ -101,6 +107,7 @@ List<FinanceInvoice> _billedOf(
       financialSubjectId: subject,
       billingOnly: true,
       paymentReference: i.paymentReference,
+      billedAs: billedAs,
     ),
 ];
 

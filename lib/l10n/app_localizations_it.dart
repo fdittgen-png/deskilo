@@ -5841,6 +5841,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'La risposta non è arrivata. Non risulta cambiato nulla; riprovi.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor presso $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Ancora aperto: $amounts';
   }

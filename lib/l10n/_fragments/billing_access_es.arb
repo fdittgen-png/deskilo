@@ -36,6 +36,7 @@
   "billingAccessSectionTitle": "Facturado como cliente",
   "billingAccessSectionNote": "Facturas que una empresa emitió a su nombre, leídas con el acceso que le dio. No se cuentan con lo que debe como miembro.",
   "billingAccessGroupTitle": "{business} · cuenta {ref}",
+  "billingAccessGroupNamed": "{debtor} en {business}",
   "billingAccessGroupOpen": "Pendiente: {amounts}",
   "billingAccessGroupSettled": "Nada pendiente",
   "billingAccessPaymentSoon": "Pague estas facturas en línea, o declare un pago que ya hizo: el negocio lo confirma.",

@@ -5842,6 +5842,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'La respuesta no llegó. No se sabe que algo haya cambiado; inténtelo de nuevo.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor en $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Pendiente: $amounts';
   }

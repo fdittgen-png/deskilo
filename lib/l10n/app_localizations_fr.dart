@@ -5867,6 +5867,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La réponse n\'est pas arrivée. On ne sait pas si quelque chose a changé ; réessayez.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor chez $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Reste dû : $amounts';
   }

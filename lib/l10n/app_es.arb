@@ -3219,6 +3219,7 @@
   "billingAccessEnterTitle": "Leer las facturas de una empresa",
   "billingAccessExpired": "Invitación caducada el {date}",
   "billingAccessFailed": "La respuesta no llegó. No se sabe que algo haya cambiado; inténtelo de nuevo.",
+  "billingAccessGroupNamed": "{debtor} en {business}",
   "billingAccessGroupOpen": "Pendiente: {amounts}",
   "billingAccessGroupSettled": "Nada pendiente",
   "billingAccessGroupTitle": "{business} · cuenta {ref}",

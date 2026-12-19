@@ -9095,6 +9095,12 @@ abstract class AppLocalizations {
   /// **'The answer did not arrive. Nothing is known to have changed; try again.'**
   String get billingAccessFailed;
 
+  /// the title of a card of invoices billed to the customer through a billing access: the debtor as the business names it, and the business (#4950)
+  ///
+  /// In en, this message translates to:
+  /// **'{debtor} at {business}'**
+  String billingAccessGroupNamed(String debtor, String business);
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -9107,7 +9113,7 @@ abstract class AppLocalizations {
   /// **'Nothing open'**
   String get billingAccessGroupSettled;
 
-  /// the billing access of a customer to their own invoices (#4164)
+  /// the title of a card of invoices billed to the customer when the business names no debtor: the business and the card's number among that business's cards (#4164, #4950)
   ///
   /// In en, this message translates to:
   /// **'{business} · account {ref}'**

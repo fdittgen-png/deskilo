@@ -3219,6 +3219,7 @@
   "billingAccessEnterTitle": "Rechnungen eines Betriebs lesen",
   "billingAccessExpired": "Einladung abgelaufen am {date}",
   "billingAccessFailed": "Die Antwort ist nicht angekommen. Es ist nichts als geändert bekannt; versuchen Sie es erneut.",
+  "billingAccessGroupNamed": "{debtor} bei {business}",
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
   "billingAccessGroupTitle": "{business} · Konto {ref}",
