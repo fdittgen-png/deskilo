@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/files/file_drop.dart';
 import '../../../core/files/file_picker.dart';
 import '../../../core/files/file_saver.dart';
+import '../../../core/files/picked_file_limits.dart';
 import '../../../core/files/picked_file_read.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -109,9 +110,9 @@ Future<ReportBands?> importReportDesign(
       dropped ?? await ref.read(filePickerProvider)(_reportDesignTypes(l10n));
   if (file == null) return null; // cancelled
   if (!context.mounted) return null;
-  // No size limit is configured for a design file yet.
+  final maxBytes = ref.read(pickedFileLimitProvider(PickedFileKind.reportDesign));
   final content =
-      await contentOrSay(context, readPickedText(file, maxBytes: null));
+      await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
   if (content == null || !context.mounted) return null;
   try {
     final design = parseReportDesignFile(

@@ -53798,6 +53798,10 @@
   "@settingHintAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: what it decides, under its name"
   },
+  "settingHintAssetsValuationImportMaxBytes": "A larger file of the accountant's valuations is refused before it is read, and nothing is imported.",
+  "@settingHintAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest file of valuations an import reads."
+  },
   "settingHintAssetsValuationMaxRows": "The most rows one batch of the accountant's valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -53989,6 +53993,10 @@
   "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
+  },
+  "settingHintEinvoiceInboxMaxBytes": "A larger file is refused before it is read, and nothing is received.",
+  "@settingHintEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings hint: the largest supplier e-invoice the inbox reads."
   },
   "settingHintEinvoiceStuckAttemptMinutes": "How many minutes an e-invoice may stay prepared, with no dispatch started, before the owner is told that its attempt stopped. A dispatch that was started and has no outcome is told as soon as its own time is up.",
   "@settingHintEinvoiceStuckAttemptMinutes": {
@@ -54197,6 +54205,10 @@
   "settingHintRecordsInvoiceOriginalsSweep": "report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.",
   "@settingHintRecordsInvoiceOriginalsSweep": {
     "description": "#3985 what report and remove do; the two values are the setting’s own words"
+  },
+  "settingHintReportsDesignImportMaxBytes": "A larger design or layout file is refused before it is read, and the design is not changed.",
+  "@settingHintReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest report design or layout file an import reads."
   },
   "settingHintRetentionUsYears": "Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.",
   "@settingHintRetentionUsYears": {
@@ -54410,6 +54422,10 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "A larger file is refused before it is read, and nothing is restored.",
+  "@settingHintWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings hint: the largest configuration file a restore reads."
+  },
   "settingHistory": "History",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -54454,6 +54470,10 @@
   "settingLabelAppsSupportWindowDays": "Support window for older apps",
   "@settingLabelAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: its name in the settings editor"
+  },
+  "settingLabelAssetsValuationImportMaxBytes": "Largest valuation file",
+  "@settingLabelAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings: the largest file of valuations an import reads."
   },
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
@@ -54646,6 +54666,10 @@
   "settingLabelDunningFirstAfterDays": "Days before a first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
+  },
+  "settingLabelEinvoiceInboxMaxBytes": "Largest supplier e-invoice file",
+  "@settingLabelEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
   "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
@@ -54854,6 +54878,10 @@
   "settingLabelRecordsInvoiceOriginalsSweep": "Unreferenced invoice PDFs",
   "@settingLabelRecordsInvoiceOriginalsSweep": {
     "description": "#3985 the operator switch of the sweep of unreferenced invoice PDFs"
+  },
+  "settingLabelReportsDesignImportMaxBytes": "Largest report design file",
+  "@settingLabelReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
@@ -55066,6 +55094,10 @@
   "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
+  },
+  "settingLabelWorkspaceRestoreMaxBytes": "Largest configuration file to restore",
+  "@settingLabelWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings: the largest configuration file a restore reads."
   },
   "settingMaxOnly": "At most {max} {unit}",
   "@settingMaxOnly": {

@@ -41496,6 +41496,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti giorni un\'app precedente resta accettata dopo che una più recente è disponibile sul canale di distribuzione più lento. L\'app più vecchia accettata da questa installazione viene alzata solo trascorsi questi giorni, così ogni membro ha il tempo di aggiornarla.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'Un file di valutazioni del commercialista più grande viene rifiutato prima di essere letto e non viene importato nulla.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'Il numero massimo di righe di un lotto di valutazioni del commercialista, una per bene. Un file più grande è rifiutato per intero; lo divida prima di importare.';
 
@@ -41686,6 +41690,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Giorni dopo l\'emissione prima che venga proposto un primo sollecito e prima della scadenza di una fattura senza termine di pagamento.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'Un file più grande viene rifiutato prima di essere letto e non viene ricevuto nulla.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -41894,6 +41902,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report o remove. Cosa fa la manutenzione notturna di un PDF di fattura caricato che nessun originale registrato nomina, un giorno dopo il caricamento: report lo cita nel registro di manutenzione e non elimina nulla; remove lo elimina, cosa irreversibile.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'Un file di modello o di impaginazione più grande viene rifiutato prima di essere letto e il modello non cambia.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -42108,6 +42120,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Giorni in cui un controllo valido della partita IVA resta abbastanza recente da fungere da prova su una nuova fattura. Un valore più breve richiede prima un nuovo controllo; non prova che un’operazione sia valida.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'Un file più grande viene rifiutato prima di essere letto e non viene ripristinato nulla.';
+
+  @override
   String get settingHistory => 'Cronologia';
 
   @override
@@ -42140,6 +42156,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Periodo di supporto delle app precedenti';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Dimensione massima di un file di valutazioni';
 
   @override
   String get settingLabelAssetsValuationMaxRows =>
@@ -42316,6 +42336,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Giorni prima di un primo sollecito';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Dimensione massima di una fattura elettronica del fornitore';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42519,6 +42543,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'PDF di fatture non referenziati';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Dimensione massima di un file di modello di documento';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42727,6 +42755,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelVatViesEvidenceDays =>
       'Validità del controllo della partita IVA';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Dimensione massima di un file di configurazione da ripristinare';
 
   @override
   String settingMaxOnly(String max, String unit) {

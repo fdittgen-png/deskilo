@@ -65062,6 +65062,12 @@ abstract class AppLocalizations {
   /// **'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.'**
   String get settingHintAppsSupportWindowDays;
 
+  /// #5145 Settings hint: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.'**
+  String get settingHintAssetsValuationImportMaxBytes;
+
   /// #2576 valuation settings
   ///
   /// In en, this message translates to:
@@ -65349,6 +65355,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
   String get settingHintDunningFirstAfterDays;
+
+  /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is received.'**
+  String get settingHintEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting hint.
   ///
@@ -65661,6 +65673,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.'**
   String get settingHintRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings hint: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger design or layout file is refused before it is read, and the design is not changed.'**
+  String get settingHintReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -65980,6 +65998,12 @@ abstract class AppLocalizations {
   /// **'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.'**
   String get settingHintVatViesEvidenceDays;
 
+  /// #5145 Settings hint: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is restored.'**
+  String get settingHintWorkspaceRestoreMaxBytes;
+
   /// #2484 settings: History button.
   ///
   /// In en, this message translates to:
@@ -66039,6 +66063,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support window for older apps'**
   String get settingLabelAppsSupportWindowDays;
+
+  /// #5145 Settings: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest valuation file'**
+  String get settingLabelAssetsValuationImportMaxBytes;
 
   /// #2576 valuation settings
   ///
@@ -66327,6 +66357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days before a first reminder'**
   String get settingLabelDunningFirstAfterDays;
+
+  /// #5145 Settings: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest supplier e-invoice file'**
+  String get settingLabelEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting label.
   ///
@@ -66639,6 +66675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unreferenced invoice PDFs'**
   String get settingLabelRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest report design file'**
+  String get settingLabelReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -66957,6 +66999,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT-number check freshness'**
   String get settingLabelVatViesEvidenceDays;
+
+  /// #5145 Settings: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest configuration file to restore'**
+  String get settingLabelWorkspaceRestoreMaxBytes;
 
   /// #2484 settings: Upper bound.
   ///

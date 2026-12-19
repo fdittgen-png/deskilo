@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "settingLabelWorkspaceRestoreMaxBytes": "Größte Konfigurationsdatei zum Wiederherstellen",
+  "settingHintWorkspaceRestoreMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird wiederhergestellt.",
+  "settingLabelEinvoiceInboxMaxBytes": "Größte Lieferanten-E-Rechnungsdatei",
+  "settingHintEinvoiceInboxMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird empfangen.",
+  "settingLabelReportsDesignImportMaxBytes": "Größte Berichtsentwurfsdatei",
+  "settingHintReportsDesignImportMaxBytes": "Eine größere Entwurfs- oder Layoutdatei wird abgelehnt, bevor sie gelesen wird, und der Entwurf bleibt unverändert.",
+  "settingLabelAssetsValuationImportMaxBytes": "Größte Bewertungsdatei",
+  "settingHintAssetsValuationImportMaxBytes": "Eine größere Datei mit den Bewertungen des Buchhalters wird abgelehnt, bevor sie gelesen wird, und nichts wird importiert."
+}
