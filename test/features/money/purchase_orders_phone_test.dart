@@ -112,13 +112,15 @@ void main() {
       findsOneWidget,
       reason: 'the state is its chip on the card, as on the row',
     );
+    // #5002 -- a draft has no number yet: the number's place says so, the chip says its state; the line under the
+    // number carries no state word
     expect(
       find.descendant(
         of: card,
         matching: find.textContaining(_en.purchasesStateDraft),
       ),
-      findsOneWidget,
-      reason: 'and is said once: no state word in the line under the number',
+      findsNWidgets(2),
+      reason: 'the number\'s place and the chip, never the line under the number',
     );
     expect(
       find.byKey(const ValueKey('purchase-order-print-2026-0001')),

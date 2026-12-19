@@ -117,4 +117,21 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(_key('session-held-demo-held-ten'), findsOneWidget);
   });
+
+  testWidgets('#4794 at the desk the held things stand side by side, under the page\'s own bar with its way back', (tester) async {
+    await _pump(tester, size: const Size(1440, 900));
+    final held = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('session-held-'));
+    final first = tester.getRect(held.at(0));
+    final second = tester.getRect(held.at(1));
+    expect(second.top, first.top, reason: 'two cards on one line, not a phone column in the middle');
+    expect(second.left, greaterThan(first.right));
+    expect(find.byType(BackButton), findsOneWidget, reason: 'opened from a link, the page has its way back');
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = _phone;
+    await tester.pump();
+    await tester.pump();
+    expect(tester.getRect(held.at(1)).top, greaterThan(tester.getRect(held.at(0)).bottom), reason: 'one under the other on a phone');
+    expect(tester.takeException(), isNull);
+  });
 }

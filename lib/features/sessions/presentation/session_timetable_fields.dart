@@ -15,6 +15,7 @@ import '../../../core/time/work_hours.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
@@ -216,7 +217,7 @@ class _ChipGroup extends StatelessWidget {
           refresh();
         },
       ),
-      _ChoiceError(fieldKey),
+      FieldProblem(key: ValueKey('session-timetable-$fieldKey-error'), fieldKey: fieldKey),
     ],
   );
 }
@@ -288,39 +289,43 @@ class _WhenAndHow extends StatelessWidget {
             },
           ),
         ),
-        AppTextField(
-          key: const ValueKey('session-timetable-duration'),
-          controller: fields['entryDuration'],
-          fieldKey: 'entryDuration',
-          label: l10n.sessionTimetableDuration,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        FieldPair(
+          labels: (l10n.sessionTimetableDuration, l10n.sessionTimetableCapacity),
+          first: AppTextField(
+            key: const ValueKey('session-timetable-duration'),
+            controller: fields['entryDuration'],
+            fieldKey: 'entryDuration',
+            label: l10n.sessionTimetableDuration,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
+          second: AppTextField(
+            key: const ValueKey('session-timetable-capacity'),
+            controller: fields['entryCapacity'],
+            fieldKey: 'entryCapacity',
+            label: l10n.sessionTimetableCapacity,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
         ),
         const FormGap(),
-        AppTextField(
-          key: const ValueKey('session-timetable-capacity'),
-          controller: fields['entryCapacity'],
-          fieldKey: 'entryCapacity',
-          label: l10n.sessionTimetableCapacity,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        ),
-        const FormGap(),
-        AppDateField(
-          key: const ValueKey('session-timetable-from'),
-          fieldKey: 'from',
-          label: l10n.sessionTimetableFrom,
-          value: draft.validFrom,
-          isRequired: true,
-          onChanged: draft.readFrom,
-        ),
-        const FormGap(),
-        AppDateField(
-          key: const ValueKey('session-timetable-until'),
-          fieldKey: 'until',
-          label: l10n.sessionTimetableUntil,
-          value: draft.validUntil,
-          onChanged: draft.readUntil,
+        FieldPair(
+          labels: (l10n.sessionTimetableFrom, l10n.sessionTimetableUntil),
+          first: AppDateField(
+            key: const ValueKey('session-timetable-from'),
+            fieldKey: 'from',
+            label: l10n.sessionTimetableFrom,
+            value: draft.validFrom,
+            isRequired: true,
+            onChanged: draft.readFrom,
+          ),
+          second: AppDateField(
+            key: const ValueKey('session-timetable-until'),
+            fieldKey: 'until',
+            label: l10n.sessionTimetableUntil,
+            value: draft.validUntil,
+            onChanged: draft.readUntil,
+          ),
         ),
         const FormGap(),
         Text(
@@ -348,24 +353,6 @@ class _WhenAndHow extends StatelessWidget {
           },
         ),
       ],
-    );
-  }
-}
-
-/// The error a form names for a choice that is not a text field: under its chips, cleared when a choice is made.
-class _ChoiceError extends StatelessWidget {
-  const _ChoiceError(this.fieldKey);
-
-  final String fieldKey;
-
-  @override
-  Widget build(BuildContext context) {
-    final error = FormErrorsScope.maybeOf(context)?.errors[fieldKey];
-    if (error == null) return const SizedBox.shrink();
-    return Text(
-      error,
-      key: ValueKey('session-timetable-$fieldKey-error'),
-      style: TextStyle(color: Theme.of(context).colorScheme.error),
     );
   }
 }
