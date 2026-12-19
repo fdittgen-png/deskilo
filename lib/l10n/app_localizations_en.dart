@@ -6330,6 +6330,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The board refused a step of the install. Unplug it, plug it in again and try again.';
 
   @override
+  String get boardInstallDriverMissing =>
+      'The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.';
+
+  @override
   String get boardInstallFailed =>
       'The install stopped. Check the cable, close any other app that uses this port, and try again.';
 
@@ -6409,6 +6413,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json and the images it names, as the firmware build packages them.';
+
+  @override
+  String get boardInstallPortDenied =>
+      'This computer refuses this port: it is switched off in the device manager or blocked by the computer\'s policy.';
+
+  @override
+  String get boardInstallPortGone =>
+      'The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.';
+
+  @override
+  String get boardInstallPortInUse =>
+      'Another app is using this port. Close it (a serial monitor, another installer) and try again.';
 
   @override
   String boardInstallRefusedDuplicateName(String file) {
@@ -10960,6 +10976,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesColStatus => 'Status';
 
   @override
+  String get devicesSearchFirst => 'First try after (seconds)';
+
+  @override
+  String get devicesSearchGiveUp => 'Stop looking after (minutes)';
+
+  @override
+  String get devicesSearchHello =>
+      'Wait for a board to name itself on a port (seconds)';
+
+  @override
+  String get devicesSearchHint =>
+      'When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.';
+
+  @override
+  String devicesSearchInvalid(int min, int max) {
+    return 'A whole number, from $min to $max.';
+  }
+
+  @override
+  String get devicesSearchLongest => 'Longest pause between tries (seconds)';
+
+  @override
+  String get devicesSearchShorterThanFirst => 'Not shorter than the first try.';
+
+  @override
+  String get devicesSearchTitle => 'Finding a board again';
+
+  @override
   String devicesUsbBoard(String id, String firmware) {
     return 'Board $id, firmware $firmware: connected through this device';
   }
@@ -10968,8 +11012,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesUsbConnect => 'Connect through this device';
 
   @override
+  String devicesUsbDriverMissing(String model) {
+    return 'A $model is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.';
+  }
+
+  @override
   String get devicesUsbFailed =>
       'This port could not be opened. Check the cable, or close another app that uses it.';
+
+  @override
+  String get devicesUsbForget => 'Forget';
 
   @override
   String get devicesUsbHint =>
@@ -10985,6 +11037,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicesUsbRefused =>
       'This device was not allowed to use this USB port. Connect again and allow it when Android asks.';
+
+  @override
+  String get devicesUsbRoleFlash =>
+      'Flash port: the board\'s USB-to-serial chip';
+
+  @override
+  String get devicesUsbRoleNative =>
+      'The board\'s own USB: where its link runs';
+
+  @override
+  String get devicesUsbRoleUnknown => 'A port of unknown kind';
+
+  @override
+  String get devicesUsbSearching =>
+      'Looking here for a board this device hosts.';
+
+  @override
+  String devicesUsbSought(String id, int tries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tries,
+      locale: localeName,
+      other: '$tries tries so far',
+      one: '1 try so far',
+      zero: 'no try yet',
+    );
+    return 'Board $id is away from this device. Looking for it again: $_temp0.';
+  }
+
+  @override
+  String devicesUsbSoughtGaveUp(String id) {
+    return 'Board $id was not found again. Plug it in and connect it through this device.';
+  }
 
   @override
   String get devicesUsbStop => 'Stop';

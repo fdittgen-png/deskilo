@@ -573,5 +573,95 @@
         "type": "int"
       }
     }
+  },
+  "devicesUsbRoleFlash": "Flash port: the board's USB-to-serial chip",
+  "@devicesUsbRoleFlash": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleNative": "The board's own USB: where its link runs",
+  "@devicesUsbRoleNative": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbRoleUnknown": "A port of unknown kind",
+  "@devicesUsbRoleUnknown": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbDriverMissing": "A {model} is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.",
+  "@devicesUsbDriverMissing": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {model} is the board model",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesUsbSearching": "Looking here for a board this device hosts.",
+  "@devicesUsbSearching": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesUsbSought": "Board {id} is away from this device. Looking for it again: {tries, plural, =0{no try yet} one{1 try so far} other{{tries} tries so far}}.",
+  "@devicesUsbSought": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id, {tries} the tries made so far",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesUsbSoughtGaveUp": "Board {id} was not found again. Plug it in and connect it through this device.",
+  "@devicesUsbSoughtGaveUp": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesUsbForget": "Forget",
+  "@devicesUsbForget": {
+    "description": "#5125 Settings › Devices: boards this device hosts over USB, found again by themselves"
+  },
+  "devicesSearchTitle": "Finding a board again",
+  "@devicesSearchTitle": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHint": "When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.",
+  "@devicesSearchHint": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchFirst": "First try after (seconds)",
+  "@devicesSearchFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchLongest": "Longest pause between tries (seconds)",
+  "@devicesSearchLongest": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchGiveUp": "Stop looking after (minutes)",
+  "@devicesSearchGiveUp": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchHello": "Wait for a board to name itself on a port (seconds)",
+  "@devicesSearchHello": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
+  },
+  "devicesSearchInvalid": "A whole number, from {min} to {max}.",
+  "@devicesSearchInvalid": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts; [not a count: min, max] the bounds of the range a limit is chosen in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesSearchShorterThanFirst": "Not shorter than the first try.",
+  "@devicesSearchShorterThanFirst": {
+    "description": "#5125 Settings › Devices › Waits: how this device looks again for a board it hosts"
   }
 }
