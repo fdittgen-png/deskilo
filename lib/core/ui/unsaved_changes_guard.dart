@@ -30,6 +30,11 @@ class UnsavedChangesGuard extends StatefulWidget {
   final Listenable? refreshOn;
   final Widget child;
 
+  /// #4795 -- whether [context] is inside a guard. A task inside one (a long
+  /// task's page) leaves the leave question to it, so it is asked once.
+  static bool around(BuildContext context) =>
+      context.findAncestorStateOfType<_UnsavedChangesGuardState>() != null;
+
   @override
   State<UnsavedChangesGuard> createState() => _UnsavedChangesGuardState();
 }

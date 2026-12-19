@@ -233,6 +233,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
     // The two assistants the invoices screen opens over itself:
     // a typed link opens them only while their feature is on.
     expenseRepartitionPage.route(
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #5242 any way out asks as Back does
       guard: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.expenseRepartition],
