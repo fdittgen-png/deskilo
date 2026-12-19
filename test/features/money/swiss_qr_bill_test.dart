@@ -50,6 +50,14 @@ void main() {
     expect(scorReferenceOf('539007547034'), 'RF18539007547034');
     expect(isValidScor(scorReferenceOf('INV-2026-0042')!), isTrue);
     expect(scorReferenceOf('x' * 22), isNull);
+    // #5209 — the vectors shared with the database's scor_reference_of
+    // (pgTAP 854): a disagreement would freeze a reference older apps do
+    // not print.
+    expect(scorReferenceOf('INV-2026-0007'), 'RF48INV20260007');
+    expect(scorReferenceOf('F-2026-0402'), 'RF49F20260402');
+    expect(scorReferenceOf('ABCDEFGHIJKLMNOPQRSTU'), 'RF95ABCDEFGHIJKLMNOPQRSTU');
+    expect(scorReferenceOf('ABCDEFGHIJKLMNOPQRSTUV'), isNull);
+    expect(scorReferenceOf('--'), isNull);
   });
 
   test('the payload: header, account, creditor, amount, reference, EPD', () {

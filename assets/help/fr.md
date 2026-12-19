@@ -2949,6 +2949,34 @@ Un compte bancaire est un seul enregistrement de l'entreprise : le compte dans l
 - Un nom, un IBAN ou un identifiant n'appartient qu'à un seul compte.
 - Un compte qui ne sert plus est archivé : ses relevés le gardent.
 
+### Affecter les mouvements bancaires
+
+**Public:** Administrateur·rice · Propriétaire
+
+Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est. Une suggestion n'est qu'une proposition : rien n'est décidé tant que vous ne l'avez pas confirmée.
+
+**Étapes**
+
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+2. Argent reçu : touchez le mouvement. Choisissez la facture qu'il règle (les suggestions d'abord, avec leur raison) et touchez **Confirmer**. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
+3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
+4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
+5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur, et touchez **Confirmer**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
+6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
+7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
+8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
+
+**Bon à savoir**
+
+- Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
+- **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
+- Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
+- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
+- Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
+- Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter.
+- **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
+- Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
+
 ### Catalogue des abonnements et carnets
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3840,6 +3868,8 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 - **À payer** affiche « Rien à payer — vous êtes à jour » quand vous ne devez rien.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
+- Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
+- Quand vous choisissez **J'ai payé**, la confirmation demande le **Jour du virement** : aujourd'hui, dans le fuseau horaire de l'entreprise, sauf si vous le changez. Un jour à venir est refusé.
 
 **Voir aussi:** [Vos factures](help:user.money.invoices)
 
@@ -4801,6 +4831,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose pas **Les miennes**. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
+4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.
 
 **Bon à savoir**
 
@@ -4810,6 +4841,31 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
+- Une personne sur place prend une place de la séance et paie comme toute réservation : un cours payant prend ce qu'elle détient, et rien n'est vendu depuis la liste d'appel. Si rien de ce qu'elle détient ne le paie, vous en êtes averti et personne n'est ajouté.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
+- Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
+
+### Réserver pour un client
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans ses propres créneaux libres ; l'équipe en réserve un avec n'importe quel praticien.
+
+**Étapes**
+
+1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre.
+2. Saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
+3. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien.
+4. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
+
+**Bon à savoir**
+
+- Il vous faut le droit **Réserver des rendez-vous pour mes clients** pour réserver avec vous-même comme praticien, ou **Gérer les réservations des autres** ou **Gérer les services et forfaits** pour réserver avec n'importe quel praticien. Personne n'a le premier par défaut ; un propriétaire le donne dans la gestion des rôles.
+- Avec le droit pour vos propres clients, vous seul êtes proposé sous **Avec qui**, et le serveur refuse tout autre praticien : « Vous ne pouvez réserver que vos propres rendez-vous. »
+- La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.
+- Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
+- Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
 
 ### Registres de confidentialité
 
@@ -10073,6 +10129,7 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 - Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
+- La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.
 
 **Voir aussi:** [Le registre des factures](help:user.invoicing.register) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone)
 

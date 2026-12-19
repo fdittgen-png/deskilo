@@ -2258,6 +2258,24 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// #4356 my day: book an appointment for a client
+  ///
+  /// In en, this message translates to:
+  /// **'Book for a client'**
+  String get appointmentForClientAction;
+
+  /// #4356 an appointment booked for a client
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment of {name} is booked.'**
+  String appointmentForClientBooked(String name);
+
+  /// #4356 no service the caller may book for a client
+  ///
+  /// In en, this message translates to:
+  /// **'There is no service you can book for a client.'**
+  String get appointmentForClientNoServices;
+
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -4453,11 +4471,29 @@ abstract class AppLocalizations {
   /// **'Total in {currency}: {amount}'**
   String bankBatchTotal(String currency, String amount);
 
+  /// #5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to.
+  ///
+  /// In en, this message translates to:
+  /// **'suggested: the supplier\'s IBAN'**
+  String get bankBillBasisIban;
+
+  /// #5136 4a Why a bill is suggested: the line names the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'suggested: the supplier\'s name'**
+  String get bankBillBasisName;
+
   /// #3616 the bank statement's right pane at the desk before a movement is chosen
   ///
   /// In en, this message translates to:
   /// **'Choose a movement of money in on the left: its open invoices are listed here.'**
   String get bankChooseMovement;
+
+  /// #5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside).
+  ///
+  /// In en, this message translates to:
+  /// **'Not an invoice: other choices'**
+  String get bankChooseOtherEnd;
 
   /// #2380 Lines sheet: confirm every match by structured reference.
   ///
@@ -4759,6 +4795,12 @@ abstract class AppLocalizations {
   /// **'{imported} The file itself could not be kept. Import the same file again to keep it.'**
   String bankImportedOriginalLost(String imported);
 
+  /// #5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s payment, to assign in Invoices'**
+  String bankLineCustomerPayment(String name);
+
   /// #2380 Movement status: a duplicate, settles nothing.
   ///
   /// In en, this message translates to:
@@ -4831,6 +4873,12 @@ abstract class AppLocalizations {
   /// **'To match'**
   String get bankLineOpen;
 
+  /// #5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} payout {reference} arrived'**
+  String bankLinePayout(String provider, String reference);
+
   /// #2380 Movement status: its match awaits the validators.
   ///
   /// In en, this message translates to:
@@ -4855,11 +4903,29 @@ abstract class AppLocalizations {
   /// **'Possibly imported already: review it'**
   String get bankLineReview;
 
+  /// #5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside: {kind}'**
+  String bankLineSetAside(String kind);
+
   /// #2380 Movement: the suggested invoice and why.
   ///
   /// In en, this message translates to:
   /// **'Suggested: {number} ({why})'**
   String bankLineSuggested(String number, String why);
+
+  /// #5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice yet: a customer\'s payment'**
+  String get bankMatchAsPayment;
+
+  /// #5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout.
+  ///
+  /// In en, this message translates to:
+  /// **'A provider\'s payout arrived'**
+  String get bankMatchAsPayout;
 
   /// #2380 Match and reconcile dialogs: confirm.
   ///
@@ -4897,11 +4963,35 @@ abstract class AppLocalizations {
   /// **'Map its movements'**
   String get bankNoticeMap;
 
+  /// #5136 4a Money-out dialog: a bill's due day.
+  ///
+  /// In en, this message translates to:
+  /// **'due {day}'**
+  String bankOutBillDue(String day);
+
+  /// #5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {amount} left'**
+  String bankOutBillLeft(String what, String amount);
+
+  /// #5136 4a Money-out dialog heading: the open bills it may pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bills it pays'**
+  String get bankOutBillsHeading;
+
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
   /// In en, this message translates to:
   /// **'No payment of this amount is recorded as made.'**
   String get bankOutNone;
+
+  /// #5136 4a Money-out dialog heading: the payments reported as made it may reconcile.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments reported as made'**
+  String get bankOutPaymentsHeading;
 
   /// #2380 Reconcile dialog title for money out.
   ///
@@ -4950,6 +5040,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported statements'**
   String get bankPageStatements;
+
+  /// #5136 4a Dialog text: what taking money in as a customer's payment does.
+  ///
+  /// In en, this message translates to:
+  /// **'The money is recorded as this customer\'s payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.'**
+  String get bankPayerBody;
+
+  /// #5136 4a Dialog button: record the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the payment'**
+  String get bankPayerConfirm;
+
+  /// #5136 4a Dialog error: no customer chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the customer.'**
+  String get bankPayerRequired;
+
+  /// #5136 4a Dialog title: whose payment the money in is.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose payment is it?'**
+  String get bankPayerTitle;
+
+  /// #5136 4b Dialog text: what marking a payout arrived does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is marked as the arrival of this payout. The payments it carries are settled by the provider\'s report, which also records the payout in the books: nothing is recorded here.'**
+  String get bankPayoutBody;
+
+  /// #5136 4b Dialog button: mark the chosen payout arrived by this movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark it arrived'**
+  String get bankPayoutConfirm;
+
+  /// #5136 4b Dialog row: a payout's own id and the day the provider said it arrives.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · expected {day}'**
+  String bankPayoutLine(String reference, String day);
+
+  /// #5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}'**
+  String bankPayoutSuggested(int days);
+
+  /// #5136 4b Dialog title: which payment provider's payout this money in is.
+  ///
+  /// In en, this message translates to:
+  /// **'Which payout arrived?'**
+  String get bankPayoutTitle;
 
   /// #5067 Bank import preview: the bank account the file lands on, a label.
   ///
@@ -5197,6 +5341,30 @@ abstract class AppLocalizations {
   /// **'Stored value date (may default to booking date)'**
   String get bankReconValueDate;
 
+  /// #5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {name} waits in Invoices, To do. Assign it there, match it to an invoice here, or take it back if it is not this customer\'s money.'**
+  String bankRecordedBody(String amount, String name);
+
+  /// #5136 4a Dialog button: match the payment to an invoice here.
+  ///
+  /// In en, this message translates to:
+  /// **'Match to an invoice'**
+  String get bankRecordedMatch;
+
+  /// #5136 4a Dialog button: open Invoices, where the payment is assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Invoices'**
+  String get bankRecordedOpenInvoices;
+
+  /// #5136 4a Dialog button: take the payment back from the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get bankRecordedTakeBack;
+
   /// #2380 Refusal: the reason and the line it was found at. The number is not a count: it is a line number. [not a count: line]
   ///
   /// In en, this message translates to:
@@ -5263,6 +5431,24 @@ abstract class AppLocalizations {
   /// **'{max, plural, one{The file has more than {max} movement. Split it by period at the bank. Nothing was imported.} other{The file has more than {max} movements. Split it by period at the bank. Nothing was imported.}}'**
   String bankRefusedTooManyLines(int max);
 
+  /// #5136 4b Dialog text: what reopening a movement does.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again and waits to be mapped. What it was stays on record with your reason.'**
+  String get bankReopenBody;
+
+  /// #5136 4b Dialog button: reopen the movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get bankReopenConfirm;
+
+  /// #5136 4b Dialog title: undo a payout's arrival or a movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen this movement?'**
+  String get bankReopenTitle;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
@@ -5286,6 +5472,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported already?'**
   String get bankReviewTitle;
+
+  /// #5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match).
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get bankSetAsideAction;
+
+  /// #5136 4b Dialog text: what setting a movement aside does and does not do.
+  ///
+  /// In en, this message translates to:
+  /// **'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.'**
+  String get bankSetAsideBody;
+
+  /// #5136 4b Kind of a movement set aside: a fee the bank charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankSetAsideKindBankFee;
+
+  /// #5136 4b Dialog field label: the kind of the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get bankSetAsideKindLabel;
+
+  /// #5136 4b Kind of a movement set aside: anything else; a note says what.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get bankSetAsideKindOther;
+
+  /// #5136 4b Kind of a movement set aside: money moved between two accounts of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer between own accounts'**
+  String get bankSetAsideKindOwnTransfer;
+
+  /// #5136 4b Kind of a movement set aside: a private movement of the owner, not the business's.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get bankSetAsideKindPrivate;
+
+  /// #5136 4b Kind of a movement set aside: a tax paid or refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get bankSetAsideKindTax;
+
+  /// #5136 4b Dialog field label: a note on the movement set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get bankSetAsideNoteLabel;
+
+  /// #5136 4b Dialog error: a movement set aside as Other needs a note.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what this movement is.'**
+  String get bankSetAsideNoteRequired;
+
+  /// #5136 4b Dialog title: set a bank movement aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this movement aside?'**
+  String get bankSetAsideTitle;
 
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
@@ -5328,6 +5580,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bank statements'**
   String get bankStatementsTitle;
+
+  /// #5136 4a Undo dialog text: what taking back a customer's payment does.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is reversed on the customer\'s account by a correction and the movement is open again. Why it was taken back stays on record.'**
+  String get bankTakeBackBody;
+
+  /// #5136 4a Undo dialog title: take back a customer's payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back this payment?'**
+  String get bankTakeBackTitle;
 
   /// #4496 the bank accounts of a business (Master data) and the account a statement is imported into
   ///
@@ -5376,6 +5640,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say why the reconciliation is undone.'**
   String get bankUndoReasonRequired;
+
+  /// #5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Also reverse the payment of the bill: the bill is open again'**
+  String get bankUndoReverseBill;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -27519,6 +27789,18 @@ abstract class AppLocalizations {
   /// **'The declaration could not be recorded. Try again.'**
   String get financesDeclareFailed;
 
+  /// Me, declaring invoices paid: the field for the day the transfer was made
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the transfer'**
+  String get financesDeclarePaidOn;
+
+  /// Me, declaring invoices paid: refusal of a day still to come
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer cannot be made on a day still to come.'**
+  String get financesDeclarePaidOnFuture;
+
   /// #3556 Confirmation: records the declaration(s)
   ///
   /// In en, this message translates to:
@@ -27842,6 +28124,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All periods'**
   String get financesPeriodAll;
+
+  /// Me, My finances: on an invoice still to pay, the reference the person quotes with a bank transfer; the reference
+  ///
+  /// In en, this message translates to:
+  /// **'Reference to quote: {reference}'**
+  String financesReferenceToQuote(String reference);
 
   /// Me › Finances. The number is not a count: it is a multiplier written with the times sign, which has no plural. The number count is a multiplier written with the times sign, which has no plural. [not a count: count]
   ///
@@ -34848,6 +35136,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page'**
   String get invoicePdfPage;
+
+  /// Label before the invoice's own payment reference in the bank block of the printed invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get invoicePdfPaymentReference;
 
   /// PDF subtotal caption: sum of credits
   ///
@@ -46858,6 +47152,12 @@ abstract class AppLocalizations {
   /// **'Next number once saved'**
   String get numberSequenceNextOnceSaved;
 
+  /// Numbering screen, invoice series: the number previewed leaves no room for a payment reference (at most 21 letters and digits)
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.'**
+  String get numberSequenceNoReference;
+
   /// #925 number sequences: numberSequencePrefix
   ///
   /// In en, this message translates to:
@@ -49226,6 +49526,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// #4356 the roles page: what booking for one's clients allows
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for a client with oneself as the practitioner, and find one\'s clients by name. No balance and no client record is shown.'**
+  String get permAllowsBookOwnAppointments;
+
   /// #3635 the roles page: what checking people in allows
   ///
   /// In en, this message translates to:
@@ -49507,6 +49813,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// #4356 the roles page: the right to book appointments for one's clients
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointments for my clients'**
+  String get permBookOwnAppointments;
 
   /// #3635 the roles page: the right to check people in
   ///
@@ -57049,6 +57361,12 @@ abstract class AppLocalizations {
   /// **'This booking cannot be cancelled here.'**
   String get refusalSessionCancelUnknown;
 
+  /// #3635 #4356 refusal: a new client without a name
+  ///
+  /// In en, this message translates to:
+  /// **'A new client needs a name.'**
+  String get refusalSessionClientName;
+
   /// #3631 a refusal of the timetable: refusalSessionClosedDay
   ///
   /// In en, this message translates to:
@@ -57156,6 +57474,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The place held for you has gone to the next person.'**
   String get refusalSessionOfferExpired;
+
+  /// #4356 refusal: only one's own appointments
+  ///
+  /// In en, this message translates to:
+  /// **'You can book only your own appointments.'**
+  String get refusalSessionOwnOnly;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
@@ -59077,6 +59401,12 @@ abstract class AppLocalizations {
   /// **'The professional insurance mention'**
   String get reportFieldMeaningInsurance;
 
+  /// #966 report guide: meaning of invoice_reference
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice\'s own payment reference, fixed when it was issued'**
+  String get reportFieldMeaningInvoiceReference;
+
   /// #966 report guide: meaning of issued
   ///
   /// In en, this message translates to:
@@ -59128,7 +59458,7 @@ abstract class AppLocalizations {
   /// #966 report guide: meaning of payment_reference
   ///
   /// In en, this message translates to:
-  /// **'The reference to quote when paying'**
+  /// **'The workspace\'s reference hint, the same on every invoice'**
   String get reportFieldMeaningPaymentReference;
 
   /// #966 report guide: meaning of payment_terms
@@ -63005,6 +63335,60 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #3635 #4356 the client picker: choose another client
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get sessionClientChange;
+
+  /// #3635 #4356 the client picker: the client chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Client: {name}'**
+  String sessionClientChosen(String name);
+
+  /// #4356 the client picker: when the caller last had this client
+  ///
+  /// In en, this message translates to:
+  /// **'Last with you: {date}'**
+  String sessionClientLastWithMe(String date);
+
+  /// #3635 #4356 the client picker: no client chosen and no new name
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a client, or enter a new client\'s name.'**
+  String get sessionClientNameNeeded;
+
+  /// #3635 #4356 the client picker: add a new client with a name only
+  ///
+  /// In en, this message translates to:
+  /// **'New client'**
+  String get sessionClientNew;
+
+  /// #3635 #4356 the client picker: what a new client is
+  ///
+  /// In en, this message translates to:
+  /// **'A new client is kept with a name only: no sign-in, no subscription, no membership.'**
+  String get sessionClientNewNote;
+
+  /// #3635 #4356 the client picker: no client found
+  ///
+  /// In en, this message translates to:
+  /// **'No client of this name.'**
+  String get sessionClientNone;
+
+  /// #3635 #4356 the client picker: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s name'**
+  String get sessionClientSearch;
+
+  /// #3635 #4356 the client picker: helper under the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters.'**
+  String get sessionClientSearchHint;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -64474,6 +64858,24 @@ abstract class AppLocalizations {
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
 
+  /// #3635 the roster: add someone who walks in
+  ///
+  /// In en, this message translates to:
+  /// **'Add a walk-in'**
+  String get sessionWalkInAction;
+
+  /// #3635 the roster: a walk-in added and checked in
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is added and checked in.'**
+  String sessionWalkInDone(String name);
+
+  /// #3635 the walk-in sheet: book and check in
+  ///
+  /// In en, this message translates to:
+  /// **'Add and check in'**
+  String get sessionWalkInSubmit;
+
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
@@ -64711,7 +65113,7 @@ abstract class AppLocalizations {
   /// #2380 Settings hint: the window of a suggestion by amount.
   ///
   /// In en, this message translates to:
-  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.'**
+  /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.'**
   String get settingHintBankMatchWindowDays;
 
   /// #2578 BI settings

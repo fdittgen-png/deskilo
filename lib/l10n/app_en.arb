@@ -1765,6 +1765,23 @@
   "@appointmentDay": {
     "description": "#3637 the day picked"
   },
+  "appointmentForClientAction": "Book for a client",
+  "@appointmentForClientAction": {
+    "description": "#4356 my day: book an appointment for a client"
+  },
+  "appointmentForClientBooked": "The appointment of {name} is booked.",
+  "@appointmentForClientBooked": {
+    "description": "#4356 an appointment booked for a client",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentForClientNoServices": "There is no service you can book for a client.",
+  "@appointmentForClientNoServices": {
+    "description": "#4356 no service the caller may book for a client"
+  },
   "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
   "@appointmentHeldForDeposit": {
     "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
@@ -3537,9 +3554,21 @@
       }
     }
   },
+  "bankBillBasisIban": "suggested: the supplier's IBAN",
+  "@bankBillBasisIban": {
+    "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
+  },
+  "bankBillBasisName": "suggested: the supplier's name",
+  "@bankBillBasisName": {
+    "description": "#5136 4a Why a bill is suggested: the line names the supplier."
+  },
   "bankChooseMovement": "Choose a movement of money in on the left: its open invoices are listed here.",
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
+  },
+  "bankChooseOtherEnd": "Not an invoice: other choices",
+  "@bankChooseOtherEnd": {
+    "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
   },
   "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
   "@bankConfirmReferences": {
@@ -3796,6 +3825,15 @@
       }
     }
   },
+  "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
+  "@bankLineCustomerPayment": {
+    "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineDuplicate": "Duplicate",
   "@bankLineDuplicate": {
     "description": "#2380 Movement status: a duplicate, settles nothing."
@@ -3849,6 +3887,18 @@
   "@bankLineOpen": {
     "description": "#2380 Movement status: money in to match."
   },
+  "bankLinePayout": "{provider} payout {reference} arrived",
+  "@bankLinePayout": {
+    "description": "#5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "bankLinePending": "{number}: awaiting approval",
   "@bankLinePending": {
     "description": "#2380 Movement status: its match awaits the validators.",
@@ -3870,6 +3920,15 @@
   "@bankLineReview": {
     "description": "#2380 Movement status: it resembles a movement of another statement."
   },
+  "bankLineSetAside": "Set aside: {kind}",
+  "@bankLineSetAside": {
+    "description": "#5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineSuggested": "Suggested: {number} ({why})",
   "@bankLineSuggested": {
     "description": "#2380 Movement: the suggested invoice and why.",
@@ -3881,6 +3940,14 @@
         "type": "String"
       }
     }
+  },
+  "bankMatchAsPayment": "No invoice yet: a customer's payment",
+  "@bankMatchAsPayment": {
+    "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
+  },
+  "bankMatchAsPayout": "A provider's payout arrived",
+  "@bankMatchAsPayout": {
+    "description": "#5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout."
   },
   "bankMatchConfirm": "Confirm",
   "@bankMatchConfirm": {
@@ -3911,9 +3978,38 @@
   "@bankNoticeMap": {
     "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
   },
+  "bankOutBillDue": "due {day}",
+  "@bankOutBillDue": {
+    "description": "#5136 4a Money-out dialog: a bill's due day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillLeft": "{what} · {amount} left",
+  "@bankOutBillLeft": {
+    "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillsHeading": "Open bills it pays",
+  "@bankOutBillsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the open bills it may pay."
+  },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."
+  },
+  "bankOutPaymentsHeading": "Payments reported as made",
+  "@bankOutPaymentsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
   },
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
@@ -3946,6 +4042,55 @@
   "bankPageStatements": "Imported statements",
   "@bankPageStatements": {
     "description": "#5136 Bank statements page: heading of the list of the statements imported so far."
+  },
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "@bankPayerBody": {
+    "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
+  },
+  "bankPayerConfirm": "Record the payment",
+  "@bankPayerConfirm": {
+    "description": "#5136 4a Dialog button: record the payment."
+  },
+  "bankPayerRequired": "Choose the customer.",
+  "@bankPayerRequired": {
+    "description": "#5136 4a Dialog error: no customer chosen."
+  },
+  "bankPayerTitle": "Whose payment is it?",
+  "@bankPayerTitle": {
+    "description": "#5136 4a Dialog title: whose payment the money in is."
+  },
+  "bankPayoutBody": "The movement is marked as the arrival of this payout. The payments it carries are settled by the provider's report, which also records the payout in the books: nothing is recorded here.",
+  "@bankPayoutBody": {
+    "description": "#5136 4b Dialog text: what marking a payout arrived does and does not do."
+  },
+  "bankPayoutConfirm": "Mark it arrived",
+  "@bankPayoutConfirm": {
+    "description": "#5136 4b Dialog button: mark the chosen payout arrived by this movement."
+  },
+  "bankPayoutLine": "{reference} · expected {day}",
+  "@bankPayoutLine": {
+    "description": "#5136 4b Dialog row: a payout's own id and the day the provider said it arrives.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPayoutSuggested": "suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}",
+  "@bankPayoutSuggested": {
+    "description": "#5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPayoutTitle": "Which payout arrived?",
+  "@bankPayoutTitle": {
+    "description": "#5136 4b Dialog title: which payment provider's payout this money in is."
   },
   "bankPreviewAccount": "Bank account",
   "@bankPreviewAccount": {
@@ -4147,6 +4292,30 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} from {name} waits in Invoices, To do. Assign it there, match it to an invoice here, or take it back if it is not this customer's money.",
+  "@bankRecordedBody": {
+    "description": "#5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bankRecordedMatch": "Match to an invoice",
+  "@bankRecordedMatch": {
+    "description": "#5136 4a Dialog button: match the payment to an invoice here."
+  },
+  "bankRecordedOpenInvoices": "Open Invoices",
+  "@bankRecordedOpenInvoices": {
+    "description": "#5136 4a Dialog button: open Invoices, where the payment is assigned."
+  },
+  "bankRecordedTakeBack": "Take back",
+  "@bankRecordedTakeBack": {
+    "description": "#5136 4a Dialog button: take the payment back from the movement."
+  },
   "bankRefusedAtLine": "{reason} (line {line})",
   "@bankRefusedAtLine": {
     "description": "#2380 Refusal: the reason and the line it was found at. The number is not a count: it is a line number. [not a count: line]",
@@ -4209,6 +4378,18 @@
       }
     }
   },
+  "bankReopenBody": "The movement is open again and waits to be mapped. What it was stays on record with your reason.",
+  "@bankReopenBody": {
+    "description": "#5136 4b Dialog text: what reopening a movement does."
+  },
+  "bankReopenConfirm": "Reopen",
+  "@bankReopenConfirm": {
+    "description": "#5136 4b Dialog button: reopen the movement."
+  },
+  "bankReopenTitle": "Reopen this movement?",
+  "@bankReopenTitle": {
+    "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
   "bankReviewBody": "Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.",
   "@bankReviewBody": {
     "description": "#2380 Review dialog: why the movement waits."
@@ -4224,6 +4405,50 @@
   "bankReviewTitle": "Imported already?",
   "@bankReviewTitle": {
     "description": "#2380 Review dialog title."
+  },
+  "bankSetAsideAction": "Set aside",
+  "@bankSetAsideAction": {
+    "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
+  },
+  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "@bankSetAsideBody": {
+    "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
+  },
+  "bankSetAsideKindBankFee": "Bank fee",
+  "@bankSetAsideKindBankFee": {
+    "description": "#5136 4b Kind of a movement set aside: a fee the bank charged."
+  },
+  "bankSetAsideKindLabel": "What it is",
+  "@bankSetAsideKindLabel": {
+    "description": "#5136 4b Dialog field label: the kind of the movement set aside."
+  },
+  "bankSetAsideKindOther": "Other",
+  "@bankSetAsideKindOther": {
+    "description": "#5136 4b Kind of a movement set aside: anything else; a note says what."
+  },
+  "bankSetAsideKindOwnTransfer": "Transfer between own accounts",
+  "@bankSetAsideKindOwnTransfer": {
+    "description": "#5136 4b Kind of a movement set aside: money moved between two accounts of the business."
+  },
+  "bankSetAsideKindPrivate": "Private",
+  "@bankSetAsideKindPrivate": {
+    "description": "#5136 4b Kind of a movement set aside: a private movement of the owner, not the business's."
+  },
+  "bankSetAsideKindTax": "Tax",
+  "@bankSetAsideKindTax": {
+    "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideNoteLabel": "Note",
+  "@bankSetAsideNoteLabel": {
+    "description": "#5136 4b Dialog field label: a note on the movement set aside."
+  },
+  "bankSetAsideNoteRequired": "Say what this movement is.",
+  "@bankSetAsideNoteRequired": {
+    "description": "#5136 4b Dialog error: a movement set aside as Other needs a note."
+  },
+  "bankSetAsideTitle": "Set this movement aside?",
+  "@bankSetAsideTitle": {
+    "description": "#5136 4b Dialog title: set a bank movement aside."
   },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
@@ -4272,6 +4497,14 @@
   "@bankStatementsTitle": {
     "description": "#2380 Money: the bank statements button and sheet title."
   },
+  "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
+  "@bankTakeBackBody": {
+    "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
+  },
+  "bankTakeBackTitle": "Take back this payment?",
+  "@bankTakeBackTitle": {
+    "description": "#5136 4a Undo dialog title: take back a customer's payment."
+  },
   "bankUnattachedAssign": "Add to an account",
   "@bankUnattachedAssign": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
@@ -4314,6 +4547,10 @@
   "bankUndoReasonRequired": "Say why the reconciliation is undone.",
   "@bankUndoReasonRequired": {
     "description": "#2380 Undo dialog: the error when no reason is given."
+  },
+  "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
+  "@bankUndoReverseBill": {
+    "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
@@ -22578,6 +22815,14 @@
   "@financesDeclareFailed": {
     "description": "#3556 The declaration of the selected invoices could not be recorded"
   },
+  "financesDeclarePaidOn": "Day of the transfer",
+  "@financesDeclarePaidOn": {
+    "description": "Me, declaring invoices paid: the field for the day the transfer was made"
+  },
+  "financesDeclarePaidOnFuture": "A transfer cannot be made on a day still to come.",
+  "@financesDeclarePaidOnFuture": {
+    "description": "Me, declaring invoices paid: refusal of a day still to come"
+  },
   "financesDeclareSend": "Record as paid",
   "@financesDeclareSend": {
     "description": "#3556 Confirmation: records the declaration(s)"
@@ -22902,6 +23147,15 @@
   "financesPeriodAll": "All periods",
   "@financesPeriodAll": {
     "description": "#2557 C4 Me › Finances: the period filter, every year."
+  },
+  "financesReferenceToQuote": "Reference to quote: {reference}",
+  "@financesReferenceToQuote": {
+    "description": "Me, My finances: on an invoice still to pay, the reference the person quotes with a bank transfer; the reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "financesRemindedTimes": "Reminded ×{count}",
   "@financesRemindedTimes": {
@@ -28943,6 +29197,10 @@
   "invoicePdfPage": "Page",
   "@invoicePdfPage": {
     "description": "PDF footer page label"
+  },
+  "invoicePdfPaymentReference": "Payment reference",
+  "@invoicePdfPaymentReference": {
+    "description": "Label before the invoice's own payment reference in the bank block of the printed invoice"
   },
   "invoicePdfPayments": "Payments",
   "@invoicePdfPayments": {
@@ -38997,6 +39255,10 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.",
+  "@numberSequenceNoReference": {
+    "description": "Numbering screen, invoice series: the number previewed leaves no room for a payment reference (at most 21 letters and digits)"
+  },
   "numberSequencePrefix": "Prefix",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -40950,6 +41212,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsBookOwnAppointments": "Book an appointment for a client with oneself as the practitioner, and find one's clients by name. No balance and no client record is shown.",
+  "@permAllowsBookOwnAppointments": {
+    "description": "#4356 the roles page: what booking for one's clients allows"
+  },
   "permAllowsCheckInSessions": "Check a person in to a session and mark who did not come, until the attendance closes.",
   "@permAllowsCheckInSessions": {
     "description": "#3635 the roles page: what checking people in allows"
@@ -41137,6 +41403,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permBookOwnAppointments": "Book appointments for my clients",
+  "@permBookOwnAppointments": {
+    "description": "#4356 the roles page: the right to book appointments for one's clients"
   },
   "permCheckInSessions": "Check people in to classes",
   "@permCheckInSessions": {
@@ -47276,6 +47546,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "A new client needs a name.",
+  "@refusalSessionClientName": {
+    "description": "#3635 #4356 refusal: a new client without a name"
+  },
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
@@ -47353,6 +47627,10 @@
   "refusalSessionOfferExpired": "The place held for you has gone to the next person.",
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionOwnOnly": "You can book only your own appointments.",
+  "@refusalSessionOwnOnly": {
+    "description": "#4356 refusal: only one's own appointments"
   },
   "refusalSessionPractitionerService": "This practitioner does not give this service.",
   "@refusalSessionPractitionerService": {
@@ -48774,6 +49052,10 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "The invoice's own payment reference, fixed when it was issued",
+  "@reportFieldMeaningInvoiceReference": {
+    "description": "#966 report guide: meaning of invoice_reference"
+  },
   "reportFieldMeaningIssued": "The issue date",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -48806,7 +49088,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "The reference to quote when paying",
+  "reportFieldMeaningPaymentReference": "The workspace's reference hint, the same on every invoice",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -51920,6 +52202,52 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Change",
+  "@sessionClientChange": {
+    "description": "#3635 #4356 the client picker: choose another client"
+  },
+  "sessionClientChosen": "Client: {name}",
+  "@sessionClientChosen": {
+    "description": "#3635 #4356 the client picker: the client chosen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionClientLastWithMe": "Last with you: {date}",
+  "@sessionClientLastWithMe": {
+    "description": "#4356 the client picker: when the caller last had this client",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionClientNameNeeded": "Choose a client, or enter a new client's name.",
+  "@sessionClientNameNeeded": {
+    "description": "#3635 #4356 the client picker: no client chosen and no new name"
+  },
+  "sessionClientNew": "New client",
+  "@sessionClientNew": {
+    "description": "#3635 #4356 the client picker: add a new client with a name only"
+  },
+  "sessionClientNewNote": "A new client is kept with a name only: no sign-in, no subscription, no membership.",
+  "@sessionClientNewNote": {
+    "description": "#3635 #4356 the client picker: what a new client is"
+  },
+  "sessionClientNone": "No client of this name.",
+  "@sessionClientNone": {
+    "description": "#3635 #4356 the client picker: no client found"
+  },
+  "sessionClientSearch": "Client's name",
+  "@sessionClientSearch": {
+    "description": "#3635 #4356 the client picker: the search field"
+  },
+  "sessionClientSearchHint": "Type at least two letters.",
+  "@sessionClientSearchHint": {
+    "description": "#3635 #4356 the client picker: helper under the search field"
+  },
   "sessionEngagementAdd": "Add an engagement",
   "@sessionEngagementAdd": {
     "description": "#4352 practitioner engagements: the button that adds an engagement"
@@ -53293,6 +53621,23 @@
       }
     }
   },
+  "sessionWalkInAction": "Add a walk-in",
+  "@sessionWalkInAction": {
+    "description": "#3635 the roster: add someone who walks in"
+  },
+  "sessionWalkInDone": "{name} is added and checked in.",
+  "@sessionWalkInDone": {
+    "description": "#3635 the roster: a walk-in added and checked in",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionWalkInSubmit": "Add and check in",
+  "@sessionWalkInSubmit": {
+    "description": "#3635 the walk-in sheet: book and check in"
+  },
   "settingChoiceCounterCommissioningModeEnforce": "Enforce",
   "@settingChoiceCounterCommissioningModeEnforce": {
     "description": "#4932 till commissioning"
@@ -53475,7 +53820,7 @@
   "@settingHintBankImportMaxLines": {
     "description": "#2380 Settings hint: the most movements per import."
   },
-  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.",
+  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider's payout is suggested when its expected day is as many days from the payment. A person always confirms.",
   "@settingHintBankMatchWindowDays": {
     "description": "#2380 Settings hint: the window of a suggestion by amount."
   },

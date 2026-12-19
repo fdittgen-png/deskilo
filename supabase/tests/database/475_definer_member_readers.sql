@@ -26,6 +26,10 @@ insert into listed (sig, reason) values
    'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),
   ('class_reserve_v1(uuid,uuid,uuid)',
    'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
+  ('appointment_book_for_client_v1(uuid,uuid,uuid,uuid,timestamp with time zone,uuid,jsonb)',
+   'books one appointment for an active person of the business, or for a new client it makes with a name only, under bookOwnAppointments (own practitioner) or the booking rights; answers the client''s name only (#4356)'),
+  ('session_walk_in_v1(uuid,uuid,uuid,uuid,jsonb)',
+   'books and checks in one active person of the business, or a new client it makes with a name only, under checkInSessions; answers the person''s name only (#3635)'),
   ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
    'a cashier of the business (counter_actor) names an active approver of the same business holding approveCounterDiscounts; the approver''s memberships elsewhere are joined only to count their wrong PINs for the lockout'),
   ('my_finance_overview_v2()',
@@ -34,6 +38,8 @@ insert into listed (sig, reason) values
    'the caller''s own financial subjects only: their member rows and the subjects of their live billing grants (my_finance_subjects)'),
   ('billing_customers_v1(uuid)',
    'the business''s billing customers, read under manageBillingCustomers or a finance right (billing_customers_readable): a customer-only subject is its purpose'),
+  ('take_bank_line_payment_v1(uuid,uuid,uuid)',
+   'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
   ('workspace_readiness(uuid)',
    'counts under the configuration right; no row, no name'),
   ('save_purchase_draft_v1(uuid,uuid,integer,jsonb)',
@@ -247,7 +253,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 73, 'the list holds 73 reasoned exceptions');
+select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
 
 select * from finish();
 rollback;

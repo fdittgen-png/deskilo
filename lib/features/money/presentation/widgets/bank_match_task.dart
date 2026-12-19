@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -16,12 +17,18 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../bank_labels.dart';
 
+/// #5136 -- what money in becomes when it settles no invoice: a customer's
+/// payment with no invoice yet (L3), a provider's payout arrived (L6), or set
+/// aside (L8).
+enum BankOtherEnd { payment, payout, setAside }
+
 /// The invoice chosen for a movement, how an overpayment resolves, and
-/// the note a difference needs.
+/// the note a difference needs; or #5136 [other], with no invoice.
 typedef BankMatchChoice = ({
-  OpenInvoice invoice,
+  OpenInvoice? invoice,
   MatchResolution overResolution,
   String note,
+  BankOtherEnd? other,
 });
 
 /// Asks which invoice [line] settles, as a task (a sheet on a phone, a side panel at the desk): [suggestions] first,
@@ -32,10 +39,17 @@ Future<BankMatchChoice?> showBankMatchTask(
   required List<BankMatchSuggestion> suggestions,
   required List<OpenInvoice> others,
   String? proposed,
+  bool offerPayment = false,
 }) => showTask<BankMatchChoice>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _BankMatchTask(line: line, suggestions: suggestions, others: others, proposed: proposed),
+  builder: (_) => _BankMatchTask(
+    line: line,
+    suggestions: suggestions,
+    others: others,
+    proposed: proposed,
+    offerPayment: offerPayment,
+  ),
 );
 
 class _BankMatchTask extends StatefulWidget {
@@ -44,7 +58,12 @@ class _BankMatchTask extends StatefulWidget {
     required this.suggestions,
     required this.others,
     this.proposed,
+    this.offerPayment = false,
   });
+
+  /// #5136 -- the movement is open: it may be taken as a customer's payment
+  /// instead, set aside, or (with a payout to offer) a payout's arrival.
+  final bool offerPayment;
 
   final StoredBankLine line;
   final List<BankMatchSuggestion> suggestions;
@@ -99,8 +118,13 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
       invoice: invoice,
       overResolution: _over,
       note: _note.text.trim(),
+      other: null,
     ));
   }
+
+  /// #5136 -- no invoice: [end] instead.
+  void _other(BankOtherEnd end) =>
+      Navigator.of(context).pop<BankMatchChoice>((invoice: null, overResolution: _over, note: '', other: end));
 
   @override
   Widget build(BuildContext context) {
@@ -180,9 +204,35 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
               error: _error,
               maxLines: 2,
             ),
+            // #5136 L6, L8 -- the other ends of money in that settles no invoice.
+            if (widget.offerPayment) ...[
+              const FormGap.small(),
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  if (widget.line.payoutCandidates.isNotEmpty)
+                    OutlinedButton(
+                      key: const ValueKey('bank-match-as-payout'),
+                      onPressed: () => _other(BankOtherEnd.payout),
+                      child: Text(l10n.bankMatchAsPayout),
+                    ),
+                  OutlinedButton(
+                    key: const ValueKey('bank-match-set-aside'),
+                    onPressed: () => _other(BankOtherEnd.setAside),
+                    child: Text(l10n.bankSetAsideAction),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       actions: [
+        if (widget.offerPayment)
+          TextButton(
+            key: const ValueKey('bank-match-as-payment'),
+            onPressed: () => _other(BankOtherEnd.payment),
+            child: Text(l10n.bankMatchAsPayment),
+          ),
         TextButton(
           key: const ValueKey('bank-match-cancel'),
           onPressed: () => Navigator.of(context).maybePop(),

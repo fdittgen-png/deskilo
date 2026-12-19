@@ -641,6 +641,9 @@
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
+  "appointmentForClientAction": "Réserver pour un client",
+  "appointmentForClientBooked": "Le rendez-vous de {name} est réservé.",
+  "appointmentForClientNoServices": "Aucune prestation ne peut être réservée par vous pour un client.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",
   "appointmentMoveTitle": "Déplacer un rendez-vous",
@@ -1156,7 +1159,10 @@
   "bankBatchSettles": "Règle {invoice} de {member}",
   "bankBatchTitle": "Confirmer ces rapprochements ?",
   "bankBatchTotal": "Total en {currency} : {amount}",
+  "bankBillBasisIban": "suggérée : IBAN du fournisseur",
+  "bankBillBasisName": "suggérée : nom du fournisseur",
   "bankChooseMovement": "Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.",
+  "bankChooseOtherEnd": "Pas une facture : autres choix",
   "bankConfirmReferences": "{count, plural, one{Confirmer {count} rapprochement par référence} other{Confirmer {count} rapprochements par référence}}",
   "bankConfirmedReferences": "{count, plural, one{{count} paiement rapproché.} other{{count} paiements rapprochés.}}",
   "bankCsvAccount": "Compte (IBAN)",
@@ -1207,6 +1213,7 @@
   "bankImportRepeated": "Ce fichier a déjà été importé. Rien n'a été ajouté.",
   "bankImported": "Importé : {created, plural, one{{created} nouvelle écriture} other{{created} nouvelles écritures}}, {known, plural, one{{known} déjà connue} other{{known} déjà connues}}, {review} à vérifier.",
   "bankImportedOriginalLost": "{imported} Le fichier lui-même n'a pas pu être conservé. Importez à nouveau le même fichier pour le conserver.",
+  "bankLineCustomerPayment": "Paiement de {name}, à affecter dans Factures",
   "bankLineDuplicate": "Doublon",
   "bankLineKindCard": "Paiement par carte",
   "bankLineKindCashWithdrawal": "Retrait d'espèces",
@@ -1219,18 +1226,26 @@
   "bankLineMatched": "Règle {number}",
   "bankLineMoneyOut": "Sortie, à rapprocher",
   "bankLineOpen": "À rapprocher",
+  "bankLinePayout": "Versement {provider} {reference} arrivé",
   "bankLinePending": "{number} : en attente de validation",
   "bankLineReconciled": "Rapproché d'un paiement enregistré",
   "bankLineRecorded": "Paiement enregistré, sans facture",
   "bankLineReview": "Peut-être déjà importé : à vérifier",
+  "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
+  "bankMatchAsPayment": "Pas encore de facture : paiement d'un client",
+  "bankMatchAsPayout": "Un versement d'un prestataire est arrivé",
   "bankMatchConfirm": "Confirmer",
   "bankMatchFailed": "Le mouvement n'a pas pu être rapproché. Rien n'a changé.",
   "bankMatchNoInvoice": "Aucune facture ouverte dans cette devise.",
   "bankMatchPick": "La facture que règle ce paiement",
   "bankMatchTitle": "Rapprocher {amount}",
   "bankNoticeMap": "Affecter ses mouvements",
+  "bankOutBillDue": "échéance {day}",
+  "bankOutBillLeft": "{what} · reste {amount}",
+  "bankOutBillsHeading": "Factures ouvertes qu'il règle",
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
+  "bankOutPaymentsHeading": "Paiements déclarés effectués",
   "bankOutTitle": "Le paiement enregistré comme effectué",
   "bankPageBack": "Retour aux relevés",
   "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",
@@ -1239,6 +1254,15 @@
   "bankPageMapHint": "Une entrée d'argent règle une facture. Une sortie est rapprochée d'un paiement enregistré comme effectué. Rien n'est écrit avant votre confirmation.",
   "bankPageMapTitle": "2 · Affecter les mouvements",
   "bankPageStatements": "Relevés importés",
+  "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.",
+  "bankPayerConfirm": "Enregistrer le paiement",
+  "bankPayerRequired": "Choisissez le client.",
+  "bankPayerTitle": "À qui est ce paiement ?",
+  "bankPayoutBody": "Le mouvement est marqué comme l'arrivée de ce versement. Les paiements qu'il porte sont réglés par le relevé du prestataire, qui inscrit aussi le versement dans les livres : rien n'est enregistré ici.",
+  "bankPayoutConfirm": "Le marquer arrivé",
+  "bankPayoutLine": "{reference} · attendu le {day}",
+  "bankPayoutSuggested": "suggéré : même montant, attendu à {days, plural, one{{days} jour} other{{days} jours}} près",
+  "bankPayoutTitle": "Quel versement est arrivé ?",
   "bankPreviewAccount": "Compte bancaire",
   "bankPreviewAccountAddNew": "Ajouter {account} comme nouveau compte",
   "bankPreviewAccountFailed": "Le compte bancaire n'a pas pu être enregistré. Rien n'a été importé.",
@@ -1352,6 +1376,10 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} de {name} attend dans Factures, À faire. Affectez-le là-bas, rapprochez-le ici d'une facture, ou reprenez-le si ce n'est pas l'argent de ce client.",
+  "bankRecordedMatch": "Rapprocher d'une facture",
+  "bankRecordedOpenInvoices": "Ouvrir Factures",
+  "bankRecordedTakeBack": "Reprendre",
   "bankRefusedAtLine": "{reason} (ligne {line})",
   "bankRefusedBadAmount": "Un montant du fichier n'est pas un montant valable. Rien n'a été importé.",
   "bankRefusedBadCurrency": "Le fichier contient une devise inconnue, ou plusieurs devises sur un même compte. Rien n'a été importé.",
@@ -1363,10 +1391,24 @@
   "bankRefusedTooLarge": "Le fichier dépasse la taille que ce serveur importe. Rien n'a été importé.",
   "bankRefusedTooLong": "Un compte ou un identifiant bancaire du fichier est plus long que ce qu'un relevé conserve. Rien n'a été importé.",
   "bankRefusedTooManyLines": "{max, plural, one{Le fichier contient plus de {max} mouvement. Scindez-le par période à la banque. Rien n'a été importé.} other{Le fichier contient plus de {max} mouvements. Scindez-le par période à la banque. Rien n'a été importé.}}",
+  "bankReopenBody": "Le mouvement est de nouveau ouvert et attend d'être rapproché. Ce qu'il était reste consigné avec votre raison.",
+  "bankReopenConfirm": "Rouvrir",
+  "bankReopenTitle": "Rouvrir ce mouvement ?",
   "bankReviewBody": "Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n'a donné d'identifiant à aucun des deux. Conservez-le s'il s'agit d'un second paiement.",
   "bankReviewDuplicate": "C'est un doublon",
   "bankReviewKeep": "Le conserver",
   "bankReviewTitle": "Déjà importé ?",
+  "bankSetAsideAction": "Mettre de côté",
+  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
+  "bankSetAsideKindBankFee": "Frais bancaires",
+  "bankSetAsideKindLabel": "Ce que c'est",
+  "bankSetAsideKindOther": "Autre",
+  "bankSetAsideKindOwnTransfer": "Virement entre comptes propres",
+  "bankSetAsideKindPrivate": "Privé",
+  "bankSetAsideKindTax": "Impôt ou taxe",
+  "bankSetAsideNoteLabel": "Remarque",
+  "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",
+  "bankSetAsideTitle": "Mettre ce mouvement de côté ?",
   "bankStatementCounts": "{count, plural, one{{count} mouvement} other{{count} mouvements}}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
   "bankStatementOriginal": "Télécharger le fichier d'origine",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -1374,6 +1416,8 @@
   "bankStatementsIntro": "Importez les fichiers que produit votre banque. Chaque mouvement est lu une seule fois ; les paiements sont rapprochés de leurs factures quand vous confirmez.",
   "bankStatementsLoadFailed": "Les relevés bancaires n'ont pas pu être chargés.",
   "bankStatementsTitle": "Relevés bancaires",
+  "bankTakeBackBody": "Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.",
+  "bankTakeBackTitle": "Reprendre ce paiement ?",
   "bankUnattachedAssign": "Ajouter à un compte",
   "bankUnattachedHint": "Ces noms n'appartiennent encore à aucun compte : ajoutez chacun aux noms de son compte.",
   "bankUnattachedRow": "{name} ({currency}) : {count, plural, one{{count} relevé} other{{count} relevés}}",
@@ -1382,6 +1426,7 @@
   "bankUndoConfirm": "Annuler le rapprochement",
   "bankUndoReasonLabel": "Pourquoi il est annulé",
   "bankUndoReasonRequired": "Indiquez pourquoi le rapprochement est annulé.",
+  "bankUndoReverseBill": "Annuler aussi le paiement de la facture : la facture est de nouveau ouverte",
   "bankUndoTitle": "Annuler ce rapprochement ?",
   "bankUnmatchBody": "La facture redevient ouverte. Le paiement reste enregistré, et ce mouvement peut de nouveau lui être rapproché. Le rapprochement et la raison de son annulation restent conservés. Le paiement reste chez ce membre : il peut de nouveau être rapproché d'une de ses factures, pas de celle d'un autre membre.",
   "@bankUnmatchBody": {
@@ -9964,6 +10009,8 @@
   "financesCoverageWorkspace": "{workspace} : {count, plural, one{{count} document} other{{count} documents}}",
   "financesDeclareEachMonth": "Une déclaration par mois est enregistrée ; chacune attend l’accord de l’entreprise.",
   "financesDeclareFailed": "La déclaration n’a pas pu être enregistrée. Réessayez.",
+  "financesDeclarePaidOn": "Jour du virement",
+  "financesDeclarePaidOnFuture": "Un virement ne peut pas avoir été fait un jour à venir.",
   "financesDeclareSend": "Enregistrer comme payé",
   "financesDeclareTitle": "Payé à {business}",
   "financesDeclaredPart": "Enregistré : {recorded}. Non enregistré : {rest}. {reason}",
@@ -10127,6 +10174,7 @@
     }
   },
   "financesPeriodAll": "Toutes les périodes",
+  "financesReferenceToQuote": "Référence à indiquer : {reference}",
   "financesRemindedTimes": "Relancée ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
@@ -12513,6 +12561,7 @@
   "invoicePdfIssuedOn": "Émise le",
   "invoicePdfIssuedOnDate": "Émise le {date}",
   "invoicePdfPage": "Page",
+  "invoicePdfPaymentReference": "Référence de paiement",
   "invoicePdfPayments": "Paiements",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
@@ -16611,6 +16660,7 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numérotées ainsi, les factures ne portent aucune référence de paiement : une référence compte au plus 21 lettres et chiffres. Raccourcissez le préfixe ou le suffixe.",
   "numberSequencePrefix": "Préfixe",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -17371,6 +17421,7 @@
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
+  "permAllowsBookOwnAppointments": "Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n'est affiché.",
   "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
   "permAllowsCountStock": "Compter les lignes d’une tâche d’inventaire tournant sans voir ce que le registre contient : les tâches et le comptage de chaque ligne, rien d’autre.",
@@ -17421,6 +17472,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approuver les ajustements de stock",
+  "permBookOwnAppointments": "Réserver des rendez-vous pour mes clients",
   "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
   "permCountStock": "Compter le stock, à l’aveugle",
@@ -19935,6 +19987,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
@@ -19956,6 +20009,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Vous ne pouvez réserver que vos propres rendez-vous.",
   "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
   "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
@@ -20809,6 +20863,7 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
   "reportFieldMeaningIssued": "La date d'émission",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -20841,7 +20896,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "La référence à indiquer au paiement",
+  "reportFieldMeaningPaymentReference": "L'indication de référence de l'espace, la même sur chaque facture",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -22841,6 +22896,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Changer",
+  "sessionClientChosen": "Client : {name}",
+  "sessionClientLastWithMe": "Dernière séance avec vous : {date}",
+  "sessionClientNameNeeded": "Choisissez un client ou saisissez le nom d'un nouveau client.",
+  "sessionClientNew": "Nouveau client",
+  "sessionClientNewNote": "Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.",
+  "sessionClientNone": "Aucun client de ce nom.",
+  "sessionClientSearch": "Nom du client",
+  "sessionClientSearchHint": "Saisissez au moins deux lettres.",
   "sessionEngagementAdd": "Ajouter un engagement",
   "sessionEngagementAlsoEmployee": "Aussi salarié",
   "sessionEngagementAlsoSupplier": "Aussi fournisseur",
@@ -23243,6 +23307,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Les séances sont créées {weeks} semaine à l'avance} other{Les séances sont créées {weeks} semaines à l'avance}}",
   "sessionTimetableWeeksLabel": "Semaines à l'avance",
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
+  "sessionWalkInAction": "Ajouter une personne sur place",
+  "sessionWalkInDone": "{name} est ajouté(e) et pointé(e).",
+  "sessionWalkInSubmit": "Ajouter et pointer",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
@@ -23357,7 +23424,7 @@
   },
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
-  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Une personne confirme toujours.",
+  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
   "settingHintBiBatchMaxRequests": "Le plus grand nombre de chiffres qu'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"

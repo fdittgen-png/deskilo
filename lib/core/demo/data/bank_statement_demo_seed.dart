@@ -10,22 +10,33 @@ import '../../../features/money/domain/bank/bank_match.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import '../../text/collation.dart';
+import 'bank_line_ends.dart';
 import 'bank_reconciliation_fixture.dart';
 import 'bank_statement_repository.dart';
 import 'demo_money.dart';
 
+// #5136 4a -- the bills a movement out pays, for the spaces that seed a statement.
+export 'bank_line_ends.dart' show DemoPurchaseBankBills;
+
 /// The demo's account at its bank (a valid Swiss IBAN of the demo).
 const _demoAccount = 'CH9300762011623852957';
 
+/// #5136 -- made-up amounts of the Demo's statement: the card provider's payout and the bank's fee.
+const _demoPayoutCents = 18640;
+const _demoBankFeeCents = 950;
+
 /// The demo space's last statement: two open invoices paid with the
 /// references printed on them (the QR reference and the RF creditor
-/// reference), one transfer whose payer gave neither, and the bank's
-/// monthly fee going out.
+/// reference), one transfer whose payer gave neither, a reimbursement and a
+/// supplier's bill going out, #5136 L6 the card provider's payout arriving,
+/// and L8 the bank's monthly fee going out, to set aside.
 FakeBankStatementRepository seedDemoBankStatements(
   DemoMoney money,
-  DateTime today,
-) {
-  final repo = FakeBankStatementRepository(money: money, today: today);
+  DateTime today, {
+  DemoBankBills? bills,
+}) {
+  // #5136 4a -- the space's own bills, which a movement out may pay.
+  final repo = FakeBankStatementRepository(money: money, today: today)..bills = bills;
   final open = openInvoices(
     money.invoices.where((i) => i.workspaceId == 'ws-1'),
     money.invoiceMatchesStore,
@@ -74,7 +85,24 @@ FakeBankStatementRepository seedDemoBankStatements(
       ),
     line(3, 4200, text: 'Thanks for the coffee corner', payer: 'Studio Lumen'),
     line(4, -1500, text: 'Reimbursement REIMB-1', payer: 'Studio Lumen'),
+    // #5136 L5 -- a transfer to a supplier for what remains of an open bill: it pays the bill from the line.
+    if (bills?.openBills(currency).firstOrNull case final b?)
+      line(5, -b.remainingCents, text: b.reference.isEmpty ? 'Transfer' : 'Invoice ${b.reference}', payer: b.supplier),
+    // #5136 L6 -- the card provider's payout of the week, which the provider reported (below).
+    line(6, _demoPayoutCents, text: 'STRIPE PAYOUT po_DEMO_1', payer: 'Stripe Payments Europe'),
+    // #5136 L8 -- the bank's monthly fee: set aside, nothing recorded.
+    line(7, -_demoBankFeeCents, text: 'Monthly account fee', payer: 'Postfinance'),
   ];
+  repo.payouts.add((
+    payout: PayoutCandidate(
+      id: 'demo-payout-1',
+      provider: 'stripe',
+      reference: 'po_DEMO_1',
+      amountCents: _demoPayoutCents,
+      arrivalDate: DateTime.utc(day.year, day.month, day.day - 1), // the provider said: the day before
+    ),
+    currency: currency,
+  ));
   // A reimbursement reported as made, which the movement out reconciles.
   repo.reportedPayments.add((
     payment: OutgoingCandidate(

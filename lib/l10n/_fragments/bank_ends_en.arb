@@ -1,0 +1,105 @@
+{
+  "@@locale": "en",
+  "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
+  "@bankLineCustomerPayment": {
+    "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bankMatchAsPayment": "No invoice yet: a customer's payment",
+  "@bankMatchAsPayment": {
+    "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
+  },
+  "bankPayerTitle": "Whose payment is it?",
+  "@bankPayerTitle": {
+    "description": "#5136 4a Dialog title: whose payment the money in is."
+  },
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "@bankPayerBody": {
+    "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
+  },
+  "bankPayerRequired": "Choose the customer.",
+  "@bankPayerRequired": {
+    "description": "#5136 4a Dialog error: no customer chosen."
+  },
+  "bankPayerConfirm": "Record the payment",
+  "@bankPayerConfirm": {
+    "description": "#5136 4a Dialog button: record the payment."
+  },
+  "bankRecordedBody": "{amount} from {name} waits in Invoices, To do. Assign it there, match it to an invoice here, or take it back if it is not this customer's money.",
+  "@bankRecordedBody": {
+    "description": "#5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bankRecordedOpenInvoices": "Open Invoices",
+  "@bankRecordedOpenInvoices": {
+    "description": "#5136 4a Dialog button: open Invoices, where the payment is assigned."
+  },
+  "bankRecordedMatch": "Match to an invoice",
+  "@bankRecordedMatch": {
+    "description": "#5136 4a Dialog button: match the payment to an invoice here."
+  },
+  "bankRecordedTakeBack": "Take back",
+  "@bankRecordedTakeBack": {
+    "description": "#5136 4a Dialog button: take the payment back from the movement."
+  },
+  "bankTakeBackTitle": "Take back this payment?",
+  "@bankTakeBackTitle": {
+    "description": "#5136 4a Undo dialog title: take back a customer's payment."
+  },
+  "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
+  "@bankTakeBackBody": {
+    "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
+  },
+  "bankOutPaymentsHeading": "Payments reported as made",
+  "@bankOutPaymentsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
+  },
+  "bankOutBillsHeading": "Open bills it pays",
+  "@bankOutBillsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the open bills it may pay."
+  },
+  "bankOutBillLeft": "{what} · {amount} left",
+  "@bankOutBillLeft": {
+    "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillDue": "due {day}",
+  "@bankOutBillDue": {
+    "description": "#5136 4a Money-out dialog: a bill's due day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillBasisIban": "suggested: the supplier's IBAN",
+  "@bankBillBasisIban": {
+    "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
+  },
+  "bankBillBasisName": "suggested: the supplier's name",
+  "@bankBillBasisName": {
+    "description": "#5136 4a Why a bill is suggested: the line names the supplier."
+  },
+  "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
+  "@bankUndoReverseBill": {
+    "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
+  }
+}

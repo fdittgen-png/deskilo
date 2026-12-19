@@ -23,17 +23,49 @@ String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
 
 /// Where [line] stands, in words; an open movement out says it is money
 /// out, an open movement in says what it is waiting for.
-String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line) =>
+String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<String, String> names = const {}}) =>
     switch (line.status) {
       BankLineStatus.open =>
         line.isMoneyIn ? l10n.bankLineOpen : l10n.bankLineMoneyOut,
       BankLineStatus.review => l10n.bankLineReview,
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
+      // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
+      BankLineStatus.recorded when line.isCustomerPayment =>
+        l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(line.invoiceNumber ?? ''),
       BankLineStatus.matched => l10n.bankLineMatched(line.invoiceNumber ?? ''),
       BankLineStatus.reconciled => l10n.bankLineReconciled,
+      // #5136 L6, L8 -- the payout it is the arrival of; the kind it was set aside as.
+      BankLineStatus.payout => l10n.bankLinePayout(
+        bankPayoutProviderLabel(line.payout?.provider ?? ''),
+        line.payout?.reference ?? '',
+      ),
+      BankLineStatus.setAside => l10n.bankLineSetAside(
+        bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
+      ),
     };
+
+/// The names the payment providers give themselves, in every language (as the event lines name them).
+const _payoutProviderNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 'PayPal'};
+
+/// #5136 L6 -- a payout's provider by its name; one this build does not know by its wire name.
+String bankPayoutProviderLabel(String wire) => _payoutProviderNames[wire] ?? wire;
+
+/// #5136 L8 -- what a movement set aside is.
+String bankSetAsideKindLabel(AppLocalizations l10n, BankSetAsideKind k) => switch (k) {
+  BankSetAsideKind.bankFee => l10n.bankSetAsideKindBankFee,
+  BankSetAsideKind.tax => l10n.bankSetAsideKindTax,
+  BankSetAsideKind.ownTransfer => l10n.bankSetAsideKindOwnTransfer,
+  BankSetAsideKind.private => l10n.bankSetAsideKindPrivate,
+  BankSetAsideKind.other => l10n.bankSetAsideKindOther,
+};
+
+/// #5136 L5 -- why a bill is suggested for a movement out.
+String bankBillBasisLabel(AppLocalizations l10n, BillMatchBasis b) => switch (b) {
+  BillMatchBasis.iban => l10n.bankBillBasisIban,
+  BillMatchBasis.name => l10n.bankBillBasisName,
+};
 
 String bankMatchBasisLabel(AppLocalizations l10n, BankMatchBasis b) =>
     switch (b) {

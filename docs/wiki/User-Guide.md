@@ -3084,6 +3084,35 @@ A bank account is one record of the business: the account its bank statements ar
 - A name, an IBAN or an identifier belongs to one account only.
 - An account no longer used is archived: its statements keep it.
 
+<!-- anchor: user.money.bank.lines -->
+### Map the bank movements
+
+**Audience:** Administrator · Owner
+
+Each movement of an imported statement waits until a person says what it is. A suggestion is only a proposal: nothing is decided until you confirm it.
+
+**Steps**
+
+1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+2. Money in: tap the movement. Pick the invoice it pays (the suggestions come first, with their reason) and tap **Confirm**. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
+4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
+5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
+6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
+7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
+8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
+
+**Good to know**
+
+- Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
+- **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
+- A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
+- The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
+- A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
+- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
+- **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
+- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue
 
@@ -4032,6 +4061,8 @@ You belong to several spaces and want all your invoices, payments and reminders 
 - **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
+- An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
+- When you choose **I have paid**, the confirmation asks the **Day of the transfer**: today, in the business's time zone, unless you change it. A day still to come is refused.
 
 **See also:** [Your invoices](#your-invoices)
 
@@ -5049,6 +5080,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
 
 **Good to know**
 
@@ -5058,6 +5090,32 @@ The people booked into a class, who came and who did not: check them in as they 
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
+- A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.book-for-client -->
+### Book for a client
+
+**Audience:** Member · Administrator · Owner
+
+A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+
+**Steps**
+
+1. Open **Roster** and tap **Book for a client** in the bar.
+2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+3. Under **What**, pick the service; under **With whom**, the practitioner.
+4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
+- With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
+- The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
+- A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
+- The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
+- A new client is kept with a name only: no sign-in, no subscription, no membership.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records

@@ -203,10 +203,107 @@ class BankImportCommands {
     required String requestId,
   }) async {
     final why = reason.trim();
-    if (line.status != BankLineStatus.matched || !line.isMoneyIn || why.isEmpty) {
+    // #5136 L3 -- a customer's payment with no invoice is taken back the same way.
+    final undoable = line.status == BankLineStatus.matched || line.isCustomerPayment;
+    if (!undoable || !line.isMoneyIn || why.isEmpty) {
       return null;
     }
     return _repository.unmatchIn(
+      line.id,
+      reason: _cut(why, BankColumnWidths.unreconcileReason),
+      requestId: requestId,
+    );
+  }
+
+  /// #5136 L3 -- [line], money in still open, becomes [memberId]'s payment
+  /// with no invoice yet; null when nothing was sent: it is not open money
+  /// in, or no member is named.
+  Future<BankLineStatus?> takeAsPayment(
+    StoredBankLine line, {
+    required String memberId,
+    required String requestId,
+  }) async {
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || memberId.isEmpty) {
+      return null;
+    }
+    return _repository.takeAsPayment(line.id, memberId: memberId, requestId: requestId);
+  }
+
+  /// #5136 L5 -- [line], money out still open, pays [bill]; null when nothing
+  /// was sent: it is not open money out, the bill is in another currency's
+  /// list, or less than the movement remains of it.
+  Future<BankLineStatus?> payBill(
+    StoredBankLine line, {
+    required BillCandidate bill,
+    required String requestId,
+  }) async {
+    if (line.isMoneyIn || line.status != BankLineStatus.open || bill.remainingCents < -line.amountCents) {
+      return null;
+    }
+    return _repository.payBill(line.id, bill: bill, requestId: requestId);
+  }
+
+  /// #5136 L5 -- undoes [line]'s payment of a bill for [reason]: the line and
+  /// the bill are open again. Null when nothing was sent: the line pays no
+  /// bill, or no reason is given.
+  Future<BankLineStatus?> reverseBillPayment(
+    StoredBankLine line, {
+    required String reason,
+    required String requestId,
+  }) async {
+    final why = reason.trim();
+    if (line.status != BankLineStatus.reconciled || !line.billPayment || why.isEmpty) return null;
+    return _repository.reverseBillPayment(
+      line.id,
+      reason: _cut(why, BankColumnWidths.unreconcileReason),
+      requestId: requestId,
+    );
+  }
+
+  /// #5136 L6 -- [line], money in still open, is the arrival of [payout]; null
+  /// when nothing was sent: it is not open money in, or the payout is not of
+  /// its amount.
+  Future<BankLineStatus?> linkPayout(
+    StoredBankLine line, {
+    required PayoutCandidate payout,
+    required String requestId,
+  }) async {
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || payout.amountCents != line.amountCents) {
+      return null;
+    }
+    return _repository.linkPayout(line.id, payoutId: payout.id, requestId: requestId);
+  }
+
+  /// #5136 L8 -- [line], still open, is set aside as [kind] with [note]; null
+  /// when nothing was sent: it is not open, or [BankSetAsideKind.other] has no
+  /// note. A note longer than its column is cut to it.
+  Future<BankLineStatus?> setAside(
+    StoredBankLine line, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  }) async {
+    final said = note.trim();
+    if (line.status != BankLineStatus.open || (kind == BankSetAsideKind.other && said.isEmpty)) return null;
+    return _repository.setAside(
+      line.id,
+      kind: kind,
+      note: _cut(said, bankSetAsideNoteWidth),
+      requestId: requestId,
+    );
+  }
+
+  /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
+  /// [reason]; null when nothing was sent: it is neither, or no reason is
+  /// given. A reason longer than its column is cut to it.
+  Future<BankLineStatus?> reopen(
+    StoredBankLine line, {
+    required String reason,
+    required String requestId,
+  }) async {
+    final why = reason.trim();
+    if (!line.status.isClosed || why.isEmpty) return null;
+    return _repository.reopen(
       line.id,
       reason: _cut(why, BankColumnWidths.unreconcileReason),
       requestId: requestId,

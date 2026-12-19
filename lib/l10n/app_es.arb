@@ -641,6 +641,9 @@
   "appointmentConfirm": "Reservar",
   "appointmentConfirmAt": "Reservar {service} el {when}",
   "appointmentDay": "Día",
+  "appointmentForClientAction": "Reservar para un cliente",
+  "appointmentForClientBooked": "La cita de {name} está reservada.",
+  "appointmentForClientNoServices": "No hay ningún servicio que pueda reservar para un cliente.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",
   "appointmentMoveTitle": "Mover una cita",
@@ -1156,7 +1159,10 @@
   "bankBatchSettles": "Liquida {invoice} de {member}",
   "bankBatchTitle": "¿Confirmar estas conciliaciones?",
   "bankBatchTotal": "Total en {currency}: {amount}",
+  "bankBillBasisIban": "sugerida: IBAN del proveedor",
+  "bankBillBasisName": "sugerida: nombre del proveedor",
   "bankChooseMovement": "Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.",
+  "bankChooseOtherEnd": "No es una factura: otras opciones",
   "bankConfirmReferences": "{count, plural, one{Confirmar 1 conciliación por referencia} other{Confirmar {count} conciliaciones por referencia}}",
   "bankConfirmedReferences": "{count, plural, one{1 pago conciliado.} other{{count} pagos conciliados.}}",
   "bankCsvAccount": "Cuenta (IBAN)",
@@ -1207,6 +1213,7 @@
   "bankImportRepeated": "Este archivo ya se había importado. No se ha añadido nada.",
   "bankImported": "Importado: {created, plural, one{1 entrada nueva} other{{created} entradas nuevas}}, {known, plural, one{1 ya conocida} other{{known} ya conocidas}}, {review} por revisar.",
   "bankImportedOriginalLost": "{imported} El archivo en sí no se ha podido conservar. Importe de nuevo el mismo archivo para conservarlo.",
+  "bankLineCustomerPayment": "Pago de {name}, por asignar en Facturas",
   "bankLineDuplicate": "Duplicado",
   "bankLineKindCard": "Pago con tarjeta",
   "bankLineKindCashWithdrawal": "Retirada de efectivo",
@@ -1219,18 +1226,26 @@
   "bankLineMatched": "Liquida {number}",
   "bankLineMoneyOut": "Salida, por conciliar",
   "bankLineOpen": "Por conciliar",
+  "bankLinePayout": "Liquidación de {provider} {reference} recibida",
   "bankLinePending": "{number}: pendiente de aprobación",
   "bankLineReconciled": "Conciliado con un pago registrado",
   "bankLineRecorded": "Pago registrado, aún sin factura",
   "bankLineReview": "Posiblemente ya importado: revíselo",
+  "bankLineSetAside": "Apartado: {kind}",
   "bankLineSuggested": "Propuesta: {number} ({why})",
+  "bankMatchAsPayment": "Aún sin factura: pago de un cliente",
+  "bankMatchAsPayout": "Ha llegado una liquidación de un proveedor",
   "bankMatchConfirm": "Confirmar",
   "bankMatchFailed": "No se ha podido conciliar el movimiento. No se ha cambiado nada.",
   "bankMatchNoInvoice": "No hay ninguna factura abierta en esta moneda.",
   "bankMatchPick": "La factura que liquida este pago",
   "bankMatchTitle": "Conciliar {amount}",
   "bankNoticeMap": "Asignar sus movimientos",
+  "bankOutBillDue": "vence el {day}",
+  "bankOutBillLeft": "{what} · quedan {amount}",
+  "bankOutBillsHeading": "Facturas abiertas que paga",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
+  "bankOutPaymentsHeading": "Pagos declarados como hechos",
   "bankOutTitle": "El pago registrado como realizado",
   "bankPageBack": "Volver a los extractos",
   "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
@@ -1239,6 +1254,15 @@
   "bankPageMapHint": "Una entrada de dinero liquida una factura. Una salida se concilia con un pago registrado como efectuado. No se escribe nada hasta que usted confirma.",
   "bankPageMapTitle": "2 · Asignar los movimientos",
   "bankPageStatements": "Extractos importados",
+  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
+  "bankPayerConfirm": "Registrar el pago",
+  "bankPayerRequired": "Elija el cliente.",
+  "bankPayerTitle": "¿De quién es este pago?",
+  "bankPayoutBody": "El movimiento se marca como la llegada de esta liquidación. Los pagos que contiene quedan saldados por el informe del proveedor, que también registra la liquidación en los libros: aquí no se registra nada.",
+  "bankPayoutConfirm": "Marcarla como recibida",
+  "bankPayoutLine": "{reference} · prevista el {day}",
+  "bankPayoutSuggested": "sugerida: mismo importe, prevista con {days, plural, one{{days} día} other{{days} días}} de margen",
+  "bankPayoutTitle": "¿Qué liquidación ha llegado?",
   "bankPreviewAccount": "Cuenta bancaria",
   "bankPreviewAccountAddNew": "Añadir {account} como cuenta nueva",
   "bankPreviewAccountFailed": "No se pudo guardar la cuenta bancaria. No se importó nada.",
@@ -1352,6 +1376,10 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} de {name} espera en Facturas, Pendiente. Asígnelo allí, concílielo aquí con una factura o retírelo si no es dinero de este cliente.",
+  "bankRecordedMatch": "Conciliar con una factura",
+  "bankRecordedOpenInvoices": "Abrir Facturas",
+  "bankRecordedTakeBack": "Retirar",
   "bankRefusedAtLine": "{reason} (línea {line})",
   "bankRefusedBadAmount": "Un importe del archivo no es válido. No se ha importado nada.",
   "bankRefusedBadCurrency": "El archivo contiene una moneda desconocida o varias monedas en una misma cuenta. No se ha importado nada.",
@@ -1363,10 +1391,24 @@
   "bankRefusedTooLarge": "El archivo supera el tamaño que importa este servidor. No se ha importado nada.",
   "bankRefusedTooLong": "Una cuenta o un identificador bancario del archivo es más largo de lo que guarda un extracto. No se ha importado nada.",
   "bankRefusedTooManyLines": "{max, plural, one{El archivo tiene más de {max} movimiento. Divídalo por periodo en el banco. No se ha importado nada.} other{El archivo tiene más de {max} movimientos. Divídalo por periodo en el banco. No se ha importado nada.}}",
+  "bankReopenBody": "El movimiento vuelve a estar abierto y espera su conciliación. Lo que era queda registrado con su motivo.",
+  "bankReopenConfirm": "Reabrir",
+  "bankReopenTitle": "¿Reabrir este movimiento?",
   "bankReviewBody": "Otro extracto contiene un movimiento con el mismo día, importe y datos, y el banco no dio identificador a ninguno de los dos. Consérvelo si se trata de un segundo pago.",
   "bankReviewDuplicate": "Es un duplicado",
   "bankReviewKeep": "Conservarlo",
   "bankReviewTitle": "¿Ya importado?",
+  "bankSetAsideAction": "Apartar",
+  "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
+  "bankSetAsideKindBankFee": "Comisión bancaria",
+  "bankSetAsideKindLabel": "Qué es",
+  "bankSetAsideKindOther": "Otro",
+  "bankSetAsideKindOwnTransfer": "Traspaso entre cuentas propias",
+  "bankSetAsideKindPrivate": "Privado",
+  "bankSetAsideKindTax": "Impuesto",
+  "bankSetAsideNoteLabel": "Nota",
+  "bankSetAsideNoteRequired": "Diga qué es este movimiento.",
+  "bankSetAsideTitle": "¿Apartar este movimiento?",
   "bankStatementCounts": "{count, plural, one{1 movimiento} other{{count} movimientos}}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
   "bankStatementOriginal": "Descargar el archivo original",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -1374,6 +1416,8 @@
   "bankStatementsIntro": "Importe los archivos que genera su banco. Cada movimiento se lee una sola vez; los pagos se concilian con sus facturas cuando usted confirma.",
   "bankStatementsLoadFailed": "No se han podido cargar los extractos bancarios.",
   "bankStatementsTitle": "Extractos bancarios",
+  "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
+  "bankTakeBackTitle": "¿Retirar este pago?",
   "bankUnattachedAssign": "Añadir a una cuenta",
   "bankUnattachedHint": "Estos nombres aún no pertenecen a ninguna cuenta: añada cada uno a los nombres de su cuenta.",
   "bankUnattachedRow": "{name} ({currency}): {count, plural, one{{count} extracto} other{{count} extractos}}",
@@ -1382,6 +1426,7 @@
   "bankUndoConfirm": "Deshacer",
   "bankUndoReasonLabel": "Por qué se deshace",
   "bankUndoReasonRequired": "Indique por qué se deshace la conciliación.",
+  "bankUndoReverseBill": "Anular también el pago de la factura: la factura vuelve a estar abierta",
   "bankUndoTitle": "¿Deshacer esta conciliación?",
   "bankUnmatchBody": "La factura vuelve a estar abierta. El pago sigue registrado y este movimiento puede conciliarse de nuevo con él. La conciliación y el motivo por el que se deshizo quedan registrados. El pago sigue con este miembro: puede conciliarse de nuevo con una de sus facturas, no con la de otro miembro.",
   "@bankUnmatchBody": {
@@ -9964,6 +10009,8 @@
   "financesCoverageWorkspace": "{workspace}: {count, plural, one{1 documento} other{{count} documentos}}",
   "financesDeclareEachMonth": "Se registra una declaración por mes; cada una espera la aprobación del negocio.",
   "financesDeclareFailed": "No se pudo registrar la declaración. Vuelva a intentarlo.",
+  "financesDeclarePaidOn": "Día de la transferencia",
+  "financesDeclarePaidOnFuture": "Una transferencia no puede haberse hecho un día que aún no ha llegado.",
   "financesDeclareSend": "Registrar como pagado",
   "financesDeclareTitle": "Pagado a {business}",
   "financesDeclaredPart": "Registrado: {recorded}. No registrado: {rest}. {reason}",
@@ -10127,6 +10174,7 @@
     }
   },
   "financesPeriodAll": "Todos los periodos",
+  "financesReferenceToQuote": "Referencia que indicar: {reference}",
   "financesRemindedTimes": "Recordada ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
@@ -12513,6 +12561,7 @@
   "invoicePdfIssuedOn": "Emitida el",
   "invoicePdfIssuedOnDate": "Emitida el {date}",
   "invoicePdfPage": "Página",
+  "invoicePdfPaymentReference": "Referencia de pago",
   "invoicePdfPayments": "Pagos",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
@@ -16611,6 +16660,7 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numeradas así, las facturas no llevan referencia de pago: una referencia admite como máximo 21 letras y cifras. Acorte el prefijo o el sufijo.",
   "numberSequencePrefix": "Prefijo",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -17371,6 +17421,7 @@
   "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
+  "permAllowsBookOwnAppointments": "Reservar una cita para un cliente con uno mismo como profesional, y encontrar a sus clientes por su nombre. No se muestra ningún saldo ni expediente del cliente.",
   "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
   "permAllowsCountStock": "Contar las líneas de una tarea de recuento cíclico sin ver lo que contiene el registro: las tareas y el recuento de cada línea, nada más.",
@@ -17421,6 +17472,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Aprobar ajustes de existencias",
+  "permBookOwnAppointments": "Reservar citas para mis clientes",
   "permCheckInSessions": "Registrar la asistencia a las clases",
   "permConfigureTill": "Organizar las cajas",
   "permCountStock": "Contar el stock a ciegas",
@@ -19935,6 +19987,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nuevo cliente necesita un nombre.",
   "refusalSessionClosedDay": "La empresa está cerrada ese día.",
   "refusalSessionConsent": "Solo el profesional puede aceptar aparecer en la página pública.",
   "refusalSessionCourseSeriesRequired": "Un curso se pone en el horario con su serie.",
@@ -19956,6 +20009,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
   "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
   "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
   "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
@@ -20809,6 +20863,7 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "La referencia de pago propia de la factura, fijada al emitirla",
   "reportFieldMeaningIssued": "La fecha de emisión",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -20841,7 +20896,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "La referencia a indicar al pagar",
+  "reportFieldMeaningPaymentReference": "La indicación de referencia del espacio, la misma en cada factura",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -22841,6 +22896,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Cambiar",
+  "sessionClientChosen": "Cliente: {name}",
+  "sessionClientLastWithMe": "Última vez con usted: {date}",
+  "sessionClientNameNeeded": "Elija un cliente o introduzca el nombre de un nuevo cliente.",
+  "sessionClientNew": "Nuevo cliente",
+  "sessionClientNewNote": "Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.",
+  "sessionClientNone": "Ningún cliente con este nombre.",
+  "sessionClientSearch": "Nombre del cliente",
+  "sessionClientSearchHint": "Escriba al menos dos letras.",
   "sessionEngagementAdd": "Añadir un vínculo",
   "sessionEngagementAlsoEmployee": "También empleado",
   "sessionEngagementAlsoSupplier": "También proveedor",
@@ -23243,6 +23307,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
+  "sessionWalkInAction": "Añadir a alguien sin reserva",
+  "sessionWalkInDone": "{name} se ha añadido y su asistencia está registrada.",
+  "sessionWalkInSubmit": "Añadir y registrar la asistencia",
   "settingChoiceCounterCommissioningModeEnforce": "Exigir",
   "settingChoiceCounterCommissioningModeWarn": "Solo avisar",
   "settingChoiceCounterFiscalObligationNone": "Ninguna obligación de caja fiscal",
@@ -23357,7 +23424,7 @@
   },
   "settingHintBankImportMaxBytes": "Un archivo mayor se rechaza entero antes de leerse.",
   "settingHintBankImportMaxLines": "Un extracto con más se rechaza entero; divídalo por periodo en el banco.",
-  "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Siempre confirma una persona.",
+  "settingHintBankMatchWindowDays": "Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.",
   "settingHintBiBatchMaxRequests": "El mayor número de cifras que una página de informe puede pedir en una sola lectura. Una página que necesita más se divide en varias lecturas; un lote mayor se rechaza entero.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
