@@ -206,6 +206,9 @@ class MoneyViewData {
   /// #2573 — the purchase documents: a member's own receipts, and the
   /// supplier bills of those who manage them.
   bool get purchasesOn => _on(WorkspaceFeature.purchases);
+
+  /// #5002 — purchase orders: their number series is listed beside the others.
+  bool get purchaseOrdersOn => _on(WorkspaceFeature.purchaseOrders);
   bool get canRentOut => permissionNames.contains('manageBilling') && features.containsAll(const [
     WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers,
   ]);

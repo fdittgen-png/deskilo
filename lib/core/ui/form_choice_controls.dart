@@ -5,7 +5,9 @@
 // drop the change unasked); these two tell the task, so a form uses them instead.
 import 'package:flutter/material.dart';
 
+import '../theme/app_spacing.dart';
 import 'adaptive/task_surface.dart';
+import 'form_kit.dart' show FormErrorsScope;
 
 /// One choice of [AppChoiceChips]: the value it stands for, its words, the key a test finds it by and whether it can be
 /// chosen now.
@@ -169,6 +171,31 @@ class AppCheckbox extends StatelessWidget {
     return Semantics(
       label: semanticLabel,
       child: Checkbox(tristate: value == null, value: value, onChanged: tick),
+    );
+  }
+}
+
+/// #4794 -- the problem of a field that is not a text field (a group of chips, a span of hours), under it as a text
+/// field's error stands under the field: in the error colour, at the size of a field's helper, and said when it
+/// appears. [text] is the problem itself; without one, the form's problem under [fieldKey] (none: nothing is drawn).
+class FieldProblem extends StatelessWidget {
+  const FieldProblem({super.key, this.text, this.fieldKey})
+    : assert(text != null || fieldKey != null, 'a problem, or the field whose problem it shows');
+
+  final String? text;
+  final String? fieldKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final problem = text ?? FormErrorsScope.maybeOf(context)?.errors[fieldKey];
+    if (problem == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Semantics(
+      liveRegion: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(top: AppSpacing.xs),
+        child: Text(problem, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
+      ),
     );
   }
 }

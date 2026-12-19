@@ -5173,6 +5173,30 @@ Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'or
 - **Mettre à jour** écrit un paquet plus récent du même terminal et garde ses réglages, son identité et ses ventes non clôturées. **Réparer** réécrit la même version et les garde aussi. Aucun des deux ne demande les réseaux.
 - **Configurer**, à côté d'un terminal qui s'est présenté, choisit son usage, son emplacement ou ce qu'il affiche, comme sur sa fiche, sans l'écrire ; puis l'application attend que le terminal affiche son nouvel usage.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Mettre à jour un terminal
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Le micrologiciel d'un terminal se met à jour par la liaison qu'il utilise. Un terminal en Wi-Fi prend lui-même un micrologiciel plus récent. Un terminal sur sa liaison USB (le CrowPanel P4) n'en cherche pas : il est mis à jour depuis l'application, par son câble. Dans les deux cas, le terminal garde ses réglages, son identité et ses ventes non réglées, et un nouveau micrologiciel qui démarre mal est annulé par le terminal lui-même.
+
+**Étapes** (un terminal sur sa liaison USB)
+
+1. Branchez le terminal sur cet appareil avec un câble USB qui transmet les données. Il apparaît sous **Terminaux sur cet appareil** dans [Appareils](https://fdittgen-png.github.io/deskilo/#/settings/devices) et indique le micrologiciel qu'il exécute.
+2. Touchez **Mettre à jour** à côté de son port.
+3. Touchez **Choisir les fichiers du paquet** et choisissez install.json et les images qu'il nomme, d'une version plus récente pour le même modèle de terminal.
+4. Touchez **Mettre à jour**. L'application montre chaque étape, comme pour une installation, et le terminal est prêt dès qu'il se signale après son redémarrage et affiche son premier écran.
+
+**Bon à savoir**
+
+- **Mettre à jour** n'écrit qu'une version plus récente que celle du terminal. Un paquet qui n'est pas plus récent, ou un terminal dont la version n'est pas encore connue, est refusé avant que rien ne soit écrit : reliez d'abord le terminal, ou installez-le.
+- **En Wi-Fi**, un terminal cherche une mise à jour une minute après son démarrage, puis toutes les six heures. Il ne prend qu'une mise à jour signée par une clé à laquelle son micrologiciel fait confiance, construite pour son propre modèle de terminal et sa puce, plus récente que la version qu'il exécute et pas inférieure à la version la plus basse autorisée. Un micrologiciel qui ne fait confiance à aucune clé ne prend jamais de mise à jour en Wi-Fi.
+- Le terminal écrit le nouveau micrologiciel à côté de celui qu'il exécute tout en continuant à vendre, et le vérifie en entier avant de l'utiliser. Un téléchargement interrompu est repris jusqu'à trois fois ; un échec ne change rien, et le terminal continue avec son micrologiciel.
+- Le terminal ne redémarre sur le nouveau micrologiciel que lorsque rien n'est en cours : aucun paiement envoyé et sans réponse, aucun paiement gardé et non réglé, aucun panier ni écran en cours d'utilisation. Jusque-là, il attend. Rien n'est supprimé pour faire place à la mise à jour.
+- **Retour en arrière.** Après le redémarrage, le nouveau micrologiciel est à l'essai. Ses enregistrements doivent s'ouvrir, et son écran ainsi que son tactile ou ses touches doivent fonctionner tout de suite ; le serveur doit répondre en six essais, à 30 secondes d'intervalle. Jusque-là, aucun paiement n'est pris et aucun enregistrement ne change. Si une vérification échoue, ou si le terminal redémarre avant que le micrologiciel soit accepté, le terminal revient de lui-même au micrologiciel d'où il venait. Une mise à jour en Wi-Fi n'apporte jamais une version plus ancienne.
+- **Réparer** réécrit, par son câble, la version que le terminal exécute, après qu'il n'a pas pu démarrer ou réussir ses vérifications : le chemin de retour pour un terminal qui ne démarre plus. Un terminal dont la version n'est pas connue peut aussi être réparé. Un paquet d'une autre version est refusé.
+- **Mettre à jour** et **Réparer** gardent les réglages, l'identité et les ventes non réglées du terminal, et ne demandent pas les réseaux Wi-Fi. Un paquet qui les écraserait est refusé avant que rien ne soit écrit. Avant d'écrire, l'application garde une sauvegarde de la mémoire du terminal sur cet appareil, comme pour une installation, et une mise à jour interrompue propose **Reprendre** ou **Recommencer** sur le même port.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 

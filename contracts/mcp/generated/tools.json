@@ -4540,9 +4540,10 @@
               "member",
               "payment",
               "quote",
-              "order"
+              "order",
+              "purchase_order"
             ],
-            "description": "The series to change. quote (quotations) and order (sales orders) are there while the business makes those documents.",
+            "description": "The series to change. quote (quotations), order (sales orders) and purchase_order (purchase orders, numbered when sent) are there while the business makes those documents.",
             "examples": [
               "invoice"
             ]

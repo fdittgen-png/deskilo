@@ -46744,6 +46744,12 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// #5002 Number series: the series purchase orders are numbered by, when sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders'**
+  String get numberSequenceJournalPurchaseOrder;
+
   /// #4996 number sequences: the series of quotations
   ///
   /// In en, this message translates to:
