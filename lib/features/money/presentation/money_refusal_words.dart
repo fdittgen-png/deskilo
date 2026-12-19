@@ -62,6 +62,8 @@ String? _purchaseControlWords(AppLocalizations l10n, String code, String? detail
     PayableReleaseProblem.other => l10n.refusalPayableRelease,
   },
   DkCode.dkx12 => _receiptLineWords(l10n, purchaseRefusalDetailFromJson(details)),
+  // #5203 (1216): a contract the business pays itself, a value of it refused (the detail names the field).
+  DkCode.dkx13 => l10n.refusalBusinessContract,
   _ => null,
 };
 

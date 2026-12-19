@@ -4153,6 +4153,7 @@
       }
     }
   },
+  "businessContractCommitmentsIntro": "Ciò che il contratto attende a ogni scadenza e le fatture del fornitore abbinate. Una fattura abbinata sostituisce la sua attesa: non aggiunge mai un secondo costo.",
   "businessEntriesTitle": "La sua attività",
   "@businessEntriesTitle": {
     "description": "#4168 title of the card of direct entries on the overview of a business without places"
@@ -20053,6 +20054,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessContract": "Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.",
   "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
   "refusalChangedMeanwhile": "Nel frattempo è cambiato. Lo riapra per vedere a che punto è.",
   "refusalChoiceInUse": "Una scelta già fatta non può essere rimossa né rinominata: ritiratela, e resterà sulle risposte che la contengono.",
@@ -22568,6 +22570,10 @@
   },
   "scanJoinNotAnInvite": "Questo QR non è un invito DesKilo — scansioni quello del messaggio d’invito.",
   "scanJoinTitle": "Scansiona il QR dello spazio",
+  "scheduleBusinessHint": "Un contratto dell'azienda: ogni fattura del suo fornitore è abbinata alla sua scadenza in Scadenze. Nessuno viene rimborsato.",
+  "scheduleBusinessPays": "Pagato dall'azienda",
+  "scheduleBusinessSaved": "Il contratto è salvato. Le fatture del suo fornitore vi sono abbinate in Scadenze.",
+  "scheduleBusinessSupplierMissing": "Un contratto pagato dall'azienda ha bisogno del suo fornitore.",
   "scheduleCancel": "Termina questa programmazione",
   "scheduleDaily": "giornaliera",
   "scheduleEndsOn": "Fino al (facoltativo)",
@@ -22599,6 +22605,9 @@
   "scheduleNextDue": "prossima: {date}",
   "scheduleNoEnd": "Nessuna data di fine",
   "scheduleNoSupplier": "Nessun fornitore",
+  "schedulePayerBusiness": "L'azienda paga il fornitore",
+  "schedulePayerLabel": "Chi paga",
+  "schedulePayerPerson": "Lo anticipo e mi viene rimborsato",
   "schedulePaysSupplier": "paga {supplier}",
   "schedulePending": "Programmato — in attesa della conferma dei validatori.",
   "scheduleRunsUntilEnded": "Si ripete finché non viene terminata",

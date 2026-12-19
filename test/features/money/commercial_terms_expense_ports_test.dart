@@ -5,6 +5,7 @@
 // alone, and the composed repository hands every call to the port it was
 // given.
 import 'package:deskilo/features/money/application/submit_expense.dart';
+import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_repository.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -61,6 +62,13 @@ class _Expenses implements ExpenseRepository {
     int? repeatCount,
     DateTime? endsOn,
     String description = '',
+  }) => throw UnimplementedError();
+
+  @override
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
   }) => throw UnimplementedError();
 
   @override

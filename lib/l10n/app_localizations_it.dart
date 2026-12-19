@@ -7801,6 +7801,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get businessContractCommitmentsIntro =>
+      'Ciò che il contratto attende a ogni scadenza e le fatture del fornitore abbinate. Una fattura abbinata sostituisce la sua attesa: non aggiunge mai un secondo costo.';
+
+  @override
   String get businessEntriesTitle => 'La sua attività';
 
   @override
@@ -36442,6 +36446,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa data è compresa in un periodo contabile chiuso: nulla è stato registrato. È possibile una data del periodo aperto; solo il proprietario può riaprire il periodo.';
 
   @override
+  String get refusalBusinessContract =>
+      'Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.';
+
+  @override
   String get refusalCalendarRange =>
       'Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.';
 
@@ -39630,6 +39638,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scanJoinTitle => 'Scansiona il QR dello spazio';
 
   @override
+  String get scheduleBusinessHint =>
+      'Un contratto dell\'azienda: ogni fattura del suo fornitore è abbinata alla sua scadenza in Scadenze. Nessuno viene rimborsato.';
+
+  @override
+  String get scheduleBusinessPays => 'Pagato dall\'azienda';
+
+  @override
+  String get scheduleBusinessSaved =>
+      'Il contratto è salvato. Le fatture del suo fornitore vi sono abbinate in Scadenze.';
+
+  @override
+  String get scheduleBusinessSupplierMissing =>
+      'Un contratto pagato dall\'azienda ha bisogno del suo fornitore.';
+
+  @override
   String get scheduleCancel => 'Termina questa programmazione';
 
   @override
@@ -39703,6 +39726,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scheduleNoSupplier => 'Nessun fornitore';
+
+  @override
+  String get schedulePayerBusiness => 'L\'azienda paga il fornitore';
+
+  @override
+  String get schedulePayerLabel => 'Chi paga';
+
+  @override
+  String get schedulePayerPerson => 'Lo anticipo e mi viene rimborsato';
 
   @override
   String schedulePaysSupplier(Object supplier) {

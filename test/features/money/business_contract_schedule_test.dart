@@ -1,0 +1,287 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #5203 PR 2 -- the form of a recurring expense asks who pays. "The business pays the supplier" needs a supplier,
+// asks no VAT (it is on the supplier's bills) and saves a contract of the space through its command; the list says
+// the business pays it and opens its commitments, where the existing match dialog matches the supplier's bills.
+// Without purchases the form asks nothing new. The command sends nothing without a supplier and reads the server's
+// refusal (DKX13) as refused.
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
+import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/features/money/application/schedule_expense.dart';
+import 'package:deskilo/features/money/domain/business_contract.dart';
+import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/lease_commitment.dart';
+import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/demo_money.dart';
+import '../../helpers/mock_providers.dart';
+
+const _phone = Supplier(id: 'sup-phone', number: '3', name: 'Opale Telecom');
+
+/// What the sweep makes of the first contract the Demo saves: its January.
+final _commitments = FakeLeaseCommitmentRepository({
+  'contract-1': [
+    CommitmentOccurrence(
+      id: 'occ-jan',
+      dueOn: DateTime(2026),
+      expectedCents: 3500,
+      matchedCents: 0,
+    ),
+  ],
+});
+
+Future<void> _pump(
+  WidgetTester tester,
+  DemoMoney money, {
+  bool purchases = true,
+}) async {
+  tester.view.physicalSize = const Size(800, 1600);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final workspace = FakeWorkspaceRepository.withWorkspace();
+  final ws = workspace.workspaces.first;
+  workspace.workspaces[0] = ws.copyWith(
+    featureFlags: {
+      ...ws.featureFlags,
+      'financeFaces': false,
+      'services': true,
+      'supplyExpenses': true,
+      'purchases': purchases,
+    },
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(money: money, workspace: workspace),
+        supplierRepositoryProvider.overrideWithValue(
+          FakeSupplierRepository()..suppliers.add(_phone),
+        ),
+        leaseCommitmentRepositoryProvider.overrideWithValue(_commitments),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('My finances'));
+  await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    find.byKey(const ValueKey('scheduled-expenses-button')),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.tap(find.byKey(const ValueKey('scheduled-expenses-button')));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.byKey(const ValueKey('schedule-new')));
+  await tester.pump();
+  await tester.tap(find.byKey(const ValueKey('schedule-new')));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _choose(WidgetTester tester, String key, String text) async {
+  final field = find.byKey(ValueKey(key));
+  await tester.ensureVisible(field);
+  await tester.tap(field);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(text).last);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _fillAndSubmit(WidgetTester tester) async {
+  await tester.enterText(
+    find.byKey(const ValueKey('schedule-title')),
+    'Telephone and internet',
+  );
+  await tester.enterText(find.byKey(const ValueKey('schedule-amount')), '35');
+  await tester.ensureVisible(find.byKey(const ValueKey('schedule-submit')));
+  await tester.tap(find.byKey(const ValueKey('schedule-submit')));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(
+    'the business pays the supplier: a contract of the space, listed with its commitments',
+    (tester) async {
+      final money = DemoMoney();
+      await _pump(tester, money);
+      await _choose(tester, 'schedule-payer', 'The business pays the supplier');
+      expect(
+        find.byKey(const ValueKey('schedule-business-hint')),
+        findsOneWidget,
+      );
+      await _choose(tester, 'schedule-supplier', '3 · Opale Telecom');
+      await _fillAndSubmit(tester);
+
+      final saved = money.expenseSchedules.single;
+      expect(saved.isBusinessContract, isTrue);
+      expect(saved.supplierId, 'sup-phone');
+      expect(saved.amountCents, 3500);
+      expect(saved.status, ScheduleStatus.active);
+      expect(
+        money.createdSchedules,
+        isEmpty,
+        reason: 'no member outlay was scheduled',
+      );
+      expect(money.expenseScheduleVat, isEmpty);
+      expect(find.textContaining('Paid by the business'), findsOneWidget);
+
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
+          .clearSnackBars();
+      await tester.pumpAndSettle();
+      final commitments = find.byKey(
+        ValueKey('schedule-commitments-${saved.id}'),
+      );
+      await tester.ensureVisible(commitments);
+      await tester.tap(commitments);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('What the contract expects at each due date'),
+        findsOneWidget,
+      );
+      // its occurrence, and the existing match dialog's door
+      expect(find.byKey(const ValueKey('commitment-occ-jan')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('commitment-match-add-occ-jan')),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('the business pays but no supplier is chosen: nothing is saved', (
+    tester,
+  ) async {
+    final money = DemoMoney();
+    await _pump(tester, money);
+    await _choose(tester, 'schedule-payer', 'The business pays the supplier');
+    await _fillAndSubmit(tester);
+    expect(money.expenseSchedules, isEmpty);
+    expect(
+      find.text('A contract the business pays needs its supplier.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('without purchases the form does not ask who pays', (
+    tester,
+  ) async {
+    final money = DemoMoney();
+    await _pump(tester, money, purchases: false);
+    expect(find.byKey(const ValueKey('schedule-payer')), findsNothing);
+    await _fillAndSubmit(tester);
+    expect(money.expenseSchedules.single.isBusinessContract, isFalse);
+  });
+
+  group('the command', () {
+    BusinessContractDraft draft({
+      String? supplier = 'sup-phone',
+      int? cents = 3500,
+    }) => BusinessContractDraft(
+      supplierId: supplier,
+      title: 'Telephone',
+      amountCents: cents,
+      startsOn: DateTime.utc(2026),
+      unit: ScheduleUnit.month,
+    );
+
+    test('sends nothing without a supplier or an amount, and saves once per request', () async {
+      final money = DemoMoney();
+      final command = ExpenseSchedules(money.expenses);
+      expect(
+        await command.contract(
+          workspaceId: 'ws-1',
+          draft: draft(supplier: null),
+          requestId: 'r1',
+        ),
+        BusinessContractOutcome.supplierMissing,
+      );
+      expect(
+        await command.contract(
+          workspaceId: 'ws-1',
+          draft: draft(cents: 0),
+          requestId: 'r1',
+        ),
+        BusinessContractOutcome.incomplete,
+      );
+      expect(money.expenseSchedules, isEmpty);
+      expect(
+        await command.contract(
+          workspaceId: 'ws-1',
+          draft: draft(),
+          requestId: 'r2',
+        ),
+        BusinessContractOutcome.saved,
+      );
+      expect(
+        await command.contract(
+          workspaceId: 'ws-1',
+          draft: draft(),
+          requestId: 'r2',
+        ),
+        BusinessContractOutcome.saved,
+      );
+      expect(money.expenseSchedules, hasLength(1));
+    });
+
+    test('reads the server refusal DKX13 as refused', () async {
+      final command = ExpenseSchedules(_Refusing());
+      expect(
+        await command.contract(
+          workspaceId: 'ws-1',
+          draft: draft(),
+          requestId: 'r3',
+        ),
+        BusinessContractOutcome.refused,
+      );
+    });
+
+    test('a schedule row reads a contract of the business', () {
+      final row = {
+        'id': 's1',
+        'workspace_id': 'w',
+        'member_id': 'm',
+        'title': 'Telephone',
+        'amount_cents': 3500,
+        'starts_on': '2026-01-01',
+        'unit': 'month',
+        'origin': 'workspace_contract',
+      };
+      expect(
+        ExpenseSchedule.fromDb({...row, 'contract_id': 's1'})
+            .isBusinessContract,
+        isTrue,
+      );
+      expect(
+        ExpenseSchedule.fromDb({...row, 'contract_id': 'lease-1'})
+            .isBusinessContract,
+        isFalse,
+      );
+      expect(
+        ExpenseSchedule.fromDb({...row, 'origin': 'member_outlay'})
+            .isBusinessContract,
+        isFalse,
+      );
+    });
+  });
+}
+
+/// The server refusing every value of a contract.
+class _Refusing extends DemoExpenses {
+  _Refusing() : super(DemoMoney());
+
+  @override
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
+  }) => throw const PostgrestException(
+    message: 'the amount is refused',
+    code: DkCode.dkx13,
+  );
+}

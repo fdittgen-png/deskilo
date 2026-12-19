@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/retry.dart';
+import '../domain/business_contract.dart';
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
 
@@ -94,6 +95,23 @@ class SupabaseExpenseRepository implements ExpenseRepository {
       },
     );
     return id as String;
+  }
+
+  @override
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
+  }) async {
+    final answer = await _client.rpc<dynamic>(
+      'save_business_contract_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_contract': draft.toJson(),
+        'p_request_id': requestId,
+      },
+    );
+    return (answer as Map)['id'] as String;
   }
 
   @override

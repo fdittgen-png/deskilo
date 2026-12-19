@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_repository.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 
@@ -13,6 +16,9 @@ class DemoExpenses implements ExpenseRepository {
   DemoExpenses(this._m);
 
   final DemoMoney _m;
+
+  /// #5203 -- the contracts of the business saved, by the request that saved each.
+  final _contractRequests = <String, String>{};
 
   @override
   Future<String> distributeExpense({
@@ -110,6 +116,44 @@ class DemoExpenses implements ExpenseRepository {
     );
     _m.expenseSchedules.add(schedule);
     return schedule.id;
+  }
+
+  /// #5203 -- a contract the business pays itself: the space's schedule, active from its start, its own contract.
+  /// The same request saves it once.
+  @override
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
+  }) async {
+    final known = _contractRequests[requestId];
+    if (known != null) return known;
+    if (businessContractProblem(draft) != null) {
+      throw const PostgrestException(message: 'the contract is refused', code: DkCode.dkx13);
+    }
+    final id = 'contract-${_m.expenseSchedules.length + 1}';
+    _m.expenseSchedules.add(
+      ExpenseSchedule(
+        id: id,
+        workspaceId: workspaceId,
+        memberId: _m.eventRepository?.respondingMemberId ?? 'member-1',
+        title: draft.title.trim(),
+        description: draft.description.trim(),
+        amountCents: draft.amountCents!,
+        startsOn: draft.startsOn,
+        endsOn: draft.endsOn,
+        unit: draft.unit,
+        every: draft.every,
+        repeatCount: draft.repeatCount,
+        status: ScheduleStatus.active,
+        nextDue: draft.startsOn,
+        supplierId: draft.supplierId,
+        contractOfTheSpace: true,
+        contractId: id,
+      ),
+    );
+    _contractRequests[requestId] = id;
+    return id;
   }
 
   @override

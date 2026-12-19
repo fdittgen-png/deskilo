@@ -4153,6 +4153,7 @@
       }
     }
   },
+  "businessContractCommitmentsIntro": "Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.",
   "businessEntriesTitle": "Su negocio",
   "@businessEntriesTitle": {
     "description": "#4168 title of the card of direct entries on the overview of a business without places"
@@ -20053,6 +20054,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessContract": "Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas.",
   "refusalCalendarRange": "El calendario muestra un periodo más corto a la vez. Elija menos días.",
   "refusalChangedMeanwhile": "Esto ha cambiado mientras tanto. Vuelva a abrirlo para ver cómo está.",
   "refusalChoiceInUse": "Una opción ya elegida no se puede eliminar ni renombrar: retírela, y seguirá en las respuestas que la contienen.",
@@ -22568,6 +22570,10 @@
   },
   "scanJoinNotAnInvite": "Ese QR no es una invitación de DesKilo: escanee el del mensaje de invitación.",
   "scanJoinTitle": "Escanear QR del espacio",
+  "scheduleBusinessHint": "Un contrato de la empresa: cada factura de su proveedor se concilia con su vencimiento en Vencimientos. Nadie recibe un reembolso.",
+  "scheduleBusinessPays": "Pagado por la empresa",
+  "scheduleBusinessSaved": "El contrato está guardado. Las facturas de su proveedor se concilian con él en Vencimientos.",
+  "scheduleBusinessSupplierMissing": "Un contrato que paga la empresa necesita su proveedor.",
   "scheduleCancel": "Terminar esta programación",
   "scheduleDaily": "diaria",
   "scheduleEndsOn": "Hasta (opcional)",
@@ -22599,6 +22605,9 @@
   "scheduleNextDue": "próxima: {date}",
   "scheduleNoEnd": "Sin fecha de fin",
   "scheduleNoSupplier": "Ningún proveedor",
+  "schedulePayerBusiness": "La empresa paga al proveedor",
+  "schedulePayerLabel": "Quién paga",
+  "schedulePayerPerson": "Lo adelanto y me lo reembolsan",
   "schedulePaysSupplier": "paga a {supplier}",
   "schedulePending": "Programado — a la espera de la confirmación de los validadores.",
   "scheduleRunsUntilEnded": "Se repite hasta que se finalice",

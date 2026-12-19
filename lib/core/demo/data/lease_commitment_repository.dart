@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/money/domain/lease_commitment.dart';
 
 /// #2575 — the lease's expected obligations in memory, with the server's
@@ -20,6 +21,10 @@ class FakeLeaseCommitmentRepository implements LeaseCommitmentRepository {
   /// #3785 — the occurrences a person rejected (`status = 'rejected'`): the
   /// page still lists them, nothing expects them any more.
   final Set<String> rejected;
+
+  /// #5203 -- the contracts the business pays itself (the telephone), each its own contract: their occurrences are
+  /// listed under their own id like a lease's, and the cost figures project them like a lease's terms.
+  final List<ExpenseSchedule> businessContracts = [];
 
   /// #3785 — every lease's occurrences as they stand, for the space's cost
   /// figures.

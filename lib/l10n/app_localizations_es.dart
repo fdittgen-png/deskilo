@@ -7796,6 +7796,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get businessContractCommitmentsIntro =>
+      'Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.';
+
+  @override
   String get businessEntriesTitle => 'Su negocio';
 
   @override
@@ -36389,6 +36393,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta fecha está dentro de un periodo contable cerrado: no se registró nada. Es posible una fecha del periodo abierto; solo el propietario puede reabrir el periodo.';
 
   @override
+  String get refusalBusinessContract =>
+      'Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas.';
+
+  @override
   String get refusalCalendarRange =>
       'El calendario muestra un periodo más corto a la vez. Elija menos días.';
 
@@ -39570,6 +39578,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scanJoinTitle => 'Escanear QR del espacio';
 
   @override
+  String get scheduleBusinessHint =>
+      'Un contrato de la empresa: cada factura de su proveedor se concilia con su vencimiento en Vencimientos. Nadie recibe un reembolso.';
+
+  @override
+  String get scheduleBusinessPays => 'Pagado por la empresa';
+
+  @override
+  String get scheduleBusinessSaved =>
+      'El contrato está guardado. Las facturas de su proveedor se concilian con él en Vencimientos.';
+
+  @override
+  String get scheduleBusinessSupplierMissing =>
+      'Un contrato que paga la empresa necesita su proveedor.';
+
+  @override
   String get scheduleCancel => 'Terminar esta programación';
 
   @override
@@ -39643,6 +39666,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleNoSupplier => 'Ningún proveedor';
+
+  @override
+  String get schedulePayerBusiness => 'La empresa paga al proveedor';
+
+  @override
+  String get schedulePayerLabel => 'Quién paga';
+
+  @override
+  String get schedulePayerPerson => 'Lo adelanto y me lo reembolsan';
 
   @override
   String schedulePaysSupplier(Object supplier) {

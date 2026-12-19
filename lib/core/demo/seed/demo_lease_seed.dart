@@ -5,6 +5,7 @@
 // charge advance. The rent matches the scheduled expense of the demo year.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../features/money/domain/expense_schedule.dart';
 import '../../../features/money/domain/lease_commitment.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../data/lease_commitment_repository.dart';
@@ -107,14 +108,41 @@ FakeLeaseCommitmentRepository seedDemoCommitments(DateTime now) {
       );
   }
   final studio = _studioOccurrences(now);
+  final phone = _occurrence('demo-occ-phone', DateTime(now.year, now.month), demoPhoneContractCents, null, []);
   return FakeLeaseCommitmentRepository(
-    {'demo-lease-premises': lease, demoStudioRentalId: studio},
+    {'demo-lease-premises': lease, demoStudioRentalId: studio, demoPhoneContractId: [phone]},
     {
       for (final o in lease) o.id: o.termId!,
       for (final o in studio) o.id: demoStudioRentalId,
+      phone.id: demoPhoneContractId,
     },
-  );
+  )..businessContracts.add(demoPhoneContract(now));
 }
+
+/// #5203 -- the telephone and internet the business pays Opale Télécom itself, 47.90 a month from this month: a
+/// contract of the space, its own contract. This month's occurrence is expected; the approved bill of the same
+/// supplier (demo_purchase_bills_seed.dart) is matched to it from its commitments.
+const demoPhoneContractId = 'demo-contract-phone';
+
+/// The telephone contract's amount, a month.
+const demoPhoneContractCents = 4790;
+
+/// The telephone contract's schedule, as `save_business_contract_v1` saves it and the sweep leaves it this month.
+ExpenseSchedule demoPhoneContract(DateTime now) => ExpenseSchedule(
+  id: demoPhoneContractId,
+  workspaceId: 'ws-1',
+  memberId: 'member-1',
+  title: 'Telephone and internet',
+  amountCents: demoPhoneContractCents,
+  startsOn: DateTime(now.year, now.month),
+  unit: ScheduleUnit.month,
+  status: ScheduleStatus.active,
+  occurrencesDone: 1,
+  nextDue: DateTime(now.year, now.month + 1),
+  supplierId: 'demo-supplier-telecom',
+  contractOfTheSpace: true,
+  contractId: demoPhoneContractId,
+);
 
 /// The service charge advance of the demo lease, a month.
 const demoServiceChargeCents = 15000;

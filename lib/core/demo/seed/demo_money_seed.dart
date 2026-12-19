@@ -15,6 +15,7 @@ import '../../../features/reservations/domain/reservation.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_history_seed.dart';
+import 'demo_lease_seed.dart' show demoPhoneContract;
 import 'demo_people_seed.dart';
 
 String _period(DateTime d) => yearMonth(d.year, d.month);
@@ -257,6 +258,8 @@ void seedDemoMoneyStory(
       scheduledAmountCents: 12000,
     ),
   );
+  // #5203 -- the telephone the business pays itself: a contract, listed with its commitments.
+  money.expenseSchedules.add(demoPhoneContract(now));
 
   // What the bookings counted: every completed booking is a usage line.
   for (final r in bookings) {
