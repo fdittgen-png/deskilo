@@ -56,7 +56,7 @@
 
       "lib/features/money/presentation/screens/number_sequences_screen.dart": 7,
 
-      "lib/features/money/presentation/screens/repartition_wizard_screen.dart": 12,
+      "lib/features/money/presentation/screens/repartition_wizard_screen.dart": 9,
 
       "lib/features/money/presentation/screens/vat_screen.dart": 7,
 
@@ -460,8 +460,6 @@
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
-
-      "lib/features/events/presentation/screens/events_screen.dart": 1,
 
       "lib/features/me/presentation/kit/me_tokens.dart": 3,
 
