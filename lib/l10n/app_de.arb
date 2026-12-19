@@ -15903,6 +15903,8 @@
       }
     }
   },
+  "memberPartyCompany": "Unternehmen",
+  "memberPartyDevice": "Gerät",
   "memberPause": "Mitgliedschaft pausieren",
   "memberPlanEstCredits": "Bestätigte Gutschriften",
   "memberPlanEstOverage": "Zusätzliche Halbtage",
@@ -16026,6 +16028,10 @@
   "membersOutcomeScheduled": "Wirksam am {date}",
   "membersOutcomeUnchanged": "Bereits so: nichts zu ändern",
   "membersOutcomeWrongStatus": "Nicht pausiert: nicht reaktiviert",
+  "membersPartyAll": "Alle",
+  "membersPartyCompanies": "Unternehmen",
+  "membersPartyDevices": "Geräte",
+  "membersPartyPeople": "Personen",
   "membersPauseFrom": "Pausiert ab",
   "membersPauseUntil": "Wieder aktiv am",
   "membersPauseUntilHelper": "Leer lassen: bis zur Wiederaufnahme",

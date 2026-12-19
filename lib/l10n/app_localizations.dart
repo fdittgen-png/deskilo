@@ -44122,6 +44122,18 @@ abstract class AppLocalizations {
   /// **'{name} (you)'**
   String memberPageYou(String name);
 
+  /// Members page: the word beside an entry that is a company, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get memberPartyCompany;
+
+  /// Members page: the word beside an entry that is a device, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get memberPartyDevice;
+
   /// Member sheet action: pause an active membership (formerly a hidden long-press)
   ///
   /// In en, this message translates to:
@@ -44703,6 +44715,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not paused: not resumed'**
   String get membersOutcomeWrongStatus;
+
+  /// Members page: party filter that shows every member
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get membersPartyAll;
+
+  /// Members page: party filter and table chip: companies run as a managed profile
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get membersPartyCompanies;
+
+  /// Members page: party filter and table chip: devices signed in as a kiosk
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get membersPartyDevices;
+
+  /// Members page: party filter and table chip: the people
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get membersPartyPeople;
 
   /// #3858 the members' change task: the date it takes effect
   ///

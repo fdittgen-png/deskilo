@@ -28177,6 +28177,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Entreprise';
+
+  @override
+  String get memberPartyDevice => 'Appareil';
+
+  @override
   String get memberPause => 'Mettre l\'adhésion en pause';
 
   @override
@@ -28582,6 +28588,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Pas suspendu : non réactivé';
+
+  @override
+  String get membersPartyAll => 'Tous';
+
+  @override
+  String get membersPartyCompanies => 'Entreprises';
+
+  @override
+  String get membersPartyDevices => 'Appareils';
+
+  @override
+  String get membersPartyPeople => 'Personnes';
 
   @override
   String get membersPauseFrom => 'Suspendu à partir du';
