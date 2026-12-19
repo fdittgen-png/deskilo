@@ -93,6 +93,7 @@ class FinanceInvoice {
     this.payable = false,
     this.financialSubjectId,
     this.billingOnly = false,
+    this.paymentReference,
   });
 
   final String id, workspaceId, workspaceName, number, currency;
@@ -132,6 +133,7 @@ class FinanceInvoice {
     payable: payable,
     financialSubjectId: financialSubjectId,
     billingOnly: billingOnly,
+    paymentReference: paymentReference,
   );
 
   /// #4164 B2 (0911) — the financial subject this invoice is owed by: the
@@ -143,6 +145,17 @@ class FinanceInvoice {
   /// billing_grant`), not as the account's own membership. These documents
   /// are shown apart and never counted with what I owe as a member.
   final bool billingOnly;
+
+  /// #5212 (#5209) — the reference to quote with a transfer, frozen when the
+  /// invoice was issued; the server answers it only while something is to
+  /// pay. Null from a host that does not answer it, and for an older invoice.
+  final String? paymentReference;
+
+  /// [paymentReference] as it is copied: no spaces, nothing when absent.
+  String? get referenceToQuote => switch (paymentReference?.replaceAll(' ', '')) {
+    final r? when r.isNotEmpty && toPay && !isCreditNote => r,
+    _ => null,
+  };
 
   /// #3659 — the issuing business's IANA zone (0736); null when unnamed.
   final String? timezone;
@@ -261,6 +274,7 @@ class FinanceInvoice {
       payable: r.boolOr('payable', fallback: false),
       financialSubjectId: r.stringOrNull('financial_subject_id'),
       billingOnly: r.stringOrNull('access') == 'billing_grant',
+      paymentReference: r.stringOrNull('payment_reference'),
     );
   }
 }

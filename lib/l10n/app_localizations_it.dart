@@ -2755,8 +2755,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankBillBasisIban => 'suggerita: IBAN del fornitore';
+
+  @override
+  String get bankBillBasisName => 'suggerita: nome del fornitore';
+
+  @override
   String get bankChooseMovement =>
       'Scelga a sinistra un movimento in entrata: qui sono elencate le sue fatture aperte.';
+
+  @override
+  String get bankChooseOtherEnd => 'Non è una fattura: altre scelte';
 
   @override
   String bankConfirmReferences(int count) {
@@ -2873,6 +2882,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankCsvValueDate => 'Colonna della data valuta';
 
   @override
+  String get bankDetachBody =>
+      'Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com\'è e conserva le fatture che ha saldato. Il motivo resta registrato.';
+
+  @override
+  String get bankDetachConfirm => 'Stacca';
+
+  @override
+  String get bankDetachTitle => 'Staccare dal pagamento dichiarato?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2965,6 +2984,23 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankLineCustomerPayment(String name) {
+    return 'Pagamento di $name, da assegnare in Fatture';
+  }
+
+  @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '$count fattura',
+      zero: 'nessuna fattura',
+    );
+    return 'Pagamento dichiarato da $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicato';
 
   @override
@@ -3003,6 +3039,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineOpen => 'Da abbinare';
 
   @override
+  String bankLinePayout(String provider, String reference) {
+    return 'Versamento $provider $reference arrivato';
+  }
+
+  @override
   String bankLinePending(String number) {
     return '$number: in attesa di approvazione';
   }
@@ -3014,7 +3055,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineRecorded => 'Pagamento registrato, ancora senza fattura';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Rimborso della nota di credito $number';
+  }
+
+  @override
   String get bankLineReview => 'Forse già importato: da verificare';
+
+  @override
+  String bankLineSetAside(String kind) {
+    return 'Messo da parte: $kind';
+  }
 
   @override
   String bankLineSuggested(String number, String why) {
@@ -3022,7 +3073,30 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankMatchAsPayment =>
+      'Ancora nessuna fattura: pagamento di un cliente';
+
+  @override
+  String get bankMatchAsPayout =>
+      'È arrivato un versamento di un fornitore di pagamenti';
+
+  @override
   String get bankMatchConfirm => 'Confermi';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Pagamenti dichiarati dal cliente';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '$count fattura',
+      zero: 'nessuna fattura',
+    );
+    return 'Pagato il $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3043,8 +3117,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankNoticeMap => 'Assegnare i suoi movimenti';
 
   @override
+  String bankOutBillDue(String day) {
+    return 'scade il $day';
+  }
+
+  @override
+  String bankOutBillLeft(String what, String amount) {
+    return '$what · restano $amount';
+  }
+
+  @override
+  String get bankOutBillsHeading => 'Fatture aperte che paga';
+
+  @override
   String get bankOutNone =>
       'Nessun pagamento di questo importo risulta registrato come effettuato.';
+
+  @override
+  String get bankOutPaymentsHeading => 'Pagamenti dichiarati come eseguiti';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Nota di credito $number · rimborsata il $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Rimborsi su note di credito';
 
   @override
   String get bankOutTitle => 'Il pagamento registrato come effettuato';
@@ -3072,6 +3170,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Estratti importati';
+
+  @override
+  String get bankPayerBody =>
+      'Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Attende poi in Fatture, Da fare, dove viene assegnato a una o più fatture.';
+
+  @override
+  String get bankPayerConfirm => 'Registra il pagamento';
+
+  @override
+  String get bankPayerRequired => 'Scegli il cliente.';
+
+  @override
+  String get bankPayerTitle => 'Di chi è questo pagamento?';
+
+  @override
+  String get bankPayoutBody =>
+      'Il movimento è segnato come l\'arrivo di questo versamento. I pagamenti che contiene sono saldati dal resoconto del fornitore, che registra anche il versamento nei libri: qui non si registra nulla.';
+
+  @override
+  String get bankPayoutConfirm => 'Segnalo come arrivato';
+
+  @override
+  String bankPayoutLine(String reference, String day) {
+    return '$reference · previsto il $day';
+  }
+
+  @override
+  String bankPayoutSuggested(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '$days giorno',
+    );
+    return 'suggerito: stesso importo, previsto entro $_temp0';
+  }
+
+  @override
+  String get bankPayoutTitle => 'Quale versamento è arrivato?';
 
   @override
   String get bankPreviewAccount => 'Conto bancario';
@@ -3236,6 +3373,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Data valuta registrata (può usare la data contabile)';
 
   @override
+  String bankRecordedBody(String amount, String name) {
+    return '$amount di $name attende in Fatture, Da fare. Assegnalo lì, abbinalo qui a una fattura, oppure ritiralo se non è denaro di questo cliente.';
+  }
+
+  @override
+  String get bankRecordedMatch => 'Abbina a una fattura';
+
+  @override
+  String get bankRecordedOpenInvoices => 'Apri Fatture';
+
+  @override
+  String get bankRecordedTakeBack => 'Ritira';
+
+  @override
   String bankRefusedAtLine(String reason, int line) {
     return '$reason (riga $line)';
   }
@@ -3291,6 +3442,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankReopenBody =>
+      'Il movimento è di nuovo aperto e attende l\'abbinamento. Ciò che era resta registrato con il suo motivo.';
+
+  @override
+  String get bankReopenConfirm => 'Riapri';
+
+  @override
+  String get bankReopenTitle => 'Riaprire questo movimento?';
+
+  @override
   String get bankReviewBody =>
       'Un altro estratto contiene un movimento con lo stesso giorno, importo e dati, e la banca non ha dato un identificativo a nessuno dei due. Lo conservi se si tratta di un secondo pagamento.';
 
@@ -3302,6 +3463,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReviewTitle => 'Già importato?';
+
+  @override
+  String get bankSetAsideAction => 'Metti da parte';
+
+  @override
+  String get bankSetAsideBody =>
+      'Un movimento messo da parte non va abbinato. Non si registra nulla: né spesa, né giroconto, niente nei libri.';
+
+  @override
+  String get bankSetAsideKindBankFee => 'Commissione bancaria';
+
+  @override
+  String get bankSetAsideKindLabel => 'Che cos\'è';
+
+  @override
+  String get bankSetAsideKindOther => 'Altro';
+
+  @override
+  String get bankSetAsideKindOwnTransfer => 'Giroconto tra conti propri';
+
+  @override
+  String get bankSetAsideKindPrivate => 'Privato';
+
+  @override
+  String get bankSetAsideKindTax => 'Imposta';
+
+  @override
+  String get bankSetAsideNoteLabel => 'Nota';
+
+  @override
+  String get bankSetAsideNoteRequired => 'Dica che cos\'è questo movimento.';
+
+  @override
+  String get bankSetAsideTitle => 'Mettere da parte questo movimento?';
 
   @override
   String bankStatementCounts(int count, int open) {
@@ -3343,6 +3538,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankStatementsTitle => 'Estratti conto';
 
   @override
+  String get bankTakeBackBody =>
+      'Il pagamento è annullato sul conto del cliente con una correzione e il movimento è di nuovo aperto. Il motivo resta registrato.';
+
+  @override
+  String get bankTakeBackTitle => 'Ritirare questo pagamento?';
+
+  @override
   String get bankUnattachedAssign => 'Aggiungere a un conto';
 
   @override
@@ -3376,6 +3578,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indichi perché la riconciliazione viene annullata.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell\'annullamento restano registrati.';
+
+  @override
+  String get bankUndoReverseBill =>
+      'Annulla anche il pagamento della fattura: la fattura torna aperta';
 
   @override
   String get bankUndoTitle => 'Annullare questa riconciliazione?';
@@ -17324,6 +17534,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile registrare la dichiarazione. Riprovi.';
 
   @override
+  String get financesDeclarePaidOn => 'Giorno del bonifico';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Un bonifico non può essere stato fatto in un giorno ancora a venire.';
+
+  @override
   String get financesDeclareSend => 'Registra come pagato';
 
   @override
@@ -17540,6 +17757,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Tutti i periodi';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Riferimento da indicare: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22271,6 +22493,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Pagina';
+
+  @override
+  String get invoicePdfPaymentReference => 'Riferimento di pagamento';
 
   @override
   String get invoicePdfPayments => 'Pagamenti';
@@ -29839,6 +30064,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get numberSequenceNextOnceSaved => 'Prossimo numero una volta salvata';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numerate così, le fatture non riportano alcun riferimento di pagamento: un riferimento contiene al massimo 21 lettere e cifre. Accorciate il prefisso o il suffisso.';
 
   @override
   String get numberSequencePrefix => 'Prefisso';
@@ -37594,6 +37823,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La dicitura dell\'assicurazione professionale';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'Il riferimento di pagamento proprio della fattura, fissato alla sua emissione';
+
+  @override
   String get reportFieldMeaningIssued => 'La data di emissione';
 
   @override
@@ -37620,7 +37853,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto pagato finora, appena è stato pagato qualcosa';
 
   @override
-  String get reportFieldMeaningPaymentReference => 'La causale del pagamento';
+  String get reportFieldMeaningPaymentReference =>
+      'L\'indicazione di riferimento dello spazio, uguale su ogni fattura';
 
   @override
   String get reportFieldMeaningPaymentTerms =>
@@ -41365,7 +41599,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintBankMatchWindowDays =>
-      'Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Conferma sempre una persona.';
+      'Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.';
 
   @override
   String get settingHintBiBatchMaxRequests =>

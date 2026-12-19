@@ -2951,6 +2951,38 @@ Un conto bancario è un unico record dell'attività: il conto in cui si importan
 - Un nome, un IBAN o un identificativo appartiene a un solo conto.
 - Un conto non più usato si archivia: i suoi estratti lo conservano.
 
+### Assegnare i movimenti bancari
+
+**Destinatari:** Amministratore · Proprietario
+
+Ogni movimento di un estratto importato attende che una persona dica che cos'è. Un suggerimento è solo una proposta: nulla è deciso finché non lo confermi.
+
+**Passaggi**
+
+1. Apri [Estratti conto](app:/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
+2. Denaro in entrata: tocca il movimento. Scegli la fattura che paga (prima i suggerimenti, con il loro motivo) e tocca **Confermi**. **Confermi 1 abbinamento per riferimento** conferma in un colpo i movimenti il cui riferimento indica una fattura per esattamente quanto deve.
+3. Denaro in entrata da un cliente ancora senza fattura: tocca **Ancora nessuna fattura: pagamento di un cliente**, scegli il **Cliente** e tocca **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
+4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
+5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore, e tocca **Confermi**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
+6. Un movimento simile a uno di un altro estratto: toccalo e scegli **È un duplicato** o **Conservarlo**.
+7. Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi **È arrivato un versamento di un fornitore di pagamenti**. Scegli il versamento e tocca **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
+8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
+9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
+10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate **Confermi**.
+
+**Da sapere**
+
+- Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
+- **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
+- Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
+- Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, **Da fare**, finché non è assegnato.
+- Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.
+- Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.
+- **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
+- Un movimento collegato a un pagamento dichiarato non registra nulla di nuovo: il pagamento ha già saldato le sue fatture. Due pagamenti dichiarati dello stesso importo sono mostrati entrambi e nessuno è scelto per voi. **Stacca** riapre il movimento, con un motivo che resta registrato; il pagamento conserva le sue fatture.
+- Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, che deve essere rimborsata per quell'importo e confermata. L'annullamento riapre il movimento con un motivo; il rimborso resta.
+- Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
+
 ### Catalogo di abbonamenti e carnet
 
 **Destinatari:** Amministratore · Proprietario
@@ -3842,6 +3874,8 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 - **Da pagare** mostra «Niente da pagare — sei in regola» quando non deve nulla.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
+- Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
+- Quando sceglie **Ho pagato**, la conferma chiede il **Giorno del bonifico**: oggi, nel fuso orario dell'azienda, salvo che Lei lo cambi. Un giorno ancora a venire viene rifiutato.
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices)
 
@@ -10101,6 +10135,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 - Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
 - I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
+- Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](help:user.invoicing.register) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone)
 

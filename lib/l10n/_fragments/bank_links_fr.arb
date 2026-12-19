@@ -1,0 +1,13 @@
+{
+  "@@locale": "fr",
+  "bankLineDeclared": "Paiement déclaré par {payer} · {count, plural, =0{aucune facture} one{{count} facture} other{{count} factures}}",
+  "bankLineRefund": "Remboursement de l'avoir {number}",
+  "bankMatchDeclaredHeading": "Paiements déclarés par le client",
+  "bankMatchDeclaredLine": "Payé le {day} · {count, plural, =0{aucune facture} one{{count} facture} other{{count} factures}}",
+  "bankOutRefundsHeading": "Remboursements d'avoirs",
+  "bankOutRefundLine": "Avoir {number} · remboursé le {day}",
+  "bankDetachTitle": "Détacher du paiement déclaré ?",
+  "bankDetachBody": "Le mouvement redevient ouvert. Le paiement déclaré par le client reste tel quel et garde les factures qu'il a réglées. La raison du détachement reste enregistrée.",
+  "bankDetachConfirm": "Détacher",
+  "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés."
+}

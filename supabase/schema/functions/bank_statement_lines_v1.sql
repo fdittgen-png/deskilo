@@ -8,18 +8,23 @@ CREATE OR REPLACE FUNCTION public.bank_statement_lines_v1(p_statement_id uuid)
 AS $function$
 declare
   v_sees_payments boolean;
+  v_pays_bills boolean;
+  v_takes_payouts boolean;
   v_ws uuid;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
-  -- An unknown statement reads as one the caller may not read: a uuid
-  -- tells nobody whether it exists.
-  if v_ws is null then raise exception 'you may not read the bank statements' using errcode = '42501'; end if;
+  -- An unknown statement reads as one the caller may not read: the guard turns
+  -- a null space away with 42501, so a uuid tells nobody whether it exists.
   perform public.bank_import_actor(v_ws, 'read');
   -- The payments reported as made are read by those who read them
   -- anywhere (outgoing_payments_select): the finances or their recorder.
   v_sees_payments := public.is_owner_of(v_ws)
     or public.has_permission(v_ws, 'viewFinances')
     or public.has_permission(v_ws, 'recordOutgoingPayments');
+  -- #5136 L5: the bills a movement out could pay, for the person who may pay them.
+  v_pays_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'recordOutgoingPayments');
+  -- #5136 L6: the payouts money in could be the arrival of, for the person who may say so.
+  v_takes_payouts := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'issueInvoices');
   return coalesce((
     select jsonb_agg(jsonb_build_object(
       'id', l.id, 'position', l.position, 'booking_date', l.booking_date,
@@ -31,6 +36,101 @@ begin
       'resembles_line_id', l.resembles_line_id,
       'invoice_id', l.invoice_id,
       'invoice_number', (select i.number from public.invoices i where i.id = l.invoice_id),
+      -- #5136 L3: whose payment a line that names no invoice is.
+      'payment_member_id', case when l.invoice_id is null then
+          (select c.member_id from public.bank_line_customer_payments c
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
+      'payment_member_name', case when l.invoice_id is null and l.payment_ledger_id is not null then
+          (select coalesce(nullif(m.managed_name, ''),
+                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
+             from public.bank_line_customer_payments c join public.members m on m.id = c.member_id
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
+      -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
+      -- #5136 L8: the kind and the note of a line set aside.
+      'set_aside', case when l.state = 'set_aside' then
+          (select jsonb_build_object('kind', c.kind, 'note', c.note)
+             from public.bank_line_closures c where c.id = l.closure_id) end,
+      -- #5136 L6: the payout whose arrival the line is.
+      'payout', case when l.payout_id is not null then
+          (select jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.payout_id,
+                                     'amount_cents', p.amount_cents, 'arrival_date', p.arrival_date)
+             from public.provider_payouts p where p.id = l.payout_id) end,
+      -- #5136 L6: the payouts of the line's currency and amount that arrived by no line yet, nearest day first.
+      'payout_candidates', case
+        when l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null and v_takes_payouts then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', p.id, 'provider', p.provider, 'reference', p.payout_id,
+                     'amount_cents', p.amount_cents, 'arrival_date', p.arrival_date)
+                     order by abs(coalesce(p.arrival_date, l.value_date) - l.value_date), p.payout_id)
+             from public.provider_payouts p
+            where p.workspace_id = l.workspace_id and p.currency = l.currency
+              and p.amount_cents = l.amount_cents and p.status not in ('failed', 'canceled')
+              and not exists (select 1 from public.bank_statement_lines o where o.payout_id = p.id)), '[]'::jsonb)
+        else '[]'::jsonb end,
+      -- BK1 (#5213): the declared payment a line is attached to.
+      'declared_payment', case when l.invoice_id is null and l.payment_ledger_id is not null then
+          (select jsonb_build_object(
+                    'id', le.id, 'member_id', le.member_id, 'amount_cents', le.amount_cents,
+                    'payer', coalesce(nullif(m.managed_name, ''),
+                                      (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), ''),
+                    'paid_on', coalesce(le.occurred_on, public.book_local_day(le.workspace_id, le.created_at)),
+                    'invoice_numbers', coalesce((select jsonb_agg(i.number order by i.issued_at nulls last, i.number)
+                                                   from public.invoice_match_payments imp
+                                                   join public.invoices i on i.id = imp.invoice_id
+                                                  where imp.payment_ledger_id = le.id), '[]'::jsonb))
+             from public.bank_line_links k
+             join public.ledger_entries le on le.id = k.payment_ledger_id
+             join public.members m on m.id = le.member_id
+            where k.line_id = l.id and k.kind = 'declared' and k.payment_ledger_id = l.payment_ledger_id
+              and not exists (select 1 from public.bank_line_unlinks u where u.link_id = k.id)) end,
+      -- BK1 (#5213): the payments customers declared and the business confirmed, of the line's amount in the
+      -- business's currency, that no line holds and that were not moved, nearest day first; for the person who may
+      -- attach them.
+      'declared_candidates', case
+        when l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null and v_takes_payouts
+             and l.currency = (select upper(w.currency_code) from public.workspaces w where w.id = l.workspace_id) then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', le.id, 'member_id', le.member_id, 'amount_cents', le.amount_cents,
+                     'payer', coalesce(nullif(m.managed_name, ''),
+                                       (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), ''),
+                     'paid_on', coalesce(le.occurred_on, public.book_local_day(le.workspace_id, le.created_at)),
+                     'invoice_numbers', coalesce((select jsonb_agg(i.number order by i.issued_at nulls last, i.number)
+                                                    from public.invoice_match_payments imp
+                                                    join public.invoices i on i.id = imp.invoice_id
+                                                   where imp.payment_ledger_id = le.id), '[]'::jsonb))
+                     order by abs(coalesce(le.occurred_on, l.value_date) - l.value_date), le.id)
+             from public.ledger_entries le
+             join public.members m on m.id = le.member_id
+            where le.workspace_id = l.workspace_id and le.kind = 'credit' and le.category = 'payment'
+              and le.event_id is not null and le.amount_cents = l.amount_cents
+              and not exists (select 1 from public.bank_statement_lines o where o.payment_ledger_id = le.id)
+              and not exists (select 1 from public.ledger_credit_moves mv
+                               where mv.from_credit_id = le.id or mv.reversal_ledger_id = le.id)), '[]'::jsonb)
+        else '[]'::jsonb end,
+      -- BK1 (#5204): the credit notes refunded for the amount of a movement out still open, in its currency, that no
+      -- movement paid back yet, nearest day first; for the person who may reconcile it.
+      'refund_candidates', case
+        when l.amount_cents < 0 and l.state = 'open' and l.outgoing_payment_id is null and l.invoice_id is null
+             and v_pays_bills then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', i.id, 'number', i.number, 'customer', i.member_name, 'amount_cents', x.paid_cents,
+                     'refunded_on', public.book_local_day(i.workspace_id, x.matched_at))
+                     order by abs(public.book_local_day(i.workspace_id, x.matched_at) - l.value_date), i.number)
+             from public.invoices i
+             join public.invoice_matches x on x.invoice_id = i.id
+            where i.workspace_id = l.workspace_id and i.total_cents < 0 and i.voided_at is null
+              and i.currency = l.currency and x.resolution = 'refunded' and x.status = 'confirmed'
+              and x.paid_cents = -l.amount_cents
+              and not exists (select 1 from public.bank_statement_lines o
+                               where o.invoice_id = i.id and o.amount_cents < 0)), '[]'::jsonb)
+        else '[]'::jsonb end,
+      'bill_payment', l.outgoing_payment_id is not null and exists (
+          select 1 from public.purchase_settlement_allocations a
+            join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id
+           where a.workspace_id = l.workspace_id and a.payment_id = l.outgoing_payment_id
+             and a.kind = 'payment' and o.creditor_kind = 'supplier'
+             and not exists (select 1 from public.purchase_settlement_allocations r
+                              where r.original_allocation_id = a.id)),
       'outgoing_candidates', case
         when l.amount_cents < 0 and l.outgoing_payment_id is null and l.state = 'open'
              and v_sees_payments then
@@ -46,6 +146,34 @@ begin
                      from public.outgoing_payments p
                     where p.workspace_id = l.workspace_id and p.state = 'reported'
                       and p.currency = l.currency and p.amount_cents = -l.amount_cents), '[]'::jsonb)
+        else '[]'::jsonb end,
+      -- #5136 L5: the open bills of the line's currency of which at least the movement remains.
+      'bill_candidates', case
+        when l.amount_cents < 0 and l.outgoing_payment_id is null and l.state = 'open'
+             and v_pays_bills then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', b.id, 'revision', b.revision, 'supplier', b.supplier,
+                     'reference', b.reference, 'due_on', b.due_on,
+                     'amount_cents', b.amount_cents, 'remaining_cents', b.remaining_cents,
+                     'iban_matches', b.iban_matches)
+                     order by b.remaining_cents = -l.amount_cents desc, b.due_on nulls last, b.id)
+             from (select o.id, o.revision, o.due_on, o.amount_cents,
+                          coalesce(su.name, '') as supplier,
+                          coalesce(pd.original_reference, '') as reference,
+                          o.amount_cents - coalesce((select sum(a.amount_cents)
+                                                       from public.purchase_settlement_allocations a
+                                                      where a.workspace_id = o.workspace_id
+                                                        and a.obligation_id = o.id), 0) as remaining_cents,
+                          coalesce((select br.iban <> '' and br.iban = l.counterparty_iban
+                                      from public.supplier_bank_revisions br
+                                     where br.supplier_id = su.id and br.revision = su.bank_revision), false)
+                            as iban_matches
+                     from public.purchase_obligations o
+                     join public.suppliers su on su.workspace_id = o.workspace_id and su.id = o.creditor_supplier_id
+                     left join public.purchase_documents pd on pd.workspace_id = o.workspace_id and pd.id = o.purchase_id
+                    where o.workspace_id = l.workspace_id and o.creditor_kind = 'supplier'
+                      and o.state = 'open' and o.currency = l.currency) b
+            where b.remaining_cents >= -l.amount_cents), '[]'::jsonb)
         else '[]'::jsonb end)
       order by l.position)
       from public.bank_statement_lines l where l.statement_id = p_statement_id), '[]'::jsonb);

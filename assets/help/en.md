@@ -2951,6 +2951,38 @@ A bank account is one record of the business: the account its bank statements ar
 - A name, an IBAN or an identifier belongs to one account only.
 - An account no longer used is archived: its statements keep it.
 
+### Map the bank movements
+
+**Audience:** Administrator · Owner
+
+Each movement of an imported statement waits until a person says what it is. A suggestion is only a proposal: nothing is decided until you confirm it.
+
+**Steps**
+
+1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+2. Money in: tap the movement. Pick the invoice it pays (the suggestions come first, with their reason) and tap **Confirm**. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
+4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
+5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
+6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
+7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
+8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
+9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
+10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap **Confirm**.
+
+**Good to know**
+
+- Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
+- **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
+- A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
+- The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
+- A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
+- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
+- **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
+- A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
+- A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.
+- Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
+
 ### Passes and memberships catalogue
 
 **Audience:** Administrator · Owner
@@ -3842,6 +3874,8 @@ You belong to several spaces and want all your invoices, payments and reminders 
 - **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
+- An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
+- When you choose **I have paid**, the confirmation asks the **Day of the transfer**: today, in the business's time zone, unless you change it. A day still to come is refused.
 
 **See also:** [Your invoices](help:user.money.invoices)
 
@@ -10101,6 +10135,7 @@ You want to know, before the first invoice, what you will not be able to change 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
+- An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
 

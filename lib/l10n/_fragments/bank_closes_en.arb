@@ -1,0 +1,121 @@
+{
+  "@@locale": "en",
+  "bankLinePayout": "{provider} payout {reference} arrived",
+  "@bankLinePayout": {
+    "description": "#5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineSetAside": "Set aside: {kind}",
+  "@bankLineSetAside": {
+    "description": "#5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSetAsideKindBankFee": "Bank fee",
+  "@bankSetAsideKindBankFee": {
+    "description": "#5136 4b Kind of a movement set aside: a fee the bank charged."
+  },
+  "bankSetAsideKindTax": "Tax",
+  "@bankSetAsideKindTax": {
+    "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideKindOwnTransfer": "Transfer between own accounts",
+  "@bankSetAsideKindOwnTransfer": {
+    "description": "#5136 4b Kind of a movement set aside: money moved between two accounts of the business."
+  },
+  "bankSetAsideKindPrivate": "Private",
+  "@bankSetAsideKindPrivate": {
+    "description": "#5136 4b Kind of a movement set aside: a private movement of the owner, not the business's."
+  },
+  "bankSetAsideKindOther": "Other",
+  "@bankSetAsideKindOther": {
+    "description": "#5136 4b Kind of a movement set aside: anything else; a note says what."
+  },
+  "bankMatchAsPayout": "A provider's payout arrived",
+  "@bankMatchAsPayout": {
+    "description": "#5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout."
+  },
+  "bankSetAsideAction": "Set aside",
+  "@bankSetAsideAction": {
+    "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
+  },
+  "bankPayoutTitle": "Which payout arrived?",
+  "@bankPayoutTitle": {
+    "description": "#5136 4b Dialog title: which payment provider's payout this money in is."
+  },
+  "bankPayoutBody": "The movement is marked as the arrival of this payout. The payments it carries are settled by the provider's report, which also records the payout in the books: nothing is recorded here.",
+  "@bankPayoutBody": {
+    "description": "#5136 4b Dialog text: what marking a payout arrived does and does not do."
+  },
+  "bankPayoutLine": "{reference} · expected {day}",
+  "@bankPayoutLine": {
+    "description": "#5136 4b Dialog row: a payout's own id and the day the provider said it arrives.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPayoutSuggested": "suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}",
+  "@bankPayoutSuggested": {
+    "description": "#5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPayoutConfirm": "Mark it arrived",
+  "@bankPayoutConfirm": {
+    "description": "#5136 4b Dialog button: mark the chosen payout arrived by this movement."
+  },
+  "bankSetAsideTitle": "Set this movement aside?",
+  "@bankSetAsideTitle": {
+    "description": "#5136 4b Dialog title: set a bank movement aside."
+  },
+  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "@bankSetAsideBody": {
+    "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
+  },
+  "bankSetAsideKindLabel": "What it is",
+  "@bankSetAsideKindLabel": {
+    "description": "#5136 4b Dialog field label: the kind of the movement set aside."
+  },
+  "bankSetAsideNoteLabel": "Note",
+  "@bankSetAsideNoteLabel": {
+    "description": "#5136 4b Dialog field label: a note on the movement set aside."
+  },
+  "bankSetAsideNoteRequired": "Say what this movement is.",
+  "@bankSetAsideNoteRequired": {
+    "description": "#5136 4b Dialog error: a movement set aside as Other needs a note."
+  },
+  "bankReopenTitle": "Reopen this movement?",
+  "@bankReopenTitle": {
+    "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
+  "bankReopenBody": "The movement is open again and waits to be mapped. What it was stays on record with your reason.",
+  "@bankReopenBody": {
+    "description": "#5136 4b Dialog text: what reopening a movement does."
+  },
+  "bankReopenConfirm": "Reopen",
+  "@bankReopenConfirm": {
+    "description": "#5136 4b Dialog button: reopen the movement."
+  },
+  "bankChooseOtherEnd": "Not an invoice: other choices",
+  "@bankChooseOtherEnd": {
+    "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
+  }
+}

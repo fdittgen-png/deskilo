@@ -73,10 +73,13 @@ class BankReconciliationReport {
   }
 
   /// Only completed bank matching states are called matched; a recorded or
-  /// pending payment still needs reconciliation or validation.
+  /// pending payment still needs reconciliation or validation. #5136 -- a
+  /// payout's arrival names the payout its report recorded; a movement set
+  /// aside recorded nothing, so it stays unresolved here.
   static bool isMatched(StoredBankLine line) =>
       line.status == BankLineStatus.matched ||
-      line.status == BankLineStatus.reconciled;
+      line.status == BankLineStatus.reconciled ||
+      line.status == BankLineStatus.payout;
 
   List<StoredBankLine> get unresolved => [
     for (final line in lines)
