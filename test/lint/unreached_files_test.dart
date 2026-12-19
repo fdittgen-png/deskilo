@@ -58,8 +58,6 @@ const Map<String, String> _reviewed = {
       'the workspace export coverage lint; #2861 the about sheet',
   'lib/features/workspace/domain/workspace_export_sources_money.dart':
       'workspace_export_sources.dart',
-  'lib/features/workspace/presentation/screens/message_search_screen.dart':
-      '#5153 — the message search returns to the unified inbox (its PR 4)',
 };
 
 void main() {

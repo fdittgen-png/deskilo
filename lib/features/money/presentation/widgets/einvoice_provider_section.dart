@@ -16,8 +16,12 @@ class EInvoiceProviderForm {
   EInvoiceProvider provider = EInvoiceProvider.generic;
   final Map<String, TextEditingController> _fields = {};
 
+  /// #5148 — rings when any of the connector's fields is typed in, so the screen's leave question follows them.
+  final _changes = _Changes();
+  Listenable get changes => _changes;
+
   TextEditingController controllerFor(String field) =>
-      _fields.putIfAbsent(field, TextEditingController.new);
+      _fields.putIfAbsent(field, () => TextEditingController()..addListener(_changes.ring));
 
   /// Fills the non-secret fields the server echoes back.
   void load(EInvoiceProviderStatus status) {
@@ -56,7 +60,12 @@ class EInvoiceProviderForm {
     for (final controller in _fields.values) {
       controller.dispose();
     }
+    _changes.dispose();
   }
+}
+
+class _Changes extends ChangeNotifier {
+  void ring() => notifyListeners();
 }
 
 /// A connector's name; one this app does not know is said neutrally, never as the generic one.

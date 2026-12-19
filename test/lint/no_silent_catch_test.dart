@@ -103,6 +103,13 @@ List<File> _scanned() => [
           ...handWrittenDartFiles('packages/$package/lib'),
     ];
 
+/// #5150 — the lines of the `.catchError(` handlers of [content] that
+/// neither trace nor throw nor carry a marker.
+List<int> _untracedHandlers(String content) => [
+      for (final (line, text) in catchErrorHandlers(content, withComment: true))
+        if (!_tracedBody.hasMatch(text)) line,
+    ];
+
 /// `} on T {` clauses that neither trace nor throw, per area, as counted
 /// when #4410 started. A clause traced, rethrown or marked lowers its area:
 /// write the new number; a new one is a defect.
@@ -341,6 +348,29 @@ int? g(String s) {
           'use catch (e, st) and log st, or carry it on with '
           'Error.throwWithStackTrace.',
     );
+  });
+
+  // #5150 — a `.catchError(` handler is a catch block written as a callback:
+  // it traces by the same rule, or carries its `// trace-exempt:` marker
+  // inside it or on the comment lines directly above the call.
+  test('a catchError handler that neither traces nor says why is found', () {
+    expect(_untracedHandlers("f.catchError((Object _) => const <int>[]);"), [1]);
+    expect(_untracedHandlers("f.catchError((Object e, StackTrace st) {\n  TraceLogger.instance.warn('a', 'b', error: e);\n});"),
+        isEmpty);
+    expect(_untracedHandlers('// trace-exempt: the caller is told\n_tail = f.catchError((Object _) {});'), isEmpty);
+  });
+
+  test('every catchError handler traces like a catch block (#5150)', () {
+    final violations = <String>[];
+    for (final file in handWrittenDartFiles('lib')) {
+      if (file.path.contains('lib/core/trace/')) continue;
+      for (final line in _untracedHandlers(file.readAsStringSync())) {
+        violations.add('${file.path}:$line');
+      }
+    }
+    expect(violations, isEmpty,
+        reason: 'a catchError handler swallows its error: trace it (error: and stackTrace:), rethrow, or carry '
+            '// trace-exempt: <reason>.\n${violations.join('\n')}');
   });
 
   test('every catch block traces through TraceLogger (#145)', () {

@@ -171,9 +171,9 @@ void main() {
       'production; the groups name configuration, master data and reports',
       (tester) async {
     final (_, deployment) = await _pump(tester, onDev: false);
-    expect(find.byKey(const ValueKey('deploy-group-configuration')), findsOneWidget);
-    expect(find.byKey(const ValueKey('deploy-group-master_data')), findsOneWidget);
-    expect(find.byKey(const ValueKey('deploy-group-reports')), findsOneWidget);
+    expect(find.byKey(const ValueKey('deploy-section-configuration')), findsOneWidget);
+    expect(find.byKey(const ValueKey('deploy-section-master_data')), findsOneWidget);
+    expect(find.byKey(const ValueKey('deploy-section-reports')), findsOneWidget);
     expect(find.text('Pull from DEV…'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('deploy-entity-document_design')));
     await tester.pumpAndSettle();

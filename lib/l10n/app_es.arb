@@ -16075,28 +16075,8 @@
   },
   "messageRequestsHint": "Estas personas no están entre quienes eligió para poder contactarle. No se les avisa de su decisión.",
   "messageRequestsTitle": "Solicitudes de mensaje",
-  "messageSearchColumnFound": "Resultado",
-  "@messageSearchColumnFound": {
-    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
-  },
-  "messageSearchGroups": "Grupos",
-  "@messageSearchGroups": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchHint": "Miembros, grupos, mensajes",
-  "@messageSearchHint": {
-    "description": "#687 - messaging search"
-  },
   "messageSearchNothing": "Sin resultados.",
   "@messageSearchNothing": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPeople": "Miembros",
-  "@messageSearchPeople": {
-    "description": "#687 - messaging search"
-  },
-  "messageSearchPrompt": "Busque miembros, grupos y lo que se dijo.",
-  "@messageSearchPrompt": {
     "description": "#687 - messaging search"
   },
   "messageSearchTitle": "Buscar",
@@ -16290,6 +16270,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} media jornada incluida} other{{included} medias jornadas incluidas}} este mes: {used, plural, one{{used} usada} other{{used} usadas}}, {left, plural, one{queda {left}} other{quedan {left}}}",
+  "myMembershipPlanShare": "Su plan: una cuota del {share}",
   "myReservationsActionFailed": "No se ha podido hacer. Vuelva a intentarlo en un momento.",
   "myReservationsCancel": "Cancelar la reserva",
   "myReservationsCancelBody": "El servidor de su espacio la cancela. El puesto vuelve a quedar libre para los demás.",
