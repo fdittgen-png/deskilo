@@ -20,6 +20,8 @@ abstract final class SettingDefaults {
   static const bool appsPromisesWindows = false;
   /// `apps.support_window_days`
   static const int appsSupportWindowDays = 30;
+  /// `assets.valuation_import_max_bytes`
+  static const int assetsValuationImportMaxBytes = 2097152;
   /// `assets.valuation_max_rows`
   static const int assetsValuationMaxRows = 2000;
   /// `bank.import_max_bytes`
@@ -114,6 +116,8 @@ abstract final class SettingDefaults {
   static const int directoryUpcomingWindowDays = 14;
   /// `dunning.first_after_days`
   static const int dunningFirstAfterDays = 14;
+  /// `einvoice.inbox_max_bytes`
+  static const int einvoiceInboxMaxBytes = 10485760;
   /// `einvoice.stuck_attempt_minutes`
   static const int einvoiceStuckAttemptMinutes = 60;
   /// `federation.answer_wait_seconds`
@@ -218,6 +222,8 @@ abstract final class SettingDefaults {
   static const String recordsHostingCountry = '';
   /// `records.invoice_originals_sweep`
   static const String recordsInvoiceOriginalsSweep = 'report';
+  /// `reports.design_import_max_bytes`
+  static const int reportsDesignImportMaxBytes = 2097152;
   /// `retention.us_years`
   static const int retentionUsYears = 0;
   /// `security.badge_identify_per_source_limit`
@@ -324,4 +330,6 @@ abstract final class SettingDefaults {
   static const int traceTimingsRetentionDays = 14;
   /// `vat.vies_evidence_days`
   static const int vatViesEvidenceDays = 90;
+  /// `workspace.restore_max_bytes`
+  static const int workspaceRestoreMaxBytes = 10485760;
 }

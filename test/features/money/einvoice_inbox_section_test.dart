@@ -7,6 +7,9 @@ import 'dart:typed_data';
 import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
 import 'package:deskilo/core/files/file_drop_backend.dart';
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/core/files/picked_file_limits.dart';
+import 'package:deskilo/core/settings/active_settings.dart';
+import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/presentation/widgets/einvoice_inbox_section.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
@@ -27,16 +30,46 @@ class _Unreadable extends FakeDroppedFile {
   Future<Uint8List> readAsBytes() async => throw StateError('not handed over');
 }
 
+/// A picked file that says whether its bytes were asked for.
+class _Counted extends FakeDroppedFile {
+  _Counted(int size) : super('invoice.xml', bytes: Uint8List(size));
+
+  bool read = false;
+
+  @override
+  Future<Uint8List> readAsBytes() {
+    read = true;
+    return super.readAsBytes();
+  }
+}
+
+/// The settings with the inbox's limit at [maxBytes].
+SettingsSet _limit(int maxBytes) {
+  final d = SettingDefinition(
+    key: PickedFileKind.supplierEInvoice.settingKey,
+    type: SettingType.integer,
+    defaultValue: PickedFileKind.supplierEInvoice.fallback,
+    min: 65536,
+    max: 52428800,
+    unit: 'bytes',
+    group: 'billing',
+    scopes: {SettingScope.platform},
+  );
+  return SettingsSet({d.key: d}, {d.key: maxBytes});
+}
+
 Future<void> _pumpInbox(
   WidgetTester tester,
   FakeEInvoiceInboxRepository repo, {
   required XFile picked,
   required FakeFileDrop drop,
+  SettingsSet? settings,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         eInvoiceInboxRepositoryProvider.overrideWithValue(repo),
+        if (settings != null) activeSettingsProvider.overrideWithValue(settings),
         filePickerProvider.overrideWithValue((_) async => picked),
         ...drop.overrides(),
       ],
@@ -131,6 +164,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(en.fileReadRefusedNotText), findsOneWidget);
       expect(repo.documents, isEmpty);
+    });
+
+    testWidgets('a file over the configured limit is refused unread with '
+        'its sentence; a higher limit reads it', (tester) async {
+      final repo = FakeEInvoiceInboxRepository();
+      final over = _Counted(65537);
+      await _pumpInbox(tester, repo,
+          picked: over, drop: FakeFileDrop(), settings: _limit(65536));
+      await tester.tap(find.byKey(const ValueKey('inbox-add')));
+      await tester.pumpAndSettle();
+      expect(find.text(en.fileReadRefusedTooLarge), findsOneWidget);
+      expect(over.read, isFalse);
+      expect(repo.documents, isEmpty);
+
+      final under = _Counted(65537);
+      await tester.pumpWidget(const SizedBox());
+      await _pumpInbox(tester, repo,
+          picked: under, drop: FakeFileDrop(), settings: _limit(131072));
+      await tester.tap(find.byKey(const ValueKey('inbox-add')));
+      await tester.pumpAndSettle();
+      expect(under.read, isTrue);
+      expect(find.text(en.fileReadRefusedTooLarge), findsNothing);
     });
 
     testWidgets('a file the device does not hand over is said and changes '

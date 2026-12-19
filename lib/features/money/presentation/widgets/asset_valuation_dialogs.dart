@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_limits.dart';
 import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -94,9 +95,11 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
 
   /// Reads [file] — picked or dropped alike (#3623).
   Future<void> _take(XFile file) async {
-    // A row limit applies once read; no byte limit is configured yet.
+    // The byte limit before it is read, the row limit once read.
+    final maxBytes =
+        ref.read(pickedFileLimitProvider(PickedFileKind.assetValuation));
     final content =
-        await contentOrSay(context, readPickedText(file, maxBytes: null));
+        await contentOrSay(context, readPickedText(file, maxBytes: maxBytes));
     if (content == null || !mounted) return;
     _edit(() {
       _file = readValuationCsv(

@@ -40378,6 +40378,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'The most rows one batch of the accountant\'s valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.';
 
@@ -40564,6 +40568,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'A larger file is refused before it is read, and nothing is received.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -40772,6 +40780,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'A larger design or layout file is refused before it is read, and the design is not changed.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -40986,6 +40998,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'A larger file is refused before it is read, and nothing is restored.';
+
+  @override
   String get settingHistory => 'History';
 
   @override
@@ -41017,6 +41033,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Support window for older apps';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Largest valuation file';
 
   @override
   String get settingLabelAssetsValuationMaxRows => 'Valuation rows per batch';
@@ -41178,6 +41198,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Days before a first reminder';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Largest supplier e-invoice file';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -41365,6 +41389,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'Unreferenced invoice PDFs';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Largest report design file';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -41561,6 +41589,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelVatViesEvidenceDays => 'VAT-number check freshness';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Largest configuration file to restore';
 
   @override
   String settingMaxOnly(String max, String unit) {
