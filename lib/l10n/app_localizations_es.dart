@@ -28567,9 +28567,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'No está en pausa: no reactivado';
 
   @override
-  String get membersPartyAll => 'Todos';
-
-  @override
   String get membersPartyCompanies => 'Empresas';
 
   @override

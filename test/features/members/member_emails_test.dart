@@ -6,6 +6,7 @@
 // the server returns the empty set (mirrored by the fake), and contact
 // info in the directory stays the opt-in WhatsApp channel.
 
+import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -24,7 +25,7 @@ void main() {
 
   testWidgets('Members & plans: the owner sees emails under the names',
       (tester) async {
-    final workspace = await pumpMembers(tester);
+    final workspace = await pumpMembers(tester, size: const Size(390, 2200)); // #5271 -- the address is a word of the phone's card
     workspace.memberEmails = {
       'member-1': 'flo@example.com',
       'member-2': 'ana@example.com',

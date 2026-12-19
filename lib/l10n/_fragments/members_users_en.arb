@@ -29,10 +29,6 @@
   "@membersGiveRoleChoose": {
     "description": "#3628 users on the members table: the task asks which role"
   },
-  "membersPartyAll": "All",
-  "@membersPartyAll": {
-    "description": "Members page: party filter that shows every member"
-  },
   "membersPartyPeople": "People",
   "@membersPartyPeople": {
     "description": "Members page: party filter and table chip: the people"

@@ -37450,10 +37450,6 @@
   "@membersOutcomeWrongStatus": {
     "description": "#3618 members at the desk: one member's outcome"
   },
-  "membersPartyAll": "All",
-  "@membersPartyAll": {
-    "description": "Members page: party filter that shows every member"
-  },
   "membersPartyCompanies": "Companies",
   "@membersPartyCompanies": {
     "description": "Members page: party filter and table chip: companies run as a managed profile"

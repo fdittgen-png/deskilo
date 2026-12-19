@@ -28652,9 +28652,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get membersOutcomeWrongStatus => 'Nicht pausiert: nicht reaktiviert';
 
   @override
-  String get membersPartyAll => 'Alle';
-
-  @override
   String get membersPartyCompanies => 'Unternehmen';
 
   @override
