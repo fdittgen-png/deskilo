@@ -4,7 +4,7 @@
 -- whoever lacks that right (viewFinances: the till's cash and the track IDs; workspaceSettings: the filing profiles and
 -- the privacy records); a table appended later is written last. No client reads or writes the rows. Rolled back.
 begin;
-select plan(8);
+select plan(10);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -39,18 +39,27 @@ select ok((select bool_and(ord > lag_ord) from (select ord, lag(ord) over (order
           and (select count(*) from public.export_tables) > 100, 'the rows hold the whole list (119 at 1047), in a strict order');
 select is((select string_agg(required_permission || ':' || table_name, ' ' order by required_permission, table_name)
              from public.export_tables where required_permission is not null),
-  'managePurchases:session_practitioner_engagement_suppliers manageServices:session_bookings manageServices:session_change_sets manageServices:session_enrolments manageServices:session_entitlement_freezes '
+  'administerClientRecords:client_record_holds '
+  || 'managePurchases:session_practitioner_engagement_suppliers manageServices:session_bookings manageServices:session_change_sets manageServices:session_enrolments manageServices:session_entitlement_freezes '
   || 'manageServices:session_entitlement_uses manageServices:session_entitlements manageServices:session_notice_attempts manageServices:session_notice_choices '
   || 'manageServices:session_notice_deliveries manageServices:session_notices manageServices:session_practitioner_engagements manageServices:session_practitioners '
   || 'manageServices:session_requests manageServices:session_rule_versions '
   || 'manageServices:session_subscription_changes manageServices:session_subscription_periods manageServices:session_subscriptions '
   || 'viewFinances:counter_cash_entries viewFinances:counter_day_closes viewFinances:counter_discount_approvals viewFinances:counter_grand_totals viewFinances:counter_journal_entries viewFinances:counter_offline_sales viewFinances:counter_payment_reversals viewFinances:counter_till_sessions '
   || 'viewFinances:invoice_line_tracks viewFinances:session_deposits viewPay:session_practitioner_engagement_members workspaceSettings:command_request workspaceSettings:privacy_data_stores workspaceSettings:retention_policies workspaceSettings:vat_filing_profiles',
-  'thirty-three tables need a right beyond exportData: the studio''s practitioners, their engagements under the services'' right, their member links under the pay right and their supplier links under the purchases right (#4352), bookings and enrolments (#3630), the planner''s drafts (#3636), what each person holds, its uses and freezes, and the monthly subscriptions, their months and changes (#3633), the booking rules, requests and notices (#3632), the notices'' choices, deliveries and attempts (#3639), the till''s cash, its discount approvals, its journal and perpetual totals (#4371), its payment reversals (#5031), the appointments'' deposits (#3637) and the track IDs, the filing profiles, the privacy records and the requests the money commands answered once (#4674)');
+  'thirty-four tables need a right beyond exportData: the studio''s practitioners, their engagements under the services'' right, their member links under the pay right and their supplier links under the purchases right (#4352), bookings and enrolments (#3630), the planner''s drafts (#3636), what each person holds, its uses and freezes, and the monthly subscriptions, their months and changes (#3633), the booking rules, requests and notices (#3632), the notices'' choices, deliveries and attempts (#3639), the till''s cash, its discount approvals, its journal and perpetual totals (#4371), its payment reversals (#5031), the appointments'' deposits (#3637) and the track IDs, the filing profiles, the privacy records and the requests the money commands answered once (#4674), and the client records'' holds under their administrator''s right (#4182)');
 select is(pg_temp.exported(1), (select array_agg(table_name order by ord) from public.export_tables),
   'the owner''s export answers every table, in the rows'' order');
 select is(pg_temp.exported(2), (select array_agg(table_name order by ord) from public.export_tables where required_permission is null),
   'a member who may only export reads every table but the twelve');
+
+-- the client records' holds are written only for an exporter holding the records' administrator right (#4182)
+select ok(not ('client_record_holds' = any (pg_temp.exported(2))),
+  'without the client records'' administrator right the export leaves the client records'' holds out');
+update public.workspaces set role_permissions = '{"member": ["exportData", "administerClientRecords"]}' where id = pg_temp.u(101);
+select ok('client_record_holds' = any (pg_temp.exported(2)),
+  'with the client records'' administrator right the export writes the client records'' holds');
+update public.workspaces set role_permissions = '{"member": ["exportData"]}' where id = pg_temp.u(101);
 
 -- a table appended later is written last
 create table public.zz_export_probe (id uuid primary key default gen_random_uuid(), workspace_id uuid, created_datetime timestamptz default now());

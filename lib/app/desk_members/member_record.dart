@@ -17,15 +17,18 @@ import '../../core/ui/app_tab_bar.dart';
 import '../../core/ui/kit/form_scroll.dart';
 import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/members/presentation/screens/member_page.dart';
+import '../../features/members/presentation/widgets/client_records_tab.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/member_note_dialog.dart';
 import '../../features/workspace/presentation/widgets/open_conversation.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../feature_sheets_wiring.dart' show clientRecordRightsOf;
 import 'member_desk_providers.dart';
 import 'member_plan_tab.dart';
 import 'members_desk.dart';
@@ -80,6 +83,20 @@ class MemberRecord extends ConsumerWidget {
           ),
         if (notes)
           ('notes', l.membersTabNotes, _Notes(member: member, name: name)),
+        // #4182 -- the client record, for whoever holds one of its rights; the server decides this customer
+        if (clientRecordsShown(
+          featureOn: features.contains(WorkspaceFeature.clientRecords),
+          held: ref.watch(myPermissionsProvider),
+        ))
+          (
+            'client-record',
+            l.membersTabClientRecord,
+            ClientRecordsTab(
+              workspaceId: member.workspaceId,
+              memberId: memberId,
+              rights: clientRecordRightsOf(ref, memberId),
+            ),
+          ),
       ],
     ];
     // #4795 -- the kit's record-pane header

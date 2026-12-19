@@ -5015,6 +5015,28 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Per l’attività: nella pagina **Servizi**, **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
+<!-- anchor: user.members.client-records -->
+### Tenere la scheda di un cliente
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+La scheda di un cliente conserva note su di lui per una finalità, e i consensi che ha dato. Si trova nella scheda del membro, scheda **Scheda cliente**, e nella scheda di un cliente di fatturazione, sotto **Schede clienti**.
+
+**Passaggi**
+
+1. Apra il cliente, poi **Scheda cliente**.
+2. Tocchi **Nuova scheda**, dica a cosa serve e tocchi **Salva**.
+3. Apra la scheda e tocchi **Aggiungi una nota**; tocchi una nota per correggerla.
+4. Tocchi **Registra un consenso**: la finalità, la versione del documento, la decisione e, se lo registra per il cliente, dove l’ha dato.
+
+**Da sapere**
+
+- Un professionista legge la scheda di un cliente finché c’è un appuntamento con lui in arrivo, e per alcuni mesi dopo l’ultimo; il passo di configurazione **Schede clienti: periodo di lettura** fissa quanti. Un appuntamento conta quando l’ha prenotato qualcun altro, o quando il cliente è venuto.
+- Oltre, solo l’assegnazione dell’amministratore delle schede apre la scheda. Una nota segnata come sensibile è letta solo dal suo autore, da un professionista assegnato e dall’amministratore.
+- Una correzione non sovrascrive mai: ogni versione resta. Se qualcuno ha cambiato la nota da quando l’ha aperta, Le viene detto e la riapre.
+- Ogni apertura di una scheda viene registrata. Una pagina che non può aprire dice solo che Le è chiusa.
+- Un consenso copre la versione del documento che nomina; una nuova versione si chiede di nuovo. Una revoca è una nuova decisione, e le precedenti restano.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

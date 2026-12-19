@@ -569,6 +569,7 @@ extension DictionaryLabels on AppLocalizations {
     'shared_roles' => setupStepHintSharedRoles,
     'shared_room' => setupStepHintSharedRoom,
     'space_rental' => setupStepHintSpaceRental,
+    'client_records' => setupStepHintClientRecords,
     _ => key,
   };
 
@@ -612,6 +613,7 @@ extension DictionaryLabels on AppLocalizations {
     'shared_roles' => setupStepTitleSharedRoles,
     'shared_room' => setupStepTitleSharedRoom,
     'space_rental' => setupStepTitleSpaceRental,
+    'client_records' => setupStepTitleClientRecords,
     _ => key,
   };
 

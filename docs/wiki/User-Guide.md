@@ -5015,6 +5015,28 @@ When the business gives appointments (a massage, a private class), you book one 
 - For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
+<!-- anchor: user.members.client-records -->
+### Keep a customer's client record
+
+**Audience:** Member · Administrator · Owner
+
+A customer's client record keeps notes about them for one purpose, and the consents they gave. It is on the member's record, tab **Client record**, and on a billing customer's record, under **Client records**.
+
+**Steps**
+
+1. Open the customer, then **Client record**.
+2. Tap **New record**, say what it is for, and tap **Save**.
+3. Open the record and tap **Add a note**; tap a note to correct it.
+4. Tap **Record a consent**: the purpose, the version of the document, the decision and, when you record it for the customer, where they gave it.
+
+**Good to know**
+
+- A practitioner reads a customer's record while an appointment with them is to come, and for some months after the last one; the setup step **Client records: reading window** sets how many. An appointment counts when someone else booked it, or when the customer attended it.
+- Outside that time, only the record administrator's assignment opens the record. A note marked sensitive is read only by its author, an assigned practitioner and the administrator.
+- A correction never overwrites: each version stays. If someone changed the note since you opened it, you are told and open it again.
+- Every opening of a record is recorded. A page you may not open only says that it is closed to you.
+- A consent covers the version of the document it names; a new version is asked again. A withdrawal is a new decision, and the earlier ones stay.
+
 <!-- anchor: user.sessions.roster -->
 ### Roster
 

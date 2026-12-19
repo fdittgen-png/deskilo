@@ -8520,6 +8520,117 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow public classes for registered users';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Recorded by staff for the customer: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject =>
+      'Recorded by the customer in their account';
+
+  @override
+  String get clientConsentDocumentVersion => 'Document version';
+
+  @override
+  String get clientConsentEvidence => 'Where it was given (paper form, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Say where the customer gave it.';
+
+  @override
+  String get clientConsentGiven => 'Given';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Only a consent given can be withdrawn.';
+
+  @override
+  String get clientConsentRecord => 'Record a consent';
+
+  @override
+  String get clientConsentRefused => 'Refused';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Name the purpose and the version of the document.';
+
+  @override
+  String get clientConsentUnknown => 'Not known to this version of the app';
+
+  @override
+  String get clientConsentWithdrawn => 'Withdrawn';
+
+  @override
+  String get clientConsentsNone => 'No consent recorded.';
+
+  @override
+  String get clientConsentsTitle => 'Consents';
+
+  @override
+  String get clientRecordArchived => 'Archived';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'This record is archived and takes no new note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Someone changed this since you opened it. Open it again to see their change.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Not saved: the answer did not come. Save again: it is never recorded twice.';
+
+  @override
+  String get clientRecordNoteBody => 'Note';
+
+  @override
+  String get clientRecordNoteEdit => 'Correct the note';
+
+  @override
+  String get clientRecordNoteRequired => 'Write the note.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Sensitive note';
+
+  @override
+  String get clientRecordNotesNone => 'No note yet.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'A sensitive note is kept in a sensitive record, under its retention policy.';
+
+  @override
+  String get clientRecordPurpose => 'Purpose';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Say what it is for, in at most 200 characters.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Kept under no policy: to review';
+
+  @override
+  String get clientRecordSensitive => 'Sensitive';
+
+  @override
+  String get clientRecordsClosed => 'This page is closed to you.';
+
+  @override
+  String get clientRecordsEmpty => 'No client record yet.';
+
+  @override
+  String get clientRecordsNew => 'New record';
+
+  @override
+  String get clientRecordsOpen => 'Open the client records';
+
+  @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
 
   @override
@@ -14886,6 +14997,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureChangedMeanwhile =>
       'The features changed meanwhile, so nothing was written. Check the list and switch again.';
+
+  @override
+  String get featureClientRecordsDesc =>
+      'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.';
+
+  @override
+  String get featureClientRecordsTitle => 'Client records';
 
   @override
   String get featureCoOwner => 'Co-owners';
@@ -27941,6 +28059,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersTabBookings => 'Bookings';
 
   @override
+  String get membersTabClientRecord => 'Client record';
+
+  @override
   String get membersTabNotes => 'Notes';
 
   @override
@@ -30627,8 +30748,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permAccessProd => 'Enter the production workspace';
 
   @override
+  String get permAdministerClientRecords => 'Administer client records';
+
+  @override
   String get permAllowsAccessProd =>
       'Enter the production side of a development and production pair.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Read every client record, assign practitioners to customers, and set the record policy and its holds.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30753,6 +30881,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Request a change of a member\'s payment conditions; validation decides.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Read a customer\'s client record around one\'s own appointments with them, or when assigned to them.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Record and reverse the cash paid out to a member for an approved claim.';
 
@@ -30801,6 +30937,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Edit the space\'s identity, booking rules and features.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Write and correct notes in a customer\'s client record, within the same scope as reading it.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30921,6 +31061,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permPaymentTermsEdit => 'Request payment-condition changes';
 
   @override
+  String get permReadClientRecords => 'Read client records';
+
+  @override
+  String get permRecordClientConsent => 'Record consents';
+
+  @override
   String get permRecordOutgoingPayments => 'Record payments to members';
 
   @override
@@ -30958,6 +31104,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Edit workspace settings';
+
+  @override
+  String get permWriteClientRecords => 'Write in client records';
 
   @override
   String get personalBirthday => 'Birthday';
@@ -40558,6 +40707,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.';
 
@@ -41179,6 +41332,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Calendar range';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Client records: months after the last appointment';
 
   @override
   String get settingLabelCounterBlindCount => 'Count the drawer blind';
@@ -43740,6 +43897,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'What the space is called and where it is: dates, money and holidays follow from it.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'For how long after their last appointment a practitioner still reads a customer\'s client record. The rights to read, write and administer the records are given on the roles page.';
+
+  @override
   String get setupStepHintDocuments =>
       'Your letterhead on invoices and letters.';
 
@@ -43901,6 +44062,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Name, country and time zone';
+
+  @override
+  String get setupStepTitleClientRecords => 'Client records: reading window';
 
   @override
   String get setupStepTitleDocuments => 'Invoice look';

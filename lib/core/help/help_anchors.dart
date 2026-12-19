@@ -302,6 +302,7 @@ abstract final class HelpAnchor {
   static const sessionHoldings = 'user.sessions.held'; // #3633
   static const sessionNotices = 'user.sessions.notices'; // #3639
   static const sessionAppointments = 'user.sessions.appointments'; // #3637
+  static const clientRecords = 'user.members.client-records'; // #4182
   static const sessionRoster = 'user.sessions.roster'; // #3635
   static const serviceSession = 'user.money.services.session';
   /// #3631 -- the timetable of the weekly classes.

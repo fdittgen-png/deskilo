@@ -363,6 +363,18 @@ const List<SetupStep> setupSteps = [
     feature: WorkspaceFeature.publicListings,
     required: false,
   ),
+  // #4182 -- the client records: for how long after their last appointment a practitioner still reads a customer's
+  // record. The rights and the record policy are set where rights and policies are kept.
+  SetupStep(
+    'client_records',
+    group: SetupGroup.run,
+    milestone: SetupMilestone.live,
+    route: '/setup/step/client_records',
+    evidence: 'manual',
+    feature: WorkspaceFeature.clientRecords,
+    required: false,
+    estimateMinutes: 2,
+  ),
   // ── Grow: invoices, tax, accounting ─────────────────────────────────
   SetupStep(
     'legal_identity',

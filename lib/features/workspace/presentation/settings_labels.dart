@@ -126,7 +126,7 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingLabelBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingLabelBankImportMaxLines,
       'bank.match_window_days' => l10n.settingLabelBankMatchWindowDays,
-      _ => quoteSettingLabel(l10n, key, _recordsSettingLabel),
+      _ => quoteSettingLabel(l10n, key, (l, k) => clientRecordSettingLabel(l, k, _recordsSettingLabel)),
     };
 
 /// #2378 -- where the records are kept: the operator's declaration and the
@@ -325,7 +325,7 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'security.badge_identify_per_source_limit' => l10n.settingHintSecurityBadgeIdentifyPerSourceLimit,
       'privacy.member_self_service' => l10n.settingHintPrivacyMemberSelfService,
       'purchase.item_cost_method' => l10n.settingHintPurchaseItemCostMethod,
-      _ => quoteSettingHint(l10n, key, _shopSettingHint),
+      _ => quoteSettingHint(l10n, key, (l, k) => clientRecordSettingHint(l, k, _shopSettingHint)),
     };
 
 /// #2488 -- the map's tile server and the directory's geocoder.

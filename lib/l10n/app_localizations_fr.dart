@@ -8617,6 +8617,118 @@ class AppLocalizationsFr extends AppLocalizations {
       'Autoriser les cours ouverts aux utilisateurs inscrits';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Enregistré par l’équipe pour le client : $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject =>
+      'Enregistré par le client dans son compte';
+
+  @override
+  String get clientConsentDocumentVersion => 'Version du document';
+
+  @override
+  String get clientConsentEvidence =>
+      'Où il a été donné (formulaire papier, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Dites où le client l’a donné.';
+
+  @override
+  String get clientConsentGiven => 'Donné';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document) : $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Seul un consentement donné peut être retiré.';
+
+  @override
+  String get clientConsentRecord => 'Enregistrer un consentement';
+
+  @override
+  String get clientConsentRefused => 'Refusé';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Nommez la finalité et la version du document.';
+
+  @override
+  String get clientConsentUnknown => 'Inconnu de cette version de l’app';
+
+  @override
+  String get clientConsentWithdrawn => 'Retiré';
+
+  @override
+  String get clientConsentsNone => 'Aucun consentement enregistré.';
+
+  @override
+  String get clientConsentsTitle => 'Consentements';
+
+  @override
+  String get clientRecordArchived => 'Archivé';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Ce dossier est archivé et ne prend plus de note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
+
+  @override
+  String get clientRecordNoteBody => 'Texte de la note';
+
+  @override
+  String get clientRecordNoteEdit => 'Corriger la note';
+
+  @override
+  String get clientRecordNoteRequired => 'Écrivez la note.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Note sensible';
+
+  @override
+  String get clientRecordNotesNone => 'Aucune note pour l’instant.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Une note sensible se garde dans un dossier sensible, sous sa politique de conservation.';
+
+  @override
+  String get clientRecordPurpose => 'Finalité';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Dites à quoi il sert, en 200 caractères au plus.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Conservé sans politique : à revoir';
+
+  @override
+  String get clientRecordSensitive => 'Sensible';
+
+  @override
+  String get clientRecordsClosed => 'Cette page vous est fermée.';
+
+  @override
+  String get clientRecordsEmpty => 'Aucun dossier client pour l’instant.';
+
+  @override
+  String get clientRecordsNew => 'Nouveau dossier';
+
+  @override
+  String get clientRecordsOpen => 'Ouvrir les dossiers clients';
+
+  @override
   String get closedPageNotOpen => 'Cette page ne vous est pas ouverte.';
 
   @override
@@ -15068,6 +15180,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureChangedMeanwhile =>
       'Les fonctionnalités ont changé entre-temps, rien n\'a donc été enregistré. Vérifiez la liste et recommencez.';
+
+  @override
+  String get featureClientRecordsDesc =>
+      'Le dossier client d’un client : des notes conservées en versions jamais écrasées, et les consentements que le client a donnés. Un praticien lit le dossier d’un client autour de ses rendez-vous avec ce client, ou quand l’administrateur des dossiers le lui attribue ; les notes marquées sensibles ne sont lues que par leur auteur, un praticien attribué et l’administrateur. Chaque lecture est enregistrée.';
+
+  @override
+  String get featureClientRecordsTitle => 'Dossiers clients';
 
   @override
   String get featureCoOwner => 'Copropriétaires';
@@ -28276,6 +28395,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get membersTabBookings => 'Réservations';
 
   @override
+  String get membersTabClientRecord => 'Dossier client';
+
+  @override
   String get membersTabNotes => 'Notes';
 
   @override
@@ -30982,8 +31104,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get permAccessProd => 'Entrer dans l\'espace de production';
 
   @override
+  String get permAdministerClientRecords => 'Administrer les dossiers clients';
+
+  @override
   String get permAllowsAccessProd =>
       'Entrer dans la production d\'une paire développement et production.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Lire tous les dossiers clients, attribuer des praticiens aux clients, et fixer la politique des dossiers et ses gels.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -31110,6 +31239,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Demander un changement des conditions de paiement d\'un membre ; la validation décide.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Lire le dossier client d’un client autour de ses propres rendez-vous avec lui, ou quand il vous est attribué.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Enregistrer un consentement qu’un client a donné sur papier ou par e-mail, ou son retrait, en indiquant où il a été donné.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Enregistrer et annuler le paiement versé à un membre pour une demande approuvée.';
 
@@ -31158,6 +31295,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Modifier l\'identité de l\'espace, ses règles de réservation et ses fonctions.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Écrire et corriger des notes dans le dossier client d’un client, dans le même périmètre que sa lecture.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -31282,6 +31423,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Demander un changement de conditions de paiement';
 
   @override
+  String get permReadClientRecords => 'Lire les dossiers clients';
+
+  @override
+  String get permRecordClientConsent => 'Enregistrer les consentements';
+
+  @override
   String get permRecordOutgoingPayments =>
       'Enregistrer les paiements aux membres';
 
@@ -31321,6 +31468,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Modifier les réglages de l\'espace';
+
+  @override
+  String get permWriteClientRecords => 'Écrire dans les dossiers clients';
 
   @override
   String get personalBirthday => 'Date de naissance';
@@ -41033,6 +41183,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixée par la plateforme : la période la plus longue qu’une requête de calendrier peut demander. Elle borne la requête.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Tant qu\'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l\'écart après la fermeture. Qui peut voir les finances le voit toujours.';
 
@@ -41663,6 +41817,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Période du calendrier';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Dossiers clients : mois après le dernier rendez-vous';
 
   @override
   String get settingLabelCounterBlindCount => 'Compter le tiroir à l\'aveugle';
@@ -44282,6 +44440,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le nom de l\'espace et son lieu : les dates, la monnaie et les jours fériés en découlent.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Pendant combien de temps après son dernier rendez-vous un praticien lit encore le dossier client d’un client. Les droits de lire, d’écrire et d’administrer les dossiers se donnent sur la page des rôles.';
+
+  @override
   String get setupStepHintDocuments =>
       'Votre en-tête sur les factures et les courriers.';
 
@@ -44451,6 +44613,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Nom, pays et fuseau horaire';
+
+  @override
+  String get setupStepTitleClientRecords =>
+      'Dossiers clients : délai de lecture';
 
   @override
   String get setupStepTitleDocuments => 'Présentation des factures';

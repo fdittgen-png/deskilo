@@ -28,6 +28,7 @@ import '../../domain/workspace_feature.dart';
 import '../../providers/business_kind_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/setup_basics_step.dart';
+import '../widgets/setup_client_records_step.dart';
 import '../widgets/setup_configuration_overview.dart';
 import '../widgets/setup_grow_pages.dart';
 import '../widgets/setup_hours_step.dart';
@@ -154,6 +155,7 @@ class SetupStepScreen extends ConsumerWidget {
         ),
         SetupStepId.limits => SetupLimitsStep(workspace: workspace),
         SetupStepId.look => SetupLookStep(workspace: workspace),
+        SetupStepId.clientRecords => SetupClientRecordsStep(workspace: workspace),
         _ =>
           runPages?.pageFor(stepId, workspace) ??
               growPages?.pageFor(stepId, workspace) ??

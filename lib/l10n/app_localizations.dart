@@ -13287,6 +13287,204 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by staff for the customer: {evidence}'**
+  String clientConsentByStaff(String evidence);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by the customer in their account'**
+  String get clientConsentBySubject;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Document version'**
+  String get clientConsentDocumentVersion;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Where it was given (paper form, e-mail)'**
+  String get clientConsentEvidence;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say where the customer gave it.'**
+  String get clientConsentEvidenceRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get clientConsentGiven;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose} ({document}): {decision}'**
+  String clientConsentLine(String purpose, String document, String decision);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Only a consent given can be withdrawn.'**
+  String get clientConsentNothingToWithdraw;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Record a consent'**
+  String get clientConsentRecord;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get clientConsentRefused;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Name the purpose and the version of the document.'**
+  String get clientConsentTermsRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not known to this version of the app'**
+  String get clientConsentUnknown;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get clientConsentWithdrawn;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No consent recorded.'**
+  String get clientConsentsNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get clientConsentsTitle;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get clientRecordArchived;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This record is archived and takes no new note.'**
+  String get clientRecordArchivedRefusal;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this since you opened it. Open it again to see their change.'**
+  String get clientRecordChanged;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: the answer did not come. Save again: it is never recorded twice.'**
+  String get clientRecordNotReached;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get clientRecordNoteBody;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the note'**
+  String get clientRecordNoteEdit;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Write the note.'**
+  String get clientRecordNoteRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive note'**
+  String get clientRecordNoteSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No note yet.'**
+  String get clientRecordNotesNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'A sensitive note is kept in a sensitive record, under its retention policy.'**
+  String get clientRecordPolicyRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get clientRecordPurpose;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it is for, in at most 200 characters.'**
+  String get clientRecordPurposeRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Kept under no policy: to review'**
+  String get clientRecordReviewNeeded;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive'**
+  String get clientRecordSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you.'**
+  String get clientRecordsClosed;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No client record yet.'**
+  String get clientRecordsEmpty;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get clientRecordsNew;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Open the client records'**
+  String get clientRecordsOpen;
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
@@ -23816,6 +24014,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The features changed meanwhile, so nothing was written. Check the list and switch again.'**
   String get featureChangedMeanwhile;
+
+  /// #4182 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.'**
+  String get featureClientRecordsDesc;
+
+  /// #4182 the feature: a customer's client record
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get featureClientRecordsTitle;
 
   /// Feature toggle: co-ownership (0058)
   ///
@@ -44284,6 +44494,12 @@ abstract class AppLocalizations {
   /// **'Bookings'**
   String get membersTabBookings;
 
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Client record'**
+  String get membersTabClientRecord;
+
   /// #3618 members at the desk: member tab
   ///
   /// In en, this message translates to:
@@ -48596,11 +48812,23 @@ abstract class AppLocalizations {
   /// **'Enter the production workspace'**
   String get permAccessProd;
 
+  /// #4182 the roles page: the right to administer the client records
+  ///
+  /// In en, this message translates to:
+  /// **'Administer client records'**
+  String get permAdministerClientRecords;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
   /// **'Enter the production side of a development and production pair.'**
   String get permAllowsAccessProd;
+
+  /// #4182 the roles page: what administering client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read every client record, assign practitioners to customers, and set the record policy and its holds.'**
+  String get permAllowsAdministerClientRecords;
 
   /// #4575 a discount above the limit approved at the till
   ///
@@ -48788,6 +49016,18 @@ abstract class AppLocalizations {
   /// **'Request a change of a member\'s payment conditions; validation decides.'**
   String get permAllowsPaymentTermsEdit;
 
+  /// #4182 the roles page: what reading client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read a customer\'s client record around one\'s own appointments with them, or when assigned to them.'**
+  String get permAllowsReadClientRecords;
+
+  /// #4182 the roles page: what recording consents allows
+  ///
+  /// In en, this message translates to:
+  /// **'Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.'**
+  String get permAllowsRecordClientConsent;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -48865,6 +49105,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit the space\'s identity, booking rules and features.'**
   String get permAllowsWorkspaceSettings;
+
+  /// #4182 the roles page: what writing in client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Write and correct notes in a customer\'s client record, within the same scope as reading it.'**
+  String get permAllowsWriteClientRecords;
 
   /// #4575 a discount above the limit approved at the till
   ///
@@ -49100,6 +49346,18 @@ abstract class AppLocalizations {
   /// **'Request payment-condition changes'**
   String get permPaymentTermsEdit;
 
+  /// #4182 the roles page: the right to read a customer's client record within its scope
+  ///
+  /// In en, this message translates to:
+  /// **'Read client records'**
+  String get permReadClientRecords;
+
+  /// #4182 the roles page: the right to record a customer's consent
+  ///
+  /// In en, this message translates to:
+  /// **'Record consents'**
+  String get permRecordClientConsent;
+
   /// #2574 purchase payments
   ///
   /// In en, this message translates to:
@@ -49177,6 +49435,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit workspace settings'**
   String get permWorkspaceSettings;
+
+  /// #4182 the roles page: the right to write notes in a client record
+  ///
+  /// In en, this message translates to:
+  /// **'Write in client records'**
+  String get permWriteClientRecords;
 
   /// Shown as the text in birthday field (profile), and 2 other places.
   ///
@@ -64192,6 +64456,12 @@ abstract class AppLocalizations {
   /// **'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.'**
   String get settingHintCalendarRangeDays;
 
+  /// #4182 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.'**
+  String get settingHintClientRecordsAccessWindowMonths;
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -65163,6 +65433,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar range'**
   String get settingLabelCalendarRangeDays;
+
+  /// #4182 the setting: the window after a practitioner's last appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Client records: months after the last appointment'**
+  String get settingLabelClientRecordsAccessWindowMonths;
 
   /// #4367 setting label/hint or refusal
   ///
@@ -69111,6 +69387,12 @@ abstract class AppLocalizations {
   /// **'What the space is called and where it is: dates, money and holidays follow from it.'**
   String get setupStepHintBasics;
 
+  /// #4182 setupStepHint: the label for case 'client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'For how long after their last appointment a practitioner still reads a customer\'s client record. The rights to read, write and administer the records are given on the roles page.'**
+  String get setupStepHintClientRecords;
+
   /// #3485 setupStepHint: the label for case 'documents'.
   ///
   /// In en, this message translates to:
@@ -69380,6 +69662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name, country and time zone'**
   String get setupStepTitleBasics;
+
+  /// #4182 setupStepTitle: the label for case 'client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'Client records: reading window'**
+  String get setupStepTitleClientRecords;
 
   /// #3485 setupStepTitle: the label for case 'documents'.
   ///

@@ -4769,6 +4769,27 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
+### Die Kundenakte eines Kunden führen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die Einwilligungen, die er gegeben hat. Sie steht im Datensatz des Mitglieds, Reiter **Kundenakte**, und im Datensatz eines Rechnungskunden unter **Kundenakten**.
+
+**Schritte**
+
+1. Öffnen Sie den Kunden, dann **Kundenakte**.
+2. Tippen Sie auf **Neue Akte**, nennen Sie ihren Zweck und tippen Sie auf **Speichern**.
+3. Öffnen Sie die Akte und tippen Sie auf **Notiz hinzufügen**; tippen Sie auf eine Notiz, um sie zu berichtigen.
+4. Tippen Sie auf **Einwilligung erfassen**: der Zweck, die Fassung des Dokuments, die Entscheidung und, wenn Sie sie für den Kunden erfassen, wo er sie gegeben hat.
+
+**Gut zu wissen**
+
+- Eine Fachkraft liest die Akte eines Kunden, solange ein Termin mit ihm bevorsteht, und einige Monate nach dem letzten; der Einrichtungsschritt **Kundenakten: Lesezeitraum** legt fest, wie viele. Ein Termin zählt, wenn jemand anderes ihn gebucht hat oder der Kunde gekommen ist.
+- Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte. Eine als sensibel markierte Notiz lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung.
+- Eine Berichtigung überschreibt nie: jede Fassung bleibt. Hat jemand die Notiz geändert, seit Sie sie geöffnet haben, erfahren Sie es und öffnen sie neu.
+- Jedes Öffnen einer Akte wird festgehalten. Eine Seite, die Sie nicht öffnen dürfen, sagt nur, dass sie Ihnen verschlossen ist.
+- Eine Einwilligung gilt für die Fassung des Dokuments, die sie nennt; eine neue Fassung wird neu erfragt. Ein Widerruf ist eine neue Entscheidung, die früheren bleiben.
+
 ### Teilnehmerliste
 
 **Zielgruppe:** Administrator:in · Inhaber

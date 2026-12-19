@@ -5015,6 +5015,28 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 - Para el negocio: en la página **Servicios**, **Anticipos retenidos en una cancelación tardía** fija cómo se trata un anticipo retenido: retenido tal como se facturó, anulado con una rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una rectificativa. El tratamiento sugerido para su país viene preseleccionado; confírmelo con su asesor contable y toque **Confirmar esta elección**. Mientras no lo haga, todo anticipo se devuelve. El historial de ajustes guarda quién eligió y cuándo. Una rectificativa se liquida con la persona como cualquier otra (reembolsada o compensada con una factura); nada se reembolsa automáticamente.
 - En **Yo**, una cita aparece como tal, junto a sus clases y sus plazas. Un asistente que haya conectado puede pedir una cita por usted, con las mismas reglas.
 
+<!-- anchor: user.members.client-records -->
+### Llevar el expediente de un cliente
+
+**Público:** Miembro · Administrador/a · Propietario
+
+El expediente de un cliente guarda notas sobre él para una finalidad, y los consentimientos que dio. Está en la ficha del miembro, pestaña **Expediente**, y en la ficha de un cliente de facturación, en **Expedientes de clientes**.
+
+**Pasos**
+
+1. Abra el cliente y luego **Expediente**.
+2. Toque **Nuevo expediente**, diga para qué es y toque **Guardar**.
+3. Abra el expediente y toque **Añadir una nota**; toque una nota para corregirla.
+4. Toque **Registrar un consentimiento**: la finalidad, la versión del documento, la decisión y, si lo registra por el cliente, dónde lo dio.
+
+**Conviene saber**
+
+- Un profesional lee el expediente de un cliente mientras haya una cita con él por venir, y algunos meses después de la última; el paso de configuración **Expedientes: plazo de lectura** fija cuántos. Una cita cuenta cuando otra persona la reservó, o cuando el cliente acudió.
+- Fuera de ese plazo, solo la asignación del administrador de expedientes abre el expediente. Una nota marcada como sensible solo la leen su autor, un profesional asignado y el administrador.
+- Una corrección nunca sobrescribe: cada versión queda. Si alguien cambió la nota desde que la abrió, se le avisa y la vuelve a abrir.
+- Cada apertura de un expediente queda registrada. Una página que no puede abrir solo dice que le está cerrada.
+- Un consentimiento cubre la versión del documento que nombra; una nueva versión se pide de nuevo. Una retirada es una nueva decisión, y las anteriores quedan.
+
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia
 
