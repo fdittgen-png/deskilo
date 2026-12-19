@@ -81,6 +81,7 @@ List<FinanceInvoice> demoBilledInvoices({
   required Set<String> held,
   required String workspaceName,
   required String? timezone,
+  String? Function(String subject)? billedAsOf,
 }) {
   FinanceInvoice row(
     String subject,
@@ -107,6 +108,8 @@ List<FinanceInvoice> demoBilledInvoices({
     billingOnly: true,
     // #5212 — the creditor reference the server froze at issue (#5209).
     paymentReference: paid ? null : scorReferenceOf(number),
+    // #4950 — the debtor as the business names it (`billed_as`).
+    billedAs: billedAsOf?.call(subject),
   );
   return [
     if (held.contains(_weiss)) ...[

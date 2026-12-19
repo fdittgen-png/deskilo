@@ -6099,6 +6099,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Antwort ist nicht angekommen. Es ist nichts als geändert bekannt; versuchen Sie es erneut.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor bei $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Noch offen: $amounts';
   }

@@ -17,6 +17,7 @@ Map<String, dynamic> _row(
   String currency = 'EUR',
   String state = 'open',
   String issued = '2026-11-01T09:00:00Z',
+  String? billedAs,
 }) => {
   'id': id,
   'workspace_id': workspace,
@@ -30,6 +31,7 @@ Map<String, dynamic> _row(
   'paid_cents': 0,
   'state': state,
   'still_due_cents': state == 'open' ? total : 0,
+  'billed_as': ?billedAs,
 };
 
 FinanceOverview _read(
@@ -94,6 +96,30 @@ void main() {
       _row('y', subject: 's', workspace: 'w-2'),
     ]);
     expect(o.billedGroups, hasLength(2));
+  });
+
+  test('#4950 -- each group names its debtor and is numbered within its business', () {
+    final o = _read([
+      _row('z1', subject: 'zeta', billedAs: 'Lindner Beratung'),
+      _row('a1', subject: 'alpha'),
+      _row('b1', subject: 'beta'),
+      _row('o1', subject: 'other', workspace: 'w-2', billedAs: 'Anna Lindner'),
+    ]);
+    expect(o.billed.firstWhere((i) => i.id == 'z1').billedAs, 'Lindner Beratung');
+    expect(o.billed.firstWhere((i) => i.id == 'a1').billedAs, isNull, reason: 'no name: none is guessed');
+    final groups = o.billedGroups;
+    expect(groups.map((g) => (g.workspaceId, g.billedAs, g.position)), [
+      ('w-1', '', 1),
+      ('w-1', '', 2),
+      ('w-1', 'Lindner Beratung', 3),
+      ('w-2', 'Anna Lindner', 1),
+    ]);
+    expect(groups.map((g) => g.subjectId).take(2), ['alpha', 'beta'], reason: 'the unnamed ones in a stable order');
+  });
+
+  test('#4950 -- a name survives the installation stamp', () {
+    final o = _read([_row('b', subject: 'acme', billedAs: 'Acme SARL')]).onInstallation('inst-1');
+    expect(o.billedGroups.single.billedAs, 'Acme SARL');
   });
 
   test('a reminder of a billed document never reaches my own reminders', () {

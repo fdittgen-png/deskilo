@@ -39,6 +39,8 @@ void main() {
 
     expect(groups.map((g) => g.subjectId), [demoKesslerLindnerId]);
     expect(groups.single.workspaceName, 'Kessler Conseil');
+    // #4950 -- the card names its debtor as the business keeps it.
+    expect(groups.single.billedAs, 'Lindner Beratung');
     final invoice = groups.single.invoices.single;
     expect(invoice.number, 'KC-2026-0003');
     expect(invoice.totalCents, 10800);

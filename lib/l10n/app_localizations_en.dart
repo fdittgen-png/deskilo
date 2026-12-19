@@ -6050,6 +6050,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The answer did not arrive. Nothing is known to have changed; try again.';
 
   @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor at $business';
+  }
+
+  @override
   String billingAccessGroupOpen(String amounts) {
     return 'Still open: $amounts';
   }

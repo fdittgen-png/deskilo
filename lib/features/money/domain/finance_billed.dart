@@ -15,6 +15,8 @@ class BilledSubject {
     required this.workspaceName,
     required this.subjectId,
     required this.invoices,
+    this.billedAs = '',
+    this.position = 1,
   });
 
   /// The business, qualified by its installation.
@@ -23,6 +25,12 @@ class BilledSubject {
   /// The seller-local financial subject (`members.id`) the documents are owed by.
   /// Empty from a host that did not name it.
   final String subjectId;
+
+  /// #4950 -- the debtor as the seller names it; empty when no document names one.
+  final String billedAs;
+
+  /// #4950 -- this card's place (from 1) among the cards of its business: what tells two unnamed debtors apart.
+  final int position;
 
   /// Newest first.
   final List<FinanceInvoice> invoices;
@@ -41,7 +49,8 @@ class BilledSubject {
 
 extension FinanceBilled on FinanceOverview {
   /// The billing-only documents, one group per business and subject, by
-  /// business name and then subject.
+  /// business name, then debtor name, then subject; each numbered within its
+  /// business (#4950).
   List<BilledSubject> get billedGroups {
     final groups = <(String, String), List<FinanceInvoice>>{};
     for (final i in billed) {
@@ -49,13 +58,14 @@ extension FinanceBilled on FinanceOverview {
           .putIfAbsent((i.networkId, i.financialSubjectId ?? ''), () => [])
           .add(i);
     }
-    return [
+    final sorted = [
       for (final e in groups.entries)
         BilledSubject(
           networkId: e.key.$1,
           workspaceId: e.value.first.workspaceId,
           workspaceName: e.value.first.workspaceName,
           subjectId: e.key.$2,
+          billedAs: e.value.map((i) => i.billedAs?.trim() ?? '').firstWhere((n) => n.isNotEmpty, orElse: () => ''),
           invoices: [...e.value]
             ..sort((a, b) {
               final byTime = b.issuedAt.compareTo(a.issuedAt);
@@ -66,7 +76,23 @@ extension FinanceBilled on FinanceOverview {
       final byName = a.workspaceName.compareTo(b.workspaceName);
       if (byName != 0) return byName;
       final bySource = a.networkId.compareTo(b.networkId);
-      return bySource != 0 ? bySource : a.subjectId.compareTo(b.subjectId);
+      if (bySource != 0) return bySource;
+      final byDebtor = a.billedAs.compareTo(b.billedAs);
+      return byDebtor != 0 ? byDebtor : a.subjectId.compareTo(b.subjectId);
     });
+    // #4950 -- the place of each card among its business's cards.
+    final seen = <String, int>{};
+    return [
+      for (final g in sorted)
+        BilledSubject(
+          networkId: g.networkId,
+          workspaceId: g.workspaceId,
+          workspaceName: g.workspaceName,
+          subjectId: g.subjectId,
+          billedAs: g.billedAs,
+          position: seen[g.networkId] = (seen[g.networkId] ?? 0) + 1,
+          invoices: g.invoices,
+        ),
+    ];
   }
 }

@@ -3385,6 +3385,7 @@
   "billingAccessEnterTitle": "Leggere le fatture di un'azienda",
   "billingAccessExpired": "Invito scaduto il {date}",
   "billingAccessFailed": "La risposta non è arrivata. Non risulta cambiato nulla; riprovi.",
+  "billingAccessGroupNamed": "{debtor} presso {business}",
   "billingAccessGroupOpen": "Ancora aperto: {amounts}",
   "billingAccessGroupSettled": "Nulla di aperto",
   "billingAccessGroupTitle": "{business} · account {ref}",
