@@ -17,5 +17,6 @@ AS $function$
     'manageLease','managePrivacy','viewStock','manageStock','approveStockAdjustments',
     'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts',
     'viewRoster', 'checkInSessions',
-    'readClientRecords', 'writeClientRecords', 'recordClientConsent', 'administerClientRecords'];
+    'readClientRecords', 'writeClientRecords', 'recordClientConsent', 'administerClientRecords',
+    'bookOwnAppointments'];
 $function$

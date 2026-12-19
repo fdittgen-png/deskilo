@@ -241,6 +241,7 @@
   "user.sessions.appointments": "Book an appointment",
   "user.members.client-records": "Keep a customer's client record",
   "user.sessions.roster": "Roster",
+  "user.sessions.book-for-client": "Book for a client",
   "user.workspace.settings.privacy-records": "Privacy records",
   "user.workspace.settings.units": "Units of measure",
   "user.workspace.settings.devices": "Devices",
