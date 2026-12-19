@@ -9,6 +9,18 @@ import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/csv_statement.dart';
 
+/// The words of a movement's kind (#5067), in the preview and, since #5205, on the stored line.
+String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) => switch (kind) {
+  BankLineKind.transfer => l10n.bankLineKindTransfer,
+  BankLineKind.instantTransfer => l10n.bankLineKindInstantTransfer,
+  BankLineKind.directDebit => l10n.bankLineKindDirectDebit,
+  BankLineKind.returnedDirectDebit => l10n.bankLineKindReturnedDirectDebit,
+  BankLineKind.card => l10n.bankLineKindCard,
+  BankLineKind.cheque => l10n.bankLineKindCheque,
+  BankLineKind.cashWithdrawal => l10n.bankLineKindCashWithdrawal,
+  BankLineKind.fee => l10n.bankLineKindFee,
+};
+
 String bankFormatLabel(AppLocalizations l10n, BankFileFormat f) => switch (f) {
   BankFileFormat.camt053 => l10n.bankFormatCamt053,
   BankFileFormat.camt054 => l10n.bankFormatCamt054,

@@ -244,6 +244,7 @@ class FakeBankStatementRepository
         reference: l.reference,
         endToEndId: l.endToEndId,
         remittance: l.remittance,
+        kind: l.kind,
       );
 
   (String, int) _find(String lineId) {

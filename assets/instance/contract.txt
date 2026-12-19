@@ -309,6 +309,7 @@ constraint bank_statement_lines.bank_statement_lines_counterparty_name_check CHE
 constraint bank_statement_lines.bank_statement_lines_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint bank_statement_lines.bank_statement_lines_end_to_end_id_check CHECK ((char_length(end_to_end_id) <= 35))
 constraint bank_statement_lines.bank_statement_lines_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE SET NULL
+constraint bank_statement_lines.bank_statement_lines_kind_check CHECK (((kind IS NULL) OR (kind ~ '^[a-z][A-Za-z]{0,39}$'::text)))
 constraint bank_statement_lines.bank_statement_lines_line_hash_check CHECK ((line_hash ~ '^[0-9a-f]{64}$'::text))
 constraint bank_statement_lines.bank_statement_lines_matched_by_member_id_fkey FOREIGN KEY (matched_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_movement_hash_check CHECK ((movement_hash ~ '^[0-9a-f]{64}$'::text))
@@ -4381,7 +4382,7 @@ routine public.bank_original_access(p_workspace_id uuid, p_write boolean) -> boo
 routine public.bank_original_imported(p_name text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:2f8318b4a884
 routine public.bank_original_workspace(p_name text) -> uuid | function | invoker | immutable | exec:authenticated,service_role | body:3c7a058ad2d5
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
-routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:170ac9b51fd1
+routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b781eec79cb1
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:331c0898f9fd
@@ -4933,7 +4934,7 @@ routine public.identity_status_on_account_change() -> trigger | function | defin
 routine public.identity_status_on_binding() -> trigger | function | definer | volatile | exec: | body:3ec1d3fd26e9
 routine public.identity_status_reissue() -> integer | function | definer | volatile | exec: | body:279662a4011c
 routine public.import_bank_statement_v1(p_workspace_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0c7884b1300e
-routine public.import_bank_statement_v2(p_workspace_id uuid, p_bank_account_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6d773a184da7
+routine public.import_bank_statement_v2(p_workspace_id uuid, p_bank_account_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e53b67f01d04
 routine public.import_closure_days(p_workspace_id uuid, p_days jsonb, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e99f11021cb3
 routine public.import_floor_plan(p_workspace_id uuid, p_plan jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:bc90d83d1544
 routine public.import_floor_plan_v2(p_workspace_id uuid, p_plan jsonb, p_accessories jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:f20c38cf0ab5
