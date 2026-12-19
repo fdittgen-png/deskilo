@@ -7721,6 +7721,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 - Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti, stipendi né spese bancarie. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.
+- Ogni riga di costo è ripartita una sola volta: un trimestre è quindi, al centesimo, la somma dei suoi mesi. Una riga d'acquisto che indica la sua scrivania, il suo ufficio o il suo piano conta lì prima di ogni regola di categoria; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. **Righe dietro gli importi** apre, per ogni risorsa e ogni sede, le righe di costo che formano il suo importo, con la regola e la revisione che hanno ripartito ciascuna.
 - Le regole di ripartizione richiedono **Gestire tariffe e regole di fatturazione**.
 
 **Vedi anche:** [Analisi aziendale](help:user.invoicing.bi) · [Il registro delle attrezzature](help:user.money.purchases.equipment)
@@ -10620,6 +10621,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 | La protezione delle serie di numerazione | Un azzeramento più frequente della data stampata nel numero viene rifiutato. | [Serie di numerazione](app:/settings/number-sequences), al salvataggio |
 | Il controllo di maturità | Una funzione valutata **Alfa** o **Beta**. | Una conferma prima di attivarla e un contrassegno su ogni interruttore |
 | Il controllo di sostituzione della planimetria | Sostituire la planimetria o le impostazioni da un file. | Un avviso che non si può annullare. La planimetria viene rifiutata quando esistono prenotazioni |
+| Il controllo della dimensione dei file | Un file più grande di quanto lo spazio legga: un estratto conto, una configurazione da ripristinare, una fattura elettronica del fornitore, un modello o un'impaginazione di documento, le valutazioni del commercialista. Viene rifiutato prima di essere letto e nulla cambia. I limiti sono **Dimensione massima di un estratto conto** (5 MiB salvo modifica), **Dimensione massima di un file di configurazione da ripristinare** (10 MiB), **Dimensione massima di una fattura elettronica del fornitore** (10 MiB), **Dimensione massima di un file di modello di documento** (2 MiB) e **Dimensione massima di un file di valutazioni** (2 MiB), fissati dall'operatore della piattaforma. | «Il file è più grande di quanto questo punto accetti. Non è stato modificato nulla.» I limiti: [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Impostazioni della piattaforma (valori predefiniti)**, sotto **Attività** e **Cicli di fatturazione** |
 
 **Da sapere**
 

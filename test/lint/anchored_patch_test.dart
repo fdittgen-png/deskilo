@@ -34,6 +34,11 @@ const _reviewed = {
   // line a transfer between own accounts pairs it with and the lines that could be, inserted before 'bill_payment'.
   // pgTAP 863 reads both; 857-860 keep their answers.
   'bank_statement_lines_v1@1217',
+  // #5248: 1213 restates member_statement (whole in 1204) from its snapshot (supabase/schema/functions,
+  // pg_get_functiondef of the replayed schema), which carries 1204's month units and its two DKN01 refusals; against that
+  // body the change is the deal block alone, applied only while priceNegotiations is on (8 lines, migration_share).
+  // pgTAP 930 runs it with the feature on and off.
+  'member_statement@1213',
   // #5202: 1208 restates pay_bill_from_bank_line_v1 (1202, patched by 1207) and reconcile_bank_line_out_v1 (0603, patched
   // since) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
   // those patches; against them the change is a payment up to what is left of the line, the first in the column and
@@ -55,9 +60,19 @@ const _reviewed = {
   'assert_member_quota@1204',
   'member_statement@1204',
   'update_reservation@1204',
+  // 1204 restates create_series from its snapshot before patching it (#5158): the dev project's body had drifted from the
+  // replay; the body is restated from the snapshot, with every anchored patch since 0079, with its refusals coded,
+  // named exception classes and make_interval (#5247 for create_series).
+  'create_series@1204',
   // #5136: 1202 restates customer_statement_items (0751, patched twice since) from its snapshot, which carries both
   // patches; against it the change is one more credit left out, a payment taken back from its bank movement (2 lines).
   'customer_statement_items@1202',
+  // #5113: 1212 restates workspace_readiness (its third patch would pass the ceiling) from its snapshot
+  // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every patch since 0399; against
+  // that body the change is the legal identity step naming the sites that need a house and DKN01 on the refusal of a
+  // caller who does not configure the business, its words unchanged (9 lines, migration_share). pgTAP 904 reads the
+  // step; 73 and 250 keep their answers.
+  'workspace_readiness@1212',
   // #4454: 1194 restates save_supplier_item_mapping_v1 (0837, patched by 0856 and 1007), save_stock_location_v1 (0836,
   // patched by 0847 and 0855) and save_stock_item_v1 (0836, patched eight times through 1035) from their snapshots
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every one of those patches; against
@@ -556,8 +571,6 @@ const _overPatchCeiling = <String, int>{
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_reservation': 6,
   'create_sample_data': 3,
-  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'create_series': 6,
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,

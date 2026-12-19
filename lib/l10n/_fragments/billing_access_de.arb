@@ -36,6 +36,7 @@
   "billingAccessSectionTitle": "Als Kunde in Rechnung gestellt",
   "billingAccessSectionNote": "Rechnungen, die ein Betrieb auf Sie ausgestellt hat, gelesen über den Zugang, den er Ihnen gegeben hat. Sie zählen nicht zu dem, was Sie als Mitglied schulden.",
   "billingAccessGroupTitle": "{business} · Konto {ref}",
+  "billingAccessGroupNamed": "{debtor} bei {business}",
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
   "billingAccessPaymentSoon": "Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.",

@@ -36,6 +36,7 @@
   "billingAccessSectionTitle": "Fatturato come cliente",
   "billingAccessSectionNote": "Fatture che un'azienda ha emesso a Suo nome, lette con l'accesso che Le ha dato. Non sono conteggiate con ciò che deve come membro.",
   "billingAccessGroupTitle": "{business} · account {ref}",
+  "billingAccessGroupNamed": "{debtor} presso {business}",
   "billingAccessGroupOpen": "Ancora aperto: {amounts}",
   "billingAccessGroupSettled": "Nulla di aperto",
   "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",

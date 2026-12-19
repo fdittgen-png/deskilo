@@ -1357,6 +1357,51 @@
   "@agreementExtraHalfDay": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "allocationLineByRule": "{basis}, revision {revision}",
+  "@allocationLineByRule": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "allocationLineOnSite": "The line names the site and no rule spreads it",
+  "@allocationLineOnSite": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinePlaced": "The line names this place",
+  "@allocationLinePlaced": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesButton": "Lines behind the amounts",
+  "@allocationLinesButton": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesEmpty": "No amount in these months.",
+  "@allocationLinesEmpty": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesTitle": "The cost lines behind each amount",
+  "@allocationLinesTitle": {
+    "description": "#5208 cost allocation lines"
+  },
+  "allocationLinesTruncated": "{count, plural, one{1 line; the earliest are shown.} other{{count} lines; the earliest are shown.}}",
+  "@allocationLinesTruncated": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allocationResourcesHeading": "Resources",
+  "@allocationResourcesHeading": {
+    "description": "#5208 cost allocation lines"
+  },
   "allocationRuleBasis": "Basis (why these weights)",
   "@allocationRuleBasis": {
     "description": "#2582 cost allocation"
@@ -1451,6 +1496,22 @@
   "allocationRulesTitle": "Allocation rules",
   "@allocationRulesTitle": {
     "description": "#2582 cost allocation"
+  },
+  "allocationSiteSummary": "{placed} placed on the site, {received} received by its resources",
+  "@allocationSiteSummary": {
+    "description": "#5208 cost allocation lines",
+    "placeholders": {
+      "placed": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "allocationSitesHeading": "Sites (never added to the resources)",
+  "@allocationSitesHeading": {
+    "description": "#5208 cost allocation lines"
   },
   "amenityDock": "Docking station",
   "@amenityDock": {
@@ -4750,7 +4811,7 @@
       }
     }
   },
-  "biAllocationConflicts": "{count, plural, one{1 line is claimed by two rules and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules and stay unallocated until one of them goes.}}",
+  "biAllocationConflicts": "{count, plural, one{1 line is claimed by two rules, or by a rule and the place it names, and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules, or by a rule and the place they name, and stay unallocated until one of them goes.}}",
   "@biAllocationConflicts": {
     "description": "#2582 cost allocation",
     "placeholders": {
@@ -4759,7 +4820,7 @@
       }
     }
   },
-  "biAllocationDefinition": "The operating costs of the months, spread over levels and offices by the allocation rule in force on each document's date, by largest remainder to the cent. Direct, shared and unallocated always add up to the operating costs.",
+  "biAllocationDefinition": "The operating costs of the months, each cost line spread once over levels, offices, desks and seats by the allocation rule in force on its document's date, by largest remainder to the cent, so a quarter is the sum of its months. A line that names its resource is counted there; one that names only its site and that no rule spreads is counted on the site. Direct, shared and unallocated always add up to the operating costs.",
   "@biAllocationDefinition": {
     "description": "#2582 cost allocation"
   },
@@ -8025,6 +8086,18 @@
   "@billingAccessFailed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessGroupNamed": "{debtor} at {business}",
+  "@billingAccessGroupNamed": {
+    "description": "the title of a card of invoices billed to the customer through a billing access: the debtor as the business names it, and the business (#4950)",
+    "placeholders": {
+      "debtor": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "billingAccessGroupOpen": "Still open: {amounts}",
   "@billingAccessGroupOpen": {
     "description": "the billing access of a customer to their own invoices (#4164)",
@@ -8040,7 +8113,7 @@
   },
   "billingAccessGroupTitle": "{business} · account {ref}",
   "@billingAccessGroupTitle": {
-    "description": "the billing access of a customer to their own invoices (#4164)",
+    "description": "the title of a card of invoices billed to the customer when the business names no debtor: the business and the card's number among that business's cards (#4164, #4950)",
     "placeholders": {
       "business": {
         "type": "String"
@@ -21844,7 +21917,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged.",
+  "featurePriceNegotiationsDesc": "The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged. Turned off, agreed prices are kept but not applied; members pay the catalogue price.",
   "@featurePriceNegotiationsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -28821,6 +28894,14 @@
   "invoiceMissingSellerRegion": "The region of the business's address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
+  },
+  "invoiceMissingSellerSiteChanged": "The site or the business changed while this invoice was being prepared: try again.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "invoiceMissingSellerTaxNumber": "The business's VAT number or tax number (the registration field holds the Steuernummer or the NIF)",
   "@invoiceMissingSellerTaxNumber": {
@@ -47225,6 +47306,10 @@
   "@readinessReasonRecentExport": {
     "description": "#1636 workspace_readiness recovery evidence"
   },
+  "readinessReasonSiteNeedsHouse": "A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "The last recorded export is older than the recent-export window",
   "@readinessReasonStaleExport": {
     "description": "#1636 workspace_readiness recovery evidence"
@@ -53703,6 +53788,10 @@
   "@sessionRosterMine": {
     "description": "#3635 the roster: the day list of my own sessions"
   },
+  "sessionRosterNeedsReview": "Needs review: the check-in arrived after the attendance closed and waits for a decision.",
+  "@sessionRosterNeedsReview": {
+    "description": "#5254 the roster: a queued check-in delivered after the close became a late check-in to review"
+  },
   "sessionRosterNextDay": "Next day",
   "@sessionRosterNextDay": {
     "description": "#3635 the roster: next day button"
@@ -53710,6 +53799,19 @@
   "sessionRosterNone": "No class on this day.",
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
+  },
+  "sessionRosterNotSent": "Not sent yet",
+  "@sessionRosterNotSent": {
+    "description": "#5254 the roster: a place whose command waits on the device"
+  },
+  "sessionRosterNotSentCount": "{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}",
+  "@sessionRosterNotSentCount": {
+    "description": "#5254 the roster: how many commands wait on the device",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sessionRosterParticipants": "Participants",
   "@sessionRosterParticipants": {
@@ -53722,6 +53824,15 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterQueued": "{person}: not sent yet. It is sent when the connection is back.",
+  "@sessionRosterQueued": {
+    "description": "#5254 the roster: a command kept on the device after its answer was lost",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
   },
   "sessionRosterReportLate": "Report a late check-in",
   "@sessionRosterReportLate": {
@@ -54253,6 +54364,10 @@
   "@settingHintAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: what it decides, under its name"
   },
+  "settingHintAssetsValuationImportMaxBytes": "A larger file of the accountant's valuations is refused before it is read, and nothing is imported.",
+  "@settingHintAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest file of valuations an import reads."
+  },
   "settingHintAssetsValuationMaxRows": "The most rows one batch of the accountant's valuations may carry, one row per asset. A larger file is refused as a whole; split it before importing.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -54444,6 +54559,10 @@
   "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
+  },
+  "settingHintEinvoiceInboxMaxBytes": "A larger file is refused before it is read, and nothing is received.",
+  "@settingHintEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings hint: the largest supplier e-invoice the inbox reads."
   },
   "settingHintEinvoiceStuckAttemptMinutes": "How many minutes an e-invoice may stay prepared, with no dispatch started, before the owner is told that its attempt stopped. A dispatch that was started and has no outcome is told as soon as its own time is up.",
   "@settingHintEinvoiceStuckAttemptMinutes": {
@@ -54652,6 +54771,10 @@
   "settingHintRecordsInvoiceOriginalsSweep": "report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.",
   "@settingHintRecordsInvoiceOriginalsSweep": {
     "description": "#3985 what report and remove do; the two values are the setting’s own words"
+  },
+  "settingHintReportsDesignImportMaxBytes": "A larger design or layout file is refused before it is read, and the design is not changed.",
+  "@settingHintReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest report design or layout file an import reads."
   },
   "settingHintRetentionUsYears": "Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.",
   "@settingHintRetentionUsYears": {
@@ -54865,6 +54988,10 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "A larger file is refused before it is read, and nothing is restored.",
+  "@settingHintWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings hint: the largest configuration file a restore reads."
+  },
   "settingHistory": "History",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -54909,6 +55036,10 @@
   "settingLabelAppsSupportWindowDays": "Support window for older apps",
   "@settingLabelAppsSupportWindowDays": {
     "description": "#3732 Platform setting apps.support_window_days: its name in the settings editor"
+  },
+  "settingLabelAssetsValuationImportMaxBytes": "Largest valuation file",
+  "@settingLabelAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings: the largest file of valuations an import reads."
   },
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
@@ -55101,6 +55232,10 @@
   "settingLabelDunningFirstAfterDays": "Days before a first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
+  },
+  "settingLabelEinvoiceInboxMaxBytes": "Largest supplier e-invoice file",
+  "@settingLabelEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
   },
   "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
@@ -55309,6 +55444,10 @@
   "settingLabelRecordsInvoiceOriginalsSweep": "Unreferenced invoice PDFs",
   "@settingLabelRecordsInvoiceOriginalsSweep": {
     "description": "#3985 the operator switch of the sweep of unreferenced invoice PDFs"
+  },
+  "settingLabelReportsDesignImportMaxBytes": "Largest report design file",
+  "@settingLabelReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings: the largest report design or layout file an import reads."
   },
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
@@ -55521,6 +55660,10 @@
   "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
+  },
+  "settingLabelWorkspaceRestoreMaxBytes": "Largest configuration file to restore",
+  "@settingLabelWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings: the largest configuration file a restore reads."
   },
   "settingMaxOnly": "At most {max} {unit}",
   "@settingMaxOnly": {

@@ -25,6 +25,11 @@ begin
            -- #4164 -- whose debt it is, and how this account reaches it.
            i.member_id as financial_subject_id,
            case when mem.user_id = auth.uid() then 'member' else 'billing_grant' end as access,
+           -- #4950 -- whose debt a row read through a grant is, as the seller names the debtor.
+           case when mem.user_id = auth.uid() then null
+                else (select nullif(btrim(concat_ws(' ', nullif(b.company, ''),
+                                    nullif(btrim(concat_ws(' ', b.first_name, b.last_name)), ''))), '')
+                        from public.billing_parties b where b.member_id = i.member_id) end as billed_as,
            i.number, i.issued_at, i.period,
            (select max(mat.due_on) from public.invoice_maturities mat where mat.invoice_id = i.id) as due_on,
            i.total_cents, i.currency, coalesce(m.paid_cents, 0) as paid_cents,
@@ -123,7 +128,7 @@ begin
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', a.id, 'workspace_id', a.workspace_id, 'workspace_name', a.workspace_name,
-           'financial_subject_id', a.financial_subject_id, 'access', a.access,
+           'financial_subject_id', a.financial_subject_id, 'access', a.access, 'billed_as', a.billed_as,
            'workspace_timezone', a.workspace_timezone, 'number', a.number,
            'issued_at', a.issued_at, 'period', a.period, 'due_on', a.due_on, 'total_cents', a.total_cents,
            'currency', a.currency, 'paid_cents', a.paid_cents, 'state', a.state,

@@ -8,7 +8,7 @@
 --     open setup step (the migration does not grant it to a space where nobody
 --     books yet; that is the state the product already names);
 --   * a plain member and an admin (no 'admin' list: the defaults of
---     member_has_permission do not hold it) are refused, 42501, and nothing is
+--     member_has_permission do not hold it) are refused, 42501 (a series DKN01, 1204), and nothing is
 --     written;
 --   * the owner books; an admin booking FOR someone (manageReservations) still
 --     works for a subject who lacks the right;
@@ -111,8 +111,8 @@ select throws_ok($$ select pg_temp.book(9) $$, '42501', 'not allowed to make res
                  'a plain member without the right cannot book');
 select throws_ok($$ select pg_temp.book_once(9) $$, '42501', 'not allowed to make reservations',
                  'nor through the idempotent booking');
-select throws_ok($$ select pg_temp.series(9) $$, '42501', 'not allowed to make reservations',
-                 'nor a series');
+select throws_ok($$ select pg_temp.series(9) $$, 'DKN01', 'not allowed to make reservations',
+                 'nor a series (DKN01 from 1204, the same words)');
 reset role;
 select is((select count(*)::int from public.reservations where workspace_id = pg_temp.ws()), 0,
           'and nothing was written');

@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "settingLabelWorkspaceRestoreMaxBytes": "Largest configuration file to restore",
+  "@settingLabelWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings: the largest configuration file a restore reads."
+  },
+  "settingHintWorkspaceRestoreMaxBytes": "A larger file is refused before it is read, and nothing is restored.",
+  "@settingHintWorkspaceRestoreMaxBytes": {
+    "description": "#5145 Settings hint: the largest configuration file a restore reads."
+  },
+  "settingLabelEinvoiceInboxMaxBytes": "Largest supplier e-invoice file",
+  "@settingLabelEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings: the largest supplier e-invoice the inbox reads."
+  },
+  "settingHintEinvoiceInboxMaxBytes": "A larger file is refused before it is read, and nothing is received.",
+  "@settingHintEinvoiceInboxMaxBytes": {
+    "description": "#5145 Settings hint: the largest supplier e-invoice the inbox reads."
+  },
+  "settingLabelReportsDesignImportMaxBytes": "Largest report design file",
+  "@settingLabelReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings: the largest report design or layout file an import reads."
+  },
+  "settingHintReportsDesignImportMaxBytes": "A larger design or layout file is refused before it is read, and the design is not changed.",
+  "@settingHintReportsDesignImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest report design or layout file an import reads."
+  },
+  "settingLabelAssetsValuationImportMaxBytes": "Largest valuation file",
+  "@settingLabelAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings: the largest file of valuations an import reads."
+  },
+  "settingHintAssetsValuationImportMaxBytes": "A larger file of the accountant's valuations is refused before it is read, and nothing is imported.",
+  "@settingHintAssetsValuationImportMaxBytes": {
+    "description": "#5145 Settings hint: the largest file of valuations an import reads."
+  }
+}

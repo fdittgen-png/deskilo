@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "sessionRosterNotSent": "Pas encore envoyé",
+  "sessionRosterNotSentCount": "{count, plural, one{{count} modification pas encore envoyée} other{{count} modifications pas encore envoyées}}",
+  "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
+  "sessionRosterNeedsReview": "À examiner : le pointage est arrivé après la clôture des présences et attend une décision."
+}

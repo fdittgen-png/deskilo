@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/finance_selection.dart';
 import '../../domain/payment_claims.dart';
@@ -212,11 +213,11 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
     }
   }
 
-  /// A short reference of the subject, so two accounts of one business differ.
-  String get _ref {
-    final id = group.subjectId;
-    return id.length <= 6 ? id : id.substring(id.length - 6);
-  }
+  /// #4950 -- the debtor as the business names it; without a name, the
+  /// business and the card's number among its cards, never a part of an id.
+  String _title(AppLocalizations l10n) => group.billedAs.isEmpty
+      ? l10n.billingAccessGroupTitle(group.workspaceName, '${group.position}')
+      : l10n.billingAccessGroupNamed(group.billedAs, group.workspaceName);
 
   @override
   Widget build(BuildContext context) {
@@ -233,7 +234,7 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.billingAccessGroupTitle(group.workspaceName, _ref),
+              _title(l10n),
               style: theme.textTheme.titleSmall,
             ),
             Text(

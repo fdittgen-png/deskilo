@@ -88,8 +88,11 @@ void main() {
   test('every catalogue country and currency is a choice, and nothing else is', () {
     expect(_choices('locale.default_country'),
         [for (final c in CountryCatalog.countries) c.code]);
+    // #5174: Bulgaria pays in euros now, but the seeded platform row still
+    // offers BGN until a registry revision drops it (#5297).
+    const withdrawnStillOffered = {'BGN'};
     expect(_choices('locale.default_currency').toSet(),
-        {for (final c in CountryCatalog.countries) c.currencyCode});
+        {for (final c in CountryCatalog.countries) c.currencyCode, ...withdrawnStillOffered});
     expect(_choices('locale.default_locale'), kFormatLocales);
     for (final key in ['locale.default_country', 'locale.default_currency', 'locale.default_locale']) {
       final row = settingSeeds.singleWhere((s) => s.row.key == key).row;

@@ -1033,6 +1033,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get agreementExtraHalfDay => 'Media jornada extra';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, revisión $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'La línea nombra la sede y ninguna regla la reparte';
+
+  @override
+  String get allocationLinePlaced => 'La línea nombra este lugar';
+
+  @override
+  String get allocationLinesButton => 'Líneas detrás de los importes';
+
+  @override
+  String get allocationLinesEmpty => 'Ningún importe en estos meses.';
+
+  @override
+  String get allocationLinesTitle =>
+      'Las líneas de coste detrás de cada importe';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas; se muestran las primeras.',
+      one: '1 línea; se muestran las primeras.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Recursos';
+
+  @override
   String get allocationRuleBasis => 'Base (por qué estos pesos)';
 
   @override
@@ -1098,6 +1134,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Reglas de reparto';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed en la sede, $received recibidos por sus recursos';
+  }
+
+  @override
+  String get allocationSitesHeading => 'Sedes (nunca sumadas a los recursos)';
 
   @override
   String get amenityDock => 'Estación de acoplamiento';
@@ -3678,15 +3722,15 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count líneas las reclaman dos reglas y quedan sin repartir mientras sigan ambas.',
-      one: '1 línea la reclaman dos reglas y queda sin repartir mientras sigan ambas.',
+          '$count líneas las reclaman dos reglas, o una regla y el lugar que nombran, y quedan sin repartir mientras sigan ambos.',
+      one: '1 línea la reclaman dos reglas, o una regla y el lugar que nombra, y queda sin repartir mientras sigan ambos.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'Los gastos de explotación de los meses, repartidos entre plantas y oficinas según la regla vigente en la fecha de cada documento, por el mayor resto al céntimo. Directo, compartido y sin repartir suman siempre los gastos de explotación.';
+      'Los gastos de explotación de los meses, cada línea de coste repartida una sola vez entre plantas, oficinas, mesas y puestos según la regla vigente en la fecha de su documento, por el mayor resto al céntimo, de modo que un trimestre es la suma de sus meses. Una línea que nombra su recurso cuenta en él; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. Directo, compartido y sin repartir suman siempre los gastos de explotación.';
 
   @override
   String get biAllocationNotBilled =>
@@ -6110,6 +6154,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get billingAccessFailed =>
       'La respuesta no llegó. No se sabe que algo haya cambiado; inténtelo de nuevo.';
+
+  @override
+  String billingAccessGroupNamed(String debtor, String business) {
+    return '$debtor en $business';
+  }
 
   @override
   String billingAccessGroupOpen(String amounts) {
@@ -16608,7 +16657,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada.';
+      'La tarifa es el valor por defecto; un miembro puede tener sus propias condiciones — cuota mensual, tarifa de exceso, descuento en suplementos, precios unitarios por servicio y paquete, porcentaje de ocupación — propuestas por quien tiene «Gestionar los acuerdos comerciales» y validadas según las reglas. Las ven el miembro, los propietarios y quienes tienen «Consultar los acuerdos comerciales»; cada consulta queda registrada. Con la función desactivada, los precios acordados se conservan pero no se aplican; los miembros pagan el precio del catálogo.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Negociaciones de precios';
@@ -22064,6 +22113,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invoiceMissingSellerRegion =>
       'La región de la dirección de la empresa: la provincia en Italia, el distrito en Rumanía, el estado o la provincia de un vendedor en Estados Unidos o Canadá — indíquela en la identidad legal, en «Dirección de facturación electrónica»';
+
+  @override
+  String get invoiceMissingSellerSiteChanged =>
+      'La sede o la empresa cambió mientras se preparaba esta factura: inténtelo de nuevo.';
+
+  @override
+  String get invoiceMissingSellerSiteNeedsHouse =>
+      'La sede del miembro está en otro país cuya moneda no es la de la empresa: es una casa, no una sede. Añada una casa en el extranjero para ella o asigne al miembro una sede del país de la empresa.';
 
   @override
   String get invoiceMissingSellerTaxNumber =>
@@ -36043,6 +36100,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay una exportación reciente registrada';
 
   @override
+  String get readinessReasonSiteNeedsHouse =>
+      'Una sede está en otro país cuya moneda no es la de la empresa: sus miembros no se facturan hasta que añada una casa en el extranjero para ella, le dé el país de la empresa o los asigne a otra sede.';
+
+  @override
   String get readinessReasonStaleExport =>
       'La última exportación registrada es anterior a la ventana de exportación reciente';
 
@@ -41331,10 +41392,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRosterMine => 'Las mías';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'Pendiente de revisión: el registro llegó después del cierre de la asistencia y espera una decisión.';
+
+  @override
   String get sessionRosterNextDay => 'Día siguiente';
 
   @override
   String get sessionRosterNone => 'No hay clases este día.';
+
+  @override
+  String get sessionRosterNotSent => 'Aún no enviado';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios aún no enviados',
+      one: '$count cambio aún no enviado',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Participantes';
@@ -41345,6 +41424,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Día anterior';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person: aún no enviado. Se enviará en cuanto vuelva la conexión.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Comunicar un registro tardío';
@@ -41750,6 +41834,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días sigue aceptada una aplicación antigua después de que haya una más reciente disponible en el canal de distribución más lento. La aplicación más antigua que acepta esta instalación solo se eleva cuando han pasado esos días, para que cada miembro tenga tiempo de actualizarla.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'Un archivo de valoraciones del contable mayor se rechaza antes de leerse y no se importa nada.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'El mayor número de filas de un lote de valoraciones del contable, una por bien. Un archivo mayor se rechaza entero; divídalo antes de importar.';
 
@@ -41940,6 +42028,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Días tras la emisión antes de proponer un primer recordatorio y antes del vencimiento de una factura sin plazo de pago.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'Un archivo mayor se rechaza antes de leerse y no se recibe nada.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -42148,6 +42240,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report o remove. Lo que hace el mantenimiento nocturno con un PDF de factura subido que ningún original registrado nombra, un día después de subirlo: report lo cita en el registro de mantenimiento y no borra nada; remove lo borra, lo que no se puede deshacer.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'Un archivo de diseño o de maquetación mayor se rechaza antes de leerse y el diseño no cambia.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -42362,6 +42458,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días que una comprobación válida del NIF-IVA sigue siendo lo bastante reciente para servir de prueba en una nueva factura. Un valor más corto pide una nueva comprobación antes; no prueba que una operación sea válida.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'Un archivo mayor se rechaza antes de leerse y no se restaura nada.';
+
+  @override
   String get settingHistory => 'Historial';
 
   @override
@@ -42396,6 +42496,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Plazo de soporte de las aplicaciones antiguas';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Tamaño máximo de un archivo de valoraciones';
 
   @override
   String get settingLabelAssetsValuationMaxRows =>
@@ -42573,6 +42677,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Días antes de un primer recordatorio';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Tamaño máximo de una factura electrónica de proveedor';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42774,6 +42882,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'PDF de facturas sin referencia';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Tamaño máximo de un archivo de diseño de documento';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42984,6 +43096,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelVatViesEvidenceDays =>
       'Vigencia de la comprobación del NIF-IVA';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Tamaño máximo de un archivo de configuración para restaurar';
 
   @override
   String settingMaxOnly(String max, String unit) {

@@ -31,16 +31,21 @@ begin
     raise exception 'place booking is off in this workspace' using errcode = '55000';
   end if;
   if not public.member_has_permission(v_member.id, 'makeReservations') then
-    raise exception 'not allowed to make reservations' using errcode = '42501';
+    raise exception 'not allowed to make reservations' using errcode = 'DKN01';
   end if;
   if p_pattern not in ('daily','weekdays','weekly') then
-    raise exception 'unknown pattern';
+    raise exception 'unknown pattern' using errcode = 'DKK41';
   end if;
   if (case when p_seat_id is null then 0 else 1 end
       + case when p_desk_id is null then 0 else 1 end
       + case when p_office_id is null then 0 else 1 end
       + case when p_level_id is null then 0 else 1 end) <> 1 then
-    raise exception 'exactly one of seat, desk, office or level required';
+    raise exception 'exactly one of seat, desk, office or level required' using errcode = 'DKK41';
+  end if;
+  -- #4148: a seat the member may not see is answered as one that does not exist, before any day is tried
+  if p_seat_id is not null and (public.booking_place_hidden(v_member.id, p_seat_id, null, null, null)
+      or not exists (select 1 from public.seats s where s.id = p_seat_id and s.workspace_id = p_workspace_id)) then
+    raise exception 'unknown seat' using errcode = 'DKK41';
   end if;
   v_space := p_seat_id is null;
 
@@ -101,7 +106,7 @@ begin
         and vp.event_type = 'space_reservation');
   end if;
 
-  v_step := case when p_pattern = 'weekly' then interval '7 days' else interval '1 day' end;
+  v_step := case when p_pattern = 'weekly' then make_interval(days => 7) else make_interval(days => 1) end;
 
   while v_start <= p_until loop
     -- weekday filter recurs in workspace-local time (spec §11 DST rule)
@@ -135,7 +140,13 @@ begin
             where reservation_id = v_id and action = 'created';
         end if;
         v_booked := v_booked || to_jsonb(v_start);
-      exception when others then
+      exception
+        -- a date refused for a reason of its own is skipped: closed (DKK01), beyond the quota (DKK02), the open
+        -- bookings' limit (DKK03), a blocked seat (DKK07), the member's own booking then (DKK19), the place or its
+        -- parent or child taken (DKK26, the exclusion constraints and the hierarchy guard's 23P01), a class there
+        -- then (DKK37); any other error is the whole series' error
+        when sqlstate 'DKK01' or sqlstate 'DKK02' or sqlstate 'DKK03' or sqlstate 'DKK07' or sqlstate 'DKK19'
+          or sqlstate 'DKK26' or sqlstate 'DKK37' or exclusion_violation then
         v_skipped := v_skipped || to_jsonb(v_start);
       end;
     end if;

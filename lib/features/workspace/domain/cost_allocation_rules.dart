@@ -4,12 +4,19 @@
 // every revision kept, and what `kpi_cost_allocation` spread over the
 // resources in a period. A missing amount is null, never 0.
 //
+// #5208 (1216, version 2) — each line is spread once, so a range is the sum
+// of its months; a line that names its resource is placed on it, and what
+// no rule spreads of a line naming its site is placed on the site.
+//
 // Pure Dart: no Flutter, no l10n.
 library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'cost_allocation.dart';
+import 'cost_allocation_lines.dart';
 import 'kpi_contract.dart';
+
+export 'cost_allocation_lines.dart';
 
 /// One revision of an allocation rule.
 class AllocationRule {
@@ -126,12 +133,16 @@ class ResourceAllocation {
     required this.name,
     required this.allocatedMinor,
     required this.revisions,
+    this.placedMinor = 0,
   });
 
   final String resourceKind;
   final String resourceId;
   final String name;
   final int? allocatedMinor;
+
+  /// The part of [allocatedMinor] from lines that name this resource.
+  final int? placedMinor;
 
   /// The (rule id, revision) pairs behind the share.
   final List<(String, int)> revisions;
@@ -154,6 +165,8 @@ class CostAllocationKpi {
     required this.quality,
     required this.reasons,
     required this.computedAt,
+    this.placedMinor = 0,
+    this.sites = const [],
   });
 
   final String fromMonth;
@@ -163,6 +176,13 @@ class CostAllocationKpi {
   final int? directMinor;
   final int? sharedMinor;
   final int? unallocatedMinor;
+
+  /// The part of [directMinor] from lines placed on their resource or site.
+  final int? placedMinor;
+
+  /// Per site, what was placed on it and what its resources received:
+  /// never added to [resources].
+  final List<SiteAllocation> sites;
 
   /// Lines two rules claim: left unallocated until one of them goes.
   final int conflictingLines;
@@ -187,6 +207,7 @@ ResourceAllocation _resourceFromJson(Object? raw) {
     resourceId: r.string('resource_id'),
     name: r.stringOr('name'),
     allocatedMinor: exactMinor(r.raw('allocated_minor')),
+    placedMinor: exactMinor(r.raw('placed_minor') ?? '0'),
     revisions: [for (final x in r.list('rules')) _revisionOf(x)],
   );
 }
@@ -204,12 +225,17 @@ CostAllocationKpi costAllocationFromJson(Map<String, Object?> json) {
   final shared = exactMinor(r.raw('shared_minor'));
   final unallocated = exactMinor(r.raw('unallocated_minor'));
   final resources = [for (final x in r.list('resources')) _resourceFromJson(x)];
+  // Version 1 had no places: nothing was placed.
+  final placed = exactMinor(r.raw('placed_minor') ?? '0');
+  final sites = [for (final x in r.list('sites')) siteAllocationFromJson(x)];
   final inexact =
       total == null ||
       direct == null ||
       shared == null ||
       unallocated == null ||
-      resources.any((x) => x.allocatedMinor == null);
+      placed == null ||
+      resources.any((x) => x.allocatedMinor == null || x.placedMinor == null) ||
+      sites.any((x) => x.placedMinor == null || x.resourcesMinor == null);
   final currency = r.stringOr('currency');
   return CostAllocationKpi(
     fromMonth: r.stringOr('from'),
@@ -219,6 +245,8 @@ CostAllocationKpi costAllocationFromJson(Map<String, Object?> json) {
     directMinor: direct,
     sharedMinor: shared,
     unallocatedMinor: unallocated,
+    placedMinor: placed,
+    sites: sites,
     conflictingLines: r.integer('conflicting_lines'),
     resources: resources,
     rulesUsed: [
@@ -245,6 +273,16 @@ abstract interface class CostAllocationRepository {
     String workspaceId, {
     required String fromMonth,
     required String toMonth,
+  });
+
+  /// The shares behind one resource's or one site's amount over the whole
+  /// months [fromMonth, toMonth], each with its line, document and rule.
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
   });
 
   /// Every revision of every rule.

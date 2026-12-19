@@ -498,6 +498,14 @@
   "@agreementExtraHalfDay": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "allocationLineByRule": "{basis}, revisione {revision}",
+  "allocationLineOnSite": "La riga indica la sede e nessuna regola la ripartisce",
+  "allocationLinePlaced": "La riga indica questo luogo",
+  "allocationLinesButton": "Righe dietro gli importi",
+  "allocationLinesEmpty": "Nessun importo in questi mesi.",
+  "allocationLinesTitle": "Le righe di costo dietro ogni importo",
+  "allocationLinesTruncated": "{count, plural, one{1 riga; sono mostrate le prime.} other{{count} righe; sono mostrate le prime.}}",
+  "allocationResourcesHeading": "Risorse",
   "allocationRuleBasis": "Base (perché questi pesi)",
   "allocationRuleCategory": "Categoria di acquisto",
   "allocationRuleEdit": "Modifica la regola",
@@ -517,6 +525,8 @@
   "allocationRulesButton": "Regole di ripartizione",
   "allocationRulesEmpty": "Ancora nessuna regola: tutti i costi operativi restano non ripartiti.",
   "allocationRulesTitle": "Regole di ripartizione",
+  "allocationSiteSummary": "{placed} sulla sede, {received} ricevuti dalle sue risorse",
+  "allocationSitesHeading": "Sedi (mai sommate alle risorse)",
   "amenityDock": "Docking station",
   "amenityErgonomicChair": "Sedia ergonomica",
   "amenityMonitor": "Monitor",
@@ -1478,8 +1488,8 @@
   "biAfterDepreciationDefinition": "Il fatturato meno i costi operativi registrati, meno gli ammortamenti contabili degli stessi mesi. Mostrato solo quando quegli ammortamenti sono noti.",
   "biAfterDepreciationTitle": "Fatturato meno costi operativi e ammortamenti",
   "biAllocationBasis": "{direct} diretto, {shared} condiviso, {unallocated} non ripartito",
-  "biAllocationConflicts": "{count, plural, one{1 riga è rivendicata da due regole e resta non ripartita finché restano entrambe.} other{{count} righe sono rivendicate da due regole e restano non ripartite finché restano entrambe.}}",
-  "biAllocationDefinition": "I costi operativi dei mesi, ripartiti tra piani e uffici secondo la regola in vigore alla data di ciascun documento, con il metodo del resto maggiore al centesimo. Diretto, condiviso e non ripartito danno sempre i costi operativi.",
+  "biAllocationConflicts": "{count, plural, one{1 riga è rivendicata da due regole, o da una regola e dal luogo che indica, e resta non ripartita finché restano entrambi.} other{{count} righe sono rivendicate da due regole, o da una regola e dal luogo che indicano, e restano non ripartite finché restano entrambi.}}",
+  "biAllocationDefinition": "I costi operativi dei mesi, ogni riga di costo ripartita una sola volta tra piani, uffici, scrivanie e postazioni secondo la regola in vigore alla data del suo documento, con il metodo del resto maggiore al centesimo, così che un trimestre è la somma dei suoi mesi. Una riga che indica la sua risorsa conta lì; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. Diretto, condiviso e non ripartito danno sempre i costi operativi.",
   "biAllocationNotBilled": "Un'analisi: nessun membro viene addebitato e nessun documento o registrazione cambia.",
   "biAllocationRevision": "{basis} (revisione {revision})",
   "biAllocationRevisions": "Ripartito da: {rules}",
@@ -3391,6 +3401,7 @@
   "billingAccessEnterTitle": "Leggere le fatture di un'azienda",
   "billingAccessExpired": "Invito scaduto il {date}",
   "billingAccessFailed": "La risposta non è arrivata. Non risulta cambiato nulla; riprovi.",
+  "billingAccessGroupNamed": "{debtor} presso {business}",
   "billingAccessGroupOpen": "Ancora aperto: {amounts}",
   "billingAccessGroupSettled": "Nulla di aperto",
   "billingAccessGroupTitle": "{business} · account {ref}",
@@ -9488,7 +9499,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata.",
+  "featurePriceNegotiationsDesc": "La tariffa è il valore predefinito; un membro può avere condizioni proprie — canone mensile, tariffa di superamento, sconto sui supplementi, prezzi unitari per servizio e pacchetto, percentuale di occupazione — proposte da chi detiene «Gestire gli accordi commerciali» e validate secondo le regole. Le vedono il membro, i proprietari e chi ha «Consultare gli accordi commerciali»; ogni consultazione è registrata. Con la funzione disattivata, i prezzi concordati sono conservati ma non applicati; i membri pagano il prezzo del catalogo.",
   "featurePriceNegotiationsTitle": "Negoziazioni di prezzo",
   "featurePrivacyRecordsDesc": "L'azienda tiene a registro le proprie politiche di conservazione e i propri archivi di dati. Un'informativa sulla privacy e un blocco di conservazione indicano una politica invece di descriverla a parole; un'azienda senza registri mantiene le proprie parole.",
   "@featurePrivacyRecordsDesc": {
@@ -12348,6 +12359,14 @@
   "invoiceMissingSellerRegion": "La regione dell'indirizzo dell'attività: la provincia in Italia, il distretto in Romania, lo Stato o la provincia di un venditore negli Stati Uniti o in Canada — da inserire nell'identità legale, in «Indirizzo di fatturazione elettronica»",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
+  },
+  "invoiceMissingSellerSiteChanged": "La sede o l’azienda è cambiata mentre questa fattura veniva preparata: riprova.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "La sede del membro si trova in un altro paese la cui valuta non è quella dell’azienda: è una casa, non una sede. Aggiungi una casa all’estero per essa, oppure assegna il membro a una sede del paese dell’azienda.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "invoiceMissingSellerTaxNumber": "La partita IVA o il codice fiscale dell'attività (il campo di registrazione riporta il numero fiscale)",
   "@invoiceMissingSellerTaxNumber": {
@@ -19915,6 +19934,10 @@
   "readinessReasonNoPolicies": "Nessuna richiesta attende un validatore",
   "readinessReasonNotExposed": "Questo spazio non espone ancora nulla agli assistenti",
   "readinessReasonRecentExport": "È registrata un’esportazione recente",
+  "readinessReasonSiteNeedsHouse": "Una sede si trova in un altro paese la cui valuta non è quella dell’azienda: i suoi membri non vengono fatturati finché non aggiungi una casa all’estero per essa, non le dai il paese dell’azienda o non li assegni a un’altra sede.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "L’ultima esportazione registrata è precedente alla finestra dell’esportazione recente",
   "readinessReasonTooFewValidators": "Una regola richiede più validatori di quanti ne abbia questo spazio",
   "readinessSetAside": "Rimandato a più tardi",
@@ -23403,11 +23426,15 @@
   "sessionRosterLost": "La risposta non è arrivata. Reinviare è sicuro: nessuno viene registrato due volte.",
   "sessionRosterMarkedAbsent": "{person} è segnato/a come assente.",
   "sessionRosterMine": "Le mie",
+  "sessionRosterNeedsReview": "Da esaminare: il check-in è arrivato dopo la chiusura delle presenze e attende una decisione.",
   "sessionRosterNextDay": "Giorno successivo",
   "sessionRosterNone": "Nessun corso in questo giorno.",
+  "sessionRosterNotSent": "Non ancora inviato",
+  "sessionRosterNotSentCount": "{count, plural, one{{count} modifica non ancora inviata} other{{count} modifiche non ancora inviate}}",
   "sessionRosterParticipants": "Partecipanti",
   "sessionRosterPeopleNone": "Nessuno è ancora prenotato per questa sessione.",
   "sessionRosterPreviousDay": "Giorno precedente",
+  "sessionRosterQueued": "{person}: non ancora inviato. Verrà inviato appena torna la connessione.",
   "sessionRosterReportLate": "Segnala un check-in in ritardo",
   "sessionRosterSendAgain": "Invia di nuovo",
   "sessionRosterStateAttended": "Presente",
@@ -23646,6 +23673,7 @@
   },
   "settingHintAppsPromises": "Se questa installazione promette le sue app su questo canale. L'app più vecchia accettata viene alzata solo quando un'app più recente è disponibile su ogni canale promesso da tutto il periodo di supporto, contato dalle attestazioni in Disponibilità delle app.",
   "settingHintAppsSupportWindowDays": "Quanti giorni un'app precedente resta accettata dopo che una più recente è disponibile sul canale di distribuzione più lento. L'app più vecchia accettata da questa installazione viene alzata solo trascorsi questi giorni, così ogni membro ha il tempo di aggiornarla.",
+  "settingHintAssetsValuationImportMaxBytes": "Un file di valutazioni del commercialista più grande viene rifiutato prima di essere letto e non viene importato nulla.",
   "settingHintAssetsValuationMaxRows": "Il numero massimo di righe di un lotto di valutazioni del commercialista, una per bene. Un file più grande è rifiutato per intero; lo divida prima di importare.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23751,6 +23779,7 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
+  "settingHintEinvoiceInboxMaxBytes": "Un file più grande viene rifiutato prima di essere letto e non viene ricevuto nulla.",
   "settingHintEinvoiceStuckAttemptMinutes": "Quanti minuti una fattura elettronica può restare preparata, senza che l’invio sia iniziato, prima che il titolare sia avvisato che il tentativo si è fermato. Un invio iniziato e senza esito viene segnalato appena scade il suo termine.",
   "settingHintFederationAnswerWaitSeconds": "Secondi per cui un server attende la risposta a un messaggio firmato inviato a un altro server prima di inviare di nuovo lo stesso messaggio. Almeno 30; tenerla sotto la validità dello stato.",
   "settingHintFederationFactDrainBatch": "Il numero massimo di fatti di appartenenza che un server di spazi invia al proprio domicilio personale in un minuto. Un server rinnova ogni relazione attiva una volta per aggiornamento dello stato di identità: regge al massimo questo numero per i secondi di aggiornamento divisi per 60 relazioni (500 e 300 secondi: 2.500). Lo aumenti quando il medico dell'istanza segnala un ritardo di invio.",
@@ -23869,6 +23898,7 @@
   "settingHintRecordsCraReference": "Per un'impresa canadese: il riferimento dell'autorizzazione della CRA (ETA s.286, ITA s.230) quando le sue scritture sono conservate fuori dal Canada. Vuoto significa che non ne è registrata alcuna.",
   "settingHintRecordsHostingCountry": "Due lettere (ISO 3166), ad es. CA o DE, secondo quanto il Suo contratto di hosting indica per il database e i suoi backup. Vuoto significa non dichiarato: l'app non indica allora alcun luogo.",
   "settingHintRecordsInvoiceOriginalsSweep": "report o remove. Cosa fa la manutenzione notturna di un PDF di fattura caricato che nessun originale registrato nomina, un giorno dopo il caricamento: report lo cita nel registro di manutenzione e non elimina nulla; remove lo elimina, cosa irreversibile.",
+  "settingHintReportsDesignImportMaxBytes": "Un file di modello o di impaginazione più grande viene rifiutato prima di essere letto e il modello non cambia.",
   "settingHintRetentionUsYears": "Anni per cui uno spazio statunitense conserva i documenti quando il suo stato chiede più della regola federale. Un periodo più lungo vale per tutti i documenti; uno più breve non cambia nulla. 0 significa che vale la regola di conservazione. Non è consulenza legale: verifichi il termine del Suo stato.",
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -23976,6 +24006,7 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "Un file più grande viene rifiutato prima di essere letto e non viene ripristinato nulla.",
   "settingHistory": "Cronologia",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -23992,6 +24023,7 @@
   "settingLabelAppsPromisesWeb": "Promessa come app web",
   "settingLabelAppsPromisesWindows": "Promessa come app per Windows",
   "settingLabelAppsSupportWindowDays": "Periodo di supporto delle app precedenti",
+  "settingLabelAssetsValuationImportMaxBytes": "Dimensione massima di un file di valutazioni",
   "settingLabelAssetsValuationMaxRows": "Righe di valutazione per lotto",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -24097,6 +24129,7 @@
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
+  "settingLabelEinvoiceInboxMaxBytes": "Dimensione massima di una fattura elettronica del fornitore",
   "settingLabelEinvoiceStuckAttemptMinutes": "Tentativo di fattura elettronica interrotto",
   "settingLabelFederationAnswerWaitSeconds": "Attesa della risposta tra server",
   "settingLabelFederationFactDrainBatch": "Fatti di appartenenza inviati al minuto",
@@ -24215,6 +24248,7 @@
   "settingLabelRecordsCraReference": "Autorizzazione della CRA a conservare le scritture fuori dal Canada",
   "settingLabelRecordsHostingCountry": "Paese in cui questa installazione conserva i suoi dati",
   "settingLabelRecordsInvoiceOriginalsSweep": "PDF di fatture non referenziati",
+  "settingLabelReportsDesignImportMaxBytes": "Dimensione massima di un file di modello di documento",
   "settingLabelRetentionUsYears": "Conservazione negli USA, stato (anni)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -24322,6 +24356,7 @@
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingLabelWorkspaceRestoreMaxBytes": "Dimensione massima di un file di configurazione da ripristinare",
   "settingMaxOnly": "Al massimo {max} {unit}",
   "@settingMaxOnly": {
     "description": "#2484 settings: Upper bound.",

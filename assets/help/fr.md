@@ -7721,6 +7721,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 - Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
+- Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.
 - Les règles de répartition demandent **Gérer les tarifs et règles de facturation**.
 
 **Voir aussi:** [Analyse d'activité](help:user.invoicing.bi) · [Le registre des équipements](help:user.money.purchases.equipment)
@@ -10620,6 +10621,7 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 | Le garde-fou des séquences de numérotation | Une remise à zéro plus fréquente que la date imprimée dans le numéro est refusée. | [Séquences de numérotation](app:/settings/number-sequences), à l'enregistrement |
 | Le contrôle de maturité | Une fonction évaluée **Alpha** ou **Bêta**. | Une confirmation avant de l'activer, et un badge sur chaque interrupteur |
 | Le contrôle de remplacement du plan | Remplacer le plan ou les réglages à partir d'un fichier. | Un avertissement : c'est irréversible. Le plan est refusé dès que des réservations existent |
+| Le contrôle de taille des fichiers | Un fichier plus grand que ce que l'espace lit : un relevé bancaire, une configuration à restaurer, une facture électronique fournisseur, un modèle ou une mise en page de document, les évaluations du comptable. Il est refusé avant d'être lu, et rien ne change. Les limites sont **Taille maximale d'un relevé bancaire** (5 Mio sauf modification), **Taille maximale d'un fichier de configuration à restaurer** (10 Mio), **Taille maximale d'une facture électronique fournisseur** (10 Mio), **Taille maximale d'un fichier de modèle de document** (2 Mio) et **Taille maximale d'un fichier d'évaluations** (2 Mio), fixées par l'opérateur de la plateforme. | « Le fichier est plus volumineux que ce qu’accepte cet endroit. Rien n’a été modifié. » Les limites : [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Réglages de la plateforme (valeurs par défaut)**, sous **Activité** et **Cycles de facturation** |
 
 **Bon à savoir**
 

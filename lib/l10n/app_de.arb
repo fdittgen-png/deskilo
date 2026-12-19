@@ -498,6 +498,14 @@
   "@agreementExtraHalfDay": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
+  "allocationLineByRule": "{basis}, Fassung {revision}",
+  "allocationLineOnSite": "Die Zeile nennt den Standort und keine Regel verteilt sie",
+  "allocationLinePlaced": "Die Zeile nennt diesen Ort",
+  "allocationLinesButton": "Zeilen hinter den Beträgen",
+  "allocationLinesEmpty": "Kein Betrag in diesen Monaten.",
+  "allocationLinesTitle": "Die Kostenzeilen hinter jedem Betrag",
+  "allocationLinesTruncated": "{count, plural, one{1 Zeile; die frühesten werden gezeigt.} other{{count} Zeilen; die frühesten werden gezeigt.}}",
+  "allocationResourcesHeading": "Ressourcen",
   "allocationRuleBasis": "Grundlage (warum diese Gewichte)",
   "allocationRuleCategory": "Einkaufskategorie",
   "allocationRuleEdit": "Regel ändern",
@@ -517,6 +525,8 @@
   "allocationRulesButton": "Verteilungsregeln",
   "allocationRulesEmpty": "Noch keine Regel: alle Betriebskosten bleiben nicht verteilt.",
   "allocationRulesTitle": "Verteilungsregeln",
+  "allocationSiteSummary": "{placed} beim Standort, {received} von seinen Ressourcen erhalten",
+  "allocationSitesHeading": "Standorte (nie zu den Ressourcen addiert)",
   "amenityDock": "Dockingstation",
   "amenityErgonomicChair": "Ergonomischer Stuhl",
   "amenityMonitor": "Monitor",
@@ -1478,8 +1488,8 @@
   "biAfterDepreciationDefinition": "Fakturiert abzüglich erfasster Betriebskosten, abzüglich der bilanziellen Abschreibungen derselben Monate. Nur angezeigt, wenn diese Abschreibungen bekannt sind.",
   "biAfterDepreciationTitle": "Fakturiert abzüglich Betriebskosten und Abschreibungen",
   "biAllocationBasis": "{direct} direkt, {shared} geteilt, {unallocated} nicht verteilt",
-  "biAllocationConflicts": "{count, plural, one{1 Zeile beansprucht zwei Regeln; sie bleibt nicht verteilt, bis eine davon endet.} other{{count} Zeilen beanspruchen zwei Regeln; sie bleiben nicht verteilt, bis eine davon endet.}}",
-  "biAllocationDefinition": "Die Betriebskosten der Monate, auf Ebenen und Büros verteilt nach der Regel, die am Datum jedes Belegs galt, nach größtem Rest auf den Cent genau. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.",
+  "biAllocationConflicts": "{count, plural, one{1 Zeile beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennt; sie bleibt nicht verteilt, bis eines davon endet.} other{{count} Zeilen beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennen; sie bleiben nicht verteilt, bis eines davon endet.}}",
+  "biAllocationDefinition": "Die Betriebskosten der Monate, jede Kostenzeile einmal auf Ebenen, Büros, Schreibtische und Plätze verteilt nach der Regel, die am Datum ihres Belegs galt, nach größtem Rest auf den Cent genau, sodass ein Quartal die Summe seiner Monate ist. Eine Zeile, die ihre Ressource nennt, zählt dort; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.",
   "biAllocationNotBilled": "Eine Auswertung: kein Mitglied wird belastet, kein Beleg und keine Buchung ändert sich.",
   "biAllocationRevision": "{basis} (Fassung {revision})",
   "biAllocationRevisions": "Verteilt durch: {rules}",
@@ -3391,6 +3401,7 @@
   "billingAccessEnterTitle": "Rechnungen eines Betriebs lesen",
   "billingAccessExpired": "Einladung abgelaufen am {date}",
   "billingAccessFailed": "Die Antwort ist nicht angekommen. Es ist nichts als geändert bekannt; versuchen Sie es erneut.",
+  "billingAccessGroupNamed": "{debtor} bei {business}",
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
   "billingAccessGroupTitle": "{business} · Konto {ref}",
@@ -9488,7 +9499,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert.",
+  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert. Ist die Funktion ausgeschaltet, bleiben vereinbarte Preise gespeichert, werden aber nicht angewandt; Mitglieder zahlen den Katalogpreis.",
   "featurePriceNegotiationsTitle": "Preisverhandlungen",
   "featurePrivacyRecordsDesc": "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.",
   "@featurePrivacyRecordsDesc": {
@@ -12348,6 +12359,14 @@
   "invoiceMissingSellerRegion": "Die Region der Anschrift des Betriebs: die Provinz in Italien, der Kreis in Rumänien, der Bundesstaat oder die Provinz eines Verkäufers in den USA oder Kanada — in der rechtlichen Identität unter „E-Rechnungsadresse“ eintragen",
   "@invoiceMissingSellerRegion": {
     "description": "#4105 a missing essential: the seller's region, which the country's invoices require"
+  },
+  "invoiceMissingSellerSiteChanged": "Der Standort oder das Unternehmen wurde geändert, während diese Rechnung vorbereitet wurde: Versuchen Sie es erneut.",
+  "@invoiceMissingSellerSiteChanged": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "invoiceMissingSellerSiteNeedsHouse": "Der Standort des Mitglieds liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Er ist ein Haus, kein Standort. Fügen Sie dafür ein Haus im Ausland hinzu oder ordnen Sie das Mitglied einem Standort im Land des Unternehmens zu.",
+  "@invoiceMissingSellerSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
   "invoiceMissingSellerTaxNumber": "Die USt-IdNr. oder die Steuernummer des Betriebs (das Feld Registrierung trägt die Steuernummer)",
   "@invoiceMissingSellerTaxNumber": {
@@ -19915,6 +19934,10 @@
   "readinessReasonNoPolicies": "Keine Anfrage wartet auf eine Bestätigung",
   "readinessReasonNotExposed": "Dieser Bereich gibt Assistenten noch nichts frei",
   "readinessReasonRecentExport": "Ein aktueller Export ist erfasst",
+  "readinessReasonSiteNeedsHouse": "Ein Standort liegt in einem anderen Land, dessen Währung nicht die des Unternehmens ist: Seine Mitglieder werden erst abgerechnet, wenn Sie dafür ein Haus im Ausland hinzufügen, ihm das Land des Unternehmens geben oder sie einem anderen Standort zuordnen.",
+  "@readinessReasonSiteNeedsHouse": {
+    "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
   "readinessReasonStaleExport": "Der letzte erfasste Export ist älter als das Zeitfenster für aktuelle Exporte",
   "readinessReasonTooFewValidators": "Eine Regel verlangt mehr Prüfer, als dieser Bereich hat",
   "readinessSetAside": "Für später zurückgestellt",
@@ -23403,11 +23426,15 @@
   "sessionRosterLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.",
   "sessionRosterMarkedAbsent": "{person} ist als nicht erschienen markiert.",
   "sessionRosterMine": "Meine",
+  "sessionRosterNeedsReview": "Zu prüfen: Das Einchecken kam nach dem Schließen der Anwesenheit an und wartet auf eine Entscheidung.",
   "sessionRosterNextDay": "Nächster Tag",
   "sessionRosterNone": "An diesem Tag findet kein Kurs statt.",
+  "sessionRosterNotSent": "Noch nicht gesendet",
+  "sessionRosterNotSentCount": "{count, plural, one{{count} Änderung noch nicht gesendet} other{{count} Änderungen noch nicht gesendet}}",
   "sessionRosterParticipants": "Teilnehmende",
   "sessionRosterPeopleNone": "Für diese Sitzung ist noch niemand gebucht.",
   "sessionRosterPreviousDay": "Vorheriger Tag",
+  "sessionRosterQueued": "{person}: noch nicht gesendet. Es wird gesendet, sobald die Verbindung zurück ist.",
   "sessionRosterReportLate": "Verspätetes Einchecken melden",
   "sessionRosterSendAgain": "Erneut senden",
   "sessionRosterStateAttended": "Anwesend",
@@ -23646,6 +23673,7 @@
   },
   "settingHintAppsPromises": "Ob diese Installation ihre Apps auf diesem Kanal zusagt. Die älteste angenommene App wird erst angehoben, wenn eine neuere App auf jedem zugesagten Kanal während der Unterstützungsfrist verfügbar war, gezählt ab den Nachweisen in Verfügbarkeit der Apps.",
   "settingHintAppsSupportWindowDays": "Wie viele Tage eine ältere App angenommen bleibt, nachdem eine neuere auf dem langsamsten Vertriebskanal verfügbar ist. Die älteste App, die diese Installation annimmt, wird erst angehoben, wenn so viele Tage vergangen sind, damit jedes Mitglied Zeit zum Aktualisieren hat.",
+  "settingHintAssetsValuationImportMaxBytes": "Eine größere Datei mit den Bewertungen des Buchhalters wird abgelehnt, bevor sie gelesen wird, und nichts wird importiert.",
   "settingHintAssetsValuationMaxRows": "Die höchste Zeilenzahl eines Stapels der Bewertungen Ihres Steuerberaters, eine je Anlage. Eine größere Datei wird ganz abgelehnt; teilen Sie sie vor dem Import.",
   "@settingHintAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -23751,6 +23779,7 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
+  "settingHintEinvoiceInboxMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird empfangen.",
   "settingHintEinvoiceStuckAttemptMinutes": "Wie viele Minuten eine E-Rechnung vorbereitet bleiben darf, ohne dass ein Versand begonnen hat, bevor die Inhaberin oder der Inhaber erfährt, dass der Versuch stehen geblieben ist. Ein begonnener Versand ohne Ergebnis wird gemeldet, sobald seine eigene Frist abgelaufen ist.",
   "settingHintFederationAnswerWaitSeconds": "Sekunden, die ein Server auf die Antwort auf eine signierte Nachricht an einen anderen Server wartet, bevor er dieselbe Nachricht erneut sendet. Mindestens 30; unter der Statusgültigkeit halten.",
   "settingHintFederationFactDrainBatch": "Die höchste Zahl an Mitgliedschaftsfakten, die ein Arbeitsbereichs-Server in einer Minute an sein persönliches Zuhause sendet. Ein Server erneuert jede lebende Beziehung einmal je Aktualisierung des Identitätsstatus; er schafft höchstens diese Zahl mal die Aktualisierungssekunden geteilt durch 60 Beziehungen (500 und 300 Sekunden: 2.500). Erhöhen Sie sie, wenn der Instanz-Doktor einen Sendestau meldet.",
@@ -23869,6 +23898,7 @@
   "settingHintRecordsCraReference": "Für ein kanadisches Unternehmen: das Aktenzeichen der CRA-Genehmigung (ETA s.286, ITA s.230), wenn seine Aufzeichnungen außerhalb Kanadas aufbewahrt werden. Leer heißt, es ist keine erfasst.",
   "settingHintRecordsHostingCountry": "Zwei Buchstaben (ISO 3166), z. B. CA oder DE, wie Ihr Hosting-Vertrag den Ort der Datenbank und ihrer Sicherungen angibt. Leer heißt nicht erklärt: Die App nennt dann keinen Ort.",
   "settingHintRecordsInvoiceOriginalsSweep": "report oder remove. Was die nächtliche Wartung mit einem hochgeladenen Rechnungs-PDF macht, das kein gespeichertes Original nennt, einen Tag nach dem Hochladen: report nennt es im Wartungsprotokoll und löscht nichts; remove löscht es, was nicht rückgängig zu machen ist.",
+  "settingHintReportsDesignImportMaxBytes": "Eine größere Entwurfs- oder Layoutdatei wird abgelehnt, bevor sie gelesen wird, und der Entwurf bleibt unverändert.",
   "settingHintRetentionUsYears": "Jahre, die ein US-Space seine Unterlagen aufbewahrt, wenn der Bundesstaat mehr als die bundesweite Vorgabe verlangt. Eine längere Frist gilt für alle Unterlagen; eine kürzere ändert nichts. 0 bedeutet: die Aufbewahrungsregel gilt. Keine Rechtsberatung: bitte die Frist des Bundesstaats prüfen.",
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -23976,6 +24006,7 @@
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingHintWorkspaceRestoreMaxBytes": "Eine größere Datei wird abgelehnt, bevor sie gelesen wird, und nichts wird wiederhergestellt.",
   "settingHistory": "Verlauf",
   "@settingHistory": {
     "description": "#2484 settings: History button."
@@ -23992,6 +24023,7 @@
   "settingLabelAppsPromisesWeb": "Zugesagt als Web-App",
   "settingLabelAppsPromisesWindows": "Zugesagt als Windows-App",
   "settingLabelAppsSupportWindowDays": "Unterstützungsfrist für ältere Apps",
+  "settingLabelAssetsValuationImportMaxBytes": "Größte Bewertungsdatei",
   "settingLabelAssetsValuationMaxRows": "Bewertungszeilen je Stapel",
   "@settingLabelAssetsValuationMaxRows": {
     "description": "#2576 valuation settings"
@@ -24097,6 +24129,7 @@
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
+  "settingLabelEinvoiceInboxMaxBytes": "Größte Lieferanten-E-Rechnungsdatei",
   "settingLabelEinvoiceStuckAttemptMinutes": "Unterbrochener E-Rechnungsversuch",
   "settingLabelFederationAnswerWaitSeconds": "Wartezeit auf Antwort im Server-Austausch",
   "settingLabelFederationFactDrainBatch": "Mitgliedschaftsfakten pro Minute",
@@ -24215,6 +24248,7 @@
   "settingLabelRecordsCraReference": "CRA-Genehmigung zur Aufbewahrung außerhalb Kanadas",
   "settingLabelRecordsHostingCountry": "Land, in dem diese Installation ihre Daten aufbewahrt",
   "settingLabelRecordsInvoiceOriginalsSweep": "Nicht referenzierte Rechnungs-PDFs",
+  "settingLabelReportsDesignImportMaxBytes": "Größte Berichtsentwurfsdatei",
   "settingLabelRetentionUsYears": "Aufbewahrung in den USA, Bundesstaat (Jahre)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
@@ -24322,6 +24356,7 @@
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
+  "settingLabelWorkspaceRestoreMaxBytes": "Größte Konfigurationsdatei zum Wiederherstellen",
   "settingMaxOnly": "Höchstens {max} {unit}",
   "@settingMaxOnly": {
     "description": "#2484 settings: Upper bound.",

@@ -7721,6 +7721,7 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 - Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen, Löhne und Bankgebühren fehlen. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.
+- Jede Kostenzeile wird einmal verteilt, ein Quartal ist also auf den Cent die Summe seiner Monate. Eine Einkaufszeile, die ihren Schreibtisch, ihr Büro oder ihre Etage nennt, zählt dort vor jeder Kategorieregel; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. **Zeilen hinter den Beträgen** öffnet für jede Ressource und jeden Standort die Kostenzeilen hinter dem Betrag, mit der Regel und der Fassung, die jede verteilt hat.
 - Verteilungsregeln brauchen **Tarife und Abrechnungsregeln verwalten**.
 
 **Siehe auch:** [Business-Analysen](help:user.invoicing.bi) · [Das Anlagenverzeichnis](help:user.money.purchases.equipment)
@@ -10620,6 +10621,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 | Der Schutz der Nummernkreise | Ein Neubeginn, der häufiger ist als das in der Nummer gedruckte Datum, wird abgelehnt. | [Nummernkreise](app:/settings/number-sequences), beim Speichern |
 | Die Reifeprüfung | Eine Funktion, die als **Alpha** oder **Beta** eingestuft ist. | Eine Rückfrage, bevor Sie sie einschalten, und ein Abzeichen auf jedem Schalter |
 | Die Prüfung beim Ersetzen des Plans | Das Ersetzen des Grundrisses oder der Einstellungen aus einer Datei. | Eine Warnung, dass es sich nicht rückgängig machen lässt. Der Plan wird abgelehnt, sobald Reservierungen existieren |
+| Die Prüfung der Dateigröße | Eine Datei, die größer ist, als der Space liest: ein Kontoauszug, eine Konfiguration zum Wiederherstellen, eine Lieferanten-E-Rechnung, ein Berichtsentwurf oder Layout, die Bewertungen des Buchhalters. Sie wird abgelehnt, bevor sie gelesen wird, und nichts ändert sich. Die Grenzen sind **Größte Kontoauszugsdatei** (5 MiB, sofern nicht geändert), **Größte Konfigurationsdatei zum Wiederherstellen** (10 MiB), **Größte Lieferanten-E-Rechnungsdatei** (10 MiB), **Größte Berichtsentwurfsdatei** (2 MiB) und **Größte Bewertungsdatei** (2 MiB); der Plattformbetreiber legt sie fest. | „Die Datei ist größer, als diese Stelle liest. Nichts wurde geändert.“ Die Grenzen: [Profile](app:/profiles) → **Alle Arbeitsbereiche (Plattformbetreiber)** → **Plattform-Einstellungen (Standardwerte)**, unter **Geschäft** und **Abrechnungsläufe** |
 
 **Gut zu wissen**
 

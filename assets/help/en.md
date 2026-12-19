@@ -7721,6 +7721,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 - Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation, payroll or bank charges are in it. **Paid out (recorded)** is recorded payments, not a reconciled bank balance.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
+- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
 - Allocation rules need **Manage tariffs and billing rules**.
 
 **See also:** [Business analytics](help:user.invoicing.bi) · [The equipment register](help:user.money.purchases.equipment)
@@ -10620,6 +10621,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 | The number sequence guard | A reset more frequent than the date printed in the number is refused. | [Number sequences](app:/settings/number-sequences), when you save |
 | The maturity check | A feature reviewed as **Alpha** or **Beta**. | A confirmation before you switch it on, and a badge on every switch |
 | The plan replacement check | Replacing the floor plan or the settings from a file. | A warning that it cannot be undone. The plan is refused once reservations exist |
+| The file size guard | A file larger than the space reads: a bank statement, a configuration to restore, a supplier e-invoice, a report design or layout, the accountant's valuations. It is refused before it is read, and nothing changes. The limits are **Largest bank statement file** (5 MiB unless changed), **Largest configuration file to restore** (10 MiB), **Largest supplier e-invoice file** (10 MiB), **Largest report design file** (2 MiB) and **Largest valuation file** (2 MiB), set by the platform operator. | "The file is larger than this place reads. Nothing was changed." The limits: [Profiles](app:/profiles) → **Every workspace (platform owner)** → **Platform settings (defaults)**, under **Business** and **Billing runs** |
 
 **Good to know**
 

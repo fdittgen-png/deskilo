@@ -1754,6 +1754,54 @@ abstract class AppLocalizations {
   /// **'Extra half-day'**
   String get agreementExtraHalfDay;
 
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{basis}, revision {revision}'**
+  String allocationLineByRule(String basis, String revision);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The line names the site and no rule spreads it'**
+  String get allocationLineOnSite;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The line names this place'**
+  String get allocationLinePlaced;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Lines behind the amounts'**
+  String get allocationLinesButton;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'No amount in these months.'**
+  String get allocationLinesEmpty;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The cost lines behind each amount'**
+  String get allocationLinesTitle;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line; the earliest are shown.} other{{count} lines; the earliest are shown.}}'**
+  String allocationLinesTruncated(int count);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get allocationResourcesHeading;
+
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
@@ -1867,6 +1915,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allocation rules'**
   String get allocationRulesTitle;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} placed on the site, {received} received by its resources'**
+  String allocationSiteSummary(String placed, String received);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Sites (never added to the resources)'**
+  String get allocationSitesHeading;
 
   /// Seat amenity chip
   ///
@@ -5848,13 +5908,13 @@ abstract class AppLocalizations {
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 line is claimed by two rules and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules and stay unallocated until one of them goes.}}'**
+  /// **'{count, plural, one{1 line is claimed by two rules, or by a rule and the place it names, and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules, or by a rule and the place they name, and stay unallocated until one of them goes.}}'**
   String biAllocationConflicts(int count);
 
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
-  /// **'The operating costs of the months, spread over levels and offices by the allocation rule in force on each document\'s date, by largest remainder to the cent. Direct, shared and unallocated always add up to the operating costs.'**
+  /// **'The operating costs of the months, each cost line spread once over levels, offices, desks and seats by the allocation rule in force on its document\'s date, by largest remainder to the cent, so a quarter is the sum of its months. A line that names its resource is counted there; one that names only its site and that no rule spreads is counted on the site. Direct, shared and unallocated always add up to the operating costs.'**
   String get biAllocationDefinition;
 
   /// #2582 cost allocation
@@ -9497,6 +9557,12 @@ abstract class AppLocalizations {
   /// **'The answer did not arrive. Nothing is known to have changed; try again.'**
   String get billingAccessFailed;
 
+  /// the title of a card of invoices billed to the customer through a billing access: the debtor as the business names it, and the business (#4950)
+  ///
+  /// In en, this message translates to:
+  /// **'{debtor} at {business}'**
+  String billingAccessGroupNamed(String debtor, String business);
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -9509,7 +9575,7 @@ abstract class AppLocalizations {
   /// **'Nothing open'**
   String get billingAccessGroupSettled;
 
-  /// the billing access of a customer to their own invoices (#4164)
+  /// the title of a card of invoices billed to the customer when the business names no debtor: the business and the card's number among that business's cards (#4164, #4950)
   ///
   /// In en, this message translates to:
   /// **'{business} · account {ref}'**
@@ -26382,7 +26448,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged.'**
+  /// **'The tariff is the default; a member can hold their own conditions — monthly fee, overage rate, discount on supplements, unit prices per service and package, the occupation percentage — proposed by whoever holds Manage commercial agreements and validated by the rules. Seen by the member, the owners and the holders of View commercial agreements; every read is logged. Turned off, agreed prices are kept but not applied; members pay the catalogue price.'**
   String get featurePriceNegotiationsDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -34686,6 +34752,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The region of the business\'s address: the province in Italy, the county in Romania, the state or province of a seller in the United States or Canada — enter it in the legal identity, under “E-invoicing address”'**
   String get invoiceMissingSellerRegion;
+
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'The site or the business changed while this invoice was being prepared: try again.'**
+  String get invoiceMissingSellerSiteChanged;
+
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'The member’s site is in another country whose currency is not the business’s: it is a house, not a site. Add a house abroad for it, or give the member a site in the business’s country.'**
+  String get invoiceMissingSellerSiteNeedsHouse;
 
   /// #2356: invoiceMissingSellerTaxNumber
   ///
@@ -56821,6 +56899,12 @@ abstract class AppLocalizations {
   /// **'A recent export is on record'**
   String get readinessReasonRecentExport;
 
+  /// #5113 one issuer country per business: a site that is a house (ADR 0052)
+  ///
+  /// In en, this message translates to:
+  /// **'A site is in another country whose currency is not the business’s: its members are not invoiced until you add a house abroad for it, give it the business’s country, or move them to another site.'**
+  String get readinessReasonSiteNeedsHouse;
+
   /// #1636 workspace_readiness recovery evidence
   ///
   /// In en, this message translates to:
@@ -64918,6 +65002,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get sessionRosterMine;
 
+  /// #5254 the roster: a queued check-in delivered after the close became a late check-in to review
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review: the check-in arrived after the attendance closed and waits for a decision.'**
+  String get sessionRosterNeedsReview;
+
   /// #3635 the roster: next day button
   ///
   /// In en, this message translates to:
@@ -64929,6 +65019,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No class on this day.'**
   String get sessionRosterNone;
+
+  /// #5254 the roster: a place whose command waits on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get sessionRosterNotSent;
+
+  /// #5254 the roster: how many commands wait on the device
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}'**
+  String sessionRosterNotSentCount(int count);
 
   /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
   ///
@@ -64947,6 +65049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous day'**
   String get sessionRosterPreviousDay;
+
+  /// #5254 the roster: a command kept on the device after its answer was lost
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: not sent yet. It is sent when the connection is back.'**
+  String sessionRosterQueued(String person);
 
   /// #3635 the roster of a closed class: ask that a person marked as not come counts as checked in
   ///
@@ -65536,6 +65644,12 @@ abstract class AppLocalizations {
   /// **'How many days an older app stays accepted after a newer one is available on the slowest channel you distribute it through. The oldest app this installation accepts is raised only once this many days have passed, so every member has time to update.'**
   String get settingHintAppsSupportWindowDays;
 
+  /// #5145 Settings hint: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file of the accountant\'s valuations is refused before it is read, and nothing is imported.'**
+  String get settingHintAssetsValuationImportMaxBytes;
+
   /// #2576 valuation settings
   ///
   /// In en, this message translates to:
@@ -65823,6 +65937,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
   String get settingHintDunningFirstAfterDays;
+
+  /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is received.'**
+  String get settingHintEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting hint.
   ///
@@ -66135,6 +66255,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'report or remove. What the nightly maintenance does with an uploaded invoice PDF that no recorded original names, a day after its upload: report names it in the maintenance record and removes nothing; remove deletes it, which cannot be undone.'**
   String get settingHintRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings hint: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger design or layout file is refused before it is read, and the design is not changed.'**
+  String get settingHintReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -66454,6 +66580,12 @@ abstract class AppLocalizations {
   /// **'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.'**
   String get settingHintVatViesEvidenceDays;
 
+  /// #5145 Settings hint: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'A larger file is refused before it is read, and nothing is restored.'**
+  String get settingHintWorkspaceRestoreMaxBytes;
+
   /// #2484 settings: History button.
   ///
   /// In en, this message translates to:
@@ -66513,6 +66645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support window for older apps'**
   String get settingLabelAppsSupportWindowDays;
+
+  /// #5145 Settings: the largest file of valuations an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest valuation file'**
+  String get settingLabelAssetsValuationImportMaxBytes;
 
   /// #2576 valuation settings
   ///
@@ -66801,6 +66939,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days before a first reminder'**
   String get settingLabelDunningFirstAfterDays;
+
+  /// #5145 Settings: the largest supplier e-invoice the inbox reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest supplier e-invoice file'**
+  String get settingLabelEinvoiceInboxMaxBytes;
 
   /// #4325 settings: Setting label.
   ///
@@ -67113,6 +67257,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unreferenced invoice PDFs'**
   String get settingLabelRecordsInvoiceOriginalsSweep;
+
+  /// #5145 Settings: the largest report design or layout file an import reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest report design file'**
+  String get settingLabelReportsDesignImportMaxBytes;
 
   /// #2571 retention settings
   ///
@@ -67431,6 +67581,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT-number check freshness'**
   String get settingLabelVatViesEvidenceDays;
+
+  /// #5145 Settings: the largest configuration file a restore reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest configuration file to restore'**
+  String get settingLabelWorkspaceRestoreMaxBytes;
 
   /// #2484 settings: Upper bound.
   ///

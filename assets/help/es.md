@@ -7721,6 +7721,7 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 - Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones, nóminas ni comisiones bancarias. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.
+- Cada línea de coste se reparte una sola vez: un trimestre es, al céntimo, la suma de sus meses. Una línea de compra que nombra su mesa, su despacho o su planta cuenta allí antes de cualquier regla de categoría; una que solo nombra su sede y que ninguna regla reparte cuenta en la sede. **Líneas detrás de los importes** abre, para cada recurso y cada sede, las líneas de coste que forman su importe, con la regla y la revisión que repartieron cada una.
 - Las reglas de reparto requieren **Gestionar tarifas y reglas de facturación**.
 
 **Véase también:** [Análisis de negocio](help:user.invoicing.bi) · [El registro de equipos](help:user.money.purchases.equipment)
@@ -10620,6 +10621,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 | La protección de la serie de numeración | Se rechaza un reinicio más frecuente que la fecha impresa en el número. | [Series de numeración](app:/settings/number-sequences), al guardar |
 | El control de madurez | Una función evaluada como **Alfa** o **Beta**. | Una confirmación antes de activarla y una insignia en cada interruptor |
 | El control de sustitución del plano | Sustituir el plano o los ajustes desde un archivo. | Un aviso de que no se puede deshacer. El plano se rechaza cuando ya existen reservas |
+| El control del tamaño de los archivos | Un archivo mayor de lo que el espacio lee: un extracto bancario, una configuración para restaurar, una factura electrónica de proveedor, un diseño o una maquetación de documento, las valoraciones del contable. Se rechaza antes de leerse y nada cambia. Los límites son **Tamaño máximo de un extracto bancario** (5 MiB salvo cambio), **Tamaño máximo de un archivo de configuración para restaurar** (10 MiB), **Tamaño máximo de una factura electrónica de proveedor** (10 MiB), **Tamaño máximo de un archivo de diseño de documento** (2 MiB) y **Tamaño máximo de un archivo de valoraciones** (2 MiB), que fija el operador de la plataforma. | «El archivo es más grande de lo que admite este lugar. No se ha cambiado nada.» Los límites: [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Ajustes de la plataforma (valores por defecto)**, en **Negocio** y **Ciclos de facturación** |
 
 **Conviene saber**
 

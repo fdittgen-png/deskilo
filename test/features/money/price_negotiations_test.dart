@@ -65,6 +65,13 @@ void main() {
     expect(s.negotiated?.defaultFeeCents, 25000);
     expect(s.negotiated?.feeCents, 15000);
     expect(s.negotiated?.overageFeeCents, isNull);
+    expect(s.negotiated?.applied, isTrue, reason: 'a server before #5248 applied every active deal');
+    // #5248 — with Price negotiations off the deal is reported, not applied.
+    final off = NegotiatedTariff.fromJson({
+      'default_fee_cents': 25000, 'default_overage_fee_cents': 1200, 'fee_cents': 15000,
+      'active': true, 'applied': false,
+    });
+    expect((off.active, off.applied), (true, false));
     // An older server without the block still parses.
     expect(Statement.fromRpc({
       'period': '2026-05', 'subscription_pct': 100, 'fee_cents': 1,

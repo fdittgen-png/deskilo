@@ -78,8 +78,9 @@ class BiModuleView {
   )
   details;
 
-  /// #2582 — what the card offers beyond reading it (the allocation rules).
-  final Widget Function(BuildContext context)? action;
+  /// #2582 — what the card offers beyond reading it (the allocation rules,
+  /// #5208 the lines behind the amounts of [BiResult]).
+  final Widget Function(BuildContext context, BiResult result)? action;
 
   /// #3294 — the name of one of the module's own rows (a cohort, a level,
   /// a customer's rank); null leaves the row's label.
@@ -486,7 +487,7 @@ class _Result extends ConsumerWidget {
                   key: const ValueKey('bi-drill-restricted'),
                   style: small,
                 ),
-        if (view.action case final action?) action(context),
+        if (view.action case final action?) action(context, result),
       ],
     );
   }
