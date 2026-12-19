@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # #4474 -- the till terminal firmware on every change to it: the host tests of its rules and screens, its generated
 # texts, both board images built with the pinned ESP-IDF, and the images kept as an artifact. The board itself is
-# qualified on the bench, not here.
+# qualified on the bench, not here. #4453 -- the trigger paths cover every repository file the host tests and the build read
+# (test/tool/firmware_change_classifier_test.dart).
 name: CI · Till firmware
 
 permissions:
@@ -14,7 +15,13 @@ on:
       - 'contracts/embedded_till/**'
       - 'test/fixtures/device_pairing_codes.json'
       - 'tools/build_till_strings.py'
+      - 'test/fixtures/usb_link_frames.json'
+      - 'test/fixtures/usb_link_proof.json'
+      - 'test/fixtures/usb_link_hello.json'
+      - 'tools/till_flash.py'
+      - 'tools/till_flash_test.py'
       - 'tools/till_provision.py'
+      - 'tools/till_provision_test.py'
       - '.github/workflows/till-firmware.yml'
   push:
     branches: [master]
@@ -23,7 +30,13 @@ on:
       - 'contracts/embedded_till/**'
       - 'test/fixtures/device_pairing_codes.json'
       - 'tools/build_till_strings.py'
+      - 'test/fixtures/usb_link_frames.json'
+      - 'test/fixtures/usb_link_proof.json'
+      - 'test/fixtures/usb_link_hello.json'
+      - 'tools/till_flash.py'
+      - 'tools/till_flash_test.py'
       - 'tools/till_provision.py'
+      - 'tools/till_provision_test.py'
       - '.github/workflows/till-firmware.yml'
   workflow_dispatch:
 

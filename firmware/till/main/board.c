@@ -5,7 +5,9 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "shared_spi.h"
 
 static const char *TAG = "board";
 #define LCD_HOST SPI2_HOST
@@ -16,6 +18,38 @@ static const char *TAG = "board";
 
 static esp_lcd_panel_io_handle_t s_io;
 static spi_device_handle_t s_touch;
+
+// #4453 -- the panel and the touch share SPI2: every call on it goes through shared_spi (one holder at a time, bounded
+// waits and transfers); these are its bus calls on this board
+static SemaphoreHandle_t s_bus_sem;
+static shared_spi_t s_bus;
+static bool bus_take(void *ctx, uint32_t wait_ms) {
+    TickType_t t = pdMS_TO_TICKS(wait_ms);
+    return xSemaphoreTake(s_bus_sem, t ? t : 1) == pdTRUE;
+}
+static void bus_give(void *ctx) { xSemaphoreGive(s_bus_sem); }
+static bool bus_give_from_isr(void *ctx) {
+    BaseType_t woken = pdFALSE;
+    xSemaphoreGiveFromISR(s_bus_sem, &woken);
+    return woken == pdTRUE;
+}
+static int bus_lcd_param(void *ctx, uint8_t cmd, const uint8_t *data, size_t len) {
+    return esp_lcd_panel_io_tx_param(s_io, cmd, data, len) == ESP_OK ? 0 : -1;
+}
+static int bus_lcd_color(void *ctx, uint8_t cmd, const void *pixels, size_t len) {
+    return esp_lcd_panel_io_tx_color(s_io, cmd, pixels, len) == ESP_OK ? 0 : -1;
+}
+static int bus_touch_xfer(void *ctx, const uint8_t *tx, uint8_t *rx, size_t len) {
+    spi_transaction_t tr = {.length = len * 8, .tx_buffer = tx, .rx_buffer = rx};
+    return spi_device_polling_transmit(s_touch, &tr) == ESP_OK ? 0 : -1;
+}
+static const shared_spi_ops_t BUS_OPS = {.take = bus_take, .give = bus_give, .give_from_isr = bus_give_from_isr,
+                                         .lcd_param = bus_lcd_param, .lcd_color = bus_lcd_color,
+                                         .touch_xfer = bus_touch_xfer};
+static esp_err_t bus_err(int rc) {
+    return rc == SHARED_SPI_OK ? ESP_OK : rc == SHARED_SPI_BUSY ? ESP_ERR_TIMEOUT
+         : rc == SHARED_SPI_TOO_LONG ? ESP_ERR_INVALID_SIZE : ESP_FAIL;
+}
 
 typedef struct { uint8_t cmd; uint8_t data[16]; uint8_t len; uint16_t delay_ms; } init_cmd_t;
 #if CONFIG_DESKILO_BOARD_E32R28T
@@ -64,6 +98,8 @@ static const init_cmd_t INIT[] = {
 };
 #endif
 
+static bool drawn_isr(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *e, void *ctx);
+
 esp_err_t board_init(void) {
     gpio_config_t bl = {.pin_bit_mask = 1ULL << PIN_LCD_BL, .mode = GPIO_MODE_OUTPUT};
     ESP_ERROR_CHECK(gpio_config(&bl));
@@ -82,8 +118,15 @@ esp_err_t board_init(void) {
     esp_lcd_panel_io_spi_config_t io = {.dc_gpio_num = PIN_LCD_DC, .cs_gpio_num = PIN_LCD_CS, .pclk_hz = LCD_CLOCK_HZ,
                                         .lcd_cmd_bits = 8, .lcd_param_bits = 8, .spi_mode = 0, .trans_queue_depth = 4};
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)LCD_HOST, &io, &s_io));
+    s_bus_sem = xSemaphoreCreateBinary();
+    if (!s_bus_sem) return ESP_ERR_NO_MEM;
+    xSemaphoreGive(s_bus_sem);
+    shared_spi_init(&s_bus, &BUS_OPS, NULL, MAX_TRANSFER);
+    // the end of every pixel transfer frees the bus, whether or not anyone asked to be told (board_on_drawn)
+    const esp_lcd_panel_io_callbacks_t cbs = {.on_color_trans_done = drawn_isr};
+    ESP_ERROR_CHECK(esp_lcd_panel_io_register_event_callbacks(s_io, &cbs, NULL));
     for (size_t i = 0; i < sizeof(INIT) / sizeof(INIT[0]); i++) {
-        ESP_ERROR_CHECK(esp_lcd_panel_io_tx_param(s_io, INIT[i].cmd, INIT[i].data, INIT[i].len));
+        ESP_ERROR_CHECK(bus_err(shared_spi_lcd_param(&s_bus, INIT[i].cmd, INIT[i].data, INIT[i].len)));
         if (INIT[i].delay_ms) vTaskDelay(pdMS_TO_TICKS(INIT[i].delay_ms));
     }
     spi_device_interface_config_t t = {.clock_speed_hz = TOUCH_CLOCK_HZ, .mode = 0, .spics_io_num = PIN_TOUCH_CS, .queue_size = 1};
@@ -94,33 +137,21 @@ esp_err_t board_init(void) {
 
 void board_backlight(bool on) { gpio_set_level(PIN_LCD_BL, on ? 1 : 0); }
 
-// #4508 -- the end of a pixel transfer, told to whoever drew
+// #4508 -- the end of a pixel transfer, told to whoever drew, once the bus is free again
 static void (*s_drawn)(void *);
 static void *s_drawn_ctx;
 static bool drawn_isr(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *e, void *ctx) {
+    bool woken = shared_spi_lcd_done_isr(&s_bus);
     if (s_drawn) s_drawn(s_drawn_ctx);
-    return false;
+    return woken;
 }
 void board_on_drawn(void (*done)(void *ctx), void *ctx) {
-    s_drawn = done;
     s_drawn_ctx = ctx;
-    const esp_lcd_panel_io_callbacks_t cbs = {.on_color_trans_done = drawn_isr};
-    ESP_ERROR_CHECK(esp_lcd_panel_io_register_event_callbacks(s_io, &cbs, NULL));
+    s_drawn = done;
 }
 
 esp_err_t board_draw(int x0, int y0, int x1, int y1, const void *pixels) {
-    uint8_t ca[4] = {x0 >> 8, x0 & 0xFF, (x1 - 1) >> 8, (x1 - 1) & 0xFF};
-    uint8_t ra[4] = {y0 >> 8, y0 & 0xFF, (y1 - 1) >> 8, (y1 - 1) & 0xFF};
-    ESP_ERROR_CHECK(esp_lcd_panel_io_tx_param(s_io, 0x2A, ca, 4));
-    ESP_ERROR_CHECK(esp_lcd_panel_io_tx_param(s_io, 0x2B, ra, 4));
-    return esp_lcd_panel_io_tx_color(s_io, 0x2C, pixels, (size_t)(x1 - x0) * (y1 - y0) * 2);
-}
-
-static uint16_t xpt_read(uint8_t cmd) {
-    uint8_t tx[3] = {cmd, 0, 0}, rx[3] = {0};
-    spi_transaction_t tr = {.length = 24, .tx_buffer = tx, .rx_buffer = rx};
-    if (spi_device_polling_transmit(s_touch, &tr) != ESP_OK) return 0;
-    return (uint16_t)(((rx[1] << 8) | rx[2]) >> 3) & 0x0FFF;
+    return bus_err(shared_spi_lcd_draw(&s_bus, x0, y0, x1, y1, pixels));
 }
 
 // XPT2046 raw range of the 4.0" panel as the vendor gives it; a calibration replaces it (touch_cal_t). Landscape: the panel's
@@ -133,23 +164,41 @@ static touch_cal_t s_cal;
 static bool s_cal_set;
 void board_touch_set_cal(const touch_cal_t *cal) { s_cal = *cal; s_cal_set = true; }
 
-bool board_touch_raw(int *rx, int *ry) {
-    if (gpio_get_level(PIN_TOUCH_IRQ) != 0) return false;
+// The XPT2046 read four times on each axis, the bus held once for the eight readings. -1: the bus was not free (a pixel
+// transfer did not end within its bound) or the reading failed; 0: not touched; 1: touched.
+static int touch_sample(int *rx, int *ry) {
+    if (gpio_get_level(PIN_TOUCH_IRQ) != 0) return 0;
+    static const uint8_t cmds[SHARED_SPI_TOUCH_MAX_READS] = {0xD0, 0x90, 0xD0, 0x90, 0xD0, 0x90, 0xD0, 0x90};
+    uint16_t v[SHARED_SPI_TOUCH_MAX_READS];
+    if (shared_spi_touch_read(&s_bus, cmds, SHARED_SPI_TOUCH_MAX_READS, v) != SHARED_SPI_OK) return -1;
     int sx = 0, sy = 0;
-    for (int i = 0; i < 4; i++) { sx += xpt_read(0xD0); sy += xpt_read(0x90); }
-    *rx = sx / 4;
-    *ry = sy / 4;
-    return true;
+    for (int i = 0; i < SHARED_SPI_TOUCH_MAX_READS; i += 2) { sx += v[i]; sy += v[i + 1]; }
+    *rx = sx / (SHARED_SPI_TOUCH_MAX_READS / 2);
+    *ry = sy / (SHARED_SPI_TOUCH_MAX_READS / 2);
+    return 1;
 }
 
+bool board_touch_raw(int *rx, int *ry) { return touch_sample(rx, ry) == 1; }
+
 bool board_touch(int *x, int *y) {
-    int rx, ry;
-    if (!board_touch_raw(&rx, &ry)) return false;
+    // a sample the bus could not give keeps the last answer: a press is not let go by a busy bus
+    static bool last;
+    static int lx, ly;
+    int rx, ry, got = touch_sample(&rx, &ry);
+    if (got < 0) {
+        if (last) { *x = lx; *y = ly; }
+        return last;
+    }
+    last = false;
+    if (!got) return false;
     if (!s_cal_set) {
         touch_cal_t d = board_touch_cal_default();
         board_touch_set_cal(&d);
     }
     touch_cal_map(&s_cal, BOARD_LCD_W, BOARD_LCD_H, rx, ry, x, y);
+    lx = *x;
+    ly = *y;
+    last = true;
     return true;
 }
 
