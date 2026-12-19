@@ -41374,10 +41374,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRosterMine => 'Les miennes';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'À examiner : le pointage est arrivé après la clôture des présences et attend une décision.';
+
+  @override
   String get sessionRosterNextDay => 'Jour suivant';
 
   @override
   String get sessionRosterNone => 'Aucun cours ce jour-là.';
+
+  @override
+  String get sessionRosterNotSent => 'Pas encore envoyé';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications pas encore envoyées',
+      one: '$count modification pas encore envoyée',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Participants';
@@ -41388,6 +41406,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Jour précédent';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person : pas encore envoyé. L\'envoi se fera dès le retour de la connexion.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Signaler un pointage tardif';

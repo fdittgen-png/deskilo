@@ -64702,6 +64702,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get sessionRosterMine;
 
+  /// #5254 the roster: a queued check-in delivered after the close became a late check-in to review
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review: the check-in arrived after the attendance closed and waits for a decision.'**
+  String get sessionRosterNeedsReview;
+
   /// #3635 the roster: next day button
   ///
   /// In en, this message translates to:
@@ -64713,6 +64719,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No class on this day.'**
   String get sessionRosterNone;
+
+  /// #5254 the roster: a place whose command waits on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get sessionRosterNotSent;
+
+  /// #5254 the roster: how many commands wait on the device
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}'**
+  String sessionRosterNotSentCount(int count);
 
   /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
   ///
@@ -64731,6 +64749,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous day'**
   String get sessionRosterPreviousDay;
+
+  /// #5254 the roster: a command kept on the device after its answer was lost
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: not sent yet. It is sent when the connection is back.'**
+  String sessionRosterQueued(String person);
 
   /// #3635 the roster of a closed class: ask that a person marked as not come counts as checked in
   ///

@@ -41192,10 +41192,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRosterMine => 'Las mías';
 
   @override
+  String get sessionRosterNeedsReview =>
+      'Pendiente de revisión: el registro llegó después del cierre de la asistencia y espera una decisión.';
+
+  @override
   String get sessionRosterNextDay => 'Día siguiente';
 
   @override
   String get sessionRosterNone => 'No hay clases este día.';
+
+  @override
+  String get sessionRosterNotSent => 'Aún no enviado';
+
+  @override
+  String sessionRosterNotSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios aún no enviados',
+      one: '$count cambio aún no enviado',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionRosterParticipants => 'Participantes';
@@ -41206,6 +41224,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Día anterior';
+
+  @override
+  String sessionRosterQueued(String person) {
+    return '$person: aún no enviado. Se enviará en cuanto vuelva la conexión.';
+  }
 
   @override
   String get sessionRosterReportLate => 'Comunicar un registro tardío';

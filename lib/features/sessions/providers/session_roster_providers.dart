@@ -3,11 +3,16 @@
 // #3635 (studio S6) -- the roster port, its commands, and what the roster pages read: the sessions of a day and the people
 // of one session. The Demo overrides the port.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../../core/trace/trace_logger.dart';
 import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider, workspaceContextProvider;
+import '../application/roster_outbox.dart';
 import '../application/session_roster_commands.dart';
+import '../data/prefs_roster_outbox_store.dart';
 import '../data/supabase_session_roster.dart';
+import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 
 /// Where rosters are read and attendance is written. The Demo overrides it.
@@ -17,8 +22,54 @@ final sessionRosterPortProvider = Provider<SessionRosterPort>(
 
 /// The commands of the roster pages: one per port, so a lost answer is recovered with the same request id.
 final sessionRosterCommandsProvider = Provider<SessionRosterCommands>(
-  (ref) => SessionRosterCommands(ref.watch(sessionRosterPortProvider)),
+  (ref) => SessionRosterCommands(
+    ref.watch(sessionRosterPortProvider),
+    queue: RosterCommandQueue(owner: ref.watch(rosterOutboxOwnerProvider), keep: ref.watch(rosterOutboxProvider).queue),
+  ),
 );
+
+/// #5254 -- where the roster's unsent commands are kept on the device. Tests keep them in memory.
+@visibleForTesting
+final rosterOutboxStoreProvider = Provider<RosterOutboxStore>((ref) => const PrefsRosterOutboxStore());
+
+/// #5254 -- the owner of a business's queued roster commands: the installation and the signed-in account. Nobody until
+/// the app wires it (`rosterOutboxOwnerFromApp`): the Demo and the tests then keep nothing.
+final rosterOutboxOwnerProvider = Provider<RosterOutboxOwner? Function(String workspaceId)>((ref) => (_) => null);
+
+/// #5254 -- the roster's queue of unsent commands, delivered through the roster port.
+final rosterOutboxProvider = Provider<RosterOutbox>(
+  (ref) => RosterOutbox(ref.watch(rosterOutboxStoreProvider), ref.watch(sessionRosterPortProvider)),
+);
+
+/// #5254 -- the signed-in owner's queued commands of one session, read after the roster (whose read delivers them).
+final rosterOutboxEntriesProvider = FutureProvider.autoDispose
+    .family<List<RosterOutboxEntry>, ({String workspaceId, String sessionId})>((ref, key) async {
+      final owner = ref.watch(rosterOutboxOwnerProvider)(key.workspaceId);
+      if (owner == null) return const [];
+      final outbox = ref.watch(rosterOutboxProvider);
+      try {
+        await ref.watch(sessionRosterProvider(key).future);
+      } on Object catch (e, st) {
+        // the roster could not be read (offline): what is queued is still shown
+        TraceLogger.instance.warn('sessions', 'the roster was not read; its queue is shown', error: e, stackTrace: st);
+      }
+      return [
+        for (final e in await outbox.entries(owner))
+          if (e.sessionId == key.sessionId) e,
+      ];
+    });
+
+/// #5254 -- sends the owner's queued commands before the roster is read, so the roster shows what the server made of them.
+Future<void> _deliverQueued(Ref ref, String workspaceId) async {
+  final owner = ref.read(rosterOutboxOwnerProvider)(workspaceId);
+  if (owner == null) return;
+  try {
+    await ref.read(rosterOutboxProvider).deliver(owner);
+  } on Object catch (e, st) {
+    // the queue on the device could not be read or written: the roster is read all the same
+    TraceLogger.instance.warn('sessions', 'the roster queue could not be delivered', error: e, stackTrace: st);
+  }
+}
 
 /// #4691 -- midnight of the business date [day] plus [days], on the business's own clock (the context's calendar; the
 /// device's while it is read).
@@ -61,7 +112,9 @@ final rosterTeachesProvider = FutureProvider.autoDispose
 /// The people of one session.
 final sessionRosterProvider = FutureProvider.autoDispose
     .family<SessionRoster, ({String workspaceId, String sessionId})>(
-      (ref, key) => ref
-          .watch(sessionRosterPortProvider)
-          .roster(key.workspaceId, key.sessionId),
+      (ref, key) async {
+        final port = ref.watch(sessionRosterPortProvider);
+        await _deliverQueued(ref, key.workspaceId);
+        return port.roster(key.workspaceId, key.sessionId);
+      },
     );
