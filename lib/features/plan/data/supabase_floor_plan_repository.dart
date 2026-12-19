@@ -166,6 +166,9 @@ class SupabaseFloorPlanRepository
   /// #4822 — the images do not depend on the rooms, so they are read
   /// beside the room → desk → seat chain instead of after it: one round
   /// trip fewer before the plan shows.
+  ///
+  /// #5277 — each table read counts its first page, so a table that fits in
+  /// one page is one round trip, not a page and the empty page after it.
   Future<Map<String, dynamic>> _fetchPlanRows(String levelId) async {
     final imagesRead = fetchAllPages(
       table: 'plan_images',
@@ -174,6 +177,7 @@ class SupabaseFloorPlanRepository
           .select()
           .eq('level_id', levelId)
           .order('id', ascending: true),
+      countFirstPage: true,
     );
     // Future.wait, not a record's `.wait`: a failure keeps its own type,
     // which the cache's read-failure classification depends on.
@@ -193,6 +197,7 @@ class SupabaseFloorPlanRepository
           .select()
           .eq('level_id', levelId)
           .order('id', ascending: true),
+      countFirstPage: true,
     );
     final officeIds =
         officeRows.map((row) => row['id'] as String).toList();
@@ -204,6 +209,7 @@ class SupabaseFloorPlanRepository
         table: 'desks',
         ids: officeIds,
         build: (chunk) => _client.from(ServerTable.desks).select().inFilter('office_id', chunk).order('id', ascending: true),
+        countFirstPage: true,
       );
       final deskIds = deskRows.map((row) => row['id'] as String).toList();
       if (deskIds.isNotEmpty) {
@@ -211,6 +217,7 @@ class SupabaseFloorPlanRepository
           table: 'seats',
           ids: deskIds,
           build: (chunk) => _client.from(ServerTable.seats).select().inFilter('desk_id', chunk).order('id', ascending: true),
+          countFirstPage: true,
         );
       }
     }
