@@ -36,12 +36,13 @@ begin
       'invoice_number', (select i.number from public.invoices i where i.id = l.invoice_id),
       -- #5136 L3: whose payment a line that names no invoice is.
       'payment_member_id', case when l.invoice_id is null then
-          (select le.member_id from public.ledger_entries le where le.id = l.payment_ledger_id) end,
+          (select c.member_id from public.bank_line_customer_payments c
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       'payment_member_name', case when l.invoice_id is null and l.payment_ledger_id is not null then
           (select coalesce(nullif(m.managed_name, ''),
                            (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
-             from public.ledger_entries le join public.members m on m.id = le.member_id
-            where le.id = l.payment_ledger_id) end,
+             from public.bank_line_customer_payments c join public.members m on m.id = c.member_id
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
       'bill_payment', l.outgoing_payment_id is not null and exists (
           select 1 from public.purchase_settlement_allocations a

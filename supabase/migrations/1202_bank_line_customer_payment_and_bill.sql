@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two append-only tables; three commands; unmatch_bank_line_in_v1, bank_statement_lines_v1, bank_statements_v1 and
---  refuse_match_of_moved_credit and customer_statement_items restated whole with their parameters unchanged;
---  payment_used_cents and move_payment_credit_v1 patched at anchors; no new line state)
+-- (two append-only tables; three commands; one trigger on ledger_credit_moves; customer_statement_items restated whole
+--  with its parameters unchanged;
+--  refuse_match_of_moved_credit, payment_used_cents, unmatch_bank_line_in_v1 and bank_statement_lines_v1 patched at
+--  anchors; bank_statements_v1 restated whole; no new line state)
 --
 -- #5136 checkpoint 4a -- two more ends of a bank line, and their undo (rows L3 and L5 of "What a line can become").
 --
@@ -17,7 +18,7 @@
 --       no invoice, is reversed by a correcting refund charge of the same amount on the same member (as a till
 --       reversal's payment is), kept on record with the reason (bank_line_payment_reversals); from then on it counts
 --       as used whole (payment_used_cents), is never matched (refuse_match_of_moved_credit) or moved
---       (move_payment_credit_v1), and leaves the customer's statement (customer_statement_items); the line is open
+--       (ledger_credit_moves_refuse_taken_back), and leaves the customer's statement (customer_statement_items); the line is open
 --       again. A credit assigned to an invoice or moved since is refused (DKB04: undo that first); a credit dated in
 --       a closed period of the books is refused (DKB06).
 --       This also ends the 'recorded' line an undone match leaves behind.
@@ -120,8 +121,7 @@ $patch$;
 revoke execute on function public.refuse_match_of_moved_credit() from public, anon, authenticated;
 
 -- ── a taken-back payment is spent nowhere ───────────────────────────────────
--- It counts as used whole (as a till reversal's payment does) and is never moved (patched at asserted anchors), and it
--- leaves the customer's statement (restated whole: a third patch since 0751 would pass the ceiling).
+-- It counts as used whole (as a till reversal's payment does), is never moved, and leaves the customer's statement.
 
 do $patch$
 declare
@@ -138,25 +138,20 @@ $n$);
 end
 $patch$;
 
-do $patch$
-declare
-  v_def text := pg_get_functiondef('public.move_payment_credit_v1(uuid, uuid, text, uuid)'::regprocedure);
+-- a taken-back payment is moved to no one: refused where a move is recorded, whatever records it
+create or replace function public.refuse_move_of_taken_back_credit()
+returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$  if exists (select 1 from public.invoice_match_payments p
-              where p.payment_ledger_id = p_credit_id or p.credit_ledger_id = p_credit_id)
-$o$,
-    $n$  if exists (select 1 from public.bank_line_payment_reversals b
-              where b.payment_ledger_id = p_credit_id or b.reversal_ledger_id = p_credit_id) then
+  if exists (select 1 from public.bank_line_payment_reversals b
+              where b.payment_ledger_id = new.from_credit_id or b.reversal_ledger_id = new.from_credit_id) then
     raise exception 'this payment was taken back from its bank movement' using errcode = 'DKB01';
   end if;
-  if exists (select 1 from public.invoice_match_payments p
-              where p.payment_ledger_id = p_credit_id or p.credit_ledger_id = p_credit_id)
-$n$);
-  if v_def is null then raise exception 'move_payment_credit_v1: anchor 1 is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
-end
-$patch$;
+  return new;
+end;
+$fn$;
+revoke execute on function public.refuse_move_of_taken_back_credit() from public, anon, authenticated;
+create trigger ledger_credit_moves_refuse_taken_back before insert on public.ledger_credit_moves
+  for each row execute function public.refuse_move_of_taken_back_credit();
 
 -- restates 0751: 2 of 85 lines change
 CREATE OR REPLACE FUNCTION public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone)
@@ -369,10 +364,13 @@ $o$,
     raise exception 'this movement settles no invoice' using errcode = 'DKB01';
   end if;
 
-  -- #5136 L3: a payment that names no invoice is taken back from the line. Nothing assigned it to an invoice or moved
-  -- it since; a correcting refund charge of the same amount on the same member reverses its credit, as a till
-  -- reversal's does, and the credit counts as used whole (payment_used_cents); the line is open again. The reason stays in the record, which the member cannot read.
-  if v_line.invoice_id is null then
+  -- #5136 L3: a customer's payment taken from the line (take_bank_line_payment_v1) is taken back. Nothing assigned it
+  -- to an invoice or moved it since; a correcting refund charge of the same amount on the same member reverses its
+  -- credit, as a till reversal's does, and the credit counts as used whole (payment_used_cents); the line is open
+  -- again. The reason stays in the record, which the member cannot read. A line a match left (0660) is not this.
+  if v_line.invoice_id is null
+     and exists (select 1 from public.bank_line_customer_payments c
+                  where c.line_id = v_line.id and c.payment_ledger_id = v_line.payment_ledger_id) then
     select * into v_credit from public.ledger_entries where id = v_line.payment_ledger_id for update;
     if exists (select 1 from public.invoice_match_payments p
                 where p.payment_ledger_id = v_credit.id or p.credit_ledger_id = v_credit.id)
@@ -588,12 +586,13 @@ $o$,
     $n$      'invoice_number', (select i.number from public.invoices i where i.id = l.invoice_id),
       -- #5136 L3: whose payment a line that names no invoice is.
       'payment_member_id', case when l.invoice_id is null then
-          (select le.member_id from public.ledger_entries le where le.id = l.payment_ledger_id) end,
+          (select c.member_id from public.bank_line_customer_payments c
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       'payment_member_name', case when l.invoice_id is null and l.payment_ledger_id is not null then
           (select coalesce(nullif(m.managed_name, ''),
                            (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
-             from public.ledger_entries le join public.members m on m.id = le.member_id
-            where le.id = l.payment_ledger_id) end,
+             from public.bank_line_customer_payments c join public.members m on m.id = c.member_id
+            where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
       'bill_payment', l.outgoing_payment_id is not null and exists (
           select 1 from public.purchase_settlement_allocations a

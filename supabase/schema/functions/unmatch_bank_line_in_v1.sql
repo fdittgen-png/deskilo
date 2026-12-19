@@ -69,10 +69,13 @@ begin
     raise exception 'this movement settles no invoice' using errcode = 'DKB01';
   end if;
 
-  -- #5136 L3: a payment that names no invoice is taken back from the line. Nothing assigned it to an invoice or moved
-  -- it since; a correcting refund charge of the same amount on the same member reverses its credit, as a till
-  -- reversal's does, and the credit counts as used whole (payment_used_cents); the line is open again. The reason stays in the record, which the member cannot read.
-  if v_line.invoice_id is null then
+  -- #5136 L3: a customer's payment taken from the line (take_bank_line_payment_v1) is taken back. Nothing assigned it
+  -- to an invoice or moved it since; a correcting refund charge of the same amount on the same member reverses its
+  -- credit, as a till reversal's does, and the credit counts as used whole (payment_used_cents); the line is open
+  -- again. The reason stays in the record, which the member cannot read. A line a match left (0660) is not this.
+  if v_line.invoice_id is null
+     and exists (select 1 from public.bank_line_customer_payments c
+                  where c.line_id = v_line.id and c.payment_ledger_id = v_line.payment_ledger_id) then
     select * into v_credit from public.ledger_entries where id = v_line.payment_ledger_id for update;
     if exists (select 1 from public.invoice_match_payments p
                 where p.payment_ledger_id = v_credit.id or p.credit_ledger_id = v_credit.id)

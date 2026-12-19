@@ -21,7 +21,7 @@
 -- payment: the bill is open again; the undo of the link alone (unreconcile_bank_line_out_v1) leaves the bill paid.
 -- The commands are not anon's and the records are written by nobody.
 begin;
-select plan(57);
+select plan(58);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -331,15 +331,16 @@ select is(pg_temp.reverse('payer', pg_temp.v('l3'), 'wrong bill', '00000000-0000
 select is(pg_temp.pay('payer', pg_temp.v('l3'), 3, '00000000-0000-4000-8000-0000085303a2') ->> 'status',
           'reconciled', 'L3 pays the bill again');
 select is(pg_temp.as_json('payer', format('select public.unreconcile_bank_line_out_v1(%L, %L, %L)',
-            pg_temp.v('l3'), 'other line', '00000000-0000-4000-8000-0000085304a2')) ->> 'status'
-          || '/' || (select state from public.outgoing_payments where request_id = '00000000-0000-4000-8000-0000085303a2')
+            pg_temp.v('l3'), 'other line', '00000000-0000-4000-8000-0000085304a2')) ->> 'status',
+          'open', 'the undo of the link alone opens the line');
+select is((select state from public.outgoing_payments where request_id = '00000000-0000-4000-8000-0000085303a2')
           || '/' || (select public.purchase_obligation_json(o) ->> 'remaining_cents'
                        from public.purchase_obligations o where o.id = pg_temp.v('ob')::uuid),
-          'open/reported/0', 'the undo of the link alone leaves the bill paid by a payment reported as made');
+          'reported/0', 'and leaves the bill paid by a payment reported as made');
 
 -- ── a closed period, the grants ─────────────────────────────────────────────
 insert into public.book_periods (workspace_id, period_from, period_to, reason)
-values (pg_temp.v('ws')::uuid, '2026-10-01', '2026-10-31', 'October closed');
+values (pg_temp.v('ws')::uuid, '2026-10-01', '2026-10-31', 'owner');
 select is(pg_temp.undo_in('biller', pg_temp.v('l1'), 'too late', '00000000-0000-4000-8000-0000085302a3') ->> 'refused',
           'DKB06', 'a payment dated in a closed period of the books is not taken back');
 select ok(not has_function_privilege('anon', 'public.take_bank_line_payment_v1(uuid, uuid, uuid)', 'execute')
