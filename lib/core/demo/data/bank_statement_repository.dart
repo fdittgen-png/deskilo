@@ -8,14 +8,14 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
+import 'bank_accounts_and_returns.dart';
 import 'bank_line_ends.dart';
-import 'bank_line_returns.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
 
 // #4496 -- the Demo's bank accounts are seeded with its statements.
-export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankAccountsOf;
+export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBankAccountsOf;
 
 /// The bank statements in memory, with the server's rules the screens
 /// show (import_bank_statement_v1 and the line decisions of #2380): the

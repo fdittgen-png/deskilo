@@ -629,6 +629,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
 10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez **Confirmer**.
 11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
+12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
 
 **Bon à savoir**
 
@@ -640,6 +641,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter.
 - **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
 - Deux mouvements appariés comme virement entre vos propres comptes n'enregistrent rien en comptabilité : les deux sont mis de côté comme tel et se nomment l'un l'autre. Les apparier demande à la fois **Émettre les factures et rapprocher les paiements** et **Enregistrer les paiements aux membres**. Rouvrir l'un rouvre les deux.
+- Un retour annule chaque paiement fait par le mouvement sortant, avec votre motif, et une facture qu'il a payée est de nouveau due ; les deux mouvements sont mis de côté comme paiement revenu et se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.
 - Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
 - Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, qui doit être remboursé de ce montant et confirmé. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.

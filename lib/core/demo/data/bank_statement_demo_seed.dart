@@ -12,7 +12,6 @@ import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
-import '../../text/collation.dart';
 import 'bank_line_ends.dart';
 import 'bank_reconciliation_fixture.dart';
 import 'bank_statement_repository.dart';
@@ -23,10 +22,10 @@ import 'demo_money.dart';
 export 'bank_line_ends.dart' show DemoPurchaseBankBills;
 
 /// The demo's account at its bank (a valid Swiss IBAN of the demo).
-const _demoAccount = 'CH9300762011623852957';
+const demoBankIban = 'CH9300762011623852957';
 
 /// #5285 -- the Demo's savings account, and the 2,000.00 the current account moves to it.
-const _demoSavings = 'CH5604835012345678009';
+const demoSavingsIban = 'CH5604835012345678009';
 const _demoSavingsCents = 200000;
 
 /// #5136 -- made-up amounts of the Demo's statement: the card provider's payout and the bank's fee.
@@ -161,7 +160,7 @@ FakeBankStatementRepository seedDemoBankStatements(
   ));
   final statement = BankStatement(
     format: BankFileFormat.camt054,
-    account: _demoAccount,
+    account: demoBankIban,
     currency: currency,
     statementId: 'DEMO-NTFCTN-1',
     lines: lines,
@@ -174,7 +173,7 @@ FakeBankStatementRepository seedDemoBankStatements(
       sha256.convert(utf8.encode('demo-savings-statement')).toString(),
       'demo-savings-camt054.xml',
     )
-    ..accountNames.addAll({'name:$_demoAccount': 'Postfinance', 'name:$_demoSavings': 'Savings'});
+    ..accountNames.addAll({'name:$demoBankIban': 'Postfinance', 'name:$demoSavingsIban': 'Savings'});
   // Synthetic report source; these balances are fixture facts.
   final reportBytes = utf8.encode(demoReconciliationStatementXml);
   final reportDigest = sha256.convert(reportBytes).toString();
@@ -204,7 +203,7 @@ BankLine _demoToSavings(DateTime day, String currency, [int daysBefore = 2]) => 
 /// #5285 -- the savings account's statement: the 2,000.00 arrives, the other side of line 12 of the current account.
 BankStatement _demoSavingsStatement(DateTime day, String currency) => BankStatement(
   format: BankFileFormat.camt054,
-  account: _demoSavings,
+  account: demoSavingsIban,
   currency: currency,
   statementId: 'DEMO-SAVINGS-1',
   lines: [
@@ -234,110 +233,6 @@ BankStatement _demoSavingsStatement(DateTime day, String currency) => BankStatem
   return null;
 }
 
-// #4496 -- the Demo's bank accounts, beside its statements: the account the Demo's notification files are of (the
-// IBAN they name), so its statements are imported into it; the reconciliation report's account is under a name no
-// account carries, so the Demo shows a name to attach. The same rules as the server's: every name an account is known
-// by is its own, and an account known by a name takes on the statements under it.
-
-/// The one account store of a space's statements.
-final _stores = Expando<FakeBankAccountRepository>('demo bank accounts');
-FakeBankAccountRepository demoBankAccountsOf(FakeBankStatementRepository bank) =>
-    _stores[bank] ??= FakeBankAccountRepository(bank);
-
-class FakeBankAccountRepository implements BankAccountRepository {
-  FakeBankAccountRepository(this._bank, {List<BankAccount> accounts = const []}) {
-    for (final a in accounts) {
-      _accounts[a.id] = a;
-    }
-    final of = _bank.statements.where((s) => bankAccountKey(s.account) == _demoAccount);
-    if (of.isNotEmpty) {
-      _accounts['demo-bank-account-1'] = BankAccount(
-        id: 'demo-bank-account-1',
-        name: 'Postfinance',
-        iban: _demoAccount,
-        currency: of.first.currency,
-      );
-    }
-    // #5285 -- the savings account the current account transfers to.
-    final savings = _bank.statements.where((s) => bankAccountKey(s.account) == _demoSavings);
-    if (savings.isNotEmpty) {
-      _accounts['demo-bank-account-savings'] = BankAccount(
-        id: 'demo-bank-account-savings',
-        name: 'Savings',
-        iban: _demoSavings,
-        currency: savings.first.currency,
-      );
-    }
-  }
-
-  final FakeBankStatementRepository _bank;
-  final _accounts = <String, BankAccount>{};
-  var _next = 2;
-
-  @override
-  Future<List<BankAccount>> accounts(String workspaceId) async =>
-      [..._accounts.values]
-        ..sort((a, b) => a.archived == b.archived ? compareNames(a.name, b.name) : (a.archived ? 1 : -1));
-
-  @override
-  Future<({String id, int attached})> save(String workspaceId, BankAccount account) async {
-    if (account.name.trim().isEmpty || account.name.trim().length > bankAccountNameWidth) {
-      throw const BankAccountRefused(BankAccountRefusal.name);
-    }
-    final iban = bankAccountKey(account.iban);
-    if (iban.isNotEmpty && !RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$').hasMatch(iban)) {
-      throw const BankAccountRefused(BankAccountRefusal.iban);
-    }
-    final id = account.id.isEmpty ? 'demo-bank-account-${_next++}' : account.id;
-    final saved = BankAccount(
-      id: id,
-      name: account.name.trim(),
-      iban: iban,
-      identifiers: account.identifiers,
-      aliases: account.aliases,
-      currency: account.currency,
-      bookAccountId: account.bookAccountId,
-      archived: account.archived,
-    );
-    for (final other in _accounts.values) {
-      if (other.id == id || other.archived) continue;
-      final taken = saved.keys.intersection(other.keys);
-      if (taken.isNotEmpty) throw BankAccountRefused(BankAccountRefusal.taken, name: taken.first);
-    }
-    final before = (await unattached(workspaceId)).fold<int>(0, (n, u) => n + u.statements);
-    _accounts[id] = saved;
-    final after = (await unattached(workspaceId)).fold<int>(0, (n, u) => n + u.statements);
-    return (id: id, attached: before - after);
-  }
-
-  @override
-  Future<bool> archive(String workspaceId, String accountId) async {
-    final a = _accounts[accountId];
-    if (a == null || a.archived) return false;
-    _accounts[accountId] = BankAccount(
-      id: a.id,
-      name: a.name,
-      iban: a.iban,
-      identifiers: a.identifiers,
-      aliases: a.aliases,
-      currency: a.currency,
-      bookAccountId: a.bookAccountId,
-      archived: true,
-    );
-    return true;
-  }
-
-  @override
-  Future<List<UnattachedBankName>> unattached(String workspaceId) async {
-    final counts = <(String, String), int>{};
-    for (final s in _bank.statements) {
-      final known = _accounts.values.any((a) => !a.archived && a.currency == s.currency && a.knownBy(s.account));
-      if (!known) counts.update((s.account, s.currency), (n) => n + 1, ifAbsent: () => 1);
-    }
-    return [for (final e in counts.entries) UnattachedBankName(name: e.key.$1, currency: e.key.$2, statements: e.value)]
-      ..sort((a, b) => compareNames(a.name, b.name));
-  }
-}
 
 // #5285 -- the Demo's transfer between its own accounts, by the server's rules
 // (pair_bank_lines_v1, 1217): a debit of one account and a credit of another,
@@ -497,4 +392,48 @@ mixin DemoBankLinePairs on DemoBankLineCloses {
     }
     return status;
   }
+}
+
+/// A fictional statement of a house, with two movements awaiting reconciliation.
+FakeBankStatementRepository seedCityBankStatement(
+  DemoMoney money,
+  DateTime now,
+  String city,
+  String currency,
+) {
+  final bank = FakeBankStatementRepository(money: money, today: now);
+  final day = DateTime.utc(now.year, now.month, now.day - 1);
+  bank.seedStatement(
+    BankStatement(
+      format: BankFileFormat.camt054,
+      account: 'DEMO-$city-ACCOUNT',
+      currency: currency,
+      statementId: 'DEMO-$city-STATEMENT',
+      lines: [
+        BankLine(
+          position: 1,
+          bookingDate: day,
+          valueDate: day,
+          amountCents: 4200,
+          currency: currency,
+          transactionId: '$city-receipt',
+          counterpartyName: 'Demo visitor',
+          remittance: 'Day-use enquiry',
+        ),
+        BankLine(
+          position: 2,
+          bookingDate: day,
+          valueDate: day,
+          amountCents: -1900,
+          currency: currency,
+          transactionId: '$city-charge',
+          counterpartyName: 'Demo bank',
+          remittance: 'Monthly banking charge',
+        ),
+      ],
+    ),
+    sha256.convert(utf8.encode('demo-bank-$city')).toString(),
+    '$city-demo-statement.xml',
+  );
+  return bank;
 }

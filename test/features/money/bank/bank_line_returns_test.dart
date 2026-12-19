@@ -17,7 +17,7 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
-import 'package:deskilo/features/money/presentation/widgets/bank_line_close_dialogs.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_line_return_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
