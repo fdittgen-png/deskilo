@@ -2965,6 +2965,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
 5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten und tippen Sie auf **Bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
 6. Eine Bewegung, die einer eines anderen Auszugs gleicht: Tippen Sie darauf und wählen Sie **Es ist ein Duplikat** oder **Behalten**.
+7. Geldeingang von einem Zahlungsanbieter: Tippen Sie auf die Bewegung, dann auf **Eine Auszahlung eines Anbieters ist eingegangen**. Wählen Sie die Auszahlung und tippen Sie auf **Als eingegangen markieren**. Eine Auszahlung über denselben Betrag wird vorgeschlagen, wenn nur sie innerhalb der Tage des Zuordnungsfensters erwartet wird.
+8. Eine Bankgebühr, eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Beiseitelegen**. Wählen Sie **Was es ist**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**.
 
 **Gut zu wissen**
 
@@ -2972,6 +2974,9 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
 - Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie zählt in Rechnungen unter **Zu tun**, bis sie zugeordnet ist.
+- Eine als eingegangen markierte Auszahlung trägt nichts in die Bücher ein: Die enthaltenen Zahlungen und die Auszahlung selbst werden aus der Abrechnung des Anbieters erfasst. Eine Auszahlung geht über eine einzige Bewegung ein.
+- Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen.
+- **Wieder öffnen** öffnet den Eingang einer Auszahlung oder eine beiseitegelegte Bewegung wieder, mit einem Grund, der festgehalten bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 ### Katalog der Mitgliedschaften und Karten
@@ -3865,6 +3870,8 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 - **Ausstehend** zeigt „Nichts zu zahlen – Sie sind auf dem aktuellen Stand“, wenn Sie nichts schulden.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
+- Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.
+- Wenn Sie **Ich habe bezahlt** wählen, fragt die Bestätigung nach dem **Tag der Überweisung**: heute, in der Zeitzone des Unternehmens, sofern Sie ihn nicht ändern. Ein künftiger Tag wird abgelehnt.
 
 **Siehe auch:** [Ihre Rechnungen](help:user.money.invoices)
 
@@ -10124,6 +10131,7 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 - Ein Angebot und ein Kundenauftrag erhalten ihre Nummer aus ihrem eigenen Kreis (standardmäßig QUO-, ORD-), sobald sie angelegt werden: Ein Entwurf zeigt sie bereits, Senden oder Bestätigen behält sie. Die beiden Kreise erscheinen, solange **Kundenangebote** und **Kundenaufträge** eingeschaltet sind.
 - Nummern gehen nicht verloren: Ein Dokument, dessen Ausstellung scheitert, verbraucht keine.
 - Die zwei Zustände eines Space, Test und Produktion, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](help:setup.money.dry-run).
+- Die Zahlungsreferenz einer Rechnung besteht aus den Buchstaben und Ziffern ihrer Nummer, höchstens 21, und wird bei der Ausstellung festgelegt: Sie steht auf der Rechnung, das Mitglied sieht sie in Meine Finanzen, und der Bankabgleich liest sie. Lassen Präfix und Suffix keinen Platz dafür, sagt es die Rechnungsserie unter ihrer Vorschau.
 
 **Siehe auch:** [Das Rechnungsregister](help:user.invoicing.register) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone)
 

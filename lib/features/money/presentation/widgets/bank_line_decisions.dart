@@ -5,7 +5,8 @@
 // money in matched to an invoice or (L3) taken as a customer's payment with
 // no invoice yet; a customer's payment assigned in Invoices, matched here or
 // taken back; money out reconciled with a payment reported as made or (L5)
-// paying an open bill; and each undone with a reason, a bill's payment
+// paying an open bill; money in the arrival of a provider's payout (L6); any
+// movement set aside (L8); and each undone with a reason, a bill's payment
 // reversed with it when the person says so. One request id per decision: a
 // retry of the send never acts on a later decision of the same movement.
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/money_workspace_seam.dart';
+import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_match_task.dart';
 
@@ -51,13 +53,10 @@ Future<Future<void> Function()?> askBankLineDecision(
       offerPayment: offerPayment,
     );
     if (choice == null || !context.mounted) return null;
+    final other = choice.other;
+    if (other != null) return _askOther(context, commands, line, other);
     final invoice = choice.invoice;
-    if (invoice == null) {
-      final memberId = await showBankPayerDialog(context);
-      if (memberId == null) return null;
-      final requestId = newRequestId();
-      return () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
-    }
+    if (invoice == null) return null;
     return () => commands.confirm(
       line,
       invoiceId: invoice.id,
@@ -93,6 +92,12 @@ Future<Future<void> Function()?> askBankLineDecision(
       return _askOut(context, commands, line);
     case BankLineStatus.reconciled:
       return _askUndoOut(context, commands, line);
+    // #5136 L9 -- a payout's arrival or a movement set aside is reopened with a reason.
+    case BankLineStatus.payout || BankLineStatus.setAside:
+      final undo = await showBankUndoDialog(context, reopen: true);
+      if (undo == null) return null;
+      final requestId = newRequestId();
+      return () => commands.reopen(line, reason: undo.reason, requestId: requestId);
     case BankLineStatus.matched when line.isMoneyIn:
       return undoIn(takeBack: false);
     case BankLineStatus.duplicate || BankLineStatus.recorded || BankLineStatus.pending || BankLineStatus.matched:
@@ -108,13 +113,49 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 /// Money out: reconciled with a payment reported as made, or (L5) paying an open bill.
 Future<Future<void> Function()?> _askOut(BuildContext context, BankImportCommands commands, StoredBankLine line) async {
   final choice = await showBankOutDialog(context, line);
-  if (choice == null) return null;
+  if (choice == null || !context.mounted) return null;
+  if (choice.setAside) return _askSetAside(context, commands, line);
   final bill = choice.bill;
   if (bill != null) {
     final requestId = newRequestId();
     return () => commands.payBill(line, bill: bill, requestId: requestId);
   }
   return () => commands.reconcileOut(line, outgoingPaymentId: choice.paymentId!);
+}
+
+/// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).
+Future<Future<void> Function()?> _askOther(
+  BuildContext context,
+  BankImportCommands commands,
+  StoredBankLine line,
+  BankOtherEnd other,
+) async {
+  switch (other) {
+    case BankOtherEnd.payment:
+      final memberId = await showBankPayerDialog(context);
+      if (memberId == null) return null;
+      final requestId = newRequestId();
+      return () => commands.takeAsPayment(line, memberId: memberId, requestId: requestId);
+    case BankOtherEnd.payout:
+      final payout = await showBankPayoutDialog(context, line);
+      if (payout == null) return null;
+      final requestId = newRequestId();
+      return () => commands.linkPayout(line, payout: payout, requestId: requestId);
+    case BankOtherEnd.setAside:
+      return _askSetAside(context, commands, line);
+  }
+}
+
+/// #5136 L8 -- any open movement set aside, with its kind and note.
+Future<Future<void> Function()?> _askSetAside(
+  BuildContext context,
+  BankImportCommands commands,
+  StoredBankLine line,
+) async {
+  final aside = await showBankSetAsideDialog(context);
+  if (aside == null) return null;
+  final requestId = newRequestId();
+  return () => commands.setAside(line, kind: aside.kind, note: aside.note, requestId: requestId);
 }
 
 /// A reconciled movement out undone: the link alone, or with the bill's payment it made.

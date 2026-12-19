@@ -1162,6 +1162,7 @@
   "bankBillBasisIban": "suggérée : IBAN du fournisseur",
   "bankBillBasisName": "suggérée : nom du fournisseur",
   "bankChooseMovement": "Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.",
+  "bankChooseOtherEnd": "Pas une facture : autres choix",
   "bankConfirmReferences": "{count, plural, one{Confirmer {count} rapprochement par référence} other{Confirmer {count} rapprochements par référence}}",
   "bankConfirmedReferences": "{count, plural, one{{count} paiement rapproché.} other{{count} paiements rapprochés.}}",
   "bankCsvAccount": "Compte (IBAN)",
@@ -1225,12 +1226,15 @@
   "bankLineMatched": "Règle {number}",
   "bankLineMoneyOut": "Sortie, à rapprocher",
   "bankLineOpen": "À rapprocher",
+  "bankLinePayout": "Versement {provider} {reference} arrivé",
   "bankLinePending": "{number} : en attente de validation",
   "bankLineReconciled": "Rapproché d'un paiement enregistré",
   "bankLineRecorded": "Paiement enregistré, sans facture",
   "bankLineReview": "Peut-être déjà importé : à vérifier",
+  "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
   "bankMatchAsPayment": "Pas encore de facture : paiement d'un client",
+  "bankMatchAsPayout": "Un versement d'un prestataire est arrivé",
   "bankMatchConfirm": "Confirmer",
   "bankMatchFailed": "Le mouvement n'a pas pu être rapproché. Rien n'a changé.",
   "bankMatchNoInvoice": "Aucune facture ouverte dans cette devise.",
@@ -1254,6 +1258,11 @@
   "bankPayerConfirm": "Enregistrer le paiement",
   "bankPayerRequired": "Choisissez le client.",
   "bankPayerTitle": "À qui est ce paiement ?",
+  "bankPayoutBody": "Le mouvement est marqué comme l'arrivée de ce versement. Les paiements qu'il porte sont réglés par le relevé du prestataire, qui inscrit aussi le versement dans les livres : rien n'est enregistré ici.",
+  "bankPayoutConfirm": "Le marquer arrivé",
+  "bankPayoutLine": "{reference} · attendu le {day}",
+  "bankPayoutSuggested": "suggéré : même montant, attendu à {days, plural, one{{days} jour} other{{days} jours}} près",
+  "bankPayoutTitle": "Quel versement est arrivé ?",
   "bankPreviewAccount": "Compte bancaire",
   "bankPreviewAccountAddNew": "Ajouter {account} comme nouveau compte",
   "bankPreviewAccountFailed": "Le compte bancaire n'a pas pu être enregistré. Rien n'a été importé.",
@@ -1382,10 +1391,24 @@
   "bankRefusedTooLarge": "Le fichier dépasse la taille que ce serveur importe. Rien n'a été importé.",
   "bankRefusedTooLong": "Un compte ou un identifiant bancaire du fichier est plus long que ce qu'un relevé conserve. Rien n'a été importé.",
   "bankRefusedTooManyLines": "{max, plural, one{Le fichier contient plus de {max} mouvement. Scindez-le par période à la banque. Rien n'a été importé.} other{Le fichier contient plus de {max} mouvements. Scindez-le par période à la banque. Rien n'a été importé.}}",
+  "bankReopenBody": "Le mouvement est de nouveau ouvert et attend d'être rapproché. Ce qu'il était reste consigné avec votre raison.",
+  "bankReopenConfirm": "Rouvrir",
+  "bankReopenTitle": "Rouvrir ce mouvement ?",
   "bankReviewBody": "Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n'a donné d'identifiant à aucun des deux. Conservez-le s'il s'agit d'un second paiement.",
   "bankReviewDuplicate": "C'est un doublon",
   "bankReviewKeep": "Le conserver",
   "bankReviewTitle": "Déjà importé ?",
+  "bankSetAsideAction": "Mettre de côté",
+  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
+  "bankSetAsideKindBankFee": "Frais bancaires",
+  "bankSetAsideKindLabel": "Ce que c'est",
+  "bankSetAsideKindOther": "Autre",
+  "bankSetAsideKindOwnTransfer": "Virement entre comptes propres",
+  "bankSetAsideKindPrivate": "Privé",
+  "bankSetAsideKindTax": "Impôt ou taxe",
+  "bankSetAsideNoteLabel": "Remarque",
+  "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",
+  "bankSetAsideTitle": "Mettre ce mouvement de côté ?",
   "bankStatementCounts": "{count, plural, one{{count} mouvement} other{{count} mouvements}}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
   "bankStatementOriginal": "Télécharger le fichier d'origine",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -10049,6 +10072,8 @@
   "financesCoverageWorkspace": "{workspace} : {count, plural, one{{count} document} other{{count} documents}}",
   "financesDeclareEachMonth": "Une déclaration par mois est enregistrée ; chacune attend l’accord de l’entreprise.",
   "financesDeclareFailed": "La déclaration n’a pas pu être enregistrée. Réessayez.",
+  "financesDeclarePaidOn": "Jour du virement",
+  "financesDeclarePaidOnFuture": "Un virement ne peut pas avoir été fait un jour à venir.",
   "financesDeclareSend": "Enregistrer comme payé",
   "financesDeclareTitle": "Payé à {business}",
   "financesDeclaredPart": "Enregistré : {recorded}. Non enregistré : {rest}. {reason}",
@@ -10212,6 +10237,7 @@
     }
   },
   "financesPeriodAll": "Toutes les périodes",
+  "financesReferenceToQuote": "Référence à indiquer : {reference}",
   "financesRemindedTimes": "Relancée ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
@@ -12598,6 +12624,7 @@
   "invoicePdfIssuedOn": "Émise le",
   "invoicePdfIssuedOnDate": "Émise le {date}",
   "invoicePdfPage": "Page",
+  "invoicePdfPaymentReference": "Référence de paiement",
   "invoicePdfPayments": "Paiements",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
@@ -16698,6 +16725,7 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numérotées ainsi, les factures ne portent aucune référence de paiement : une référence compte au plus 21 lettres et chiffres. Raccourcissez le préfixe ou le suffixe.",
   "numberSequencePrefix": "Préfixe",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -20902,6 +20930,7 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "La référence de paiement propre à la facture, fixée à son émission",
   "reportFieldMeaningIssued": "La date d'émission",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -20934,7 +20963,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "La référence à indiquer au paiement",
+  "reportFieldMeaningPaymentReference": "L'indication de référence de l'espace, la même sur chaque facture",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -23462,7 +23491,7 @@
   },
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
-  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Une personne confirme toujours.",
+  "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
   "settingHintBiBatchMaxRequests": "Le plus grand nombre de chiffres qu'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"

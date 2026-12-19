@@ -82,7 +82,7 @@
   "settingLabelBankImportMaxLines": "Movimenti per estratto conto",
   "settingHintBankImportMaxLines": "Un estratto con più movimenti viene rifiutato per intero; lo suddivida per periodo presso la banca.",
   "settingLabelBankMatchWindowDays": "Finestra delle fatture per un pagamento senza riferimento",
-  "settingHintBankMatchWindowDays": "Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Conferma sempre una persona.",
+  "settingHintBankMatchWindowDays": "Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.",
   "bankCsvColumn": "Colonna {n} ({first})",
   "bankCsvHeader": "La prima riga indica le colonne",
   "bankCsvCurrencyColumn": "Colonna della valuta, se il file ne ha una",

@@ -2259,6 +2259,8 @@
 <li>A customer's payment waiting to be assigned: tap it, then <strong>Open Invoices</strong> to assign it under <strong>To do</strong> to one invoice or several, <strong>Match to an invoice</strong> to settle one invoice here, or <strong>Take back</strong> when it is not this customer's money.</li>
 <li>Money out: tap the movement. Pick the payment already recorded as made, or under <strong>Open bills it pays</strong> the supplier's bill it paid, and tap <strong>Confirm</strong>. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.</li>
 <li>A movement that looks like one of another statement: tap it and say <strong>It is a duplicate</strong> or <strong>Keep it</strong>.</li>
+<li>Money in from a payment provider: tap the movement, then <strong>A provider's payout arrived</strong>. Pick the payout and tap <strong>Mark it arrived</strong>. A payout of the same amount is suggested when it alone is expected within the days of the matching window.</li>
+<li>A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then <strong>Set aside</strong>. Choose <strong>What it is</strong>, add a <strong>Note</strong> (needed for <strong>Other</strong>) and tap <strong>Set aside</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -2266,6 +2268,9 @@
 <li><strong>Take back</strong> reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.</li>
 <li>A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.</li>
 <li>The count of movements still to map leaves out a customer's payment: it is counted in Invoices, <strong>To do</strong>, until it is assigned.</li>
+<li>A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.</li>
+<li>A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.</li>
+<li><strong>Reopen</strong> opens a payout's arrival or a movement set aside again, with a reason that stays on record.</li>
 <li>Paying a bill or undoing that payment needs <strong>Record payments to members</strong>; matching money in or taking a customer's payment needs <strong>Issue invoices &amp; match payments</strong>.</li>
 </ul>
 </div></article><article class="section no-media" id="user.money.use.catalogue" data-roles="admin owner"><header><h3>Passes and memberships catalogue <a class="permalink" href="#user.money.use.catalogue" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>Everything a customer buys to use the business is listed on one page: the memberships, the passes of a number of uses, and the single uses, the coworking's and the studio's alike. Each entry says what one use is (a half day, a session, a day or an hour), how many uses it holds or what share of the month a membership allows, how long the uses stay valid, and the price.</p>
@@ -2826,6 +2831,8 @@
 <li><strong>Outstanding</strong> shows &quot;Nothing to pay — you are up to date&quot; when you owe nothing.</li>
 <li><strong>Reminders</strong> lists the reminders you have received, with their level.</li>
 <li>Full history, usage and other servers are reachable from the same screen.</li>
+<li>An invoice still to pay shows <strong>Reference to quote</strong>: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.</li>
+<li>When you choose <strong>I have paid</strong>, the confirmation asks the <strong>Day of the transfer</strong>: today, in the business's time zone, unless you change it. A day still to come is refused.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.invoices">Your invoices</a></p>
 </div></article><article class="section no-media" id="user.money.finances.billed" data-roles="member"><header><h3>Invoices a business made out to you as a customer <a class="permalink" href="#user.money.finances.billed" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Member</span></div></header><div class="body"><p>A business that invoices you can give you a code, so you read what it invoices you from your own account, without joining it.</p>

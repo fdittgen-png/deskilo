@@ -3566,6 +3566,10 @@
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
   },
+  "bankChooseOtherEnd": "Not an invoice: other choices",
+  "@bankChooseOtherEnd": {
+    "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
+  },
   "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
   "@bankConfirmReferences": {
     "description": "#2380 Lines sheet: confirm every match by structured reference.",
@@ -3883,6 +3887,18 @@
   "@bankLineOpen": {
     "description": "#2380 Movement status: money in to match."
   },
+  "bankLinePayout": "{provider} payout {reference} arrived",
+  "@bankLinePayout": {
+    "description": "#5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "bankLinePending": "{number}: awaiting approval",
   "@bankLinePending": {
     "description": "#2380 Movement status: its match awaits the validators.",
@@ -3904,6 +3920,15 @@
   "@bankLineReview": {
     "description": "#2380 Movement status: it resembles a movement of another statement."
   },
+  "bankLineSetAside": "Set aside: {kind}",
+  "@bankLineSetAside": {
+    "description": "#5136 4b Movement status: the movement was set aside with a kind; it needs no match and nothing was recorded. kind is one of the set-aside kinds.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineSuggested": "Suggested: {number} ({why})",
   "@bankLineSuggested": {
     "description": "#2380 Movement: the suggested invoice and why.",
@@ -3919,6 +3944,10 @@
   "bankMatchAsPayment": "No invoice yet: a customer's payment",
   "@bankMatchAsPayment": {
     "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
+  },
+  "bankMatchAsPayout": "A provider's payout arrived",
+  "@bankMatchAsPayout": {
+    "description": "#5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout."
   },
   "bankMatchConfirm": "Confirm",
   "@bankMatchConfirm": {
@@ -4029,6 +4058,39 @@
   "bankPayerTitle": "Whose payment is it?",
   "@bankPayerTitle": {
     "description": "#5136 4a Dialog title: whose payment the money in is."
+  },
+  "bankPayoutBody": "The movement is marked as the arrival of this payout. The payments it carries are settled by the provider's report, which also records the payout in the books: nothing is recorded here.",
+  "@bankPayoutBody": {
+    "description": "#5136 4b Dialog text: what marking a payout arrived does and does not do."
+  },
+  "bankPayoutConfirm": "Mark it arrived",
+  "@bankPayoutConfirm": {
+    "description": "#5136 4b Dialog button: mark the chosen payout arrived by this movement."
+  },
+  "bankPayoutLine": "{reference} · expected {day}",
+  "@bankPayoutLine": {
+    "description": "#5136 4b Dialog row: a payout's own id and the day the provider said it arrives.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPayoutSuggested": "suggested: same amount, expected within {days, plural, one{{days} day} other{{days} days}}",
+  "@bankPayoutSuggested": {
+    "description": "#5136 4b Dialog row: why a payout is suggested; days is the matching window of the settings.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPayoutTitle": "Which payout arrived?",
+  "@bankPayoutTitle": {
+    "description": "#5136 4b Dialog title: which payment provider's payout this money in is."
   },
   "bankPreviewAccount": "Bank account",
   "@bankPreviewAccount": {
@@ -4316,6 +4378,18 @@
       }
     }
   },
+  "bankReopenBody": "The movement is open again and waits to be mapped. What it was stays on record with your reason.",
+  "@bankReopenBody": {
+    "description": "#5136 4b Dialog text: what reopening a movement does."
+  },
+  "bankReopenConfirm": "Reopen",
+  "@bankReopenConfirm": {
+    "description": "#5136 4b Dialog button: reopen the movement."
+  },
+  "bankReopenTitle": "Reopen this movement?",
+  "@bankReopenTitle": {
+    "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
   "bankReviewBody": "Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.",
   "@bankReviewBody": {
     "description": "#2380 Review dialog: why the movement waits."
@@ -4331,6 +4405,50 @@
   "bankReviewTitle": "Imported already?",
   "@bankReviewTitle": {
     "description": "#2380 Review dialog title."
+  },
+  "bankSetAsideAction": "Set aside",
+  "@bankSetAsideAction": {
+    "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
+  },
+  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "@bankSetAsideBody": {
+    "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
+  },
+  "bankSetAsideKindBankFee": "Bank fee",
+  "@bankSetAsideKindBankFee": {
+    "description": "#5136 4b Kind of a movement set aside: a fee the bank charged."
+  },
+  "bankSetAsideKindLabel": "What it is",
+  "@bankSetAsideKindLabel": {
+    "description": "#5136 4b Dialog field label: the kind of the movement set aside."
+  },
+  "bankSetAsideKindOther": "Other",
+  "@bankSetAsideKindOther": {
+    "description": "#5136 4b Kind of a movement set aside: anything else; a note says what."
+  },
+  "bankSetAsideKindOwnTransfer": "Transfer between own accounts",
+  "@bankSetAsideKindOwnTransfer": {
+    "description": "#5136 4b Kind of a movement set aside: money moved between two accounts of the business."
+  },
+  "bankSetAsideKindPrivate": "Private",
+  "@bankSetAsideKindPrivate": {
+    "description": "#5136 4b Kind of a movement set aside: a private movement of the owner, not the business's."
+  },
+  "bankSetAsideKindTax": "Tax",
+  "@bankSetAsideKindTax": {
+    "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideNoteLabel": "Note",
+  "@bankSetAsideNoteLabel": {
+    "description": "#5136 4b Dialog field label: a note on the movement set aside."
+  },
+  "bankSetAsideNoteRequired": "Say what this movement is.",
+  "@bankSetAsideNoteRequired": {
+    "description": "#5136 4b Dialog error: a movement set aside as Other needs a note."
+  },
+  "bankSetAsideTitle": "Set this movement aside?",
+  "@bankSetAsideTitle": {
+    "description": "#5136 4b Dialog title: set a bank movement aside."
   },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
@@ -22776,6 +22894,14 @@
   "@financesDeclareFailed": {
     "description": "#3556 The declaration of the selected invoices could not be recorded"
   },
+  "financesDeclarePaidOn": "Day of the transfer",
+  "@financesDeclarePaidOn": {
+    "description": "Me, declaring invoices paid: the field for the day the transfer was made"
+  },
+  "financesDeclarePaidOnFuture": "A transfer cannot be made on a day still to come.",
+  "@financesDeclarePaidOnFuture": {
+    "description": "Me, declaring invoices paid: refusal of a day still to come"
+  },
   "financesDeclareSend": "Record as paid",
   "@financesDeclareSend": {
     "description": "#3556 Confirmation: records the declaration(s)"
@@ -23100,6 +23226,15 @@
   "financesPeriodAll": "All periods",
   "@financesPeriodAll": {
     "description": "#2557 C4 Me › Finances: the period filter, every year."
+  },
+  "financesReferenceToQuote": "Reference to quote: {reference}",
+  "@financesReferenceToQuote": {
+    "description": "Me, My finances: on an invoice still to pay, the reference the person quotes with a bank transfer; the reference",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "financesRemindedTimes": "Reminded ×{count}",
   "@financesRemindedTimes": {
@@ -29141,6 +29276,10 @@
   "invoicePdfPage": "Page",
   "@invoicePdfPage": {
     "description": "PDF footer page label"
+  },
+  "invoicePdfPaymentReference": "Payment reference",
+  "@invoicePdfPaymentReference": {
+    "description": "Label before the invoice's own payment reference in the bank block of the printed invoice"
   },
   "invoicePdfPayments": "Payments",
   "@invoicePdfPayments": {
@@ -39216,6 +39355,10 @@
   "@numberSequenceNextOnceSaved": {
     "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
+  "numberSequenceNoReference": "Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.",
+  "@numberSequenceNoReference": {
+    "description": "Numbering screen, invoice series: the number previewed leaves no room for a payment reference (at most 21 letters and digits)"
+  },
   "numberSequencePrefix": "Prefix",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -49017,6 +49160,10 @@
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
   },
+  "reportFieldMeaningInvoiceReference": "The invoice's own payment reference, fixed when it was issued",
+  "@reportFieldMeaningInvoiceReference": {
+    "description": "#966 report guide: meaning of invoice_reference"
+  },
   "reportFieldMeaningIssued": "The issue date",
   "@reportFieldMeaningIssued": {
     "description": "#966 report guide: meaning of issued"
@@ -49049,7 +49196,7 @@
   "@reportFieldMeaningPaidSoFar": {
     "description": "#4892 report guide: meaning of paid_so_far"
   },
-  "reportFieldMeaningPaymentReference": "The reference to quote when paying",
+  "reportFieldMeaningPaymentReference": "The workspace's reference hint, the same on every invoice",
   "@reportFieldMeaningPaymentReference": {
     "description": "#966 report guide: meaning of payment_reference"
   },
@@ -53781,7 +53928,7 @@
   "@settingHintBankImportMaxLines": {
     "description": "#2380 Settings hint: the most movements per import."
   },
-  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A person always confirms.",
+  "settingHintBankMatchWindowDays": "How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider's payout is suggested when its expected day is as many days from the payment. A person always confirms.",
   "@settingHintBankMatchWindowDays": {
     "description": "#2380 Settings hint: the window of a suggestion by amount."
   },

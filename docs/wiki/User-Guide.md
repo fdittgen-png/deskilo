@@ -3101,6 +3101,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
 6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
+7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
+8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
 
 **Good to know**
 
@@ -3108,6 +3110,9 @@ Each movement of an imported statement waits until a person says what it is. A s
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
 - The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
+- A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
+- A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
+- **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -4058,6 +4063,8 @@ You belong to several spaces and want all your invoices, payments and reminders 
 - **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
+- An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
+- When you choose **I have paid**, the confirmation asks the **Day of the transfer**: today, in the business's time zone, unless you change it. A day still to come is refused.
 
 **See also:** [Your invoices](#your-invoices)
 

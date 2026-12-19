@@ -1,0 +1,8 @@
+{
+  "invoicePdfPaymentReference": "Riferimento di pagamento",
+  "reportFieldMeaningInvoiceReference": "Il riferimento di pagamento proprio della fattura, fissato alla sua emissione",
+  "financesReferenceToQuote": "Riferimento da indicare: {reference}",
+  "financesDeclarePaidOn": "Giorno del bonifico",
+  "financesDeclarePaidOnFuture": "Un bonifico non può essere stato fatto in un giorno ancora a venire.",
+  "numberSequenceNoReference": "Numerate così, le fatture non riportano alcun riferimento di pagamento: un riferimento contiene al massimo 21 lettere e cifre. Accorciate il prefisso o il suffisso."
+}

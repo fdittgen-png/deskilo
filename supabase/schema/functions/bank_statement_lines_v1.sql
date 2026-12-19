@@ -9,6 +9,7 @@ AS $function$
 declare
   v_sees_payments boolean;
   v_pays_bills boolean;
+  v_takes_payouts boolean;
   v_ws uuid;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
@@ -23,6 +24,8 @@ begin
     or public.has_permission(v_ws, 'recordOutgoingPayments');
   -- #5136 L5: the bills a movement out could pay, for the person who may pay them.
   v_pays_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'recordOutgoingPayments');
+  -- #5136 L6: the payouts money in could be the arrival of, for the person who may say so.
+  v_takes_payouts := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'issueInvoices');
   return coalesce((
     select jsonb_agg(jsonb_build_object(
       'id', l.id, 'position', l.position, 'booking_date', l.booking_date,
@@ -44,6 +47,27 @@ begin
              from public.bank_line_customer_payments c join public.members m on m.id = c.member_id
             where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
+      -- #5136 L8: the kind and the note of a line set aside.
+      'set_aside', case when l.state = 'set_aside' then
+          (select jsonb_build_object('kind', c.kind, 'note', c.note)
+             from public.bank_line_closures c where c.id = l.closure_id) end,
+      -- #5136 L6: the payout whose arrival the line is.
+      'payout', case when l.payout_id is not null then
+          (select jsonb_build_object('id', p.id, 'provider', p.provider, 'reference', p.payout_id,
+                                     'amount_cents', p.amount_cents, 'arrival_date', p.arrival_date)
+             from public.provider_payouts p where p.id = l.payout_id) end,
+      -- #5136 L6: the payouts of the line's currency and amount that arrived by no line yet, nearest day first.
+      'payout_candidates', case
+        when l.amount_cents > 0 and l.state = 'open' and l.payment_ledger_id is null and v_takes_payouts then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', p.id, 'provider', p.provider, 'reference', p.payout_id,
+                     'amount_cents', p.amount_cents, 'arrival_date', p.arrival_date)
+                     order by abs(coalesce(p.arrival_date, l.value_date) - l.value_date), p.payout_id)
+             from public.provider_payouts p
+            where p.workspace_id = l.workspace_id and p.currency = l.currency
+              and p.amount_cents = l.amount_cents and p.status not in ('failed', 'canceled')
+              and not exists (select 1 from public.bank_statement_lines o where o.payout_id = p.id)), '[]'::jsonb)
+        else '[]'::jsonb end,
       'bill_payment', l.outgoing_payment_id is not null and exists (
           select 1 from public.purchase_settlement_allocations a
             join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id

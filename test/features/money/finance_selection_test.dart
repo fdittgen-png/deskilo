@@ -2,14 +2,22 @@
 //
 // #3556 (1b) — a selection is of one business in one currency, only of
 // invoices a payment may name now, and splits by month, oldest first, each
-// month with what its invoices still owe.
+// month with what its invoices still owe. #5212 — a declaration sends the day
+// the person paid, once per declaration, as the server's date reads it.
+import 'dart:convert';
+
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/finance_selection_commands.dart';
+import 'package:deskilo/features/money/data/supabase_member_account_commands.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/finance_selection.dart';
+import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/payment_request_ids.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 FinanceInvoice _invoice(
   String id, {
@@ -20,6 +28,7 @@ FinanceInvoice _invoice(
   bool payable = true,
   int due = 1000,
   DateTime? issued,
+  String? subject,
 }) => FinanceInvoice(
   id: id,
   installationId: installation,
@@ -34,6 +43,7 @@ FinanceInvoice _invoice(
   stillDueCents: due,
   period: period,
   payable: payable,
+  financialSubjectId: subject,
 );
 
 void main() {
@@ -207,5 +217,62 @@ void main() {
       (null, false, false),
       reason: 'a host that does not answer them offers nothing to select',
     );
+  });
+
+  group('#5212 the day paid', () {
+    test('a declaration of 40.00 + 60.00 on 3 December sends that day, once, '
+        'for both invoices', () async {
+      final bodies = <Map<String, Object?>>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'anon-key',
+        httpClient: MockClient((request) async {
+          bodies.add(jsonDecode(request.body) as Map<String, Object?>);
+          return http.Response(jsonEncode('evt-1'), 200,
+              headers: {'content-type': 'application/json'}, request: request);
+        }),
+      );
+      final gateway = DemoMoney().paymentGateway;
+      final commands = FinanceSelectionCommands(enter: (target) async => FinanceCommandTarget(
+        target: target, memberId: 'm', currency: 'CHF',
+        commands: SupabaseMemberAccountCommands(client), gateway: gateway,
+        isCurrent: () => true, release: () {}, open: () async => true,
+      ));
+      final selection = FinanceSelection([
+        _invoice('a', period: null, due: 4000, subject: 'm'),
+        _invoice('b', period: null, due: 6000, subject: 'm'),
+      ]);
+      expect(selection.isStandalone, isTrue);
+      expect(await commands.declare(selection, paidOn: DateTime(2026, 12, 3)), isTrue);
+      expect(bodies, hasLength(1), reason: 'one declaration names both invoices');
+      expect(bodies.single['p_paid_on'], '2026-12-03');
+      expect(bodies.single['p_amount_cents'], 10000);
+      expect(bodies.single['p_invoice_ids'], unorderedEquals(['a', 'b']));
+    });
+
+    test('without a day nothing is sent for it: the server takes its today', () async {
+      final bodies = <Map<String, Object?>>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'anon-key',
+        httpClient: MockClient((request) async {
+          bodies.add(jsonDecode(request.body) as Map<String, Object?>);
+          return http.Response(jsonEncode('evt-1'), 200,
+              headers: {'content-type': 'application/json'}, request: request);
+        }),
+      );
+      await SupabaseMemberAccountCommands(client).declareInvoicesPaid(
+        workspaceId: 'ws', memberId: 'm',
+        claim: const InvoiceClaim(period: '2026-10', amountCents: 1000, invoiceIds: ['a']),
+      );
+      expect(bodies.single['p_paid_on'], isNull);
+    });
+
+    test('a day still to come is never a day paid; today and before are', () {
+      final today = DateTime(2026, 12, 18);
+      expect(declaredPaidOnAllowed(today, today), isTrue);
+      expect(declaredPaidOnAllowed(DateTime(2026, 12, 3), today), isTrue);
+      expect(declaredPaidOnAllowed(DateTime(2026, 12, 19), today), isFalse);
+    });
   });
 }

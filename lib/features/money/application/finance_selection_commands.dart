@@ -78,8 +78,11 @@ class FinanceSelectionCommands {
     return captured;
   }
 
+  /// #5212 — [paidOn], the day the person says they paid, is sent with
+  /// every declaration of the selection, once each.
   Future<bool> declare(FinanceSelection selection, {
     void Function(SelectionMonth month)? onRecorded,
+    DateTime? paidOn,
   }) async {
     final captured = await capture(selection);
     if (captured == null) return false;
@@ -89,7 +92,7 @@ class FinanceSelectionCommands {
         await captured.commands.declareInvoicesPaid(
           workspaceId: captured.target.workspaceId, memberId: captured.memberId,
           claim: InvoiceClaim.standalone(amountCents: selection.cents,
-            invoiceIds: [for (final i in selection.standaloneInvoices) i.id]),
+            invoiceIds: [for (final i in selection.standaloneInvoices) i.id], paidOn: paidOn),
         );
         onRecorded?.call((period: '', invoices: selection.invoices, cents: selection.cents));
         return true;
@@ -99,7 +102,7 @@ class FinanceSelectionCommands {
         await captured.commands.declareInvoicesPaid(
           workspaceId: captured.target.workspaceId, memberId: captured.memberId,
           claim: InvoiceClaim(period: month.period, amountCents: month.cents,
-            invoiceIds: [for (final i in month.invoices) i.id]),
+            invoiceIds: [for (final i in month.invoices) i.id], paidOn: paidOn),
         );
         onRecorded?.call(month);
       }

@@ -260,6 +260,56 @@ class BankImportCommands {
     );
   }
 
+  /// #5136 L6 -- [line], money in still open, is the arrival of [payout]; null
+  /// when nothing was sent: it is not open money in, or the payout is not of
+  /// its amount.
+  Future<BankLineStatus?> linkPayout(
+    StoredBankLine line, {
+    required PayoutCandidate payout,
+    required String requestId,
+  }) async {
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || payout.amountCents != line.amountCents) {
+      return null;
+    }
+    return _repository.linkPayout(line.id, payoutId: payout.id, requestId: requestId);
+  }
+
+  /// #5136 L8 -- [line], still open, is set aside as [kind] with [note]; null
+  /// when nothing was sent: it is not open, or [BankSetAsideKind.other] has no
+  /// note. A note longer than its column is cut to it.
+  Future<BankLineStatus?> setAside(
+    StoredBankLine line, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  }) async {
+    final said = note.trim();
+    if (line.status != BankLineStatus.open || (kind == BankSetAsideKind.other && said.isEmpty)) return null;
+    return _repository.setAside(
+      line.id,
+      kind: kind,
+      note: _cut(said, bankSetAsideNoteWidth),
+      requestId: requestId,
+    );
+  }
+
+  /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
+  /// [reason]; null when nothing was sent: it is neither, or no reason is
+  /// given. A reason longer than its column is cut to it.
+  Future<BankLineStatus?> reopen(
+    StoredBankLine line, {
+    required String reason,
+    required String requestId,
+  }) async {
+    final why = reason.trim();
+    if (!line.status.isClosed || why.isEmpty) return null;
+    return _repository.reopen(
+      line.id,
+      reason: _cut(why, BankColumnWidths.unreconcileReason),
+      requestId: requestId,
+    );
+  }
+
   /// #2380 — the original file of [statement], as it was imported.
   Future<Uint8List> original(String workspaceId, StoredBankStatement statement) =>
       _repository.fetchOriginal(workspaceId, statement.sourceSha256);

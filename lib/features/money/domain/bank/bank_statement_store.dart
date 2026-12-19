@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The one door to the bank statements a space keeps: reading them, importing
+// one, and every decision a person takes on a movement. The server checks the
+// flag and every right; the Demo keeps its own by the same rules. Pure Dart.
+import 'dart:typed_data';
+
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show MatchResolution;
+
+import 'bank_records.dart';
+import 'bank_statement.dart';
+
+/// The statements of a space, the movements of one, and the person's
+/// decisions on them. The server checks the flag and every right.
+abstract interface class BankStatementRepository {
+  Future<List<StoredBankStatement>> fetchStatements(String workspaceId);
+
+  Future<List<StoredBankLine>> fetchLines(String statementId);
+
+  /// #2380 — keeps the file's [bytes] as the original of the statement
+  /// read from it, under its digest [sourceSha256]. Keeping the same file
+  /// again is not an error: the bytes are the same.
+  Future<void> storeOriginal(
+    String workspaceId, {
+    required String sourceSha256,
+    required List<int> bytes,
+  });
+
+  /// #2380 — the original file of a statement, as it was imported.
+  Future<Uint8List> fetchOriginal(String workspaceId, String sourceSha256);
+
+  /// Imports [statement] read from a file whose bytes digest to
+  /// [sourceSha256]; the same digest imports nothing a second time.
+  /// #4496 -- into the bank account [bankAccountId]: its earlier movements are
+  /// found whichever name their files gave the account. Null: the account the
+  /// statement's own name names.
+  Future<BankImportResult> importStatement(
+    String workspaceId, {
+    required BankStatement statement,
+    required String sourceSha256,
+    required String fileName,
+    String? bankAccountId,
+  });
+
+  /// The writes below answer the line's status after them; null when the
+  /// write was done but its status is one this build does not know (#3913):
+  /// the write is not refused, and the list is read again.
+  ///
+  /// Confirms money in against [invoiceId] with the resolution its amount
+  /// demands.
+  Future<BankLineStatus?> matchLine(
+    String lineId, {
+    required String invoiceId,
+    required MatchResolution resolution,
+    required String note,
+  });
+
+  /// A movement that resembled another statement's: a duplicate, or a
+  /// second genuine movement.
+  Future<BankLineStatus?> reviewLine(String lineId, {required bool duplicate});
+
+  /// Money out confirmed against a payment reported as made.
+  Future<BankLineStatus?> reconcileOut(
+    String lineId, {
+    required String outgoingPaymentId,
+  });
+
+  /// Undoes the reconciliation of money out, once, for [reason]: the
+  /// movement is open again and its payment reported again; the undoing is
+  /// kept on record. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> unreconcileOut(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
+
+  /// Undoes the match of money in to an invoice, once, for [reason] (0650):
+  /// the invoice is open again, the movement keeps its payment and reads
+  /// [BankLineStatus.recorded], and the undoing is kept on record. Only the
+  /// exact, single-payment, open-period match is undone: the server refuses
+  /// the others with a known code. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> unmatchIn(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
+
+  /// #5136 L3 -- money in becomes [memberId]'s payment with no invoice yet:
+  /// it reads [BankLineStatus.recorded] and waits in /invoices "To do". Its
+  /// undo is [unmatchIn], which reverses the payment and opens the line again.
+  /// The same [requestId] again changes nothing.
+  Future<BankLineStatus?> takeAsPayment(
+    String lineId, {
+    required String memberId,
+    required String requestId,
+  });
+
+  /// #5136 L5 -- money out pays the supplier's bill [bill]: the payment is
+  /// reported on the line's value day and reconciled with it in one act.
+  /// The same [requestId] again changes nothing.
+  Future<BankLineStatus?> payBill(
+    String lineId, {
+    required BillCandidate bill,
+    required String requestId,
+  });
+
+  /// #5136 L5 -- undoes a movement out that pays a bill AND reverses that
+  /// payment, for [reason]: the movement is open again and the bill too.
+  /// [unreconcileOut] undoes the link alone and leaves the bill paid.
+  Future<BankLineStatus?> reverseBillPayment(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
+
+  /// #5136 L6 -- money in still open is the arrival of the provider's payout
+  /// [payoutId]: the line names it and nothing is posted (the provider's report
+  /// posts the payout). The same [requestId] again changes nothing.
+  Future<BankLineStatus?> linkPayout(
+    String lineId, {
+    required String payoutId,
+    required String requestId,
+  });
+
+  /// #5136 L8 -- a line still open is set aside as [kind] with [note]: it needs
+  /// no match. No expense is recorded and no transfer balanced. The same
+  /// [requestId] again changes nothing.
+  Future<BankLineStatus?> setAside(
+    String lineId, {
+    required BankSetAsideKind kind,
+    required String note,
+    required String requestId,
+  });
+
+  /// #5136 L9 -- a line set aside or a payout's arrival is opened again, for
+  /// [reason]; the record stays. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> reopen(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
+}

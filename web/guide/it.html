@@ -2259,6 +2259,8 @@
 <li>Un pagamento di un cliente in attesa di assegnazione: toccalo, poi <strong>Apri Fatture</strong> per assegnarlo in <strong>Da fare</strong> a una o più fatture, <strong>Abbina a una fattura</strong> per saldare qui una fattura, oppure <strong>Ritira</strong> se non è denaro di quel cliente.</li>
 <li>Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto <strong>Fatture aperte che paga</strong>, la fattura del fornitore, e tocca <strong>Confermi</strong>. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.</li>
 <li>Un movimento simile a uno di un altro estratto: toccalo e scegli <strong>È un duplicato</strong> o <strong>Conservarlo</strong>.</li>
+<li>Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi <strong>È arrivato un versamento di un fornitore di pagamenti</strong>. Scegli il versamento e tocca <strong>Segnalo come arrivato</strong>. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.</li>
+<li>Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi <strong>Metti da parte</strong>. Scegli <strong>Che cos'è</strong>, aggiungi una <strong>Nota</strong> (necessaria per <strong>Altro</strong>) e tocca <strong>Metti da parte</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
@@ -2266,6 +2268,9 @@
 <li><strong>Ritira</strong> annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.</li>
 <li>Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.</li>
 <li>Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, <strong>Da fare</strong>, finché non è assegnato.</li>
+<li>Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.</li>
+<li>Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.</li>
+<li><strong>Riapri</strong> riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.</li>
 <li>Pagare una fattura o annullare quel pagamento richiede <strong>Registrare i pagamenti ai soci</strong>; abbinare denaro in entrata o registrare il pagamento di un cliente richiede <strong>Emettere fatture e riconciliare pagamenti</strong>.</li>
 </ul>
 </div></article><article class="section no-media" id="user.money.use.catalogue" data-roles="admin owner"><header><h3>Catalogo di abbonamenti e carnet <a class="permalink" href="#user.money.use.catalogue" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gli abbonamenti, i carnet di un numero di usi e gli usi singoli, quelli del coworking come quelli dello studio. Ogni voce indica che cos'è un uso (una mezza giornata, una sessione, un giorno o un'ora), quanti usi contiene o quale quota del mese consente un abbonamento, quanto restano validi gli usi e il prezzo.</p>
@@ -2826,6 +2831,8 @@
 <li><strong>Da pagare</strong> mostra «Niente da pagare — sei in regola» quando non deve nulla.</li>
 <li><strong>Solleciti</strong> elenca i solleciti ricevuti, con il loro livello.</li>
 <li>Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.</li>
+<li>Una fattura ancora da pagare mostra <strong>Riferimento da indicare</strong>: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.</li>
+<li>Quando sceglie <strong>Ho pagato</strong>, la conferma chiede il <strong>Giorno del bonifico</strong>: oggi, nel fuso orario dell'azienda, salvo che Lei lo cambi. Un giorno ancora a venire viene rifiutato.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.invoices">Le Sue fatture</a></p>
 </div></article><article class="section no-media" id="user.money.finances.billed" data-roles="member"><header><h3>Fatture che un'azienda ha emesso a Suo nome come cliente <a class="permalink" href="#user.money.finances.billed" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Membro</span></div></header><div class="body"><p>Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fattura dal Suo account, senza unirsi all'azienda.</p>

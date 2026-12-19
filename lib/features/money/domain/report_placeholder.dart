@@ -165,7 +165,9 @@ enum ReportPlaceholder {
   // '' while the total is the balance due.
   paidSoFar('paid_so_far', ReportFieldGroup.money),
   credited('credited', ReportFieldGroup.money),
-  remainingToPay('remaining_to_pay', ReportFieldGroup.money);
+  remainingToPay('remaining_to_pay', ReportFieldGroup.money),
+  // #5209 — the invoice's own payment reference, frozen at issue.
+  invoiceReference('invoice_reference', ReportFieldGroup.bank);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

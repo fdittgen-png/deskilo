@@ -135,6 +135,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankLineStatus.reconciled => widget.canReconcile,
     // #2380 — a confirmed match of money in is undone by whoever matches.
     BankLineStatus.matched => line.isMoneyIn && widget.canMatch,
+    // #5136 L9 -- a payout's arrival or a movement set aside is reopened by the right of its direction.
+    BankLineStatus.payout || BankLineStatus.setAside => line.isMoneyIn ? widget.canMatch : widget.canReconcile,
     _ => false,
   };
 
@@ -308,6 +310,14 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : ListView(
                   key: const ValueKey('bank-candidates'),
                   children: [
+                    // #5136 -- money in that pays no invoice: a customer's payment, a payout, set aside.
+                    if (item.line.status == BankLineStatus.open)
+                      ListTile(
+                        key: const ValueKey('bank-other-end'),
+                        leading: const Icon(Icons.more_horiz),
+                        title: Text(l10n.bankChooseOtherEnd),
+                        onTap: _busy ? null : () => _decide(list, item),
+                      ),
                     for (final s in item.suggestions)
                       _candidate(list, item, s.invoice, suggested: true),
                     for (final i in _others(list, item))
