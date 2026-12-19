@@ -7751,6 +7751,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get businessContractCommitmentsIntro =>
+      'What the contract expects at each due date and the supplier\'s bills matched to it. A matched bill replaces its expectation: it never adds a second cost.';
+
+  @override
   String get businessEntriesTitle => 'Your business';
 
   @override
@@ -36145,6 +36149,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
 
   @override
+  String get refusalBusinessContract =>
+      'This contract cannot be saved: check its supplier, title, amount, rhythm and dates.';
+
+  @override
   String get refusalCalendarRange =>
       'The calendar shows a shorter period at once. Choose fewer days.';
 
@@ -39299,6 +39307,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanJoinTitle => 'Scan workspace QR';
 
   @override
+  String get scheduleBusinessHint =>
+      'A contract of the business: each bill of its supplier is matched to its due date under Commitments. Nobody is paid back.';
+
+  @override
+  String get scheduleBusinessPays => 'Paid by the business';
+
+  @override
+  String get scheduleBusinessSaved =>
+      'The contract is saved. Its supplier\'s bills are matched to it under Commitments.';
+
+  @override
+  String get scheduleBusinessSupplierMissing =>
+      'A contract the business pays needs its supplier.';
+
+  @override
   String get scheduleCancel => 'End this schedule';
 
   @override
@@ -39372,6 +39395,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleNoSupplier => 'No supplier';
+
+  @override
+  String get schedulePayerBusiness => 'The business pays the supplier';
+
+  @override
+  String get schedulePayerLabel => 'Who pays';
+
+  @override
+  String get schedulePayerPerson => 'I advance it and am paid back';
 
   @override
   String schedulePaysSupplier(Object supplier) {

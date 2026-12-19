@@ -10225,6 +10225,10 @@
       }
     }
   },
+  "businessContractCommitmentsIntro": "What the contract expects at each due date and the supplier's bills matched to it. A matched bill replaces its expectation: it never adds a second cost.",
+  "@businessContractCommitmentsIntro": {
+    "description": "#5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance)."
+  },
   "businessEntriesTitle": "Your business",
   "@businessEntriesTitle": {
     "description": "#4168 title of the card of direct entries on the overview of a business without places"
@@ -47641,6 +47645,10 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessContract": "This contract cannot be saved: check its supplier, title, amount, rhythm and dates.",
+  "@refusalBusinessContract": {
+    "description": "#5203 Refusal DKX13: the server refused a value of a contract of the business."
+  },
   "refusalCalendarRange": "The calendar shows a shorter period at once. Choose fewer days.",
   "@refusalCalendarRange": {
     "description": "#3636 DKO12: the calendar was asked for more days than it shows at once"
@@ -51465,6 +51473,22 @@
   "@scanJoinTitle": {
     "description": "App-bar title of the QR scanner screen"
   },
+  "scheduleBusinessHint": "A contract of the business: each bill of its supplier is matched to its due date under Commitments. Nobody is paid back.",
+  "@scheduleBusinessHint": {
+    "description": "#5203 Hint under the choice when the business pays: what a contract of the business is."
+  },
+  "scheduleBusinessPays": "Paid by the business",
+  "@scheduleBusinessPays": {
+    "description": "#5203 In the list of recurring expenses: this one is a contract the business pays itself."
+  },
+  "scheduleBusinessSaved": "The contract is saved. Its supplier's bills are matched to it under Commitments.",
+  "@scheduleBusinessSaved": {
+    "description": "#5203 Confirmation once a contract of the business is saved."
+  },
+  "scheduleBusinessSupplierMissing": "A contract the business pays needs its supplier.",
+  "@scheduleBusinessSupplierMissing": {
+    "description": "#5203 Refusal before sending: the business pays but no supplier is chosen."
+  },
   "scheduleCancel": "End this schedule",
   "@scheduleCancel": {
     "description": "Shown as a tooltip in expense schedule sheet (money)."
@@ -51549,6 +51573,18 @@
   "scheduleNoSupplier": "No supplier",
   "@scheduleNoSupplier": {
     "description": "Shown as a text in schedule supplier field (money)."
+  },
+  "schedulePayerBusiness": "The business pays the supplier",
+  "@schedulePayerBusiness": {
+    "description": "#5203 Choice of who pays a recurring expense: the business pays the supplier itself (a contract, e.g. the telephone)."
+  },
+  "schedulePayerLabel": "Who pays",
+  "@schedulePayerLabel": {
+    "description": "#5203 Label of the choice in the form of a recurring expense: who pays it, the person or the business."
+  },
+  "schedulePayerPerson": "I advance it and am paid back",
+  "@schedulePayerPerson": {
+    "description": "#5203 Choice of who pays a recurring expense: the person advances it and is paid back once each occurrence is confirmed."
   },
   "schedulePaysSupplier": "pays {supplier}",
   "@schedulePaysSupplier": {

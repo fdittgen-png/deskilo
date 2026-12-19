@@ -18,6 +18,7 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/expense_schedule.dart';
 import '../../domain/lease_commitment.dart';
 import '../../providers/premises_lease_providers.dart';
 import 'lease_match_dialog.dart';
@@ -42,6 +43,25 @@ Future<void> showLeaseCommitmentsSheet(
   ),
 );
 
+/// #5203 -- what a contract the business pays itself expects at each due date, and its supplier's bills.
+Future<void> showBusinessContractCommitmentsSheet(
+  BuildContext context,
+  ExpenseSchedule contract, {
+  required String currencyCode,
+  required bool canMatch,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
+  builder: (context) => LeaseCommitmentsView(
+    workspaceId: contract.workspaceId,
+    leaseId: contract.id,
+    currencyCode: currencyCode,
+    canMatch: canMatch,
+    lessorSupplierId: contract.supplierId,
+    intro: context.l10n.businessContractCommitmentsIntro,
+  ),
+);
+
 String _stateLabel(AppLocalizations l10n, CommitmentState s) => switch (s) {
   CommitmentState.expected => l10n.leaseCommitmentExpected,
   CommitmentState.partial => l10n.leaseCommitmentPartial,
@@ -56,6 +76,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
     required this.currencyCode,
     required this.canMatch,
     this.lessorSupplierId,
+    this.intro,
     super.key,
   });
 
@@ -66,6 +87,9 @@ class LeaseCommitmentsView extends ConsumerWidget {
 
   /// #5235 -- the contract's lessor: only its bills are offered to a month.
   final String? lessorSupplierId;
+
+  /// #5203 -- what the sheet says first, for a contract that is not a lease; null: the lease's sentence.
+  final String? intro;
 
   ({String workspaceId, String leaseId}) get _key =>
       (workspaceId: workspaceId, leaseId: leaseId);
@@ -204,7 +228,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
       title: l10n.leaseCommitments,
       children: [
         Text(
-          l10n.leaseCommitmentsIntro,
+          intro ?? l10n.leaseCommitmentsIntro,
           style: Theme.of(context).textTheme.bodySmall,
         ),
         page.when(

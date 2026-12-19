@@ -1,0 +1,11 @@
+{
+  "schedulePayerLabel": "Wer zahlt",
+  "schedulePayerPerson": "Ich lege es aus und bekomme es erstattet",
+  "schedulePayerBusiness": "Das Unternehmen zahlt den Lieferanten",
+  "scheduleBusinessHint": "Ein Vertrag des Unternehmens: jede Rechnung seines Lieferanten wird unter Fälligkeiten ihrem Termin zugeordnet. Niemand bekommt etwas erstattet.",
+  "scheduleBusinessSupplierMissing": "Ein Vertrag, den das Unternehmen zahlt, braucht seinen Lieferanten.",
+  "scheduleBusinessSaved": "Der Vertrag ist gespeichert. Die Rechnungen seines Lieferanten werden ihm unter Fälligkeiten zugeordnet.",
+  "scheduleBusinessPays": "Vom Unternehmen bezahlt",
+  "businessContractCommitmentsIntro": "Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.",
+  "refusalBusinessContract": "Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten."
+}

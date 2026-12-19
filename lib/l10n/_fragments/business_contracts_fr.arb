@@ -1,0 +1,11 @@
+{
+  "schedulePayerLabel": "Qui paie",
+  "schedulePayerPerson": "Je l'avance et suis remboursé",
+  "schedulePayerBusiness": "L'entreprise paie le fournisseur",
+  "scheduleBusinessHint": "Un contrat de l'entreprise : chaque facture de son fournisseur est rapprochée de son échéance dans Échéances. Personne n'est remboursé.",
+  "scheduleBusinessSupplierMissing": "Un contrat que l'entreprise paie a besoin de son fournisseur.",
+  "scheduleBusinessSaved": "Le contrat est enregistré. Les factures de son fournisseur y sont rapprochées dans Échéances.",
+  "scheduleBusinessPays": "Payé par l'entreprise",
+  "businessContractCommitmentsIntro": "Ce que le contrat attend à chaque échéance et les factures du fournisseur qui y sont rapprochées. Une facture rapprochée remplace son attente : elle n'ajoute jamais un second coût.",
+  "refusalBusinessContract": "Ce contrat ne peut pas être enregistré : vérifiez son fournisseur, son titre, son montant, son rythme et ses dates."
+}

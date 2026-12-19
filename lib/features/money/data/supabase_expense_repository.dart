@@ -63,7 +63,10 @@ class SupabaseExpenseRepository implements ExpenseRepository {
         .order('id', ascending: true));
     return [
       for (final r in rows as List)
-        ExpenseSchedule.fromDb(r as Map<String, dynamic>),
+        ExpenseSchedule.fromDb(
+          r as Map<String, dynamic>,
+          contractId: r['contract_id'] as String?,
+        ),
     ];
   }
 
@@ -94,6 +97,23 @@ class SupabaseExpenseRepository implements ExpenseRepository {
       },
     );
     return id as String;
+  }
+
+  @override
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
+  }) async {
+    final answer = await _client.rpc<Object?>(
+      'save_business_contract_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_contract': draft.toJson(),
+        'p_request_id': requestId,
+      },
+    );
+    return JsonReader.of(answer, context: 'business contract').string('id');
   }
 
   @override

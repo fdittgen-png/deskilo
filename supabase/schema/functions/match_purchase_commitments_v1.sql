@@ -28,7 +28,8 @@ begin
   if v_me is null then raise exception 'not an active member'; end if;
   if not public.feature_effective(p_workspace_id, 'purchases')
      or not (public.feature_effective(p_workspace_id, 'premisesLease')
-             or public.feature_effective(p_workspace_id, 'externalRooms')) then
+             or public.feature_effective(p_workspace_id, 'externalRooms')
+             or public.feature_effective(p_workspace_id, 'scheduledExpenses')) then
     raise exception 'purchases and the premises lease are switched off in this space';
   end if;
   if not public.has_permission(p_workspace_id, 'managePurchases') then

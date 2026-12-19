@@ -25,6 +25,7 @@ import '../settlement_texts.dart';
 import 'expense_schedule_create_sheet.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
+import 'lease_commitments_sheet.dart';
 import 'schedule_supplier_field.dart';
 
 /// The list of MY schedules with their state, and the door to a new one.
@@ -178,12 +179,12 @@ class _LiveSchedule extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return ListTile(
+    final tile = ListTile(
       key: ValueKey('schedule-${s.id}'),
       contentPadding: EdgeInsets.zero,
       title: Text(scheduleTitle(l10n, dates.format, s)),
       subtitle: Text(
-        '${factLine(l10n, [currency.formatMinor(s.amountCents), scheduleRuleText(l10n, s, dates), schedulePays(l10n, scheduleSupplierName(ref, workspaceId, s.supplierId))])}\n'
+        '${factLine(l10n, [currency.formatMinor(s.amountCents), scheduleRuleText(l10n, s, dates), schedulePays(l10n, scheduleSupplierName(ref, workspaceId, s.supplierId)), if (s.isBusinessContract) l10n.scheduleBusinessPays])}\n'
         '${factLine(l10n, [scheduleStatusText(l10n, s.status), if (s.nextDue != null) l10n.scheduleNextDue(dates.format(s.nextDue!))])}',
       ),
       isThreeLine: true,
@@ -206,6 +207,24 @@ class _LiveSchedule extends ConsumerWidget {
               },
             )
           : null,
+    );
+    if (!s.isBusinessContract) return tile;
+    // #5203 -- a contract the business pays: its due dates, and its supplier's bills matched to them
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tile,
+        TextButton(
+          key: ValueKey('schedule-commitments-${s.id}'),
+          onPressed: () => showBusinessContractCommitmentsSheet(
+            context,
+            s,
+            currencyCode: currency.code,
+            canMatch: ref.read(mayCapturePurchasesProvider),
+          ),
+          child: Text(l10n.leaseCommitments),
+        ),
+      ],
     );
   }
 }

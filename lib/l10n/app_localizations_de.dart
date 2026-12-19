@@ -7821,6 +7821,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get businessContractCommitmentsIntro =>
+      'Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.';
+
+  @override
   String get businessEntriesTitle => 'Ihr Geschäft';
 
   @override
@@ -36515,6 +36519,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
+  String get refusalBusinessContract =>
+      'Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten.';
+
+  @override
   String get refusalCalendarRange =>
       'Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.';
 
@@ -39706,6 +39714,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanJoinTitle => 'Workspace-QR scannen';
 
   @override
+  String get scheduleBusinessHint =>
+      'Ein Vertrag des Unternehmens: jede Rechnung seines Lieferanten wird unter Fälligkeiten ihrem Termin zugeordnet. Niemand bekommt etwas erstattet.';
+
+  @override
+  String get scheduleBusinessPays => 'Vom Unternehmen bezahlt';
+
+  @override
+  String get scheduleBusinessSaved =>
+      'Der Vertrag ist gespeichert. Die Rechnungen seines Lieferanten werden ihm unter Fälligkeiten zugeordnet.';
+
+  @override
+  String get scheduleBusinessSupplierMissing =>
+      'Ein Vertrag, den das Unternehmen zahlt, braucht seinen Lieferanten.';
+
+  @override
   String get scheduleCancel => 'Diesen Plan beenden';
 
   @override
@@ -39779,6 +39802,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scheduleNoSupplier => 'Kein Lieferant';
+
+  @override
+  String get schedulePayerBusiness => 'Das Unternehmen zahlt den Lieferanten';
+
+  @override
+  String get schedulePayerLabel => 'Wer zahlt';
+
+  @override
+  String get schedulePayerPerson => 'Ich lege es aus und bekomme es erstattet';
 
   @override
   String schedulePaysSupplier(Object supplier) {

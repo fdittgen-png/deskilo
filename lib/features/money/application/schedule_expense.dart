@@ -16,6 +16,9 @@
 // reached the repository only because the widget remembered to return.
 // Here the COMMAND refuses, so the write cannot happen without the
 // reason whatever a future caller forgets.
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
+import '../domain/business_contract.dart';
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
 import '../domain/schedule_cadence.dart';
@@ -139,6 +142,24 @@ class ExpenseSchedules {
       await _money.setExpenseScheduleSupplier(id, supplierId);
     }
     return true;
+  }
+
+  /// #5203 -- saves a contract the business pays itself, and says what it came to. Nothing is sent for a draft
+  /// without its supplier or with a value the server refuses; a value refused by the server (DKX13) saves nothing.
+  Future<BusinessContractOutcome> contract({
+    required String workspaceId,
+    required BusinessContractDraft draft,
+    required String requestId,
+  }) async {
+    final problem = businessContractProblem(draft);
+    if (problem != null) return problem;
+    try {
+      await _money.saveBusinessContract(workspaceId, draft, requestId: requestId);
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) == DkCode.dkx13) return BusinessContractOutcome.refused;
+      Error.throwWithStackTrace(e, st); // the guarded caller traces every other failure
+    }
+    return BusinessContractOutcome.saved;
   }
 
   /// Ends [schedule]; false when there was nothing left to end.
