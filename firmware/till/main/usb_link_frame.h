@@ -15,7 +15,11 @@
 #define ULF_MAX_WIRE (ULF_MAX_BODY + ULF_MAX_BODY / 254 + 2)
 
 // ULF_ACCEPTED: the app opened the stream the board asked for; the board sends on a stream only after it
-typedef enum { ULF_HELLO = 0, ULF_OPEN = 1, ULF_DATA = 2, ULF_CLOSE = 3, ULF_ERROR = 4, ULF_ACCEPTED = 5 } ulf_kind_t;
+// ULF_CHALLENGE / ULF_PROOF (stream 0): the app asks the board to prove it is the board of the QR scanned, and the board
+// answers (usb_link_proof.h)
+typedef enum {
+    ULF_HELLO = 0, ULF_OPEN = 1, ULF_DATA = 2, ULF_CLOSE = 3, ULF_ERROR = 4, ULF_ACCEPTED = 5, ULF_CHALLENGE = 6, ULF_PROOF = 7
+} ulf_kind_t;
 
 typedef enum { ULF_OK = 0, ULF_E_COBS = -1, ULF_E_LENGTH = -2, ULF_E_CRC = -3, ULF_E_VERSION = -4, ULF_E_KIND = -5 } ulf_result_t;
 

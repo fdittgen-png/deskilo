@@ -10678,6 +10678,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingCheck => 'Verificare il codice';
 
   @override
+  String get devicePairingChecking =>
+      'Verifica del terminale sul cavo di questo dispositivo…';
+
+  @override
+  String get devicePairingClaimTaken =>
+      'Il terminale ha preso il suo codice. Lo approvi nell\'elenco, confrontando la sua impronta.';
+
+  @override
+  String devicePairingClaimTimedOut(String time) {
+    return 'Il terminale non ha ancora preso il suo codice. Il codice resta valido fino alle $time: attenda ancora, oppure lo ritiri.';
+  }
+
+  @override
   String devicePairingCode(String code) {
     return 'Codice di collegamento: $code';
   }
@@ -10932,6 +10945,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingStatusPending => 'In attesa della Sua approvazione';
 
   @override
+  String get devicePairingStopNoRelay =>
+      'Questo terminale non è collegato tramite questo dispositivo. Lo colleghi qui, prema Collega tramite questo dispositivo in Terminali su questo dispositivo e riprovi, oppure lo colleghi sul dispositivo a cui è attaccato.';
+
+  @override
+  String get devicePairingStopOtherDevice =>
+      'Solo il dispositivo a cui è collegato questo terminale può verificarlo. Apra Dispositivi su quel computer, telefono o tablet, con DesKilo aperto, e scansioni lì il codice QR del terminale. Qui non viene dato alcun codice.';
+
+  @override
+  String get devicePairingStopPortBusy =>
+      'Non è stato possibile aprire una porta di questo dispositivo: un\'altra app la usa, oppure il cavo è allentato. Chiuda quell\'app o ricolleghi il cavo, poi riprovi.';
+
+  @override
+  String get devicePairingStopRefused =>
+      'Il terminale sul cavo di questo dispositivo non è quello di cui ha scansionato il codice QR, oppure è configurato per un altro server. Nessun codice è stato dato. Scansioni il codice QR sullo schermo del terminale collegato a questo cavo.';
+
+  @override
+  String get devicePairingStopServerFailure =>
+      'Questo dispositivo non riesce a raggiungere ora il server della Sua attività. Controlli la connessione, poi riprovi.';
+
+  @override
+  String get devicePairingStopTimedOut =>
+      'Nulla ha risposto in tempo. Controlli che il terminale sia collegato tramite questo dispositivo e mostri il suo codice QR, poi riprovi.';
+
+  @override
+  String get devicePairingStopWaiting => 'Smettere di attendere';
+
+  @override
   String get devicePairingSubtitle =>
       'Terminali di cassa: collegarne uno tramite il codice QR o il codice';
 
@@ -10959,7 +10999,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi Collega tramite questo dispositivo in Terminali su questo dispositivo, in Dispositivi. Poi lo colleghi qui come ogni terminale.';
+      'Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi Collega tramite questo dispositivo in Terminali su questo dispositivo, in Dispositivi. Poi scansioni il suo codice QR su quel dispositivo: verifica il terminale tramite il cavo prima di dare un codice.';
+
+  @override
+  String get devicePairingWaitAgain => 'Attendere ancora';
+
+  @override
+  String get devicePairingWaitingClaim =>
+      'In attesa che il terminale prenda il suo codice…';
 
   @override
   String get devicePairingWithdraw => 'Ritirare il codice';
@@ -11014,6 +11061,36 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicesUsbWaiting =>
       'Collegato tramite questo dispositivo. In attesa che il terminale dica quale è.';
+
+  @override
+  String get devicesWaitClaim => 'La presa del codice da parte del terminale';
+
+  @override
+  String get devicesWaitHandshake =>
+      'La risposta del terminale alla sua verifica';
+
+  @override
+  String get devicesWaitReach => 'La risposta del server';
+
+  @override
+  String get devicesWaitsHint =>
+      'Quanti secondi questo dispositivo attende mentre collega un terminale sul suo cavo. Sono salvate solo su questo dispositivo.';
+
+  @override
+  String devicesWaitsInvalid(int min, int max) {
+    return 'Un numero intero di secondi, da $min a $max.';
+  }
+
+  @override
+  String get devicesWaitsOpen => 'Attese';
+
+  @override
+  String get devicesWaitsSaved =>
+      'Le attese sono salvate su questo dispositivo.';
+
+  @override
+  String get devicesWaitsTitle =>
+      'Attese durante il collegamento di un terminale';
 
   @override
   String get diagnosticsErrorsTab => 'Errori';

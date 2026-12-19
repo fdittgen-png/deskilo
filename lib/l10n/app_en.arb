@@ -14056,6 +14056,23 @@
   "@devicePairingCheck": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
+  "devicePairingChecking": "Checking the board on this device's cable…",
+  "@devicePairingChecking": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingClaimTaken": "The board took its code. Approve it in the list, comparing its fingerprint.",
+  "@devicePairingClaimTaken": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingClaimTimedOut": "The board has not taken its code yet. The code stays valid until {time}: wait again, or withdraw it.",
+  "@devicePairingClaimTimedOut": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code; {time} is a business clock time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "devicePairingCode": "Connection code: {code}",
   "@devicePairingCode": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one",
@@ -14375,6 +14392,34 @@
   "@devicePairingStatusPending": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingStopNoRelay": "This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.",
+  "@devicePairingStopNoRelay": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopOtherDevice": "Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board's QR code there. No code is given here.",
+  "@devicePairingStopOtherDevice": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopPortBusy": "A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.",
+  "@devicePairingStopPortBusy": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopRefused": "The board on this device's cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.",
+  "@devicePairingStopRefused": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopServerFailure": "This device cannot reach your business's server now. Check its connection, then try again.",
+  "@devicePairingStopServerFailure": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopTimedOut": "Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.",
+  "@devicePairingStopTimedOut": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingStopWaiting": "Stop waiting",
+  "@devicePairingStopWaiting": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
   "devicePairingSubtitle": "Till boards: connect one by its QR code or its code",
   "@devicePairingSubtitle": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
@@ -14408,9 +14453,17 @@
   "@devicePairingTypeHelper": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.",
+  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.",
   "@devicePairingUsbHost": {
-    "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
+    "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer; #5124 checked on that device before its code"
+  },
+  "devicePairingWaitAgain": "Wait again",
+  "@devicePairingWaitAgain": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
+  },
+  "devicePairingWaitingClaim": "Waiting for the board to take its code…",
+  "@devicePairingWaitingClaim": {
+    "description": "#5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code"
   },
   "devicePairingWithdraw": "Withdraw the code",
   "@devicePairingWithdraw": {
@@ -14479,6 +14532,46 @@
   "devicesUsbWaiting": "Connected through this device. Waiting for the board to say which it is.",
   "@devicesUsbWaiting": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesWaitClaim": "The board taking its code",
+  "@devicesWaitClaim": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitHandshake": "The board's answer to its check",
+  "@devicesWaitHandshake": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitReach": "The server's answer",
+  "@devicesWaitReach": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsHint": "How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.",
+  "@devicesWaitsHint": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsInvalid": "A whole number of seconds, from {min} to {max}.",
+  "@devicesWaitsInvalid": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable; [not a count: min, max] the bounds of the range a wait is chosen in",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "devicesWaitsOpen": "Waits",
+  "@devicesWaitsOpen": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsSaved": "The waits are kept on this device.",
+  "@devicesWaitsSaved": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
+  },
+  "devicesWaitsTitle": "Waits while connecting a board",
+  "@devicesWaitsTitle": {
+    "description": "#5124 Settings › Devices: this device's waits while it connects a board on its cable"
   },
   "diagnosticsErrorsTab": "Errors",
   "@diagnosticsErrorsTab": {

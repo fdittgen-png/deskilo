@@ -16783,6 +16783,24 @@ abstract class AppLocalizations {
   /// **'Check the code'**
   String get devicePairingCheck;
 
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the board on this device\'s cable…'**
+  String get devicePairingChecking;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'The board took its code. Approve it in the list, comparing its fingerprint.'**
+  String get devicePairingClaimTaken;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code; {time} is a business clock time
+  ///
+  /// In en, this message translates to:
+  /// **'The board has not taken its code yet. The code stays valid until {time}: wait again, or withdraw it.'**
+  String devicePairingClaimTimedOut(String time);
+
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
@@ -17121,6 +17139,48 @@ abstract class AppLocalizations {
   /// **'Waiting for your approval'**
   String get devicePairingStatusPending;
 
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.'**
+  String get devicePairingStopNoRelay;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board\'s QR code there. No code is given here.'**
+  String get devicePairingStopOtherDevice;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.'**
+  String get devicePairingStopPortBusy;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'The board on this device\'s cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.'**
+  String get devicePairingStopRefused;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot reach your business\'s server now. Check its connection, then try again.'**
+  String get devicePairingStopServerFailure;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.'**
+  String get devicePairingStopTimedOut;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get devicePairingStopWaiting;
+
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
   /// In en, this message translates to:
@@ -17163,11 +17223,23 @@ abstract class AppLocalizations {
   /// **'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.'**
   String get devicePairingTypeHelper;
 
-  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
+  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer; #5124 checked on that device before its code
   ///
   /// In en, this message translates to:
-  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.'**
+  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.'**
   String get devicePairingUsbHost;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Wait again'**
+  String get devicePairingWaitAgain;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to take its code…'**
+  String get devicePairingWaitingClaim;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -17258,6 +17330,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connected through this device. Waiting for the board to say which it is.'**
   String get devicesUsbWaiting;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board taking its code'**
+  String get devicesWaitClaim;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s answer to its check'**
+  String get devicesWaitHandshake;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer'**
+  String get devicesWaitReach;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.'**
+  String get devicesWaitsHint;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable; [not a count: min, max] the bounds of the range a wait is chosen in
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of seconds, from {min} to {max}.'**
+  String devicesWaitsInvalid(int min, int max);
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waits'**
+  String get devicesWaitsOpen;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The waits are kept on this device.'**
+  String get devicesWaitsSaved;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waits while connecting a board'**
+  String get devicesWaitsTitle;
 
   /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
   ///

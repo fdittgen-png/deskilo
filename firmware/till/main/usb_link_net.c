@@ -20,6 +20,7 @@
 #include "freertos/task.h"
 #include "usb_http.h"
 #include "usb_link_mux.h"
+#include "usb_link_proof.h"
 #include "usb_tls.h"
 #include "mbedtls/x509_crt.h"
 
@@ -34,10 +35,16 @@ static SemaphoreHandle_t s_lock;     // every call into the mux
 static SemaphoreHandle_t s_request;  // one request at a time
 static char s_host[96], s_base[96];
 static char s_hello[160];
+static char s_id[37], s_secret_hash[65];   // #5124: what the challenge is answered with (the hash is the QR's, no secret)
 static bool s_up;
 
 static bool cable_write(void *ctx, const uint8_t *data, size_t n) {
     return usb_serial_jtag_write_bytes(data, n, pdMS_TO_TICKS(500)) == (int)n;
+}
+
+// #5124 -- the app's challenge, answered under the lock the reader holds while it feeds the mux
+static size_t answer_challenge(void *ctx, const uint8_t *challenge, size_t n, char *out, size_t cap) {
+    return ulp_answer(challenge, n, s_id, s_host, s_secret_hash, out, cap);
 }
 
 static void reader_task(void *arg) {
@@ -55,7 +62,7 @@ static void reader_task(void *arg) {
     }
 }
 
-bool usb_link_start(const char *server_url, const char *device_id, const char *firmware) {
+bool usb_link_start(const char *server_url, const char *device_id, const char *secret_hash, const char *firmware) {
     if (s_up) return true;
     // one parse of the configured address names both where streams go and the name TLS checks
     if (!uh_split_url(server_url, s_host, sizeof s_host, s_base, sizeof s_base)) {
@@ -73,6 +80,9 @@ bool usb_link_start(const char *server_url, const char *device_id, const char *f
     s_lock = xSemaphoreCreateMutex();
     s_request = xSemaphoreCreateMutex();
     ulm_init(&s_mux, target, cable_write, NULL);
+    snprintf(s_id, sizeof s_id, "%s", device_id);
+    snprintf(s_secret_hash, sizeof s_secret_hash, "%s", secret_hash);
+    ulm_on_challenge(&s_mux, answer_challenge, NULL);
     s_up = xTaskCreate(reader_task, "usb_link", 4096, NULL, 5, NULL) == pdPASS;
     return s_up;
 }

@@ -9,8 +9,9 @@
 
 // Starts the link: the cable's driver, the reader that feeds the link, and the board's hello (its id and firmware, shown
 // by the app, never trusted). The target is the host of the board's configured server; false when the address or the
-// cable cannot be used.
-bool usb_link_start(const char *server_url, const char *device_id, const char *firmware);
+// cable cannot be used. #5124: the app's challenge is answered with [device_id], that host and [secret_hash] (the hash
+// the board's QR shows, usb_link_proof.h).
+bool usb_link_start(const char *server_url, const char *device_id, const char *secret_hash, const char *firmware);
 
 // One request to the installation over the link: [method] [path] (after the server's own path) with [body] (NULL: none),
 // the answer's body into [out] (at most [cap] - 1 bytes, NUL-terminated). The answer's status, or -1 when there is none

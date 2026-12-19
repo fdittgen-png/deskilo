@@ -25,6 +25,7 @@
 // (new fixture) and are dropped on Leave (the fixture is dropped).
 import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
+import 'package:deskilo/core/devices/pairing_waits.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/core/scan/scan_prefs.dart';
@@ -187,6 +188,9 @@ class DemoDevicePrefs {
 
   /// #4359 — the scanner's device settings.
   final InMemoryScanPrefsStore scanPrefs = InMemoryScanPrefsStore();
+
+  /// #5124 — the waits while a board on this device's cable is connected.
+  final InMemoryPairingWaitsStore pairingWaits = InMemoryPairingWaitsStore();
 
   /// #1914 — push opt-out, kept in the demonstration's own memory.
   final InMemoryPushOptOutStore pushOptOut = InMemoryPushOptOutStore();

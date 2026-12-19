@@ -10612,6 +10612,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingCheck => 'Check the code';
 
   @override
+  String get devicePairingChecking =>
+      'Checking the board on this device\'s cable…';
+
+  @override
+  String get devicePairingClaimTaken =>
+      'The board took its code. Approve it in the list, comparing its fingerprint.';
+
+  @override
+  String devicePairingClaimTimedOut(String time) {
+    return 'The board has not taken its code yet. The code stays valid until $time: wait again, or withdraw it.';
+  }
+
+  @override
   String devicePairingCode(String code) {
     return 'Connection code: $code';
   }
@@ -10864,6 +10877,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingStatusPending => 'Waiting for your approval';
 
   @override
+  String get devicePairingStopNoRelay =>
+      'This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.';
+
+  @override
+  String get devicePairingStopOtherDevice =>
+      'Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board\'s QR code there. No code is given here.';
+
+  @override
+  String get devicePairingStopPortBusy =>
+      'A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.';
+
+  @override
+  String get devicePairingStopRefused =>
+      'The board on this device\'s cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.';
+
+  @override
+  String get devicePairingStopServerFailure =>
+      'This device cannot reach your business\'s server now. Check its connection, then try again.';
+
+  @override
+  String get devicePairingStopTimedOut =>
+      'Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.';
+
+  @override
+  String get devicePairingStopWaiting => 'Stop waiting';
+
+  @override
   String get devicePairingSubtitle =>
       'Till boards: connect one by its QR code or its code';
 
@@ -10891,7 +10931,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.';
+      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.';
+
+  @override
+  String get devicePairingWaitAgain => 'Wait again';
+
+  @override
+  String get devicePairingWaitingClaim =>
+      'Waiting for the board to take its code…';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -10945,6 +10992,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicesUsbWaiting =>
       'Connected through this device. Waiting for the board to say which it is.';
+
+  @override
+  String get devicesWaitClaim => 'The board taking its code';
+
+  @override
+  String get devicesWaitHandshake => 'The board\'s answer to its check';
+
+  @override
+  String get devicesWaitReach => 'The server\'s answer';
+
+  @override
+  String get devicesWaitsHint =>
+      'How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.';
+
+  @override
+  String devicesWaitsInvalid(int min, int max) {
+    return 'A whole number of seconds, from $min to $max.';
+  }
+
+  @override
+  String get devicesWaitsOpen => 'Waits';
+
+  @override
+  String get devicesWaitsSaved => 'The waits are kept on this device.';
+
+  @override
+  String get devicesWaitsTitle => 'Waits while connecting a board';
 
   @override
   String get diagnosticsErrorsTab => 'Errors';
