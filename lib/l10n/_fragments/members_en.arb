@@ -585,5 +585,9 @@
   "groupNameTaken": "A group already has this name.",
   "@groupNameTaken": {
     "description": "#4810 a group name another group (one of mine, Favorites or Other) already has."
+  },
+  "messageSearchColumnFound": "Result",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
   }
 }

@@ -33,12 +33,11 @@
 // second send just the same.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { refuseDelegated } from "../_shared/delegated.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { CORS, preflight } from "../_shared/cors.ts";
 import { type OrderMailResult, sendOrderViaResend } from "../_shared/resend.ts";
 import { logLine } from "../_shared/log.ts";
 import { ok, refuse, refuseDb } from "../_shared/respond.ts";
+import { openMailRequest, outcomeOf } from "../_shared/mail_send.ts";
 import { guard } from "../_shared/serve.ts";
 import { MAIL_BODY_MAX_BYTES } from "../_shared/limits.ts";
 
@@ -135,52 +134,12 @@ function attemptOf(data: unknown): Attempt | null {
     : null;
 }
 
-/** The outcome as `finish_reminder_email` records it. */
-function outcomeOf(result: OrderMailResult) {
-  switch (result.kind) {
-    case "accepted":
-      return {
-        p_outcome: "accepted",
-        p_provider_id: result.providerId,
-        p_reason: "",
-      };
-    case "refused":
-      return {
-        p_outcome: "refused",
-        p_provider_id: "",
-        p_reason: result.reason,
-      };
-    default:
-      return {
-        p_outcome: "unconfirmed",
-        p_provider_id: "",
-        p_reason: "no confirmed answer",
-      };
-  }
-}
-
 export async function handle(req: Request, deps: Deps): Promise<Response> {
-  if (req.method === "OPTIONS") return preflight();
-  // #1614 — an assistant's delegated token never reaches this function.
-  const delegated = refuseDelegated(req, CORS);
-  if (delegated) return delegated;
-  const authorization = req.headers.get("Authorization") ?? "";
-  if (!authorization) return refuse("not signed in", 401);
-  if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) {
-    return refuse("body too large", 400);
-  }
-  const text = await req.text();
-  if (text.length > MAX_BODY_BYTES) {
-    return refuse("body too large", 400);
-  }
-  let payload: unknown;
-  try {
-    payload = JSON.parse(text);
-  } catch {
-    return refuse("invalid body", 400);
-  }
-  const parsed = parseSendRequest(payload);
-  if ("error" in parsed) return ok({ error: parsed.error }, 400);
+  // #5160 — the opening the three mail senders share: the body read no
+  // further than MAX_BODY_BYTES, every refusal before any call.
+  const opened = await openMailRequest(req, parseSendRequest, MAX_BODY_BYTES);
+  if (opened instanceof Response) return opened;
+  const { authorization, parsed } = opened;
 
   // 1. Who may send, decided by the database with the caller's token.
   const begun = await deps.caller(authorization).rpc(

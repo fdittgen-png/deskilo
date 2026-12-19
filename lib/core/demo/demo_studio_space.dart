@@ -3,20 +3,15 @@
 // #3631 -- Studio Brighton as the repositories hold it: a studio without places to book. Its floor plan is empty and
 // nothing is booked; its money holds its two classes; its timetable is the Demo's in-memory one (demo_session_seed.dart),
 // and its closure day is the one that timetable skips. #3642 fills the rest over the same parts.
-import 'data/accessory_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
-import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/plan_resource_repository.dart';
-import 'data/workspace_fields_repository.dart';
 import 'data/workspace_repository.dart';
-import 'data/workspace_roles_repository.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
@@ -24,7 +19,7 @@ import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
 import 'seed/demo_studio_seed.dart';
 
-class DemoStudioData implements DemoSpaceParts {
+class DemoStudioData with DemoOwnStores {
   DemoStudioData._({
     required this.workspaces,
     required this.reservations,
@@ -111,18 +106,4 @@ class DemoStudioData implements DemoSpaceParts {
   final FakeCalendarRepository calendar;
   @override
   final DemoMoney money;
-
-  /// What a studio does not have stays empty.
-  @override
-  final credits = FakeCreditRepository();
-  @override
-  final accessories = FakeAccessoryRepository();
-  @override
-  final chargingStations = FakeChargingStationRepository();
-  @override
-  final fields = FakeWorkspaceFields();
-  @override
-  final roles = FakeWorkspaceRoles();
-  @override
-  late final planResources = FakePlanResourceRepository(floorPlan);
 }

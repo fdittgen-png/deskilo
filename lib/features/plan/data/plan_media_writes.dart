@@ -8,12 +8,12 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/media_reference_steps.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/grid_geometry.dart';
 import '../domain/plan_image.dart';
-import 'plan_media_steps.dart';
 import 'plan_media_sweep.dart';
 import 'plan_rows.dart';
 import 'plan_write_seam.dart';
@@ -50,11 +50,11 @@ mixin PlanMediaWrites on PlanWriteSeam {
     remove: _bucket.remove,
   );
 
-  PlanMediaSteps _background({
+  MediaReferenceSteps _background({
     required String levelId,
     Uint8List? bytes,
     String? contentType,
-  }) => PlanMediaSteps(
+  }) => MediaReferenceSteps(
     upload: (path) => _bucket.uploadBinary(
       path,
       bytes!,
@@ -74,7 +74,7 @@ mixin PlanMediaWrites on PlanWriteSeam {
     required String contentType,
   }) async {
     // #2012 — a new object per upload; the old one stays live until the level
-    // points at the new one (see PlanMediaSteps).
+    // points at the new one (see MediaReferenceSteps).
     await _background(
       levelId: levelId,
       bytes: bytes,
@@ -117,7 +117,7 @@ mixin PlanMediaWrites on PlanWriteSeam {
     // path and the insert converges on one row; a lost insert answer leaves at
     // worst an unreferenced object.
     final id = imageId ?? newRequestId();
-    await PlanMediaSteps(
+    await MediaReferenceSteps(
       upload: (path) => _bucket.uploadBinary(
         path,
         bytes,

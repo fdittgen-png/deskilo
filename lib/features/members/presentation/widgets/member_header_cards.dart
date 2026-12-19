@@ -24,7 +24,7 @@ class MemberHeaderCard extends StatelessWidget {
     required this.member,
     required this.name,
     required this.isSelf,
-    required this.hasAvatar,
+    required this.avatarPath,
     required this.statusText,
     required this.presence,
     required this.now,
@@ -33,7 +33,7 @@ class MemberHeaderCard extends StatelessWidget {
   final Member member;
   final String name;
   final bool isSelf;
-  final bool hasAvatar;
+  final String? avatarPath;
   final String statusText;
   final DirectoryPresence presence;
   final DateTime now;
@@ -92,7 +92,7 @@ class MemberHeaderCard extends StatelessWidget {
               MemberAvatar(
                 userId: member.userId,
                 name: name,
-                hasAvatar: hasAvatar,
+                avatarPath: avatarPath,
                 radius: 32,
               ),
               Positioned(

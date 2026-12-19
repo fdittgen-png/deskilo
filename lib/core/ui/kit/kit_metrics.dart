@@ -104,4 +104,8 @@ abstract final class KitMetrics {
 
   /// The room a sheet keeps while its content loads (a template, a process change).
   static const double loadingSlotSheet = 200;
+
+  /// #4795 -- the least height a records table lays out its filter, a few rows and its footer in (at the reader's
+  /// text size); shorter (a phone with its keyboard up), it scrolls as one at this height.
+  static const double recordsFloor = 240;
 }

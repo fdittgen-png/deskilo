@@ -1315,6 +1315,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il messaggio non è stato inviato. La bozza è stata conservata; riprovi.';
 
   @override
+  String get applicationsColumnDate => 'Richiesto il';
+
+  @override
+  String get applicationsColumnWorkspace => 'Spazio di lavoro';
+
+  @override
   String get applicationsEmpty => 'Nessuna richiesta di accesso.';
 
   @override
@@ -1735,6 +1741,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Oggetto';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -6443,6 +6452,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json e le immagini che nomina, come le impacchetta la compilazione del firmware.';
+
+  @override
+  String boardInstallRefusedDuplicateName(String file) {
+    return 'Due dei file scelti si chiamano $file. Non è stato scritto nulla: scelga ogni file del pacchetto una sola volta.';
+  }
 
   @override
   String get boardInstallRefusedImageChanged =>
@@ -16621,8 +16635,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fileOpenSaved => 'Apri';
 
   @override
+  String get fileReadRefusedNotText =>
+      'Il file non è un testo che questa app sa leggere (non è in UTF-8). Non è stato modificato nulla.';
+
+  @override
+  String get fileReadRefusedTooLarge =>
+      'Il file è più grande di quanto questo punto accetti. Non è stato modificato nulla.';
+
+  @override
+  String get fileReadRefusedUnreadable =>
+      'Impossibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato modificato nulla. Scegli di nuovo il file; se succede ancora, salvalo su questo dispositivo e sceglilo da lì.';
+
+  @override
   String fileSaveFailedBecause(String reason) {
     return 'Impossibile salvare il file: $reason.';
+  }
+
+  @override
+  String fileSaveFailedEarlierKept(String path) {
+    return 'Impossibile salvare il file, e il file che doveva sostituire non è stato ripristinato. Il suo contenuto precedente è conservato in $path.';
   }
 
   @override
@@ -28016,6 +28047,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Richieste di messaggio';
+
+  @override
+  String get messageSearchColumnFound => 'Risultato';
 
   @override
   String get messageSearchGroups => 'Gruppi';

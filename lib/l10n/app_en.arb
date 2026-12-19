@@ -1719,6 +1719,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Requested on",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Workspace",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "No workspace requests.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -2265,6 +2273,10 @@
         "type": "int"
       }
     }
+  },
+  "attentionColumnAbout": "About",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirm the language of the documents",
   "@attentionConfirmDocumentLanguage": {
@@ -8442,6 +8454,15 @@
   "boardInstallPickHelper": "install.json and the images it names, as the firmware build packages them.",
   "@boardInstallPickHelper": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedDuplicateName": "Two of the files chosen are named {file}. Nothing was written: choose the package's files once each.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
   },
   "boardInstallRefusedImageChanged": "An image is not what the package says it is. Nothing was written: take the package again.",
   "@boardInstallRefusedImageChanged": {
@@ -21694,11 +21715,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "The file is not text this app can read (it is not UTF-8). Nothing was changed.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "The file is larger than this place reads. Nothing was changed.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "The file could not be opened: this browser or device did not hand it over. Nothing was changed. Choose the file again; if it happens again, save it on this device and choose it from there.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "Could not save the file: {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "Could not save the file, and the file it was to replace could not be put back. Its earlier content is kept in {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -36688,6 +36730,10 @@
   "messageRequestsTitle": "Message requests",
   "@messageRequestsTitle": {
     "description": "Shown as a text in message requests card (directory)."
+  },
+  "messageSearchColumnFound": "Result",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
   },
   "messageSearchGroups": "Groups",
   "@messageSearchGroups": {
