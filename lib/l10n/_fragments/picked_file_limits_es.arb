@@ -1,0 +1,11 @@
+{
+  "@@locale": "es",
+  "settingLabelWorkspaceRestoreMaxBytes": "Tamaño máximo de un archivo de configuración para restaurar",
+  "settingHintWorkspaceRestoreMaxBytes": "Un archivo mayor se rechaza antes de leerse y no se restaura nada.",
+  "settingLabelEinvoiceInboxMaxBytes": "Tamaño máximo de una factura electrónica de proveedor",
+  "settingHintEinvoiceInboxMaxBytes": "Un archivo mayor se rechaza antes de leerse y no se recibe nada.",
+  "settingLabelReportsDesignImportMaxBytes": "Tamaño máximo de un archivo de diseño de documento",
+  "settingHintReportsDesignImportMaxBytes": "Un archivo de diseño o de maquetación mayor se rechaza antes de leerse y el diseño no cambia.",
+  "settingLabelAssetsValuationImportMaxBytes": "Tamaño máximo de un archivo de valoraciones",
+  "settingHintAssetsValuationImportMaxBytes": "Un archivo de valoraciones del contable mayor se rechaza antes de leerse y no se importa nada."
+}

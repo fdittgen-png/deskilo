@@ -41300,6 +41300,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de jours une ancienne application reste acceptée après qu\'une plus récente est disponible sur le canal de distribution le plus lent. L\'application la plus ancienne acceptée par cette installation n\'est relevée qu\'une fois ce nombre de jours écoulé, pour que chaque membre ait le temps de la mettre à jour.';
 
   @override
+  String get settingHintAssetsValuationImportMaxBytes =>
+      'Un fichier d\'évaluations du comptable plus grand est refusé avant d\'être lu, et rien n\'est importé.';
+
+  @override
   String get settingHintAssetsValuationMaxRows =>
       'Le plus grand nombre de lignes d\'un lot de valorisations du comptable, une par bien. Un fichier plus grand est refusé en entier ; scindez-le avant l\'import.';
 
@@ -41490,6 +41494,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintDunningFirstAfterDays =>
       'Jours après l\'émission avant qu\'une première relance soit proposée, et avant l\'échéance d\'une facture sans conditions de paiement.';
+
+  @override
+  String get settingHintEinvoiceInboxMaxBytes =>
+      'Un fichier plus grand est refusé avant d\'être lu, et rien n\'est reçu.';
 
   @override
   String get settingHintEinvoiceStuckAttemptMinutes =>
@@ -41698,6 +41706,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintRecordsInvoiceOriginalsSweep =>
       'report ou remove. Ce que fait la maintenance nocturne d\'un PDF de facture téléversé qu\'aucun original enregistré ne nomme, un jour après son téléversement : report le cite dans le journal de maintenance et ne supprime rien ; remove le supprime, ce qui est irréversible.';
+
+  @override
+  String get settingHintReportsDesignImportMaxBytes =>
+      'Un fichier de modèle ou de mise en page plus grand est refusé avant d\'être lu, et le modèle n\'est pas modifié.';
 
   @override
   String get settingHintRetentionUsYears =>
@@ -41912,6 +41924,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.';
 
   @override
+  String get settingHintWorkspaceRestoreMaxBytes =>
+      'Un fichier plus grand est refusé avant d\'être lu, et rien n\'est restauré.';
+
+  @override
   String get settingHistory => 'Historique';
 
   @override
@@ -41945,6 +41961,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelAppsSupportWindowDays =>
       'Délai de prise en charge des anciennes applications';
+
+  @override
+  String get settingLabelAssetsValuationImportMaxBytes =>
+      'Taille maximale d\'un fichier d\'évaluations';
 
   @override
   String get settingLabelAssetsValuationMaxRows =>
@@ -42120,6 +42140,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelDunningFirstAfterDays =>
       'Jours avant une première relance';
+
+  @override
+  String get settingLabelEinvoiceInboxMaxBytes =>
+      'Taille maximale d\'une facture électronique fournisseur';
 
   @override
   String get settingLabelEinvoiceStuckAttemptMinutes =>
@@ -42319,6 +42343,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelRecordsInvoiceOriginalsSweep =>
       'PDF de factures non référencés';
+
+  @override
+  String get settingLabelReportsDesignImportMaxBytes =>
+      'Taille maximale d\'un fichier de modèle de document';
 
   @override
   String get settingLabelRetentionUsYears =>
@@ -42528,6 +42556,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelVatViesEvidenceDays =>
       'Fraîcheur du contrôle du numéro de TVA';
+
+  @override
+  String get settingLabelWorkspaceRestoreMaxBytes =>
+      'Taille maximale d\'un fichier de configuration à restaurer';
 
   @override
   String settingMaxOnly(String max, String unit) {

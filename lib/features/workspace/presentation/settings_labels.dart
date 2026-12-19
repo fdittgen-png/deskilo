@@ -9,6 +9,7 @@ import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
 import 'appointment_setting_words.dart';
+import 'file_limit_setting_words.dart';
 import 'quote_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -126,7 +127,8 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingLabelBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingLabelBankImportMaxLines,
       'bank.match_window_days' => l10n.settingLabelBankMatchWindowDays,
-      _ => quoteSettingLabel(l10n, key, (l, k) => clientRecordSettingLabel(l, k, _recordsSettingLabel)),
+      _ => fileLimitSettingLabel(
+          l10n, key, (l, k) => quoteSettingLabel(l, k, (l2, k2) => clientRecordSettingLabel(l2, k2, _recordsSettingLabel))),
     };
 
 /// #2378 -- where the records are kept: the operator's declaration and the
@@ -325,7 +327,8 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'security.badge_identify_per_source_limit' => l10n.settingHintSecurityBadgeIdentifyPerSourceLimit,
       'privacy.member_self_service' => l10n.settingHintPrivacyMemberSelfService,
       'purchase.item_cost_method' => l10n.settingHintPurchaseItemCostMethod,
-      _ => quoteSettingHint(l10n, key, (l, k) => clientRecordSettingHint(l, k, _shopSettingHint)),
+      _ => fileLimitSettingHint(
+          l10n, key, (l, k) => quoteSettingHint(l, k, (l2, k2) => clientRecordSettingHint(l2, k2, _shopSettingHint))),
     };
 
 /// #2488 -- the map's tile server and the directory's geocoder.

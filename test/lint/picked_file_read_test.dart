@@ -14,8 +14,10 @@ import 'lint_sources.dart';
 /// `readAsBytes()` under presentation/ and providers/, outside the reader.
 const _ownReadsCeiling = 8;
 
-/// Calls of the reader with no size limit.
-const _unboundedCeiling = 6;
+/// Calls of the reader with no size limit. The one left is a board
+/// package's install.json (firmware_package_pick.dart), read before the
+/// images it names, each bounded by the length it declares.
+const _unboundedCeiling = 1;
 
 const _reader = 'lib/core/files/picked_file_read.dart';
 
