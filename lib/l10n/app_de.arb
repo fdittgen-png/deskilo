@@ -16268,6 +16268,8 @@
   "@myInvoicesTitle": {
     "description": "invoicing hub vs my finances"
   },
+  "myMembershipAllowance": "{included, plural, one{{included} Halbtag inklusive} other{{included} Halbtage inklusive}} in diesem Monat: {used, plural, one{{used} genutzt} other{{used} genutzt}}, {left, plural, one{{left} übrig} other{{left} übrig}}",
+  "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
   "myReservationsCancelBody": "Der Server seines Bereichs storniert sie. Der Platz ist dann für andere wieder frei.",

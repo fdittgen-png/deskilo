@@ -4669,6 +4669,7 @@ const Set<String> uiKeys = {
   'settings-kiosk-revert',
   'settings-linked-accounts',
   'settings-master-data',
+  'settings-membership-plan',
   'settings-my-badge',
   'settings-navigation',
   'settings-number-sequences',

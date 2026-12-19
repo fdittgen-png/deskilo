@@ -45640,6 +45640,18 @@ abstract class AppLocalizations {
   /// **'My invoices'**
   String get myInvoicesTitle;
 
+  /// #4844 Settings, My membership: the month's allowance in half-days, included, used and left, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
+  String myMembershipAllowance(int included, int used, int left);
+
+  /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: a {share} share'**
+  String myMembershipPlanShare(String share);
+
   /// #2553 C3 My reservations: an action on a booking failed for no reason the server named.
   ///
   /// In en, this message translates to:
