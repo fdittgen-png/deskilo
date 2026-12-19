@@ -40,6 +40,7 @@ String biDateBasisLabel(AppLocalizations l10n, KpiDateBasis basis) =>
       KpiDateBasis.bookValuePeriod => l10n.biEditorBasisBookValue,
       KpiDateBasis.periodEnd => l10n.biEditorBasisPeriodEnd,
       KpiDateBasis.currentState => l10n.biEditorBasisCurrentState,
+      KpiDateBasis.bankBookingDate => l10n.biEditorBasisBankBooking,
     };
 
 String biCoverageLabel(AppLocalizations l10n, KpiCoverage coverage) =>
@@ -48,6 +49,7 @@ String biCoverageLabel(AppLocalizations l10n, KpiCoverage coverage) =>
       KpiCoverage.currentRecords => l10n.biEditorCoverageCurrentRecords,
       KpiCoverage.confirmedValues => l10n.biEditorCoverageConfirmed,
       KpiCoverage.currentStateOnly => l10n.biEditorCoverageTodayOnly,
+      KpiCoverage.statementPeriods => l10n.biEditorCoverageStatements,
     };
 
 String biBindingRefusalText(AppLocalizations l10n, BiBindingRefusal r) =>

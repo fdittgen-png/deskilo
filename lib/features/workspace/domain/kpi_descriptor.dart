@@ -62,7 +62,10 @@ enum KpiDateBasis {
   periodEnd,
 
   /// Now: the period only says which month is the current one.
-  currentState;
+  currentState,
+
+  /// The day the bank booked a statement line.
+  bankBookingDate;
 
   String get wire => switch (this) {
     reservationTime => 'reservation_time',
@@ -76,6 +79,7 @@ enum KpiDateBasis {
     bookValuePeriod => 'book_value_period',
     periodEnd => 'period_end',
     currentState => 'current_state',
+    bankBookingDate => 'bank_booking_date',
   };
 }
 
@@ -95,12 +99,17 @@ enum KpiCoverage {
   confirmedValues,
 
   /// Today only; a past period has no recorded value.
-  currentStateOnly;
+  currentStateOnly,
+
+  /// Only the days the imported bank statements cover; a day no statement
+  /// covers is unknown, never 0.
+  statementPeriods;
 
   String get wire => switch (this) {
     recordedHistory => 'recorded_history',
     currentRecords => 'current_records',
     confirmedValues => 'confirmed_values',
     currentStateOnly => 'current_state_only',
+    statementPeriods => 'statement_periods',
   };
 }

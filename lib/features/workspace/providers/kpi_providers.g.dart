@@ -400,6 +400,152 @@ final class PurchaseSummaryFamily extends $Family
   String toString() => r'purchaseSummaryProvider';
 }
 
+/// #5206 — the bank figures.
+
+@ProviderFor(bankKpiRepository)
+final bankKpiRepositoryProvider = BankKpiRepositoryProvider._();
+
+/// #5206 — the bank figures.
+
+final class BankKpiRepositoryProvider
+    extends
+        $FunctionalProvider<
+          BankKpiRepository,
+          BankKpiRepository,
+          BankKpiRepository
+        >
+    with $Provider<BankKpiRepository> {
+  /// #5206 — the bank figures.
+  BankKpiRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'bankKpiRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$bankKpiRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<BankKpiRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BankKpiRepository create(Ref ref) {
+    return bankKpiRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BankKpiRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BankKpiRepository>(value),
+    );
+  }
+}
+
+String _$bankKpiRepositoryHash() => r'ee65e02ebc29a6792263953d3b3cd6347ef0fdd8';
+
+/// One read per workspace and months, shared by every bank card.
+
+@ProviderFor(bankMovements)
+final bankMovementsProvider = BankMovementsFamily._();
+
+/// One read per workspace and months, shared by every bank card.
+
+final class BankMovementsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<BankMovementsKpi>,
+          BankMovementsKpi,
+          FutureOr<BankMovementsKpi>
+        >
+    with $FutureModifier<BankMovementsKpi>, $FutureProvider<BankMovementsKpi> {
+  /// One read per workspace and months, shared by every bank card.
+  BankMovementsProvider._({
+    required BankMovementsFamily super.from,
+    required (String, String, String) super.argument,
+  }) : super(
+         retry: kpiRetry,
+         name: r'bankMovementsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$bankMovementsHash();
+
+  @override
+  String toString() {
+    return r'bankMovementsProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<BankMovementsKpi> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<BankMovementsKpi> create(Ref ref) {
+    final argument = this.argument as (String, String, String);
+    return bankMovements(ref, argument.$1, argument.$2, argument.$3);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BankMovementsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$bankMovementsHash() => r'0357c55ed2cebde8bb81f4e6827b1d66e19e75d4';
+
+/// One read per workspace and months, shared by every bank card.
+
+final class BankMovementsFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<BankMovementsKpi>,
+          (String, String, String)
+        > {
+  BankMovementsFamily._()
+    : super(
+        retry: kpiRetry,
+        name: r'bankMovementsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// One read per workspace and months, shared by every bank card.
+
+  BankMovementsProvider call(
+    String workspaceId,
+    String fromMonth,
+    String toMonth,
+  ) => BankMovementsProvider._(
+    argument: (workspaceId, fromMonth, toMonth),
+    from: this,
+  );
+
+  @override
+  String toString() => r'bankMovementsProvider';
+}
+
 /// #2582 C2 — the cost figures.
 
 @ProviderFor(costKpiRepository)

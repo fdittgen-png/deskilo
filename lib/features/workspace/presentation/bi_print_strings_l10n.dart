@@ -122,6 +122,7 @@ String _basis(AppLocalizations l10n, KpiDateBasis b) => switch (b) {
   KpiDateBasis.bookValuePeriod => l10n.biBasisBookValuePeriod,
   KpiDateBasis.periodEnd => l10n.biBasisPeriodEnd,
   KpiDateBasis.currentState => l10n.biBasisCurrentState,
+  KpiDateBasis.bankBookingDate => l10n.biBasisBankBookingDate,
 };
 
 String _coverage(AppLocalizations l10n, KpiCoverage c) => switch (c) {
@@ -129,4 +130,5 @@ String _coverage(AppLocalizations l10n, KpiCoverage c) => switch (c) {
   KpiCoverage.currentRecords => l10n.biCoverageCurrentRecords,
   KpiCoverage.confirmedValues => l10n.biCoverageConfirmedValues,
   KpiCoverage.currentStateOnly => l10n.biCoverageCurrentStateOnly,
+  KpiCoverage.statementPeriods => l10n.biCoverageStatementPeriods,
 };

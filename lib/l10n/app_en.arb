@@ -4807,6 +4807,120 @@
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
   },
+  "biBankAccountFigure": "{account}: {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account}: the statements cover {first} to {last}.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "The statements do not cover every day of the period: a day without a statement is unknown, not zero.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Dated by the bank's booking day, per account in its own currency.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates left out.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Into the bank",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankNoStatements": "No bank statement has been imported.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates left out.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Out of the bank",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "A transfer between two of the space's own accounts appears in both.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankRecordedApart": "{amount} recorded as a customer's payment whose invoice is still to be named, counted here.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} set aside (a fee, a tax, a transfer, a private movement), counted here.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSeveralAccounts": "Several accounts: each is shown on its own. Accounts and currencies are never added together.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} in, {outAmount} out",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnallocatedDefinition": "The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Bank lines not yet explained",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnexplainedPart": "{amount} of it not yet explained",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBasisBankBookingDate": "the bank's booking day",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biBasisBookValuePeriod": "period of the book values",
   "@biBasisBookValuePeriod": {
     "description": "#2581 analytical report print layout and exports"
@@ -5148,6 +5262,10 @@
   "@biCoverageRecordedHistory": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biCoverageStatementPeriods": "the days the imported statements cover",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biCurrentBasis": "The whole period is included. Comparison with a completed period is not like-for-like.",
   "@biCurrentBasis": {
     "description": "Shown as a text in capacity evidence (workspace)."
@@ -5470,6 +5588,10 @@
   "@biEditorBackToEdit": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisBankBooking": "by the bank's booking day",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biEditorBasisBookValue": "by book period",
   "@biEditorBasisBookValue": {
     "description": "#2580 BI report editor"
@@ -5546,6 +5668,10 @@
   "biEditorCoverageHistory": "recorded history",
   "@biEditorCoverageHistory": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorCoverageStatements": "imported statements only",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biEditorCoverageTodayOnly": "today only, no history",
   "@biEditorCoverageTodayOnly": {

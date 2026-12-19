@@ -335,6 +335,29 @@ const biModules = <BiModule>[
       permission: WorkspacePermission.viewFinances,
     ),
   ),
+  // #5206 — what entered and left each bank account and what is still
+  // unexplained, by the bank's booking day; each opens the statements.
+  BiModule(
+    id: 'cash.bank_inflows',
+    area: BiArea.treasury,
+    feature: WorkspaceFeature.bankImport,
+    permissions: _bankRights,
+    drill: _bankDrill,
+  ),
+  BiModule(
+    id: 'cash.bank_outflows',
+    area: BiArea.treasury,
+    feature: WorkspaceFeature.bankImport,
+    permissions: _bankRights,
+    drill: _bankDrill,
+  ),
+  BiModule(
+    id: 'cash.bank_unallocated',
+    area: BiArea.treasury,
+    feature: WorkspaceFeature.bankImport,
+    permissions: _bankRights,
+    drill: _bankDrill,
+  ),
   // #2582 C2 — the shared costs spread over the resources, by rule.
   BiModule(
     id: 'finance.cost_allocation',
@@ -428,6 +451,18 @@ const _customerInvoices = BiDrill(
   permission: WorkspacePermission.viewFinances,
   carriesPeriod: true,
 );
+
+/// #5206 — a bank figure: the readers of the statements' figures, and the
+/// statements behind it.
+const _bankDrill = BiDrill(
+  route: '/money/bank',
+  permission: WorkspacePermission.viewFinances,
+);
+
+const _bankRights = {
+  WorkspacePermission.viewAnalytics,
+  WorkspacePermission.viewFinances,
+};
 
 /// The modules [features] and [permissions] allow, in registry order.
 List<BiModule> visibleBiModules(

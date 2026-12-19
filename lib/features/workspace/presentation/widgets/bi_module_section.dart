@@ -25,6 +25,7 @@ import '../../domain/bi_result.dart';
 import '../../domain/kpi_contract.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
+import 'bi_bank_views.dart';
 import 'bi_customer_views.dart';
 import 'bi_dashboard.dart';
 import 'bi_figure_parts.dart';
@@ -211,6 +212,7 @@ final biModuleViews = <String, BiModuleView>{
   ...vendorModuleViews,
   ...salesModuleViews,
   ...itemModuleViews,
+  ...bankModuleViews,
 };
 
 /// The change, worded: "+3.2 pp" for a ratio; for an amount the

@@ -1,0 +1,128 @@
+{
+  "biBasisBankBookingDate": "día de contabilización del banco",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biCoverageStatementPeriods": "los días que cubren los extractos importados",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biEditorBasisBankBooking": "por día de contabilización del banco",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biEditorCoverageStatements": "solo extractos importados",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Entradas en el banco",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Salidas del banco",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Líneas bancarias aún sin explicar",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedDefinition": "Las líneas de extracto contabilizadas en el periodo que nadie ha explicado aún: líneas todavía abiertas o por revisar y, en una salida, la parte que ningún pago cubre.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} de entrada, {outAmount} de salida",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnexplainedPart": "de ello {amount} aún sin explicar",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankRecordedApart": "{amount} registrados como pago de un cliente cuya factura falta por indicar, contados aquí.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} apartados (comisión, impuesto, transferencia, movimiento privado), contados aquí.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account}: los extractos cubren del {first} al {last}.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "Los extractos no cubren todos los días del periodo: un día sin extracto es desconocido, no cero.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankSeveralAccounts": "Varias cuentas: cada una se muestra por separado. Las cuentas y las monedas nunca se suman.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankAccountFigure": "{account}: {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankNoStatements": "No se ha importado ningún extracto bancario.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "Una transferencia entre dos cuentas propias del espacio aparece en ambas.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Por día de contabilización del banco, por cuenta en su propia moneda.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  }
+}

@@ -26,6 +26,7 @@ import 'data/demo_money.dart';
 import 'data/demo_sessions.dart' show demoMySessionsOverride;
 import 'data/demo_till_drawer.dart';
 import 'data/finance_kpi_repository.dart';
+import 'data/kpi_repositories.dart' show DemoBankKpiRepository;
 import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
 import 'data/my_reservations_repository.dart';
@@ -174,6 +175,13 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.issueInvoices));
     }), bankAccountRepositoryProvider.overrideWith((ref) => demoBankAccountsOf(demoPickSpace<FakeBankStatementRepository>(ref, banks))), // #4496
+    // #5206 — the bank figures over the open space's own statement lines.
+    bankKpiRepositoryProvider.overrideWith(
+      (ref) => DemoBankKpiRepository(
+        bank: demoPickSpace<FakeBankStatementRepository>(ref, banks),
+        now: fixture.seededAt,
+      ),
+    ),
     // #3060 F5 — the register a plain member reads is their own invoices, as on the server.
     invoiceQueriesProvider.overrideWith((ref) => money(ref).invoiceQueries..ownOnlyFor = () => _ownInvoicesOf(ref)),
     // #4105 — the Demo's dry run: the essentials, and the parties an issue

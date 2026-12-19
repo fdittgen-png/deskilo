@@ -1527,6 +1527,120 @@
   "@biAssetsRegisterOff": {
     "description": "#2582 cost figures"
   },
+  "biBankAccountFigure": "{account} : {amount}",
+  "@biBankAccountFigure": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoverage": "{account} : les relevés couvrent du {first} au {last}.",
+  "@biBankCoverage": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankCoveragePartial": "Les relevés ne couvrent pas chaque jour de la période : un jour sans relevé est inconnu, pas nul.",
+  "@biBankCoveragePartial": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankDateBasis": "Par jour de comptabilisation de la banque, par compte dans sa propre devise.",
+  "@biBankDateBasis": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "@biBankInflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankInflowsTitle": "Entrées en banque",
+  "@biBankInflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankNoStatements": "Aucun relevé bancaire n'a été importé.",
+  "@biBankNoStatements": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "@biBankOutflowsDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOutflowsTitle": "Sorties de banque",
+  "@biBankOutflowsTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnTransfers": "Un virement entre deux comptes de l'espace apparaît dans les deux.",
+  "@biBankOwnTransfers": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankRecordedApart": "{amount} enregistrés comme paiement d'un client dont la facture reste à désigner, comptés ici.",
+  "@biBankRecordedApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSetAsideApart": "{amount} mis de côté (frais, impôt, virement, mouvement privé), comptés ici.",
+  "@biBankSetAsideApart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankSeveralAccounts": "Plusieurs comptes : chacun est présenté séparément. Les comptes et les devises ne sont jamais additionnés.",
+  "@biBankSeveralAccounts": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedBasis": "{inAmount} en entrée, {outAmount} en sortie",
+  "@biBankUnallocatedBasis": {
+    "description": "#5206 bank figures on the analytics page",
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBankUnallocatedDefinition": "Les lignes de relevé comptabilisées dans la période que personne n'a encore expliquées : lignes encore ouvertes ou à vérifier, et pour une sortie la part qu'aucun paiement ne couvre.",
+  "@biBankUnallocatedDefinition": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnallocatedTitle": "Lignes bancaires encore inexpliquées",
+  "@biBankUnallocatedTitle": {
+    "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankUnexplainedPart": "dont {amount} encore inexpliqués",
+  "@biBankUnexplainedPart": {
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biBasisBankBookingDate": "jour de comptabilisation par la banque",
+  "@biBasisBankBookingDate": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biBasisBookValuePeriod": "période des valeurs comptables",
   "@biBasisBookValuePeriod": {
     "description": "#2581 analytical report print layout and exports"
@@ -1700,6 +1814,10 @@
   "@biCoverageRecordedHistory": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biCoverageStatementPeriods": "les jours couverts par les relevés importés",
+  "@biCoverageStatementPeriods": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biCurrentBasis": "La période entière est incluse. La comparaison avec une période terminée ne porte pas sur une base équivalente.",
   "biCustomerCohortHeld": "Suspendues",
   "biCustomerCohortLate": "Payées en retard",
@@ -1784,6 +1902,10 @@
   "@biEditorBackToEdit": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisBankBooking": "par jour de comptabilisation bancaire",
+  "@biEditorBasisBankBooking": {
+    "description": "#5206 bank figures on the analytics page"
+  },
   "biEditorBasisBookValue": "selon la période comptable",
   "@biEditorBasisBookValue": {
     "description": "#2580 BI report editor"
@@ -1854,6 +1976,10 @@
   "biEditorCoverageHistory": "historique enregistré",
   "@biEditorCoverageHistory": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorCoverageStatements": "relevés importés uniquement",
+  "@biEditorCoverageStatements": {
+    "description": "#5206 bank figures on the analytics page"
   },
   "biEditorCoverageTodayOnly": "aujourd’hui seulement, sans historique",
   "@biEditorCoverageTodayOnly": {

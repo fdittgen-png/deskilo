@@ -3697,6 +3697,79 @@ class AppLocalizationsEn extends AppLocalizations {
       'The equipment register is off: no capital addition is known.';
 
   @override
+  String biBankAccountFigure(String account, String amount) {
+    return '$account: $amount';
+  }
+
+  @override
+  String biBankCoverage(String account, String first, String last) {
+    return '$account: the statements cover $first to $last.';
+  }
+
+  @override
+  String get biBankCoveragePartial =>
+      'The statements do not cover every day of the period: a day without a statement is unknown, not zero.';
+
+  @override
+  String get biBankDateBasis =>
+      'Dated by the bank\'s booking day, per account in its own currency.';
+
+  @override
+  String get biBankInflowsDefinition =>
+      'What entered the account: every line of the imported statements booked in the period, duplicates left out.';
+
+  @override
+  String get biBankInflowsTitle => 'Into the bank';
+
+  @override
+  String get biBankNoStatements => 'No bank statement has been imported.';
+
+  @override
+  String get biBankOutflowsDefinition =>
+      'What left the account: every line of the imported statements booked in the period, duplicates left out.';
+
+  @override
+  String get biBankOutflowsTitle => 'Out of the bank';
+
+  @override
+  String get biBankOwnTransfers =>
+      'A transfer between two of the space\'s own accounts appears in both.';
+
+  @override
+  String biBankRecordedApart(String amount) {
+    return '$amount recorded as a customer\'s payment whose invoice is still to be named, counted here.';
+  }
+
+  @override
+  String biBankSetAsideApart(String amount) {
+    return '$amount set aside (a fee, a tax, a transfer, a private movement), counted here.';
+  }
+
+  @override
+  String get biBankSeveralAccounts =>
+      'Several accounts: each is shown on its own. Accounts and currencies are never added together.';
+
+  @override
+  String biBankUnallocatedBasis(String inAmount, String outAmount) {
+    return '$inAmount in, $outAmount out';
+  }
+
+  @override
+  String get biBankUnallocatedDefinition =>
+      'The statement lines booked in the period that nobody has explained yet: lines still open or to review, and for money out the part no payment covers.';
+
+  @override
+  String get biBankUnallocatedTitle => 'Bank lines not yet explained';
+
+  @override
+  String biBankUnexplainedPart(String amount) {
+    return '$amount of it not yet explained';
+  }
+
+  @override
+  String get biBasisBankBookingDate => 'the bank\'s booking day';
+
+  @override
   String get biBasisBookValuePeriod => 'period of the book values';
 
   @override
@@ -3981,6 +4054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biCoverageRecordedHistory => 'recorded history';
 
   @override
+  String get biCoverageStatementPeriods =>
+      'the days the imported statements cover';
+
+  @override
   String get biCurrentBasis =>
       'The whole period is included. Comparison with a completed period is not like-for-like.';
 
@@ -4193,6 +4270,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorBackToEdit => 'Back to editing';
 
   @override
+  String get biEditorBasisBankBooking => 'by the bank\'s booking day';
+
+  @override
   String get biEditorBasisBookValue => 'by book period';
 
   @override
@@ -4248,6 +4328,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorCoverageHistory => 'recorded history';
+
+  @override
+  String get biEditorCoverageStatements => 'imported statements only';
 
   @override
   String get biEditorCoverageTodayOnly => 'today only, no history';
