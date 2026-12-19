@@ -10097,6 +10097,12 @@ abstract class AppLocalizations {
   /// **'install.json and the images it names, as the firmware build packages them.'**
   String get boardInstallPickHelper;
 
+  /// A board package was refused: two picked files share one name (the name)
+  ///
+  /// In en, this message translates to:
+  /// **'Two of the files chosen are named {file}. Nothing was written: choose the package\'s files once each.'**
+  String boardInstallRefusedDuplicateName(String file);
+
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
   /// In en, this message translates to:
@@ -26529,11 +26535,35 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get fileOpenSaved;
 
+  /// Refusal of a picked or dropped file that is not UTF-8 text where text is expected
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not text this app can read (it is not UTF-8). Nothing was changed.'**
+  String get fileReadRefusedNotText;
+
+  /// Refusal of a picked or dropped file over the size limit of its kind; it was not read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than this place reads. Nothing was changed.'**
+  String get fileReadRefusedTooLarge;
+
+  /// Refusal of a picked or dropped file the browser or device did not hand over
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened: this browser or device did not hand it over. Nothing was changed. Choose the file again; if it happens again, save it on this device and choose it from there.'**
+  String get fileReadRefusedUnreadable;
+
   /// Error notice with the reason a file could not be saved
   ///
   /// In en, this message translates to:
   /// **'Could not save the file: {reason}.'**
   String fileSaveFailedBecause(String reason);
+
+  /// Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the file, and the file it was to replace could not be put back. Its earlier content is kept in {path}.'**
+  String fileSaveFailedEarlierKept(String path);
 
   /// Reason phrase for fileSaveFailedBecause: the place chosen in the desktop save dialog refused the file
   ///

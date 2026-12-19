@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/files/file_drop.dart';
 import '../../../core/files/file_picker.dart';
 import '../../../core/files/file_saver.dart';
+import '../../../core/files/picked_file_read.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../l10n/app_localizations.dart';
@@ -105,7 +106,11 @@ Future<ReportLayoutFile?> importReportLayout(
   final file =
       dropped ?? await ref.read(filePickerProvider)(_reportLayoutTypes(l10n));
   if (file == null) return null; // cancelled
-  final content = utf8.decode(await file.readAsBytes());
+  if (!context.mounted) return null;
+  // No size limit is configured for a layout file yet.
+  final content =
+      await contentOrSay(context, readPickedText(file, maxBytes: null));
+  if (content == null) return null;
   try {
     final parsed = parseReportLayoutFile(content,
         expectedKind: kind, reminderLevels: reminderLevels);

@@ -52,7 +52,8 @@ class DirectoryCard {
   /// The WhatsApp link when the member shared a number (#223).
   Uri? get whatsappUri => profile?.whatsappUri;
 
-  bool get hasAvatar => profile?.hasAvatar ?? false;
+  /// The photo the member's profile names, null when none.
+  String? get avatarPath => profile?.avatarPath;
 
   /// Online right now: the ringed dot on the avatar.
   bool get online => presence.kind == DirectoryPresenceKind.online;
