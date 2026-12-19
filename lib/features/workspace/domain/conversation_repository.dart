@@ -95,13 +95,19 @@ abstract class ConversationRepository {
   /// Posts into a conversation. Direct threads keep their
   /// `to_member_id`, so read receipts and the push trigger work
   /// unchanged; group messages have no single recipient.
-  Future<void> sendConversationMessage(String conversationId, String body);
+  ///
+  /// #5153 -- [requestId] makes a send repeated after a lost answer one
+  /// message: the server answers the same request once.
+  Future<void> sendConversationMessage(String conversationId, String body, {String? requestId});
 
-  /// The messages of one conversation, oldest first.
+  /// The messages of one conversation, oldest first: the newest [limit], or
+  /// those before the cursor [before] / [beforeId] (#5153: by time, then by
+  /// id, so two messages of the same time are never skipped at a page edge).
   Future<List<MemberNote>> fetchConversationMessages(
     String conversationId, {
     int limit = 200,
     DateTime? before,
+    String? beforeId,
   });
 
   /// Opening a conversation: moves my read watermark AND stamps the

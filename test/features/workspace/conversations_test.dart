@@ -260,49 +260,8 @@ void main() {
     });
   });
 
-  group('search finds three kinds and each goes somewhere', () {
-    late String screen;
-
-    setUpAll(() {
-      screen = File('lib/features/workspace/presentation/screens/'
-              'message_search_screen.dart')
-          .readAsStringSync();
-    });
-
-    test('one field, three labelled sections', () {
-      // "Find that thing about the invoice" and "find Alex" are the same
-      // impulse; nobody wants to choose a category first. Labelled so
-      // the three never blur.
-      for (final key in ['search-person-', 'search-group-', 'search-message-']) {
-        expect(screen, contains(key), reason: '$key results are missing');
-      }
-      expect(screen, contains('messageSearchPeople'));
-      expect(screen, contains('messageSearchGroups'));
-      expect(screen, contains('messagesTitle'));
-    });
-
-    test('people and groups filter LOCALLY; only text search waits', () {
-      // They are already in memory. Debouncing them too would make the
-      // list lag behind the field for no reason.
-      // #2388 — through the one Debouncer, at its search delay (300 ms).
-      expect(screen, contains('Debouncer('));
-      expect(screen, contains('_query'), reason: 'the debounced term is '
-          'separate from the field text');
-    });
-
-    test('a message with NO conversation is not tappable', () {
-      // Pre-0125 notes and admin broadcasts have no thread to open, and
-      // a dead tap is worse than none.
-      // #4795 -- such a result opens nothing and its line is shown disabled.
-      expect(screen, contains('open: note.conversationId == null'));
-      expect(screen, contains('enabled: h.open != null'));
-    });
-
-    test('finding a PERSON opens a thread, creating it if new', () {
-      // Which is the whole point of finding them here.
-      expect(screen, contains('openDirectConversation'));
-    });
-  });
+  // #5153 (was #5159) -- the search page of #687 had no caller since the legacy conversation list left lib/; it is gone.
+  // The inbox's own search finds older messages: test/features/directory/inbox_message_search_test.dart.
 
   group('messages are not notifications any more', () {
     test('the bell is a SHORTCUT onto the alerts face, not a screen (#707)',
