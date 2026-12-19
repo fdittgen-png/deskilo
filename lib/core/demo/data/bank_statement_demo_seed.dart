@@ -25,6 +25,9 @@ const _demoAccount = 'CH9300762011623852957';
 const _demoPayoutCents = 18640;
 const _demoBankFeeCents = 950;
 
+/// #5201 -- the internet of the month, debited with no bill behind it.
+const _demoInternetCents = 4990;
+
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
 
@@ -42,12 +45,16 @@ FakeBankStatementRepository seedDemoBankStatements(
 }) {
   // #5136 4a -- the space's own bills, which a movement out may pay.
   final repo = FakeBankStatementRepository(money: money, today: today)..bills = bills;
+  // #5201 -- a line reads the bill recorded from it.
+  if (bills case final DemoBankBillSources sources) repo.billOfLine = sources.billOfLine;
   final open = openInvoices(
     money.invoices.where((i) => i.workspaceId == 'ws-1'),
     money.invoiceMatchesStore,
   )..sort((a, b) => b.issuedAt.compareTo(a.issuedAt));
   final day = DateTime.utc(today.year, today.month, today.day);
   final currency = open.isEmpty ? 'EUR' : open.first.currency;
+  // #5202 -- the next two open bills, which one transfer pays together.
+  final pair = (bills?.openBills(currency) ?? const <BillCandidate>[]).skip(1).take(2).toList();
   BankLine line(
     int n,
     int cents, {
@@ -99,6 +106,11 @@ FakeBankStatementRepository seedDemoBankStatements(
     line(7, -_demoBankFeeCents, text: 'Monthly account fee', payer: 'Postfinance'),
     // BK1 (#5213) -- one transfer for three invoices, which the customer already declared (below).
     line(8, _demoDeclaredCents, text: 'Invoices March to May', payer: 'Atelier Nord'),
+    // #5201 -- the internet of the month, debited with no bill behind it: the bill is recorded from the line.
+    line(10, -_demoInternetCents, text: 'Fibre subscription', payer: 'Fibre Nord'),
+    // #5202 -- one transfer for two bills of the space: each is paid from it in turn.
+    if (pair.length == 2)
+      line(11, -(pair[0].remainingCents + pair[1].remainingCents), text: 'Two invoices', payer: pair[0].supplier),
     // BK1 (#5204) -- the refund paid on a credit note, when the space refunded one.
     if (_refunded(money, currency) case final r?)
       line(9, -r.amountCents, text: 'Refund ${r.number}', payer: r.customer),

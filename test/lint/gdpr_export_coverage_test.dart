@@ -242,6 +242,10 @@ const Map<String, String> _notExported = {
       '#5136 — the append-only record of such a payment taken back; it names '
           'who took it back (a member) but is an accounting history of the '
           'space, and both entries are ledger rows, exported with the ledger',
+  'bank_line_payments':
+      '#5202 — the further payments out one bank movement carries; it names '
+          'who mapped it (a member) but is an accounting history of the space, '
+          'and the payments are exported with the payments made',
   'bank_line_reopenings':
       '#5136 — the append-only record of such a movement reopened, with its '
           'reason; it names who reopened it (a member) but is an accounting '

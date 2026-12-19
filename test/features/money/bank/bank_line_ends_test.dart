@@ -197,7 +197,8 @@ void main() {
       final commands = BankImportCommands(bank);
       final out = await lineAt(2);
       expect(out.billCandidates.single.reference, 'INV-77');
-      expect((await lineAt(3)).billCandidates, isEmpty, reason: 'more than what remains of the bill');
+      expect((await lineAt(3)).billCandidates.single.remainingCents, 12000,
+          reason: '#5202: more than what remains of the bill is offered it too, to pay it exactly');
       expect(await commands.payBill(await lineAt(1), bill: out.billCandidates.single, requestId: 'p0'), isNull,
           reason: 'money in pays no bill: nothing is sent');
       expect(await commands.payBill(out, bill: out.billCandidates.single, requestId: 'p1'), BankLineStatus.reconciled);

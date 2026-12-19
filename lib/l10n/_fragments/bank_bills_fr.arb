@@ -1,0 +1,13 @@
+{
+  "@@locale": "fr",
+  "bankLineLeftToMap": "{left} sur {total} encore à rapprocher",
+  "bankLineBillAwaiting": "Facture en attente d'approbation",
+  "bankLineBillApproved": "Approuvée : payer avec cette ligne",
+  "bankOutRecordBill": "Saisir la facture du fournisseur",
+  "bankOutOpenBill": "Ouvrir la facture",
+  "bankOutUndoPayment": "Annuler un paiement",
+  "bankUndoWhichPayment": "Quel paiement est annulé ?",
+  "purchaseBillNoCategory": "Sans catégorie",
+  "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
+  "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}"
+}

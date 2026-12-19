@@ -24,11 +24,15 @@ begin
   if new.state is distinct from old.state
      and not (old.state = 'reported' and new.state = 'reversed')
      and not (old.state = 'reported' and new.state = 'reconciled'
-              and exists (select 1 from public.bank_statement_lines b
-                           where b.outgoing_payment_id = new.id))
+              and (exists (select 1 from public.bank_statement_lines b
+                            where b.outgoing_payment_id = new.id)
+                   or exists (select 1 from public.bank_line_payments p
+                               where p.outgoing_payment_id = new.id)))
      and not (old.state = 'reconciled' and new.state = 'reported'
               and not exists (select 1 from public.bank_statement_lines b
                                where b.outgoing_payment_id = new.id)
+              and not exists (select 1 from public.bank_line_payments p
+                               where p.outgoing_payment_id = new.id)
               -- The undo of THIS transaction: an older undo row must not let a
               -- payment reconciled again slip back without a fresh undo.
               and exists (select 1 from public.bank_line_unreconciliations u

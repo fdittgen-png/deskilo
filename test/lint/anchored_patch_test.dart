@@ -29,6 +29,13 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #5202: 1208 restates pay_bill_from_bank_line_v1 (1202, patched by 1207) and reconcile_bank_line_out_v1 (0603, patched
+  // since) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
+  // those patches; against them the change is a payment up to what is left of the line, the first in the column and
+  // every further one in bank_line_payments, and a bill paid for the least of what is left and what remains of it.
+  // pgTAP 859 runs both; 331, 853 and 858 keep their answers.
+  'pay_bill_from_bank_line_v1@1208',
+  'reconcile_bank_line_out_v1@1208',
   // BK1 (#5213, #5204): 1207 restates bank_statement_lines_v1 (0603, patched by 1202 and twice by 1207) from its
   // snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those
   // patches; against it the change is the declared payment of an attached line, the declared candidates and the refund

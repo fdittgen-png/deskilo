@@ -48,6 +48,7 @@ class BankLinesView extends ConsumerStatefulWidget {
     required this.statement,
     required this.canMatch,
     required this.canReconcile,
+    this.canRecordBill = false,
     this.panes = false,
     this.onClose,
     super.key,
@@ -71,6 +72,9 @@ class BankLinesView extends ConsumerStatefulWidget {
 
   /// The person may reconcile money out (recordOutgoingPayments).
   final bool canReconcile;
+
+  /// #5201 -- purchases are on and the person captures supplier bills (managePurchases).
+  final bool canRecordBill;
 
   @override
   ConsumerState<BankLinesView> createState() => _BankLinesViewState();
@@ -165,18 +169,27 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   }) async {
     final action = await askBankLineDecision(
       context,
-      commands: ref.read(bankImportCommandsProvider),
-      item: item,
-      others: _others(list, item),
-      proposed: proposed,
-      names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
+      BankLineAsk(
+        commands: ref.read(bankImportCommandsProvider),
+        item: item,
+        others: _others(list, item),
+        proposed: proposed,
+        names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
+        bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
+      ),
     );
     if (action == null) return;
     if (!mounted) return;
     final ok = await _guarded('bank line decision failed', action);
     if (!ok || !mounted) return;
     AppSnack.success(context, context.l10n.billingSaved);
+    // #5202 -- a debit partly mapped stays in hand until nothing is left of it.
+    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
+    if (!mounted) return;
+    final again = fresh.items.where((i) => i.line.id == item.line.id && i.line.isPartlyMapped).firstOrNull;
+    if (again != null && widget.canReconcile) await _decide(fresh, again);
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +404,7 @@ class _LineTile extends StatelessWidget {
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
     final status = best == null || !line.status.isOpen
-        ? bankLineStatusLabel(l10n, line, names: names)
+        ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor)
         : l10n.bankLineSuggested(
             best.invoice.number,
             bankMatchBasisLabel(l10n, best.basis),

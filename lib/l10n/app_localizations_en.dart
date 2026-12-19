@@ -2961,6 +2961,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankLineBillApproved => 'Approved: pay with this line';
+
+  @override
+  String get bankLineBillAwaiting => 'Bill awaiting approval';
+
+  @override
   String bankLineCustomerPayment(String name) {
     return '$name\'s payment, to assign in Invoices';
   }
@@ -3003,6 +3009,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineKindTransfer => 'Transfer';
+
+  @override
+  String bankLineLeftToMap(String left, String total) {
+    return '$left of $total still to map';
+  }
 
   @override
   String bankLineMatched(String number) {
@@ -3108,7 +3119,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutNone => 'No payment of this amount is recorded as made.';
 
   @override
+  String get bankOutOpenBill => 'Open the bill';
+
+  @override
   String get bankOutPaymentsHeading => 'Payments reported as made';
+
+  @override
+  String get bankOutRecordBill => 'Record the supplier\'s bill';
 
   @override
   String bankOutRefundLine(String number, String day) {
@@ -3120,6 +3137,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankOutUndoPayment => 'Undo a payment';
 
   @override
   String get bankPageBack => 'Back to the statements';
@@ -3562,6 +3582,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';
+
+  @override
+  String get bankUndoWhichPayment => 'Which payment is undone?';
 
   @override
   String get bankUnmatchBody =>
@@ -34045,9 +34068,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseBankFrom(String day, String amount) {
+    return 'Recorded from the bank line of $day: $amount';
+  }
+
+  @override
+  String purchaseBankPaidBy(String day, String amount) {
+    return 'Paid by the bank line of $day: $amount';
+  }
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Purchase order $reference';
   }
+
+  @override
+  String get purchaseBillNoCategory => 'No category';
 
   @override
   String get purchaseBillNoOrder => 'No order';

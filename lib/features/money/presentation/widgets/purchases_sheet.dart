@@ -19,6 +19,7 @@ import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'purchase_approval_evidence.dart';
+import 'purchase_bank_lines_section.dart';
 import 'purchase_claims.dart';
 import 'purchase_decision_bar.dart';
 import 'purchase_dialogs.dart';
@@ -410,6 +411,7 @@ class _PurchaseDetailView extends ConsumerWidget {
         ],
         _decisionBar(detail),
         PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
+        PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
         // #4173 — the goods put away against this bill's order, each opening its movement.
         ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
         const SizedBox(height: AppSpacing.sm),
