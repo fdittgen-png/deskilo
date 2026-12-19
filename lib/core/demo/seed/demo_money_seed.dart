@@ -79,7 +79,7 @@ void seedDemoMoneyStory(
     issuedAt: issued,
     period: period,
     title: period,
-    lines: [InvoiceLine(label: period, amountCents: cents)],
+    lines: [demoMembershipLine(cents)],
     totalCents: cents,
     currency: 'EUR',
     memberName: name,

@@ -18,7 +18,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -35,7 +34,7 @@ import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicingBusinessProvider, memberLabelsProvider;
 import '../../providers/payment_term_profile_providers.dart'
-    show paymentTermProfilesOnProvider, paymentTermProfilesProvider;
+    show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
@@ -138,18 +137,16 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     super.dispose();
   }
 
-  /// The due date proposed until a person sets one: the one the named payment-term profile gives (#4712), else the registered
-  /// default term.
-  DateTime _due(DateTime today) =>
-      _doc.endOn(today, (start) => _namedTerms()?.dueOn(start) ?? addCalendarDays(start, ref.read(invoiceDueDaysProvider)));
+  /// The due date proposed until a person sets one: after the payment terms in force -- the profile the invoice names
+  /// (#4712), else the customer's own, else the business's default (#4862) -- else the registered default term.
+  DateTime _due(DateTime today) => _doc.endOn(
+        today,
+        (start) => offeredDueOn(start, ref.read(invoiceTermsInForceProvider(_terms)), days: ref.read(invoiceDueDaysProvider)),
+      );
 
-  /// The payment-term profile the invoice names, once the business's profiles are read.
-  PaymentTermProfile? _namedTerms() {
-    final id = _doc.termsProfileId;
-    if (id == null) return null;
-    final profiles = ref.read(paymentTermProfilesProvider(ref.read(invoicingBusinessProvider).id)).value;
-    return profiles?.where((p) => p.id == id).firstOrNull;
-  }
+  /// The payment terms the invoice falls due under: the profile it names and its customer.
+  InvoiceTermsKey get _terms =>
+      (workspaceId: ref.read(invoicingBusinessProvider).id, profileId: _doc.termsProfileId, memberId: _doc.subject);
 
   StandaloneDraft? _draft(DateTime today, StandaloneSaved? saved) {
     final customer = _doc.subject;
@@ -301,7 +298,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     final customers = names.entries.where((e) => !archived.contains(e.key)).toList()
       ..sort((a, b) => compareNames(a.value, b.value));
     final today = ref.watch(businessDayProvider);
-    ref.watch(invoiceDueDaysProvider); // the due date offered follows the payment term when it is read
+    // the due date offered follows the payment terms when they are read
+    ref
+      ..watch(invoiceDueDaysProvider)
+      ..watch(invoiceTermsInForceProvider(_terms));
     return DocumentComposer(
       key: const ValueKey('standalone-composer'),
       workspaceId: workspaceId,

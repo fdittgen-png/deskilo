@@ -25,6 +25,7 @@ abstract final class OrderInvoicing {
       context,
       InvoiceFromDocument(
         keys: 'order-invoice',
+        terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
           title: l10n.orderInvoice,
           intro: l10n.orderInvoiceIntro,
