@@ -1557,6 +1557,8 @@ You belong to several spaces and want all your invoices, payments and reminders 
 - **Outstanding** shows "Nothing to pay — you are up to date" when you owe nothing.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
+- An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
+- When you choose **I have paid**, the confirmation asks the **Day of the transfer**: today, in the business's time zone, unless you change it. A day still to come is refused.
 
 **See also:** [Your invoices](help:user.money.invoices)
 

@@ -3840,6 +3840,8 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 - **Ausstehend** zeigt „Nichts zu zahlen – Sie sind auf dem aktuellen Stand“, wenn Sie nichts schulden.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
+- Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.
+- Wenn Sie **Ich habe bezahlt** wählen, fragt die Bestätigung nach dem **Tag der Überweisung**: heute, in der Zeitzone des Unternehmens, sofern Sie ihn nicht ändern. Ein künftiger Tag wird abgelehnt.
 
 **Siehe auch:** [Ihre Rechnungen](help:user.money.invoices)
 
@@ -10017,6 +10019,7 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 - Ein Angebot und ein Kundenauftrag erhalten ihre Nummer aus ihrem eigenen Kreis (standardmäßig QUO-, ORD-), sobald sie angelegt werden: Ein Entwurf zeigt sie bereits, Senden oder Bestätigen behält sie. Die beiden Kreise erscheinen, solange **Kundenangebote** und **Kundenaufträge** eingeschaltet sind.
 - Nummern gehen nicht verloren: Ein Dokument, dessen Ausstellung scheitert, verbraucht keine.
 - Die zwei Zustände eines Space, Test und Produktion, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](help:setup.money.dry-run).
+- Die Zahlungsreferenz einer Rechnung besteht aus den Buchstaben und Ziffern ihrer Nummer, höchstens 21, und wird bei der Ausstellung festgelegt: Sie steht auf der Rechnung, das Mitglied sieht sie in Meine Finanzen, und der Bankabgleich liest sie. Lassen Präfix und Suffix keinen Platz dafür, sagt es die Rechnungsserie unter ihrer Vorschau.
 
 **Siehe auch:** [Das Rechnungsregister](help:user.invoicing.register) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone)
 

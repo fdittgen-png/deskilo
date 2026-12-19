@@ -4,16 +4,23 @@
 // month with its invoices and what they still owe, in the business's one
 // currency (named, as everywhere in Me). Paying online pays the oldest
 // month and says which months follow; declaring records one declaration per
-// month, all on this one confirmation.
+// month, all on this one confirmation. #5212 — a declaration names the day
+// the person paid (today in the business's zone unless they say otherwise,
+// never a day to come), so the business finds the movement on its statement.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/business_day.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/finance_selection.dart';
+import '../../domain/payment_claims.dart';
 
 /// A month of `yyyy-MM` in words ("November 2026").
 String monthLabel(BuildContext context, String period) {
@@ -26,23 +33,87 @@ String monthLabel(BuildContext context, String period) {
       .format(DateTime(year, month));
 }
 
-/// True once the person confirmed; null or false when they did not.
+/// True once the person confirmed a payment; null or false when they did
+/// not.
 Future<bool?> confirmFinanceSelection(
   BuildContext context,
   FinanceSelection selection, {
   required bool declare,
-}) => showAppSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
-  builder: (_) => _Confirm(selection: selection, declare: declare),
-);
+}) async {
+  if (!declare) {
+    final answer = await showAppSheet<Object>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _Confirm(selection: selection, declare: false),
+    );
+    return answer == true;
+  }
+  return await confirmFinanceDeclaration(context, selection) != null;
+}
 
-class _Confirm extends StatelessWidget {
+/// #5212 — the day the person says they paid [selection], once they
+/// confirmed the declaration; null when they did not.
+Future<DateTime?> confirmFinanceDeclaration(
+  BuildContext context,
+  FinanceSelection selection,
+) async {
+  final answer = await showAppSheet<Object>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _Confirm(selection: selection, declare: true),
+  );
+  return answer is DateTime ? answer : null;
+}
+
+class _Confirm extends ConsumerStatefulWidget {
   const _Confirm({required this.selection, required this.declare});
 
   final FinanceSelection selection;
   final bool declare;
+
+  @override
+  ConsumerState<_Confirm> createState() => _ConfirmState();
+}
+
+class _ConfirmState extends ConsumerState<_Confirm> {
+  FinanceSelection get selection => widget.selection;
+  bool get declare => widget.declare;
+
+  /// The business's today, the default and the latest day a transfer may be
+  /// declared on.
+  late final DateTime _today = businessDateOf(
+    ref.read(clockProvider).now(),
+    selection.invoices.firstOrNull?.timezone,
+  );
+
+  /// The day declared; null while what is typed reads as no day.
+  late DateTime? _day = _today;
+
+  bool get _dayAllowed => _day != null && declaredPaidOnAllowed(_day!, _today);
+
+  /// What the confirmation sends back: the day of a declaration, true for a
+  /// payment.
+  void _send() => Navigator.of(context).pop<Object>(declare ? _day! : true);
+
+  /// #5212 — the day of the transfer, asked only when declaring.
+  List<Widget> _dayField() {
+    if (!declare) return const [];
+    final l10n = context.l10n;
+    return [
+      AppDateField(
+        key: const ValueKey('finances-declare-day'),
+        label: l10n.financesDeclarePaidOn,
+        value: _day,
+        last: _today,
+        first: DateTime(_today.year - 1, _today.month, _today.day),
+        error: _day != null && !_dayAllowed ? l10n.financesDeclarePaidOnFuture : null,
+        onChanged: (read) => setState(() => _day = read.date),
+      ),
+      const FormGap(),
+    ];
+  }
 
   /// #4165 — invoices without a month: their list and one amount, paid or
   /// declared at once.
@@ -78,9 +149,10 @@ class _Confirm extends StatelessWidget {
             style: theme.textTheme.titleSmall,
           ),
           const SizedBox(height: AppSpacing.md),
+          ..._dayField(),
           FilledButton(
             key: const ValueKey('finances-confirm-send'),
-            onPressed: () => Navigator.of(context).pop(true),
+            onPressed: declare && !_dayAllowed ? null : _send,
             child: Text(
               declare
                   ? l10n.financesDeclareSend
@@ -155,9 +227,10 @@ class _Confirm extends StatelessWidget {
               style: theme.textTheme.bodySmall,
             ),
           const SizedBox(height: AppSpacing.md),
+          ..._dayField(),
           FilledButton(
             key: const ValueKey('finances-confirm-send'),
-            onPressed: () => Navigator.of(context).pop(true),
+            onPressed: declare && !_dayAllowed ? null : _send,
             child: Text(
               declare
                   ? l10n.financesDeclareSend

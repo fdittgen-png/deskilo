@@ -350,12 +350,31 @@ Map<String, Object?> invoiceReportData(
             },
     ],
     ...withDueTerms(strings, legalData, invoice.issuedAt, dueAt), // #5220
+    // #5209 — the invoice's own reference, frozen at issue: what the payer
+    // quotes and the bank match reads (`payment_reference` stays the
+    // workspace's hint, the same on every invoice).
+    'invoice_reference': proforma ? '' : invoiceReferenceOf(invoice, workspace),
     if (national.isNotEmpty)
       'special_mentions': [
         '${legalData['special_mentions'] ?? ''}'.trim(),
         ...national,
       ].where((m) => m.isNotEmpty).join('\n'),
   };
+}
+
+/// #5209 — the reference [invoice] asks its payer to quote when the
+/// business has an account to be paid into: the frozen QR reference for a
+/// QR-IBAN, else the creditor reference ([invoicePayerReference]).
+String invoiceReferenceOf(Invoice invoice, Workspace? workspace) {
+  final pay = PaymentInstructions.fromDb(workspace?.paymentInstructions ?? const {});
+  final qr = pay.qrIban.trim().isNotEmpty;
+  if (!qr && pay.iban.trim().isEmpty && pay.accountNumber.trim().isEmpty) return '';
+  return invoicePayerReference(
+    toQrIban: qr,
+    invoiceNumber: invoice.number,
+    creditNote: invoice.totalCents < 0,
+    legalSnapshot: invoice.legalSnapshot,
+  );
 }
 
 /// #1916 — an ISSUED invoice that carries no legal snapshot: issued

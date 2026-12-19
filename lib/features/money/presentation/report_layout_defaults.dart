@@ -62,6 +62,7 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       paidSoFar: l10n.billInvoicePaid,
       credited: l10n.billInvoiceCredited,
       remaining: l10n.billInvoiceRemaining,
+      paymentReference: l10n.invoicePdfPaymentReference,
     );
 
 /// [resolveLayoutXml] with the app's words and the owner's BANDS

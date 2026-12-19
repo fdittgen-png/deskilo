@@ -87,6 +87,7 @@ begin
 end;
 $fn$;
 
+-- restates 1042: 5 of 159 lines change
 create or replace function public.my_finance_overview_v2()
  RETURNS jsonb
  LANGUAGE plpgsql

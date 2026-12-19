@@ -188,8 +188,28 @@ String paymentReferenceFor({
   Map<String, Object?>? legalSnapshot,
   required PaymentReferenceRules rules,
 }) {
-  if (creditNote || account.trim().isEmpty) return '';
-  if (isQrIban(account, rules: rules)) return _frozenQrrOf(legalSnapshot) ?? '';
+  if (account.trim().isEmpty) return '';
+  return invoicePayerReference(
+    toQrIban: isQrIban(account, rules: rules),
+    invoiceNumber: invoiceNumber,
+    creditNote: creditNote,
+    legalSnapshot: legalSnapshot,
+  );
+}
+
+/// #5209 — the reference an invoice asks its payer to quote, paid into a
+/// QR-IBAN ([toQrIban]) or an ordinary account: the QRR frozen at issue for
+/// the first, else the creditor reference (frozen, or the number's own for
+/// an older invoice). '' for a credit note, an unnumbered document, and a
+/// QR-IBAN without a frozen QRR.
+String invoicePayerReference({
+  required bool toQrIban,
+  required String invoiceNumber,
+  required bool creditNote,
+  Map<String, Object?>? legalSnapshot,
+}) {
+  if (creditNote || invoiceNumber.trim().isEmpty) return '';
+  if (toQrIban) return _frozenQrrOf(legalSnapshot) ?? '';
   return invoiceRfOf(invoiceNumber, legalSnapshot) ?? '';
 }
 

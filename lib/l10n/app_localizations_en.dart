@@ -16606,6 +16606,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The declaration could not be recorded. Try again.';
 
   @override
+  String get financesDeclarePaidOn => 'Day of the transfer';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'A transfer cannot be made on a day still to come.';
+
+  @override
   String get financesDeclareSend => 'Record as paid';
 
   @override
@@ -16822,6 +16829,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'All periods';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Reference to quote: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -21508,6 +21520,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Page';
+
+  @override
+  String get invoicePdfPaymentReference => 'Payment reference';
 
   @override
   String get invoicePdfPayments => 'Payments';
@@ -28955,6 +28970,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberSequenceNextOnceSaved => 'Next number once saved';
+
+  @override
+  String get numberSequenceNoReference =>
+      'Numbered like this, invoices carry no payment reference: a reference holds at most 21 letters and digits. Shorten the prefix or the suffix.';
 
   @override
   String get numberSequencePrefix => 'Prefix';
@@ -36602,6 +36621,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The professional insurance mention';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'The invoice\'s own payment reference, fixed when it was issued';
+
+  @override
   String get reportFieldMeaningIssued => 'The issue date';
 
   @override
@@ -36629,7 +36652,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPaymentReference =>
-      'The reference to quote when paying';
+      'The workspace\'s reference hint, the same on every invoice';
 
   @override
   String get reportFieldMeaningPaymentTerms => 'The payment terms mention';
