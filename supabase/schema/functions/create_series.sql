@@ -111,68 +111,13 @@ begin
         -- closed days raise here and land in the skipped report, exactly
         -- like conflicts
         perform public.assert_workspace_open(p_workspace_id, v_start, v_end);
-        if p_seat_id is not null then
-          -- blocked seats too (#161)
-          perform public.assert_seat_not_blocked(p_seat_id, v_start, v_end);
-        elsif p_desk_id is not null then
-          -- Cross-scale conflicts, desk scale (create_reservation v7).
-          if exists (
-            select 1 from public.reservations r
-            join public.seats s on s.id = r.seat_id
-            where s.desk_id = p_desk_id
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
-          end if;
-          if exists (
-            select 1 from public.reservations r
-            where r.office_id = v_office_of
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
-          end if;
-          if exists (
-            select 1 from public.reservations r
-            where r.level_id = v_level_of
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-          end if;
-        elsif p_office_id is not null then
-          if exists (
-            select 1 from public.reservations r
-            join public.seats s on s.id = r.seat_id
-            join public.desks d on d.id = s.desk_id
-            where d.office_id = p_office_id
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
-          end if;
-          if exists (
-            select 1 from public.reservations r
-            join public.desks d on d.id = r.desk_id
-            where d.office_id = p_office_id
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
-          end if;
-          if exists (
-            select 1 from public.reservations r
-            where r.level_id = v_level_of
-              and r.status in ('reserved','checked_in')
-              and tstzrange(r.starts_at, r.ends_at) && tstzrange(v_start, v_end)
-          ) then
-            raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
-          end if;
-        else
+        if p_level_id is not null then
           if public.level_has_conflict(p_level_id, v_start, v_end) then
             raise exception 'the level has reservations in that period' using errcode = 'DKK26';
           end if;
+        else
+          -- #5158: a blocked seat, a taken parent or child place: one helper, one code (DKK07, DKK26)
+          perform public.assert_place_free(p_seat_id, p_desk_id, p_office_id, v_start, v_end);
         end if;
 
         insert into public.reservations

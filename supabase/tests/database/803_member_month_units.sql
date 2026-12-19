@@ -75,11 +75,11 @@ end $$;
 create function pg_temp.shortfall(p_member int) returns int language sql as $$
   select public.member_quota_shortfall(pg_temp.u(p_member), '2027-03-15 10:00+01') $$;
 -- the statement's quota figures, read as the business's owner
-create function pg_temp.statement(p_owner int, p_member int, p_period text default '2027-03') returns text
+create function pg_temp.statement(p_owner_user int, p_member int, p_period text default '2027-03') returns text
 language plpgsql as $$
 declare v jsonb;
 begin
-  perform pg_temp.act_as(pg_temp.u(p_owner));
+  perform pg_temp.act_as(pg_temp.u(p_owner_user));
   v := public.member_statement(pg_temp.u(p_member), p_period);
   return 'open ' || (v ->> 'open_days') || ', used ' || (v ->> 'used_half_days')
       || ', included ' || (v ->> 'included_half_days') || ', extra ' || (v ->> 'extra_half_days')
@@ -107,7 +107,7 @@ select pg_temp.book(101, 211, 304, d::date, interval '8 hours', interval '11 hou
 select is(pg_temp.units(211), '31 days, used 4, included 4, extended 0', 'four mornings use the four half-days');
 select is(pg_temp.guard(211), 'allowed', 'the guard allows the exact limit');
 select is(pg_temp.shortfall(211), 0, 'no shortfall at the limit');
-select is(pg_temp.statement(201, 211), 'open 31, used 4, included 4, extra 0, granted 0, remaining 0',
+select is(pg_temp.statement(1, 211), 'open 31, used 4, included 4, extra 0, granted 0, remaining 0',
   'the statement reads the same four of four');
 
 -- ── one unit over: an afternoon of a booked day is the second half ─────────
@@ -116,7 +116,7 @@ select is(pg_temp.units(211), '31 days, used 5, included 4, extended 0', 'the af
 select is(pg_temp.guard(211), 'DKK02 half-day quota exceeded — request additional half-days',
   'one over: DKK02, with the words the client pins');
 select is(pg_temp.shortfall(211), 1, 'the shortfall is the one unit');
-select is(pg_temp.statement(201, 211), 'open 31, used 5, included 4, extra 1, granted 0, remaining 0',
+select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 1, granted 0, remaining 0',
   'the statement counts it as extra');
 select is(pg_temp.one_pass(101, 211), 1, 'the price preview''s one pass agrees with the statement');
 
@@ -136,7 +136,7 @@ select pg_temp.u(902), pg_temp.u(101), pg_temp.u(901), r.id, 1
  order by r.starts_at desc limit 1;
 select is(pg_temp.guard(211), 'allowed', 'a credit used covers the unit over');
 select is(pg_temp.shortfall(211), 1, 'the shortfall stays gross: a credit is not subtracted');
-select is(pg_temp.statement(201, 211), 'open 31, used 5, included 4, extra 0, granted 0, remaining 0',
+select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 0, granted 0, remaining 0',
   'the statement subtracts the credit used');
 select is(pg_temp.one_pass(101, 211), 0, 'and the one pass with it');
 
@@ -144,7 +144,7 @@ select is(pg_temp.one_pass(101, 211), 0, 'and the one pass with it');
 update public.member_credit_uses set released_at = now() where id = pg_temp.u(902);
 select is(pg_temp.guard(211), 'DKK02 half-day quota exceeded — request additional half-days',
   'a released credit covers nothing: the guard refuses again');
-select is(pg_temp.statement(201, 211), 'open 31, used 5, included 4, extra 1, granted 0, remaining 0',
+select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 1, granted 0, remaining 0',
   'and the statement counts the unit as extra again');
 
 -- ── a granted extension: the difference kept ────────────────────────────────
@@ -153,7 +153,7 @@ values (pg_temp.u(101), pg_temp.u(211), '2027-03', 1);
 select is(pg_temp.units(211), '31 days, used 5, included 4, extended 1', 'the extension is the month''s extended unit');
 select is(pg_temp.guard(211), 'allowed', 'the guard allows the extended unit');
 select is(pg_temp.shortfall(211), 0, 'the extension lowers the shortfall');
-select is(pg_temp.statement(201, 211), 'open 31, used 5, included 4, extra 1, granted 1, remaining 0',
+select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 1, granted 1, remaining 0',
   'the statement shows it granted and still counts the unit as extra (kept as it was: the owner''s question)');
 select is(pg_temp.one_pass(101, 211), 1, 'the one pass keeps the statement''s answer');
 
@@ -174,7 +174,7 @@ select is(pg_temp.units(221), '31 days, used 3, included 4, extended 0',
 select pg_temp.book(102, 221, 314, date '2027-03-11', interval '9 hours', interval '15 hours');
 select is(pg_temp.guard(221) || ' | ' || pg_temp.shortfall(221),
   'DKK02 half-day quota exceeded — request additional half-days | 1', 'by the hour, one over is refused and short by one');
-select is(pg_temp.statement(202, 221) || ' | ' || pg_temp.one_pass(102, 221),
+select is(pg_temp.statement(2, 221) || ' | ' || pg_temp.one_pass(102, 221),
   'open 31, used 5, included 4, extra 1, granted 0, remaining 0 | 1', 'and the statement and the one pass agree');
 
 select * from finish();

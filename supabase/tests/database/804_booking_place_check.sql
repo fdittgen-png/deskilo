@@ -8,7 +8,7 @@
 -- booking and the kiosk. The hierarchy guard (pgTAP 111) is not touched and stays the authority. Each booking that
 -- succeeds is undone at once, so every case starts from the same fixture. Rolled back.
 begin;
-select plan(24);
+select plan(26);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -33,6 +33,16 @@ begin
   end;
 exception when others then
   return sqlstate || ' ' || sqlerrm;
+end $$;
+-- the DETAIL of a refusal: which place is taken
+create function pg_temp.detail(p_sql text) returns text language plpgsql as $$
+declare v_detail text;
+begin
+  execute p_sql;
+  return 'no refusal';
+exception when others then
+  get stacked diagnostics v_detail = pg_exception_detail;
+  return v_detail;
 end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
@@ -198,6 +208,12 @@ select is(pg_temp.outcome(format('select public.assert_place_free(null, null, %L
 select is(pg_temp.outcome(format('select public.assert_place_free(null, null, %L, %L, %L, %L)',
             pg_temp.u('12'), pg_temp.at(9), pg_temp.at(10), pg_temp.u('31'))),
   'booked', 'the booking left out (an edit of the desk''s own booking) takes nothing');
+select is(pg_temp.detail(format('select public.assert_place_free(%L, null, null, %L, %L)',
+            pg_temp.u('14'), pg_temp.at(9.5), pg_temp.at(10.5)))::jsonb, '{"taken": "parent"}'::jsonb,
+  'a taken parent says so in its DETAIL: the app words it as the hierarchy guard''s refusal');
+select is(pg_temp.detail(format('select public.assert_place_free(null, %L, null, %L, %L)',
+            pg_temp.u('13'), pg_temp.at(21.5), pg_temp.at(22)))::jsonb, '{"taken": "child"}'::jsonb,
+  'a taken child says so too');
 select ok(not has_function_privilege('authenticated',
             'public.assert_place_free(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)', 'execute')
           and not has_function_privilege('anon',

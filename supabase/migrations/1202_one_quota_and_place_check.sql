@@ -20,10 +20,12 @@
 -- #5158 -- one place check and one refusal code. assert_place_free refuses, for a seat, a desk or an office over a period
 -- (leaving out one reservation, the booking itself on an edit): a blocked seat (assert_seat_not_blocked, DKK07), a taken
 -- parent (the seat's desk, the office, the level) and a taken child (a seat on the desk, a seat or a desk in the office),
--- each with DKK26 and the words the paths used before. create_reservation and kiosk_act call it in place of their inline
--- copies; create_series, admin_create_reservation_for and update_reservation, which tested the blocked seat only, now
--- refuse a taken parent or child with DKK26 before the hierarchy guard (reservation_hierarchy_guard, 0325/0326) answers
--- 23P01. The guard stays the authority and is not touched; booking_place_hidden stays where it was.
+-- each with DKK26 and the words the paths used before; its DETAIL names which ({"taken": "parent"} or "child"), so
+-- an app words a taken parent as the hierarchy guard's refusal reads (#1908) without reading the sentence.
+-- create_reservation and kiosk_act call it in place of their inline copies; create_series, admin_create_reservation_for
+-- and update_reservation, which tested the blocked seat only, now refuse a taken parent or child with DKK26 before the
+-- hierarchy guard (reservation_hierarchy_guard, 0325/0326) answers 23P01. The guard stays the authority and is not
+-- touched; booking_place_hidden stays where it was.
 
 -- ── #5157: the units of a member's month ─────────────────────────────────────
 create or replace function public.member_month_units(
@@ -158,7 +160,8 @@ begin
          and r.status in ('reserved','checked_in')
          and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
     ) then
-      raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26';
+      raise exception 'desk is reserved as a whole in that period' using errcode = 'DKK26',
+        detail = '{"taken": "parent"}';
     end if;
     select d.office_id into v_office_id from public.desks d where d.id = v_desk_id;
   elsif p_desk_id is not null then
@@ -169,7 +172,8 @@ begin
          and r.status in ('reserved','checked_in')
          and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
     ) then
-      raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26';
+      raise exception 'a seat on this desk is already reserved in that period' using errcode = 'DKK26',
+        detail = '{"taken": "child"}';
     end if;
     select d.office_id into v_office_id from public.desks d where d.id = p_desk_id;
   elsif p_office_id is not null then
@@ -181,7 +185,8 @@ begin
          and r.status in ('reserved','checked_in')
          and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
     ) then
-      raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26';
+      raise exception 'a seat in this office is already reserved in that period' using errcode = 'DKK26',
+        detail = '{"taken": "child"}';
     end if;
     -- 0059: a desk inside reserved as a whole blocks the office too
     if exists (
@@ -191,7 +196,8 @@ begin
          and r.status in ('reserved','checked_in')
          and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
     ) then
-      raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26';
+      raise exception 'a desk in this office is already reserved in that period' using errcode = 'DKK26',
+        detail = '{"taken": "child"}';
     end if;
     v_office_id := p_office_id;
   else
@@ -204,7 +210,8 @@ begin
        and r.status in ('reserved','checked_in')
        and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
   ) then
-    raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26';
+    raise exception 'office is reserved as a whole in that period' using errcode = 'DKK26',
+        detail = '{"taken": "parent"}';
   end if;
   select o.level_id into v_level_id from public.offices o where o.id = v_office_id;
   if exists (
@@ -213,7 +220,8 @@ begin
        and r.status in ('reserved','checked_in')
        and tstzrange(r.starts_at, r.ends_at) && tstzrange(p_starts_at, p_ends_at)
   ) then
-    raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26';
+    raise exception 'level is reserved as a whole in that period' using errcode = 'DKK26',
+        detail = '{"taken": "parent"}';
   end if;
 end;
 $fn$;

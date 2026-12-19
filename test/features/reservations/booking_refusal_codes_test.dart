@@ -256,6 +256,54 @@ void main() {
     expect(isBlockedByOtherError(StateError('x')), isFalse);
   });
 
+  // #5158 — every booking path refuses a taken place with DKK26 from one
+  // check; its DETAIL says whether a place the booked one belongs to is taken.
+  test('a taken parent place reads as the hierarchy guard\'s refusal, on '
+      'every path, in the five languages', () {
+    for (final language in _languages) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      final parent = _refused(
+        'desk is reserved as a whole in that period',
+        code: DkCode.dkk26,
+        details: '{"taken": "parent"}',
+      );
+      expect(bookingErrorText(l10n, parent, 'fb'), l10n.bookingSpaceChainTaken);
+      expect(isBlockedByOtherError(parent), isTrue);
+      // The same detail, already decoded.
+      expect(
+        bookingErrorText(
+          l10n,
+          _refused('x', code: DkCode.dkk26, details: {'taken': 'parent'}),
+          'fb',
+        ),
+        l10n.bookingSpaceChainTaken,
+      );
+      // A taken child keeps the code's own words.
+      expect(
+        bookingErrorText(
+          l10n,
+          _refused(
+            'a seat on this desk is already reserved in that period',
+            code: DkCode.dkk26,
+            details: '{"taken": "child"}',
+          ),
+          'fb',
+        ),
+        l10n.levelConflict,
+      );
+    }
+  });
+
+  test('a DKK26 without a readable detail (a server before 1202) keeps the '
+      'code\'s words', () {
+    final en = lookupAppLocalizations(const Locale('en'));
+    for (final details in <Object?>[null, '', 'not json', '{"taken": 1}']) {
+      final refused = _refused('x', code: DkCode.dkk26, details: details);
+      expect(refused.refusal.parentTaken, isFalse);
+      expect(bookingErrorText(en, refused, 'fb'), en.levelConflict);
+    }
+  });
+
   test('the typed refusal carries no wording and says what it is', () {
     final refused = _refused('secret backend text', code: DkCode.dkk06);
     expect(refused.toString(), 'ReservationRefused(coded DKK06)');
