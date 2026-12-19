@@ -34,6 +34,8 @@ insert into listed (sig, reason) values
    'the caller''s own financial subjects only: their member rows and the subjects of their live billing grants (my_finance_subjects)'),
   ('billing_customers_v1(uuid)',
    'the business''s billing customers, read under manageBillingCustomers or a finance right (billing_customers_readable): a customer-only subject is its purpose'),
+  ('take_bank_line_payment_v1(uuid,uuid,uuid)',
+   'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
   ('workspace_readiness(uuid)',
    'counts under the configuration right; no row, no name'),
   ('save_purchase_draft_v1(uuid,uuid,integer,jsonb)',
@@ -247,7 +249,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 73, 'the list holds 73 reasoned exceptions');
+select ok((select count(*) from listed) = 74, 'the list holds 74 reasoned exceptions');
 
 select * from finish();
 rollback;

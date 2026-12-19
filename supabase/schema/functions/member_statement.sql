@@ -51,10 +51,10 @@ declare
   v_month public.reservations[];
 begin
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'unknown member'; end if;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   v_caller_is_admin := public.is_admin_of(v_member.workspace_id);
   if not public.may_view_member_finances(p_member_id) then
-    raise exception 'not your statement';
+    raise exception 'not your statement' using errcode = 'DKN01';
   end if;
 
   select timezone,
@@ -73,8 +73,6 @@ begin
   v_bound := coalesce((v_rules->>'half_boundary_minutes')::int, 720);
   if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   v_half_minutes := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
-  v_period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-  v_period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
   v_month_first := to_date(p_period || '-01', 'YYYY-MM-DD');
 
   -- #512 — a month fully before the membership begins owes NOTHING:
@@ -128,22 +126,17 @@ begin
     v_discount := coalesce(v_neg.discount_percent, 0);
   end;
 
-  select count(*) into v_open_days
-  from generate_series(v_month_first,
-                       (v_month_first + interval '1 month' - interval '1 day')::date,
-                       interval '1 day') d
-  where extract(isodow from d)::int = any(v_open)
-    and not exists (select 1 from public.closure_days c
-                     where c.workspace_id = v_member.workspace_id and c.day = d::date);
-  v_included := ceil(v_open_days * 2 * v_pct / 100.0)::int;
-  -- #3858: the fee and the included half-days of the period
+  -- #5157: the open days and the units used, included and extended (granted) of the month come from one calculation,
+  -- the one the booking guard and the shortfall read
+  select q.period_start, q.period_end, q.open_days, q.included_units, q.used_units, q.extended_units
+    into v_period_start, v_period_end, v_open_days, v_included, v_used, v_granted
+    from public.member_month_units(p_member_id, p_period) q;
+  -- #3858: the fee of the period
   if public.member_period_invoiced(v_member.id, v_month_first) then
     if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
-      v_included := (public.member_frozen_terms(v_member.id, v_month_first)).included_half_days;
       v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
     end if;
   elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
-    v_included := 0;
     v_base := 0;
   end if;
 
@@ -155,45 +148,12 @@ begin
      -- #624: outside-only bookings may be free or exempt
      and public.reservation_counts_for_usage(r, v_rules, v_tz);
 
-  select count(distinct (date_trunc('day', r.starts_at at time zone v_tz)::date, s.slot))
-  into v_used
-  from public.reservations r
-  cross join lateral (
-    select case when extract(hour from r.starts_at at time zone v_tz)::int * 60
-                + extract(minute from r.starts_at at time zone v_tz)::int < v_bound
-           then 0 else 1 end as slot
-  ) s
-  where r.member_id = p_member_id
-    and r.status in ('reserved','checked_in','completed')
-    and r.starts_at >= v_period_start and r.starts_at < v_period_end
-    -- #624: outside-only bookings may be free or exempt
-    and public.reservation_counts_for_usage(r, v_rules, v_tz)
-    and public.reservation_uses_seat_quota(r);
-
-  -- #446 hours granularity: booked time per day converts to half-day
-  -- equivalents — one half day per STARTED half_day_hours block,
-  -- capped at 2 (a full day is two halves).
-  if v_gran = 'hours' then
-    select coalesce(sum(least(2, greatest(1,
-             ceil(d.day_minutes / v_half_minutes)::int))), 0)
-    into v_used
-    from (
-      select date_trunc('day', r.starts_at at time zone v_tz)::date as day,
-             sum(extract(epoch from (r.ends_at - r.starts_at)) / 60.0)
-               as day_minutes
-      from unnest(v_month) r
-      where true
-        and r.starts_at >= v_period_start
-        and public.reservation_uses_seat_quota(r)
-      group by 1
-    ) d;
-  end if;
+  -- #5157: v_used is member_month_units' (above)
 
   v_extra_half_days := greatest(0, v_used - v_included - public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end));
   v_overage := v_extra_half_days * v_overage_rate;
 
-  select coalesce(sum(half_days), 0) into v_granted from public.quota_extensions
-    where member_id = p_member_id and period = p_period;
+  -- #5157: v_granted is member_month_units' extended units (above)
   v_cap := v_included + v_granted;
   v_remaining := greatest(0, v_cap - v_used);
 
