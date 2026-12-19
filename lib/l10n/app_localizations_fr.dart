@@ -12341,6 +12341,54 @@ class AppLocalizationsFr extends AppLocalizations {
       'La plateforme n\'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.';
 
   @override
+  String get eInvoiceDraftAct => 'Créer l\'achat';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Cette facture est déjà le justificatif d\'un autre achat.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Créer le brouillon';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Brouillon d\'achat $number créé.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'Le brouillon n\'a pas été créé. Réessayez : le même brouillon est gardé, jamais en double.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'L\'achat est enregistré comme brouillon avec ces montants, et la facture reste son justificatif. Vous complétez le brouillon parmi les achats.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'La facture nomme $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'HT';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Seule une facture reçue qui n\'est pas un avoir devient un achat.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Choisissez le fournisseur : la facture nomme $name, et aucun fournisseur de cet espace ne lui est lié.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'TVA';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Achat depuis la facture $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Adresse électronique';
 
   @override
@@ -12461,6 +12509,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Rejetée.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Achat créé';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Rapprochée d’une dépense';

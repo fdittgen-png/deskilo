@@ -12201,6 +12201,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'The platform has not confirmed this document yet. Ask it again later.';
 
   @override
+  String get eInvoiceDraftAct => 'Create the purchase';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'This invoice is already the evidence of another purchase.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Create the draft';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Draft purchase $number created.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'The draft was not created. Try again: the same draft is kept, never doubled.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'The invoice names $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Net';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Only a received invoice that is not a credit note becomes a purchase.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Choose the supplier: the invoice names $name, and no supplier of this space is linked to it.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'VAT';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Purchase from invoice $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Electronic address';
 
   @override
@@ -12319,6 +12367,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Rejected.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Purchase created';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Matched to an expense';

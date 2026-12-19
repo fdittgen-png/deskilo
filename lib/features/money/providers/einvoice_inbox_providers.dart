@@ -4,12 +4,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/einvoice_inbox.dart';
+import '../application/einvoice_purchase_draft.dart';
 import '../data/supabase_einvoice_inbox_repository.dart';
+import '../data/supabase_purchase_repository.dart';
 import '../domain/einvoice_inbox.dart';
 import 'credit_providers.dart';
+import 'purchase_providers.dart';
 
 final eInvoiceInboxRepositoryProvider = Provider<EInvoiceInboxRepository>(
-  (ref) => SupabaseEInvoiceInboxRepository(ref.watch(moneyClientProvider)),
+  (ref) => SupabaseEInvoiceInboxRepository(
+    ref.watch(moneyClientProvider),
+    SupabasePurchaseRepository(ref.watch(moneyClientProvider)),
+  ),
 );
 
 /// Receiving, matching and rejecting.
@@ -23,3 +29,8 @@ final eInvoiceInboxProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(eInvoiceInboxRepositoryProvider).fetchInbox(workspaceId),
     );
+
+/// #5207 -- a received invoice made a purchase draft.
+final eInvoicePurchaseDraftsProvider = Provider<EInvoicePurchaseDrafts>(
+  (ref) => EInvoicePurchaseDrafts(ref.watch(purchaseRepositoryProvider)),
+);

@@ -19088,6 +19088,78 @@ abstract class AppLocalizations {
   /// **'The platform has not confirmed this document yet. Ask it again later.'**
   String get eInvoiceDocumentUnconfirmed;
 
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the purchase'**
+  String get eInvoiceDraftAct;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already the evidence of another purchase.'**
+  String get eInvoiceDraftAlreadyLinked;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the draft'**
+  String get eInvoiceDraftCreate;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Draft purchase {number} created.'**
+  String eInvoiceDraftCreated(String number);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The draft was not created. Try again: the same draft is kept, never doubled.'**
+  String get eInvoiceDraftFailed;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.'**
+  String get eInvoiceDraftIntro;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice names {name}.'**
+  String eInvoiceDraftNamed(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get eInvoiceDraftNet;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Only a received invoice that is not a credit note becomes a purchase.'**
+  String get eInvoiceDraftNotOpen;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the supplier: the invoice names {name}, and no supplier of this space is linked to it.'**
+  String eInvoiceDraftSupplierUnmapped(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get eInvoiceDraftTax;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase from invoice {number}'**
+  String eInvoiceDraftTitle(String number);
+
   /// #2358 field: the electronic address
   ///
   /// In en, this message translates to:
@@ -19303,6 +19375,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected.'**
   String get eInvoiceInboxRejected;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase created'**
+  String get eInvoiceInboxStatusDrafted;
 
   /// #2358 supplier e-invoice inbox
   ///
