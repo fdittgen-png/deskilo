@@ -5923,7 +5923,7 @@ abstract class AppLocalizations {
   /// **'The equipment register is off: no capital addition is known.'**
   String get biAssetsRegisterOff;
 
-  /// #5206 bank figures on the analytics page
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
   /// In en, this message translates to:
   /// **'{account}: {amount}'**
@@ -5983,13 +5983,13 @@ abstract class AppLocalizations {
   /// **'A transfer between two of the space\'s own accounts appears in both.'**
   String get biBankOwnTransfers;
 
-  /// #5206 bank figures on the analytics page
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
   /// In en, this message translates to:
   /// **'{amount} recorded as a customer\'s payment whose invoice is still to be named, counted here.'**
   String biBankRecordedApart(String amount);
 
-  /// #5206 bank figures on the analytics page
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
   /// In en, this message translates to:
   /// **'{amount} set aside (a fee, a tax, a transfer, a private movement), counted here.'**
@@ -6019,7 +6019,7 @@ abstract class AppLocalizations {
   /// **'Bank lines not yet explained'**
   String get biBankUnallocatedTitle;
 
-  /// #5206 bank figures on the analytics page
+  /// #5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)
   ///
   /// In en, this message translates to:
   /// **'{amount} of it not yet explained'**

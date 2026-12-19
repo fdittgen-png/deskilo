@@ -1529,7 +1529,7 @@
   },
   "biBankAccountFigure": "{account}: {amount}",
   "@biBankAccountFigure": {
-    "description": "#5206 bank figures on the analytics page",
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
     "placeholders": {
       "account": {
         "type": "String"
@@ -1588,7 +1588,7 @@
   },
   "biBankRecordedApart": "{amount} registrati come pagamento di un cliente la cui fattura è ancora da indicare, contati qui.",
   "@biBankRecordedApart": {
-    "description": "#5206 bank figures on the analytics page",
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -1597,7 +1597,7 @@
   },
   "biBankSetAsideApart": "{amount} messi da parte (commissione, imposta, bonifico, movimento privato), contati qui.",
   "@biBankSetAsideApart": {
-    "description": "#5206 bank figures on the analytics page",
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -1630,7 +1630,7 @@
   },
   "biBankUnexplainedPart": "di cui {amount} non ancora spiegati",
   "@biBankUnexplainedPart": {
-    "description": "#5206 bank figures on the analytics page",
+    "description": "#5206 bank figures on the analytics page; amount arrives formatted (AppFormat money)",
     "placeholders": {
       "amount": {
         "type": "String"

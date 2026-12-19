@@ -93,7 +93,7 @@ begin
   -- 5 -80.00 (a duplicate).
   insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date,
                                            amount_cents, currency, transaction_id, line_hash)
-  select st_mar, ws, 'FR7630006000011234567890189', n, '2026-03-1' || n, '2026-03-1' || n,
+  select st_mar, ws, 'FR7630006000011234567890189', n, ('2026-03-1' || n)::date, ('2026-03-1' || n)::date,
          case n when 1 then 50000 when 2 then 12000 when 3 then -8000 when 4 then -1200 else -8000 end,
          'EUR', 'TM' || n, lpad(n::text, 64, '1')
     from generate_series(1, 5) n;
@@ -103,7 +103,7 @@ begin
   -- April: 1 +30.00 to review, 2 +40.00 recorded with no invoice, 3 -5.00 a bank fee set aside.
   insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date,
                                            amount_cents, currency, transaction_id, line_hash)
-  select st_apr, ws, 'FR7630006000011234567890189', n, '2026-04-0' || n, '2026-04-0' || n,
+  select st_apr, ws, 'FR7630006000011234567890189', n, ('2026-04-0' || n)::date, ('2026-04-0' || n)::date,
          case n when 1 then 3000 when 2 then 4000 else -500 end, 'EUR', 'TA' || n, lpad(n::text, 64, '2')
     from generate_series(1, 3) n;
   update public.bank_statement_lines
