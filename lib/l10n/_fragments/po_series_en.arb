@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "numberSequenceJournalPurchaseOrder": "Purchase orders",
+  "@numberSequenceJournalPurchaseOrder": {
+    "description": "#5002 Number series: the series purchase orders are numbered by, when sent."
+  }
+}
