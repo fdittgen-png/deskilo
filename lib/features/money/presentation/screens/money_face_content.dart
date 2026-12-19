@@ -100,12 +100,15 @@ class MoneyFaceContent {
       ),
   };
 
-  /// The width of the column of what is owed beside the payments table at the desk.
-  static const double _owedColumnWidth = 380;
+  /// The width of one card of what is owed above the payments table at the desk.
+  static const double _owedCardWidth = 380;
+
+  /// The most height what is owed takes above the payments table at the desk; more scrolls within it.
+  static const double _owedMaxHeight = 320;
 
   /// #4856 -- the desk's Payments: what is owed and how to pay it ([owed]: the overdue call-out, the online attempts,
-  /// the month's balance with the payment instructions and Pay online) beside the payments table, as the phone shows
-  /// them above its actions.
+  /// the month's balance with the payment instructions and Pay online) above the payments table, side by side as wide
+  /// cards, so the table keeps the page's whole width (the desk guard's table share).
   Widget _paymentsDesk(List<Widget> owed) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -116,25 +119,25 @@ class MoneyFaceContent {
         ...actions.purchaseButtons,
       ]),
       const SizedBox(height: AppSpacing.md),
-      Expanded(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (owed.isNotEmpty) ...[
-              SizedBox(
-                width: _owedColumnWidth,
-                child: ListView(key: const ValueKey('money-payments-owed'), children: owed),
-              ),
-              const SizedBox(width: AppSpacing.lg),
-            ],
-            Expanded(
-              child: MyCreditsTable(
-                ledger: data.ledger,
-                memberId: data.member!.id,
-                currencyCode: data.currencyCode,
-              ),
+      if (owed.isNotEmpty) ...[
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: _owedMaxHeight),
+          child: SingleChildScrollView(
+            key: const ValueKey('money-payments-owed'),
+            child: Wrap(
+              spacing: AppSpacing.lg,
+              runSpacing: AppSpacing.md,
+              children: [for (final card in owed) SizedBox(width: _owedCardWidth, child: card)],
             ),
-          ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
+      Expanded(
+        child: MyCreditsTable(
+          ledger: data.ledger,
+          memberId: data.member!.id,
+          currencyCode: data.currencyCode,
         ),
       ),
     ],
