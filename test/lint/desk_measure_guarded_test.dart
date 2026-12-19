@@ -29,6 +29,7 @@ const _notGuardedYet = <String, String>{
   '/sessions/book': '#3632 a list of classes: session_booking_screen_test renders it at phone and desk widths; joins the guards with the sessions guard (S2)',
   '/sessions/roster': '#4691 the day\'s list beside a session\'s people: session_roster_screen_test renders it at phone width and at 1024, 1440 and 1920; joins the guards with the sessions guard',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths',
+  '/sessions/appointment/client': '#4356 a form: session_clients_screen_test renders it at phone and desk widths; joins the guards with the sessions guard',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
   // A record at its address under a guarded list.

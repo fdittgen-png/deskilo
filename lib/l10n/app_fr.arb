@@ -641,6 +641,9 @@
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
+  "appointmentForClientAction": "Réserver pour un client",
+  "appointmentForClientBooked": "Le rendez-vous de {name} est réservé.",
+  "appointmentForClientNoServices": "Aucune prestation ne peut être réservée par vous pour un client.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",
   "appointmentMoveTitle": "Déplacer un rendez-vous",
@@ -17351,6 +17354,7 @@
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
+  "permAllowsBookOwnAppointments": "Réserver un rendez-vous pour un client avec soi-même comme praticien, et retrouver ses clients par leur nom. Aucun solde ni dossier client n'est affiché.",
   "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
   "permAllowsCountStock": "Compter les lignes d’une tâche d’inventaire tournant sans voir ce que le registre contient : les tâches et le comptage de chaque ligne, rien d’autre.",
@@ -17401,6 +17405,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approuver les ajustements de stock",
+  "permBookOwnAppointments": "Réserver des rendez-vous pour mes clients",
   "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
   "permCountStock": "Compter le stock, à l’aveugle",
@@ -19915,6 +19920,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
   "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
@@ -19936,6 +19942,7 @@
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionOwnOnly": "Vous ne pouvez réserver que vos propres rendez-vous.",
   "refusalSessionPractitionerService": "Cet intervenant ne propose pas cette prestation.",
   "refusalSessionPractitionerTaken": "L'intervenant est déjà pris à ce moment-là.",
   "refusalSessionRequestReused": "Cette demande a déjà été envoyée pour autre chose. Recommencez.",
@@ -22821,6 +22828,15 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionClientChange": "Changer",
+  "sessionClientChosen": "Client : {name}",
+  "sessionClientLastWithMe": "Dernière séance avec vous : {date}",
+  "sessionClientNameNeeded": "Choisissez un client ou saisissez le nom d'un nouveau client.",
+  "sessionClientNew": "Nouveau client",
+  "sessionClientNewNote": "Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.",
+  "sessionClientNone": "Aucun client de ce nom.",
+  "sessionClientSearch": "Nom du client",
+  "sessionClientSearchHint": "Saisissez au moins deux lettres.",
   "sessionEngagementAdd": "Ajouter un engagement",
   "sessionEngagementAlsoEmployee": "Aussi salarié",
   "sessionEngagementAlsoSupplier": "Aussi fournisseur",
@@ -23223,6 +23239,9 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Les séances sont créées {weeks} semaine à l'avance} other{Les séances sont créées {weeks} semaines à l'avance}}",
   "sessionTimetableWeeksLabel": "Semaines à l'avance",
   "sessionTimetableWeeksRange": "De {min} à {max} semaines.",
+  "sessionWalkInAction": "Ajouter une personne sur place",
+  "sessionWalkInDone": "{name} est ajouté(e) et pointé(e).",
+  "sessionWalkInSubmit": "Ajouter et pointer",
   "settingChoiceCounterCommissioningModeEnforce": "Imposer",
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",

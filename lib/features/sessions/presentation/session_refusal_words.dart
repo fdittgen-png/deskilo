@@ -75,6 +75,8 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
         SettingDefaults.sessionsAppointmentMaxUnpaidDeposits),
   SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
   SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
+  SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
+  SessionBookingRefusal.clientName => l10n.refusalSessionClientName,
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 
