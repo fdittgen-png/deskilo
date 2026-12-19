@@ -609,6 +609,30 @@ Una cuenta bancaria es un único registro de la empresa: la cuenta en la que se 
 - Un nombre, un IBAN o un identificador pertenece a una sola cuenta.
 - Una cuenta que ya no se usa se archiva: sus extractos la conservan.
 
+<!-- anchor: user.money.bank.lines -->
+### Asignar los movimientos bancarios
+
+**Público:** Administrador/a · Propietario
+
+Cada movimiento de un extracto importado espera a que una persona diga qué es. Una sugerencia es solo una propuesta: nada se decide hasta que usted la confirma.
+
+**Pasos**
+
+1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
+2. Dinero recibido: toque el movimiento. Elija la factura que paga (primero las sugerencias, con su motivo) y toque **Confirmar**. **Confirmar 1 conciliación por referencia** confirma de una vez los movimientos cuya referencia nombra una factura por exactamente lo que debe.
+3. Dinero recibido de un cliente aún sin factura: toque **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
+4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
+5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor, y toque **Confirmar**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
+6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
+
+**Conviene saber**
+
+- Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
+- **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
+- Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
+- El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, **Pendiente**, hasta que se asigna.
+- Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
+
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos
 

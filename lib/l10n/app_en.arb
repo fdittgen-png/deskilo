@@ -3537,6 +3537,14 @@
       }
     }
   },
+  "bankBillBasisIban": "suggested: the supplier's IBAN",
+  "@bankBillBasisIban": {
+    "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
+  },
+  "bankBillBasisName": "suggested: the supplier's name",
+  "@bankBillBasisName": {
+    "description": "#5136 4a Why a bill is suggested: the line names the supplier."
+  },
   "bankChooseMovement": "Choose a movement of money in on the left: its open invoices are listed here.",
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
@@ -3796,6 +3804,15 @@
       }
     }
   },
+  "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
+  "@bankLineCustomerPayment": {
+    "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "bankLineDuplicate": "Duplicate",
   "@bankLineDuplicate": {
     "description": "#2380 Movement status: a duplicate, settles nothing."
@@ -3882,6 +3899,10 @@
       }
     }
   },
+  "bankMatchAsPayment": "No invoice yet: a customer's payment",
+  "@bankMatchAsPayment": {
+    "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
+  },
   "bankMatchConfirm": "Confirm",
   "@bankMatchConfirm": {
     "description": "#2380 Match and reconcile dialogs: confirm."
@@ -3911,9 +3932,38 @@
   "@bankNoticeMap": {
     "description": "#5136 Button under the confirmation of an import: opens the movements of the statement just imported, to map them."
   },
+  "bankOutBillDue": "due {day}",
+  "@bankOutBillDue": {
+    "description": "#5136 4a Money-out dialog: a bill's due day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillLeft": "{what} · {amount} left",
+  "@bankOutBillLeft": {
+    "description": "#5136 4a Money-out dialog: what remains of a bill, after its reference and due day; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutBillsHeading": "Open bills it pays",
+  "@bankOutBillsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the open bills it may pay."
+  },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."
+  },
+  "bankOutPaymentsHeading": "Payments reported as made",
+  "@bankOutPaymentsHeading": {
+    "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
   },
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
@@ -3946,6 +3996,22 @@
   "bankPageStatements": "Imported statements",
   "@bankPageStatements": {
     "description": "#5136 Bank statements page: heading of the list of the statements imported so far."
+  },
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "@bankPayerBody": {
+    "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
+  },
+  "bankPayerConfirm": "Record the payment",
+  "@bankPayerConfirm": {
+    "description": "#5136 4a Dialog button: record the payment."
+  },
+  "bankPayerRequired": "Choose the customer.",
+  "@bankPayerRequired": {
+    "description": "#5136 4a Dialog error: no customer chosen."
+  },
+  "bankPayerTitle": "Whose payment is it?",
+  "@bankPayerTitle": {
+    "description": "#5136 4a Dialog title: whose payment the money in is."
   },
   "bankPreviewAccount": "Bank account",
   "@bankPreviewAccount": {
@@ -4147,6 +4213,30 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} from {name} waits in Invoices, To do. Assign it there, match it to an invoice here, or take it back if it is not this customer's money.",
+  "@bankRecordedBody": {
+    "description": "#5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bankRecordedMatch": "Match to an invoice",
+  "@bankRecordedMatch": {
+    "description": "#5136 4a Dialog button: match the payment to an invoice here."
+  },
+  "bankRecordedOpenInvoices": "Open Invoices",
+  "@bankRecordedOpenInvoices": {
+    "description": "#5136 4a Dialog button: open Invoices, where the payment is assigned."
+  },
+  "bankRecordedTakeBack": "Take back",
+  "@bankRecordedTakeBack": {
+    "description": "#5136 4a Dialog button: take the payment back from the movement."
+  },
   "bankRefusedAtLine": "{reason} (line {line})",
   "@bankRefusedAtLine": {
     "description": "#2380 Refusal: the reason and the line it was found at. The number is not a count: it is a line number. [not a count: line]",
@@ -4272,6 +4362,14 @@
   "@bankStatementsTitle": {
     "description": "#2380 Money: the bank statements button and sheet title."
   },
+  "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
+  "@bankTakeBackBody": {
+    "description": "#5136 4a Undo dialog text: what taking back a customer's payment does."
+  },
+  "bankTakeBackTitle": "Take back this payment?",
+  "@bankTakeBackTitle": {
+    "description": "#5136 4a Undo dialog title: take back a customer's payment."
+  },
   "bankUnattachedAssign": "Add to an account",
   "@bankUnattachedAssign": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
@@ -4314,6 +4412,10 @@
   "bankUndoReasonRequired": "Say why the reconciliation is undone.",
   "@bankUndoReasonRequired": {
     "description": "#2380 Undo dialog: the error when no reason is given."
+  },
+  "bankUndoReverseBill": "Also reverse the payment of the bill: the bill is open again",
+  "@bankUndoReverseBill": {
+    "description": "#5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
