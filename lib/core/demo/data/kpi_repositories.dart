@@ -252,7 +252,15 @@ class DemoBankKpiRepository implements BankKpiRepository {
       day,
     );
     final statements = await bank.fetchStatements(workspaceId);
-    final keys = {for (final s in statements) (s.account, s.currency)};
+    final start = month(fromMonth);
+    final end = month(toMonth, 0);
+    // An account none of whose statements reaches into the months is not part
+    // of the answer.
+    final keys = {
+      for (final s in statements)
+        if (!s.to.isBefore(start) && !s.from.isAfter(end))
+          (s.account, s.currency),
+    };
     final accounts = [
       for (final (account, currency) in keys)
         bankAccountOf(
@@ -274,8 +282,8 @@ class DemoBankKpiRepository implements BankKpiRepository {
                     status: l.status.wire,
                   ),
           ],
-          start: month(fromMonth),
-          end: month(toMonth, 0),
+          start: start,
+          end: end,
         ),
     ]..sort((a, b) => a.account.compareTo(b.account));
     return bankMovementsOver(fromMonth, toMonth, accounts, now);

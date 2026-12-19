@@ -10,7 +10,7 @@
 -- flag is off (0A000), months that are not months (DKB02). anon may not call it. The registry names the three
 -- figures.
 begin;
-select plan(26);
+select plan(27);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -190,6 +190,8 @@ select is((pg_temp.acct(current_setting('t.mar')::jsonb, 'CH9300762011623852957'
            pg_temp.acct(current_setting('t.mar')::jsonb, 'CH9300762011623852957') ->> 'in_minor'),
   ('CHF'::text, '20000'::text), 'the CHF account keeps its own currency and amount');
 select ok(not (current_setting('t.mar')::jsonb ? 'in_minor'), 'no total across accounts or currencies');
+select is(jsonb_array_length(current_setting('t.apr')::jsonb -> 'accounts'), 1,
+  'April: only the account whose statements reach into it');
 select is(pg_temp.acct(current_setting('t.both')::jsonb, 'FR7630006000011234567890189') ->> 'in_minor', '69000',
   'March and April of one account are summed');
 select is(jsonb_array_length(current_setting('t.both')::jsonb -> 'months'), 4,

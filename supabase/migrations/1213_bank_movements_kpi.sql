@@ -17,7 +17,7 @@
 --                             reported apart (recorded_in_minor);
 --   set_aside                 set aside with a kind: counted, and reported apart (set_aside_in/out_minor);
 --   matched, pending, reconciled, payout   explained.
--- Every account answers in its own currency with the first and last day its statements cover and whether they cover
+-- Every account whose statements reach into the months answers in its own currency with the first and last day its statements cover and whether they cover
 -- every day of the months; two accounts or two currencies are never added, so there is no total across them. The
 -- months of one account are summed (accounts), and each month of each account is answered too (months). A transfer
 -- between two own accounts is in both of them until such transfers are paired.
@@ -65,7 +65,8 @@ begin
   v_cut := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date - 1;
 
   with cover as (
-    select s.account, s.currency, min(s.period_from) as first_day, max(s.period_to) as last_day
+    select s.account, s.currency, min(s.period_from) as first_day, max(s.period_to) as last_day,
+           bool_or(s.period_to >= v_start and s.period_from <= v_cut) as touches
       from public.bank_statements s
      where s.workspace_id = p_workspace_id
      group by 1, 2
@@ -111,6 +112,8 @@ begin
            coalesce(a.sa_out, 0) as sa_out, coalesce(a.n, 0) as n
       from covered c
       full join per_account a on a.account = c.account and a.currency = c.currency
+     -- an account none of whose statements reaches into the months is not part of the answer
+     where coalesce(c.touches, false) or a.account is not null
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'account', a.account, 'currency', a.currency, 'first_day', a.first_day, 'last_day', a.last_day,
