@@ -433,7 +433,7 @@ revoke execute on function public.unreconcile_bank_line_refund_v1(uuid, text, uu
 grant execute on function public.unreconcile_bank_line_refund_v1(uuid, text, uuid) to authenticated;
 
 -- ── the lines, with what #5213 and #5204 need ──────────────────────────────
--- restates 0603: 131 of 179 lines change (the patches of 1202 and 1207 carried, and the declared payment, its candidates and the refund candidates)
+-- restates 0603: 83 of 179 lines change (the patches of 1202 and 1207 carried, and the declared payment, its candidates and the refund candidates)
 CREATE OR REPLACE FUNCTION public.bank_statement_lines_v1(p_statement_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
