@@ -107,14 +107,31 @@ FakeLeaseCommitmentRepository seedDemoCommitments(DateTime now) {
       );
   }
   final studio = _studioOccurrences(now);
+  final phone = _occurrence('demo-occ-phone', DateTime(now.year, now.month), demoPhoneContractCents, null, []);
   return FakeLeaseCommitmentRepository(
-    {'demo-lease-premises': lease, demoStudioRentalId: studio},
+    {'demo-lease-premises': lease, demoStudioRentalId: studio, demoPhoneContractId: [phone]},
     {
       for (final o in lease) o.id: o.termId!,
       for (final o in studio) o.id: demoStudioRentalId,
+      phone.id: demoPhoneContractId,
     },
-  );
+  )..businessContracts.add((
+    id: demoPhoneContractId,
+    amountCents: demoPhoneContractCents,
+    unit: 'month',
+    every: 1,
+    first: DateTime(now.year, now.month),
+    endsOn: null,
+  ));
 }
+
+/// #5203 -- the telephone and internet the business pays Opale Télécom itself, 47.90 a month from this month: a
+/// contract of the space, its own contract. This month's occurrence is expected; the approved bill of the same
+/// supplier (demo_purchase_bills_seed.dart) is matched to it from its commitments.
+const demoPhoneContractId = 'demo-contract-phone';
+
+/// The telephone contract's amount, a month.
+const demoPhoneContractCents = 4790;
 
 /// The service charge advance of the demo lease, a month.
 const demoServiceChargeCents = 15000;

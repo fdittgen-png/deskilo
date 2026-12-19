@@ -12107,6 +12107,12 @@ abstract class AppLocalizations {
   /// **'The colour {color} was not applied: {pair} would be unreadable.'**
   String brandColorRefused(String color, String pair);
 
+  /// #5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance).
+  ///
+  /// In en, this message translates to:
+  /// **'What the contract expects at each due date and the supplier\'s bills matched to it. A matched bill replaces its expectation: it never adds a second cost.'**
+  String get businessContractCommitmentsIntro;
+
   /// #4168 title of the card of direct entries on the overview of a business without places
   ///
   /// In en, this message translates to:
@@ -57349,6 +57355,12 @@ abstract class AppLocalizations {
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
 
+  /// #5203 Refusal DKX13: the server refused a value of a contract of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'This contract cannot be saved: check its supplier, title, amount, rhythm and dates.'**
+  String get refusalBusinessContract;
+
   /// #3636 DKO12: the calendar was asked for more days than it shows at once
   ///
   /// In en, this message translates to:
@@ -62371,6 +62383,30 @@ abstract class AppLocalizations {
   /// **'Scan workspace QR'**
   String get scanJoinTitle;
 
+  /// #5203 Hint under the choice when the business pays: what a contract of the business is.
+  ///
+  /// In en, this message translates to:
+  /// **'A contract of the business: each bill of its supplier is matched to its due date under Commitments. Nobody is paid back.'**
+  String get scheduleBusinessHint;
+
+  /// #5203 In the list of recurring expenses: this one is a contract the business pays itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the business'**
+  String get scheduleBusinessPays;
+
+  /// #5203 Confirmation once a contract of the business is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The contract is saved. Its supplier\'s bills are matched to it under Commitments.'**
+  String get scheduleBusinessSaved;
+
+  /// #5203 Refusal before sending: the business pays but no supplier is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'A contract the business pays needs its supplier.'**
+  String get scheduleBusinessSupplierMissing;
+
   /// Shown as a tooltip in expense schedule sheet (money).
   ///
   /// In en, this message translates to:
@@ -62460,6 +62496,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier'**
   String get scheduleNoSupplier;
+
+  /// #5203 Choice of who pays a recurring expense: the business pays the supplier itself (a contract, e.g. the telephone).
+  ///
+  /// In en, this message translates to:
+  /// **'The business pays the supplier'**
+  String get schedulePayerBusiness;
+
+  /// #5203 Label of the choice in the form of a recurring expense: who pays it, the person or the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays'**
+  String get schedulePayerLabel;
+
+  /// #5203 Choice of who pays a recurring expense: the person advances it and is paid back once each occurrence is confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'I advance it and am paid back'**
+  String get schedulePayerPerson;
 
   /// Shown as a text in expense schedule sheet (money).
   ///

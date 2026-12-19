@@ -21,6 +21,11 @@ class FakeLeaseCommitmentRepository implements LeaseCommitmentRepository {
   /// page still lists them, nothing expects them any more.
   final Set<String> rejected;
 
+  /// #5203 -- the contracts the business pays itself (the telephone), each its own contract: their occurrences are
+  /// listed under their own id like a lease's, and the cost figures project them like a lease's terms.
+  final List<({String id, int amountCents, String unit, int every, DateTime first, DateTime? endsOn})>
+  businessContracts = [];
+
   /// #3785 — every lease's occurrences as they stand, for the space's cost
   /// figures.
   Map<String, List<CommitmentOccurrence>> get occurrencesByLease => {

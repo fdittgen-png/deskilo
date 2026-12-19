@@ -15,6 +15,7 @@ import '../../../features/reservations/domain/reservation.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import 'demo_history_seed.dart';
+import 'demo_lease_seed.dart' show demoPhoneContractCents, demoPhoneContractId;
 import 'demo_people_seed.dart';
 
 String _period(DateTime d) => yearMonth(d.year, d.month);
@@ -231,7 +232,7 @@ void seedDemoMoneyStory(
   // A recurring expense Chiara advances every month, and this month's
   // occurrence waiting for her confirmation.
   final firstOfMonth = DateTime(now.year, now.month);
-  money.expenseSchedules.add(
+  money.expenseSchedules..add(_phoneContract(now))..add(
     ExpenseSchedule(
       id: 'demo-schedule-cleaning',
       workspaceId: 'ws-1',
@@ -333,3 +334,19 @@ const demoFrenchVatRates = [
     exemptionReason: 'Article 261 CGI',
   ),
 ];
+
+/// #5203 -- the telephone the business pays itself: a contract, listed with its commitments (demo_lease_seed.dart).
+ExpenseSchedule _phoneContract(DateTime now) => ExpenseSchedule(
+  id: demoPhoneContractId,
+  workspaceId: 'ws-1',
+  memberId: 'member-1',
+  title: 'Telephone and internet',
+  amountCents: demoPhoneContractCents,
+  startsOn: DateTime(now.year, now.month),
+  unit: ScheduleUnit.month,
+  status: ScheduleStatus.active,
+  occurrencesDone: 1,
+  nextDue: DateTime(now.year, now.month + 1),
+  supplierId: 'demo-supplier-telecom',
+  contractId: demoPhoneContractId,
+);

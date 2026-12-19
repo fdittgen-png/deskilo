@@ -4154,6 +4154,7 @@
       }
     }
   },
+  "businessContractCommitmentsIntro": "Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.",
   "businessEntriesTitle": "Ihr Geschäft",
   "@businessEntriesTitle": {
     "description": "#4168 title of the card of direct entries on the overview of a business without places"
@@ -20066,6 +20067,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessContract": "Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten.",
   "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.",
   "refusalChangedMeanwhile": "Das hat sich inzwischen geändert. Öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "refusalChoiceInUse": "Eine bereits gewählte Auswahl kann nicht entfernt oder umbenannt werden: Stellen Sie sie stattdessen ein, dann bleibt sie bei den Antworten erhalten, die sie enthalten.",
@@ -22581,6 +22583,10 @@
   },
   "scanJoinNotAnInvite": "Dieser QR ist keine DesKilo-Einladung — scannen Sie den aus der Einladungsnachricht.",
   "scanJoinTitle": "Workspace-QR scannen",
+  "scheduleBusinessHint": "Ein Vertrag des Unternehmens: jede Rechnung seines Lieferanten wird unter Fälligkeiten ihrem Termin zugeordnet. Niemand bekommt etwas erstattet.",
+  "scheduleBusinessPays": "Vom Unternehmen bezahlt",
+  "scheduleBusinessSaved": "Der Vertrag ist gespeichert. Die Rechnungen seines Lieferanten werden ihm unter Fälligkeiten zugeordnet.",
+  "scheduleBusinessSupplierMissing": "Ein Vertrag, den das Unternehmen zahlt, braucht seinen Lieferanten.",
   "scheduleCancel": "Diesen Plan beenden",
   "scheduleDaily": "täglich",
   "scheduleEndsOn": "Bis (optional)",
@@ -22612,6 +22618,9 @@
   "scheduleNextDue": "nächste: {date}",
   "scheduleNoEnd": "Kein Enddatum",
   "scheduleNoSupplier": "Kein Lieferant",
+  "schedulePayerBusiness": "Das Unternehmen zahlt den Lieferanten",
+  "schedulePayerLabel": "Wer zahlt",
+  "schedulePayerPerson": "Ich lege es aus und bekomme es erstattet",
   "schedulePaysSupplier": "zahlt an {supplier}",
   "schedulePending": "Geplant — wartet auf die Bestätigung der Validierer.",
   "scheduleRunsUntilEnded": "Wiederholt sich, bis sie beendet wird",

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'business_contract.dart';
 import 'expense_schedule.dart';
+
+export 'business_contract.dart' show BusinessContractDraft, businessContractProblem;
 
 /// #2591 C4 — the narrow adapter the expense and schedule commands use
 /// until the purchase repository (#2573) takes their source bridge:
@@ -40,6 +43,14 @@ abstract interface class ExpenseRepository {
     int? repeatCount,
     DateTime? endsOn,
     String description,
+  });
+
+  /// #5203 -- saves a contract the business pays itself (`save_business_contract_v1`, 1216): the space's schedule,
+  /// active from its start, its own contract. Replayed by [requestId]. Returns the schedule id.
+  Future<String> saveBusinessContract(
+    String workspaceId,
+    BusinessContractDraft draft, {
+    required String requestId,
   });
 
   /// Ends a schedule (the member's own, or with approveExpenses).

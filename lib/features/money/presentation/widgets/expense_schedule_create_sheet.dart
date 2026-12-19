@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4746 -- the creation form of a recurring expense: what, how much, from when, how often, how long, and the VAT
-// every occurrence carries (#2357).
+// every occurrence carries (#2357). #5203 -- and who pays it: the person, or the business (a contract).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,6 +9,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
+import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -19,8 +20,10 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../application/schedule_expense.dart';
+import '../../domain/business_contract.dart';
 import '../../domain/expense_schedule.dart';
 import '../../domain/schedule_cadence.dart';
+import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_providers.dart';
 import 'expense_schedule_refresh.dart';
 import 'expense_schedule_texts.dart';
@@ -45,6 +48,8 @@ class _ScheduleDraft {
   DateRead ends = (date: null, problem: null);
   bool invalid = false;
   String? supplierId;
+  SchedulePayer payer = SchedulePayer.person;
+  final requestId = newRequestId();
   final everyFocus = FocusNode();
   final timesFocus = FocusNode();
 
@@ -113,6 +118,48 @@ class _ScheduleDraft {
     refreshExpenseDecisions(ref);
     return true;
   }
+
+  /// #5203 -- the submitted form as a contract the business pays itself: refused with the reason when it lacks its
+  /// supplier or a fact, else saved, its supplier's bills matched to it under Commitments.
+  Future<bool> contract(BuildContext context, WidgetRef ref, String workspaceId) async {
+    final l10n = context.l10n;
+    final every = everyRead.value;
+    if (every == null || timesRead.problem != null) return false; // the sheet refused it already: nothing is sent
+    final draft = BusinessContractDraft(
+      supplierId: supplierId,
+      title: title.text,
+      amountCents: appFormatOf(context).parseMinor(amount.text),
+      startsOn: startsOn,
+      unit: unit,
+      every: every,
+      repeatCount: timesRead.value,
+      endsOn: endsOn,
+      description: description.text,
+    );
+    var outcome = BusinessContractOutcome.incomplete;
+    final ok = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'save business contract failed',
+      errorText: l10n.refusalBusinessContract,
+      action: () async => outcome = await ref
+          .read(expenseScheduleCommandProvider)
+          .contract(workspaceId: workspaceId, draft: draft, requestId: requestId),
+    );
+    if (!ok || !context.mounted) return false;
+    final refusal = switch (outcome) {
+      BusinessContractOutcome.saved => null,
+      BusinessContractOutcome.supplierMissing => l10n.scheduleBusinessSupplierMissing,
+      BusinessContractOutcome.incomplete => l10n.scheduleMissingFields,
+      BusinessContractOutcome.refused => l10n.refusalBusinessContract,
+    };
+    if (refusal != null) {
+      AppSnack.error(context, refusal);
+      return false;
+    }
+    AppSnack.success(context, l10n.scheduleBusinessSaved);
+    return true;
+  }
 }
 
 /// The workspace a schedule is created for: its id, VAT regime and country, as the list read them.
@@ -137,6 +184,8 @@ Future<bool> showCreateExpenseScheduleSheet(
     keyPrefix: 'schedule',
   );
   final workspaceId = workspace.id;
+  // #5203 -- the business pays a contract itself only where its bills are captured: purchases on, managePurchases held
+  final mayContract = ref.read(mayCapturePurchasesProvider);
 
   final submitted = await showTask<bool>(
     context,
@@ -172,14 +221,17 @@ Future<bool> showCreateExpenseScheduleSheet(
             controller: draft.description,
             label: l10n.moneyDescriptionLabel,
           ),
-          ...expenseVatFields(
-            l10n: l10n,
-            currency: currency,
-            rates: vatRates,
-            choice: vat,
-            amount: draft.amount.text,
-            refresh: () => setSheetState(() {}),
-          ),
+          if (mayContract) ..._payerFields(context, draft, setSheetState),
+          // the VAT of a contract of the business is on its supplier's bills
+          if (draft.payer == SchedulePayer.person)
+            ...expenseVatFields(
+              l10n: l10n,
+              currency: currency,
+              rates: vatRates,
+              choice: vat,
+              amount: draft.amount.text,
+              refresh: () => setSheetState(() {}),
+            ),
           ScheduleSupplierField(
             key: const ValueKey('schedule-supplier-field'),
             workspaceId: workspaceId,
@@ -203,7 +255,35 @@ Future<bool> showCreateExpenseScheduleSheet(
     ),
   );
   if (submitted != true || !context.mounted) return false;
-  return draft.create(context, ref, workspaceId, vat);
+  return draft.payer == SchedulePayer.business
+      ? draft.contract(context, ref, workspaceId)
+      : draft.create(context, ref, workspaceId, vat);
+}
+
+/// #5203 -- who pays: the person, who is paid back, or the business, whose supplier's bills are matched.
+List<Widget> _payerFields(BuildContext context, _ScheduleDraft draft, StateSetter setSheetState) {
+  final l10n = context.l10n;
+  return [
+    const FormGap(),
+    AppDropdownField<SchedulePayer>(
+      key: const ValueKey('schedule-payer'),
+      value: draft.payer,
+      label: l10n.schedulePayerLabel,
+      items: [
+        (SchedulePayer.person, l10n.schedulePayerPerson),
+        (SchedulePayer.business, l10n.schedulePayerBusiness),
+      ],
+      onChanged: (v) => setSheetState(() => draft.payer = v ?? draft.payer),
+    ),
+    if (draft.payer == SchedulePayer.business) ...[
+      const FormGap.small(),
+      Text(
+        l10n.scheduleBusinessHint,
+        key: const ValueKey('schedule-business-hint'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
+  ];
 }
 
 /// The cadence half of the form: how often, how many times or until when, then the send.

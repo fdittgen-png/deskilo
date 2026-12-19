@@ -10,6 +10,8 @@
 //   * a rented room at a fixed cost per period is one (0515): its cost every
 //     month, quarter or year from the day it is available until the day it
 //     no longer is;
+//   * a cost the business pays itself is one (1216, #5203): its amount every
+//     month or year from its start until its end;
 //   * the schedule's next due day follows the last occurrence generated
 //     from it, or is its first day while none is.
 //
@@ -104,6 +106,7 @@ List<DemoContractSchedule> demoContractSchedules({
           first: t.effectiveFrom,
           endsOn: _earliest(t.effectiveTo, lease.effectiveEnd),
         )),
+  for (final c in commitments.businessContracts) _schedule(commitments, c),
   for (final r in rentals)
     if (r.status == RoomRentalStatus.active &&
         r.costKind == 'fixed_per_period' &&

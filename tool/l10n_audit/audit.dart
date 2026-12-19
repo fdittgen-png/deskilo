@@ -162,9 +162,9 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
         'stores them',
   ),
   'lib/core/demo/seed/demo_money_seed.dart': (
-    allowed: 5,
+    allowed: 6,
     reason: 'demo records: VAT rate labels and an expense title as a '
-        'space stores them',
+        'space stores them, and the title of a contract the business pays (#5203)',
   ),
   'lib/core/demo/seed/demo_french_reporting_seed.dart': (
     allowed: 3,

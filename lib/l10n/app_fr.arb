@@ -4154,6 +4154,7 @@
       }
     }
   },
+  "businessContractCommitmentsIntro": "Ce que le contrat attend à chaque échéance et les factures du fournisseur qui y sont rapprochées. Une facture rapprochée remplace son attente : elle n'ajoute jamais un second coût.",
   "businessEntriesTitle": "Votre activité",
   "@businessEntriesTitle": {
     "description": "#4168 title of the card of direct entries on the overview of a business without places"
@@ -20066,6 +20067,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessContract": "Ce contrat ne peut pas être enregistré : vérifiez son fournisseur, son titre, son montant, son rythme et ses dates.",
   "refusalCalendarRange": "Le calendrier affiche une période plus courte à la fois. Choisissez moins de jours.",
   "refusalChangedMeanwhile": "Cet élément a changé entre-temps. Rouvrez-le pour voir où il en est.",
   "refusalChoiceInUse": "Un choix déjà fait ne peut être ni supprimé ni renommé : retirez-le plutôt, il reste sur les réponses qui le portent.",
@@ -22581,6 +22583,10 @@
   },
   "scanJoinNotAnInvite": "Ce QR n’est pas une invitation DesKilo — scannez celui du message d’invitation.",
   "scanJoinTitle": "Scanner le QR de l'espace",
+  "scheduleBusinessHint": "Un contrat de l'entreprise : chaque facture de son fournisseur est rapprochée de son échéance dans Échéances. Personne n'est remboursé.",
+  "scheduleBusinessPays": "Payé par l'entreprise",
+  "scheduleBusinessSaved": "Le contrat est enregistré. Les factures de son fournisseur y sont rapprochées dans Échéances.",
+  "scheduleBusinessSupplierMissing": "Un contrat que l'entreprise paie a besoin de son fournisseur.",
   "scheduleCancel": "Terminer cette programmation",
   "scheduleDaily": "quotidienne",
   "scheduleEndsOn": "Jusqu'au (facultatif)",
@@ -22612,6 +22618,9 @@
   "scheduleNextDue": "prochaine : {date}",
   "scheduleNoEnd": "Pas de date de fin",
   "scheduleNoSupplier": "Aucun fournisseur",
+  "schedulePayerBusiness": "L'entreprise paie le fournisseur",
+  "schedulePayerLabel": "Qui paie",
+  "schedulePayerPerson": "Je l'avance et suis remboursé",
   "schedulePaysSupplier": "paie {supplier}",
   "schedulePending": "Programmé — en attente de la confirmation des validateurs.",
   "scheduleRunsUntilEnded": "Se répète jusqu’à ce qu’on y mette fin",

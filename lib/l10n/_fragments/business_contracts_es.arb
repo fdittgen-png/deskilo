@@ -1,0 +1,11 @@
+{
+  "schedulePayerLabel": "Quién paga",
+  "schedulePayerPerson": "Lo adelanto y me lo reembolsan",
+  "schedulePayerBusiness": "La empresa paga al proveedor",
+  "scheduleBusinessHint": "Un contrato de la empresa: cada factura de su proveedor se concilia con su vencimiento en Vencimientos. Nadie recibe un reembolso.",
+  "scheduleBusinessSupplierMissing": "Un contrato que paga la empresa necesita su proveedor.",
+  "scheduleBusinessSaved": "El contrato está guardado. Las facturas de su proveedor se concilian con él en Vencimientos.",
+  "scheduleBusinessPays": "Pagado por la empresa",
+  "businessContractCommitmentsIntro": "Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.",
+  "refusalBusinessContract": "Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas."
+}
