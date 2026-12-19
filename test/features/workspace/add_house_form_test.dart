@@ -93,8 +93,8 @@ void main() {
 
   test('a change of country moves what still holds the proposal and keeps '
       'what the person chose', () {
-    final at = CountryCatalog.byCode('AT');
-    final gb = CountryCatalog.byCode('GB');
+    final at = CountryCatalog.lookup('AT')!;
+    final gb = CountryCatalog.lookup('GB')!;
     final followed = houseProposalAfter(
       at,
       gb,

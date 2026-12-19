@@ -5213,6 +5213,8 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
+  "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courtesyHint": "Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -31992,6 +31994,7 @@
   },
   "workspaceNameLabel": "Name des Workspace",
   "workspacePaperA4": "A4",
+  "workspacePaperByDesign": "Das Papier des Layouts jedes Dokuments",
   "workspacePaperFollows": "{paper} (üblich: {country})",
   "workspacePaperHelper": "Eine Rechnung behält das Papier, auf dem sie ausgestellt wurde.",
   "workspacePaperLabel": "Papier der Dokumente",

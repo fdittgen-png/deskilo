@@ -51,6 +51,15 @@ void main() {
     expect([for (final c in countries) c.code], ['BB']);
   });
 
+  // #5115 -- an older app reading newer reference data names that country unsupported.
+  test('the rows left out for their scheme are the unsupported countries', () {
+    final set = _set([
+      _row('AA', {'currency': 'EUR', 'time_zone': 'Europe/Paris', 'banking_scheme': 'swift'}),
+      _row('BB', {'currency': 'EUR', 'time_zone': 'Europe/Paris', 'banking_scheme': 'sepa'}),
+    ]);
+    expect(unsupportedCountriesOfReference(set), {'AA'});
+  });
+
   test('the seed asset read as a snapshot is the golden catalogue, value for value', () {
     final rows = File('assets/instance/tax_reference.json').readAsStringSync();
     final set = TaxReferenceSet.parse(jsonDecode(rows));
@@ -76,7 +85,7 @@ void main() {
       const Country('AU', 'AUD', 'Australia/Sydney'),
     ]);
     expect(CountryCatalog.isKnown('au'), isTrue);
-    final c = initialCountryFor(const Locale('en', 'AU'));
+    final c = initialCountryFor(const Locale('en', 'AU'))!;
     expect((c.code, c.currencyCode, c.defaultTimezone), ('AU', 'AUD', 'Australia/Sydney'));
   });
 

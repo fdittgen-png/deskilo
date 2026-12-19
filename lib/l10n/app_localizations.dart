@@ -15345,6 +15345,18 @@ abstract class AppLocalizations {
   /// **'United States'**
   String get countryNameUS;
 
+  /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.'**
+  String countryUnknownRecovery(String code);
+
+  /// #5115 the workspace's country is in the reference data with a banking scheme this app version has no form for
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace\'s country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.'**
+  String countryUnsupportedRecovery(String code);
+
   /// #912 courtesy title: courtesyHint
   ///
   /// In en, this message translates to:
@@ -89269,6 +89281,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A4'**
   String get workspacePaperA4;
+
+  /// #5115 settings: the paper choice while the workspace's country is not known; each document keeps its design's paper
+  ///
+  /// In en, this message translates to:
+  /// **'The paper of each document\'s design'**
+  String get workspacePaperByDesign;
 
   /// #3852 settings: the choice that follows the country; paper is A4 or US Letter, country a country name
   ///

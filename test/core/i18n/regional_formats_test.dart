@@ -140,11 +140,11 @@ void main() {
     });
 
     test('the catalogue knows every scheme it names', () {
-      expect(CountryCatalog.byCode('GB').scheme, BankingScheme.uk);
-      expect(CountryCatalog.byCode('US').scheme, BankingScheme.us);
-      expect(CountryCatalog.byCode('CA').scheme, BankingScheme.ca);
-      expect(CountryCatalog.byCode('FR').scheme, BankingScheme.sepa);
-      expect(CountryCatalog.byCode('CH').scheme, BankingScheme.ch);
+      expect(CountryCatalog.lookup('GB')!.scheme, BankingScheme.uk);
+      expect(CountryCatalog.lookup('US')!.scheme, BankingScheme.us);
+      expect(CountryCatalog.lookup('CA')!.scheme, BankingScheme.ca);
+      expect(CountryCatalog.lookup('FR')!.scheme, BankingScheme.sepa);
+      expect(CountryCatalog.lookup('CH')!.scheme, BankingScheme.ch);
     });
   });
 }
