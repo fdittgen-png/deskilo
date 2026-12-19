@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 
 import '../trace/trace_logger.dart';
 
+import 'board_proof.dart';
 import 'data/usb_link_hello.dart';
 import 'usb_link_relay.dart';
 import 'usb_serial.dart';
@@ -39,6 +40,7 @@ class UsbLinkHost extends ChangeNotifier {
       _changes = access.changes.listen((_) {
         // a port unplugged is asked again when it comes back
         _refused.retainAll(ports());
+        _busy.retainAll(ports());
         notifyListeners();
       });
     }
@@ -50,8 +52,12 @@ class UsbLinkHost extends ChangeNotifier {
   final _relays = <String, (UsbSerialPort, UsbLinkRelay)>{};
   final _boards = <String, UsbLinkBoard>{};
   final _refused = <String>{};
+  final _busy = <String>{};
   StreamSubscription<void>? _changes;
   bool _disposed = false;
+
+  /// #5124 -- the installation this app is signed in to: the only place a board's streams go.
+  String get installation => _installationHost();
 
   /// Whether this computer can host a board at all (a native app with serial ports; never the web).
   bool get available => _ports != null && _connect != null;
@@ -64,6 +70,36 @@ class UsbLinkHost extends ChangeNotifier {
 
   /// The ports the person did not allow the app to use.
   Set<String> get refused => Set.unmodifiable(_refused);
+
+  /// #5124 -- the ports whose last opening failed (another app holds them, or the cable is bad), until one opens or is
+  /// unplugged.
+  Set<String> get busy => Set.unmodifiable(_busy);
+
+  /// #5124 -- sends [challenge] to the board on [path] and waits at most [within] for its answer; null when no board is
+  /// connected there, or none answered in time.
+  Future<BoardProofAnswer?> challenge(String path, List<int> challenge, {required Duration within}) async =>
+      await _relays[path]?.$2.challenge(challenge, within: within);
+
+  /// #5124 -- whether this computer reaches the installation a board's streams go to, within [within]: true when a
+  /// connection to it on 443 opened, false when it failed, null when it took longer.
+  Future<bool?> reachable({required Duration within}) async {
+    final connect = _connect;
+    if (connect == null) return false;
+    final opening = connect(_installationHost(), 443);
+    try {
+      final socket = await opening.timeout(within);
+      await socket.close();
+      return true;
+    } on TimeoutException catch (e, st) {
+      TraceLogger.instance.warn('devices', 'the installation did not answer in time', error: e, stackTrace: st);
+      // a connection that opens after the limit is closed, never kept
+      opening.then((socket) => socket.close()).ignore();
+      return null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('devices', 'the installation could not be reached', error: e, stackTrace: st);
+      return false;
+    }
+  }
 
   /// Connects the board on [path], first asking the person for its port where the platform wants that.
   Future<UsbLinkStart> connect(String path) async {
@@ -99,8 +135,10 @@ class UsbLinkHost extends ChangeNotifier {
         error: e,
         stackTrace: st,
       );
+      if (_busy.add(path) && !_disposed) notifyListeners();
       return false;
     }
+    _busy.remove(path);
     final relay = UsbLinkRelay(
       fromBoard: port.bytes,
       toBoard: port.write,

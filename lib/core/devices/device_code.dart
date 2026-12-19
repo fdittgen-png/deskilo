@@ -42,7 +42,7 @@ enum BoardProfile {
   /// already put on its network, so Devices says so before it gives one. [BoardNetworkSetup.usbHost]: no code is given.
   final BoardNetworkSetup networkSetup;
 
-  /// #4734 -- whether a connection code is typed on the board (`BOARD_HAS_TOUCH`); a board without a touchscreen
+  /// #4734 -- whether a connection code can be typed on the board (`BOARD_HAS_TOUCH`); a board without a touchscreen
   /// claims the code by itself.
   final bool hasTouch;
 }
@@ -97,8 +97,10 @@ class DeviceCode {
   /// Whether this code names everything a connection code is made for.
   bool get connectable => id != null && secretHash != null;
 
-  /// #4734 -- whether the board connects itself once the owner pressed Connect (no code is typed on it).
-  bool get connectsItself => connectable && !profile.hasTouch && offerNonce != null;
+  /// #4734 -- whether the board connects itself once the owner pressed Connect (no code is typed on it). #5124: any board
+  /// whose QR names a one-time value does: one without a touchscreen, and a touch board set to `auto`; a touch board set
+  /// to a use of its own shows no such value, and its code is typed on it.
+  bool get connectsItself => connectable && offerNonce != null;
 
   /// The fingerprint to compare with the board's screen: whole from the QR; from a typed code its first two digits.
   String get fingerprintShown => fingerprint ?? (proof >> 2).toRadixString(16).toUpperCase().padLeft(2, '0');

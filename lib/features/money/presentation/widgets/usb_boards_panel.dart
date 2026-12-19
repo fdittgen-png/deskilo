@@ -17,6 +17,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../providers/board_install_providers.dart';
 import '../../providers/usb_link_providers.dart';
 import 'board_install_task.dart';
+import 'pairing_waits_sheet.dart';
 
 class UsbBoardsPanel extends ConsumerWidget {
   const UsbBoardsPanel({super.key});
@@ -62,6 +63,8 @@ class _Panel extends StatelessWidget {
                 key: const ValueKey('devices-usb-none'),
               ),
             for (final path in ports) _row(context, path, host.boards[path]),
+            // #5124 -- how long this device waits while it connects a board on its cable
+            const Align(alignment: AlignmentDirectional.centerEnd, child: PairingWaitsButton()),
           ],
         ),
       ),

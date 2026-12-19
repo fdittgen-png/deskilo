@@ -490,7 +490,7 @@ static void net_task(void *arg) {
     set_status(T(S_ST_USB));
     {
         device_t me;
-        if (device_identity(&me) != ESP_OK || !usb_link_start(g_cfg.url, me.id, esp_app_get_description()->version)) {
+        if (device_identity(&me) != ESP_OK || !usb_link_start(g_cfg.url, me.id, me.secret_hash, esp_app_get_description()->version)) {
             trace("USB link failed"); set_status(T(S_ST_USB)); vTaskDelete(NULL);
         }
     }
@@ -745,11 +745,12 @@ static char s_readable[READABLE_CODE_LEN];   // #4466: the code typed instead of
 static device_t s_device;
 static boot_button_t s_boot;
 // #4734 -- a board without a keypad draws a new one-time value each time it shows its QR, so a code is made only from
-// the QR it shows now; a board with a keypad types its code and shows none
+// the QR it shows now; a board with a keypad types its code and shows none, unless (#5124) it is set to `auto`: it then
+// connects itself as a board without a keypad does (link_until_selling claims the code given for the value it shows)
 #define OFFER_NONCE_MS (5 * 60 * 1000)   // a QR shown longer than this shows a new value
 static int64_t s_nonce_at;
 static void new_offer_nonce(void) {
-    if (BOARD_HAS_TOUCH) return;
+    if (BOARD_HAS_TOUCH && strcmp(g_cfg.role, "auto") != 0) return;
     uint8_t b[16];
     char fresh[33];
     esp_fill_random(b, sizeof b);

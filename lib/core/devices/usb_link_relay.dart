@@ -12,7 +12,9 @@ import 'dart:convert';
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../trace/trace_logger.dart';
+import 'board_proof.dart';
 import 'data/usb_link_hello.dart';
+import 'data/usb_link_proof.dart';
 import 'usb_link_frame.dart';
 
 /// A connection of this computer to the installation: bytes in, bytes out (done when written), an end.
@@ -82,6 +84,8 @@ class UsbLinkRelay {
   StreamSubscription<List<int>>? _cable;
   bool _stopped = false;
   final _done = Completer<void>();
+  // #5124 -- the challenge waiting for its answer: its hex and who waits; an answer to any other is stale and ignored
+  ({String hex, Completer<BoardProofAnswer?> answer})? _asked;
 
   /// The board's hellos: who is on the cable, for the app to show it (never to decide by).
   Stream<UsbLinkBoardHello> get hellos => _hello.stream;
@@ -99,6 +103,32 @@ class UsbLinkRelay {
 
   /// Done when the relay stopped: its cable ended, or [stop] was called.
   Future<void> get done => _done.future;
+
+  /// #5124 -- sends [challenge] to the board and waits at most [within] for its answer to it: null when none came in
+  /// time, the cable ended, or a newer challenge replaced this one. An answer to an earlier challenge is not taken.
+  Future<BoardProofAnswer?> challenge(List<int> challenge, {required Duration within}) async {
+    if (_stopped) return null;
+    _asked?.answer.complete(null);
+    final asked = (hex: boardChallengeHex(challenge), answer: Completer<BoardProofAnswer?>());
+    _asked = asked;
+    _send(0, UsbLinkKind.challenge, challenge);
+    final timer = Timer(within, () {
+      if (!asked.answer.isCompleted) asked.answer.complete(null);
+    });
+    try {
+      return await asked.answer.future;
+    } finally {
+      timer.cancel();
+      if (identical(_asked, asked)) _asked = null;
+    }
+  }
+
+  void _answered(List<int> payload) {
+    final asked = _asked;
+    final answer = boardProofAnswerOf(payload);
+    if (asked == null || answer == null || answer.challenge != asked.hex || asked.answer.isCompleted) return;
+    asked.answer.complete(answer);
+  }
 
   /// Starts reading the cable; [stop] ends every stream.
   void start() => _cable ??= fromBoard.listen((bytes) {
@@ -123,6 +153,7 @@ class UsbLinkRelay {
   /// The cable is gone or the relay is stopped: every stream ends, as a lost network ends it for the board.
   Future<void> stop() async {
     _stopped = true;
+    if (_asked?.answer case final waiting? when !waiting.isCompleted) waiting.complete(null);
     await _cable?.cancel();
     _cable = null;
     _opening.clear();
@@ -150,8 +181,10 @@ class UsbLinkRelay {
         _forward(f.stream, f.payload);
       case UsbLinkKind.close || UsbLinkKind.error:
         _end(f.stream);
-      case UsbLinkKind.accepted:
-        // only the app accepts a stream; a board that sends it is not answered
+      case UsbLinkKind.proof:
+        _answered(f.payload);
+      case UsbLinkKind.accepted || UsbLinkKind.challenge:
+        // only the app accepts a stream or challenges; a board that sends either is not answered
         break;
     }
   }
