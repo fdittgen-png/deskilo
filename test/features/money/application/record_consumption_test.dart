@@ -7,6 +7,7 @@
 // so.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/record_consumption.dart';
+import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,12 +25,15 @@ Future<ConsumptionOutcome> _record(
   required ServiceItem service,
   int quantity = 1,
   String period = '2026-09',
+  String requestId = 'req-1',
+  int? unitCents,
 }) => Consumptions(repo.accountCommands).record(
   workspaceId: 'ws-1',
   subjectMemberId: 'm-1',
   service: service,
   quantity: quantity,
   period: period,
+  shown: (requestId: requestId, unitCents: unitCents ?? service.priceCents),
 );
 
 void main() {
@@ -158,11 +162,6 @@ class _RefusingMoneyRepositoryAccountCommands extends DemoMemberAccountCommands 
   _RefusingMoneyRepositoryAccountCommands(super._m);
 
   @override
-  Future<void> recordServiceCharge({
-    required String workspaceId,
-    required String subjectMemberId,
-    required String serviceId,
-    required int quantity,
-    String? period,
-  }) async => throw StateError('refused by the server');
+  Future<String> recordServiceCharge(ServiceChargeRequest charge) async =>
+      throw StateError('refused by the server');
 }

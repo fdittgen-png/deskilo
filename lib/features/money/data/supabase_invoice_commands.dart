@@ -2,10 +2,12 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/retry.dart';
 import '../../../core/validation/pending_validation.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_commands.dart';
+import 'supabase_invoice_action_commands.dart';
 
 /// #2591 C3 — the invoice commands, with their own client. The bodies are
 /// the ones that lived in the money repository's part files: the same RPCs,
@@ -119,16 +121,19 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
     required List<String> invoiceIds,
     String note = '',
   }) async {
-    final id = await _client.rpc<dynamic>(
+    // #5143 — through the once-only command: one request id per call, kept
+    // by the retry of a lost answer, so a retry settles nothing twice.
+    final requestId = newRequestId();
+    return retryTransient(
       'settle_invoices',
-      params: {
-        'p_workspace_id': workspaceId,
-        'p_member_id': memberId,
-        'p_invoice_ids': invoiceIds,
-        'p_note': note,
-      },
+      () => SupabaseInvoiceActionCommands(_client).settleInvoicesOnce(
+        workspaceId: workspaceId,
+        memberId: memberId,
+        invoiceIds: invoiceIds,
+        requestId: requestId,
+        note: note,
+      ),
     );
-    return id as String;
   }
 
   @override

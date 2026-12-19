@@ -9392,6 +9392,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El periodo de facturación debe ser un mes (AAAA-MM). No se registró nada.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'El precio de este servicio es ahora $price. No se ha registrado nada: compruébelo y vuelva a registrar.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'La cantidad debe estar entre 1 y 999. No se registró nada.';
 
