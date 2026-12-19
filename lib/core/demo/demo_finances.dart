@@ -154,7 +154,7 @@ FinanceOverview _overviewOf(
       reminderCount: reminders.length,
       lastReminderAt: reminders.isEmpty ? null : reminders.last,
       timezone: zones[i.workspaceId],
-      paymentReference: open ? demoPaymentReferenceOf(i) : null,
+      paymentReference: _referenceOf(i, open: open),
     );
   }
 
@@ -181,8 +181,9 @@ FinanceOverview _overviewOf(
 /// server freezes at issue (`legal_snapshot.rf`, #5209), which for a Demo
 /// invoice, seeded without a snapshot, is its number's creditor reference.
 /// No Demo space receives on a QR-IBAN.
-String? demoPaymentReferenceOf(Invoice invoice) =>
-    invoiceRfOf(invoice.number, invoice.legalSnapshot);
+/// Null once nothing is left to pay.
+String? _referenceOf(Invoice invoice, {required bool open}) =>
+    open ? invoiceRfOf(invoice.number, invoice.legalSnapshot) : null;
 
 /// The latest original payment keeps its outcome after its active claim ends.
 String? _paymentStateOf(DemoMoney money, Invoice invoice) {

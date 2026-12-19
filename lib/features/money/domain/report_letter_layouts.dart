@@ -342,8 +342,7 @@ $body
       </column>
       <column>
         {% if iban != "" %}<text style="small">IBAN {{ iban }}</text>{% endif %}
-        {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}
-        {% if invoice_reference != "" %}<text style="small">${_esc(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
+        {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}{% if invoice_reference != "" %}<text style="small">${_esc(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
         {% if account_holder != "" %}<text style="small">{{ account_holder }}</text>{% endif %}
       </column>
       <column>

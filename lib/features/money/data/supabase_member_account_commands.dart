@@ -207,7 +207,4 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
 
 /// #5212 — a declared day as the server's `date` reads it (`yyyy-MM-dd`);
 /// null leaves the server's today.
-String? _dayOf(DateTime? day) => day == null
-    ? null
-    : '${day.year.toString().padLeft(4, '0')}-'
-        '${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+String? _dayOf(DateTime? day) => day == null ? null : isoDay(day);

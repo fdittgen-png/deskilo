@@ -40,16 +40,8 @@ Future<bool?> confirmFinanceSelection(
   FinanceSelection selection, {
   required bool declare,
 }) async {
-  if (!declare) {
-    final answer = await showAppSheet<Object>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _Confirm(selection: selection, declare: false),
-    );
-    return answer == true;
-  }
-  return await confirmFinanceDeclaration(context, selection) != null;
+  if (declare) return await confirmFinanceDeclaration(context, selection) != null;
+  return await _showConfirm(context, selection, declare: false) == true;
 }
 
 /// #5212 — the day the person says they paid [selection], once they
@@ -57,15 +49,23 @@ Future<bool?> confirmFinanceSelection(
 Future<DateTime?> confirmFinanceDeclaration(
   BuildContext context,
   FinanceSelection selection,
-) async {
-  final answer = await showAppSheet<Object>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => _Confirm(selection: selection, declare: true),
-  );
-  return answer is DateTime ? answer : null;
-}
+) async => switch (await _showConfirm(context, selection, declare: true)) {
+  final DateTime day => day,
+  _ => null,
+};
+
+/// The one confirmation sheet: true for a payment, the day for a
+/// declaration, null when closed.
+Future<Object?> _showConfirm(
+  BuildContext context,
+  FinanceSelection selection, {
+  required bool declare,
+}) => showAppSheet<Object>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => _Confirm(selection: selection, declare: declare),
+);
 
 class _Confirm extends ConsumerStatefulWidget {
   const _Confirm({required this.selection, required this.declare});

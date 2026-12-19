@@ -23,6 +23,7 @@
   "vat_total": "0,00 €",
   "voided": false,
   "proforma": false,
+  "invoice_reference": "",
   "copy": false,
   "credit_note": false,
   "refund_total": "-139,50 €",
@@ -201,6 +202,5 @@
   "recovery_indemnity": "Indemnité forfaitaire pour frais de recouvrement : 40 €.",
   "escompte": "Aucun escompte pour paiement anticipé.",
   "insurance": "",
-  "special_mentions": "",
-  "invoice_reference": ""
+  "special_mentions": ""
 }

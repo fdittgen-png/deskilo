@@ -131,5 +131,8 @@ class InvoiceClaim {
 /// #5212 — whether [day] may be declared as the day a transfer was made,
 /// [today] being the business's: never a day still to come.
 bool declaredPaidOnAllowed(DateTime day, DateTime today) =>
-    !DateTime(day.year, day.month, day.day)
-        .isAfter(DateTime(today.year, today.month, today.day));
+    day.year != today.year
+        ? day.year < today.year
+        : day.month != today.month
+        ? day.month < today.month
+        : day.day <= today.day;

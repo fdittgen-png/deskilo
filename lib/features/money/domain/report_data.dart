@@ -319,7 +319,7 @@ Map<String, Object?> invoiceReportData(
     'net_total': currency.formatMinor(invoice.netCents),
     'vat_total': currency.formatMinor(invoice.vatCents),
     'voided': invoice.isVoided,
-    'proforma': proforma,
+    'proforma': proforma, 'invoice_reference': _invoiceReferenceOf(invoice, workspace, proforma: proforma),
     'copy': copy,
     // #508 — a negative document is a credit note the workspace pays.
     'credit_note': invoice.totalCents < 0,
@@ -350,10 +350,6 @@ Map<String, Object?> invoiceReportData(
             },
     ],
     ...withDueTerms(strings, legalData, invoice.issuedAt, dueAt), // #5220
-    // #5209 — the invoice's own reference, frozen at issue: what the payer
-    // quotes and the bank match reads (`payment_reference` stays the
-    // workspace's hint, the same on every invoice).
-    'invoice_reference': proforma ? '' : invoiceReferenceOf(invoice, workspace),
     if (national.isNotEmpty)
       'special_mentions': [
         '${legalData['special_mentions'] ?? ''}'.trim(),
@@ -362,10 +358,13 @@ Map<String, Object?> invoiceReportData(
   };
 }
 
-/// #5209 — the reference [invoice] asks its payer to quote when the
-/// business has an account to be paid into: the frozen QR reference for a
-/// QR-IBAN, else the creditor reference ([invoicePayerReference]).
-String invoiceReferenceOf(Invoice invoice, Workspace? workspace) {
+/// #5209 — the invoice's own reference, frozen at issue: what the payer
+/// quotes and the bank match reads, when the business has an account to be
+/// paid into (`payment_reference` stays the workspace's hint, the same on
+/// every invoice): the frozen QR reference for a QR-IBAN, else the creditor
+/// reference ([invoicePayerReference]). None on a proforma.
+String _invoiceReferenceOf(Invoice invoice, Workspace? workspace, {required bool proforma}) {
+  if (proforma) return '';
   final pay = PaymentInstructions.fromDb(workspace?.paymentInstructions ?? const {});
   final qr = pay.qrIban.trim().isNotEmpty;
   if (!qr && pay.iban.trim().isEmpty && pay.accountNumber.trim().isEmpty) return '';

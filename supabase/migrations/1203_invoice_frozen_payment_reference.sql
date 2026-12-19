@@ -55,6 +55,7 @@ $fn$;
 
 revoke execute on function public.invoice_payment_reference(jsonb, text) from public, anon, authenticated;
 
+-- restates 0677
 create or replace function public.invoice_qrr_freeze()
 returns trigger
 language plpgsql security definer set search_path = public as $fn$
@@ -86,6 +87,8 @@ begin
   return new;
 end;
 $fn$;
+
+revoke execute on function public.invoice_qrr_freeze() from public, anon, authenticated;
 
 -- restates 1042: 5 of 159 lines change
 create or replace function public.my_finance_overview_v2()
