@@ -154,6 +154,8 @@ begin
 end;
 $fn$;
 
+revoke execute on function public.invoice_legal_language_freeze() from public, anon, authenticated;
+
 -- restates 1050
 create or replace function public.invoice_issue_format_locale(p_workspace_id uuid, p_member_id uuid, p_parties jsonb,
                                                               p_at timestamp with time zone)
@@ -175,6 +177,9 @@ begin
     || '_' || v_country;
 end;
 $fn$;
+
+revoke execute on function public.invoice_issue_format_locale(uuid, uuid, jsonb, timestamp with time zone)
+  from public, anon, authenticated;
 
 -- ── the issuing paths, the essentials and the readiness ─────────────────────────────────────────────────────────────
 do $patch$
@@ -280,7 +285,7 @@ begin
   end if;
 
   if cardinality(v_missing) > 0 then
-    raise exception '1211: anchors missing: %', array_to_string(v_missing, ', ');
+    raise exception '1211: anchors missing: %', array_to_string(v_missing, ', ') using errcode = 'P0001';
   end if;
 end
 $patch$;
