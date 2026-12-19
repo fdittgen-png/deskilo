@@ -100,7 +100,7 @@ select set_config('t.off', pg_temp.run_as(2, pg_temp.statement()), true);
 select is((current_setting('t.off')::jsonb ->> 'fee_cents')::int, 25000, 'off: the month''s fee is the band''s');
 select is((current_setting('t.off')::jsonb ->> 'overage_rate_cents')::int, 1200, 'off: so is the overage rate');
 select is((current_setting('t.off')::jsonb ->> 'discount_percent')::numeric, 0::numeric, 'off: and no discount');
-select is(current_setting('t.off')::jsonb #>> '{negotiated,active}' || ' ' || (current_setting('t.off')::jsonb #>> '{negotiated,applied}'),
+select is((current_setting('t.off')::jsonb #>> '{negotiated,active}') || ' ' || (current_setting('t.off')::jsonb #>> '{negotiated,applied}'),
           'true false', 'off: the statement reports the deal as agreed, not applied');
 select is((select count(*)::int from public.price_negotiations
             where member_id = pg_temp.u(202) and status = 'active' and fee_cents = 15000),
