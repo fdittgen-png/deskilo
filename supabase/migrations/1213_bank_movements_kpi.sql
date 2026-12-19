@@ -158,4 +158,4 @@ grant execute on function public.kpi_bank_movements(uuid, text, text) to authent
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1211);
+select public.set_deskilo_schema_version(1213);
