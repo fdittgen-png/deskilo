@@ -6685,6 +6685,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.",
+  "eInvoiceDraftAct": "Crear la compra",
+  "eInvoiceDraftAlreadyLinked": "Esta factura ya es el justificante de otra compra.",
+  "eInvoiceDraftCreate": "Crear el borrador",
+  "eInvoiceDraftCreated": "Borrador de compra {number} creado.",
+  "eInvoiceDraftFailed": "No se creó el borrador. Inténtelo de nuevo: se conserva el mismo borrador, nunca duplicado.",
+  "eInvoiceDraftIntro": "La compra se guarda como borrador con estos importes, y la factura queda como su justificante. Complete el borrador entre las compras.",
+  "eInvoiceDraftNamed": "La factura nombra a {name}.",
+  "eInvoiceDraftNet": "Neto",
+  "eInvoiceDraftNotOpen": "Solo una factura recibida que no sea un abono se convierte en compra.",
+  "eInvoiceDraftSupplierUnmapped": "Elija el proveedor: la factura nombra a {name} y ningún proveedor de este espacio está vinculado a ella.",
+  "eInvoiceDraftTax": "IVA",
+  "eInvoiceDraftTitle": "Compra desde la factura {number}",
   "eInvoiceEndpointIdField": "Dirección electrónica",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6842,6 +6854,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Compra creada",
   "eInvoiceInboxStatusMatched": "Conciliada con un gasto",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"

@@ -6685,6 +6685,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.",
+  "eInvoiceDraftAct": "Einkauf anlegen",
+  "eInvoiceDraftAlreadyLinked": "Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.",
+  "eInvoiceDraftCreate": "Entwurf anlegen",
+  "eInvoiceDraftCreated": "Einkaufsentwurf {number} angelegt.",
+  "eInvoiceDraftFailed": "Der Entwurf wurde nicht angelegt. Versuchen Sie es erneut: Derselbe Entwurf bleibt erhalten, nie doppelt.",
+  "eInvoiceDraftIntro": "Der Einkauf wird mit diesen Zahlen als Entwurf gespeichert, die Rechnung bleibt sein Beleg. Den Entwurf vervollständigen Sie bei den Einkäufen.",
+  "eInvoiceDraftNamed": "Die Rechnung nennt {name}.",
+  "eInvoiceDraftNet": "Netto",
+  "eInvoiceDraftNotOpen": "Nur eine empfangene Rechnung, die keine Gutschrift ist, wird zu einem Einkauf.",
+  "eInvoiceDraftSupplierUnmapped": "Wählen Sie den Lieferanten: Die Rechnung nennt {name}, und kein Lieferant dieses Bereichs ist mit ihr verknüpft.",
+  "eInvoiceDraftTax": "USt.",
+  "eInvoiceDraftTitle": "Einkauf aus Rechnung {number}",
   "eInvoiceEndpointIdField": "Elektronische Adresse",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6842,6 +6854,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Einkauf angelegt",
   "eInvoiceInboxStatusMatched": "Einer Ausgabe zugeordnet",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"

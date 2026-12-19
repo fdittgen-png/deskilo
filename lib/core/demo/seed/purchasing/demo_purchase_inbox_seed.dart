@@ -18,6 +18,10 @@ void seedDemoInbox(FakeEInvoiceInboxRepository inbox, DateTime today) {
       currency: 'EUR',
       supplierName: 'Opale Télécom',
       grossCents: 5880,
+      // #5207 -- the invoice the Demo turns into a purchase draft.
+      netCents: 4900,
+      taxCents: 980,
+      dueDate: isoDay(today.add(const Duration(days: 27))),
       status: InboxStatus.received,
       supplierId: 'demo-supplier-telecom',
       supplierNumber: '3',

@@ -25,11 +25,15 @@ import 'purchasing/demo_purchase_suppliers.dart';
 
 /// The three in-memory repositories of the purchase side, seeded.
 class DemoPurchasing {
-  const DemoPurchasing({
+  /// #5207 -- the inbox reads which purchase each invoice is the evidence
+  /// of from the space's own purchases.
+  DemoPurchasing({
     required this.suppliers,
     required this.inbox,
     required this.purchases,
-  });
+  }) {
+    inbox.evidenceOf = (id) => purchases.inboxEvidence[id];
+  }
 
   final FakeSupplierRepository suppliers;
   final FakeEInvoiceInboxRepository inbox;

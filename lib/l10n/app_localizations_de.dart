@@ -12314,6 +12314,54 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.';
 
   @override
+  String get eInvoiceDraftAct => 'Einkauf anlegen';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Entwurf anlegen';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Einkaufsentwurf $number angelegt.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'Der Entwurf wurde nicht angelegt. Versuchen Sie es erneut: Derselbe Entwurf bleibt erhalten, nie doppelt.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'Der Einkauf wird mit diesen Zahlen als Entwurf gespeichert, die Rechnung bleibt sein Beleg. Den Entwurf vervollständigen Sie bei den Einkäufen.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'Die Rechnung nennt $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Netto';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Nur eine empfangene Rechnung, die keine Gutschrift ist, wird zu einem Einkauf.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Wählen Sie den Lieferanten: Die Rechnung nennt $name, und kein Lieferant dieses Bereichs ist mit ihr verknüpft.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'USt.';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Einkauf aus Rechnung $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Elektronische Adresse';
 
   @override
@@ -12434,6 +12482,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Abgelehnt.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Einkauf angelegt';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Einer Ausgabe zugeordnet';

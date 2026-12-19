@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "eInvoiceDraftAct": "Créer l'achat",
+  "eInvoiceDraftTitle": "Achat depuis la facture {number}",
+  "eInvoiceDraftIntro": "L'achat est enregistré comme brouillon avec ces montants, et la facture reste son justificatif. Vous complétez le brouillon parmi les achats.",
+  "eInvoiceDraftNamed": "La facture nomme {name}.",
+  "eInvoiceDraftNet": "HT",
+  "eInvoiceDraftTax": "TVA",
+  "eInvoiceDraftCreate": "Créer le brouillon",
+  "eInvoiceDraftCreated": "Brouillon d'achat {number} créé.",
+  "eInvoiceDraftSupplierUnmapped": "Choisissez le fournisseur : la facture nomme {name}, et aucun fournisseur de cet espace ne lui est lié.",
+  "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
+  "eInvoiceDraftNotOpen": "Seule une facture reçue qui n'est pas un avoir devient un achat.",
+  "eInvoiceDraftFailed": "Le brouillon n'a pas été créé. Réessayez : le même brouillon est gardé, jamais en double.",
+  "eInvoiceInboxStatusDrafted": "Achat créé"
+}
