@@ -119,7 +119,8 @@ const _templatePermissions = ['manageRoles', 'manageMembers', 'manageValidation'
   'useMessages', 'makeReservations', 'viewCalendar', 'viewDirectory',
   'viewMyMoney', 'viewDocuments', 'managePurchases', 'recordOutgoingPayments', 'manageLease', 'managePrivacy',
   'viewStock', 'manageStock', 'approveStockAdjustments', 'manageBillingCustomers', 'countStock', 'configureTill',
-  'overrideTillPrice', 'approveCounterDiscounts', 'viewRoster', 'checkInSessions'];
+  'overrideTillPrice', 'approveCounterDiscounts', 'viewRoster', 'checkInSessions', 'readClientRecords', 'writeClientRecords',
+  'recordClientConsent', 'administerClientRecords'];
 
 /// The overridable terms of `lexiconAllowList`, pinned by the same lint.
 const _templateLexiconTerms = ['legendFree', 'legendReserved', 'legendOccupied', 'legendMine',

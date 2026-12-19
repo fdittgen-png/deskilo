@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
+import 'package:deskilo/features/profile/presentation/screens/developer_screen.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
@@ -94,6 +95,12 @@ Future<void> pumpDeveloper(
   await tester.pumpAndSettle();
 }
 
+/// A resize, or a dialog's open or close: bounded frames, no settle loop.
+Future<void> _frames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 void main() {
   testWidgets(
       'settings shows the developer-mode toggle to everyone and reveals the '
@@ -133,21 +140,52 @@ void main() {
   testWidgets('the level filter chips narrow the list', (tester) async {
     await pumpDeveloper(tester, logger: seededLogger());
 
-    await tester.tap(find.text('Errors'));
+    await tester.tap(find.byKey(const ValueKey('records-chip-errors')));
     await tester.pumpAndSettle();
     expect(find.text('newest error entry'), findsOneWidget);
     expect(find.text('middle warning entry'), findsNothing);
     expect(find.text('older info entry'), findsNothing);
 
-    await tester.tap(find.text('Warnings+'));
+    await tester.tap(find.byKey(const ValueKey('records-chip-warnings')));
     await tester.pumpAndSettle();
     expect(find.text('newest error entry'), findsOneWidget);
     expect(find.text('middle warning entry'), findsOneWidget);
     expect(find.text('older info entry'), findsNothing);
 
-    await tester.tap(find.text('All'));
+    // the chip pressed again lets every level back
+    await tester.tap(find.byKey(const ValueKey('records-chip-warnings')));
     await tester.pumpAndSettle();
     expect(find.text('older info entry'), findsOneWidget);
+  });
+
+  testWidgets('#4795 at the desk a row opens its error and stack',
+      (tester) async {
+    await pumpDeveloper(tester, logger: seededLogger());
+    tester.view.physicalSize = const Size(1400, 1000) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await _frames(tester);
+
+    await tester.tap(find.text('newest error entry'));
+    await _frames(tester);
+    expect(find.byType(TraceEntryDetails), findsOneWidget);
+    expect(find.text('Bad state: boom'), findsOneWidget);
+    expect(find.textContaining('#0 first'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('developer-entry-close')));
+    await _frames(tester);
+    expect(find.byType(TraceEntryDetails), findsNothing);
+  });
+
+  testWidgets('#4795 on a phone a row is a card, which opens the same',
+      (tester) async {
+    await pumpDeveloper(tester, logger: seededLogger());
+    tester.view.physicalSize = const Size(400, 800) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await _frames(tester);
+    expect(find.text('Bad state: boom'), findsNothing);
+    await tester.tap(find.text('newest error entry'));
+    await _frames(tester);
+    expect(find.byType(TraceEntryDetails), findsOneWidget);
+    expect(find.text('Bad state: boom'), findsOneWidget);
   });
 
   testWidgets(

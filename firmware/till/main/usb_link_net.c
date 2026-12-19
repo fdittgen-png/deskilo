@@ -19,7 +19,9 @@
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "usb_http.h"
+#include "usb_link_hello.h"
 #include "usb_link_mux.h"
+#include "usb_link_proof.h"
 #include "usb_tls.h"
 #include "mbedtls/x509_crt.h"
 
@@ -33,11 +35,23 @@ static ulm_t s_mux;
 static SemaphoreHandle_t s_lock;     // every call into the mux
 static SemaphoreHandle_t s_request;  // one request at a time
 static char s_host[96], s_base[96];
-static char s_hello[160];
+static char s_fw[33];
+// what the hello says beside the board's id: its link and, once its first screen is drawn, ready (usb_link_hello.h).
+// Set by the network's and the screen's tasks, read by the reader's: under their own short lock, since they may be set
+// before the link starts
+static portMUX_TYPE s_said_lock = portMUX_INITIALIZER_UNLOCKED;
+static char s_said_link[8], s_said_role[8];
+static int s_said_rev;
+static char s_id[37], s_secret_hash[65];   // #5124: what the challenge is answered with (the hash is the QR's, no secret)
 static bool s_up;
 
 static bool cable_write(void *ctx, const uint8_t *data, size_t n) {
     return usb_serial_jtag_write_bytes(data, n, pdMS_TO_TICKS(500)) == (int)n;
+}
+
+// #5124 -- the app's challenge, answered under the lock the reader holds while it feeds the mux
+static size_t answer_challenge(void *ctx, const uint8_t *challenge, size_t n, char *out, size_t cap) {
+    return ulp_answer(challenge, n, s_id, s_host, s_secret_hash, out, cap);
 }
 
 static void reader_task(void *arg) {
@@ -48,14 +62,22 @@ static void reader_task(void *arg) {
         xSemaphoreTake(s_lock, portMAX_DELAY);
         if (n > 0) ulm_feed(&s_mux, buf, (size_t)n);
         if (esp_timer_get_time() - said > HELLO_EVERY_US) {
-            ulm_hello(&s_mux, s_hello);
+            char hello[192], link[8], role[8];
+            int rev;
+            taskENTER_CRITICAL(&s_said_lock);
+            memcpy(link, s_said_link, sizeof link);
+            memcpy(role, s_said_role, sizeof role);
+            rev = s_said_rev;
+            taskEXIT_CRITICAL(&s_said_lock);
+            const ulh_t h = {.id = s_id, .fw = s_fw, .link = link[0] ? link : NULL, .role = role[0] ? role : NULL, .rev = rev};
+            if (ulh_write(&h, hello, sizeof hello)) ulm_hello(&s_mux, hello);
             said = esp_timer_get_time();
         }
         xSemaphoreGive(s_lock);
     }
 }
 
-bool usb_link_start(const char *server_url, const char *device_id, const char *firmware) {
+bool usb_link_start(const char *server_url, const char *device_id, const char *secret_hash, const char *firmware) {
     if (s_up) return true;
     // one parse of the configured address names both where streams go and the name TLS checks
     if (!uh_split_url(server_url, s_host, sizeof s_host, s_base, sizeof s_base)) {
@@ -69,12 +91,28 @@ bool usb_link_start(const char *server_url, const char *device_id, const char *f
     }
     char target[104];
     snprintf(target, sizeof target, "%s:443", s_host);
-    snprintf(s_hello, sizeof s_hello, "{\"id\":\"%.36s\",\"fw\":\"%.32s\"}", device_id, firmware);
+    snprintf(s_fw, sizeof s_fw, "%s", firmware);
     s_lock = xSemaphoreCreateMutex();
     s_request = xSemaphoreCreateMutex();
     ulm_init(&s_mux, target, cable_write, NULL);
+    snprintf(s_id, sizeof s_id, "%s", device_id);
+    snprintf(s_secret_hash, sizeof s_secret_hash, "%s", secret_hash);
+    ulm_on_challenge(&s_mux, answer_challenge, NULL);
     s_up = xTaskCreate(reader_task, "usb_link", 4096, NULL, 5, NULL) == pdPASS;
     return s_up;
+}
+
+void usb_link_state(const char *link) {
+    taskENTER_CRITICAL(&s_said_lock);
+    snprintf(s_said_link, sizeof s_said_link, "%s", link ? link : "");
+    taskEXIT_CRITICAL(&s_said_lock);
+}
+
+void usb_link_ready(const char *role, int rev) {
+    taskENTER_CRITICAL(&s_said_lock);
+    snprintf(s_said_role, sizeof s_said_role, "%s", role ? role : "");
+    s_said_rev = rev;
+    taskEXIT_CRITICAL(&s_said_lock);
 }
 
 static int trust(mbedtls_ssl_config *conf) { return esp_crt_bundle_attach(conf) == ESP_OK ? 0 : -1; }

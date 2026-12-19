@@ -16,5 +16,6 @@ AS $function$
     'viewMyMoney','viewDocuments','managePurchases','recordOutgoingPayments',
     'manageLease','managePrivacy','viewStock','manageStock','approveStockAdjustments',
     'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts',
-    'viewRoster', 'checkInSessions'];
+    'viewRoster', 'checkInSessions',
+    'readClientRecords', 'writeClientRecords', 'recordClientConsent', 'administerClientRecords'];
 $function$

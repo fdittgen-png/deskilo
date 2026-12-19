@@ -24,6 +24,18 @@ const _levelField = 'level';
 /// of a kiosk.
 typedef TillBoardChoice = ({TillBoardPurpose purpose, String? itemId, TillBoardPlace? place});
 
+/// #4472, #4473, #4761 -- keeps the owner's [choice] for the board [boardId]: a kiosk's level, a seat display's place, or
+/// a till's or price tag's purpose. #5127: also from the port the board is plugged into (Configure).
+Future<void> saveTillBoardChoice(TillBoardPort port, String boardId, TillBoardChoice choice) async {
+  if (choice.purpose == TillBoardPurpose.kiosk && choice.place != null) {
+    await port.setKiosk(boardId, choice.place!);
+  } else if (choice.place case final TillBoardPlace place) {
+    await port.setPlace(boardId, place);
+  } else {
+    await port.setPurpose(boardId, choice.purpose, itemId: choice.itemId);
+  }
+}
+
 /// The line a board's card shows for its purpose: nothing for a till, the item for a price tag.
 String? tillBoardPurposeLine(BuildContext context, TillBoard board) => switch (board.purpose) {
   TillBoardPurpose.till => null,

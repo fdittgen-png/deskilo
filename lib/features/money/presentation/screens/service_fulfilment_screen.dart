@@ -27,6 +27,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -219,14 +220,13 @@ class _Content extends ConsumerWidget {
     final names = quoteCustomerNames(
       ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the engagement
     );
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: [
+    // #4795 -- a sectioned page: what the engagement is and where it stands above, its history and what it is billed
+    // on as its sections
+    return SectionedPage(
+      id: 'engagement',
+      header: [
         Text(engagementScopeLine(context, item.scope), key: const ValueKey('engagement-title'), style: theme.textTheme.titleLarge),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          child: Text([?names[item.subjectId], engagementSourceLine(l10n, item)].join(' · ')),
-        ),
+        Text([?names[item.subjectId], engagementSourceLine(l10n, item)].join(' · ')),
         // #4636 -- the quote it comes from opens
         if (item.quote case final quote?)
           ListTile(
@@ -241,12 +241,9 @@ class _Content extends ConsumerWidget {
           alignment: AlignmentDirectional.centerStart,
           child: engagementStateChip(l10n, item.state, key: const ValueKey('engagement-state')),
         ),
-        if (said != null) ...[
-          const FormGap(),
+        if (said != null)
           Text(said!, key: const ValueKey('engagement-said'), style: TextStyle(color: theme.colorScheme.error)),
-        ],
-        if (canAct && item.next.isNotEmpty) ...[
-          const FormGap(),
+        if (canAct && item.next.isNotEmpty)
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
@@ -266,52 +263,57 @@ class _Content extends ConsumerWidget {
                   ),
             ],
           ),
-        ],
-        const FormGap(),
-        Text(l10n.settingHistory, style: theme.textTheme.titleSmall),
-        for (final s in item.history)
-          ListTile(
-            key: ValueKey('engagement-step-row-${s.revision}'),
-            dense: true,
-            title: Text(engagementStateLabel(l10n, s.to)),
-            subtitle: Text([engagementDate(context, s.at), if (s.reason.isNotEmpty) s.reason].join(' · ')),
-          ),
-        ..._billed(context),
+      ],
+      sections: [
+        PageSection(
+          id: 'history',
+          title: l10n.settingHistory,
+          children: [
+            for (final s in item.history)
+              ListTile(
+                key: ValueKey('engagement-step-row-${s.revision}'),
+                dense: true,
+                title: Text(engagementStateLabel(l10n, s.to)),
+                subtitle: Text([engagementDate(context, s.at), if (s.reason.isNotEmpty) s.reason].join(' · ')),
+              ),
+          ],
+        ),
+        PageSection(id: 'billed', title: l10n.engagementBilledOn, action: _billing(context), children: _billed(context)),
       ],
     );
   }
 
-  /// What the engagement is billed on, and (#4636) the acts that bill a direct one.
+  /// #4636 -- the acts that bill a direct engagement: invoiced here, or linked to the invoice line that billed it.
+  Widget? _billing(BuildContext context) {
+    final l10n = context.l10n;
+    if (!canAct || item.source.origin != CommercialSourceKind.direct || item.state == FulfilmentState.cancelled) {
+      return null;
+    }
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        if (canInvoice && item.invoices.isEmpty)
+          FilledButton.tonal(
+            key: const ValueKey('engagement-invoice-it'),
+            onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?${StandaloneInvoiceScreen.engagementQuery}=${item.id}'),
+            child: Text(l10n.engagementInvoiceIt),
+          ),
+        OutlinedButton(
+          key: const ValueKey('engagement-link-invoice'),
+          onPressed: busy ? null : onLink,
+          child: Text(l10n.engagementLinkInvoice),
+        ),
+      ],
+    );
+  }
+
+  /// The invoices the engagement is billed on, with what was paid and what corrected them.
   List<Widget> _billed(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return [
-      const FormGap(),
-      Text(l10n.engagementBilledOn, style: theme.textTheme.titleSmall),
       if (item.invoices.isEmpty)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
-        ),
-      // #4636 -- a direct engagement is invoiced here, or linked to the invoice line that billed it
-      if (canAct && item.source.origin == CommercialSourceKind.direct && item.state != FulfilmentState.cancelled)
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            if (canInvoice && item.invoices.isEmpty)
-              FilledButton.tonal(
-                key: const ValueKey('engagement-invoice-it'),
-                onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?${StandaloneInvoiceScreen.engagementQuery}=${item.id}'),
-                child: Text(l10n.engagementInvoiceIt),
-              ),
-            OutlinedButton(
-              key: const ValueKey('engagement-link-invoice'),
-              onPressed: busy ? null : onLink,
-              child: Text(l10n.engagementLinkInvoice),
-            ),
-          ],
-        ),
+        ListTile(dense: true, title: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice'))),
       for (final i in item.invoices) ...[
         ListTile(
           key: ValueKey('engagement-invoice-${i.invoiceId}'),
@@ -325,10 +327,7 @@ class _Content extends ConsumerWidget {
           ),
         ),
         for (final c in i.corrections)
-          Padding(
-            padding: const EdgeInsets.only(left: AppSpacing.md),
-            child: Text(l10n.engagementCorrectedBy(c.number)),
-          ),
+          ListTile(dense: true, title: Text(l10n.engagementCorrectedBy(c.number))),
       ],
     ];
   }

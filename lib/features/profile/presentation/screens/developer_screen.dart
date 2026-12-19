@@ -17,22 +17,12 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../reservations/domain/reservation_export.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-
-/// Which trace levels the list shows.
-enum _TraceFilter { all, errors, warnings }
-
-extension on _TraceFilter {
-  bool matches(TraceEntry e) => switch (this) {
-        _TraceFilter.all => true,
-        _TraceFilter.errors => e.level == TraceLevel.error,
-        _TraceFilter.warnings => e.level == TraceLevel.warn ||
-            e.level == TraceLevel.error,
-      };
-}
 
 /// Developer mode's trace viewer (#144): the always-on error trace,
 /// newest first, with export-to-file sharing and clear. Local diagnostics
@@ -45,8 +35,6 @@ class DeveloperScreen extends ConsumerStatefulWidget {
 }
 
 class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
-  _TraceFilter _filter = _TraceFilter.all;
-
   /// The reservation dump reads the whole table, which on a busy
   /// workspace is not instant. Without this the tile looks inert and
   /// gets tapped again.
@@ -206,57 +194,10 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
             onTap: _exporting ? null : _exportReservations,
           ),
           const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
-            ),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  key: const ValueKey('developer-filter-all'),
-                  label: Text(l10n.developerFilterAll),
-                  selected: _filter == _TraceFilter.all,
-                  onSelected: (_) =>
-                      setState(() => _filter = _TraceFilter.all),
-                ),
-                ChoiceChip(
-                  key: const ValueKey('developer-filter-errors'),
-                  label: Text(l10n.developerFilterErrors),
-                  selected: _filter == _TraceFilter.errors,
-                  onSelected: (_) =>
-                      setState(() => _filter = _TraceFilter.errors),
-                ),
-                ChoiceChip(
-                  key: const ValueKey('developer-filter-warnings'),
-                  label: Text(l10n.developerFilterWarnings),
-                  selected: _filter == _TraceFilter.warnings,
-                  onSelected: (_) =>
-                      setState(() => _filter = _TraceFilter.warnings),
-                ),
-              ],
-            ),
-          ),
           Expanded(
             child: StreamBuilder<void>(
               stream: logger.changes,
-              builder: (context, _) {
-                final visible = logger.entries
-                    .where(_filter.matches)
-                    .toList(growable: false);
-                if (visible.isEmpty) {
-                  return Center(
-                    child: Text(
-                      l10n.developerEmpty,
-                    ),
-                  );
-                }
-                return ListView.builder(
-                  itemCount: visible.length,
-                  itemBuilder: (context, i) => _TraceTile(entry: visible[i]),
-                );
-              },
+              builder: (context, _) => _TraceTable(entries: logger.entries),
             ),
           ),
         ],
@@ -265,28 +206,98 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
   }
 }
 
-class _TraceTile extends StatelessWidget {
-  const _TraceTile({required this.entry});
+/// #4795 -- the trace as a records table, newest first (cards on a phone):
+/// the level's chips narrow it, a row opens its error and stack.
+class _TraceTable extends StatelessWidget {
+  const _TraceTable({required this.entries});
+
+  final List<TraceEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return RecordsTable<TraceEntry>(
+      tableId: 'developer-trace',
+      rows: entries,
+      keyOf: (e) => '${e.ts.microsecondsSinceEpoch}-${identityHashCode(e)}',
+      searchText: (e) => '${e.area} ${e.message} ${e.error ?? ''}',
+      onOpen: (e) => TraceEntryDetails.open(context, e),
+      empty: Center(child: Text(l10n.developerEmpty)),
+      chips: [
+        RecordChip(
+          id: 'errors',
+          label: l10n.developerFilterErrors,
+          keeps: (e) => e.level == TraceLevel.error,
+        ),
+        RecordChip(
+          id: 'warnings',
+          label: l10n.developerFilterWarnings,
+          keeps: (e) => e.level == TraceLevel.warn || e.level == TraceLevel.error,
+        ),
+      ],
+      columns: [
+        RecordColumn(
+          id: 'message',
+          label: l10n.developerColumnMessage,
+          flex: 5,
+          hideable: false,
+          cell: (context, e) => Row(
+            children: [
+              _LevelIcon(level: e.level),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text(e.message, overflow: TextOverflow.ellipsis)),
+            ],
+          ),
+        ),
+        RecordColumn(
+          id: 'area',
+          label: l10n.developerColumnArea,
+          flex: 2,
+          sortKey: (e) => e.area,
+          cell: (_, e) => Text(e.area, overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'time',
+          label: l10n.measureDimensionTime,
+          flex: 2,
+          sample: '0000-00-00 00:00:00',
+          sortKey: (e) => e.ts,
+          cell: (_, e) => Text(_traceTime(e.ts)),
+        ),
+      ],
+      cardBuilder: (context, e) => _TraceTile(entry: e),
+    );
+  }
+}
+
+/// A trace entry's error and the first lines of its stack, selectable.
+@visibleForTesting
+class TraceEntryDetails extends StatelessWidget {
+  const TraceEntryDetails({required this.entry, super.key});
 
   final TraceEntry entry;
 
-  static const _levelIcons = {
-    TraceLevel.debug: Icons.bug_report_outlined,
-    TraceLevel.info: Icons.info_outline,
-    TraceLevel.warn: Icons.warning_amber_outlined,
-    TraceLevel.error: Icons.error_outline,
-  };
+  /// The entry: its message, then its area, its error and its stack.
+  static Future<void> open(BuildContext context, TraceEntry entry) =>
+      showAppDialog<void>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          scrollable: true,
+          title: Text(entry.message),
+          content: TraceEntryDetails(entry: entry),
+          actions: [
+            FilledButton(
+              key: const ValueKey('developer-entry-close'),
+              onPressed: () => Navigator.of(dialog).pop(),
+              child: Text(dialog.l10n.commonClose),
+            ),
+          ],
+        ),
+      );
 
-  Color _levelColor(ColorScheme scheme) => switch (entry.level) {
-        TraceLevel.error => scheme.error,
-        TraceLevel.warn => scheme.tertiary,
-        TraceLevel.info => scheme.primary,
-        TraceLevel.debug => scheme.outline,
-      };
-
-  /// First stack lines for the list UI — the exported file always carries
-  /// the full stack (#144).
-  String? get _stackPreview {
+  /// The first lines of the stack — the exported file always carries the
+  /// full stack (#144).
+  static String? stackPreview(TraceEntry entry) {
     final stack = entry.stack;
     if (stack == null) return null;
     final lines = stack.trimRight().split('\n');
@@ -297,49 +308,92 @@ class _TraceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = _levelColor(theme.colorScheme);
     final mono = theme.textTheme.bodySmall
         ?.copyWith(fontFamily: 'monospace', fontFamilyFallback: ['Courier']);
-    final leading = Icon(_levelIcons[entry.level], color: color);
-    final title = Text(entry.message);
-    final subtitle = Row(
+    final stack = stackPreview(entry);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ReadOnlyChip(
           label: entry.area,
           look: ChipThemeData(labelStyle: theme.textTheme.labelSmall),
           compact: true,
         ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Text(
-            DateFormat('yyyy-MM-dd HH:mm:ss')
-                .format(entry.ts.toLocal()),
-            style: theme.textTheme.bodySmall,
-          ),
-        ),
-      ],
-    );
-
-    if (entry.error == null && entry.stack == null) {
-      return ListTile(leading: leading, title: title, subtitle: subtitle);
-    }
-    return ExpansionTile(
-      leading: leading,
-      title: title,
-      subtitle: subtitle,
-      childrenPadding: const EdgeInsets.only(
-        left: AppSpacing.lg,
-        right: AppSpacing.lg,
-        bottom: AppSpacing.md,
-      ),
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (entry.error != null) SelectableText(entry.error!, style: mono),
-        if (_stackPreview != null) ...[
+        if (entry.error != null) ...[
           const SizedBox(height: AppSpacing.sm),
-          SelectableText(_stackPreview!, style: mono),
+          SelectableText(entry.error!, style: mono),
+        ],
+        if (stack != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          SelectableText(stack, style: mono),
         ],
       ],
+    );
+  }
+}
+
+/// When an entry was written, to the second, on this device's clock.
+String _traceTime(DateTime ts) =>
+    DateFormat('yyyy-MM-dd HH:mm:ss').format(ts.toLocal());
+
+/// A level's icon in its colour.
+class _LevelIcon extends StatelessWidget {
+  const _LevelIcon({required this.level});
+
+  final TraceLevel level;
+
+  static const _icons = {
+    TraceLevel.debug: Icons.bug_report_outlined,
+    TraceLevel.info: Icons.info_outline,
+    TraceLevel.warn: Icons.warning_amber_outlined,
+    TraceLevel.error: Icons.error_outline,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Icon(
+      _icons[level],
+      color: switch (level) {
+        TraceLevel.error => scheme.error,
+        TraceLevel.warn => scheme.tertiary,
+        TraceLevel.info => scheme.primary,
+        TraceLevel.debug => scheme.outline,
+      },
+    );
+  }
+}
+
+/// A trace entry on a phone: its level, its message, its area and time; a tap
+/// opens its error and stack as at the desk.
+class _TraceTile extends StatelessWidget {
+  const _TraceTile({required this.entry});
+
+  final TraceEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTile(
+      leading: _LevelIcon(level: entry.level),
+      title: Text(entry.message),
+      subtitle: Row(
+        children: [
+          ReadOnlyChip(
+            label: entry.area,
+            look: ChipThemeData(labelStyle: theme.textTheme.labelSmall),
+            compact: true,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              _traceTime(entry.ts),
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

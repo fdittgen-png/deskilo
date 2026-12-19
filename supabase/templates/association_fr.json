@@ -95,6 +95,7 @@
         "capacityKpi": false,
         "captureProtection": true,
         "carnets": true,
+        "clientRecords": false,
         "coOwner": false,
         "configurableSettings": false,
         "configurationTransfer": false,

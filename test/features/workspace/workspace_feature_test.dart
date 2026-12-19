@@ -24,6 +24,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.useCatalogue,
   // #4731 — form timings sent to the installation: asked for.
   WorkspaceFeature.performanceTraces,
+  // #4182 — the client records of a business's customers: asked for.
+  WorkspaceFeature.clientRecords,
   // #2833 — the person's search of the businesses' availability: the installation's, asked for.
   WorkspaceFeature.availabilitySearch,
   WorkspaceFeature.publicListings,
@@ -358,6 +360,7 @@ void main() {
       'salesOrders': true, // #4623
       'useCatalogue': true, // #4718
       'performanceTraces': true, // #4731
+      'clientRecords': true, // #4182
       'availabilitySearch': true, // #2833
       'goodsDelivery': true,
       'standaloneInvoicing': true,

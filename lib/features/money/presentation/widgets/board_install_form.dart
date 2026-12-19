@@ -3,11 +3,17 @@
 // #4466 -- what the install task holds and does: the package picked, the board model, its use, the language of its
 // screen and its Wi-Fi networks, and where an install is or why it stopped. The task only shows it; every reason is kept
 // typed here and worded where it is shown.
+// #5127 -- one form for Install, Update and Repair: an update and a repair take only the package and the model (the
+// board keeps its settings). It shows the chip read, asks for the model when the chip is shared, names each wait after
+// the restart, and offers to resume a write that stopped on this port or to start it again.
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/devices/board_setup.dart';
 import '../../../../core/devices/device_code.dart' show BoardNetworkSetup, BoardProfile;
 import '../../../../core/devices/esp_rom/board_install.dart';
+import '../../../../core/devices/esp_rom/board_install_journal.dart';
 import '../../../../core/devices/esp_rom/board_settings.dart';
+import '../../../../core/devices/esp_rom/esp_chip_info.dart';
 import '../../../../core/devices/esp_rom/firmware_package.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../providers/board_install_providers.dart';
@@ -16,10 +22,22 @@ import '../../providers/board_install_providers.dart';
 const boardInstallNetworks = 3;
 
 class BoardInstallForm extends ChangeNotifier {
-  BoardInstallForm({required this.path});
+  BoardInstallForm({required this.path, this.action = BoardAction.install, required this.revision});
 
   /// The port the board is on.
   final String path;
+
+  /// #5127 -- Install, Update or Repair.
+  final BoardAction action;
+
+  /// #5127 -- the revision the settings are written with: the board says it back once ready.
+  final int revision;
+
+  /// #5127 -- the chip read from the board, once read.
+  EspChipInfo? chip;
+
+  /// #5127 -- the write of this action that stopped on this port before the board was ready; null when none.
+  BoardInstallRecord? unfinished;
 
   final names = [for (var i = 0; i < boardInstallNetworks; i++) TextEditingController()];
   final passwords = [for (var i = 0; i < boardInstallNetworks; i++) TextEditingController()];
@@ -50,6 +68,23 @@ class BoardInstallForm extends ChangeNotifier {
 
   /// Installed: the board restarts on what was written.
   bool get done => step == BoardInstallStep.done && failure == null && !busy;
+
+  /// #5127 -- whether the board is followed after its restart (it says ready over its cable): one on the USB link.
+  bool get followed => model?.networkSetup == BoardNetworkSetup.usbHost;
+
+  /// #5127 -- reads the write that stopped on this port, for this action.
+  Future<void> look(BoardInstaller installer) async {
+    final left = await installer.unfinished(path);
+    unfinished = left?.action == action ? left : null;
+    notifyListeners();
+  }
+
+  /// #5127 -- gives up the write that stopped: the next one starts from its beginning (its backup is deleted).
+  Future<void> startAgain(BoardInstaller installer) async {
+    await installer.drop(path);
+    unfinished = null;
+    notifyListeners();
+  }
 
   void chooseModel(BoardProfile? value) {
     model = value;
@@ -102,16 +137,24 @@ class BoardInstallForm extends ChangeNotifier {
     server: target.server,
     publicKey: target.publicKey,
     needsNetwork: model?.networkSetup != BoardNetworkSetup.usbHost,
+    revision: revision,
   );
 
-  /// Installs on the board with [installer], once the package, the model and the settings hold; otherwise says which does
-  /// not and writes nothing.
-  Future<void> install(BoardInstallTarget target, BoardInstaller installer, String language) async {
+  /// Writes the board with [installer], once the package, the model and (for an install) the settings hold; otherwise
+  /// says which does not and writes nothing. [knownVersion] is what the board said it runs; [confirmModel] asks the
+  /// person which model a shared chip is.
+  Future<void> install(
+    BoardInstallTarget? target,
+    BoardInstaller installer,
+    String language, {
+    String? knownVersion,
+    required BoardModelQuestion confirmModel,
+  }) async {
     final package = this.package, model = this.model;
-    final settings = _settings(target, language);
+    final settings = action == BoardAction.install && target != null ? _settings(target, language) : null;
     packageMissing = package == null && packageRefused == null;
     modelMissing = model == null;
-    settingsProblem = settings.problem;
+    settingsProblem = settings?.problem;
     failure = null;
     if (package == null || model == null || settingsProblem != null) return notifyListeners();
     busy = true;
@@ -119,21 +162,38 @@ class BoardInstallForm extends ChangeNotifier {
     percent = 0;
     notifyListeners();
     try {
-      await installer(
+      await installer.run(
         path,
-        (package: package.package, files: package.files, boardProfile: model.key, settings: settings),
-        step: (s) {
-          step = s;
-          notifyListeners();
-        },
-        progress: (written, total) {
-          percent = total == 0 ? 100 : written * 100 ~/ total;
-          notifyListeners();
-        },
+        (
+          action: action,
+          package: package.package,
+          files: package.files,
+          boardProfile: model.key,
+          settings: settings,
+          knownVersion: knownVersion,
+        ),
+        BoardSetupEvents(
+          step: (s) {
+            step = s;
+            percent = 0;
+            notifyListeners();
+          },
+          progress: (done, total) {
+            percent = total == 0 ? 100 : done * 100 ~/ total;
+            notifyListeners();
+          },
+          chip: (c) {
+            chip = c;
+            notifyListeners();
+          },
+          confirmModel: confirmModel,
+        ),
       );
+      unfinished = null;
     } on Object catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.warn, 'devices', 'a board install stopped', error: e, stackTrace: st);
+      TraceLogger.instance.log(TraceLevel.warn, 'devices', 'a board write stopped', error: e, stackTrace: st);
       failure = e;
+      unfinished = await installer.unfinished(path);
     } finally {
       busy = false;
       notifyListeners();

@@ -202,6 +202,22 @@
   "@boardInstallFailed": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
+  "boardInstallPortInUse": "Another app is using this port. Close it (a serial monitor, another installer) and try again.",
+  "@boardInstallPortInUse": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortDenied": "This computer refuses this port: it is switched off in the device manager or blocked by the computer's policy.",
+  "@boardInstallPortDenied": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallDriverMissing": "The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.",
+  "@boardInstallDriverMissing": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
+  "boardInstallPortGone": "The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.",
+  "@boardInstallPortGone": {
+    "description": "#5125 Settings › Devices: why this computer's serial port could not be used for a board install"
+  },
   "boardInstallRefusedDuplicateName": "Two of the files chosen are named {file}. Nothing was written: choose the package's files once each.",
   "@boardInstallRefusedDuplicateName": {
     "description": "A board package was refused: two picked files share one name (the name)",

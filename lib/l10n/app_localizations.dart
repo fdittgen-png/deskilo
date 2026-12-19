@@ -9971,6 +9971,12 @@ abstract class AppLocalizations {
   /// **'The board refused a step of the install. Unplug it, plug it in again and try again.'**
   String get boardInstallBoardRefused;
 
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.'**
+  String get boardInstallDriverMissing;
+
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
   /// In en, this message translates to:
@@ -10097,6 +10103,24 @@ abstract class AppLocalizations {
   /// **'install.json and the images it names, as the firmware build packages them.'**
   String get boardInstallPickHelper;
 
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'This computer refuses this port: it is switched off in the device manager or blocked by the computer\'s policy.'**
+  String get boardInstallPortDenied;
+
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.'**
+  String get boardInstallPortGone;
+
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'Another app is using this port. Close it (a serial monitor, another installer) and try again.'**
+  String get boardInstallPortInUse;
+
   /// A board package was refused: two picked files share one name (the name)
   ///
   /// In en, this message translates to:
@@ -10216,6 +10240,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What was written did not read back, so the board was not restarted on it. Try again.'**
   String get boardInstallVerifyFailed;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.'**
+  String get boardSetupBackupFailed;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.'**
+  String get boardSetupBackupNote;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Chip: {chip}, revision {revision}, address {mac}'**
+  String boardSetupChip(String chip, String revision, String mac);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s chip is not one this app knows.'**
+  String get boardSetupChipUnknown;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Configure'**
+  String get boardSetupConfigure;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Choose its use'**
+  String get boardSetupConfigureChoose;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the board\'s use, its place and what it shows, without writing it. The board takes them from your installation and shows its new first screen.'**
+  String get boardSetupConfigureIntro;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'No board has said who it is on this port yet: Connect it first.'**
+  String get boardSetupConfigureNoBoard;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not connected to your business yet: connect it with its QR code first.'**
+  String get boardSetupConfigureUnknown;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.'**
+  String get boardSetupKeptOverlap;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Several board models are built on the {chip} chip. Choose the one printed on this board: nothing is written before you do.'**
+  String boardSetupModelBody(String chip);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'No board model was chosen. Nothing was written.'**
+  String get boardSetupModelNotConfirmed;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Which board is this?'**
+  String get boardSetupModelTitle;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not say who it is within {seconds, plural, one{1 second} other{{seconds} seconds}} of its restart. Check that it shows a screen and that its cable carries data, then Resume.'**
+  String boardSetupNoHello(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not draw its first screen within {seconds, plural, one{1 second} other{{seconds} seconds}}. Look at its screen, then Resume.'**
+  String boardSetupNoReady(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not say where it stands with your installation within {seconds, plural, one{1 second} other{{seconds} seconds}}. Check its cable, then Resume.'**
+  String boardSetupNoState(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'This package is not newer than the version the board runs ({version}). Nothing was written.'**
+  String boardSetupNotNewer(String version);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'A repair writes the version the board runs ({version}) again; this package is another. Nothing was written.'**
+  String boardSetupNotSame(String version);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Another board ({id}) answered instead of the one written. Unplug the other boards, then Resume.'**
+  String boardSetupOtherBoard(String id);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board started on older settings than the ones written. Install it again.'**
+  String get boardSetupOtherRevision;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board is ready, but on another use ({use}) than the one chosen.'**
+  String boardSetupOtherRole(String use);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get boardSetupRepair;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Writes the same firmware again on the board plugged into {port}, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.'**
+  String boardSetupRepairIntro(String port);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get boardSetupResume;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get boardSetupStartAgain;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the board\'s memory into the backup: {percent}'**
+  String boardSetupStepBackingUp(String percent);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the board is ready and shows its first screen.'**
+  String get boardSetupStepDoneReady;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.'**
+  String get boardSetupStepDoneWifi;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Reading back what was written and comparing it…'**
+  String get boardSetupStepVerifying;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to say who it is after its restart (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingHello(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to draw its first screen (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingReady(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to say where it stands with your installation (up to {seconds, plural, one{1 second} other{{seconds} seconds}})…'**
+  String boardSetupStepWaitingState(int seconds);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.'**
+  String get boardSetupUnfinished;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get boardSetupUpdate;
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'Writes a newer firmware of the same model on the board plugged into {port}. It keeps its settings, its identity and any sale it has not settled.'**
+  String boardSetupUpdateIntro(String port);
+
+  /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
+  ///
+  /// In en, this message translates to:
+  /// **'The version this board runs is not known, so an update cannot tell that the package is newer. Connect the board first, or install it.'**
+  String get boardSetupVersionUnknown;
 
   /// #4645 chart of accounts page
   ///
@@ -13262,6 +13502,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by staff for the customer: {evidence}'**
+  String clientConsentByStaff(String evidence);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by the customer in their account'**
+  String get clientConsentBySubject;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Document version'**
+  String get clientConsentDocumentVersion;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Where it was given (paper form, e-mail)'**
+  String get clientConsentEvidence;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say where the customer gave it.'**
+  String get clientConsentEvidenceRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get clientConsentGiven;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose} ({document}): {decision}'**
+  String clientConsentLine(String purpose, String document, String decision);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Only a consent given can be withdrawn.'**
+  String get clientConsentNothingToWithdraw;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Record a consent'**
+  String get clientConsentRecord;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get clientConsentRefused;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Name the purpose and the version of the document.'**
+  String get clientConsentTermsRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not known to this version of the app'**
+  String get clientConsentUnknown;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get clientConsentWithdrawn;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No consent recorded.'**
+  String get clientConsentsNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get clientConsentsTitle;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get clientRecordArchived;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This record is archived and takes no new note.'**
+  String get clientRecordArchivedRefusal;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this since you opened it. Open it again to see their change.'**
+  String get clientRecordChanged;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: the answer did not come. Save again: it is never recorded twice.'**
+  String get clientRecordNotReached;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get clientRecordNoteBody;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the note'**
+  String get clientRecordNoteEdit;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Write the note.'**
+  String get clientRecordNoteRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive note'**
+  String get clientRecordNoteSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No note yet.'**
+  String get clientRecordNotesNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'A sensitive note is kept in a sensitive record, under its retention policy.'**
+  String get clientRecordPolicyRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get clientRecordPurpose;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it is for, in at most 200 characters.'**
+  String get clientRecordPurposeRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Kept under no policy: to review'**
+  String get clientRecordReviewNeeded;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive'**
+  String get clientRecordSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you.'**
+  String get clientRecordsClosed;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No client record yet.'**
+  String get clientRecordsEmpty;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get clientRecordsNew;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Open the client records'**
+  String get clientRecordsOpen;
 
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
@@ -16681,6 +17119,18 @@ abstract class AppLocalizations {
   /// **'Clear trace'**
   String get developerClear;
 
+  /// Column of the trace table: the part of the app that wrote the entry
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get developerColumnArea;
+
+  /// Column of the trace table: what the app wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get developerColumnMessage;
+
   /// Placeholder when the trace list is empty
   ///
   /// In en, this message translates to:
@@ -16710,12 +17160,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own bookings and check-ins, every state, as CSV — exporting the whole workspace needs the data-export permission.'**
   String get developerExportReservationsOwnHint;
-
-  /// Filter chip showing every trace level
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get developerFilterAll;
 
   /// Filter chip showing only error-level entries
   ///
@@ -16782,6 +17226,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check the code'**
   String get devicePairingCheck;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the board on this device\'s cable…'**
+  String get devicePairingChecking;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'The board took its code. Approve it in the list, comparing its fingerprint.'**
+  String get devicePairingClaimTaken;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code; {time} is a business clock time
+  ///
+  /// In en, this message translates to:
+  /// **'The board has not taken its code yet. The code stays valid until {time}: wait again, or withdraw it.'**
+  String devicePairingClaimTimedOut(String time);
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -17121,6 +17583,48 @@ abstract class AppLocalizations {
   /// **'Waiting for your approval'**
   String get devicePairingStatusPending;
 
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'This board is not connected through this device. Plug it in here, press Connect through this device under Boards on this device and try again, or connect it on the device it is plugged into.'**
+  String get devicePairingStopNoRelay;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Only the device this board is plugged into can check it. Open Devices on that computer, phone or tablet, with DesKilo open on it, and scan the board\'s QR code there. No code is given here.'**
+  String get devicePairingStopOtherDevice;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'A port of this device could not be opened: another app holds it, or the cable is loose. Close that app or plug the cable in again, then try again.'**
+  String get devicePairingStopPortBusy;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'The board on this device\'s cable is not the board whose QR code you scanned, or it is set up for another server. No code was given. Scan the QR code on the screen of the board on this cable.'**
+  String get devicePairingStopRefused;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot reach your business\'s server now. Check its connection, then try again.'**
+  String get devicePairingStopServerFailure;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing answered in time. Check that the board is connected through this device and shows its QR code, then try again.'**
+  String get devicePairingStopTimedOut;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get devicePairingStopWaiting;
+
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
   /// In en, this message translates to:
@@ -17163,11 +17667,23 @@ abstract class AppLocalizations {
   /// **'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.'**
   String get devicePairingTypeHelper;
 
-  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
+  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer; #5124 checked on that device before its code
   ///
   /// In en, this message translates to:
-  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.'**
+  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then scan its QR code on that device: it checks the board over the cable before it gives a code.'**
   String get devicePairingUsbHost;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Wait again'**
+  String get devicePairingWaitAgain;
+
+  /// #5124 Settings › Devices: a board without Wi-Fi checked on this device's cable before its code
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the board to take its code…'**
+  String get devicePairingWaitingClaim;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -17199,6 +17715,96 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get devicesColStatus;
 
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days a backup left behind is kept'**
+  String get devicesReadyBackupDays;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Its hello after the restart'**
+  String get devicesReadyHello;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.'**
+  String get devicesReadyHint;
+
+  /// #5127 Settings › Devices › Waits: the bounds of a wait or of the days a backup is kept. The numbers are not counts: they are the ends of a range, read as values; the sentence has no noun to agree with. [not a count: min, max]
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from {min} to {max}.'**
+  String devicesReadyInvalid(int min, int max);
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Its first screen drawn'**
+  String get devicesReadyReady;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Where it stands with the installation'**
+  String get devicesReadyState;
+
+  /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing an install'**
+  String get devicesReadyTitle;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'First try after (seconds)'**
+  String get devicesSearchFirst;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking after (minutes)'**
+  String get devicesSearchGiveUp;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for a board to name itself on a port (seconds)'**
+  String get devicesSearchHello;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.'**
+  String get devicesSearchHint;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts; [not a count: min, max] the bounds of the range a limit is chosen in
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number, from {min} to {max}.'**
+  String devicesSearchInvalid(int min, int max);
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Longest pause between tries (seconds)'**
+  String get devicesSearchLongest;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Not shorter than the first try.'**
+  String get devicesSearchShorterThanFirst;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a board again'**
+  String get devicesSearchTitle;
+
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
@@ -17211,11 +17817,23 @@ abstract class AppLocalizations {
   /// **'Connect through this device'**
   String get devicesUsbConnect;
 
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {model} is the board model
+  ///
+  /// In en, this message translates to:
+  /// **'A {model} is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.'**
+  String devicesUsbDriverMissing(String model);
+
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
   /// **'This port could not be opened. Check the cable, or close another app that uses it.'**
   String get devicesUsbFailed;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get devicesUsbForget;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
@@ -17241,6 +17859,42 @@ abstract class AppLocalizations {
   /// **'This device was not allowed to use this USB port. Connect again and allow it when Android asks.'**
   String get devicesUsbRefused;
 
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Flash port: the board\'s USB-to-serial chip'**
+  String get devicesUsbRoleFlash;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s own USB: where its link runs'**
+  String get devicesUsbRoleNative;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'A port of unknown kind'**
+  String get devicesUsbRoleUnknown;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Looking here for a board this device hosts.'**
+  String get devicesUsbSearching;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id, {tries} the tries made so far
+  ///
+  /// In en, this message translates to:
+  /// **'Board {id} is away from this device. Looking for it again: {tries, plural, =0{no try yet} one{1 try so far} other{{tries} tries so far}}.'**
+  String devicesUsbSought(String id, int tries);
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id
+  ///
+  /// In en, this message translates to:
+  /// **'Board {id} was not found again. Plug it in and connect it through this device.'**
+  String devicesUsbSoughtGaveUp(String id);
+
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
@@ -17258,6 +17912,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connected through this device. Waiting for the board to say which it is.'**
   String get devicesUsbWaiting;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board taking its code'**
+  String get devicesWaitClaim;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s answer to its check'**
+  String get devicesWaitHandshake;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer'**
+  String get devicesWaitReach;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'How long this device waits, in seconds, while it connects a board on its cable. They are kept on this device only.'**
+  String get devicesWaitsHint;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable; [not a count: min, max] the bounds of the range a wait is chosen in
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of seconds, from {min} to {max}.'**
+  String devicesWaitsInvalid(int min, int max);
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waits'**
+  String get devicesWaitsOpen;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'The waits are kept on this device.'**
+  String get devicesWaitsSaved;
+
+  /// #5124 Settings › Devices: this device's waits while it connects a board on its cable
+  ///
+  /// In en, this message translates to:
+  /// **'Waits while connecting a board'**
+  String get devicesWaitsTitle;
 
   /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
   ///
@@ -23570,6 +24272,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The features changed meanwhile, so nothing was written. Check the list and switch again.'**
   String get featureChangedMeanwhile;
+
+  /// #4182 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.'**
+  String get featureClientRecordsDesc;
+
+  /// #4182 the feature: a customer's client record
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get featureClientRecordsTitle;
 
   /// Feature toggle: co-ownership (0058)
   ///
@@ -44038,6 +44752,12 @@ abstract class AppLocalizations {
   /// **'Bookings'**
   String get membersTabBookings;
 
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Client record'**
+  String get membersTabClientRecord;
+
   /// #3618 members at the desk: member tab
   ///
   /// In en, this message translates to:
@@ -48350,11 +49070,23 @@ abstract class AppLocalizations {
   /// **'Enter the production workspace'**
   String get permAccessProd;
 
+  /// #4182 the roles page: the right to administer the client records
+  ///
+  /// In en, this message translates to:
+  /// **'Administer client records'**
+  String get permAdministerClientRecords;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
   /// **'Enter the production side of a development and production pair.'**
   String get permAllowsAccessProd;
+
+  /// #4182 the roles page: what administering client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read every client record, assign practitioners to customers, and set the record policy and its holds.'**
+  String get permAllowsAdministerClientRecords;
 
   /// #4575 a discount above the limit approved at the till
   ///
@@ -48542,6 +49274,18 @@ abstract class AppLocalizations {
   /// **'Request a change of a member\'s payment conditions; validation decides.'**
   String get permAllowsPaymentTermsEdit;
 
+  /// #4182 the roles page: what reading client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read a customer\'s client record around one\'s own appointments with them, or when assigned to them.'**
+  String get permAllowsReadClientRecords;
+
+  /// #4182 the roles page: what recording consents allows
+  ///
+  /// In en, this message translates to:
+  /// **'Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.'**
+  String get permAllowsRecordClientConsent;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -48619,6 +49363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit the space\'s identity, booking rules and features.'**
   String get permAllowsWorkspaceSettings;
+
+  /// #4182 the roles page: what writing in client records allows
+  ///
+  /// In en, this message translates to:
+  /// **'Write and correct notes in a customer\'s client record, within the same scope as reading it.'**
+  String get permAllowsWriteClientRecords;
 
   /// #4575 a discount above the limit approved at the till
   ///
@@ -48854,6 +49604,18 @@ abstract class AppLocalizations {
   /// **'Request payment-condition changes'**
   String get permPaymentTermsEdit;
 
+  /// #4182 the roles page: the right to read a customer's client record within its scope
+  ///
+  /// In en, this message translates to:
+  /// **'Read client records'**
+  String get permReadClientRecords;
+
+  /// #4182 the roles page: the right to record a customer's consent
+  ///
+  /// In en, this message translates to:
+  /// **'Record consents'**
+  String get permRecordClientConsent;
+
   /// #2574 purchase payments
   ///
   /// In en, this message translates to:
@@ -48931,6 +49693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit workspace settings'**
   String get permWorkspaceSettings;
+
+  /// #4182 the roles page: the right to write notes in a client record
+  ///
+  /// In en, this message translates to:
+  /// **'Write in client records'**
+  String get permWriteClientRecords;
 
   /// Shown as the text in birthday field (profile), and 2 other places.
   ///
@@ -63946,6 +64714,12 @@ abstract class AppLocalizations {
   /// **'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.'**
   String get settingHintCalendarRangeDays;
 
+  /// #4182 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.'**
+  String get settingHintClientRecordsAccessWindowMonths;
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -64917,6 +65691,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar range'**
   String get settingLabelCalendarRangeDays;
+
+  /// #4182 the setting: the window after a practitioner's last appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Client records: months after the last appointment'**
+  String get settingLabelClientRecordsAccessWindowMonths;
 
   /// #4367 setting label/hint or refusal
   ///
@@ -68865,6 +69645,12 @@ abstract class AppLocalizations {
   /// **'What the space is called and where it is: dates, money and holidays follow from it.'**
   String get setupStepHintBasics;
 
+  /// #4182 setupStepHint: the label for case 'client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'For how long after their last appointment a practitioner still reads a customer\'s client record. The rights to read, write and administer the records are given on the roles page.'**
+  String get setupStepHintClientRecords;
+
   /// #3485 setupStepHint: the label for case 'documents'.
   ///
   /// In en, this message translates to:
@@ -69134,6 +69920,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name, country and time zone'**
   String get setupStepTitleBasics;
+
+  /// #4182 setupStepTitle: the label for case 'client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'Client records: reading window'**
+  String get setupStepTitleClientRecords;
 
   /// #3485 setupStepTitle: the label for case 'documents'.
   ///
