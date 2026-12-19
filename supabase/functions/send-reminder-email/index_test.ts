@@ -8,7 +8,8 @@
 // malformed body are refused before any call.
 import { assertEquals } from "jsr:@std/assert@1";
 import { guard } from "../_shared/serve.ts";
-import { type Db, handle, parseSendRequest } from "./index.ts";
+import { bodyLimitCases } from "../_shared/testing/body_limit_cases.ts";
+import { type Db, handle, MAX_BODY_BYTES, parseSendRequest } from "./index.ts";
 import type { OrderMailResult, SendOrder } from "../_shared/resend.ts";
 
 const ids = {
@@ -294,4 +295,17 @@ Deno.test("#4412 send-reminder-email: a thrown error answers the envelope and no
   } finally {
     console.error = saved;
   }
+});
+
+// #5160 — the body is read no further than its limit, in bytes.
+bodyLimitCases({
+  name: "send-reminder-email",
+  maxBytes: MAX_BODY_BYTES,
+  body,
+  field: "text",
+  run: async (req) => {
+    const h = harness({});
+    const res = await handle(req, h.deps);
+    return { status: res.status, calls: h.calls.length };
+  },
 });

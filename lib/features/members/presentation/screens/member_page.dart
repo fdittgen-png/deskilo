@@ -255,7 +255,7 @@ class _MemberPageBody extends ConsumerWidget {
                 member: member,
                 name: name,
                 isSelf: isSelf,
-                hasAvatar: profile?.hasAvatar ?? false,
+                avatarPath: profile?.avatarPath,
                 statusText: profile?.statusText ?? '',
                 presence: presence,
                 now: now,

@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Demandé le",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Espace de travail",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "Aucune demande d’accès.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -735,6 +743,10 @@
   "attentionAdmit": "{count, plural, one{Admettre {count} personne qui demande à rejoindre} other{Admettre {count} personnes qui demandent à rejoindre}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Objet",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirmer la langue des documents",
   "attentionDecide": "À décider : {subject}",
@@ -3428,6 +3440,15 @@
   "boardInstallPackageRequired": "Choisissez les fichiers du paquet.",
   "boardInstallPick": "Choisir les fichiers du paquet",
   "boardInstallPickHelper": "install.json et les images qu'il nomme, tels que la compilation du micrologiciel les emballe.",
+  "boardInstallRefusedDuplicateName": "Deux des fichiers choisis s'appellent {file}. Rien n'a été écrit : choisissez chaque fichier du paquet une seule fois.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "boardInstallRefusedImageChanged": "Une image ne correspond pas à ce qu'annonce le paquet. Rien n'a été écrit : reprenez le paquet.",
   "boardInstallRefusedImageMissing": "Le paquet nomme {file}, qui n'a pas été choisi avec lui.",
   "boardInstallRefusedOtherBoard": "Ce paquet est construit pour un autre modèle de terminal. Rien n'a été écrit.",
@@ -9759,11 +9780,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "Le fichier n’est pas un texte que cette application sait lire (il n’est pas en UTF-8). Rien n’a été modifié.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "Le fichier est plus volumineux que ce qu’accepte cet endroit. Rien n’a été modifié.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "Le fichier n’a pas pu être ouvert : ce navigateur ou cet appareil ne l’a pas transmis. Rien n’a été modifié. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis cet emplacement.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "Impossible d'enregistrer le fichier : {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "Impossible d’enregistrer le fichier, et le fichier qu’il devait remplacer n’a pas pu être remis en place. Son contenu précédent est conservé dans {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -15927,6 +15969,10 @@
   },
   "messageRequestsHint": "Ces personnes sont hors de celles par lesquelles vous avez choisi d'être joignable. Elles ne sont pas informées de votre décision.",
   "messageRequestsTitle": "Demandes de message",
+  "messageSearchColumnFound": "Résultat",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Groupes",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"

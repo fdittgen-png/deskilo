@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2012 — the order every plan-media write follows. Storage and the
-// database are two separate calls, never one transaction, so the order is
-// what keeps the committed plan usable when either fails half-way:
+// The order every write of a stored file and the row that names it
+// follows (plan media, the profile photo). Storage and the database are
+// two separate calls, never one transaction, so the order is what keeps
+// the committed reference usable when either fails half-way:
 //
 //   * a replacement is uploaded to a NEW path; the reference moves only
 //     after the upload, and the previous object is removed only after the
@@ -14,16 +15,20 @@
 //   * a removal clears the reference first, then the object.
 //   * removing an old or abandoned object is best effort: its failure is
 //     reported to [onLeftover], never a failed operation.
-import '../../../core/trace/trace_logger.dart';
+import '../trace/trace_logger.dart';
 
 /// The steps, with every Storage/database call handed in.
-class PlanMediaSteps {
-  const PlanMediaSteps({
+class MediaReferenceSteps {
+  const MediaReferenceSteps({
     required this.upload,
     required this.publish,
     required this.remove,
     this.onLeftover,
+    this.area = 'plan',
   });
+
+  /// The trace area a leftover is logged under.
+  final String area;
 
   /// Uploads the new bytes to [path].
   final Future<void> Function(String path) upload;
@@ -55,7 +60,7 @@ class PlanMediaSteps {
       await remove(path);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
-        'plan',
+        area,
         'media object left for cleanup',
         error: e,
         stackTrace: st,

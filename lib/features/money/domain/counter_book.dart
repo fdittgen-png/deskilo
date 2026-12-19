@@ -321,12 +321,6 @@ class CounterBook {
     return null;
   }
 
-  /// The corrections of sale [saleId].
-  List<CounterBookReceipt> correctionsOf(String saleId) => [
-    for (final r in receipts)
-      if (r.isCorrection && r.correctsId == saleId) r,
-  ];
-
   /// What of [line] of a sale is still to be corrected: its quantity less every correction of it.
   String leftOf(CounterBookLine line) {
     var units = counterQuantityUnits(line.quantity);

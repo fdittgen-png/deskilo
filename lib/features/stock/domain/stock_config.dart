@@ -341,9 +341,6 @@ final class StockUnitRefused extends StockConfigFailure {
   final String code;
   final Map<String, Object?> detail;
 
-  /// The place and the revision the unit has now, when the server said it (DKG27).
-  String? get nowAt => detail['location_id'] as String?;
-
   @override
   String toString() => 'StockUnitRefused($code)';
 }

@@ -52,6 +52,7 @@ import {
   ReadResourceRequestSchema,
 } from "npm:@modelcontextprotocol/sdk@1.30.1/types.js";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { readBoundedText } from "../_shared/body.ts";
 import { delegatedClient } from "../_shared/delegated.ts";
 import { logLine } from "../_shared/log.ts";
 import { answer } from "../_shared/respond.ts";
@@ -605,40 +606,6 @@ function buildServer(db: SupabaseClient, installation: string, signal: AbortSign
   return server;
 }
 
-/** Stop oversized or stalled bodies before buffering an unbounded request. */
-async function readBody(req: Request, signal: AbortSignal): Promise<string | null> {
-  const reader = req.body?.getReader();
-  if (!reader) return "";
-  const cancel = () => { void reader.cancel().catch(() => {}); };
-  signal.addEventListener("abort", cancel, { once: true });
-  try {
-    signal.throwIfAborted();
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    while (true) {
-      const { value, done } = await reader.read();
-      signal.throwIfAborted();
-      if (done) break;
-      size += value.byteLength;
-      if (size > LIMITS.inputBytes) {
-        cancel();
-        return null;
-      }
-      chunks.push(value);
-    }
-    const bytes = new Uint8Array(size);
-    let offset = 0;
-    for (const chunk of chunks) {
-      bytes.set(chunk, offset);
-      offset += chunk.byteLength;
-    }
-    return new TextDecoder().decode(bytes);
-  } finally {
-    signal.removeEventListener("abort", cancel);
-    reader.releaseLock();
-  }
-}
-
 /**
  * #2393 — a tools/call the facade answered `rate_limited` is also an HTTP
  * 429 with Retry-After, for clients that back off at the transport.
@@ -705,7 +672,9 @@ export async function handle(req: Request): Promise<Response> {
   const correlation = crypto.randomUUID();
   let body: unknown;
   try {
-    const raw = await readBody(req, signal);
+    // #5160 — the shared bounded reader: oversized or stalled bodies stop
+    // before an unbounded request is buffered.
+    const raw = await readBoundedText(req, LIMITS.inputBytes, signal);
     if (raw === null) return jsonResponse({ error: "payload_too_large" }, 413, headers);
     try {
       body = JSON.parse(raw);

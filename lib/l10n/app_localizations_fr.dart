@@ -1319,6 +1319,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre message n’a pas été envoyé. Votre brouillon est conservé ; veuillez réessayer.';
 
   @override
+  String get applicationsColumnDate => 'Demandé le';
+
+  @override
+  String get applicationsColumnWorkspace => 'Espace de travail';
+
+  @override
   String get applicationsEmpty => 'Aucune demande d’accès.';
 
   @override
@@ -1741,6 +1747,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get attentionColumnAbout => 'Objet';
 
   @override
   String get attentionConfirmDocumentLanguage =>
@@ -6470,6 +6479,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json et les images qu\'il nomme, tels que la compilation du micrologiciel les emballe.';
+
+  @override
+  String boardInstallRefusedDuplicateName(String file) {
+    return 'Deux des fichiers choisis s\'appellent $file. Rien n\'a été écrit : choisissez chaque fichier du paquet une seule fois.';
+  }
 
   @override
   String get boardInstallRefusedImageChanged =>
@@ -16807,8 +16821,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fileOpenSaved => 'Ouvrir';
 
   @override
+  String get fileReadRefusedNotText =>
+      'Le fichier n’est pas un texte que cette application sait lire (il n’est pas en UTF-8). Rien n’a été modifié.';
+
+  @override
+  String get fileReadRefusedTooLarge =>
+      'Le fichier est plus volumineux que ce qu’accepte cet endroit. Rien n’a été modifié.';
+
+  @override
+  String get fileReadRefusedUnreadable =>
+      'Le fichier n’a pas pu être ouvert : ce navigateur ou cet appareil ne l’a pas transmis. Rien n’a été modifié. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis cet emplacement.';
+
+  @override
   String fileSaveFailedBecause(String reason) {
     return 'Impossible d\'enregistrer le fichier : $reason.';
+  }
+
+  @override
+  String fileSaveFailedEarlierKept(String path) {
+    return 'Impossible d’enregistrer le fichier, et le fichier qu’il devait remplacer n’a pas pu être remis en place. Son contenu précédent est conservé dans $path.';
   }
 
   @override
@@ -28228,6 +28259,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get messageRequestsTitle => 'Demandes de message';
+
+  @override
+  String get messageSearchColumnFound => 'Résultat';
 
   @override
   String get messageSearchGroups => 'Groupes';

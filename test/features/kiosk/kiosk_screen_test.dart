@@ -820,7 +820,7 @@ void main() {
         avatarPath: 'user-1/avatar',
       ),
     ]);
-    profile.avatarBytes['user-1'] = png!;
+    profile.avatarBytes['user-1/avatar'] = png!;
     final plans = FakeFloorPlanRepository()..seedSmallPlan();
     final reservations = FakeReservationRepository()
       ..granularity = BookingGranularity.halfDay;
@@ -860,8 +860,8 @@ void main() {
 
     final loader =
         tester.widget<SeatPhotoLoader>(find.byType(SeatPhotoLoader));
-    expect(loader.seatUserIds, {'seat-4': 'user-1'},
-        reason: 'occupant → user id resolution (flag ON, avatar set)');
+    expect(loader.seatPhotoPaths, {'seat-4': 'user-1/avatar'},
+        reason: 'occupant → the photo their profile names (flag ON)');
     // The image codec is REAL async — let it finish outside the fake
     // zone, then settle the resulting setState frame.
     await tester.runAsync(() => untilReal(() async {

@@ -110,7 +110,6 @@ class Conversation implements SystemStamped {
   bool get isArchived => archivedAt != null;
 
   bool get isGroup => kind == ConversationKind.group;
-  bool get hasUnread => unread > 0;
 
   /// Whether the last message is mine. Drives the read-check on the
   /// list row: a check on someone ELSE's message would claim they read

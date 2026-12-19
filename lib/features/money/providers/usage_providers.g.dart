@@ -8,91 +8,18 @@ part of 'usage_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// #833 — which month the Usage face is showing, and whose records.
-/// A member only ever sees their own, so the id is ignored for them by
-/// the server; an issuer uses it to narrow to one person.
-
-@ProviderFor(UsageFilter)
-final usageFilterProvider = UsageFilterProvider._();
-
-/// #833 — which month the Usage face is showing, and whose records.
-/// A member only ever sees their own, so the id is ignored for them by
-/// the server; an issuer uses it to narrow to one person.
-final class UsageFilterProvider
-    extends
-        $NotifierProvider<UsageFilter, ({String? memberId, String? period})> {
-  /// #833 — which month the Usage face is showing, and whose records.
-  /// A member only ever sees their own, so the id is ignored for them by
-  /// the server; an issuer uses it to narrow to one person.
-  UsageFilterProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'usageFilterProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$usageFilterHash();
-
-  @$internal
-  @override
-  UsageFilter create() => UsageFilter();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(({String? memberId, String? period}) value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride:
-          $SyncValueProvider<({String? memberId, String? period})>(value),
-    );
-  }
-}
-
-String _$usageFilterHash() => r'c58a2b0cccf1426c4bbfd4da3c3050cda2d73d25';
-
-/// #833 — which month the Usage face is showing, and whose records.
-/// A member only ever sees their own, so the id is ignored for them by
-/// the server; an issuer uses it to narrow to one person.
-
-abstract class _$UsageFilter
-    extends $Notifier<({String? memberId, String? period})> {
-  ({String? memberId, String? period}) build();
-  @$mustCallSuper
-  @override
-  WhenComplete runBuild() {
-    final ref =
-        this.ref
-            as $Ref<
-              ({String? memberId, String? period}),
-              ({String? memberId, String? period})
-            >;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<
-                ({String? memberId, String? period}),
-                ({String? memberId, String? period})
-              >,
-              ({String? memberId, String? period}),
-              Object?,
-              Object?
-            >;
-    return element.handleCreate(ref, build);
-  }
-}
-
 /// #2590 — one month of usage as a PURE read, with how complete it is: it
 /// records nothing, and a month nobody has recorded reads as incomplete.
+/// #5161 — it names no member: the server answers what the reader may see,
+/// and narrowing to one person (#833) is not offered.
 
 @ProviderFor(usageRead)
 final usageReadProvider = UsageReadFamily._();
 
 /// #2590 — one month of usage as a PURE read, with how complete it is: it
 /// records nothing, and a month nobody has recorded reads as incomplete.
+/// #5161 — it names no member: the server answers what the reader may see,
+/// and narrowing to one person (#833) is not offered.
 
 final class UsageReadProvider
     extends
@@ -104,6 +31,8 @@ final class UsageReadProvider
     with $FutureModifier<UsageRead>, $FutureProvider<UsageRead> {
   /// #2590 — one month of usage as a PURE read, with how complete it is: it
   /// records nothing, and a month nobody has recorded reads as incomplete.
+  /// #5161 — it names no member: the server answers what the reader may see,
+  /// and narrowing to one person (#833) is not offered.
   UsageReadProvider._({
     required UsageReadFamily super.from,
     required String super.argument,
@@ -147,10 +76,12 @@ final class UsageReadProvider
   }
 }
 
-String _$usageReadHash() => r'ee4491b9b3ddeb780151fcfe436f5efbe83dfe5c';
+String _$usageReadHash() => r'022def0e2dc19ced5578e1d93b28d8df0b3643f0';
 
 /// #2590 — one month of usage as a PURE read, with how complete it is: it
 /// records nothing, and a month nobody has recorded reads as incomplete.
+/// #5161 — it names no member: the server answers what the reader may see,
+/// and narrowing to one person (#833) is not offered.
 
 final class UsageReadFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<UsageRead>, String> {
@@ -165,6 +96,8 @@ final class UsageReadFamily extends $Family
 
   /// #2590 — one month of usage as a PURE read, with how complete it is: it
   /// records nothing, and a month nobody has recorded reads as incomplete.
+  /// #5161 — it names no member: the server answers what the reader may see,
+  /// and narrowing to one person (#833) is not offered.
 
   UsageReadProvider call(String period) =>
       UsageReadProvider._(argument: period, from: this);

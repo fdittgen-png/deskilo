@@ -9,8 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
@@ -76,39 +74,24 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     }
   }
 
-  /// #3615 — at the desk the waiting documents are a records table, the
-  /// receipts waiting below it.
-  bool get _desk =>
-      WindowClass.of(context).index >= WindowClass.expanded.index;
-
+  /// #3615 — the waiting documents are a records table, the receipts waiting below it; #4795 — at every width (the
+  /// table shows its rows as cards on a phone).
   @override
-  Widget build(BuildContext context) => _desk
-      ? LayoutBuilder(
-          builder: (context, box) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _billContent(context)),
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: box.maxHeight * _receiptsShare,
-                ),
-                child: SingleChildScrollView(
-                  padding: AppSpacing.mdAll,
-                  child: _VisiblePendingReceipts(
-                    workspaceId: widget.workspaceId,
-                  ),
-                ),
-              ),
-            ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: _billContent(context)),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: box.maxHeight * _receiptsShare),
+          child: SingleChildScrollView(
+            padding: AppSpacing.mdAll,
+            child: _VisiblePendingReceipts(workspaceId: widget.workspaceId),
           ),
-        )
-      : ListView(
-          padding: AppSpacing.mdAll,
-          children: [
-            _billContent(context),
-            _VisiblePendingReceipts(workspaceId: widget.workspaceId),
-          ],
-        );
+        ),
+      ],
+    ),
+  );
 
   /// #4866 — the pending bills this person submitted: the server leaves
   /// them out of their queue above the single-approval amount
@@ -128,8 +111,8 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     return own.isEmpty ? null : context.l10n.purchaseApprovalsOwnWaiting(own.length);
   }
 
-  /// #3615 — the waiting documents as the desk's records table.
-  Widget _deskBills(
+  /// #3615 — the waiting documents as a records table.
+  Widget _bills(
     List<PurchaseSummary> docs,
     PurchaseApprovalCursor? next,
   ) {
@@ -214,46 +197,7 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     }
     final docs = [for (final page in resolved) ...page.rows];
     final next = resolved.last.next;
-    return _desk ? _deskBills(docs, next) : _phoneBills(docs, next);
-  }
-
-  /// The waiting documents as a list, on a phone.
-  Widget _phoneBills(List<PurchaseSummary> docs, PurchaseApprovalCursor? next) {
-    final l10n = context.l10n;
-    final own = _ownWaiting(docs, next);
-    return Column(
-      children: [
-        if (docs.isEmpty)
-          EmptyState(
-            key: own == null ? null : const ValueKey('approvals-own-waiting'),
-            icon: Icons.task_alt_outlined,
-            title: own ?? l10n.purchaseApprovalsEmpty,
-          )
-        else if (own != null)
-          _OwnWaiting(own),
-        for (final p in docs)
-          ListTile(
-            key: ValueKey('approval-${p.id}'),
-            title: Text(
-              p.reference.isEmpty
-                  ? purchaseKindLabel(l10n, p.kind)
-                  : '${purchaseKindLabel(l10n, p.kind)} · ${p.reference}',
-            ),
-            subtitle: p.category.isEmpty ? null : Text(p.category),
-            trailing: Text(appFormatOf(context).moneyIn(p.currency).formatMinor(p.grossCents)),
-            onTap: () async {
-              await showPurchaseForDecision(context, widget.workspaceId, p.id);
-              if (mounted) _restart();
-            },
-          ),
-        if (next != null)
-          TextButton(
-            key: const ValueKey('approval-load-more'),
-            onPressed: () => setState(() => _cursors.add(next)),
-            child: Text(l10n.suppliersLoadMore),
-          ),
-      ],
-    );
+    return _bills(docs, next);
   }
 }
 

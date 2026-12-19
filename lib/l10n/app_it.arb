@@ -620,6 +620,14 @@
   "@applicationReplyFailed": {
     "description": "Admission action failure (#1791)"
   },
+  "applicationsColumnDate": "Richiesto il",
+  "@applicationsColumnDate": {
+    "description": "Column of the day a workspace request was sent (#4795)"
+  },
+  "applicationsColumnWorkspace": "Spazio di lavoro",
+  "@applicationsColumnWorkspace": {
+    "description": "Column of the workspace a request was sent to (#4795)"
+  },
   "applicationsEmpty": "Nessuna richiesta di accesso.",
   "@applicationsEmpty": {
     "description": "Workspace admission history and discussion (#1791)"
@@ -735,6 +743,10 @@
   "attentionAdmit": "{count, plural, one{Ammettere 1 persona che chiede di unirsi} other{Ammettere {count} persone che chiedono di unirsi}}",
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
+  },
+  "attentionColumnAbout": "Oggetto",
+  "@attentionColumnAbout": {
+    "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confermare la lingua dei documenti",
   "attentionDecide": "Da decidere: {subject}",
@@ -3428,6 +3440,15 @@
   "boardInstallPackageRequired": "Scelga i file del pacchetto.",
   "boardInstallPick": "Scegli i file del pacchetto",
   "boardInstallPickHelper": "install.json e le immagini che nomina, come le impacchetta la compilazione del firmware.",
+  "boardInstallRefusedDuplicateName": "Due dei file scelti si chiamano {file}. Non è stato scritto nulla: scelga ogni file del pacchetto una sola volta.",
+  "@boardInstallRefusedDuplicateName": {
+    "description": "A board package was refused: two picked files share one name (the name)",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "boardInstallRefusedImageChanged": "Un'immagine non è ciò che il pacchetto dichiara. Non è stato scritto nulla: riprenda il pacchetto.",
   "boardInstallRefusedImageMissing": "Il pacchetto nomina {file}, che non è stato scelto insieme.",
   "boardInstallRefusedOtherBoard": "Questo pacchetto è costruito per un altro modello di terminale. Non è stato scritto nulla.",
@@ -9759,11 +9780,32 @@
   "@fileOpenSaved": {
     "description": "Notice action after a desktop save to a chosen place: open the saved file"
   },
+  "fileReadRefusedNotText": "Il file non è un testo che questa app sa leggere (non è in UTF-8). Non è stato modificato nulla.",
+  "@fileReadRefusedNotText": {
+    "description": "Refusal of a picked or dropped file that is not UTF-8 text where text is expected"
+  },
+  "fileReadRefusedTooLarge": "Il file è più grande di quanto questo punto accetti. Non è stato modificato nulla.",
+  "@fileReadRefusedTooLarge": {
+    "description": "Refusal of a picked or dropped file over the size limit of its kind; it was not read"
+  },
+  "fileReadRefusedUnreadable": "Impossibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato modificato nulla. Scegli di nuovo il file; se succede ancora, salvalo su questo dispositivo e sceglilo da lì.",
+  "@fileReadRefusedUnreadable": {
+    "description": "Refusal of a picked or dropped file the browser or device did not hand over"
+  },
   "fileSaveFailedBecause": "Impossibile salvare il file: {reason}.",
   "@fileSaveFailedBecause": {
     "description": "Error notice with the reason a file could not be saved",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fileSaveFailedEarlierKept": "Impossibile salvare il file, e il file che doveva sostituire non è stato ripristinato. Il suo contenuto precedente è conservato in {path}.",
+  "@fileSaveFailedEarlierKept": {
+    "description": "Error notice: a save over a chosen file failed part-way and the replaced file could not be written back; where its earlier content is kept (a path in the app's own folder)",
+    "placeholders": {
+      "path": {
         "type": "String"
       }
     }
@@ -15927,6 +15969,10 @@
   },
   "messageRequestsHint": "Queste persone non rientrano tra quelle da cui ha scelto di essere raggiungibile. Non vengono informate della sua decisione.",
   "messageRequestsTitle": "Richieste di messaggio",
+  "messageSearchColumnFound": "Risultato",
+  "@messageSearchColumnFound": {
+    "description": "Column of what the messaging search found: a person, a group or a message (#4795)"
+  },
   "messageSearchGroups": "Gruppi",
   "@messageSearchGroups": {
     "description": "#687 - messaging search"

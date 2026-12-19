@@ -256,6 +256,25 @@ void main() {
       expect(find.text('Show in folder'), findsNothing);
       expect(fileHandedOut(h.deliveries.single), isFalse);
     });
+
+    // #5146 — the replaced file could not be written back: the notice says
+    // so and where its earlier content is, never "nothing half-written".
+    testWidgets('a replaced file not put back is said with its place', (
+      tester,
+    ) async {
+      final h = await _pump(tester);
+      h.answer = const SaveFailed.earlierFileKept('/app/recovered/invoice.pdf');
+      await _tapAndSettle(tester, 'download');
+      expect(
+        find.text(
+          'Could not save the file, and the file it was to replace could not '
+          'be put back. Its earlier content is kept in '
+          '/app/recovered/invoice.pdf.',
+        ),
+        findsOneWidget,
+      );
+      expect(fileHandedOut(h.deliveries.single), isFalse);
+    });
   });
 
   group('the iPhone Export… choice', () {

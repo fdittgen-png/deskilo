@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:convert';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/retention_text.dart';
@@ -127,10 +126,12 @@ class WorkspaceSettingsRestore {
     final l10n = context.l10n;
     final file = dropped ?? await ref.read(filePickerProvider)(_xmlTypes(l10n));
     if (file == null) return null; // cancelled
-    // Explicit UTF-8 decode: the export declares UTF-8 (#164), and
-    // XFile.readAsString is not UTF-8-safe for data-backed files.
-    final content = utf8.decode(await file.readAsBytes());
     if (!context.mounted) return null;
+    // The export declares UTF-8 (#164); no size limit is configured for a
+    // configuration file yet.
+    final content =
+        await contentOrSay(context, readPickedText(file, maxBytes: null));
+    if (content == null || !context.mounted) return null;
 
     final WorkspaceXmlData data;
     try {

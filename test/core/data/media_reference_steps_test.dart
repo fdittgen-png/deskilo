@@ -7,7 +7,7 @@
 // update never deletes the candidate (it may have committed). Clear: the
 // reference first, then the object. An object that cannot be removed is a
 // leftover for cleanup, not a failed operation.
-import 'package:deskilo/features/plan/data/plan_media_steps.dart';
+import 'package:deskilo/core/data/media_reference_steps.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _World {
@@ -17,7 +17,7 @@ class _World {
   final leftovers = <String>[];
   String? failAt;
 
-  PlanMediaSteps get steps => PlanMediaSteps(
+  MediaReferenceSteps get steps => MediaReferenceSteps(
     upload: (p) async {
       log.add('upload $p');
       if (failAt == 'upload') throw StateError('storage down');
