@@ -19220,6 +19220,78 @@ abstract class AppLocalizations {
   /// **'The platform has not confirmed this document yet. Ask it again later.'**
   String get eInvoiceDocumentUnconfirmed;
 
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the purchase'**
+  String get eInvoiceDraftAct;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already the evidence of another purchase.'**
+  String get eInvoiceDraftAlreadyLinked;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Create the draft'**
+  String get eInvoiceDraftCreate;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Draft purchase {number} created.'**
+  String eInvoiceDraftCreated(String number);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The draft was not created. Try again: the same draft is kept, never doubled.'**
+  String get eInvoiceDraftFailed;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is saved as a draft with these figures, and the invoice stays its evidence. You can complete the draft among the purchases.'**
+  String get eInvoiceDraftIntro;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice names {name}.'**
+  String eInvoiceDraftNamed(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get eInvoiceDraftNet;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Only a received invoice that is not a credit note becomes a purchase.'**
+  String get eInvoiceDraftNotOpen;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the supplier: the invoice names {name}, and no supplier of this space is linked to it.'**
+  String eInvoiceDraftSupplierUnmapped(String name);
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get eInvoiceDraftTax;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft; number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase from invoice {number}'**
+  String eInvoiceDraftTitle(String number);
+
   /// #2358 field: the electronic address
   ///
   /// In en, this message translates to:
@@ -19435,6 +19507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected.'**
   String get eInvoiceInboxRejected;
+
+  /// #5207 a supplier e-invoice becomes a purchase draft
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase created'**
+  String get eInvoiceInboxStatusDrafted;
 
   /// #2358 supplier e-invoice inbox
   ///
@@ -44254,6 +44332,18 @@ abstract class AppLocalizations {
   /// **'{name} (you)'**
   String memberPageYou(String name);
 
+  /// Members page: the word beside an entry that is a company, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get memberPartyCompany;
+
+  /// Members page: the word beside an entry that is a device, not a person
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get memberPartyDevice;
+
   /// Member sheet action: pause an active membership (formerly a hidden long-press)
   ///
   /// In en, this message translates to:
@@ -44835,6 +44925,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not paused: not resumed'**
   String get membersOutcomeWrongStatus;
+
+  /// Members page: party filter that shows every member
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get membersPartyAll;
+
+  /// Members page: party filter and table chip: companies run as a managed profile
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get membersPartyCompanies;
+
+  /// Members page: party filter and table chip: devices signed in as a kiosk
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get membersPartyDevices;
+
+  /// Members page: party filter and table chip: the people
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get membersPartyPeople;
 
   /// #3858 the members' change task: the date it takes effect
   ///
@@ -46072,6 +46186,30 @@ abstract class AppLocalizations {
   /// **'View'**
   String get myReservationsView;
 
+  /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of {source} could not be read.'**
+  String mySessionsSourceFailed(String source);
+
+  /// #3634 in Me's list: the person came to this class
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get mySessionsStateAttended;
+
+  /// #3634 in Me's list: the person did not come to this class (marked absent)
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get mySessionsStateMissed;
+
+  /// #3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in a newer version of the app'**
+  String get mySessionsStateUnknown;
+
   /// #2554 Overview: link to the full My spaces list
   ///
   /// In en, this message translates to:
@@ -46839,6 +46977,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members'**
   String get numberSequenceJournalMember;
+
+  /// #5002 Number series: the series purchase orders are numbered by, when sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders'**
+  String get numberSequenceJournalPurchaseOrder;
 
   /// #4996 number sequences: the series of quotations
   ///

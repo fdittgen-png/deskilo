@@ -679,7 +679,8 @@ static void net_task(void *arg) {
 
 // ---- the display and touch glue; the screens themselves are ui.c ----
 static void flush(lv_disp_drv_t *drv, const lv_area_t *a, lv_color_t *px) {
-    board_draw(a->x1, a->y1, a->x2 + 1, a->y2 + 1, px);   // done when the transfer ends (drawn, below)
+    // done when the transfer ends (drawn, below); a draw refused (the bus busy past its bound) drops this frame's area
+    if (board_draw(a->x1, a->y1, a->x2 + 1, a->y2 + 1, px) != ESP_OK) lv_disp_flush_ready(drv);
 }
 static void read_touch(lv_indev_drv_t *drv, lv_indev_data_t *d) {
     int x, y;

@@ -38,7 +38,7 @@ class RoomPlaceClashes extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.warning_amber_rounded, size: 18, color: theme.colorScheme.error),
+              Icon(Icons.warning_amber_rounded, color: theme.colorScheme.error),
               const SizedBox(width: AppSpacing.xs),
               Expanded(child: Text(l10n.sessionRoomClashesTitle(clashes.length), style: theme.textTheme.titleSmall)),
             ],

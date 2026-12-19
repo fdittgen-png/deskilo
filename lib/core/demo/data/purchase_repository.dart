@@ -5,6 +5,7 @@ import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
 import 'purchase_receipt_line.dart';
+import 'purchases/demo_inbox_evidence.dart';
 import 'purchases/demo_purchase_book.dart';
 import 'purchases/demo_purchase_documents.dart';
 import 'purchases/demo_purchase_reads.dart';
@@ -24,7 +25,7 @@ typedef DemoBillOrder = ({String orderId, int acceptedCents, String currency});
 /// a bill, who may decide, the exchange rates) stays here, where they are mixed in.
 class FakePurchaseRepository extends DemoPurchaseBook
     with
-        NoFiledPurchases,
+        DemoInboxEvidence,
         DemoPurchasePlaces,
         DemoPurchaseExchangeRates,
         DemoPurchaseMakerTracking

@@ -60,6 +60,7 @@
 # review {"path":"test/core/ui/open_modal_test.dart","before":0,"after":11,"invariant":"#4722 each way a modal is asked twice (two presses, a mouse double click, a held Enter, a confirm in a form, a reopen, a read before the sheet, one id for two openers) settles once before the dialogs on screen are counted","cost":"7 tests in about 2 s locally"}
 # review {"path":"test/features/sessions/session_resources_screens_test.dart","before":0,"after":10,"invariant":"#4722 a class room clicked twice is added, then opened, each settled once before its sheets are counted, beside the rooms' and practitioners' own steps","cost":"one test of about 1 s locally"}
 # review {"path":"test/features/money/einvoice_inbox_section_test.dart","before":0,"after":10,"invariant":"#5145 a received invoice that is not UTF-8 or cannot be read is refused by the one picked-file reader, picked and dropped: the section settles, the pick or drop is delivered and settles, the refusal is read and nothing is imported","cost":"two tests in about 3 s locally"}
+# review {"path":"test/features/money/einvoice_inbox_section_test.dart","before":10,"after":19,"invariant":"#5207 a received invoice becomes a purchase draft through the inbox: the section, the act, the dialog's create and the supplier choice each settle once before the store, the refusal sentence or the inbox row is read","cost":"five tests of under 1 s each locally"}
 # review {"path":"test/features/profile/profile_photo_edit_test.dart","before":0,"after":14,"invariant":"#5152 a photo upload stopped half-way keeps the earlier photo: the sheet opens, the photo is picked and settles, the failure is read, and the photo shown is still the earlier one","cost":"two tests in about 3 s locally"}
 # review {"path":"test/features/workspace/workspace_xml_import_screen_test.dart","before":14,"after":15,"invariant":"#5145 a restore file that is not UTF-8, picked as well as dropped, is refused before any preview: the pick settles once before the refusal is read","cost":"one settle, under 1 s locally"}
 # review {"path":"test/features/money/bank/bank_line_ends_test.dart","before":0,"after":14,"invariant":"#5136 4a a line taken as a customer's payment and taken back, a bill paid from a line and reversed, and the two dialogs of a waiting payment: each tap opens a dialog or sends a decision that settles before it is read","cost":"four widget tests in about 3 s locally"}
@@ -123,7 +124,7 @@
 17 test/features/money/billing_party_links_screens_test.dart
 11 test/features/money/billing_v2_integration_test.dart
 14 test/features/money/book_profile_sheet_test.dart
-10 test/features/money/einvoice_inbox_section_test.dart
+19 test/features/money/einvoice_inbox_section_test.dart
 23 test/features/money/einvoice_send_test.dart
 17 test/features/money/expense_repartition_test.dart
 13 test/features/money/expense_schedule_test.dart

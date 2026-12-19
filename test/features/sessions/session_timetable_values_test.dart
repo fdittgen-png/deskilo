@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/kit/field_pair.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -131,6 +132,22 @@ void main() {
     await _tap(tester, _key('session-timetable-room-room-1'));
     await _tap(tester, _key('session-timetable-save'));
     expect((await timetable.entries('ws-1')).single.capacity, 12, reason: 'Studio 1 holds 14');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4794 the duration beside the places, the first day beside the last; a class not chosen is said under its chips',
+      (tester) async {
+    await _pump(tester);
+    // the test font draws every letter a square wide, so whether the pair fits is FieldPair's own test: here, that they
+    // are one pair (side by side where both labels are whole)
+    FieldPair pairOf(String field) =>
+        tester.widget<FieldPair>(find.ancestor(of: _key('session-timetable-$field'), matching: find.byType(FieldPair)));
+    expect(identical(pairOf('duration'), pairOf('capacity')), isTrue);
+    expect(identical(pairOf('from'), pairOf('until')), isTrue);
+    await _tap(tester, _key('session-timetable-save'));
+    final problem = find.descendant(of: _key('session-timetable-service-error'), matching: find.byType(Text));
+    expect(problem, findsOneWidget, reason: 'the problem of the chips stands under them, as a field\'s does');
+    expect(tester.widget<Text>(problem).style?.color, Theme.of(tester.element(problem)).colorScheme.error);
     expect(tester.takeException(), isNull);
   });
 

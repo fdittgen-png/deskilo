@@ -6707,6 +6707,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La piattaforma non ha ancora confermato questo documento. Lo chieda di nuovo più tardi.",
+  "eInvoiceDraftAct": "Crea l'acquisto",
+  "eInvoiceDraftAlreadyLinked": "Questa fattura è già il giustificativo di un altro acquisto.",
+  "eInvoiceDraftCreate": "Crea la bozza",
+  "eInvoiceDraftCreated": "Bozza di acquisto {number} creata.",
+  "eInvoiceDraftFailed": "La bozza non è stata creata. Riprovi: si conserva la stessa bozza, mai doppia.",
+  "eInvoiceDraftIntro": "L'acquisto viene salvato come bozza con questi importi, e la fattura resta il suo giustificativo. Completi la bozza tra gli acquisti.",
+  "eInvoiceDraftNamed": "La fattura indica {name}.",
+  "eInvoiceDraftNet": "Imponibile",
+  "eInvoiceDraftNotOpen": "Solo una fattura ricevuta che non sia una nota di credito diventa un acquisto.",
+  "eInvoiceDraftSupplierUnmapped": "Scelga il fornitore: la fattura indica {name} e nessun fornitore di questo spazio è collegato a essa.",
+  "eInvoiceDraftTax": "IVA",
+  "eInvoiceDraftTitle": "Acquisto dalla fattura {number}",
   "eInvoiceEndpointIdField": "Indirizzo elettronico",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6864,6 +6876,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Acquisto creato",
   "eInvoiceInboxStatusMatched": "Abbinata a una spesa",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15925,6 +15938,8 @@
       }
     }
   },
+  "memberPartyCompany": "Azienda",
+  "memberPartyDevice": "Dispositivo",
   "memberPause": "Sospendi l'iscrizione",
   "memberPlanEstCredits": "Crediti confermati",
   "memberPlanEstOverage": "Mezze giornate extra",
@@ -16048,6 +16063,10 @@
   "membersOutcomeScheduled": "Ha effetto il {date}",
   "membersOutcomeUnchanged": "Già così: niente da modificare",
   "membersOutcomeWrongStatus": "Non sospeso: non riattivato",
+  "membersPartyAll": "Tutti",
+  "membersPartyCompanies": "Aziende",
+  "membersPartyDevices": "Dispositivi",
+  "membersPartyPeople": "Persone",
   "membersPauseFrom": "Sospeso dal",
   "membersPauseUntil": "Di nuovo attivo il",
   "membersPauseUntilHelper": "Lasciare vuoto: fino alla ripresa",
@@ -16340,6 +16359,27 @@
   "myReservationsUnnamedPlace": "(posto senza nome)",
   "myReservationsUnsupported": "Questo server non elenca ancora le prenotazioni per lo spazio personale.",
   "myReservationsView": "Visualizza",
+  "mySessionsSourceFailed": "Non è stato possibile leggere le lezioni di {source}.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Frequentata",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Persa",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Mostrato in una versione più recente dell'app",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Tutti i miei posti",
   "mySpacesCount": "{count, plural, =0{Nessun posto} one{1 posto} other{{count} posti}}",
   "mySpacesDiscover": "Scopri i posti",
@@ -16596,6 +16636,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Ordini di acquisto",
   "numberSequenceJournalQuote": "Preventivi",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"

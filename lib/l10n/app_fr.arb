@@ -6707,6 +6707,18 @@
     "description": "#2358 field: seller contact telephone"
   },
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
+  "eInvoiceDraftAct": "Créer l'achat",
+  "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
+  "eInvoiceDraftCreate": "Créer le brouillon",
+  "eInvoiceDraftCreated": "Brouillon d'achat {number} créé.",
+  "eInvoiceDraftFailed": "Le brouillon n'a pas été créé. Réessayez : le même brouillon est gardé, jamais en double.",
+  "eInvoiceDraftIntro": "L'achat est enregistré comme brouillon avec ces montants, et la facture reste son justificatif. Vous complétez le brouillon parmi les achats.",
+  "eInvoiceDraftNamed": "La facture nomme {name}.",
+  "eInvoiceDraftNet": "HT",
+  "eInvoiceDraftNotOpen": "Seule une facture reçue qui n'est pas un avoir devient un achat.",
+  "eInvoiceDraftSupplierUnmapped": "Choisissez le fournisseur : la facture nomme {name}, et aucun fournisseur de cet espace ne lui est lié.",
+  "eInvoiceDraftTax": "TVA",
+  "eInvoiceDraftTitle": "Achat depuis la facture {number}",
   "eInvoiceEndpointIdField": "Adresse électronique",
   "@eInvoiceEndpointIdField": {
     "description": "#2358 field: the electronic address"
@@ -6864,6 +6876,7 @@
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxStatusDrafted": "Achat créé",
   "eInvoiceInboxStatusMatched": "Rapprochée d’une dépense",
   "@eInvoiceInboxStatusMatched": {
     "description": "#2358 supplier e-invoice inbox"
@@ -15925,6 +15938,8 @@
       }
     }
   },
+  "memberPartyCompany": "Entreprise",
+  "memberPartyDevice": "Appareil",
   "memberPause": "Mettre l'adhésion en pause",
   "memberPlanEstCredits": "Avoirs confirmés",
   "memberPlanEstOverage": "Demi-journées en plus",
@@ -16048,6 +16063,10 @@
   "membersOutcomeScheduled": "Prend effet le {date}",
   "membersOutcomeUnchanged": "Déjà le cas : rien à modifier",
   "membersOutcomeWrongStatus": "Pas suspendu : non réactivé",
+  "membersPartyAll": "Tous",
+  "membersPartyCompanies": "Entreprises",
+  "membersPartyDevices": "Appareils",
+  "membersPartyPeople": "Personnes",
   "membersPauseFrom": "Suspendu à partir du",
   "membersPauseUntil": "De nouveau actif le",
   "membersPauseUntilHelper": "Laisser vide : jusqu'à la reprise",
@@ -16340,6 +16359,27 @@
   "myReservationsUnnamedPlace": "(place sans nom)",
   "myReservationsUnsupported": "Ce serveur ne liste pas encore les réservations pour l'espace personnel.",
   "myReservationsView": "Voir",
+  "mySessionsSourceFailed": "Les cours de {source} n'ont pas pu être lus.",
+  "@mySessionsSourceFailed": {
+    "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mySessionsStateAttended": "Suivi",
+  "@mySessionsStateAttended": {
+    "description": "#3634 in Me's list: the person came to this class"
+  },
+  "mySessionsStateMissed": "Manqué",
+  "@mySessionsStateMissed": {
+    "description": "#3634 in Me's list: the person did not come to this class (marked absent)"
+  },
+  "mySessionsStateUnknown": "Affiché dans une version plus récente de l'application",
+  "@mySessionsStateUnknown": {
+    "description": "#3634 in Me's list: the business wrote a state of this class that this version cannot show; no action is offered"
+  },
   "mySpacesAll": "Tous mes lieux",
   "mySpacesCount": "{count, plural, =0{Aucun lieu} one{1 lieu} other{{count} lieux}}",
   "mySpacesDiscover": "Découvrir des lieux",
@@ -16596,6 +16636,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Bons de commande",
   "numberSequenceJournalQuote": "Devis",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"

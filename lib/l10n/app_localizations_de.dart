@@ -12394,6 +12394,54 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.';
 
   @override
+  String get eInvoiceDraftAct => 'Einkauf anlegen';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Entwurf anlegen';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Einkaufsentwurf $number angelegt.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'Der Entwurf wurde nicht angelegt. Versuchen Sie es erneut: Derselbe Entwurf bleibt erhalten, nie doppelt.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'Der Einkauf wird mit diesen Zahlen als Entwurf gespeichert, die Rechnung bleibt sein Beleg. Den Entwurf vervollständigen Sie bei den Einkäufen.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'Die Rechnung nennt $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Netto';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Nur eine empfangene Rechnung, die keine Gutschrift ist, wird zu einem Einkauf.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Wählen Sie den Lieferanten: Die Rechnung nennt $name, und kein Lieferant dieses Bereichs ist mit ihr verknüpft.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'USt.';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Einkauf aus Rechnung $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Elektronische Adresse';
 
   @override
@@ -12514,6 +12562,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Abgelehnt.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Einkauf angelegt';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Einer Ausgabe zugeordnet';
@@ -28208,6 +28259,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Unternehmen';
+
+  @override
+  String get memberPartyDevice => 'Gerät';
+
+  @override
   String get memberPause => 'Mitgliedschaft pausieren';
 
   @override
@@ -28612,6 +28669,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Nicht pausiert: nicht reaktiviert';
+
+  @override
+  String get membersPartyAll => 'Alle';
+
+  @override
+  String get membersPartyCompanies => 'Unternehmen';
+
+  @override
+  String get membersPartyDevices => 'Geräte';
+
+  @override
+  String get membersPartyPeople => 'Personen';
 
   @override
   String get membersPauseFrom => 'Pausiert ab';
@@ -29406,6 +29475,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myReservationsView => 'Ansehen';
 
   @override
+  String mySessionsSourceFailed(String source) {
+    return 'Die Kurse von $source konnten nicht gelesen werden.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Teilgenommen';
+
+  @override
+  String get mySessionsStateMissed => 'Verpasst';
+
+  @override
+  String get mySessionsStateUnknown =>
+      'In einer neueren Version der App angezeigt';
+
+  @override
   String get mySpacesAll => 'Alle meine Orte';
 
   @override
@@ -29834,6 +29918,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get numberSequenceJournalMember => 'Mitglieder';
+
+  @override
+  String get numberSequenceJournalPurchaseOrder => 'Bestellungen';
 
   @override
   String get numberSequenceJournalQuote => 'Angebote';

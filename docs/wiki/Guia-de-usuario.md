@@ -401,6 +401,8 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar. Acótelas con **Clase**, **Profesional** y **Nivel** (un filtro aparece cuando hay donde elegir). **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Una clase reservada conserva **Añadir a mi calendario** en la lista; una plaza en lista de espera no lo tiene. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
+**Sus clases en su lista.** En **Mis datos** › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**, con las mismas pestañas **Próximas**, **Pasadas** y **Canceladas**, el mismo periodo y el mismo filtro por negocio. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. **Cancelar la reserva**, **Renunciar** y **Aceptar la plaza** actúan en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+
 **Conviene saber**
 
 - Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.
@@ -1624,7 +1626,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
-- El contador de la campana y del icono de la app suma sus confirmaciones pendientes y sus mensajes sin leer.
+- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
 - Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema.
 
 **Véase también:** [Eventos y confirmaciones](#eventos-y-confirmaciones) · [Tus datos, tus derechos](#tus-datos-tus-derechos)
@@ -5224,6 +5226,30 @@ Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenado
 - **Actualizar** escribe un paquete más reciente del mismo terminal y conserva su configuración, su identidad y sus ventas sin liquidar. **Reparar** vuelve a escribir la misma versión y también los conserva. Ninguno pide las redes.
 - **Configurar**, junto a un terminal que ha dicho quién es, elige su uso, su lugar o lo que muestra, como en su ficha, sin escribirlo; después la aplicación espera a que el terminal muestre su nuevo uso.
 
+<!-- anchor: user.workspace.settings.devices-update -->
+### Actualizar un terminal
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El firmware de un terminal se actualiza por el enlace que utiliza. Un terminal en Wi-Fi toma por sí mismo un firmware más reciente. Un terminal en su enlace USB (el CrowPanel P4) no lo busca: se actualiza desde la aplicación, por su cable. En ambos casos el terminal conserva sus ajustes, su identidad y sus ventas sin liquidar, y un firmware nuevo que no arranca bien lo deshace el propio terminal.
+
+**Pasos** (un terminal en su enlace USB)
+
+1. Conecte el terminal a este dispositivo con un cable USB que transmita datos. Aparece en **Terminales en este dispositivo** en [Dispositivos](https://fdittgen-png.github.io/deskilo/#/settings/devices) e indica el firmware que ejecuta.
+2. Toque **Actualizar** junto a su puerto.
+3. Toque **Elegir los archivos del paquete** y elija install.json y las imágenes que nombra, de una versión más reciente para el mismo modelo de terminal.
+4. Toque **Actualizar**. La aplicación muestra cada paso, como en una instalación, y el terminal está listo en cuanto se anuncia tras su reinicio y muestra su primera pantalla.
+
+**Conviene saber**
+
+- **Actualizar** solo escribe una versión más reciente que la que ejecuta el terminal. Un paquete que no es más reciente, o un terminal cuya versión aún no se conoce, se rechaza antes de escribir nada: conecte primero el terminal o instálelo.
+- **Por Wi-Fi**, un terminal busca una actualización un minuto después de arrancar y luego cada seis horas. Solo acepta una actualización firmada con una clave en la que confía su firmware, construida para su propio modelo de terminal y su chip, más reciente que la versión que ejecuta y no inferior a la versión más baja permitida. Un firmware que no confía en ninguna clave nunca acepta una actualización por Wi-Fi.
+- El terminal escribe el nuevo firmware junto al que ejecuta mientras sigue vendiendo, y lo comprueba entero antes de usarlo. Una descarga que se interrumpe se reintenta hasta tres veces; una fallida no cambia nada y el terminal sigue con su firmware.
+- El terminal solo se reinicia con el nuevo firmware cuando no hay nada en curso: ningún pago enviado y sin respuesta, ningún pago guardado y sin liquidar, ningún carrito ni pantalla en uso. Hasta entonces espera. No se borra nada para hacer sitio a la actualización.
+- **Vuelta atrás.** Tras el reinicio, el nuevo firmware está a prueba. Sus registros deben abrirse, y su pantalla y su táctil o sus teclas deben funcionar enseguida; el servidor debe responder en seis intentos, con 30 segundos de intervalo. Hasta entonces no se acepta ningún pago ni cambia ningún registro. Si una comprobación falla, o el terminal se reinicia antes de que el firmware se acepte, el terminal vuelve por sí mismo al firmware del que venía. Una actualización por Wi-Fi nunca trae una versión más antigua.
+- **Reparar** vuelve a escribir, por su cable, la versión que ejecuta el terminal, después de que no pudiera arrancar o superar sus comprobaciones: el camino de vuelta para un terminal que ya no arranca. Un terminal cuya versión no se conoce también se puede reparar. Un paquete de otra versión se rechaza.
+- **Actualizar** y **Reparar** conservan los ajustes, la identidad y las ventas sin liquidar del terminal, y no piden las redes Wi-Fi. Un paquete que los sobrescribiría se rechaza antes de escribir nada. Antes de escribir, la aplicación guarda una copia de seguridad de la memoria del terminal en este dispositivo, como en una instalación, y una actualización interrumpida ofrece **Reanudar** o **Empezar de nuevo** en el mismo puerto.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organización
 
@@ -5915,6 +5941,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Conviene saber**
 
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](#límite-de-reservas) o más de una [reserva simultánea](#reservas-simultáneas).
+- Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.
 

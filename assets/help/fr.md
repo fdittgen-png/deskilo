@@ -384,6 +384,8 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Cours.** Dans Moi › **Découvrir**, **Cours** liste les cours que vous pouvez réserver. Affinez-les avec **Cours**, **Intervenant** et **Niveau** (un filtre apparaît quand il y a un choix). **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Un cours réservé garde **Ajouter à mon agenda** dans la liste ; une place sur liste d’attente n’en a pas. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
+**Vos cours dans votre liste.** Dans **Mes données** › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**, avec les mêmes onglets **À venir**, **Passées** et **Annulées**, la même période et le même filtre par établissement. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. **Annuler la réservation**, **Renoncer** et **Prendre la place** agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
+
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
@@ -1557,7 +1559,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 - Vous êtes alerté des demandes qui attendent votre confirmation et des messages : dans le fil et sur la cloche, par push si votre installation a configuré le push et, dans l'application installée (pas dans le navigateur), par un rappel sur votre appareil 15 minutes avant une réservation pour laquelle vous ne vous êtes pas encore enregistré.
 - DesKilo n'envoie aucun e-mail de lui-même : les seuls e-mails sont ceux de votre compte (confirmation d'inscription, réinitialisation du mot de passe).
-- Le nombre sur la cloche et sur l'icône de l'application additionne vos confirmations en attente et vos messages non lus.
+- La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](app:/me?tab=messages).
 - Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events) · [Vos données, vos droits](help:user.privacy.consent)
@@ -4970,6 +4972,29 @@ Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'or
 - **Mettre à jour** écrit un paquet plus récent du même terminal et garde ses réglages, son identité et ses ventes non clôturées. **Réparer** réécrit la même version et les garde aussi. Aucun des deux ne demande les réseaux.
 - **Configurer**, à côté d'un terminal qui s'est présenté, choisit son usage, son emplacement ou ce qu'il affiche, comme sur sa fiche, sans l'écrire ; puis l'application attend que le terminal affiche son nouvel usage.
 
+### Mettre à jour un terminal
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Le micrologiciel d'un terminal se met à jour par la liaison qu'il utilise. Un terminal en Wi-Fi prend lui-même un micrologiciel plus récent. Un terminal sur sa liaison USB (le CrowPanel P4) n'en cherche pas : il est mis à jour depuis l'application, par son câble. Dans les deux cas, le terminal garde ses réglages, son identité et ses ventes non réglées, et un nouveau micrologiciel qui démarre mal est annulé par le terminal lui-même.
+
+**Étapes** (un terminal sur sa liaison USB)
+
+1. Branchez le terminal sur cet appareil avec un câble USB qui transmet les données. Il apparaît sous **Terminaux sur cet appareil** dans [Appareils](app:/settings/devices) et indique le micrologiciel qu'il exécute.
+2. Touchez **Mettre à jour** à côté de son port.
+3. Touchez **Choisir les fichiers du paquet** et choisissez install.json et les images qu'il nomme, d'une version plus récente pour le même modèle de terminal.
+4. Touchez **Mettre à jour**. L'application montre chaque étape, comme pour une installation, et le terminal est prêt dès qu'il se signale après son redémarrage et affiche son premier écran.
+
+**Bon à savoir**
+
+- **Mettre à jour** n'écrit qu'une version plus récente que celle du terminal. Un paquet qui n'est pas plus récent, ou un terminal dont la version n'est pas encore connue, est refusé avant que rien ne soit écrit : reliez d'abord le terminal, ou installez-le.
+- **En Wi-Fi**, un terminal cherche une mise à jour une minute après son démarrage, puis toutes les six heures. Il ne prend qu'une mise à jour signée par une clé à laquelle son micrologiciel fait confiance, construite pour son propre modèle de terminal et sa puce, plus récente que la version qu'il exécute et pas inférieure à la version la plus basse autorisée. Un micrologiciel qui ne fait confiance à aucune clé ne prend jamais de mise à jour en Wi-Fi.
+- Le terminal écrit le nouveau micrologiciel à côté de celui qu'il exécute tout en continuant à vendre, et le vérifie en entier avant de l'utiliser. Un téléchargement interrompu est repris jusqu'à trois fois ; un échec ne change rien, et le terminal continue avec son micrologiciel.
+- Le terminal ne redémarre sur le nouveau micrologiciel que lorsque rien n'est en cours : aucun paiement envoyé et sans réponse, aucun paiement gardé et non réglé, aucun panier ni écran en cours d'utilisation. Jusque-là, il attend. Rien n'est supprimé pour faire place à la mise à jour.
+- **Retour en arrière.** Après le redémarrage, le nouveau micrologiciel est à l'essai. Ses enregistrements doivent s'ouvrir, et son écran ainsi que son tactile ou ses touches doivent fonctionner tout de suite ; le serveur doit répondre en six essais, à 30 secondes d'intervalle. Jusque-là, aucun paiement n'est pris et aucun enregistrement ne change. Si une vérification échoue, ou si le terminal redémarre avant que le micrologiciel soit accepté, le terminal revient de lui-même au micrologiciel d'où il venait. Une mise à jour en Wi-Fi n'apporte jamais une version plus ancienne.
+- **Réparer** réécrit, par son câble, la version que le terminal exécute, après qu'il n'a pas pu démarrer ou réussir ses vérifications : le chemin de retour pour un terminal qui ne démarre plus. Un terminal dont la version n'est pas connue peut aussi être réparé. Un paquet d'une autre version est refusé.
+- **Mettre à jour** et **Réparer** gardent les réglages, l'identité et les ventes non réglées du terminal, et ne demandent pas les réseaux Wi-Fi. Un paquet qui les écraserait est refusé avant que rien ne soit écrit. Avant d'écrire, l'application garde une sauvegarde de la mémoire du terminal sur cet appareil, comme pour une installation, et une mise à jour interrompue propose **Reprendre** ou **Recommencer** sur le même port.
+
 ### Organisation
 
 **Public:** Propriétaire
@@ -5628,6 +5653,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 **Bon à savoir**
 
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
+- Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
 - Les administrateurs accèdent aussi à cet écran ; les commandes qui touchent à l'argent ou aux rôles restent au propriétaire.
 

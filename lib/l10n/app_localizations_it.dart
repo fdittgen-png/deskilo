@@ -12368,6 +12368,54 @@ class AppLocalizationsIt extends AppLocalizations {
       'La piattaforma non ha ancora confermato questo documento. Lo chieda di nuovo più tardi.';
 
   @override
+  String get eInvoiceDraftAct => 'Crea l\'acquisto';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Questa fattura è già il giustificativo di un altro acquisto.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Crea la bozza';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Bozza di acquisto $number creata.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'La bozza non è stata creata. Riprovi: si conserva la stessa bozza, mai doppia.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'L\'acquisto viene salvato come bozza con questi importi, e la fattura resta il suo giustificativo. Completi la bozza tra gli acquisti.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'La fattura indica $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Imponibile';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Solo una fattura ricevuta che non sia una nota di credito diventa un acquisto.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Scelga il fornitore: la fattura indica $name e nessun fornitore di questo spazio è collegato a essa.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'IVA';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Acquisto dalla fattura $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Indirizzo elettronico';
 
   @override
@@ -12487,6 +12535,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Respinta.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Acquisto creato';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Abbinata a una spesa';
@@ -28168,6 +28219,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Azienda';
+
+  @override
+  String get memberPartyDevice => 'Dispositivo';
+
+  @override
   String get memberPause => 'Sospendi l\'iscrizione';
 
   @override
@@ -28574,6 +28631,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Non sospeso: non riattivato';
+
+  @override
+  String get membersPartyAll => 'Tutti';
+
+  @override
+  String get membersPartyCompanies => 'Aziende';
+
+  @override
+  String get membersPartyDevices => 'Dispositivi';
+
+  @override
+  String get membersPartyPeople => 'Persone';
 
   @override
   String get membersPauseFrom => 'Sospeso dal';
@@ -29368,6 +29437,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myReservationsView => 'Visualizza';
 
   @override
+  String mySessionsSourceFailed(String source) {
+    return 'Non è stato possibile leggere le lezioni di $source.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Frequentata';
+
+  @override
+  String get mySessionsStateMissed => 'Persa';
+
+  @override
+  String get mySessionsStateUnknown =>
+      'Mostrato in una versione più recente dell\'app';
+
+  @override
   String get mySpacesAll => 'Tutti i miei posti';
 
   @override
@@ -29794,6 +29878,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get numberSequenceJournalMember => 'Soci';
+
+  @override
+  String get numberSequenceJournalPurchaseOrder => 'Ordini di acquisto';
 
   @override
   String get numberSequenceJournalQuote => 'Preventivi';

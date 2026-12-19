@@ -87,6 +87,29 @@ class SupabasePurchaseRepository implements PurchaseRepository {
         : JsonReader(row, context: 'purchase_sources').string('purchase_id');
   }
 
+  /// #5207 -- the purchase each of [sourceIds] is the evidence of; one
+  /// source funds one purchase (0461), so the read is bounded by the ids.
+  Future<Map<String, String>> purchasesFiledFrom(
+    String workspaceId, {
+    required String sourceKind,
+    required List<String> sourceIds,
+  }) async {
+    if (sourceIds.isEmpty) return const {};
+    final rows = await _client
+        .from('purchase_sources')
+        .select('source_id, purchase_id')
+        .eq('workspace_id', workspaceId)
+        .eq('source_kind', sourceKind)
+        .inFilter('source_id', sourceIds)
+        .limit(sourceIds.length);
+    final funded = <String, String>{};
+    for (final row in rows) {
+      final r = JsonReader(row, context: 'purchase_sources');
+      funded[r.string('source_id')] = r.string('purchase_id');
+    }
+    return funded;
+  }
+
   /// Every page, newest first. A workspace's claims are few; the cap stops a
   /// server that never ends its cursor.
   @override

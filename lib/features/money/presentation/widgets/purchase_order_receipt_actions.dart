@@ -26,6 +26,7 @@ import '../../domain/purchase_order_receipt.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import '../standalone/line_unit_text.dart';
+import 'purchase_labels.dart';
 
 /// #5226 -- a quantity of a line with the line's unit ("6 kg"); a line stored without a unit shows the number alone.
 String _inUnit(AppLocalizations l10n, String shown, String unit) =>
@@ -204,7 +205,7 @@ class _ReceiptSheet {
     await showAppFormSheet(
       context,
       AppFormSheet(
-        title: l10n.purchaseOrderReceiveTitle(order.reference),
+        title: l10n.purchaseOrderReceiveTitle(purchaseOrderNumberText(l10n, order)),
         submitLabel: l10n.purchaseOrderReceive,
         submitKey: const ValueKey('purchase-order-receive-confirm'),
         onDispose: () {

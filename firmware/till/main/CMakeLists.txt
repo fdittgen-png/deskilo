@@ -1,4 +1,4 @@
-set(board_src "board.c")
+set(board_src "board.c" "shared_spi.c")
 # #4906 -- the USB link to the installation, on a board built for it (its native USB port: not on the classic ESP32)
 set(link_src "")
 if(CONFIG_DESKILO_NET_USB_LINK)
