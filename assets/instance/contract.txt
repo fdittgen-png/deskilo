@@ -6152,7 +6152,7 @@ routine public.share_party_link_hours_v1(p_link_id uuid, p_share boolean) -> jso
 routine public.shared_workspaces_of_group(p_group uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:1335fc9c3a85
 routine public.shared_workspaces_with(p_user uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:ab5de07c3a62
 routine public.shares_workspace_with(other uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e85ad0fc6fb5
-routine public.site_needs_house(p_site sites) -> boolean | function | definer | stable | exec:service_role | body:ea111c1a1722
+routine public.site_needs_house(p_site sites) -> boolean | function | definer | stable | exec:service_role | body:03418cac4142
 routine public.site_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_levels jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c53cde709fc1
 routine public.sold_by_weight_in_force(s services) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5e707a31941d
 routine public.space_host_roster(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d97723637de

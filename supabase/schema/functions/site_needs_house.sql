@@ -12,7 +12,8 @@ AS $function$
                   and upper(p_site.country_code) <> upper(w.country_code)
                   and (select c.value ->> 'currency' from public.tax_reference c
                         where c.domain = 'country' and c.key = 'catalogue' and c.country = upper(p_site.country_code)
-                          and c.valid_from <= current_date and (c.valid_to is null or c.valid_to > current_date)
+                          and c.valid_from <= public.workspace_today(w.id)
+                          and (c.valid_to is null or c.valid_to > public.workspace_today(w.id))
                         order by c.valid_from desc limit 1) is distinct from w.currency_code, false)
     from public.workspaces w where w.id = p_site.workspace_id;
 $function$

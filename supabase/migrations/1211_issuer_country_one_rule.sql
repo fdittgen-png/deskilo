@@ -75,7 +75,8 @@ language sql stable security definer set search_path = public as $fn$
                   and upper(p_site.country_code) <> upper(w.country_code)
                   and (select c.value ->> 'currency' from public.tax_reference c
                         where c.domain = 'country' and c.key = 'catalogue' and c.country = upper(p_site.country_code)
-                          and c.valid_from <= current_date and (c.valid_to is null or c.valid_to > current_date)
+                          and c.valid_from <= public.workspace_today(w.id)
+                          and (c.valid_to is null or c.valid_to > public.workspace_today(w.id))
                         order by c.valid_from desc limit 1) is distinct from w.currency_code, false)
     from public.workspaces w where w.id = p_site.workspace_id;
 $fn$;
@@ -129,6 +130,7 @@ $fn$;
 revoke execute on function public.invoice_issuer_refusals(uuid, jsonb) from public, anon, authenticated;
 
 -- ── the document language and the format locale read the one reader of an issued document's country ─────────────────
+-- restates 0753
 create or replace function public.invoice_legal_language_freeze()
 returns trigger
 language plpgsql security definer set search_path = public as $fn$
@@ -152,6 +154,7 @@ begin
 end;
 $fn$;
 
+-- restates 1050
 create or replace function public.invoice_issue_format_locale(p_workspace_id uuid, p_member_id uuid, p_parties jsonb,
                                                               p_at timestamp with time zone)
 returns text
