@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "bankLineCustomerPayment": "Pago de {name}, por asignar en Facturas",
+  "bankMatchAsPayment": "Aún sin factura: pago de un cliente",
+  "bankPayerTitle": "¿De quién es este pago?",
+  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
+  "bankPayerRequired": "Elija el cliente.",
+  "bankPayerConfirm": "Registrar el pago",
+  "bankRecordedBody": "{amount} de {name} espera en Facturas, Pendiente. Asígnelo allí, concílielo aquí con una factura o retírelo si no es dinero de este cliente.",
+  "bankRecordedOpenInvoices": "Abrir Facturas",
+  "bankRecordedMatch": "Conciliar con una factura",
+  "bankRecordedTakeBack": "Retirar",
+  "bankTakeBackTitle": "¿Retirar este pago?",
+  "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
+  "bankOutPaymentsHeading": "Pagos declarados como hechos",
+  "bankOutBillsHeading": "Facturas abiertas que paga",
+  "bankOutBillLeft": "{what} · quedan {amount}",
+  "bankOutBillDue": "vence el {day}",
+  "bankBillBasisIban": "sugerida: IBAN del proveedor",
+  "bankBillBasisName": "sugerida: nombre del proveedor",
+  "bankUndoReverseBill": "Anular también el pago de la factura: la factura vuelve a estar abierta"
+}

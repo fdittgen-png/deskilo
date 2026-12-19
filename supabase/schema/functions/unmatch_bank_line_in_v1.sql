@@ -19,6 +19,11 @@ declare
   v_rest_at timestamptz;
   v_event public.events;
   v_done public.bank_line_unmatches;
+  v_taken public.bank_line_payment_reversals;
+  v_credit public.ledger_entries;
+  v_day date;
+  v_back uuid;
+  v_taken_id uuid;
   v_unmatch uuid := gen_random_uuid();
   v_reversal uuid := gen_random_uuid();
   v_reason text := left(btrim(coalesce(p_reason, '')), 300);
@@ -44,15 +49,65 @@ begin
       'payment_ledger_id', v_done.payment_ledger_id, 'unmatch_id', v_done.id,
       'status', public.bank_line_status(v_line));
   end if;
+  select * into v_taken from public.bank_line_payment_reversals
+   where workspace_id = v_ws and request_id = p_request_id;
+  if v_taken.id is not null then
+    if v_taken.line_id <> p_line_id then
+      raise exception 'this request id was already used for a different request' using errcode = 'DKG30';
+    end if;
+    return jsonb_build_object('id', p_line_id, 'invoice_id', null,
+      'payment_ledger_id', v_taken.payment_ledger_id, 'reversal_id', v_taken.id,
+      'status', public.bank_line_status(v_line));
+  end if;
   if v_reason = '' then
     raise exception 'state why the match is undone' using errcode = '22023';
   end if;
   if v_line.amount_cents <= 0 then
     raise exception 'money out settles no invoice: undo its reconciliation' using errcode = 'DKB02';
   end if;
-  if v_line.payment_ledger_id is null or v_line.invoice_id is null then
+  if v_line.payment_ledger_id is null then
     raise exception 'this movement settles no invoice' using errcode = 'DKB01';
   end if;
+
+  -- #5136 L3: a payment that names no invoice is taken back from the line. Nothing assigned it to an invoice or moved
+  -- it since; a correcting refund charge of the same amount on the same member reverses its credit, as a till
+  -- reversal's does, and the credit counts as used whole (payment_used_cents); the line is open again. The reason stays in the record, which the member cannot read.
+  if v_line.invoice_id is null then
+    select * into v_credit from public.ledger_entries where id = v_line.payment_ledger_id for update;
+    if exists (select 1 from public.invoice_match_payments p
+                where p.payment_ledger_id = v_credit.id or p.credit_ledger_id = v_credit.id)
+       or exists (select 1 from public.invoice_matches m
+                   where m.payment_ledger_id = v_credit.id or m.credit_ledger_id = v_credit.id) then
+      raise exception 'this payment is assigned to an invoice: undo that assignment first' using errcode = 'DKB04';
+    end if;
+    if exists (select 1 from public.ledger_credit_moves m
+                where m.from_credit_id = v_credit.id or m.reversal_ledger_id = v_credit.id) then
+      raise exception 'this payment was moved to another customer: move it back first' using errcode = 'DKB04';
+    end if;
+    v_day := coalesce(v_credit.occurred_on, public.book_local_day(v_ws, v_credit.created_at));
+    if public.book_period_closed(v_ws, v_day) then
+      raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKB06';
+    end if;
+    insert into public.ledger_entries
+      (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode)
+    values (v_ws, v_credit.member_id, 'charge', 'refund', v_credit.amount_cents,
+            left('Correction of a payment recorded from the bank: ' || coalesce(v_credit.description, ''), 200),
+            v_credit.period, v_day, v_credit.allocation_mode)
+    returning id into v_back;
+    insert into public.bank_line_payment_reversals
+      (workspace_id, line_id, payment_ledger_id, reversal_ledger_id, member_id, amount_cents, reason, request_id,
+       actor_member_id)
+    values (v_ws, v_line.id, v_credit.id, v_back, v_credit.member_id, v_credit.amount_cents, v_reason, p_request_id,
+            v_me)
+    returning id into v_taken_id;
+    update public.bank_statement_lines
+       set payment_ledger_id = null, matched_by_member_id = null, matched_at = null
+     where id = v_line.id
+    returning * into v_line;
+    return jsonb_build_object('id', v_line.id, 'invoice_id', null, 'payment_ledger_id', v_credit.id,
+      'reversal_id', v_taken_id, 'status', public.bank_line_status(v_line));
+  end if;
+
   select * into v_invoice from public.invoices
    where id = v_line.invoice_id and workspace_id = v_ws for update;
   select * into v_match from public.invoice_matches where invoice_id = v_invoice.id for update;

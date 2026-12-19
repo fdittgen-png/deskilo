@@ -17,9 +17,10 @@ begin
       'opening_cents', s.opening_cents, 'closing_cents', s.closing_cents,
       'imported_at', s.imported_at,
       'lines', (select count(*) from public.bank_statement_lines l where l.statement_id = s.id),
+      -- #5136 decision 7: a customer's payment with no invoice ('recorded') waits in /invoices "To do".
       'open', (select count(*) from public.bank_statement_lines l
                 where l.statement_id = s.id
-                  and public.bank_line_status(l) in ('open', 'review', 'recorded')))
+                  and public.bank_line_status(l) in ('open', 'review')))
       order by s.period_to desc, s.imported_at desc)
       from public.bank_statements s where s.workspace_id = p_workspace_id), '[]'::jsonb);
 end;

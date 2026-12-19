@@ -46,6 +46,10 @@ begin
                                                        or m.reversal_ledger_id = p_credit_id) then
     raise exception 'this credit was already moved' using errcode = '22023';
   end if;
+  if exists (select 1 from public.bank_line_payment_reversals b
+              where b.payment_ledger_id = p_credit_id or b.reversal_ledger_id = p_credit_id) then
+    raise exception 'this payment was taken back from its bank movement' using errcode = 'DKB01';
+  end if;
   if exists (select 1 from public.invoice_match_payments p
               where p.payment_ledger_id = p_credit_id or p.credit_ledger_id = p_credit_id)
      or exists (select 1 from public.invoice_matches m

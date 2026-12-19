@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.bank_statement_lines_v1(p_statement_id uuid)
 AS $function$
 declare
   v_sees_payments boolean;
+  v_pays_bills boolean;
   v_ws uuid;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
@@ -20,6 +21,8 @@ begin
   v_sees_payments := public.is_owner_of(v_ws)
     or public.has_permission(v_ws, 'viewFinances')
     or public.has_permission(v_ws, 'recordOutgoingPayments');
+  -- #5136 L5: the bills a movement out could pay, for the person who may pay them.
+  v_pays_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'recordOutgoingPayments');
   return coalesce((
     select jsonb_agg(jsonb_build_object(
       'id', l.id, 'position', l.position, 'booking_date', l.booking_date,
@@ -31,6 +34,22 @@ begin
       'resembles_line_id', l.resembles_line_id,
       'invoice_id', l.invoice_id,
       'invoice_number', (select i.number from public.invoices i where i.id = l.invoice_id),
+      -- #5136 L3: whose payment a line that names no invoice is.
+      'payment_member_id', case when l.invoice_id is null then
+          (select le.member_id from public.ledger_entries le where le.id = l.payment_ledger_id) end,
+      'payment_member_name', case when l.invoice_id is null and l.payment_ledger_id is not null then
+          (select coalesce(nullif(m.managed_name, ''),
+                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
+             from public.ledger_entries le join public.members m on m.id = le.member_id
+            where le.id = l.payment_ledger_id) end,
+      -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
+      'bill_payment', l.outgoing_payment_id is not null and exists (
+          select 1 from public.purchase_settlement_allocations a
+            join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id
+           where a.workspace_id = l.workspace_id and a.payment_id = l.outgoing_payment_id
+             and a.kind = 'payment' and o.creditor_kind = 'supplier'
+             and not exists (select 1 from public.purchase_settlement_allocations r
+                              where r.original_allocation_id = a.id)),
       'outgoing_candidates', case
         when l.amount_cents < 0 and l.outgoing_payment_id is null and l.state = 'open'
              and v_sees_payments then
@@ -46,6 +65,34 @@ begin
                      from public.outgoing_payments p
                     where p.workspace_id = l.workspace_id and p.state = 'reported'
                       and p.currency = l.currency and p.amount_cents = -l.amount_cents), '[]'::jsonb)
+        else '[]'::jsonb end,
+      -- #5136 L5: the open bills of the line's currency of which at least the movement remains.
+      'bill_candidates', case
+        when l.amount_cents < 0 and l.outgoing_payment_id is null and l.state = 'open'
+             and v_pays_bills then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', b.id, 'revision', b.revision, 'supplier', b.supplier,
+                     'reference', b.reference, 'due_on', b.due_on,
+                     'amount_cents', b.amount_cents, 'remaining_cents', b.remaining_cents,
+                     'iban_matches', b.iban_matches)
+                     order by b.remaining_cents = -l.amount_cents desc, b.due_on nulls last, b.id)
+             from (select o.id, o.revision, o.due_on, o.amount_cents,
+                          coalesce(su.name, '') as supplier,
+                          coalesce(pd.original_reference, '') as reference,
+                          o.amount_cents - coalesce((select sum(a.amount_cents)
+                                                       from public.purchase_settlement_allocations a
+                                                      where a.workspace_id = o.workspace_id
+                                                        and a.obligation_id = o.id), 0) as remaining_cents,
+                          coalesce((select br.iban <> '' and br.iban = l.counterparty_iban
+                                      from public.supplier_bank_revisions br
+                                     where br.supplier_id = su.id and br.revision = su.bank_revision), false)
+                            as iban_matches
+                     from public.purchase_obligations o
+                     join public.suppliers su on su.workspace_id = o.workspace_id and su.id = o.creditor_supplier_id
+                     left join public.purchase_documents pd on pd.workspace_id = o.workspace_id and pd.id = o.purchase_id
+                    where o.workspace_id = l.workspace_id and o.creditor_kind = 'supplier'
+                      and o.state = 'open' and o.currency = l.currency) b
+            where b.remaining_cents >= -l.amount_cents), '[]'::jsonb)
         else '[]'::jsonb end)
       order by l.position)
       from public.bank_statement_lines l where l.statement_id = p_statement_id), '[]'::jsonb);
