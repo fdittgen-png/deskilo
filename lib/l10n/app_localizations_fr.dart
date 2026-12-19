@@ -16349,7 +16349,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePriceNegotiationsDesc =>
-      'Le tarif est la valeur par défaut ; un membre peut avoir ses propres conditions — abonnement, dépassement, remise sur les suppléments, prix unitaires par service et forfait, pourcentage d\'occupation — proposées par qui détient « Gérer les accords commerciaux » et validées selon les règles. Vues par le membre, les propriétaires et les titulaires de « Consulter les accords commerciaux » ; chaque consultation est journalisée.';
+      'Le tarif est la valeur par défaut ; un membre peut avoir ses propres conditions — abonnement, dépassement, remise sur les suppléments, prix unitaires par service et forfait, pourcentage d\'occupation — proposées par qui détient « Gérer les accords commerciaux » et validées selon les règles. Vues par le membre, les propriétaires et les titulaires de « Consulter les accords commerciaux » ; chaque consultation est journalisée. Fonction désactivée, les prix convenus sont conservés mais pas appliqués ; les membres paient le prix du catalogue.';
 
   @override
   String get featurePriceNegotiationsTitle => 'Négociations tarifaires';

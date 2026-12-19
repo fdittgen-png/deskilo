@@ -9296,7 +9296,7 @@
   "@featurePremisesLeaseTitle": {
     "description": "#2569 premises lease"
   },
-  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert.",
+  "featurePriceNegotiationsDesc": "Der Tarif ist der Standard; ein Mitglied kann eigene Konditionen haben — Monatsgebühr, Überschreitungssatz, Rabatt auf Zuschläge, Stückpreise je Leistung und Paket, Belegungsprozentsatz —, vorgeschlagen von wer „Geschäftsvereinbarungen verwalten“ hält, und nach den Regeln validiert. Sichtbar für das Mitglied, die Inhaber und die Träger von „Geschäftsvereinbarungen einsehen“; jeder Zugriff wird protokolliert. Ist die Funktion ausgeschaltet, bleiben vereinbarte Preise gespeichert, werden aber nicht angewandt; Mitglieder zahlen den Katalogpreis.",
   "featurePriceNegotiationsTitle": "Preisverhandlungen",
   "featurePrivacyRecordsDesc": "Das Unternehmen führt seine Aufbewahrungsrichtlinien und Datenspeicher als Verzeichnis. Ein Datenschutzhinweis und eine Aufbewahrungssperre nennen eine Richtlinie, statt sie in Worten zu beschreiben; ein Unternehmen ohne Verzeichnis behält seine Worte.",
   "@featurePrivacyRecordsDesc": {
