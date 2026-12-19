@@ -17418,6 +17418,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Meldung konnte nicht erfasst werden. Versuchen Sie es erneut.';
 
   @override
+  String get financesDeclarePaidOn => 'Tag der Überweisung';
+
+  @override
+  String get financesDeclarePaidOnFuture =>
+      'Eine Überweisung kann nicht an einem künftigen Tag erfolgt sein.';
+
+  @override
   String get financesDeclareSend => 'Als bezahlt erfassen';
 
   @override
@@ -17638,6 +17645,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get financesPeriodAll => 'Alle Zeiträume';
+
+  @override
+  String financesReferenceToQuote(String reference) {
+    return 'Anzugebende Referenz: $reference';
+  }
 
   @override
   String financesRemindedTimes(int count) {
@@ -22385,6 +22397,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoicePdfPage => 'Seite';
+
+  @override
+  String get invoicePdfPaymentReference => 'Zahlungsreferenz';
 
   @override
   String get invoicePdfPayments => 'Zahlungen';
@@ -29936,6 +29951,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get numberSequenceNextOnceSaved => 'Nächste Nummer nach dem Speichern';
+
+  @override
+  String get numberSequenceNoReference =>
+      'So nummeriert tragen Rechnungen keine Zahlungsreferenz: Eine Referenz fasst höchstens 21 Buchstaben und Ziffern. Kürzen Sie Präfix oder Suffix.';
 
   @override
   String get numberSequencePrefix => 'Präfix';
@@ -37711,6 +37730,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningInsurance => 'Der Hinweis zur Berufshaftpflicht';
 
   @override
+  String get reportFieldMeaningInvoiceReference =>
+      'Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt';
+
+  @override
   String get reportFieldMeaningIssued => 'Das Ausstellungsdatum';
 
   @override
@@ -37736,7 +37759,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was bisher bezahlt wurde, sobald etwas bezahlt ist';
 
   @override
-  String get reportFieldMeaningPaymentReference => 'Der Verwendungszweck';
+  String get reportFieldMeaningPaymentReference =>
+      'Der Verwendungszweck-Hinweis des Arbeitsbereichs, auf jeder Rechnung gleich';
 
   @override
   String get reportFieldMeaningPaymentTerms =>
