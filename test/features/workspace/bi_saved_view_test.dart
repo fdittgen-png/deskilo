@@ -10,6 +10,7 @@ import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
+import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -124,15 +125,39 @@ void main() {
       expect(check.complete, isFalse);
     });
 
-    test('every card of another version: the view is refused, never '
-        'replaced by every module', () {
-      final d = BiViewDefinition.fromJson({
-        'v': 1,
-        'cards': [capacity],
-        'metrics': {capacity: 7},
-      })!;
-      expect(checkView(d, visible).query, isNull);
-    });
+    test(
+      'a cost allocation card saved at v1 keeps its place at v2 (#5208)',
+      () {
+        const allocation = 'finance.cost_allocation';
+        expect(kpiDefinitionOf(allocation)!.version, 2);
+        final d = BiViewDefinition.fromJson({
+          'v': 1,
+          'query': <String, Object?>{},
+          'cards': [allocation, invoiced],
+          'metrics': {allocation: 1, invoiced: 1},
+        })!;
+        final check = checkView(d, {allocation, invoiced});
+        expect(check.query!.cards, [allocation, invoiced]);
+        expect(check.incompatibleCards, isEmpty);
+        expect(check.complete, isTrue);
+        // a version it never had is still refused (a card without an upgrade
+        // reading only its own version is the test above)
+        for (final (card, saved) in [(allocation, 3)]) {
+          final other = checkView(
+            BiViewDefinition.fromJson({
+              'v': 1,
+              'query': <String, Object?>{},
+              'cards': [card, invoiced],
+              'metrics': {card: saved, invoiced: 1},
+            }),
+            {card, invoiced},
+          );
+          expect(other.incompatibleCards, [
+            card,
+          ], reason: '$card saved at v$saved');
+        }
+      },
+    );
 
     test('malformed versions make the definition unreadable', () {
       for (final bad in <Object?>[
@@ -160,10 +185,7 @@ void main() {
         cards: const [capacity, invoiced],
         pageTitle: 'p',
       );
-      expect(
-        report.pages.first.visuals.map((v) => v.metricVersion),
-        [1, 1],
-      );
+      expect(report.pages.first.visuals.map((v) => v.metricVersion), [1, 1]);
       final d = BiViewDefinition.ofReport(report);
       expect(d.metricVersions, {capacity: 1, invoiced: 1});
       expect(checkView(d, visible).complete, isTrue);

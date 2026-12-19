@@ -1028,6 +1028,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agreementExtraHalfDay => 'Extra half-day';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, revision $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'The line names the site and no rule spreads it';
+
+  @override
+  String get allocationLinePlaced => 'The line names this place';
+
+  @override
+  String get allocationLinesButton => 'Lines behind the amounts';
+
+  @override
+  String get allocationLinesEmpty => 'No amount in these months.';
+
+  @override
+  String get allocationLinesTitle => 'The cost lines behind each amount';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines; the earliest are shown.',
+      one: '1 line; the earliest are shown.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Resources';
+
+  @override
   String get allocationRuleBasis => 'Basis (why these weights)';
 
   @override
@@ -1093,6 +1128,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Allocation rules';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed placed on the site, $received received by its resources';
+  }
+
+  @override
+  String get allocationSitesHeading => 'Sites (never added to the resources)';
 
   @override
   String get amenityDock => 'Docking station';
@@ -3625,15 +3668,15 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count lines are claimed by two rules and stay unallocated until one of them goes.',
-      one: '1 line is claimed by two rules and stays unallocated until one of them goes.',
+          '$count lines are claimed by two rules, or by a rule and the place they name, and stay unallocated until one of them goes.',
+      one: '1 line is claimed by two rules, or by a rule and the place it names, and stays unallocated until one of them goes.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'The operating costs of the months, spread over levels and offices by the allocation rule in force on each document\'s date, by largest remainder to the cent. Direct, shared and unallocated always add up to the operating costs.';
+      'The operating costs of the months, each cost line spread once over levels, offices, desks and seats by the allocation rule in force on its document\'s date, by largest remainder to the cent, so a quarter is the sum of its months. A line that names its resource is counted there; one that names only its site and that no rule spreads is counted on the site. Direct, shared and unallocated always add up to the operating costs.';
 
   @override
   String get biAllocationNotBilled =>

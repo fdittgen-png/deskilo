@@ -1038,6 +1038,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get agreementExtraHalfDay => 'Demi-journée supplémentaire';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, révision $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'La ligne nomme le site et aucune règle ne la répartit';
+
+  @override
+  String get allocationLinePlaced => 'La ligne nomme ce lieu';
+
+  @override
+  String get allocationLinesButton => 'Lignes derrière les montants';
+
+  @override
+  String get allocationLinesEmpty => 'Aucun montant ces mois-ci.';
+
+  @override
+  String get allocationLinesTitle =>
+      'Les lignes de coût derrière chaque montant';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ; les premières sont affichées.',
+      one: '$count ligne ; les premières sont affichées.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Ressources';
+
+  @override
   String get allocationRuleBasis => 'Base (pourquoi ces poids)';
 
   @override
@@ -1103,6 +1139,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Règles de répartition';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed placés sur le site, $received reçus par ses ressources';
+  }
+
+  @override
+  String get allocationSitesHeading => 'Sites (jamais ajoutés aux ressources)';
 
   @override
   String get amenityDock => 'Station d\'accueil';
@@ -3666,16 +3710,16 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count lignes sont revendiquées par deux règles et restent non réparties tant que l\'une d\'elles demeure.',
+          '$count lignes sont revendiquées par deux règles, ou par une règle et le lieu qu\'elles nomment, et restent non réparties tant que les deux demeurent.',
       one:
-          '$count ligne est revendiquée par deux règles et reste non répartie tant que l\'une d\'elles demeure.',
+          '$count ligne est revendiquée par deux règles, ou par une règle et le lieu qu\'elle nomme, et reste non répartie tant que les deux demeurent.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'Les charges d\'exploitation des mois, réparties entre niveaux et bureaux selon la règle en vigueur à la date de chaque document, au plus fort reste au centime près. Direct, partagé et non réparti font toujours le total des charges d\'exploitation.';
+      'Les charges d\'exploitation des mois, chaque ligne de coût répartie une seule fois entre niveaux, bureaux, postes et places selon la règle en vigueur à la date de son document, au plus fort reste au centime près, de sorte qu\'un trimestre est la somme de ses mois. Une ligne qui nomme sa ressource y est comptée ; une ligne qui ne nomme que son site et qu\'aucune règle ne répartit est comptée sur le site. Direct, partagé et non réparti font toujours le total des charges d\'exploitation.';
 
   @override
   String get biAllocationNotBilled =>

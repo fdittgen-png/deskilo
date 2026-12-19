@@ -1035,6 +1035,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get agreementExtraHalfDay => 'Zusätzlicher halber Tag';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, Fassung $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'Die Zeile nennt den Standort und keine Regel verteilt sie';
+
+  @override
+  String get allocationLinePlaced => 'Die Zeile nennt diesen Ort';
+
+  @override
+  String get allocationLinesButton => 'Zeilen hinter den Beträgen';
+
+  @override
+  String get allocationLinesEmpty => 'Kein Betrag in diesen Monaten.';
+
+  @override
+  String get allocationLinesTitle => 'Die Kostenzeilen hinter jedem Betrag';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen; die frühesten werden gezeigt.',
+      one: '1 Zeile; die frühesten werden gezeigt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Ressourcen';
+
+  @override
   String get allocationRuleBasis => 'Grundlage (warum diese Gewichte)';
 
   @override
@@ -1100,6 +1135,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Verteilungsregeln';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed beim Standort, $received von seinen Ressourcen erhalten';
+  }
+
+  @override
+  String get allocationSitesHeading =>
+      'Standorte (nie zu den Ressourcen addiert)';
 
   @override
   String get amenityDock => 'Dockingstation';
@@ -3659,15 +3703,15 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Zeilen beanspruchen zwei Regeln; sie bleiben nicht verteilt, bis eine davon endet.',
-      one: '1 Zeile beansprucht zwei Regeln; sie bleibt nicht verteilt, bis eine davon endet.',
+          '$count Zeilen beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennen; sie bleiben nicht verteilt, bis eines davon endet.',
+      one: '1 Zeile beanspruchen zwei Regeln oder eine Regel und der Ort, den sie nennt; sie bleibt nicht verteilt, bis eines davon endet.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'Die Betriebskosten der Monate, auf Ebenen und Büros verteilt nach der Regel, die am Datum jedes Belegs galt, nach größtem Rest auf den Cent genau. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.';
+      'Die Betriebskosten der Monate, jede Kostenzeile einmal auf Ebenen, Büros, Schreibtische und Plätze verteilt nach der Regel, die am Datum ihres Belegs galt, nach größtem Rest auf den Cent genau, sodass ein Quartal die Summe seiner Monate ist. Eine Zeile, die ihre Ressource nennt, zählt dort; eine, die nur ihren Standort nennt und die keine Regel verteilt, zählt beim Standort. Direkt, geteilt und nicht verteilt ergeben immer die Betriebskosten.';
 
   @override
   String get biAllocationNotBilled =>

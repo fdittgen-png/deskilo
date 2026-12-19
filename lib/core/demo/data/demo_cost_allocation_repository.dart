@@ -10,10 +10,15 @@
 //     holds the line's day; a retired one applies no more;
 //   * a line rule beats a category rule; two live rules of the same reach
 //     claim the line and leave it unallocated (`rule_conflict`);
-//   * each revision's total is spread once by largest remainder, a tie to
-//     the resource that sorts first (kind, then id): direct when one
-//     resource carries weight, shared when several do; what no rule spreads
-//     is unallocated, so direct + shared + unallocated = the operating costs.
+//   * #5208 (1216): each LINE is spread once by largest remainder, a tie to
+//     the resource that sorts first (kind, then id), and the shares are added
+//     per resource, so a range is the sum of its months: direct when one
+//     resource carries weight, shared when several do;
+//   * a line that names its resource is placed whole on it before any
+//     category rule (a line rule naming it too is a conflict); what no rule
+//     spreads of a line naming its site alone is placed on the site; what is
+//     left is unallocated, so direct + shared + unallocated = the operating
+//     costs.
 //
 // A Demo purchase line has no id of its own: a line rule names it as
 // `<purchase id>#<line number>`.
@@ -24,18 +29,35 @@ import '../../../features/workspace/domain/cost_allocation.dart';
 import '../../../features/workspace/domain/cost_allocation_rules.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';
 import '../demo_clock.dart';
+import 'demo_cost_allocation_place.dart';
 import 'demo_cost_kpi_repository.dart';
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 
-/// One operating line of the months.
-typedef _Line = ({String key, String category, DateTime dated, int cost});
+/// One operating line of the months, with the place it names.
+typedef _Line = ({
+  String key,
+  String purchaseId,
+  int lineNo,
+  String description,
+  String reference,
+  String category,
+  DateTime dated,
+  int cost,
+  String? placeKind,
+  String? placeId,
+  String? siteId,
+});
 
-/// One rule revision's total and what it gave each resource.
-typedef _Group = ({
-  AllocationRule rule,
-  int amount,
-  List<AllocationShare>? shares,
+/// How one line was shared: its outcome, the revision that spread it (none
+/// when placed), and what each resource or site received; [conflict] when
+/// two rules, or a line rule and the place, claim it.
+typedef _Shared = ({
+  _Line line,
+  AllocationOutcome outcome,
+  AllocationRule? rule,
+  List<AllocationShare> shares,
+  bool conflict,
 });
 
 class DemoCostAllocationRepository implements CostAllocationRepository {
@@ -45,6 +67,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     required this.currencyOf,
     required this.now,
     this.timezoneOf,
+    this.siteNameOf,
     Iterable<AllocationRule> rules = const [],
   }) : _rules = [...rules];
 
@@ -60,6 +83,9 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
   /// #3797 — the space's time zone: its month is read on its wall clock, as
   /// the server reads it. Null: [now] as it is (a test).
   final String Function(String workspaceId)? timezoneOf;
+
+  /// The name of a site of the space; null: no names (a test).
+  final String Function(String siteId)? siteNameOf;
   final List<AllocationRule> _rules;
   final Map<String, AllocationRule> _answers = {};
   var _next = 1;
@@ -155,53 +181,67 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     _ => null,
   };
 
+  String _currency(String workspaceId) {
+    final currency = currencyOf(workspaceId).trim().toUpperCase();
+    if (currency.isEmpty) {
+      throw const KpiUnavailable('the workspace has no currency');
+    }
+    return currency;
+  }
+
   @override
   Future<CostAllocationKpi> summary(
     String workspaceId, {
     required String fromMonth,
     required String toMonth,
   }) async {
-    final currency = currencyOf(workspaceId).trim().toUpperCase();
-    if (currency.isEmpty) {
-      throw const KpiUnavailable('the workspace has no currency');
-    }
+    final currency = _currency(workspaceId);
     final (lines, mixed) = _lines(
       await demoPurchaseDocuments(purchases, workspaceId),
       currency,
       fromMonth,
       toMonth,
     );
-    final (groups, conflicts) = _groups(lines);
+    final shared = [for (final l in lines) _share(l)];
     final total = lines.fold<int>(0, (s, l) => s + l.cost);
-    var direct = 0, shared = 0;
-    for (final g in groups) {
-      final positive = g.rule.weights.where((w) => w.weight > 0).length;
-      final spread = (g.shares ?? const <AllocationShare>[]).fold<int>(
-        0,
-        (s, x) => s + x.minor,
-      );
-      if (positive == 1) direct += spread;
-      if (positive > 1) shared += spread;
+    var direct = 0, spread = 0, placed = 0;
+    for (final x in shared) {
+      final minor = x.shares.fold<int>(0, (s, y) => s + y.minor);
+      if (x.rule == null) {
+        placed += minor;
+        direct += minor;
+        continue;
+      }
+      final positive = x.rule!.weights.where((w) => w.weight > 0).length;
+      if (positive == 1) direct += minor;
+      if (positive > 1) spread += minor;
     }
+    final conflicts = shared.where((x) => x.conflict).length;
     final today = demoWallClockOr(now, timezoneOf?.call(workspaceId));
     final partial =
         toMonth.compareTo(yearMonth(today.year, today.month)) >= 0;
+    final used = <AllocationRule>{
+      for (final x in shared)
+        if (x.rule case final r? when x.shares.isNotEmpty) r,
+    }.toList()
+      ..sort(
+        (a, b) => a.ruleId != b.ruleId
+            ? a.ruleId.compareTo(b.ruleId)
+            : a.revision.compareTo(b.revision),
+      );
     return CostAllocationKpi(
       fromMonth: fromMonth,
       toMonth: toMonth,
       currency: currency,
       operatingCostsMinor: total,
       directMinor: direct,
-      sharedMinor: shared,
-      unallocatedMinor: total - direct - shared,
+      sharedMinor: spread,
+      unallocatedMinor: total - direct - spread,
+      placedMinor: placed,
+      sites: _sites(shared),
       conflictingLines: conflicts,
-      resources: _resources(groups),
-      rulesUsed: [
-        for (final g in [
-          ...groups,
-        ]..sort((a, b) => a.rule.ruleId.compareTo(b.rule.ruleId)))
-          if (g.shares != null) (g.rule.basis, g.rule.revision),
-      ],
+      resources: _resources(shared),
+      rulesUsed: [for (final r in used) (r.basis, r.revision)],
       quality: {
         if (mixed) KpiQuality.unavailable,
         if (partial) KpiQuality.partial,
@@ -210,11 +250,68 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         if (mixed) 'currency_mix',
         if (partial) 'period_not_over',
         if (conflicts > 0) 'rule_conflict',
-        if (total - direct - shared != 0) 'unallocated',
+        if (total - direct - spread != 0) 'unallocated',
       ],
       computedAt: now,
     );
   }
+
+  @override
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
+  }) async {
+    final currency = _currency(workspaceId);
+    final (lines, _) = _lines(
+      await demoPurchaseDocuments(purchases, workspaceId),
+      currency,
+      fromMonth,
+      toMonth,
+    );
+    // A resource's shares; a site's placed lines and its resources' shares.
+    bool behind(AllocationShare s) =>
+        s.minor != 0 &&
+        ((s.resourceKind == resourceKind && s.resourceId == resourceId) ||
+            (resourceKind == 'site' &&
+                s.resourceKind != 'site' &&
+                _site(s) == resourceId));
+    final out = <CostAllocationLine>[
+      for (final x in lines.map(_share))
+        for (final s in x.shares)
+          if (behind(s))
+            CostAllocationLine(
+              purchaseLineId: x.line.key,
+              purchaseId: x.line.purchaseId,
+              lineNo: x.line.lineNo,
+              description: x.line.description,
+              reference: x.line.reference,
+              dated: x.line.dated,
+              lineCostMinor: x.line.cost,
+              shareMinor: s.minor,
+              outcome: x.outcome,
+              ruleId: x.rule?.ruleId,
+              revision: x.rule?.revision,
+              basis: x.rule?.basis ?? '',
+              resourceKind: s.resourceKind,
+              resourceId: s.resourceId,
+            ),
+    ]..sort((a, b) {
+        final d = a.dated.compareTo(b.dated);
+        return d != 0 ? d : a.purchaseLineId.compareTo(b.purchaseLineId);
+      });
+    return CostAllocationLines(
+      currency: currency,
+      lines: out.take(_linesLimit).toList(),
+      lineCount: out.length,
+      truncated: out.length > _linesLimit,
+    );
+  }
+
+  /// The most shares one answer holds, as `kpi_cost_allocation_lines`.
+  static const _linesLimit = 200;
 
   /// The operating lines of the months, and whether one is in another
   /// currency.
@@ -238,9 +335,16 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         mixed |= s.currency.toUpperCase() != currency;
         out.add((
           key: lineKey(s.id, l.lineNo),
+          purchaseId: s.id,
+          lineNo: l.lineNo,
+          description: l.description,
+          reference: s.reference,
           category: s.category,
           dated: DateTime(dated.year, dated.month, dated.day),
           cost: sign * DemoCostKpiRepository.lineCost(l),
+          placeKind: l.resourceId == null ? null : l.resourceKind,
+          placeId: l.resourceKind == null ? null : l.resourceId,
+          siteId: l.costSiteId,
         ));
       }
     }
@@ -267,50 +371,73 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     ];
   }
 
-  /// Each governing revision with its lines' total and its spread, and how
-  /// many lines two rules claim.
-  (List<_Group>, int) _groups(List<_Line> lines) {
-    final amounts = <AllocationRule, int>{};
-    var conflicts = 0;
-    for (final line in lines) {
-      final live = _governing(line);
-      if (live.isEmpty) continue;
-      final byLine = live.any((r) => r.purchaseLineId != null);
-      final claims =
-          live.where((r) => (r.purchaseLineId != null) == byLine).toList()
-            ..sort((a, b) => a.ruleId.compareTo(b.ruleId));
-      if (claims.length > 1) {
-        conflicts++;
-        continue;
-      }
-      amounts[claims.single] = (amounts[claims.single] ?? 0) + line.cost;
-    }
-    return (
-      [
-        for (final e in amounts.entries)
-          (
-            rule: e.key,
-            amount: e.value,
-            shares: allocateByLargestRemainder(e.value, e.key.weights),
-          ),
-      ],
-      conflicts,
+  /// How [line] is shared: placed on the resource it names, spread once by
+  /// the one rule that claims it, else placed on the site it names alone.
+  _Shared _share(_Line line) {
+    final live = _governing(line);
+    final byLine = live.any((r) => r.purchaseLineId != null);
+    final claims =
+        live.where((r) => (r.purchaseLineId != null) == byLine).toList()
+          ..sort((a, b) => a.ruleId.compareTo(b.ruleId));
+    _Shared none({bool conflict = false}) => (
+      line: line,
+      outcome: AllocationOutcome.rule,
+      rule: null,
+      shares: const <AllocationShare>[],
+      conflict: conflict,
     );
+    _Shared whole(AllocationOutcome outcome, String kind, String id) => (
+      line: line,
+      outcome: outcome,
+      rule: null,
+      shares: [
+        AllocationShare(resourceKind: kind, resourceId: id, minor: line.cost),
+      ],
+      conflict: false,
+    );
+    if (line.placeKind case final kind?) {
+      return byLine
+          ? none(conflict: true)
+          : whole(AllocationOutcome.placed, kind, line.placeId!);
+    }
+    if (claims.length > 1) return none(conflict: true);
+    if (claims.length == 1) {
+      final rule = claims.single;
+      final shares = allocateByLargestRemainder(line.cost, rule.weights);
+      return (
+        line: line,
+        outcome: AllocationOutcome.rule,
+        rule: rule,
+        shares: shares ?? const <AllocationShare>[],
+        conflict: false,
+      );
+    }
+    if (line.siteId case final site?) {
+      return whole(AllocationOutcome.site, 'site', site);
+    }
+    return none();
   }
 
   /// What each resource received, with the revisions behind it, by kind
   /// then id; a resource without a share is left out, one whose
   /// shares net to zero is listed at 0.
-  List<ResourceAllocation> _resources(List<_Group> groups) {
+  List<ResourceAllocation> _resources(List<_Shared> shared) {
     final minor = <(String, String), int>{};
+    final placed = <(String, String), int>{};
     final revisions = <(String, String), Set<(String, int)>>{};
-    for (final g in groups) {
+    for (final x in shared) {
+      if (x.outcome == AllocationOutcome.site) continue;
       // A zero share is no share; shares that net to zero are (0531).
-      for (final s in g.shares ?? const <AllocationShare>[]) {
+      for (final s in x.shares) {
         if (s.minor == 0) continue;
         final key = (s.resourceKind, s.resourceId);
         minor[key] = (minor[key] ?? 0) + s.minor;
-        (revisions[key] ??= {}).add((g.rule.ruleId, g.rule.revision));
+        revisions[key] ??= {};
+        if (x.rule case final r?) {
+          revisions[key]!.add((r.ruleId, r.revision));
+        } else {
+          placed[key] = (placed[key] ?? 0) + s.minor;
+        }
       }
     }
     final keys = minor.keys.toList()
@@ -324,7 +451,37 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
           resourceId: k.$2,
           name: _nameOf(k.$1, k.$2) ?? '',
           allocatedMinor: minor[k],
+          placedMinor: placed[k] ?? 0,
           revisions: revisions[k]!.toList(),
+        ),
+    ];
+  }
+
+  String? _site(AllocationShare s) =>
+      demoResourceSite(plan, s.resourceKind, s.resourceId);
+
+  /// Per site, what was placed on it and what its resources received.
+  List<SiteAllocation> _sites(List<_Shared> shared) {
+    final placed = <String, int>{};
+    final received = <String, int>{};
+    for (final x in shared) {
+      for (final s in x.shares) {
+        if (s.minor == 0) continue;
+        if (x.outcome == AllocationOutcome.site) {
+          placed[s.resourceId] = (placed[s.resourceId] ?? 0) + s.minor;
+        } else if (_site(s) case final site?) {
+          received[site] = (received[site] ?? 0) + s.minor;
+        }
+      }
+    }
+    final ids = {...placed.keys, ...received.keys}.toList()..sort();
+    return [
+      for (final id in ids)
+        SiteAllocation(
+          siteId: id,
+          name: siteNameOf?.call(id) ?? '',
+          placedMinor: placed[id] ?? 0,
+          resourcesMinor: received[id] ?? 0,
         ),
     ];
   }

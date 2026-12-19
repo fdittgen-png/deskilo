@@ -8166,6 +8166,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 - Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.
+- Chaque ligne de coût est répartie une seule fois : un trimestre est donc, au centime près, la somme de ses mois. Une ligne d'achat qui nomme son poste, son bureau ou son étage y est comptée avant toute règle de catégorie ; une ligne qui ne nomme que son site et qu'aucune règle ne répartit est comptée sur le site. **Lignes derrière les montants** ouvre, pour chaque ressource et chaque site, les lignes de coût qui font son montant, avec la règle et la révision qui ont réparti chacune.
 - Les règles de répartition demandent **Gérer les tarifs et règles de facturation**.
 
 **Voir aussi:** [Analyse d'activité](#analyse-dactivité) · [Le registre des équipements](#le-registre-des-équipements)

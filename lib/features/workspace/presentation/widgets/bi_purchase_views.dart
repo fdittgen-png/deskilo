@@ -2,6 +2,7 @@
 //
 // #2582 — the purchase and cost cards of the analytics page: what each
 // figure is, what it leaves out, and how it is computed.
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/i18n/app_format.dart' show DateShape;
@@ -12,6 +13,7 @@ import '../../domain/cost_allocation_rules.dart';
 import '../../domain/kpi_purchases.dart';
 import 'bi_module_section.dart';
 import 'cost_allocation_editor.dart';
+import 'cost_allocation_lines_dialog.dart';
 
 // #2582 — a count of documents, in no currency.
 String _countCell(num? v, String locale, String? currency) =>
@@ -137,7 +139,13 @@ final _allocationView = BiModuleView(
         format.dates(DateShape.date).format(WorkspaceTime.wall(k.computedAt)),
       ),
   ],
-  action: (context) => const CostAllocationRulesButton(),
+  action: (context, result) => Wrap(
+    children: [
+      if (_allocation(result.total.current) case final k?)
+        CostAllocationLinesButton(kpi: k),
+      const CostAllocationRulesButton(),
+    ],
+  ),
 );
 
 /// The purchase and cost modules' views (#2582).

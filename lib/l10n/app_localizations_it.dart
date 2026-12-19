@@ -1034,6 +1034,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get agreementExtraHalfDay => 'Mezza giornata extra';
 
   @override
+  String allocationLineByRule(String basis, String revision) {
+    return '$basis, revisione $revision';
+  }
+
+  @override
+  String get allocationLineOnSite =>
+      'La riga indica la sede e nessuna regola la ripartisce';
+
+  @override
+  String get allocationLinePlaced => 'La riga indica questo luogo';
+
+  @override
+  String get allocationLinesButton => 'Righe dietro gli importi';
+
+  @override
+  String get allocationLinesEmpty => 'Nessun importo in questi mesi.';
+
+  @override
+  String get allocationLinesTitle => 'Le righe di costo dietro ogni importo';
+
+  @override
+  String allocationLinesTruncated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe; sono mostrate le prime.',
+      one: '1 riga; sono mostrate le prime.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allocationResourcesHeading => 'Risorse';
+
+  @override
   String get allocationRuleBasis => 'Base (perché questi pesi)';
 
   @override
@@ -1099,6 +1134,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get allocationRulesTitle => 'Regole di ripartizione';
+
+  @override
+  String allocationSiteSummary(String placed, String received) {
+    return '$placed sulla sede, $received ricevuti dalle sue risorse';
+  }
+
+  @override
+  String get allocationSitesHeading => 'Sedi (mai sommate alle risorse)';
 
   @override
   String get amenityDock => 'Docking station';
@@ -3653,15 +3696,15 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count righe sono rivendicate da due regole e restano non ripartite finché restano entrambe.',
-      one: '1 riga è rivendicata da due regole e resta non ripartita finché restano entrambe.',
+          '$count righe sono rivendicate da due regole, o da una regola e dal luogo che indicano, e restano non ripartite finché restano entrambi.',
+      one: '1 riga è rivendicata da due regole, o da una regola e dal luogo che indica, e resta non ripartita finché restano entrambi.',
     );
     return '$_temp0';
   }
 
   @override
   String get biAllocationDefinition =>
-      'I costi operativi dei mesi, ripartiti tra piani e uffici secondo la regola in vigore alla data di ciascun documento, con il metodo del resto maggiore al centesimo. Diretto, condiviso e non ripartito danno sempre i costi operativi.';
+      'I costi operativi dei mesi, ogni riga di costo ripartita una sola volta tra piani, uffici, scrivanie e postazioni secondo la regola in vigore alla data del suo documento, con il metodo del resto maggiore al centesimo, così che un trimestre è la somma dei suoi mesi. Una riga che indica la sua risorsa conta lì; una che indica solo la sua sede e che nessuna regola ripartisce conta sulla sede. Diretto, condiviso e non ripartito danno sempre i costi operativi.';
 
   @override
   String get biAllocationNotBilled =>

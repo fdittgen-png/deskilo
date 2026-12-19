@@ -52,6 +52,9 @@ DemoCostAllocationRepository demoCostAllocation(
   plan: fixture.space(key).floorPlan,
   currencyOf: _recordOf(fixture, (w) => w.currencyCode),
   timezoneOf: _recordOf(fixture, (w) => w.timezone),
+  siteNameOf: (id) =>
+      fixture.workspaces.sites.where((s) => s.id == id).firstOrNull?.name ??
+      '',
   now: fixture.seededAt,
 );
 

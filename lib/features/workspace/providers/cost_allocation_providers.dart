@@ -32,6 +32,28 @@ Future<CostAllocationKpi> costAllocation(
       .summary(workspaceId, fromMonth: fromMonth, toMonth: toMonth);
 }
 
+/// #5208 — the shares behind one resource's or one site's amount.
+@Riverpod(retry: kpiRetry)
+Future<CostAllocationLines> costAllocationLines(
+  Ref ref,
+  String workspaceId,
+  String fromMonth,
+  String toMonth,
+  String resourceKind,
+  String resourceId,
+) {
+  watchReaderRights(ref);
+  return ref
+      .watch(costAllocationRepositoryProvider)
+      .lines(
+        workspaceId,
+        fromMonth: fromMonth,
+        toMonth: toMonth,
+        resourceKind: resourceKind,
+        resourceId: resourceId,
+      );
+}
+
 /// Every revision of the workspace's rules; the editor invalidates it
 /// after a save.
 @Riverpod(retry: kpiRetry)

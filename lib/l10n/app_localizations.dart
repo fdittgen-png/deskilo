@@ -1754,6 +1754,54 @@ abstract class AppLocalizations {
   /// **'Extra half-day'**
   String get agreementExtraHalfDay;
 
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{basis}, revision {revision}'**
+  String allocationLineByRule(String basis, String revision);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The line names the site and no rule spreads it'**
+  String get allocationLineOnSite;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The line names this place'**
+  String get allocationLinePlaced;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Lines behind the amounts'**
+  String get allocationLinesButton;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'No amount in these months.'**
+  String get allocationLinesEmpty;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'The cost lines behind each amount'**
+  String get allocationLinesTitle;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line; the earliest are shown.} other{{count} lines; the earliest are shown.}}'**
+  String allocationLinesTruncated(int count);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get allocationResourcesHeading;
+
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
@@ -1867,6 +1915,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allocation rules'**
   String get allocationRulesTitle;
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} placed on the site, {received} received by its resources'**
+  String allocationSiteSummary(String placed, String received);
+
+  /// #5208 cost allocation lines
+  ///
+  /// In en, this message translates to:
+  /// **'Sites (never added to the resources)'**
+  String get allocationSitesHeading;
 
   /// Seat amenity chip
   ///
@@ -5812,13 +5872,13 @@ abstract class AppLocalizations {
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 line is claimed by two rules and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules and stay unallocated until one of them goes.}}'**
+  /// **'{count, plural, one{1 line is claimed by two rules, or by a rule and the place it names, and stays unallocated until one of them goes.} other{{count} lines are claimed by two rules, or by a rule and the place they name, and stay unallocated until one of them goes.}}'**
   String biAllocationConflicts(int count);
 
   /// #2582 cost allocation
   ///
   /// In en, this message translates to:
-  /// **'The operating costs of the months, spread over levels and offices by the allocation rule in force on each document\'s date, by largest remainder to the cent. Direct, shared and unallocated always add up to the operating costs.'**
+  /// **'The operating costs of the months, each cost line spread once over levels, offices, desks and seats by the allocation rule in force on its document\'s date, by largest remainder to the cent, so a quarter is the sum of its months. A line that names its resource is counted there; one that names only its site and that no rule spreads is counted on the site. Direct, shared and unallocated always add up to the operating costs.'**
   String get biAllocationDefinition;
 
   /// #2582 cost allocation
