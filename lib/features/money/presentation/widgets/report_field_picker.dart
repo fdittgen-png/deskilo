@@ -102,6 +102,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.bankCode: (l) => l.reportFieldMeaningBankCode,
   ReportPlaceholder.accountHolder: (l) => l.reportFieldMeaningAccountHolder,
   ReportPlaceholder.paymentReference: (l) => l.reportFieldMeaningPaymentReference,
+  ReportPlaceholder.invoiceReference: (l) => l.reportFieldMeaningInvoiceReference,
   ReportPlaceholder.sellerLegalForm: (l) => l.reportFieldMeaningSellerLegalForm,
   ReportPlaceholder.sellerRegistration: (l) => l.reportFieldMeaningSellerRegistration,
   ReportPlaceholder.sellerVatId: (l) => l.reportFieldMeaningSellerVatId,

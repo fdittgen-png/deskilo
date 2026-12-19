@@ -201,5 +201,6 @@
   "recovery_indemnity": "Fixed recovery indemnity for collection costs: €40.",
   "escompte": "No discount for early payment.",
   "insurance": "",
-  "special_mentions": ""
+  "special_mentions": "",
+  "invoice_reference": ""
 }

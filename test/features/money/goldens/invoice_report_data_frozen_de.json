@@ -201,5 +201,6 @@
   "recovery_indemnity": "Pauschale für Beitreibungskosten: 40 €.",
   "escompte": "Kein Skonto bei vorzeitiger Zahlung.",
   "insurance": "",
-  "special_mentions": ""
+  "special_mentions": "",
+  "invoice_reference": ""
 }

@@ -1,0 +1,8 @@
+{
+  "invoicePdfPaymentReference": "Zahlungsreferenz",
+  "reportFieldMeaningInvoiceReference": "Die eigene Zahlungsreferenz der Rechnung, bei der Ausstellung festgelegt",
+  "financesReferenceToQuote": "Anzugebende Referenz: {reference}",
+  "financesDeclarePaidOn": "Tag der Überweisung",
+  "financesDeclarePaidOnFuture": "Eine Überweisung kann nicht an einem künftigen Tag erfolgt sein.",
+  "numberSequenceNoReference": "So nummeriert tragen Rechnungen keine Zahlungsreferenz: Eine Referenz fasst höchstens 21 Buchstaben und Ziffern. Kürzen Sie Präfix oder Suffix."
+}

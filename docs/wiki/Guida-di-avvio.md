@@ -1740,6 +1740,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 - Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
 - I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](#una-prova-sicura-in-uno-spazio-di-prova).
+- Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](Guida-utente#il-registro-fatture) · [Valuta e fuso orario](Guida-utente#valuta-e-fuso-orario)
 

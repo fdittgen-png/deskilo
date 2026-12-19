@@ -61,6 +61,7 @@ class LetterStrings {
     this.credited = 'Credited',
     this.remaining = 'Remaining to pay',
     this.statusNet = 'Net',
+    this.paymentReference = 'Payment reference',
   });
 
   final String invoice, proforma, statement, agreement, payments, usage, status,
@@ -74,7 +75,9 @@ class LetterStrings {
       // #4892 — what an invoice still owes once something was paid or credited
       invoiceTotal, paidSoFar, credited, remaining,
       // the status report's net figure, never a balance due
-      statusNet;
+      statusNet,
+      // #5209 — the label of the invoice's own payment reference
+      paymentReference;
 }
 
 /// The kinds a person receives — the ones the standard binds.
@@ -340,6 +343,7 @@ $body
       <column>
         {% if iban != "" %}<text style="small">IBAN {{ iban }}</text>{% endif %}
         {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}
+        {% if invoice_reference != "" %}<text style="small">${_esc(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
         {% if account_holder != "" %}<text style="small">{{ account_holder }}</text>{% endif %}
       </column>
       <column>
