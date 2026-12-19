@@ -618,4 +618,4 @@ grant execute on function public.bank_statement_lines_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1208);
+select public.set_deskilo_schema_version(1207);
