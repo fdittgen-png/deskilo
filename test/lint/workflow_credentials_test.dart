@@ -99,8 +99,10 @@ void main() {
     expect(run, isNot(contains('2>&1')));
   });
 
-  test('an unconfigured instance doctor cannot end a scheduled run green', () {
+  test('an unconfigured instance doctor says so on a scheduled run', () {
     // #3871 -- run the gate step's own script with the secrets empty.
+    // 19 Dec 2026: the schedule no longer ends red without the secrets (an
+    // owner step held master red); it ends with a notice and examines nothing.
     final run =
         _step('instance-doctor', 'doctor', 'Are the secrets there')['run']
             as String;
@@ -123,12 +125,14 @@ void main() {
       }
 
       final scheduled = gate('schedule');
+      expect(scheduled.exitCode, 0, reason: 'a schedule without secrets');
+      expect('${scheduled.stdout}', contains('::notice::'));
+      expect('${scheduled.stdout}', contains('examined nothing'));
       expect(
-        scheduled.exitCode,
-        isNot(0),
-        reason: 'a schedule that examined nothing',
+        File('${dir.path}/out').readAsStringSync(),
+        contains('ready=false'),
+        reason: 'nothing is examined without the secrets',
       );
-      expect('${scheduled.stdout}', contains('::error::'));
       // A manual run may still explain and stop.
       final manual = gate('workflow_dispatch');
       expect(manual.exitCode, 0);
