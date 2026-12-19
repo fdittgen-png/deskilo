@@ -284,7 +284,7 @@ DemoSpaceStores _home(DemoFixture fixture, _Orders orders) {
     key: DemoSpaceKey.home,
     buying: buying,
     orders: homeOrders,
-    bank: seedDemoBankStatements(fixture.money, now),
+    bank: seedDemoBankStatements(fixture.money, now, bills: DemoPurchaseBankBills(buying.purchases, demoFirstSpaceId)),
     // #1869 in memory; #2365 posts the demo money and its supplier bills.
     books: demoMainBooks(fixture, buying),
     periods: periods,

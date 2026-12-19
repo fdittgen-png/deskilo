@@ -1159,6 +1159,8 @@
   "bankBatchSettles": "Begleicht {invoice} von {member}",
   "bankBatchTitle": "Diese Zuordnungen bestätigen?",
   "bankBatchTotal": "Summe in {currency}: {amount}",
+  "bankBillBasisIban": "vorgeschlagen: IBAN des Lieferanten",
+  "bankBillBasisName": "vorgeschlagen: Name des Lieferanten",
   "bankChooseMovement": "Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.",
   "bankConfirmReferences": "{count, plural, one{1 Zuordnung per Referenz bestätigen} other{{count} Zuordnungen per Referenz bestätigen}}",
   "bankConfirmedReferences": "{count, plural, one{1 Zahlung zugeordnet.} other{{count} Zahlungen zugeordnet.}}",
@@ -1210,6 +1212,7 @@
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
   "bankImportedOriginalLost": "{imported} Die Datei selbst konnte nicht aufbewahrt werden. Importieren Sie dieselbe Datei erneut, um sie aufzubewahren.",
+  "bankLineCustomerPayment": "Zahlung von {name}, in Rechnungen zuzuordnen",
   "bankLineDuplicate": "Duplikat",
   "bankLineKindCard": "Kartenzahlung",
   "bankLineKindCashWithdrawal": "Barabhebung",
@@ -1227,13 +1230,18 @@
   "bankLineRecorded": "Zahlung erfasst, noch keine Rechnung",
   "bankLineReview": "Möglicherweise bereits importiert: prüfen",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
+  "bankMatchAsPayment": "Noch keine Rechnung: Zahlung eines Kunden",
   "bankMatchConfirm": "Bestätigen",
   "bankMatchFailed": "Die Bewegung konnte nicht zugeordnet werden. Nichts wurde geändert.",
   "bankMatchNoInvoice": "Keine offene Rechnung in dieser Währung.",
   "bankMatchPick": "Die Rechnung, die diese Zahlung begleicht",
   "bankMatchTitle": "{amount} zuordnen",
   "bankNoticeMap": "Bewegungen zuordnen",
+  "bankOutBillDue": "fällig am {day}",
+  "bankOutBillLeft": "{what} · {amount} offen",
+  "bankOutBillsHeading": "Offene Rechnungen, die sie bezahlt",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
+  "bankOutPaymentsHeading": "Als geleistet gemeldete Zahlungen",
   "bankOutTitle": "Die als geleistet erfasste Zahlung",
   "bankPageBack": "Zurück zu den Auszügen",
   "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
@@ -1242,6 +1250,10 @@
   "bankPageMapHint": "Ein Geldeingang begleicht eine Rechnung. Ein Geldausgang wird mit einer als ausgeführt erfassten Zahlung abgeglichen. Nichts wird geschrieben, bevor Sie bestätigen.",
   "bankPageMapTitle": "2 · Bewegungen zuordnen",
   "bankPageStatements": "Importierte Auszüge",
+  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
+  "bankPayerConfirm": "Zahlung erfassen",
+  "bankPayerRequired": "Wählen Sie den Kunden.",
+  "bankPayerTitle": "Wessen Zahlung ist das?",
   "bankPreviewAccount": "Bankkonto",
   "bankPreviewAccountAddNew": "{account} als neues Konto anlegen",
   "bankPreviewAccountFailed": "Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.",
@@ -1355,6 +1367,10 @@
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
+  "bankRecordedBody": "{amount} von {name} wartet in Rechnungen unter Zu tun. Ordnen Sie den Betrag dort zu, gleichen Sie ihn hier mit einer Rechnung ab oder nehmen Sie ihn zurück, wenn es nicht das Geld dieses Kunden ist.",
+  "bankRecordedMatch": "Mit einer Rechnung abgleichen",
+  "bankRecordedOpenInvoices": "Rechnungen öffnen",
+  "bankRecordedTakeBack": "Zurücknehmen",
   "bankRefusedAtLine": "{reason} (Zeile {line})",
   "bankRefusedBadAmount": "Ein Betrag in der Datei ist kein gültiger Betrag. Nichts wurde importiert.",
   "bankRefusedBadCurrency": "Die Datei enthält eine unbekannte Währung oder mehrere Währungen auf einem Konto. Nichts wurde importiert.",
@@ -1377,6 +1393,8 @@
   "bankStatementsIntro": "Importieren Sie die Dateien, die Ihre Bank erstellt. Jede Bewegung wird nur einmal gelesen; die Zahlungen werden ihren Rechnungen zugeordnet, sobald Sie bestätigen.",
   "bankStatementsLoadFailed": "Die Kontoauszüge konnten nicht geladen werden.",
   "bankStatementsTitle": "Kontoauszüge",
+  "bankTakeBackBody": "Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.",
+  "bankTakeBackTitle": "Diese Zahlung zurücknehmen?",
   "bankUnattachedAssign": "Einem Konto hinzufügen",
   "bankUnattachedHint": "Diese Namen gehören noch zu keinem Konto: Fügen Sie jeden den Namen seines Kontos hinzu.",
   "bankUnattachedRow": "{name} ({currency}): {count, plural, one{{count} Auszug} other{{count} Auszüge}}",
@@ -1385,6 +1403,7 @@
   "bankUndoConfirm": "Rückgängig machen",
   "bankUndoReasonLabel": "Grund der Rücknahme",
   "bankUndoReasonRequired": "Geben Sie an, warum der Abgleich rückgängig gemacht wird.",
+  "bankUndoReverseBill": "Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen",
   "bankUndoTitle": "Diesen Abgleich rückgängig machen?",
   "bankUnmatchBody": "Die Rechnung ist wieder offen. Die Zahlung bleibt erfasst, und diese Bewegung kann ihr erneut zugeordnet werden. Die Zuordnung und der Grund der Rücknahme bleiben festgehalten. Die Zahlung bleibt bei diesem Mitglied: Sie kann erneut einer seiner Rechnungen zugeordnet werden, nicht der eines anderen Mitglieds.",
   "@bankUnmatchBody": {
@@ -4954,6 +4973,15 @@
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
+  "consumptionRefusedPrice": "Der Preis dieser Leistung beträgt jetzt {price}. Nichts wurde erfasst: Prüfen Sie ihn und erfassen Sie erneut.",
+  "@consumptionRefusedPrice": {
+    "description": "A service charge was refused because the unit price that applies is not the one shown (a deal began or ended, the catalogue changed); the price that applies",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionRefusedQuantity": "Die Menge muss zwischen 1 und 999 liegen. Es wurde nichts erfasst.",
   "consumptionRefusedStock": "Nicht genug auf Lager. Es wurde nichts erfasst.",
   "conversationAddPeople": "Mitglieder hinzufügen",
@@ -25675,6 +25703,7 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

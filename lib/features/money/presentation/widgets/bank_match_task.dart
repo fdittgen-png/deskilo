@@ -17,9 +17,10 @@ import '../../domain/bank/bank_records.dart';
 import '../bank_labels.dart';
 
 /// The invoice chosen for a movement, how an overpayment resolves, and
-/// the note a difference needs.
+/// the note a difference needs. #5136 L3 -- no invoice: the movement is taken
+/// as a customer's payment with no invoice yet.
 typedef BankMatchChoice = ({
-  OpenInvoice invoice,
+  OpenInvoice? invoice,
   MatchResolution overResolution,
   String note,
 });
@@ -32,10 +33,17 @@ Future<BankMatchChoice?> showBankMatchTask(
   required List<BankMatchSuggestion> suggestions,
   required List<OpenInvoice> others,
   String? proposed,
+  bool offerPayment = false,
 }) => showTask<BankMatchChoice>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _BankMatchTask(line: line, suggestions: suggestions, others: others, proposed: proposed),
+  builder: (_) => _BankMatchTask(
+    line: line,
+    suggestions: suggestions,
+    others: others,
+    proposed: proposed,
+    offerPayment: offerPayment,
+  ),
 );
 
 class _BankMatchTask extends StatefulWidget {
@@ -44,7 +52,11 @@ class _BankMatchTask extends StatefulWidget {
     required this.suggestions,
     required this.others,
     this.proposed,
+    this.offerPayment = false,
   });
+
+  /// #5136 L3 -- the movement may be taken as a customer's payment instead.
+  final bool offerPayment;
 
   final StoredBankLine line;
   final List<BankMatchSuggestion> suggestions;
@@ -183,6 +195,16 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
           ],
         ),
       actions: [
+        if (widget.offerPayment)
+          TextButton(
+            key: const ValueKey('bank-match-as-payment'),
+            onPressed: () => Navigator.of(context).pop<BankMatchChoice>((
+              invoice: null,
+              overResolution: _over,
+              note: '',
+            )),
+            child: Text(l10n.bankMatchAsPayment),
+          ),
         TextButton(
           key: const ValueKey('bank-match-cancel'),
           onPressed: () => Navigator.of(context).maybePop(),
