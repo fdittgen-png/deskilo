@@ -179,6 +179,9 @@ Deno.test("what is not a board's request is refused before the database", async 
     [post({ action: "tag.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
     [post({ action: "seat.read", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
     [post({ action: "kiosk.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
+    // #4457 -- a session command proves the board and its lease like any other
+    [post({ action: "command", device_id: DEVICE, secret: HASH, lease_token: "short", op: "session", args: {} }), 400, "pair_proof_invalid"],
+    [post({ action: "command", device_id: DEVICE, secret: HASH, lease_token: HASH, op: "session_reset", args: {} }), 400, "protocol_unsupported"],
   ];
   for (const [req, status, reason] of cases) {
     const d = db();

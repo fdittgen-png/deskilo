@@ -11,6 +11,7 @@
 #include "cfg.h"
 #include "device.h"
 #include "money_text.h"
+#include "session_ui.h"
 #include "strings.h"
 #include "trace.h"
 
@@ -306,6 +307,8 @@ static void clear_cb(lv_event_t *e) {
     lv_label_set_text(l, why);
     lv_obj_align(l, LV_ALIGN_CENTER, 0, 10);
 }
+void ui_session_open(void) { session_ui_show(); }
+static void drawer_cb(lv_event_t *e) { close_settings_cb(e); ui_session_open(); }
 static void open_settings_cb(lv_event_t *e) {
     if (s_settings) return;
     s_settings = lv_obj_create(lv_scr_act());
@@ -333,6 +336,12 @@ static void open_settings_cb(lv_event_t *e) {
     lv_obj_add_event_cb(b4, pairing_cb, LV_EVENT_CLICKED, NULL);
     lv_label_set_text(lv_label_create(b4), T(S_BTN_PAIRING));
     lv_label_set_text(lv_label_create(b2), T(S_BTN_CLEAR));
+    if (s_last && s_last->sess_on) {   // #4457 -- the till drawer: its session, cash in and out, the count and the close
+        lv_obj_t *b5 = lv_btn_create(s_settings);
+        lv_obj_align(b5, LV_ALIGN_TOP_RIGHT, 0, 48);
+        lv_obj_add_event_cb(b5, drawer_cb, LV_EVENT_CLICKED, NULL);
+        lv_label_set_text(lv_label_create(b5), T(S_BTN_DRAWER));
+    }
 }
 
 static void update_cb(lv_event_t *e) { s_port.send(CMD_REFRESH, 0, 0); }
@@ -1211,6 +1220,7 @@ void ui_refresh(const shared_t *cp) {
     else { if (!s_lay_on) lv_obj_clear_flag(s_pay, LV_OBJ_FLAG_HIDDEN); lv_obj_add_flag(s_retry, LV_OBJ_FLAG_HIDDEN); }
     if (s_lay_on) lay_refresh(cp, payable);
     if (cp->phase == PH_CASH) cash_open(cp->due, cp->roll.currency); else cash_close();
+    session_ui_refresh(cp, &s_port);   // #4457
 }
 
 

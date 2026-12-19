@@ -4467,11 +4467,20 @@ routine public.cost_allocation_rules_v1(p_workspace_id uuid) -> jsonb | function
 routine public.counter_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:66c1d614d21a
 routine public.counter_adapter_on(p_workspace_id uuid, p_adapter text) -> boolean | function | definer | stable | exec:service_role | body:6808e9df02df
 routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:2799d9dd3b95
+routine public.counter_board_cash_entry_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:778159c5de16
 routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8e18abf6acd2
+routine public.counter_board_day_close_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e1b74b28d136
+routine public.counter_board_day_report_v1(p_workspace_id uuid, p_till_id uuid, p_day_close_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:91f25b245678
+routine public.counter_board_day_summary(p_close jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:c79e2b603428
 routine public.counter_board_open_draft_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e58796e7316
 routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4eb28d66af6
 routine public.counter_board_receipt_finalize_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:03ffb93755a1
 routine public.counter_board_receipt_of_till(p_workspace_id uuid, p_till_id uuid, p_receipt_id uuid) -> void | function | definer | stable | exec:service_role | body:69fcf532664c
+routine public.counter_board_session_close_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d4ae193dad3
+routine public.counter_board_session_expected_v1(p_workspace_id uuid, p_till_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:50a6c869e19d
+routine public.counter_board_session_of_till(p_workspace_id uuid, p_till_id uuid, p_session_id uuid) -> void | function | definer | stable | exec:service_role | body:7167dd6a83aa
+routine public.counter_board_session_open_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_float_minor bigint, p_denominations jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2acbd527e53b
+routine public.counter_board_session_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:08cace7c29a4
 routine public.counter_cash_entries_reason() -> trigger | function | definer | volatile | exec:service_role | body:e85dc5f68e6b
 routine public.counter_cash_entry_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text, p_purchase_document_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:93b3ccb22c20
 routine public.counter_cash_reason_active(p_workspace_id uuid, p_code text, p_process text) -> boolean | function | definer | stable | exec:service_role | body:e5b089ec5b57

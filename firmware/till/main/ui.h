@@ -15,6 +15,7 @@ typedef struct {
     bool (*raw_touch)(int *rx, int *ry);               // the raw touch, for calibrating
     void (*save_cal)(const touch_cal_t *cal);          // a calibration taken: applied and kept
     void (*layout)(board_layout_t *out);               // #4589 the published layout the board holds, copied
+    void (*session)(const session_form_t *f);          // #4457 a change of the till's session, or a reload, retry, ...
 } ui_port_t;
 
 void ui_init(const ui_port_t *port);
@@ -37,3 +38,6 @@ void ui_calibrate(void);
 // while it is up, it closes (BOOT pressed again, or a tap on a touch board).
 void ui_toggle_pairing(const char *payload, const char *fp, const char *readable);
 bool ui_pairing_shown(void);
+// #4457 -- the till drawer's panel (session_ui.c): opened by hand from the settings, or by itself while the till is not
+// open; the host tests open it too.
+void ui_session_open(void);

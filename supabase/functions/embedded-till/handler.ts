@@ -19,6 +19,8 @@
 //   POST { action: "tag.read", device_id, secret }                                 #4472 a price tag's one item
 //   POST { action: "seat.read", device_id, secret }                                #4473 a seat display's one place
 //   POST { action: "kiosk.read", device_id, secret }                               #4761 a kiosk's level and its places
+// #4457 -- the till's session through the same command: session, session_open, cash_entry, session_expected,
+// session_close, day_close and day_report, each of the lease's till only.
 // A command is one of COMMANDS: the workspace and the till come from the lease, never from the board, and the call goes
 // to the till's existing function with the cashier's own access token (stored encrypted, AES-GCM, by this function's
 // key), so the function checks the cashier's rights and the features as for any person. Numbers keep every digit
@@ -41,6 +43,7 @@ import {
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok } from "../_shared/respond.ts";
 import { amountOf, catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR, responseScope } from "./contract.ts";
+import { SESSION_COMMANDS, SESSION_WRITES, sessionArgOk } from "./session.ts";
 import { type TseCall, withTse } from "./tse.ts";
 
 export type Rpc = (
@@ -80,7 +83,10 @@ export const COMMANDS: Record<string, { fn: string; args: readonly string[] }> =
   // #4519 -- what the board reads, of its lease's till only (1004)
   catalogue: { fn: "counter_board_catalogue_v1", args: ["max"] },
   roll: { fn: "counter_board_open_draft_v1", args: [] },
+  // #4457 -- the till's session, its cash in and out, its count and close and the day close (session.ts)
+  ...SESSION_COMMANDS,
 };
+
 
 /** The largest command a board sends: a basket of its lines. Enrollment stays at [MAX_BODY_BYTES]. */
 export const MAX_COMMAND_BYTES = 16384; // not-mirrored: the request size of the function
@@ -219,6 +225,7 @@ function commandArgs(op: string, args: ExactValue | undefined): Record<string, E
     if (key === "expected_revision" && !(v === null || v === undefined || (asI64(v) !== null && (v as bigint) >= 0n))) return null;
     if (key === "max" && !(v === undefined || (asI64(v) !== null && (v as bigint) >= 1n && (v as bigint) <= 32n))) return null;
     if ((key === "lines" || key === "tenders") && !Array.isArray(v)) return null;
+    if (!sessionArgOk(key, v)) return null;   // #4457 -- a session command's values, each of its one form
     if (v !== undefined) out[key] = v;
   }
   return out;
@@ -420,9 +427,13 @@ async function command(body: { [key: string]: ExactValue }, deps: Deps): Promise
     call.p_receipt_id = given.receipt_id ?? null;
     call.p_expected_revision = given.expected_revision ?? null;
     call.p_tenders = given.tenders;
+  } else if (op !== "readiness") {
+    // #4457 -- a session command: the lease's till, then each of the command's values in its order, an absent one null
+    call.p_till_id = str(data.till_id);
+    for (const key of COMMANDS[op].args) call[`p_${key}`] = given[key] ?? null;
   }
   logLine("info", "embedded-till", "command", { op, terminal: str(data.terminal_id), member: str(data.member_id) });
-  const financial = op === "draft" || op === "finalize";
+  const financial = op === "draft" || op === "finalize" || SESSION_WRITES.has(op);
   const scope = financial ? responseScope(str(data.workspace_id), device, given) : undefined;
   const rest = deps.rest;
   const send = () => forward(COMMANDS[op].fn, stringifyExact(call), bearer, rest, financial, op === "catalogue", scope);

@@ -40,3 +40,13 @@ esp_err_t pending_drop(void);
 #include "board.h"
 esp_err_t touch_cal_save(const touch_cal_t *cal);
 bool touch_cal_load(touch_cal_t *out);
+
+// #4457 -- a till session's change, kept in the same partition before it is sent (session.h): found again after a
+// restart and asked again as the same request. And whether the till's session is open on this board, so its setup is
+// kept while it is, even before the server answers again.
+#include "session.h"
+esp_err_t session_keep(const session_attempt_t *a);
+bool session_kept(session_attempt_t *out);
+esp_err_t session_forget(void);
+esp_err_t session_open_keep(bool open);
+bool session_open_kept(void);

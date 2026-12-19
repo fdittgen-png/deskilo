@@ -87,3 +87,56 @@ bool touch_cal_load(touch_cal_t *out) {
     nvs_close(h);
     return ok;
 }
+
+// ---- #4457 the till session's change and whether its session is open (namespace "sess") ----
+esp_err_t session_keep(const session_attempt_t *a) {
+    uint8_t blob[SESSION_BLOB];
+    if (session_attempt_encode(a, blob, sizeof blob) != SESSION_BLOB) return ESP_ERR_INVALID_SIZE;
+    nvs_handle_t h;
+    esp_err_t e = nvs_open_from_partition(PART, "sess", NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    e = nvs_set_blob(h, "change", blob, sizeof blob);
+    if (e == ESP_OK) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
+bool session_kept(session_attempt_t *out) {
+    nvs_handle_t h;
+    if (nvs_open_from_partition(PART, "sess", NVS_READONLY, &h) != ESP_OK) return false;
+    uint8_t blob[SESSION_BLOB];
+    size_t n = sizeof blob;
+    // a blob of another size, mark or checksum is not this firmware's change: it is never sent
+    bool ok = nvs_get_blob(h, "change", blob, &n) == ESP_OK && session_attempt_decode(blob, n, out);
+    nvs_close(h);
+    return ok;
+}
+
+esp_err_t session_forget(void) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open_from_partition(PART, "sess", NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    e = nvs_erase_key(h, "change");
+    if (e == ESP_OK || e == ESP_ERR_NVS_NOT_FOUND) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
+esp_err_t session_open_keep(bool open) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open_from_partition(PART, "sess", NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    e = nvs_set_u8(h, "open", open ? 1 : 0);
+    if (e == ESP_OK) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
+bool session_open_kept(void) {
+    nvs_handle_t h;
+    if (nvs_open_from_partition(PART, "sess", NVS_READONLY, &h) != ESP_OK) return false;
+    uint8_t v = 0;
+    bool open = nvs_get_u8(h, "open", &v) == ESP_OK && v == 1;
+    nvs_close(h);
+    return open;
+}
