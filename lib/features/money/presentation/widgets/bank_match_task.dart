@@ -3,9 +3,13 @@
 // #2380 — which invoice money in settles: the suggestions first, with why;
 // then every other open invoice in its currency; how an overpayment resolves
 // and the note a difference needs. It is a form, so it opens as a task.
+// BK1 (#5213) — before any invoice, the payments customers declared of the
+// movement's amount: one alone is chosen for the person, two or more are
+// shown and none is chosen; a person always confirms.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -23,13 +27,19 @@ import '../bank_labels.dart';
 enum BankOtherEnd { payment, payout, setAside }
 
 /// The invoice chosen for a movement, how an overpayment resolves, and
-/// the note a difference needs; or #5136 [other], with no invoice.
+/// the note a difference needs; or #5136 [other], with no invoice; or BK1
+/// (#5213) the payment a customer declared that it is ([declared]).
 typedef BankMatchChoice = ({
   OpenInvoice? invoice,
   MatchResolution overResolution,
   String note,
   BankOtherEnd? other,
+  DeclaredPayment? declared,
 });
+
+/// BK1 (#5213) -- the choice of the declared payment [id] in the task, also
+/// as the proposal chosen beside the movement at the desk.
+String bankDeclaredChoice(String id) => 'declared:$id';
 
 /// Asks which invoice [line] settles, as a task (a sheet on a phone, a side panel at the desk): [suggestions] first,
 /// then [others]; [proposed] is the invoice chosen beside the movement at the desk. Null when left.
@@ -83,7 +93,13 @@ class _BankMatchTask extends StatefulWidget {
 class _BankMatchTaskState extends State<_BankMatchTask> {
   final _note = TextEditingController();
   late String? _invoiceId =
-      widget.proposed ?? widget.suggestions.firstOrNull?.invoice.id;
+      widget.proposed ??
+      switch (widget.line.declaredCandidates) {
+        [final only] => bankDeclaredChoice(only.id),
+        [] => widget.suggestions.firstOrNull?.invoice.id,
+        // Two declared payments of one amount: the person picks.
+        _ => null,
+      };
   MatchResolution _over = MatchResolution.overCreditNote;
   String? _error;
 
@@ -103,7 +119,21 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
     return null;
   }
 
+  /// BK1 (#5213) -- the declared payment chosen, if one is.
+  DeclaredPayment? get _declared =>
+      widget.line.declaredCandidates.where((p) => bankDeclaredChoice(p.id) == _invoiceId).firstOrNull;
+
   void _submit() {
+    if (_declared case final declared?) {
+      Navigator.of(context).pop<BankMatchChoice>((
+        invoice: null,
+        overResolution: _over,
+        note: '',
+        other: null,
+        declared: declared,
+      ));
+      return;
+    }
     final invoice = _invoice;
     if (invoice == null) return;
     final paid = widget.line.amountCents;
@@ -119,12 +149,13 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
       overResolution: _over,
       note: _note.text.trim(),
       other: null,
+      declared: null,
     ));
   }
 
   /// #5136 -- no invoice: [end] instead.
   void _other(BankOtherEnd end) =>
-      Navigator.of(context).pop<BankMatchChoice>((invoice: null, overResolution: _over, note: '', other: end));
+      Navigator.of(context).pop<BankMatchChoice>((invoice: null, overResolution: _over, note: '', other: end, declared: null));
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +169,20 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
       title: Text('${i.number} · ${money.formatMinor(i.dueCents)}'),
       subtitle: Text(why == null ? i.memberName : '${i.memberName} · $why'),
     );
+    final day = appFormatOf(context).dates(DateShape.date);
+    final declared = widget.line.declaredCandidates;
+    // BK1 (#5213) -- a payment a customer declared: who, when, and how many invoices it settled.
+    Widget declaredOption(DeclaredPayment p) => RadioRow<String>(
+      key: ValueKey('bank-match-declared-${p.id}'),
+      value: bankDeclaredChoice(p.id),
+      title: Text('${p.payer} · ${money.formatMinor(p.amountCents)}'),
+      subtitle: Text(
+        l10n.bankMatchDeclaredLine(
+          p.paidOn == null ? '' : day.format(p.paidOn!),
+          p.invoiceNumbers.length,
+        ),
+      ),
+    );
     return TaskChoice(
       title: l10n.bankMatchTitle(money.formatMinor(paid)),
       content: Column(
@@ -145,7 +190,7 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.bankMatchPick, style: Theme.of(context).textTheme.bodySmall),
-            if (widget.suggestions.isEmpty && widget.others.isEmpty)
+            if (widget.suggestions.isEmpty && widget.others.isEmpty && declared.isEmpty)
               Text(l10n.bankMatchNoInvoice, key: const ValueKey('bank-match-none'))
             else
               RadioGroup<String>(
@@ -158,7 +203,15 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
                 }),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (declared.isNotEmpty)
+                      Text(
+                        l10n.bankMatchDeclaredHeading,
+                        key: const ValueKey('bank-match-declared-heading'),
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                    for (final p in declared) declaredOption(p),
                     for (final s in widget.suggestions)
                       option(s.invoice, bankMatchBasisLabel(l10n, s.basis)),
                     for (final i in widget.others) option(i, null),
@@ -240,7 +293,7 @@ class _BankMatchTaskState extends State<_BankMatchTask> {
         ),
         FilledButton(
           key: const ValueKey('bank-match-confirm'),
-          onPressed: invoice == null ? null : _submit,
+          onPressed: invoice == null && _declared == null ? null : _submit,
           child: Text(l10n.bankMatchConfirm),
         ),
       ],

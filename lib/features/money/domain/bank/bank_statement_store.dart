@@ -140,4 +140,33 @@ abstract interface class BankStatementRepository {
     required String reason,
     required String requestId,
   });
+
+  /// BK1 (#5213) -- money in still open is attached to the payment a customer
+  /// declared and the business confirmed, [paymentLedgerId], of its amount: no
+  /// second credit, the invoices stay settled as they were. Its undo is
+  /// [unmatchIn], which detaches the line and leaves the payment as it is.
+  /// The same [requestId] again changes nothing.
+  Future<BankLineStatus?> attachDeclared(
+    String lineId, {
+    required String paymentLedgerId,
+    required String requestId,
+  });
+
+  /// BK1 (#5204) -- money out still open is the refund paid on the credit
+  /// note [invoiceId], refunded for its amount: the line names it and no
+  /// payment out is written. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> reconcileRefund(
+    String lineId, {
+    required String invoiceId,
+    required String requestId,
+  });
+
+  /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
+  /// again and the refund stays recorded. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> unreconcileRefund(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  });
 }

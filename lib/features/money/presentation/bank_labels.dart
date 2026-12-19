@@ -29,12 +29,19 @@ String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<Stri
         line.isMoneyIn ? l10n.bankLineOpen : l10n.bankLineMoneyOut,
       BankLineStatus.review => l10n.bankLineReview,
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
+      // BK1 (#5213) -- attached to a payment a customer declared: who, and how many invoices it settled.
+      BankLineStatus.recorded || BankLineStatus.matched when line.declaredPayment != null => l10n.bankLineDeclared(
+        _payerOf(line.declaredPayment!, names),
+        line.declaredPayment!.invoiceNumbers.length,
+      ),
       // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
       BankLineStatus.recorded when line.isCustomerPayment =>
         l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(line.invoiceNumber ?? ''),
       BankLineStatus.matched => l10n.bankLineMatched(line.invoiceNumber ?? ''),
+      // BK1 (#5204) -- the refund paid on a credit note.
+      BankLineStatus.reconciled when line.isRefund => l10n.bankLineRefund(line.invoiceNumber ?? ''),
       BankLineStatus.reconciled => l10n.bankLineReconciled,
       // #5136 L6, L8 -- the payout it is the arrival of; the kind it was set aside as.
       BankLineStatus.payout => l10n.bankLinePayout(
@@ -45,6 +52,9 @@ String bankLineStatusLabel(AppLocalizations l10n, StoredBankLine line, {Map<Stri
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
     };
+
+/// BK1 (#5213) -- the customer who declared [p]: the server's name, else the member's.
+String _payerOf(DeclaredPayment p, Map<String, String> names) => p.payer.isEmpty ? (names[p.memberId] ?? '') : p.payer;
 
 /// The names the payment providers give themselves, in every language (as the event lines name them).
 const _payoutProviderNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 'PayPal'};

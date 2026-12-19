@@ -138,6 +138,9 @@ class StoredBankLine {
     this.payout,
     this.payoutCandidates = const [],
     this.setAside,
+    this.declaredPayment,
+    this.declaredCandidates = const [],
+    this.refundCandidates = const [],
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -183,6 +186,16 @@ class StoredBankLine {
         null => null,
         final a => BankSetAside.fromJson(a),
       },
+      declaredPayment: switch (r.raw('declared_payment')) {
+        null => null,
+        final p => DeclaredPayment.fromJson(p),
+      },
+      declaredCandidates: [
+        for (final c in r.list('declared_candidates')) DeclaredPayment.fromJson(c),
+      ],
+      refundCandidates: [
+        for (final c in r.list('refund_candidates')) RefundCandidate.fromJson(c),
+      ],
     );
   }
 
@@ -229,7 +242,21 @@ class StoredBankLine {
   /// #5136 L8 -- the kind and note of a movement set aside.
   final BankSetAside? setAside;
 
+  /// BK1 (#5213) -- the payment a customer declared that money in is attached
+  /// to, and the declared payments money in still open could be (for a person
+  /// who may attach them).
+  final DeclaredPayment? declaredPayment;
+  final List<DeclaredPayment> declaredCandidates;
+
+  /// BK1 (#5204) -- the refunded credit notes money out still open could have
+  /// paid back (for a person who may reconcile it).
+  final List<RefundCandidate> refundCandidates;
+
   bool get isMoneyIn => amountCents > 0;
+
+  /// BK1 (#5204) -- money out that paid back the refund of the credit note
+  /// [invoiceNumber]; its undo reopens it.
+  bool get isRefund => !isMoneyIn && invoiceId != null && status == BankLineStatus.reconciled;
 
   /// This movement with its decision changed (the Demo keeps its lines so).
   StoredBankLine copyWith({
@@ -245,6 +272,9 @@ class StoredBankLine {
     List<BillCandidate>? billCandidates,
     List<PayoutCandidate>? payoutCandidates,
     ({PayoutCandidate? payout, BankSetAside? setAside})? end,
+    ({DeclaredPayment? payment})? declared,
+    List<DeclaredPayment>? declaredCandidates,
+    List<RefundCandidate>? refundCandidates,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -269,6 +299,9 @@ class StoredBankLine {
     payout: end == null ? payout : end.payout,
     payoutCandidates: payoutCandidates ?? this.payoutCandidates,
     setAside: end == null ? setAside : end.setAside,
+    declaredPayment: declared == null ? declaredPayment : declared.payment,
+    declaredCandidates: declaredCandidates ?? this.declaredCandidates,
+    refundCandidates: refundCandidates ?? this.refundCandidates,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

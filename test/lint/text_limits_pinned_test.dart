@@ -15,6 +15,7 @@
 import 'dart:io';
 
 import 'package:deskilo/core/text/text_limits.dart';
+import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/capability_state.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/einvoice_resolution.dart';
@@ -96,6 +97,8 @@ void main() {
     ('resolve_einvoice_manually_v1', 'p_evidence', einvoiceEvidenceWidth),
     ('set_capability_state_v1', 'p_reason', capabilityReasonWidth),
     ('release_purchase_hold_v1', 'p_reason', TextLimits.purchaseHoldReleaseReason),
+    // BK1 (#5213, #5204) -- the reason a bank line is detached or a refund's line reopened.
+    ('bank_line_unlink', 'p_reason', BankColumnWidths.unreconcileReason),
   ];
 
   for (final (function, parameter, width) in pairs) {

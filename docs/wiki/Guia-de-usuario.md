@@ -3101,6 +3101,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
 7. Dinero recibido de un proveedor de pagos: toque el movimiento y luego **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
 8. Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego **Apartar**. Elija **Qué es**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**.
+9. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
+10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque **Confirmar**.
 
 **Conviene saber**
 
@@ -3111,6 +3113,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.
 - Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.
 - **Reabrir** vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.
+- Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. **Separar** vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.
+- El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, que debe estar reembolsada por ese importe y confirmada. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
 
 <!-- anchor: user.money.use.catalogue -->

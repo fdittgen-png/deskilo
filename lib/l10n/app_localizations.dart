@@ -4657,6 +4657,24 @@ abstract class AppLocalizations {
   /// **'Value date column'**
   String get bankCsvValueDate;
 
+  /// BK1 #5213 Body of the dialog that detaches a movement from a declared payment: what changes and what does not.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement becomes open again. The customer\'s declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.'**
+  String get bankDetachBody;
+
+  /// BK1 #5213 Button that detaches a movement from a declared payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Detach'**
+  String get bankDetachConfirm;
+
+  /// BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared.
+  ///
+  /// In en, this message translates to:
+  /// **'Detach from the declared payment?'**
+  String get bankDetachTitle;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
@@ -4801,6 +4819,12 @@ abstract class AppLocalizations {
   /// **'{name}\'s payment, to assign in Invoices'**
   String bankLineCustomerPayment(String name);
 
+  /// BK1 #5213 Movement status: money in attached to a payment the customer declared and the business confirmed. payer is the customer's name, count the number of invoices the payment settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared payment of {payer} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}'**
+  String bankLineDeclared(String payer, int count);
+
   /// #2380 Movement status: a duplicate, settles nothing.
   ///
   /// In en, this message translates to:
@@ -4897,6 +4921,12 @@ abstract class AppLocalizations {
   /// **'Payment recorded, no invoice yet'**
   String get bankLineRecorded;
 
+  /// BK1 #5204 Movement status: money out that paid back the refund recorded on a credit note. number is the credit note's number, a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of credit note {number}'**
+  String bankLineRefund(String number);
+
   /// #2380 Movement status: it resembles a movement of another statement.
   ///
   /// In en, this message translates to:
@@ -4932,6 +4962,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get bankMatchConfirm;
+
+  /// BK1 #5213 Heading above the payments customers declared and the business confirmed, of the movement's amount, offered before any invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments the customer declared'**
+  String get bankMatchDeclaredHeading;
+
+  /// BK1 #5213 Second line of a declared payment offered for money in: the day the customer said they paid, and the number of invoices it settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {day} · {count, plural, =0{no invoice} one{{count} invoice} other{{count} invoices}}'**
+  String bankMatchDeclaredLine(String day, int count);
 
   /// #2380 Snack: the server refused the decision.
   ///
@@ -4992,6 +5034,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments reported as made'**
   String get bankOutPaymentsHeading;
+
+  /// BK1 #5204 Second line of a refunded credit note offered for money out: its number (a reference) and the day the refund was recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} · refunded {day}'**
+  String bankOutRefundLine(String number, String day);
+
+  /// BK1 #5204 Heading above the refunded credit notes a movement out may have paid back.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds paid on credit notes'**
+  String get bankOutRefundsHeading;
 
   /// #2380 Reconcile dialog title for money out.
   ///
@@ -5640,6 +5694,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say why the reconciliation is undone.'**
   String get bankUndoReasonRequired;
+
+  /// BK1 #5204 Body of the dialog that undoes the reconciliation of a refund's movement: what changes and what does not.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.'**
+  String get bankUndoRefundBody;
 
   /// #5136 4a Undo dialog switch: also reverse the payment of the bill the movement paid.
   ///

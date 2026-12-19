@@ -308,6 +308,9 @@ const Map<String, String> _notExported = {
   'provider_payouts':
       '#2380 — the payouts a payment provider reported: the provider issues and keeps '
           'them; the payments they carried are exported as ledger rows',
+  'bank_line_unlinks':
+      'BK1 of #5136 — the record of such a movement detached: it names a bank '
+          'line, its link record and a member of this server',
   'bank_line_unmatches':
       '#2380 — the record of a match of money in undone: it names a bank line, '
           'an invoice, a payment credit and two events of this server, which are '
@@ -324,6 +327,10 @@ const Map<String, String> _notExported = {
       '#5136 — the record of money in taken as a customer\'s payment: it names '
           'a bank line, a ledger entry and two members of this server, which are '
           'exported themselves',
+  'bank_line_links':
+      'BK1 of #5136 — the record of a bank movement attached to a declared '
+          'payment or to a refund: it names a bank line, a ledger entry or an '
+          'invoice, and a member of this server, which are exported themselves',
   'bank_line_payment_reversals':
       '#5136 — the record of such a payment taken back: it names a bank line, '
           'two ledger entries and two members of this server, which are '

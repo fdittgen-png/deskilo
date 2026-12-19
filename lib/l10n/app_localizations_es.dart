@@ -2885,6 +2885,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankCsvValueDate => 'Columna de la fecha valor';
 
   @override
+  String get bankDetachBody =>
+      'El movimiento vuelve a estar abierto. El pago declarado por el cliente queda como está y conserva las facturas que saldó. El motivo queda registrado.';
+
+  @override
+  String get bankDetachConfirm => 'Separar';
+
+  @override
+  String get bankDetachTitle => '¿Separar del pago declarado?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2982,6 +2992,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+      zero: 'ninguna factura',
+    );
+    return 'Pago declarado por $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicado';
 
   @override
@@ -3036,6 +3058,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineRecorded => 'Pago registrado, aún sin factura';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Reembolso de la factura rectificativa $number';
+  }
+
+  @override
   String get bankLineReview => 'Posiblemente ya importado: revíselo';
 
   @override
@@ -3056,6 +3083,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankMatchConfirm => 'Confirmar';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Pagos declarados por el cliente';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+      zero: 'ninguna factura',
+    );
+    return 'Pagado el $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3095,6 +3137,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankOutPaymentsHeading => 'Pagos declarados como hechos';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Rectificativa $number · reembolsada el $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Reembolsos de facturas rectificativas';
 
   @override
   String get bankOutTitle => 'El pago registrado como realizado';
@@ -3530,6 +3580,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indique por qué se deshace la conciliación.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados.';
 
   @override
   String get bankUndoReverseBill =>

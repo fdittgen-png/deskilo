@@ -211,6 +211,10 @@ const Map<String, String> _notExported = {
   'purchase_settlement_allocations':
       '#2574 — the append-only link from a claim to a payment; it names rows '
           'exported elsewhere (the payment, the ledger entry)',
+  'bank_line_unlinks':
+      'BK1 of #5136 — the append-only record of such a movement detached, with '
+          'its reason; it names who detached it (a member) but is an accounting '
+          'history of the space',
   'bank_line_unmatches':
       '#2380 — the append-only record of a match of money in undone; it records '
           'who undid it (a member) but is an accounting history of the space, '
@@ -229,6 +233,11 @@ const Map<String, String> _notExported = {
           'payment with no invoice; it names who took it (a member) but is an '
           'accounting history of the space, and the payment is a ledger row, '
           'exported with the ledger',
+  'bank_line_links':
+      'BK1 of #5136 — the append-only record of a bank movement attached to a '
+          'payment a customer declared, or to a refund paid on a credit note; it '
+          'names who attached it (a member) but is an accounting history of the '
+          'space, and posts nothing',
   'bank_line_payment_reversals':
       '#5136 — the append-only record of such a payment taken back; it names '
           'who took it back (a member) but is an accounting history of the '

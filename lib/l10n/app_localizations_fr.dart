@@ -2896,6 +2896,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankCsvValueDate => 'Colonne de la date de valeur';
 
   @override
+  String get bankDetachBody =>
+      'Le mouvement redevient ouvert. Le paiement déclaré par le client reste tel quel et garde les factures qu\'il a réglées. La raison du détachement reste enregistrée.';
+
+  @override
+  String get bankDetachConfirm => 'Détacher';
+
+  @override
+  String get bankDetachTitle => 'Détacher du paiement déclaré ?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file : $message';
   }
@@ -2993,6 +3003,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+      zero: 'aucune facture',
+    );
+    return 'Paiement déclaré par $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Doublon';
 
   @override
@@ -3047,6 +3069,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineRecorded => 'Paiement enregistré, sans facture';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Remboursement de l\'avoir $number';
+  }
+
+  @override
   String get bankLineReview => 'Peut-être déjà importé : à vérifier';
 
   @override
@@ -3068,6 +3095,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankMatchConfirm => 'Confirmer';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Paiements déclarés par le client';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+      zero: 'aucune facture',
+    );
+    return 'Payé le $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3106,6 +3148,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankOutPaymentsHeading => 'Paiements déclarés effectués';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Avoir $number · remboursé le $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Remboursements d\'avoirs';
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
@@ -3541,6 +3591,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indiquez pourquoi le rapprochement est annulé.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'Le mouvement redevient ouvert. Le remboursement de l\'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.';
 
   @override
   String get bankUndoReverseBill =>

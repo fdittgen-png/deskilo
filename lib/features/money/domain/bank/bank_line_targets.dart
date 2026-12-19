@@ -171,3 +171,87 @@ class BankSetAside {
 
 /// The longest note of a movement set aside (`bank_line_closures.note`).
 const int bankSetAsideNoteWidth = 300;
+
+/// BK1 (#5213) -- a payment a customer declared and the business confirmed,
+/// as the server lists it for the person who may attach money in to it: of
+/// the movement's exact amount in the business's currency, held by no other
+/// movement. Also the declared payment a movement is attached to. Attaching
+/// records nothing new: the payment already settled the invoices it names.
+@immutable
+class DeclaredPayment {
+  const DeclaredPayment({
+    required this.id,
+    required this.memberId,
+    required this.payer,
+    required this.amountCents,
+    this.paidOn,
+    this.invoiceNumbers = const [],
+  });
+
+  factory DeclaredPayment.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank declared payment');
+    final day = r.dateTimeOrNull('paid_on');
+    return DeclaredPayment(
+      id: r.string('id'),
+      memberId: r.stringOr('member_id'),
+      payer: r.stringOr('payer'),
+      amountCents: r.integer('amount_cents'),
+      paidOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+      invoiceNumbers: [
+        for (final n in r.list('invoice_numbers'))
+          if (n is String) n,
+      ],
+    );
+  }
+
+  /// The payment's credit (ledger_entries.id).
+  final String id;
+  final String memberId;
+
+  /// The customer's name; empty when the server could not name them.
+  final String payer;
+  final int amountCents;
+
+  /// The day the customer said they paid.
+  final DateTime? paidOn;
+
+  /// The invoices the payment settled, in their order.
+  final List<String> invoiceNumbers;
+}
+
+/// BK1 (#5204) -- a credit note refunded for the amount of a movement out,
+/// in its currency, that no movement paid back yet, as the server lists it
+/// for the person who may reconcile the movement.
+@immutable
+class RefundCandidate {
+  const RefundCandidate({
+    required this.invoiceId,
+    required this.number,
+    required this.customer,
+    required this.amountCents,
+    this.refundedOn,
+  });
+
+  factory RefundCandidate.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'bank refund');
+    final day = r.dateTimeOrNull('refunded_on');
+    return RefundCandidate(
+      invoiceId: r.string('id'),
+      number: r.stringOr('number'),
+      customer: r.stringOr('customer'),
+      amountCents: r.integer('amount_cents'),
+      refundedOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+    );
+  }
+
+  /// The credit note (invoices.id).
+  final String invoiceId;
+  final String number;
+  final String customer;
+
+  /// What was paid back, positive.
+  final int amountCents;
+
+  /// The day the refund was recorded.
+  final DateTime? refundedOn;
+}

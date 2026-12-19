@@ -2889,6 +2889,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankCsvValueDate => 'Spalte Valutadatum';
 
   @override
+  String get bankDetachBody =>
+      'Die Buchung ist wieder offen. Die vom Kunden gemeldete Zahlung bleibt, wie sie ist, und behält die Rechnungen, die sie beglichen hat. Der Grund bleibt erfasst.';
+
+  @override
+  String get bankDetachConfirm => 'Lösen';
+
+  @override
+  String get bankDetachTitle => 'Von der gemeldeten Zahlung lösen?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2986,6 +2996,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+      zero: 'keine Rechnung',
+    );
+    return 'Gemeldete Zahlung von $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplikat';
 
   @override
@@ -3040,6 +3062,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineRecorded => 'Zahlung erfasst, noch keine Rechnung';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Erstattung der Gutschrift $number';
+  }
+
+  @override
   String get bankLineReview => 'Möglicherweise bereits importiert: prüfen';
 
   @override
@@ -3061,6 +3088,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankMatchConfirm => 'Bestätigen';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Vom Kunden gemeldete Zahlungen';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '$count Rechnung',
+      zero: 'keine Rechnung',
+    );
+    return 'Bezahlt am $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3099,6 +3141,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankOutPaymentsHeading => 'Als geleistet gemeldete Zahlungen';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Gutschrift $number · erstattet am $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Erstattungen auf Gutschriften';
 
   @override
   String get bankOutTitle => 'Die als geleistet erfasste Zahlung';
@@ -3534,6 +3584,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Geben Sie an, warum der Abgleich rückgängig gemacht wird.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'Die Buchung ist wieder offen. Die Erstattung der Gutschrift bleibt erfasst. Der Abgleich und der Grund der Rücknahme bleiben erfasst.';
 
   @override
   String get bankUndoReverseBill =>

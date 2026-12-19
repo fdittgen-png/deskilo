@@ -25,11 +25,16 @@ const _demoAccount = 'CH9300762011623852957';
 const _demoPayoutCents = 18640;
 const _demoBankFeeCents = 950;
 
+/// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
+const _demoDeclaredCents = 36000;
+
 /// The demo space's last statement: two open invoices paid with the
 /// references printed on them (the QR reference and the RF creditor
 /// reference), one transfer whose payer gave neither, a reimbursement and a
 /// supplier's bill going out, #5136 L6 the card provider's payout arriving,
-/// and L8 the bank's monthly fee going out, to set aside.
+/// and L8 the bank's monthly fee going out, to set aside; BK1 a customer's
+/// transfer they already declared for three invoices (#5213), and the refund
+/// of a credit note going out (#5204).
 FakeBankStatementRepository seedDemoBankStatements(
   DemoMoney money,
   DateTime today, {
@@ -92,7 +97,23 @@ FakeBankStatementRepository seedDemoBankStatements(
     line(6, _demoPayoutCents, text: 'STRIPE PAYOUT po_DEMO_1', payer: 'Stripe Payments Europe'),
     // #5136 L8 -- the bank's monthly fee: set aside, nothing recorded.
     line(7, -_demoBankFeeCents, text: 'Monthly account fee', payer: 'Postfinance'),
+    // BK1 (#5213) -- one transfer for three invoices, which the customer already declared (below).
+    line(8, _demoDeclaredCents, text: 'Invoices March to May', payer: 'Atelier Nord'),
+    // BK1 (#5204) -- the refund paid on a credit note, when the space refunded one.
+    if (_refunded(money, currency) case final r?)
+      line(9, -r.amountCents, text: 'Refund ${r.number}', payer: r.customer),
   ];
+  repo.declaredPayments.add((
+    payment: DeclaredPayment(
+      id: 'demo-declared-1',
+      memberId: '',
+      payer: 'Atelier Nord',
+      amountCents: _demoDeclaredCents,
+      paidOn: DateTime.utc(day.year, day.month, day.day - 2), // the customer said: two days before
+      invoiceNumbers: const ['DEMO-031', 'DEMO-032', 'DEMO-033'],
+    ),
+    currency: currency,
+  ));
   repo.payouts.add((
     payout: PayoutCandidate(
       id: 'demo-payout-1',
@@ -138,6 +159,18 @@ FakeBankStatementRepository seedDemoBankStatements(
   repo.originals['ws-1/$reportDigest'] = Uint8List.fromList(reportBytes);
   repo.seedStatement(reportStatement, reportDigest, 'demo-report-camt053.xml');
   return repo;
+}
+
+/// BK1 (#5204) -- the first credit note of the Demo's space refunded and confirmed, in [currency].
+({String number, String customer, int amountCents})? _refunded(DemoMoney money, String currency) {
+  for (final i in money.invoices) {
+    final m = money.invoiceMatchesStore[i.id];
+    if (i.workspaceId == 'ws-1' && i.totalCents < 0 && !i.isVoided && i.currency == currency &&
+        m != null && m.settles == MatchResolution.refunded && !m.pending) {
+      return (number: i.number, customer: i.memberName, amountCents: m.paidCents);
+    }
+  }
+  return null;
 }
 
 // #4496 -- the Demo's bank accounts, beside its statements: the account the Demo's notification files are of (the

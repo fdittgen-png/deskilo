@@ -3101,6 +3101,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 6. Eine Bewegung, die einer eines anderen Auszugs gleicht: Tippen Sie darauf und wählen Sie **Es ist ein Duplikat** oder **Behalten**.
 7. Geldeingang von einem Zahlungsanbieter: Tippen Sie auf die Bewegung, dann auf **Eine Auszahlung eines Anbieters ist eingegangen**. Wählen Sie die Auszahlung und tippen Sie auf **Als eingegangen markieren**. Eine Auszahlung über denselben Betrag wird vorgeschlagen, wenn nur sie innerhalb der Tage des Zuordnungsfensters erwartet wird.
 8. Eine Bankgebühr, eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Beiseitelegen**. Wählen Sie **Was es ist**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**.
+9. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
+10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf **Bestätigen**.
 
 **Gut zu wissen**
 
@@ -3111,6 +3113,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - Eine als eingegangen markierte Auszahlung trägt nichts in die Bücher ein: Die enthaltenen Zahlungen und die Auszahlung selbst werden aus der Abrechnung des Anbieters erfasst. Eine Auszahlung geht über eine einzige Bewegung ein.
 - Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen.
 - **Wieder öffnen** öffnet den Eingang einer Auszahlung oder eine beiseitegelegte Bewegung wieder, mit einem Grund, der festgehalten bleibt.
+- Eine einer gemeldeten Zahlung zugeordnete Bewegung trägt nichts Neues ein: Die Zahlung hat ihre Rechnungen schon beglichen. Zwei gemeldete Zahlungen desselben Betrags werden beide gezeigt, keine ist vorgewählt. **Lösen** öffnet die Bewegung wieder, mit einem Grund, der festgehalten bleibt; die Zahlung behält ihre Rechnungen.
+- Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, die über diesen Betrag erstattet und bestätigt sein muss. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 <!-- anchor: user.money.use.catalogue -->

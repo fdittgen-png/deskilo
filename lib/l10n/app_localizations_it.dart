@@ -2882,6 +2882,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankCsvValueDate => 'Colonna della data valuta';
 
   @override
+  String get bankDetachBody =>
+      'Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com\'è e conserva le fatture che ha saldato. Il motivo resta registrato.';
+
+  @override
+  String get bankDetachConfirm => 'Stacca';
+
+  @override
+  String get bankDetachTitle => 'Staccare dal pagamento dichiarato?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2979,6 +2989,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '$count fattura',
+      zero: 'nessuna fattura',
+    );
+    return 'Pagamento dichiarato da $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicato';
 
   @override
@@ -3033,6 +3055,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineRecorded => 'Pagamento registrato, ancora senza fattura';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Rimborso della nota di credito $number';
+  }
+
+  @override
   String get bankLineReview => 'Forse già importato: da verificare';
 
   @override
@@ -3055,6 +3082,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankMatchConfirm => 'Confermi';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Pagamenti dichiarati dal cliente';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '$count fattura',
+      zero: 'nessuna fattura',
+    );
+    return 'Pagato il $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3093,6 +3135,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankOutPaymentsHeading => 'Pagamenti dichiarati come eseguiti';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Nota di credito $number · rimborsata il $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Rimborsi su note di credito';
 
   @override
   String get bankOutTitle => 'Il pagamento registrato come effettuato';
@@ -3528,6 +3578,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankUndoReasonRequired =>
       'Indichi perché la riconciliazione viene annullata.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell\'annullamento restano registrati.';
 
   @override
   String get bankUndoReverseBill =>

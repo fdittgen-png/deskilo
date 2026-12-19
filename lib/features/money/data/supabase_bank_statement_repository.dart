@@ -274,4 +274,37 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     'p_reason': reason,
     'p_request_id': requestId,
   });
+
+  @override
+  Future<BankLineStatus?> attachDeclared(
+    String lineId, {
+    required String paymentLedgerId,
+    required String requestId,
+  }) => _status('attach_bank_line_payment_v1', {
+    'p_line_id': lineId,
+    'p_payment_ledger_id': paymentLedgerId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> reconcileRefund(
+    String lineId, {
+    required String invoiceId,
+    required String requestId,
+  }) => _status('reconcile_bank_line_refund_v1', {
+    'p_line_id': lineId,
+    'p_invoice_id': invoiceId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> unreconcileRefund(
+    String lineId, {
+    required String reason,
+    required String requestId,
+  }) => _status('unreconcile_bank_line_refund_v1', {
+    'p_line_id': lineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+  });
 }

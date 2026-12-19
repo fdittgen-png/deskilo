@@ -34,6 +34,7 @@ import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
 import 'bank_line_decisions.dart';
+import 'bank_match_task.dart' show bankDeclaredChoice;
 import 'bank_reconciliation_button.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
@@ -317,6 +318,16 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                         leading: const Icon(Icons.more_horiz),
                         title: Text(l10n.bankChooseOtherEnd),
                         onTap: _busy ? null : () => _decide(list, item),
+                      ),
+                    // BK1 (#5213) -- the payments customers declared of its amount, before any invoice.
+                    for (final p in item.line.declaredCandidates)
+                      ListTile(
+                        key: ValueKey('bank-candidate-declared-${p.id}'),
+                        leading: const Icon(Icons.how_to_reg_outlined),
+                        title: Text(p.payer),
+                        subtitle: Text(context.l10n.bankMatchDeclaredHeading),
+                        trailing: Text(appFormatOf(context).moneyIn(item.line.currency).formatMinor(p.amountCents)),
+                        onTap: _busy ? null : () => _decide(list, item, proposed: bankDeclaredChoice(p.id)),
                       ),
                     for (final s in item.suggestions)
                       _candidate(list, item, s.invoice, suggested: true),

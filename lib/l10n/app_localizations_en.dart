@@ -2859,6 +2859,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankCsvValueDate => 'Value date column';
 
   @override
+  String get bankDetachBody =>
+      'The movement becomes open again. The customer\'s declared payment stays as it is and keeps the invoices it settled. Why it was detached stays on record.';
+
+  @override
+  String get bankDetachConfirm => 'Detach';
+
+  @override
+  String get bankDetachTitle => 'Detach from the declared payment?';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -2956,6 +2966,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankLineDeclared(String payer, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+      zero: 'no invoice',
+    );
+    return 'Declared payment of $payer · $_temp0';
+  }
+
+  @override
   String get bankLineDuplicate => 'Duplicate';
 
   @override
@@ -3010,6 +3032,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineRecorded => 'Payment recorded, no invoice yet';
 
   @override
+  String bankLineRefund(String number) {
+    return 'Refund of credit note $number';
+  }
+
+  @override
   String get bankLineReview => 'Possibly imported already: review it';
 
   @override
@@ -3030,6 +3057,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankMatchConfirm => 'Confirm';
+
+  @override
+  String get bankMatchDeclaredHeading => 'Payments the customer declared';
+
+  @override
+  String bankMatchDeclaredLine(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '$count invoice',
+      zero: 'no invoice',
+    );
+    return 'Paid $day · $_temp0';
+  }
 
   @override
   String get bankMatchFailed =>
@@ -3067,6 +3109,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankOutPaymentsHeading => 'Payments reported as made';
+
+  @override
+  String bankOutRefundLine(String number, String day) {
+    return 'Credit note $number · refunded $day';
+  }
+
+  @override
+  String get bankOutRefundsHeading => 'Refunds paid on credit notes';
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
@@ -3501,6 +3551,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankUndoReasonRequired => 'Say why the reconciliation is undone.';
+
+  @override
+  String get bankUndoRefundBody =>
+      'The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.';
 
   @override
   String get bankUndoReverseBill =>
