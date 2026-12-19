@@ -9971,6 +9971,12 @@ abstract class AppLocalizations {
   /// **'The board refused a step of the install. Unplug it, plug it in again and try again.'**
   String get boardInstallBoardRefused;
 
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'The board is plugged in, but the driver for its USB chip is not installed. Install the driver, plug the board in again and try again.'**
+  String get boardInstallDriverMissing;
+
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
   /// In en, this message translates to:
@@ -10096,6 +10102,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'install.json and the images it names, as the firmware build packages them.'**
   String get boardInstallPickHelper;
+
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'This computer refuses this port: it is switched off in the device manager or blocked by the computer\'s policy.'**
+  String get boardInstallPortDenied;
+
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'The port is gone: the cable was pulled, or the board restarted under another port. Plug it in again and pick its port.'**
+  String get boardInstallPortGone;
+
+  /// #5125 Settings › Devices: why this computer's serial port could not be used for a board install
+  ///
+  /// In en, this message translates to:
+  /// **'Another app is using this port. Close it (a serial monitor, another installer) and try again.'**
+  String get boardInstallPortInUse;
 
   /// A board package was refused: two picked files share one name (the name)
   ///
@@ -17271,6 +17295,54 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get devicesColStatus;
 
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'First try after (seconds)'**
+  String get devicesSearchFirst;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking after (minutes)'**
+  String get devicesSearchGiveUp;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for a board to name itself on a port (seconds)'**
+  String get devicesSearchHello;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'When a board this device hosts goes away (the cable pulled, the computer asleep, another port, the app started again), this device looks for it again by itself. These limits are kept on this device only.'**
+  String get devicesSearchHint;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts; [not a count: min, max] the bounds of the range a limit is chosen in
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number, from {min} to {max}.'**
+  String devicesSearchInvalid(int min, int max);
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Longest pause between tries (seconds)'**
+  String get devicesSearchLongest;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Not shorter than the first try.'**
+  String get devicesSearchShorterThanFirst;
+
+  /// #5125 Settings › Devices › Waits: how this device looks again for a board it hosts
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a board again'**
+  String get devicesSearchTitle;
+
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
@@ -17283,11 +17355,23 @@ abstract class AppLocalizations {
   /// **'Connect through this device'**
   String get devicesUsbConnect;
 
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {model} is the board model
+  ///
+  /// In en, this message translates to:
+  /// **'A {model} is plugged in, but the driver of its USB chip is not installed: it has no port yet. Install the driver, then plug the board in again.'**
+  String devicesUsbDriverMissing(String model);
+
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
   /// **'This port could not be opened. Check the cable, or close another app that uses it.'**
   String get devicesUsbFailed;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get devicesUsbForget;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
@@ -17312,6 +17396,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device was not allowed to use this USB port. Connect again and allow it when Android asks.'**
   String get devicesUsbRefused;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Flash port: the board\'s USB-to-serial chip'**
+  String get devicesUsbRoleFlash;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s own USB: where its link runs'**
+  String get devicesUsbRoleNative;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'A port of unknown kind'**
+  String get devicesUsbRoleUnknown;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Looking here for a board this device hosts.'**
+  String get devicesUsbSearching;
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id, {tries} the tries made so far
+  ///
+  /// In en, this message translates to:
+  /// **'Board {id} is away from this device. Looking for it again: {tries, plural, =0{no try yet} one{1 try so far} other{{tries} tries so far}}.'**
+  String devicesUsbSought(String id, int tries);
+
+  /// #5125 Settings › Devices: boards this device hosts over USB, found again by themselves; {id} is the board id
+  ///
+  /// In en, this message translates to:
+  /// **'Board {id} was not found again. Plug it in and connect it through this device.'**
+  String devicesUsbSoughtGaveUp(String id);
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///

@@ -6390,6 +6390,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Terminal hat einen Schritt abgelehnt. Ziehen Sie es ab, stecken Sie es wieder ein und versuchen Sie es erneut.';
 
   @override
+  String get boardInstallDriverMissing =>
+      'Das Terminal ist eingesteckt, aber der Treiber für seinen USB-Chip ist nicht installiert. Installieren Sie den Treiber, stecken Sie das Terminal erneut ein und versuchen Sie es noch einmal.';
+
+  @override
   String get boardInstallFailed =>
       'Die Installation wurde abgebrochen. Prüfen Sie das Kabel, schließen Sie andere Apps, die diesen Anschluss nutzen, und versuchen Sie es erneut.';
 
@@ -6469,6 +6473,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json und die darin genannten Abbilder, so wie der Firmware-Build sie packt.';
+
+  @override
+  String get boardInstallPortDenied =>
+      'Dieser Computer verweigert den Anschluss: Er ist im Geräte-Manager deaktiviert oder durch eine Richtlinie des Computers gesperrt.';
+
+  @override
+  String get boardInstallPortGone =>
+      'Der Anschluss ist weg: Das Kabel wurde gezogen oder das Terminal hat an einem anderen Anschluss neu gestartet. Stecken Sie es wieder ein und wählen Sie seinen Anschluss.';
+
+  @override
+  String get boardInstallPortInUse =>
+      'Eine andere App nutzt diesen Anschluss. Schließen Sie sie (einen seriellen Monitor, ein anderes Installationsprogramm) und versuchen Sie es erneut.';
 
   @override
   String boardInstallRefusedDuplicateName(String file) {
@@ -11053,6 +11069,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesColStatus => 'Zustand';
 
   @override
+  String get devicesSearchFirst => 'Erster Versuch nach (Sekunden)';
+
+  @override
+  String get devicesSearchGiveUp => 'Suche beenden nach (Minuten)';
+
+  @override
+  String get devicesSearchHello =>
+      'Warten, bis sich ein Terminal an einem Anschluss meldet (Sekunden)';
+
+  @override
+  String get devicesSearchHint =>
+      'Wenn ein Terminal, das dieses Gerät verbindet, verschwindet (Kabel gezogen, Computer im Ruhezustand, anderer Anschluss, App neu gestartet), sucht dieses Gerät es von selbst wieder. Diese Grenzen werden nur auf diesem Gerät gespeichert.';
+
+  @override
+  String devicesSearchInvalid(int min, int max) {
+    return 'Eine ganze Zahl, von $min bis $max.';
+  }
+
+  @override
+  String get devicesSearchLongest =>
+      'Längste Pause zwischen zwei Versuchen (Sekunden)';
+
+  @override
+  String get devicesSearchShorterThanFirst =>
+      'Nicht kürzer als der erste Versuch.';
+
+  @override
+  String get devicesSearchTitle => 'Ein Terminal wiederfinden';
+
+  @override
   String devicesUsbBoard(String id, String firmware) {
     return 'Terminal $id, Firmware $firmware: über dieses Gerät verbunden';
   }
@@ -11061,8 +11107,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesUsbConnect => 'Über dieses Gerät verbinden';
 
   @override
+  String devicesUsbDriverMissing(String model) {
+    return 'Ein $model ist angeschlossen, aber der Treiber seines USB-Chips ist nicht installiert: Es hat noch keinen Anschluss. Installieren Sie den Treiber und schließen Sie das Terminal erneut an.';
+  }
+
+  @override
   String get devicesUsbFailed =>
       'Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.';
+
+  @override
+  String get devicesUsbForget => 'Vergessen';
 
   @override
   String get devicesUsbHint =>
@@ -11079,6 +11133,38 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicesUsbRefused =>
       'Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.';
+
+  @override
+  String get devicesUsbRoleFlash =>
+      'Installationsanschluss: der USB-Seriell-Chip des Terminals';
+
+  @override
+  String get devicesUsbRoleNative =>
+      'Der eigene USB des Terminals: hier läuft seine Verbindung';
+
+  @override
+  String get devicesUsbRoleUnknown => 'Ein Anschluss unbekannter Art';
+
+  @override
+  String get devicesUsbSearching =>
+      'Hier wird ein Terminal gesucht, das dieses Gerät verbindet.';
+
+  @override
+  String devicesUsbSought(String id, int tries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tries,
+      locale: localeName,
+      other: 'bisher $tries Versuche',
+      one: 'bisher 1 Versuch',
+      zero: 'noch kein Versuch',
+    );
+    return 'Terminal $id ist nicht mehr mit diesem Gerät verbunden. Es wird wieder gesucht: $_temp0.';
+  }
+
+  @override
+  String devicesUsbSoughtGaveUp(String id) {
+    return 'Terminal $id wurde nicht wiedergefunden. Schließen Sie es an und verbinden Sie es über dieses Gerät.';
+  }
 
   @override
   String get devicesUsbStop => 'Beenden';

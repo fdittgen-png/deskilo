@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4906 -- the serial ports of a device the app runs on natively: termios through FFI on macOS and Linux, the app's own
-// USB host channel on Android (usb_serial_android.dart). Windows gets its own implementation of the same interface;
-// until then it has none here.
+// USB host channel on Android (usb_serial_android.dart), and the Win32 API through FFI on Windows
+// (usb_serial_windows.dart, #5125).
 import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
@@ -11,15 +11,26 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../trace/trace_logger.dart';
+import 'board_usb_ids.dart';
 import 'usb_link_relay.dart';
+import 'usb_port_info.dart';
 import 'usb_serial.dart';
 import 'usb_serial_android.dart';
+import 'usb_serial_describe_posix.dart';
+import 'usb_serial_refusal.dart';
+import 'usb_serial_win32_ffi.dart';
+import 'usb_serial_windows.dart';
 
 UsbSerialPorts? usbSerialPorts() => Platform.isAndroid
     ? AndroidUsbSerialPorts.instance
     : (Platform.isMacOS || Platform.isLinux)
     ? PosixSerialPorts()
+    : Platform.isWindows
+    ? _windowsPorts
     : null;
+
+/// One for the app: it knows which ports the app holds, so a second open of one is refused as in use.
+final _windowsPorts = WindowsSerialPorts(Win32SerialFfi());
 
 /// #4906 -- a plain TCP connection of this computer to the installation: the board's TLS runs inside it, end to end.
 UsbLinkConnect? usbLinkConnect() =>
@@ -64,6 +75,8 @@ typedef _IoctlC = Int32 Function(Int32 fd, UnsignedLong request, VarArgs<(Pointe
 typedef _IoctlD = int Function(int fd, int request, Pointer<Uint8> arg);
 typedef _SpeedC = Int32 Function(Pointer<Uint8> attrs, UnsignedLong speed);
 typedef _SpeedD = int Function(Pointer<Uint8> attrs, int speed);
+typedef _FlockC = Int32 Function(Int32 fd, Int32 op);
+typedef _FlockD = int Function(int fd, int op);
 typedef _CloseC = Int32 Function(Int32 fd);
 typedef _CloseD = int Function(int fd);
 typedef _ErrnoC = Pointer<Int32> Function();
@@ -86,6 +99,7 @@ class PosixLibc {
       _close = l.lookupFunction<_CloseC, _CloseD>('close'),
       _fcntl = l.lookupFunction<_FcntlC, _FcntlD>('fcntl'),
       _ioctl = l.lookupFunction<_IoctlC, _IoctlD>('ioctl'),
+      _flock = l.lookupFunction<_FlockC, _FlockD>('flock'),
       _cfsetspeed = l.lookupFunction<_SpeedC, _SpeedD>('cfsetspeed'),
       _malloc = l.lookupFunction<_MallocC, _MallocD>('malloc'),
       _free = l.lookupFunction<_FreeC, _FreeD>('free'),
@@ -104,6 +118,7 @@ class PosixLibc {
   final _CloseD _close;
   final _FcntlD _fcntl;
   final _IoctlD _ioctl;
+  final _FlockD _flock;
   final _SpeedD _cfsetspeed;
   final _MallocD _malloc;
   final _FreeD _free;
@@ -154,6 +169,24 @@ class PosixLibc {
     }
   }
 
+  /// #5125 -- holds the port for this app alone: an exclusive lock no other program that asks for one gets
+  /// (`flock(LOCK_EX | LOCK_NB)`), and `TIOCEXCL`, so no other program opens it while the app holds it. The errno of a
+  /// refusal; 0 when held.
+  int holdAlone(int fd) {
+    if (_flock(fd, 2 | 4) != 0) return errno;
+    final request = Platform.isMacOS ? 0x2000740d : 0x540c;
+    return _ioctl(fd, request, nullptr) == 0 ? 0 : errno;
+  }
+
+  /// #5125 -- what an errno of opening a port means to the person: held elsewhere, refused by the computer, or gone.
+  UsbSerialProblem problemOf(int errno) => switch (errno) {
+    16 => UsbSerialProblem.inUse, // EBUSY: another program holds it alone
+    1 || 13 => UsbSerialProblem.accessDenied, // EPERM, EACCES
+    2 || 6 || 19 => UsbSerialProblem.gone, // ENOENT, ENXIO, ENODEV
+    _ when errno == again => UsbSerialProblem.inUse, // EWOULDBLOCK on the lock: another program holds it
+    _ => UsbSerialProblem.failed,
+  };
+
   /// `TIOCM_DTR` and `TIOCM_RTS`, the same on macOS and Linux.
   static const int dtrBit = 0x002, rtsBit = 0x004;
 
@@ -199,7 +232,7 @@ class PosixLibc {
 
 /// The ports of macOS (`/dev/cu.usbmodem*`, `/dev/cu.usbserial*`) and Linux (`/dev/ttyACM*`, `/dev/ttyUSB*`).
 @visibleForTesting
-class PosixSerialPorts implements UsbSerialPorts {
+class PosixSerialPorts implements UsbSerialPorts, UsbSerialDescribe {
   @override
   List<String> list() {
     final names = Platform.isMacOS
@@ -219,6 +252,24 @@ class PosixSerialPorts implements UsbSerialPorts {
 
   @override
   UsbSerialPort open(String path) => PosixSerialPort.open(path);
+
+  @override
+  List<UsbPortInfo> describe() {
+    final paths = list();
+    final ids = posixPortIds(paths);
+    return [
+      for (final p in paths)
+        switch (ids[p]) {
+          final i? => UsbPortInfo(
+            path: p,
+            vendorId: i.vendorId,
+            productId: i.productId,
+            boards: boardUsbMatches(i.vendorId, i.productId),
+          ),
+          null => UsbPortInfo(path: p),
+        },
+    ];
+  }
 }
 
 /// One port opened raw: termios' `cfmakeraw`, so no byte is translated, echoed or taken as a signal.
@@ -228,17 +279,21 @@ class PosixSerialPort implements UsbSerialPort, UsbSerialLines {
     _poll = Timer.periodic(const Duration(milliseconds: 10), (_) => _drain());
   }
 
-  /// Opens [path] raw and non-blocking; throws a [FileSystemException] when it cannot.
+  /// Opens [path] raw, non-blocking and for this app alone; throws [UsbSerialRefused] when it cannot: another program
+  /// holds it, the computer refuses it, or it is not there.
   factory PosixSerialPort.open(String path) {
     final c = PosixLibc.instance;
     final p = c.cString(path);
     final fd = c.open(p, c.openFlags);
     c.free(p);
     if (fd < 0) {
-      throw FileSystemException(
-        'the port cannot be opened (errno ${c.errno})',
-        path,
-      );
+      final errno = c.errno;
+      throw UsbSerialRefused(path, c.problemOf(errno), code: errno);
+    }
+    final held = c.holdAlone(fd);
+    if (held != 0) {
+      c.close(fd);
+      throw UsbSerialRefused(path, c.problemOf(held), code: held);
     }
     if (!c.makeRaw(fd)) {
       final errno = c.errno;

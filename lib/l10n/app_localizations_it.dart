@@ -6373,6 +6373,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il terminale ha rifiutato un passo dell\'installazione. Lo scolleghi, lo ricolleghi e riprovi.';
 
   @override
+  String get boardInstallDriverMissing =>
+      'Il terminale è collegato, ma il driver del suo chip USB non è installato. Installi il driver, ricolleghi il terminale e riprovi.';
+
+  @override
   String get boardInstallFailed =>
       'L\'installazione si è interrotta. Controlli il cavo, chiuda le altre app che usano questa porta e riprovi.';
 
@@ -6452,6 +6456,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get boardInstallPickHelper =>
       'install.json e le immagini che nomina, come le impacchetta la compilazione del firmware.';
+
+  @override
+  String get boardInstallPortDenied =>
+      'Questo computer rifiuta la porta: è disattivata in Gestione dispositivi o bloccata da un criterio del computer.';
+
+  @override
+  String get boardInstallPortGone =>
+      'La porta non c\'è più: il cavo è stato scollegato o il terminale si è riavviato su un\'altra porta. Lo ricolleghi e scelga la sua porta.';
+
+  @override
+  String get boardInstallPortInUse =>
+      'Un\'altra app sta usando questa porta. La chiuda (un monitor seriale, un altro programma di installazione) e riprovi.';
 
   @override
   String boardInstallRefusedDuplicateName(String file) {
@@ -11025,6 +11041,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicesColStatus => 'Stato';
 
   @override
+  String get devicesSearchFirst => 'Primo tentativo dopo (secondi)';
+
+  @override
+  String get devicesSearchGiveUp => 'Smettere di cercare dopo (minuti)';
+
+  @override
+  String get devicesSearchHello =>
+      'Attesa che un terminale si presenti su una porta (secondi)';
+
+  @override
+  String get devicesSearchHint =>
+      'Quando un terminale collegato da questo dispositivo scompare (cavo staccato, computer in sospensione, altra porta, app riavviata), questo dispositivo lo cerca di nuovo da solo. Questi limiti sono conservati solo su questo dispositivo.';
+
+  @override
+  String devicesSearchInvalid(int min, int max) {
+    return 'Un numero intero, da $min a $max.';
+  }
+
+  @override
+  String get devicesSearchLongest =>
+      'Pausa più lunga tra due tentativi (secondi)';
+
+  @override
+  String get devicesSearchShorterThanFirst =>
+      'Non più breve del primo tentativo.';
+
+  @override
+  String get devicesSearchTitle => 'Ritrovare un terminale';
+
+  @override
   String devicesUsbBoard(String id, String firmware) {
     return 'Terminale $id, firmware $firmware: collegato tramite questo dispositivo';
   }
@@ -11033,8 +11079,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicesUsbConnect => 'Collega tramite questo dispositivo';
 
   @override
+  String devicesUsbDriverMissing(String model) {
+    return 'È collegato un $model, ma il driver del suo chip USB non è installato: non ha ancora una porta. Installi il driver, poi ricolleghi il terminale.';
+  }
+
+  @override
   String get devicesUsbFailed =>
       'Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un\'altra app che la usa.';
+
+  @override
+  String get devicesUsbForget => 'Dimentica';
 
   @override
   String get devicesUsbHint =>
@@ -11051,6 +11105,38 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicesUsbRefused =>
       'Questo dispositivo non è stato autorizzato a usare questa porta USB. Colleghi di nuovo e lo consenta quando Android lo chiede.';
+
+  @override
+  String get devicesUsbRoleFlash =>
+      'Porta di installazione: il chip USB-seriale del terminale';
+
+  @override
+  String get devicesUsbRoleNative =>
+      'L\'USB proprio del terminale: qui passa il suo collegamento';
+
+  @override
+  String get devicesUsbRoleUnknown => 'Una porta di tipo sconosciuto';
+
+  @override
+  String get devicesUsbSearching =>
+      'Ricerca qui di un terminale che questo dispositivo collega.';
+
+  @override
+  String devicesUsbSought(String id, int tries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tries,
+      locale: localeName,
+      other: '$tries tentativi finora',
+      one: '1 tentativo finora',
+      zero: 'ancora nessun tentativo',
+    );
+    return 'Il terminale $id non è più collegato a questo dispositivo. Lo si cerca di nuovo: $_temp0.';
+  }
+
+  @override
+  String devicesUsbSoughtGaveUp(String id) {
+    return 'Il terminale $id non è stato ritrovato. Lo colleghi e lo connetta tramite questo dispositivo.';
+  }
 
   @override
   String get devicesUsbStop => 'Interrompi';

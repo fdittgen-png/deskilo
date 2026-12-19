@@ -115,5 +115,21 @@
   "devicesWaitClaim": "La prise du code par le terminal",
   "devicesWaitsSaved": "Les délais d'attente sont gardés sur cet appareil.",
   "devicePairingClaimTimedOut": "Le terminal n'a pas encore pris son code. Le code reste valable jusqu'à {time} : attendez encore, ou retirez-le.",
-  "devicesWaitsInvalid": "Un nombre entier de secondes, de {min} à {max}."
+  "devicesWaitsInvalid": "Un nombre entier de secondes, de {min} à {max}.",
+  "devicesUsbRoleFlash": "Port d'installation : la puce USB-série du terminal",
+  "devicesUsbRoleNative": "L'USB propre au terminal : là où passe sa liaison",
+  "devicesUsbRoleUnknown": "Un port de type inconnu",
+  "devicesUsbDriverMissing": "Un {model} est branché, mais le pilote de sa puce USB n'est pas installé : il n'a pas encore de port. Installez le pilote, puis rebranchez le terminal.",
+  "devicesUsbSearching": "Recherche ici d'un terminal que cet appareil relie.",
+  "devicesUsbSought": "Le terminal {id} n'est plus relié à cet appareil. Recherche en cours : {tries, plural, =0{aucun essai encore} one{1 essai jusqu'ici} other{{tries} essais jusqu'ici}}.",
+  "devicesUsbSoughtGaveUp": "Le terminal {id} n'a pas été retrouvé. Branchez-le et reliez-le par cet appareil.",
+  "devicesUsbForget": "Oublier",
+  "devicesSearchTitle": "Retrouver un terminal",
+  "devicesSearchHint": "Quand un terminal relié par cet appareil disparaît (câble débranché, ordinateur en veille, autre port, application redémarrée), cet appareil le recherche de lui-même. Ces limites sont gardées sur cet appareil seulement.",
+  "devicesSearchFirst": "Premier essai après (secondes)",
+  "devicesSearchLongest": "Pause la plus longue entre deux essais (secondes)",
+  "devicesSearchGiveUp": "Arrêter de chercher après (minutes)",
+  "devicesSearchHello": "Attente qu'un terminal se nomme sur un port (secondes)",
+  "devicesSearchInvalid": "Un nombre entier, de {min} à {max}.",
+  "devicesSearchShorterThanFirst": "Pas plus courte que le premier essai."
 }
