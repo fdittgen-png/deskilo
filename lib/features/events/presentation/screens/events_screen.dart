@@ -7,37 +7,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/controls_beside.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/payment_method.dart';
-import '../../../money/presentation/payment_method_labels.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/event_decision.dart';
 import '../../domain/notification_feed.dart';
-import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/attention_providers.dart';
 import '../../providers/event_providers.dart';
 import '../../providers/notification_filter_providers.dart';
-import '../event_destination.dart';
 import '../event_labels.dart';
-import '../event_lines.dart';
 import '../feed_notes.dart';
 import '../widgets/event_feed_facts.dart';
+import '../widgets/event_feed_tile.dart';
 import '../widgets/events_filter_bar.dart';
 import '../widgets/note_row.dart';
 import '../widgets/pending_decisions_section.dart';
-import '../widgets/validation_trail.dart';
 
 /// The Events space (spec §8.1): pending confirmations pinned on top,
 /// ONE mixed date-sorted feed below (#581) — messages and workspace
@@ -107,15 +101,6 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     unawaited(ref.read(updatesSeenProvider(scope).notifier).markOpened(categories: categories, newVisit: newVisit));
   }
 
-  String _line(
-    AppLocalizations l10n,
-    WorkspaceEvent event,
-    Map<String, String> names,
-    Map<String, String> targets,
-    MoneyFormat currency,
-  ) =>
-      eventLine(l10n, event, names, targets, currency, format: ref.watch(appFormatProvider));
-
   String _groupTitle(
     AppLocalizations l10n,
     FeedGrouping grouping,
@@ -168,151 +153,6 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     );
   }
 
-  IconData _icon(WorkspaceEvent event) {
-    if (event.type == EventType.reservation) {
-      return event.action == EventAction.cancelled ? Icons.event_busy : Icons.event_seat;
-    }
-    const icons = <EventType, IconData>{
-      EventType.payment: Icons.payments_outlined,
-      EventType.expense: Icons.receipt_long_outlined,
-      EventType.adjustment: Icons.tune,
-      EventType.serviceCharge: Icons.room_service_outlined,
-      EventType.quota: Icons.hourglass_top_outlined,
-      EventType.memberJoin: Icons.person_add_alt,
-      EventType.spaceReservation: Icons.meeting_room_outlined,
-      EventType.roleChange: Icons.admin_panel_settings_outlined,
-      EventType.invoicePayment: Icons.price_check_outlined,
-      EventType.reservationDelete: Icons.delete_outline,
-      EventType.invoiceWriteoff: Icons.money_off_csred_outlined,
-      EventType.invoiceReminder: Icons.notification_important_outlined,
-      EventType.invoiceIssued: Icons.receipt_outlined,
-      EventType.priceNegotiation: Icons.handshake_outlined,
-      EventType.expenseSchedule: Icons.event_repeat_outlined,
-      EventType.expenseRepartition: Icons.call_split,
-      EventType.usageCorrection: Icons.timelapse_outlined,
-      EventType.usageRecordDelete: Icons.playlist_remove_outlined,
-      EventType.paymentTermsChange: Icons.request_quote_outlined,
-      EventType.leaseChange: Icons.request_quote_outlined,
-      EventType.commitmentVariance: Icons.request_quote_outlined,
-      EventType.invoiceIssue: Icons.receipt_long_outlined,
-      EventType.invoiceVoid: Icons.cancel_presentation_outlined,
-      EventType.refund: Icons.undo_outlined,
-      EventType.memberStatusChange: Icons.person_off_outlined,
-      EventType.subscriptionChange: Icons.percent_outlined,
-      EventType.matrixChange: Icons.admin_panel_settings_outlined,
-      EventType.badgeSecurityAlert: Icons.security_outlined,
-      EventType.privacyIncident: Icons.privacy_tip_outlined,
-      EventType.settlementReview: Icons.rule_outlined,
-      EventType.kioskDevice: Icons.tablet_outlined,
-      EventType.paymentInstructionsChange: Icons.account_balance_outlined,
-      EventType.credentialChange: Icons.key_outlined,
-      EventType.paymentAttemptUnreadable: Icons.sync_problem_outlined,
-      EventType.stockCountOverdue: Icons.fact_check_outlined,
-      EventType.stockLow: Icons.inventory_2_outlined,
-      EventType.einvoiceOutcomeUnknown: Icons.mark_email_unread_outlined,
-      EventType.billingPartyLinkRequested: Icons.link_outlined, EventType.supplierPartyLink: Icons.link_outlined, EventType.sessionBooked: Icons.event_available_outlined, EventType.sessionReminder: Icons.alarm_outlined, EventType.sessionPlaceOffered: Icons.event_seat_outlined, EventType.sessionCalledOff: Icons.event_busy_outlined, EventType.sessionMoved: Icons.edit_calendar_outlined, EventType.sessionLateCheckIn: Icons.how_to_reg_outlined,
-    };
-    return icons[event.type] ?? Icons.info_outline;
-  }
-
-  String? _quorumProgress(
-    AppLocalizations l10n,
-    WorkspaceEvent event,
-    List<EventDecision> decisions,
-    List<ValidationPolicy> policies,
-  ) =>
-      eventQuorumProgress(l10n, event, decisions, policies);
-
-  /// #154 — the localized payment-method line for a payment event, or
-  /// null when the payload carries no known method (pre-#154 events, ''
-  /// = not specified, or a wire name from a newer app version).
-  String? _methodLine(AppLocalizations l10n, WorkspaceEvent event) {
-    if (event.type != EventType.payment) return null;
-    final method =
-        PaymentMethod.fromWire(event.payload['method'] as String?);
-    if (method == null) return null;
-    return paymentMethodLabel(l10n, method);
-  }
-
-  /// #636 — an auto-settled deletion (#629) is a rule firing, not a
-  /// colleague agreeing, and the feed has to say which one happened.
-  /// The server stamps `payload.auto_validated` on exactly those events;
-  /// a peer-reviewed deletion carries no such key and renders as before.
-  String? _autoValidatedNote(AppLocalizations l10n, WorkspaceEvent event) {
-    if (event.payload['auto_validated'] != true) return null;
-    return l10n.eventAutoValidated;
-  }
-
-  String _when(WorkspaceEvent event) => eventWhen(event, ref.watch(appFormatProvider), now: ref.read(clockProvider).now());
-
-  Widget _eventTile(
-    BuildContext context,
-    AppLocalizations l10n,
-    WorkspaceEvent event, {
-    required bool unread,
-    required EventFeedFacts facts,
-    int count = 1,
-  }) {
-    final decisions = facts.decisions[event.id] ?? const <EventDecision>[];
-    return ListTile(
-                        key: ValueKey('event-${event.id}'),
-                        onTap: eventTap(context, event),
-                        leading: Icon(_icon(event)),
-                        title: Text(
-                          count > 1
-                              ? l10n.eventLineRepeated(_line(l10n, event, facts.names, facts.targets, facts.currency), count)
-                              : _line(l10n, event, facts.names, facts.targets, facts.currency),
-                          style: unread
-                              ? const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                )
-                              : null,
-                        ),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // #636 — the same `· suffix` idiom the
-                            // pending card uses for quorum progress:
-                            // present only when the server flagged the
-                            // event as self-settled.
-                            Text(
-                              switch (_autoValidatedNote(l10n, event)) {
-                                final note? => '${_when(event)} · $note',
-                                null => _when(event),
-                              },
-                            ),
-                            // #154 — how the money moved; absent /
-                            // pre-#154 payloads render no method line.
-                            if (_methodLine(l10n, event)
-                                case final method?)
-                              Text(method),
-                            ValidationTrail(
-                              decisions: decisions,
-                              names: facts.names,
-                              sequential:
-                                  policyFor(event.type.dbName, facts.policies)
-                                      .sequential,
-                            ),
-                            // Quorum progress stays neutral: it only
-                            // renders while the event is pending, i.e.
-                            // before the quorum is satisfied (#196).
-                            if (_quorumProgress(
-                              l10n,
-                              event,
-                              decisions,
-                              facts.policies,
-                            ) case final progress?)
-                              Text(progress),
-                          ],
-                        ),
-                        // #196 — semantic outcome trailing: pending
-                        // waits, applied/confirmed succeeded (green),
-                        // rejected failed (red). Expired events carry no
-                        // outcome mark.
-                        trailing: eventOutcomeMark(context, event.status),
-      );
-  }
-
   Widget _emptyFeed(AppLocalizations l10n) => RefreshIndicator(
                 onRefresh: () async => invalidateBookingData(ref),
                 child: ListView(
@@ -339,58 +179,52 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
                         unread: unread,
                       ),
                     EventFeedItem(:final event, :final unread, :final count) =>
-                      _eventTile(
-                        context,
-                        l10n,
-                        event,
-                        unread: unread,
-                        count: count,
-                        facts: facts,
-                      ),
+                      EventFeedTile(event: event, unread: unread, count: count, facts: facts),
                   };
 
-  Widget _feedList(BuildContext context, AppLocalizations l10n, EventFeedFacts facts) {
+  /// What steers the feed: the decisions waiting for me and the filter lines.
+  List<Widget> _controls(EventFeedFacts facts, {required bool beside}) => [
+    // #546 — the bell's unread filter narrows the whole screen to what is
+    // new; the pending decisions step aside while it is on.
+    if (!facts.unreadOnly && facts.matchingPending.isNotEmpty) ...[
+      // #1306 — the same section the calendar shows when the bell is
+      // switched off.
+      PendingDecisionsSection(pending: facts.matchingPending),
+      if (!beside) const Divider(),
+    ],
+    EventsFilterLines(
+      filter: facts.filter,
+      unreadCount: facts.unreadCount,
+      groupingOn: facts.groupingOn,
+    ),
+  ];
+
+  /// The MIXED feed (#581): notes and events interleaved, date-sorted under
+  /// the user's direction of choice — optionally folded into groups (#598).
+  List<Widget> _entries(BuildContext context, AppLocalizations l10n, EventFeedFacts facts) {
     final grouping = facts.grouping;
-    return RefreshIndicator(
-              onRefresh: () async => invalidateBookingData(ref),
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                // #546 — the bell's unread filter narrows the whole
-                // screen to what is new; the pending decisions step
-                // aside while it is on.
-                if (!facts.unreadOnly && facts.matchingPending.isNotEmpty) ...[
-                  // #1306 — the same section the calendar shows when the
-                  // bell is switched off.
-                  PendingDecisionsSection(pending: facts.matchingPending),
-                  const Divider(),
-                ],
-                EventsFilterLines(
-                  filter: facts.filter,
-                  unreadCount: facts.unreadCount,
-                  groupingOn: facts.groupingOn,
-                ),
-                // The MIXED feed (#581): notes and events interleaved,
-                // date-sorted under the user's direction of choice —
-                // optionally folded into groups (#598).
-                for (final group in groupFeed(facts.feed, grouping, dayOf: ref.watch(businessDateOfProvider))) ...[
-                  if (grouping != FeedGrouping.none)
-                    _groupHeader(context, l10n, grouping, group, facts.names),
-                for (final item in group.items) _feedRow(context, l10n, item, facts),
-                ],
-                if (facts.feed.isEmpty)
-                  Padding(
-                    padding: AppSpacing.lgAll,
-                    child: Text(
-                      l10n.uxAlertsFilterEmpty,
-                      key: const ValueKey('notes-filter-empty'),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
-            );
+    return [
+      for (final group in groupFeed(facts.feed, grouping, dayOf: ref.watch(businessDateOfProvider))) ...[
+        if (grouping != FeedGrouping.none)
+          _groupHeader(context, l10n, grouping, group, facts.names),
+        for (final item in group.items) _feedRow(context, l10n, item, facts),
+      ],
+      if (facts.feed.isEmpty)
+        Padding(
+          padding: AppSpacing.lgAll,
+          child: Text(
+            l10n.uxAlertsFilterEmpty,
+            key: const ValueKey('notes-filter-empty'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+    ];
   }
+
+  Widget _refreshable(List<Widget> children) => RefreshIndicator(
+    onRefresh: () async => invalidateBookingData(ref),
+    child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: children),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -432,58 +266,36 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.notificationGrouping);
 
-    final body = switch (eventsAsync) {
-      AsyncData(value: final all) => Builder(
-          builder: (context) {
-            final pendingForMe = eventsAwaitingDecisionBy(myMember, all,
-                policies: policies, decisions: decisions);
-            final feed = buildNotificationFeed(
-              events: all
-                  .where((e) => !pendingForMe.contains(e))
-                  .toList(),
-              notes: notes,
-              unreadNoteIds: unreadIds,
-              eventsSeenBefore: seenBefore,
-              seenForCategory: scope == null ? null : ref.watch(updatesSeenProvider(scope)).value?.visitFor,
-              filter: filter,
-            );
-            if (all.isEmpty && notes.isEmpty) return _emptyFeed(l10n);
-            return _feedList(
-              context,
-              l10n,
-              EventFeedFacts(
-                filter: filter,
-                groupingOn: groupingOn,
-                feed: feed,
-                matchingPending: pendingForMe.where((event) => filter.categories.isEmpty ||
-                    filter.categories.contains(categoryOfEvent(event))).toList(),
-                unreadCount: inboxAttentionCount(
-                  pending: pendingForMe
-                      .where((e) =>
-                          filter.categories.isEmpty ||
-                          filter.categories.contains(categoryOfEvent(e)))
-                      .length,
-                  feed: feed,
-                ),
-                names: names,
-                targets: targets,
-                currency: currency,
-                decisions: decisions,
-                policies: policies,
-                myMemberId: myMember?.id,
-              ),
-            );
-          },
-        ),
-      // #4017 — what failed is said, with Retry.
-      AsyncError(:final error) => Center(
-          child: ReadFailureBanner(
-            error: error,
-            onRetry: () => ref.invalidate(eventsProvider),
-          ),
-        ),
-      _ => const LoadingView(),
-    };
+    EventFeedFacts? facts;
+    if (eventsAsync case AsyncData(value: final all) when all.isNotEmpty || notes.isNotEmpty) {
+      final pendingForMe = eventsAwaitingDecisionBy(myMember, all,
+          policies: policies, decisions: decisions);
+      final feed = buildNotificationFeed(
+        events: all
+            .where((e) => !pendingForMe.contains(e))
+            .toList(),
+        notes: notes,
+        unreadNoteIds: unreadIds,
+        eventsSeenBefore: seenBefore,
+        seenForCategory: scope == null ? null : ref.watch(updatesSeenProvider(scope)).value?.visitFor,
+        filter: filter,
+      );
+      final matchingPending = pendingForMe.where((event) => filter.categories.isEmpty ||
+          filter.categories.contains(categoryOfEvent(event))).toList();
+      facts = EventFeedFacts(
+        filter: filter,
+        groupingOn: groupingOn,
+        feed: feed,
+        matchingPending: matchingPending,
+        unreadCount: inboxAttentionCount(pending: matchingPending.length, feed: feed),
+        names: names,
+        targets: targets,
+        currency: currency,
+        decisions: decisions,
+        policies: policies,
+        myMemberId: myMember?.id,
+      );
+    }
     // NO SCAFFOLD, no app bar of its own (#702): the feed is one face
     // of the inbox, which owns the bar above it — the same arrangement
     // the member directory has had since #230.
@@ -495,6 +307,34 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     // possibly scrolled off, and the bell is gone.
     //
     // #606 — the feed's contextual how-to; gated inside the widget.
-    return ControlsFeedBody(controls: const [HelpHint(HelpHintId.events)], feed: body);
+    // #4795 — at the desk the how-to, the decisions and the filters stand
+    // in their own column beside the feed; on a phone they head its one
+    // column.
+    const hint = HelpHint(HelpHintId.events);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final shown = facts;
+        if (shown != null && ControlsBesideMetrics.fits(box)) {
+          return ControlsBeside(
+            id: 'events',
+            controls: [hint, ..._controls(shown, beside: true)],
+            content: _refreshable(_entries(context, l10n, shown)),
+          );
+        }
+        final body = switch (eventsAsync) {
+          _ when shown != null => _refreshable([..._controls(shown, beside: false), ..._entries(context, l10n, shown)]),
+          AsyncData() => _emptyFeed(l10n),
+          // #4017 — what failed is said, with Retry.
+          AsyncError(:final error) => Center(
+              child: ReadFailureBanner(
+                error: error,
+                onRetry: () => ref.invalidate(eventsProvider),
+              ),
+            ),
+          _ => const LoadingView(),
+        };
+        return ControlsFeedBody(controls: const [hint], feed: body);
+      },
+    );
   }
 }
