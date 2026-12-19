@@ -124,6 +124,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.settingsDevices,
   HelpAnchor.settingsDevicesInstall,
   MoneyHelpAnchor.moneyBankAccounts,
+  MoneyHelpAnchor.moneyBankLines,
   MoneyHelpAnchor.moneyExpenseCategories,
   MoneyHelpAnchor.moneySupplierContacts,
   MoneyHelpAnchor.moneyPaymentTermProfiles,
