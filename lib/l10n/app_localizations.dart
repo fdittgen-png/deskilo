@@ -72021,6 +72021,12 @@ abstract class AppLocalizations {
   /// **'We could not confirm whether the invoice was issued. Look again before issuing anything else.'**
   String get standaloneInvoiceUnknown;
 
+  /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String standaloneUnitDaysCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
   /// In en, this message translates to:

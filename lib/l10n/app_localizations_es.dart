@@ -45868,6 +45868,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos confirmar si la factura se emitió. Compruebe de nuevo antes de emitir otra.';
 
   @override
+  String standaloneUnitDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString días',
+      one: '$countString día',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitHour => 'hora';
 
   @override
