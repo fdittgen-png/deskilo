@@ -1,0 +1,22 @@
+{
+  "@@locale": "it",
+  "permBookOwnAppointments": "Prenotare appuntamenti per i miei clienti",
+  "permAllowsBookOwnAppointments": "Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.",
+  "sessionClientSearch": "Nome del cliente",
+  "sessionClientSearchHint": "Digiti almeno due lettere.",
+  "sessionClientNone": "Nessun cliente con questo nome.",
+  "sessionClientLastWithMe": "Ultima volta con Lei: {date}",
+  "sessionClientNew": "Nuovo cliente",
+  "sessionClientNewNote": "Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.",
+  "sessionClientNameNeeded": "Scelga un cliente o inserisca il nome di un nuovo cliente.",
+  "sessionClientChosen": "Cliente: {name}",
+  "sessionClientChange": "Cambia",
+  "sessionWalkInAction": "Aggiungere una persona senza prenotazione",
+  "sessionWalkInSubmit": "Aggiungere e registrare la presenza",
+  "sessionWalkInDone": "{name} è stato aggiunto e la presenza è registrata.",
+  "appointmentForClientAction": "Prenotare per un cliente",
+  "appointmentForClientBooked": "L'appuntamento di {name} è prenotato.",
+  "appointmentForClientNoServices": "Non c'è alcun servizio che Lei possa prenotare per un cliente.",
+  "refusalSessionOwnOnly": "Lei può prenotare solo i propri appuntamenti.",
+  "refusalSessionClientName": "Un nuovo cliente deve avere un nome."
+}

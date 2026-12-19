@@ -275,14 +275,15 @@ export function referenceData(
   };
 }
 
-/** One FCM v1 message: generic visible text, the reference as data, the
- * badge when known. Nothing else reaches the device. */
+/** One FCM v1 message: generic visible text and the reference as data.
+ * Nothing else reaches the device. #5193 — no icon number either: the app
+ * writes the inbox's number, which counts with seen marks kept on the
+ * device, so no count made here could equal it. */
 export function buildMessage(input: {
   token: string;
   kind: string;
   locale: Locale;
   reference: NotificationReference | null;
-  badge?: number;
 }): { message: Record<string, unknown> } {
   const text = notificationText(input.kind, input.locale);
   return {
@@ -290,7 +291,6 @@ export function buildMessage(input: {
       token: input.token,
       notification: { title: text.title, body: text.body },
       data: referenceData(input.kind, input.reference),
-      ...(input.badge === undefined ? {} : { apns: { payload: { aps: { badge: input.badge } } } }),
     },
   };
 }
@@ -418,26 +418,6 @@ export async function deliverAll<E>(
       }
       return { ep, outcome };
     })));
-  }
-  return out;
-}
-
-/** #2020 — the pending-validation badge, ONCE per distinct member (was
- * once per device). A failed count is unknown, not zero: the member is
- * left out of the map and the message carries no badge. */
-export async function badgeCounts(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
-  memberIds: string[],
-): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
-  for (const id of new Set(memberIds)) {
-    const { count, error } = await supabase
-      .from("events")
-      .select("id", { count: "exact", head: true })
-      .eq("subject_member_id", id)
-      .eq("status", "pending");
-    if (!error && typeof count === "number") out.set(id, count);
   }
   return out;
 }
@@ -708,8 +688,6 @@ async function deliver(
 
   const token = await cachedAccessToken(sa);
 
-  // iOS/macOS badge: each recipient's live pending count, once per member.
-  const badges = await badgeCounts(supabase, endpoints.map((ep) => ep.member_id));
   const locales = await recipientLocales(
     supabase,
     endpoints.map((ep) => ep.member_id),
@@ -731,7 +709,6 @@ async function deliver(
       kind: mentioned.has(ep.member_id) ? "member_mention" : kind,
       locale: locales.get(ep.member_id) ?? "en",
       reference,
-      badge: badges.get(ep.member_id),
     });
     try {
       const res = await fetch(

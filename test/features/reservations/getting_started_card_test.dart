@@ -141,9 +141,14 @@ void main() {
     expect(hub.hints.dismissed, isEmpty);
   });
 
-  // #4844 -- without Money, the membership section of Settings, first.
-  testWidgets('without Money the tap opens Settings on My membership', (tester) async {
-    await pumpCard(tester, plans: FakeFloorPlanRepository(), featureFlags: {'moneyTab': false});
+  // #4844 -- without Money, the membership section of Settings, first, and
+  // in it the plan and the month's allowance in half-days, with no amount.
+  for (final size in const [Size(800, 1400), Size(390, 844)]) {
+  testWidgets('without Money the tap opens Settings on My membership with the '
+      'plan and the allowance (${size.width.toInt()} wide)', (tester) async {
+    await pumpCard(tester, plans: FakeFloorPlanRepository(), featureFlags: {'moneyTab': false}, size: size);
+    await tester.ensureVisible(find.byKey(_primary));
+    await tester.pump();
     await tester.tap(find.byKey(_primary));
     // The route's transition, then the section's expansion and its scroll to
     // the top: frames over two seconds, never "until nothing moves".
@@ -157,7 +162,16 @@ void main() {
     final scroll = tester.getRect(find.byKey(const PageStorageKey('settings-personal')));
     final section = tester.getTopLeft(find.byKey(const PageStorageKey('settings-section-membership')));
     expect(section.dy - scroll.top, lessThan(80));
+    final plan = find.byKey(const ValueKey('settings-membership-plan'));
+    expect(plan, findsOneWidget);
+    expect(find.descendant(of: plan, matching: find.textContaining('share')), findsOneWidget);
+    expect(find.descendant(of: plan, matching: find.textContaining('half-days included this month')),
+        findsOneWidget);
+    expect(find.descendant(of: plan, matching: find.textContaining(RegExp(r'[€$£]'))), findsNothing);
+    // The plan is the first thing the section shows, on the screen.
+    expect(plan.hitTestable(), findsOneWidget);
   });
+  }
 
   testWidgets('a membership that could not be loaded suggests the help, '
       'claims nothing about booking, and the tap reaches it', (tester) async {

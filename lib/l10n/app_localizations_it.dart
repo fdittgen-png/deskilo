@@ -1344,6 +1344,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentDay => 'Giorno';
 
   @override
+  String get appointmentForClientAction => 'Prenotare per un cliente';
+
+  @override
+  String appointmentForClientBooked(String name) {
+    return 'L\'appuntamento di $name è prenotato.';
+  }
+
+  @override
+  String get appointmentForClientNoServices =>
+      'Non c\'è alcun servizio che Lei possa prenotare per un cliente.';
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Riservato fino alle $time: paghi l’acconto di $amount (fattura $number) per confermarlo.';
   }
@@ -12287,6 +12299,54 @@ class AppLocalizationsIt extends AppLocalizations {
       'La piattaforma non ha ancora confermato questo documento. Lo chieda di nuovo più tardi.';
 
   @override
+  String get eInvoiceDraftAct => 'Crea l\'acquisto';
+
+  @override
+  String get eInvoiceDraftAlreadyLinked =>
+      'Questa fattura è già il giustificativo di un altro acquisto.';
+
+  @override
+  String get eInvoiceDraftCreate => 'Crea la bozza';
+
+  @override
+  String eInvoiceDraftCreated(String number) {
+    return 'Bozza di acquisto $number creata.';
+  }
+
+  @override
+  String get eInvoiceDraftFailed =>
+      'La bozza non è stata creata. Riprovi: si conserva la stessa bozza, mai doppia.';
+
+  @override
+  String get eInvoiceDraftIntro =>
+      'L\'acquisto viene salvato come bozza con questi importi, e la fattura resta il suo giustificativo. Completi la bozza tra gli acquisti.';
+
+  @override
+  String eInvoiceDraftNamed(String name) {
+    return 'La fattura indica $name.';
+  }
+
+  @override
+  String get eInvoiceDraftNet => 'Imponibile';
+
+  @override
+  String get eInvoiceDraftNotOpen =>
+      'Solo una fattura ricevuta che non sia una nota di credito diventa un acquisto.';
+
+  @override
+  String eInvoiceDraftSupplierUnmapped(String name) {
+    return 'Scelga il fornitore: la fattura indica $name e nessun fornitore di questo spazio è collegato a essa.';
+  }
+
+  @override
+  String get eInvoiceDraftTax => 'IVA';
+
+  @override
+  String eInvoiceDraftTitle(String number) {
+    return 'Acquisto dalla fattura $number';
+  }
+
+  @override
   String get eInvoiceEndpointIdField => 'Indirizzo elettronico';
 
   @override
@@ -12406,6 +12466,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eInvoiceInboxRejected => 'Respinta.';
+
+  @override
+  String get eInvoiceInboxStatusDrafted => 'Acquisto creato';
 
   @override
   String get eInvoiceInboxStatusMatched => 'Abbinata a una spesa';
@@ -28087,6 +28150,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get memberPartyCompany => 'Azienda';
+
+  @override
+  String get memberPartyDevice => 'Dispositivo';
+
+  @override
   String get memberPause => 'Sospendi l\'iscrizione';
 
   @override
@@ -28493,6 +28562,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get membersOutcomeWrongStatus => 'Non sospeso: non riattivato';
+
+  @override
+  String get membersPartyAll => 'Tutti';
+
+  @override
+  String get membersPartyCompanies => 'Aziende';
+
+  @override
+  String get membersPartyDevices => 'Dispositivi';
+
+  @override
+  String get membersPartyPeople => 'Persone';
 
   @override
   String get membersPauseFrom => 'Sospeso dal';
@@ -29105,6 +29186,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myInvoicesTitle => 'Le mie fatture';
 
   @override
+  String myMembershipAllowance(int included, int used, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included mezze giornate incluse',
+      one: '$included mezza giornata inclusa',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used usate',
+      one: '$used usata',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left rimaste',
+      one: '$left rimasta',
+    );
+    return '$_temp0 questo mese: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPlanShare(String share) {
+    return 'Il suo piano: una quota del $share';
+  }
+
+  @override
   String get myReservationsActionFailed =>
       'Non è stato possibile farlo. Riprovi tra un momento.';
 
@@ -29285,6 +29394,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get myReservationsView => 'Visualizza';
+
+  @override
+  String mySessionsSourceFailed(String source) {
+    return 'Non è stato possibile leggere le lezioni di $source.';
+  }
+
+  @override
+  String get mySessionsStateAttended => 'Frequentata';
+
+  @override
+  String get mySessionsStateMissed => 'Persa';
+
+  @override
+  String get mySessionsStateUnknown =>
+      'Mostrato in una versione più recente dell\'app';
 
   @override
   String get mySpacesAll => 'Tutti i miei posti';
@@ -31253,6 +31377,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Approvare la rettifica proposta da un inventario.';
 
   @override
+  String get permAllowsBookOwnAppointments =>
+      'Prenotare un appuntamento per un cliente con sé stessi come professionista e trovare i propri clienti per nome. Non viene mostrato alcun saldo né alcuna scheda cliente.';
+
+  @override
   String get permAllowsCheckInSessions =>
       'Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.';
 
@@ -31435,6 +31563,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approvare le rettifiche di magazzino';
+
+  @override
+  String get permBookOwnAppointments =>
+      'Prenotare appuntamenti per i miei clienti';
 
   @override
   String get permCheckInSessions => 'Registrare le presenze alle lezioni';
@@ -36183,6 +36315,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa prenotazione non può essere annullata qui.';
 
   @override
+  String get refusalSessionClientName => 'Un nuovo cliente deve avere un nome.';
+
+  @override
   String get refusalSessionClosedDay => 'L\'attività è chiusa quel giorno.';
 
   @override
@@ -36259,6 +36394,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionOfferExpired =>
       'Il posto tenuto per lei è passato alla persona successiva.';
+
+  @override
+  String get refusalSessionOwnOnly =>
+      'Lei può prenotare solo i propri appuntamenti.';
 
   @override
   String get refusalSessionPractitionerService =>
@@ -40001,6 +40140,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Ha un posto';
 
   @override
+  String get sessionClientChange => 'Cambia';
+
+  @override
+  String sessionClientChosen(String name) {
+    return 'Cliente: $name';
+  }
+
+  @override
+  String sessionClientLastWithMe(String date) {
+    return 'Ultima volta con Lei: $date';
+  }
+
+  @override
+  String get sessionClientNameNeeded =>
+      'Scelga un cliente o inserisca il nome di un nuovo cliente.';
+
+  @override
+  String get sessionClientNew => 'Nuovo cliente';
+
+  @override
+  String get sessionClientNewNote =>
+      'Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.';
+
+  @override
+  String get sessionClientNone => 'Nessun cliente con questo nome.';
+
+  @override
+  String get sessionClientSearch => 'Nome del cliente';
+
+  @override
+  String get sessionClientSearchHint => 'Digiti almeno due lettere.';
+
+  @override
   String get sessionEngagementAdd => 'Aggiungi un rapporto';
 
   @override
@@ -41051,6 +41223,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Da $min a $max settimane.';
   }
+
+  @override
+  String get sessionWalkInAction => 'Aggiungere una persona senza prenotazione';
+
+  @override
+  String sessionWalkInDone(String name) {
+    return '$name è stato aggiunto e la presenza è registrata.';
+  }
+
+  @override
+  String get sessionWalkInSubmit => 'Aggiungere e registrare la presenza';
 
   @override
   String get settingChoiceCounterCommissioningModeEnforce => 'Imporre';

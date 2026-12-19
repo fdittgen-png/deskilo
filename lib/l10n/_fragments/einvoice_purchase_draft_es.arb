@@ -1,0 +1,16 @@
+{
+  "@@locale": "es",
+  "eInvoiceDraftAct": "Crear la compra",
+  "eInvoiceDraftTitle": "Compra desde la factura {number}",
+  "eInvoiceDraftIntro": "La compra se guarda como borrador con estos importes, y la factura queda como su justificante. Complete el borrador entre las compras.",
+  "eInvoiceDraftNamed": "La factura nombra a {name}.",
+  "eInvoiceDraftNet": "Neto",
+  "eInvoiceDraftTax": "IVA",
+  "eInvoiceDraftCreate": "Crear el borrador",
+  "eInvoiceDraftCreated": "Borrador de compra {number} creado.",
+  "eInvoiceDraftSupplierUnmapped": "Elija el proveedor: la factura nombra a {name} y ningún proveedor de este espacio está vinculado a ella.",
+  "eInvoiceDraftAlreadyLinked": "Esta factura ya es el justificante de otra compra.",
+  "eInvoiceDraftNotOpen": "Solo una factura recibida que no sea un abono se convierte en compra.",
+  "eInvoiceDraftFailed": "No se creó el borrador. Inténtelo de nuevo: se conserva el mismo borrador, nunca duplicado.",
+  "eInvoiceInboxStatusDrafted": "Compra creada"
+}
