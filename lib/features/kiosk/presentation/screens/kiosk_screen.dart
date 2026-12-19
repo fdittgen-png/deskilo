@@ -169,7 +169,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
         actionLabel: actionLabel,
         memberName: identity.name,
         avatarUserId: showPhoto ? identity.userId : null,
-        hasAvatar: identity.hasAvatar,
+        avatarPath: identity.hasAvatar ? _photoPathOf(identity.userId) : null,
         targetName: title,
         rangeText: booksWindow
             ? bookingRangeText(context, appFormatOf(context), l10n, request.start, request.end)
@@ -485,8 +485,11 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     );
   }
 
-  /// #618 — the seats whose current occupant shows a profile photo.
-  Map<String, String> _seatUserIds(FloorPlan plan, _WallInputs wall) => {
+  /// The photo [userId]'s profile names, from the wall's member profiles.
+  String? _photoPathOf(String userId) => ref.read(memberProfilesProvider).value?[userId]?.avatarPath;
+
+  /// #618 — each seat whose occupant shows a profile photo, with its path.
+  Map<String, String> _seatPhotoPaths(FloorPlan plan, _WallInputs wall) => {
         for (final seat in plan.seats)
           if (occupantOnSeat(
                 plan: plan,
@@ -496,8 +499,8 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
               )?.memberId
               case final memberId?)
             if (wall.memberUserIds[memberId] case final userId?)
-              if (wall.memberProfiles[userId]?.hasAvatar ?? false)
-                seat.id: userId,
+              if (wall.memberProfiles[userId]?.avatarPath case final path? when path.isNotEmpty)
+                seat.id: path,
       };
 
   /// The live wall plan of [level].
@@ -505,8 +508,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
       FloorPlan plan, Level level, double? deskOpacity, _WallInputs wall) {
     final (now, reservations, names) = (wall.now, wall.reservations, wall.names);
     return SeatPhotoLoader(
-                  seatUserIds:
-                      !wall.photosOn ? const {} : _seatUserIds(plan, wall),
+                  seatPhotoPaths: !wall.photosOn ? const {} : _seatPhotoPaths(plan, wall),
                   builder: (context, seatPhotos) => PlanCanvas(
                     officePalette: ref.watch(workspaceOfficePaletteProvider),
                     seatPhotos: seatPhotos,

@@ -8,12 +8,12 @@ import '../../providers/profile_providers.dart';
 /// A member's avatar (0038): their uploaded photo when they set one, the
 /// name's initial otherwise. Shared by the directory row and detail sheet
 /// so photos appear everywhere the initial used to. The photo download is
-/// gated on [hasAvatar] — a member with no photo never triggers a fetch.
+/// gated on [avatarPath] — a member with no photo never triggers a fetch.
 class MemberAvatar extends ConsumerWidget {
   const MemberAvatar({
     required this.userId,
     required this.name,
-    required this.hasAvatar,
+    required this.avatarPath,
     this.radius = 20,
     this.backgroundColor,
     this.foregroundColor,
@@ -28,9 +28,9 @@ class MemberAvatar extends ConsumerWidget {
   /// plain first letter otherwise.
   final String name;
 
-  /// Whether the member's profile carries a photo (`Profile.hasAvatar`).
-  /// False skips the download entirely.
-  final bool hasAvatar;
+  /// The photo the member's profile names (`Profile.avatarPath`); null or
+  /// empty skips the download entirely.
+  final String? avatarPath;
 
   final double radius;
   final Color? backgroundColor;
@@ -47,7 +47,10 @@ class MemberAvatar extends ConsumerWidget {
     final bg = backgroundColor ?? theme.colorScheme.primaryContainer;
     final fg = foregroundColor ?? theme.colorScheme.onPrimaryContainer;
 
-    final bytes = hasAvatar ? ref.watch(memberAvatarProvider(userId)).value : null;
+    final path = avatarPath;
+    final bytes = path == null || path.isEmpty
+        ? null
+        : ref.watch(memberAvatarProvider(path)).value;
     // Decode at DISPLAY size (#401): a camera-sized photo fed straight to
     // MemoryImage decodes at full resolution — tens of MB of bitmap to
     // paint a small circle, once per member row. ResizeImage makes the

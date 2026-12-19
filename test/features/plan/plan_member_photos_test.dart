@@ -77,7 +77,7 @@ FakeProfileRepository _photoProfile(Uint8List png) {
       avatarPath: 'user-1/avatar',
     ),
   ]);
-  profile.avatarBytes['user-1'] = png;
+  profile.avatarBytes['user-1/avatar'] = png;
   return profile;
 }
 
@@ -128,7 +128,7 @@ void main() {
     );
     final loader =
         tester.widget<SeatPhotoLoader>(find.byType(SeatPhotoLoader).first);
-    expect(loader.seatUserIds, isEmpty);
+    expect(loader.seatPhotoPaths, isEmpty);
     final canvas = tester.widget<PlanCanvas>(find.byType(PlanCanvas));
     expect(canvas.seatPhotos, isEmpty);
   });

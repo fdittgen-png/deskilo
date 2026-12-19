@@ -11,18 +11,15 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/personal_info.dart';
 import '../domain/privacy_notice.dart';
 import '../domain/profile.dart';
-import '../domain/profile_photo_limits.dart';
 import '../domain/profile_projection.dart';
 import '../domain/profile_repository.dart';
 import '../domain/rights_request.dart';
+import 'supabase_profile_photo.dart';
 
 class SupabaseProfileRepository implements ProfileRepository {
   SupabaseProfileRepository(this._client);
 
   final SupabaseClient _client;
-
-  /// Storage object path of [userId]'s avatar in the private bucket (0038).
-  static String _avatarPath(String userId) => '$userId/avatar';
 
   @override
   Future<Profile?> fetchMyProfile() async {
@@ -337,58 +334,28 @@ class SupabaseProfileRepository implements ProfileRepository {
     await _client.rpc<dynamic>('touch_last_seen');
   }
 
+  SupabaseProfilePhoto _photo() {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) {
+      throw StateError('cannot update the profile while signed out');
+    }
+    return SupabaseProfilePhoto(_client, userId);
+  }
+
   @override
   Future<void> setAvatar({
     required Uint8List bytes,
     required String contentType,
-  }) async {
-    final userId = _client.auth.currentUser?.id;
-    if (userId == null) {
-      throw StateError('cannot update the profile while signed out');
-    }
-    final path = _avatarPath(userId);
-    // Self-only storage RLS (0038); upsert overwrites a previous photo.
-    try {
-      await _client.storage
-          .from('avatars')
-          .uploadBinary(
-            path,
-            bytes,
-            fileOptions: FileOptions(contentType: contentType, upsert: true),
-          );
-    } on StorageException catch (e, st) {
-      // The bucket's own refusal: too large (413) or a type it does not
-      // accept (415) reads like the check made before the upload (#3710).
-      if (e.statusCode == '413' || e.statusCode == '415') {
-        Error.throwWithStackTrace(const ProfilePhotoRefused(), st);
-      }
-      rethrow;
-    }
-    await _client
-        .from(ServerTable.profiles)
-        .update({'avatar_path': path})
-        .eq('id', userId);
-  }
+  }) =>
+      _photo().set(bytes: bytes, contentType: contentType);
 
   @override
-  Future<void> clearAvatar() async {
-    final userId = _client.auth.currentUser?.id;
-    if (userId == null) {
-      throw StateError('cannot update the profile while signed out');
-    }
-    await _client.storage.from('avatars').remove([_avatarPath(userId)]);
-    await _client
-        .from(ServerTable.profiles)
-        .update({'avatar_path': null})
-        .eq('id', userId);
-  }
+  Future<void> clearAvatar() => _photo().clear();
 
   @override
-  Future<Uint8List?> fetchAvatarBytes(String userId) async {
+  Future<Uint8List?> fetchAvatarBytes(String avatarPath) async {
     try {
-      return await _client.storage
-          .from('avatars')
-          .download(_avatarPath(userId));
+      return await SupabaseProfilePhoto.download(_client, avatarPath);
     } on StorageException catch (caught, caughtStack) {
       TraceLogger.instance.log(TraceLevel.debug, 'profile', 'supabase_profile_repository: StorageException handled', error: caught, stackTrace: caughtStack);
       // No object (never uploaded) or not readable — the initial avatar

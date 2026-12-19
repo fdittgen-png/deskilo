@@ -88,7 +88,7 @@ class ReserveCanvas extends ConsumerWidget {
     final memberProfiles =
         ref.watch(memberProfilesProvider).value ?? const <String, Profile>{};
     return SeatPhotoLoader(
-      seatUserIds: !photosOn
+      seatPhotoPaths: !photosOn
           ? const {}
           : {
               for (final seat in plan.seats)
@@ -101,8 +101,8 @@ class ReserveCanvas extends ConsumerWidget {
                     )?.memberId
                     case final occupantMemberId?)
                   if (memberUserIds[occupantMemberId] case final userId?)
-                    if (memberProfiles[userId]?.hasAvatar ?? false)
-                      seat.id: userId,
+                    if (memberProfiles[userId]?.avatarPath case final path? when path.isNotEmpty)
+                      seat.id: path,
             },
       builder: (context, seatPhotos) => PlanCanvas(
         officePalette: ref.watch(workspaceOfficePaletteProvider),

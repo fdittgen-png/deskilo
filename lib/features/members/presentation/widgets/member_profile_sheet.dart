@@ -120,7 +120,7 @@ class _MemberProfileSheet extends StatelessWidget {
         MemberAvatar(
           userId: card.member.userId,
           name: card.name,
-          hasAvatar: card.hasAvatar,
+          avatarPath: card.avatarPath,
           radius: 24,
         ),
         const SizedBox(width: AppSpacing.md),

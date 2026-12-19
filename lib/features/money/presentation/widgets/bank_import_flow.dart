@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -148,15 +149,21 @@ class BankImportFlow {
   /// The bytes of [file]; null, with the reason said, for a file over the bound (refused before its bytes are read)
   /// and, #5136, for one the device cannot open.
   Future<List<int>?> _bytesOf(BuildContext context, XFile file, AppLocalizations l10n, {required int maxBytes}) async {
-    try {
-      if (await file.length() <= maxBytes) return await file.readAsBytes();
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'a bank file could not be opened: $e', error: e, stackTrace: st);
-      if (context.mounted) _notice.failed(causeUnknown(l10n, l10n.bankFileUnreadable));
-      return null;
+    final read = await readPickedBytes(file, maxBytes: maxBytes);
+    switch (read) {
+      case FileReadOk(:final value):
+        return value;
+      case FileReadRefused(:final reason):
+        if (context.mounted) {
+          _notice.failed(switch (reason) {
+            FileReadRefusal.tooLarge => l10n.bankRefusedTooLarge,
+            // Bytes are not decoded here: the statement's parser judges them.
+            FileReadRefusal.unreadable || FileReadRefusal.notText =>
+              causeUnknown(l10n, l10n.bankFileUnreadable),
+          });
+        }
+        return null;
     }
-    if (context.mounted) _notice.failed(l10n.bankRefusedTooLarge);
-    return null;
   }
 
   /// The account the file is imported into: the only active one, else the one the person picks; none, and the person

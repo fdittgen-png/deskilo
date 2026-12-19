@@ -66,7 +66,7 @@ class ConversationAvatar extends ConsumerWidget {
 /// [MemberAvatar] keys on the auth USER id, because that is the avatar
 /// bucket's folder. Conversations carry member ids. Bridging them once
 /// here beats every caller doing the same two-map lookup — and getting
-/// `hasAvatar` wrong there means a download attempt for every member
+/// the photo's path wrong there means a download attempt for every member
 /// without a photo.
 class MemberAvatarByMember extends ConsumerWidget {
   const MemberAvatarByMember({
@@ -98,7 +98,7 @@ class MemberAvatarByMember extends ConsumerWidget {
     return MemberAvatar(
       userId: userId,
       name: name,
-      hasAvatar: profiles[userId]?.hasAvatar ?? false,
+      avatarPath: profiles[userId]?.avatarPath,
       radius: radius,
     );
   }

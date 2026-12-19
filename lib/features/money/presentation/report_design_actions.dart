@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/files/file_drop.dart';
 import '../../../core/files/file_picker.dart';
 import '../../../core/files/file_saver.dart';
+import '../../../core/files/picked_file_read.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -107,10 +108,11 @@ Future<ReportBands?> importReportDesign(
   final file =
       dropped ?? await ref.read(filePickerProvider)(_reportDesignTypes(l10n));
   if (file == null) return null; // cancelled
-  // Explicit UTF-8: XFile.readAsString is not UTF-8-safe for data-backed
-  // files, the same reason the workspace XML import decodes by hand.
-  final content = utf8.decode(await file.readAsBytes());
   if (!context.mounted) return null;
+  // No size limit is configured for a design file yet.
+  final content =
+      await contentOrSay(context, readPickedText(file, maxBytes: null));
+  if (content == null || !context.mounted) return null;
   try {
     final design = parseReportDesignFile(
       content,

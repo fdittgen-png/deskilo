@@ -18,6 +18,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_file_drop.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -81,7 +82,11 @@ Future<_Installer> _pump(
     overrides: [
       boardInstallTargetProvider.overrideWithValue(target),
       boardInstallerProvider.overrideWithValue(installer.call),
-      boardPackagePickerProvider.overrideWithValue(() async => picked ?? _package()),
+      boardPackagePickerProvider.overrideWithValue(
+        () async => [
+          for (final MapEntry(:key, :value) in (picked ?? _package()).entries) FakeDroppedFile(key, bytes: value),
+        ],
+      ),
     ],
   );
   return installer;

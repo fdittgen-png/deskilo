@@ -3,6 +3,7 @@
 // #916 — importing a workspace XML previews first, applies configuration
 // before the plan, and maps each refusal to its own message.
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
@@ -764,5 +765,42 @@ void main() {
       expect(find.text('Replace floor plan?'), findsNothing);
       expect(importRepository.calls, isEmpty);
     });
+
+    // #5145 — bytes that are not UTF-8 are refused in words, dropped as
+    // picked, and nothing is restored.
+    testWidgets('that is not UTF-8 is refused with a sentence', (tester) async {
+      await pumpDrop(tester);
+      drop.drop(DroppedItems([FakeDroppedFile('space.xml', bytes: _notText)]));
+      await tester.pumpAndSettle();
+      expect(find.text(_notTextSentence), findsOneWidget);
+      expect(find.text('Replace floor plan?'), findsNothing);
+      expect(importRepository.calls, isEmpty);
+      expect(importRepository.configurations, isEmpty);
+    });
+  });
+
+  testWidgets('#5145 — a picked file that is not UTF-8 is refused with the '
+      'same sentence, nothing restored', (tester) async {
+    final importRepository = RecordingImportRepository();
+    await pumpWorkspaceSettings(
+      tester,
+      picker: (typeGroup) async =>
+          FakeDroppedFile('space.xml', bytes: _notText),
+      importRepository: importRepository,
+      workspaceRepository: FakeWorkspaceRepository.withWorkspace(),
+      floorPlan: CountingFloorPlanRepository()..seedSmallPlan(),
+    );
+
+    await tapImportTile(tester);
+
+    expect(find.text(_notTextSentence), findsOneWidget);
+    expect(find.text('Replace floor plan?'), findsNothing);
+    expect(importRepository.calls, isEmpty);
+    expect(importRepository.configurations, isEmpty);
   });
 }
+
+final _notText = Uint8List.fromList([0x3c, 0xff, 0xfe, 0x00]);
+const _notTextSentence =
+    'The file is not text this app can read (it is not UTF-8). Nothing was '
+    'changed.';
