@@ -51,10 +51,10 @@ declare
   v_month public.reservations[];
 begin
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'unknown member'; end if;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   v_caller_is_admin := public.is_admin_of(v_member.workspace_id);
   if not public.may_view_member_finances(p_member_id) then
-    raise exception 'not your statement';
+    raise exception 'not your statement' using errcode = 'DKN01';
   end if;
 
   select timezone,

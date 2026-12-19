@@ -10,7 +10,7 @@
 -- (March 2027: 31 days, every day open, summer time from the 28th in Paris and from the 14th in New York), so no
 -- answer depends on the day the pipeline runs. Rolled back.
 begin;
-select plan(33);
+select plan(35);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005157' || lpad(n::text, 4, '0'))::uuid;
@@ -184,6 +184,20 @@ select is(pg_temp.guard(221) || ' | ' || pg_temp.shortfall(221),
   'DKK02 half-day quota exceeded — request additional half-days | 1', 'by the hour, one over is refused and short by one');
 select is(pg_temp.statement(2, 221) || ' | ' || pg_temp.one_pass(102, 221),
   'open 31, used 5, included 4, extra 1, granted 0, remaining 0 | 1', 'and the statement and the one pass agree');
+
+-- ── the statement's refusals carry their code ────────────────────────────────
+create function pg_temp.refused_statement(p_user int, p_member uuid) returns text language plpgsql as $$
+begin
+  perform pg_temp.act_as(pg_temp.u(p_user));
+  perform public.member_statement(p_member, '2027-03');
+  return 'read';
+exception when others then
+  return sqlstate || ' ' || sqlerrm;
+end $$;
+select is(pg_temp.refused_statement(3, pg_temp.u(211)), 'DKN01 not your statement',
+  'another business''s owner may not read the statement: DKN01, its words unchanged');
+select is(pg_temp.refused_statement(1, pg_temp.u(999)), 'DKN01 unknown member',
+  'an unknown member reads as a permission refusal too: DKN01');
 
 -- ── west of UTC: the last evening of March is March (#5246) ─────────────────
 insert into public.reservations (workspace_id, member_id, seat_id, starts_at, ends_at)

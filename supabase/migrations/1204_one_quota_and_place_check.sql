@@ -240,7 +240,9 @@ revoke execute on function public.assert_place_free(uuid, uuid, uuid, timestampt
 -- ── #5157: the guard, the statement and the edit, restated whole ─────────────
 -- Each from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema, which carries every
 -- anchored patch since its last whole definition), changed only where it reads member_month_units or
--- assert_place_free. Their grants stay as they were.
+-- assert_place_free; the statement's two refusals now name their code (DKN01, a permission refusal: an unknown member
+-- reads as one the caller may not see), their words unchanged. Their grants stay as they were.
+-- restates 0118
 CREATE OR REPLACE FUNCTION public.assert_member_quota(p_member_id uuid, p_at timestamp with time zone)
  RETURNS void
  LANGUAGE plpgsql
@@ -287,7 +289,7 @@ end;
 $function$;
 revoke execute on function public.assert_member_quota(uuid, timestamptz) from public, anon, authenticated;
 
--- restates 0118: 8 of 372 lines change
+-- restates 0118: 10 of 372 lines change
 CREATE OR REPLACE FUNCTION public.member_statement(p_member_id uuid, p_period text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -339,10 +341,10 @@ declare
   v_month public.reservations[];
 begin
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'unknown member'; end if;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   v_caller_is_admin := public.is_admin_of(v_member.workspace_id);
   if not public.may_view_member_finances(p_member_id) then
-    raise exception 'not your statement';
+    raise exception 'not your statement' using errcode = 'DKN01';
   end if;
 
   select timezone,
@@ -663,6 +665,7 @@ $function$;
 revoke execute on function public.member_statement(uuid, text) from public, anon;
 grant execute on function public.member_statement(uuid, text) to authenticated;
 
+-- restates 0113
 CREATE OR REPLACE FUNCTION public.update_reservation(p_reservation_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone)
  RETURNS void
  LANGUAGE plpgsql

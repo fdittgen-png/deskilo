@@ -31,8 +31,9 @@ import 'lint_sources.dart';
 const _reviewed = {
   // #5157/1204 restates assert_member_quota, member_statement and update_reservation from their snapshots (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema, which carries every anchored patch since each one's last whole
-  // definition); against those bodies the change is the month's units read from member_month_units (the guard, 8 of 372
-  // lines of the statement) and the edit's place check through assert_place_free. pgTAP 803 and 804 run each, and
+  // definition); against those bodies the change is the month's units read from member_month_units (the guard, 10 of 372
+  // lines of the statement, with its two refusals coded DKN01) and the edit's place check through assert_place_free.
+  // pgTAP 803 and 804 run each, and
   // 405, 425 and 445 keep their answers (Tools · Database preview).
   'assert_member_quota@1204',
   'member_statement@1204',
