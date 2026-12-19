@@ -9009,6 +9009,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The billing period must be a month (YYYY-MM). Nothing was recorded.';
 
   @override
+  String consumptionRefusedPrice(String price) {
+    return 'The price of this service is now $price. Nothing was recorded: check it and record again.';
+  }
+
+  @override
   String get consumptionRefusedQuantity =>
       'The quantity must be between 1 and 999. Nothing was recorded.';
 

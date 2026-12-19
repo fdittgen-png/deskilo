@@ -15,7 +15,12 @@
 // supply may not go negative: the member would be billed for units
 // nobody handed them, and the shelf would claim stock it does not have.
 import 'package:meta/meta.dart';
+
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
 import '../domain/member_account_commands.dart';
+import '../domain/price_negotiation.dart';
 import '../domain/service_item.dart';
 
 /// What recording a consumption means.
@@ -86,12 +91,17 @@ class Consumptions {
   ///
   /// Nothing is written for any outcome but [ConsumptionOutcome.filed]:
   /// the refusal is the command's, not the sheet's.
+  ///
+  /// #5143 — filed once per [shown]'s request id, at its unit price, the
+  /// one the person was shown: another price that applies is refused and
+  /// files nothing ([changedUnitPrice] reads it from the refusal).
   Future<ConsumptionOutcome> record({
     required String workspaceId,
     required String subjectMemberId,
     required ServiceItem service,
     required int quantity,
     required String period,
+    required ShownCharge shown,
   }) async {
     final outcome = consumptionOutcome(
       service: service,
@@ -99,13 +109,46 @@ class Consumptions {
       period: period,
     );
     if (outcome != ConsumptionOutcome.filed) return outcome;
-    await _money.recordServiceCharge(
+    await _money.recordServiceCharge(ServiceChargeRequest(
       workspaceId: workspaceId,
       subjectMemberId: subjectMemberId,
       serviceId: service.id,
       quantity: quantity,
       period: period.trim(),
-    );
+      requestId: shown.requestId,
+      expectedUnitCents: shown.unitCents,
+    ));
     return outcome;
   }
+}
+
+final _priceField = RegExp(r'"?field"?\s*:\s*"?price\b');
+final _unitCents = RegExp(r'"?unit_cents"?\s*:\s*(\d+)');
+
+/// #5143 — the unit price that applies when [error] is the refusal of a
+/// service charge at another price (DK409, field "price"); null otherwise.
+int? changedUnitPrice(Object error) {
+  if (appFailureFrom(error) case Refusal(code: DkCode.dk409, :final details?)
+      when _priceField.hasMatch(details)) {
+    return int.tryParse(_unitCents.firstMatch(details)?.group(1) ?? '');
+  }
+  return null;
+}
+
+/// #5143 — the entry's request id and the unit price the person was shown.
+typedef ShownCharge = ({String requestId, int unitCents});
+
+/// #5143 — the unit price a service charge of [service] is filed at on
+/// [today]: the subject's deal in force ([negotiation]'s active deal from its
+/// first day on), else the catalogue price. The server reads it the same way
+/// (negotiated_item_price), whether or not the deals feature is on.
+int serviceUnitPrice(
+  ServiceItem service,
+  PriceNegotiation? negotiation, {
+  required DateTime today,
+}) {
+  final deal = negotiation?.active;
+  final inForce = deal != null && !deal.validFrom.isAfter(today);
+  return (inForce ? deal.itemPrice('services', service.id) : null) ??
+      service.priceCents;
 }

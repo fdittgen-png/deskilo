@@ -147,23 +147,26 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
   }
 
   @override
-  Future<void> recordServiceCharge({
-    required String workspaceId,
-    required String subjectMemberId,
-    required String serviceId,
-    required int quantity,
-    String? period,
-  }) async {
-    await _client.rpc<dynamic>(
+  Future<String> recordServiceCharge(ServiceChargeRequest charge) async {
+    // #5143 — one request id per entry: a retry after a lost answer gets the
+    // first charge; a price other than the one shown files nothing and is
+    // refused with the price that applies (see changedUnitPrice).
+    final answer = await retryTransient(
       'record_service_charge',
-      params: {
-        'p_workspace_id': workspaceId,
-        'p_subject_member_id': subjectMemberId,
-        'p_service_id': serviceId,
-        'p_quantity': quantity,
-        'p_period': ?period,
-      },
+      () => _client.rpc<dynamic>(
+        'record_service_charge_v1',
+        params: {
+          'p_workspace_id': charge.workspaceId,
+          'p_request_id': charge.requestId,
+          'p_subject_member_id': charge.subjectMemberId,
+          'p_service_id': charge.serviceId,
+          'p_quantity': charge.quantity,
+          'p_period': charge.period,
+          'p_expected_unit_cents': charge.expectedUnitCents,
+        },
+      ),
     );
+    return (answer as Map)['id'] as String;
   }
 
   @override
