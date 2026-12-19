@@ -89,7 +89,7 @@
 1 lib/features/events/presentation/event_destination.dart
 72 lib/features/events/presentation/event_lines.dart
 4 lib/features/events/presentation/event_stock_low_line.dart
-2 lib/features/events/presentation/screens/events_screen.dart
+2 lib/features/events/presentation/widgets/event_feed_tile.dart
 1 lib/features/events/presentation/widgets/event_validation_trail.dart
 2 lib/features/mcp/domain/action_confirmation.dart
 29 lib/features/mcp/presentation/mcp_confirmation_screen.dart

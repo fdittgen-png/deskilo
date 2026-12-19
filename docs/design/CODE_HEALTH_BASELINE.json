@@ -464,8 +464,6 @@
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
-      "lib/features/events/presentation/screens/events_screen.dart": 1,
-
       "lib/features/me/presentation/kit/me_tokens.dart": 3,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
