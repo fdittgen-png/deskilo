@@ -81,12 +81,9 @@ Invoice _demoInvoice({
   issuedAt: issuedAt,
   period: period,
   title: period,
-  // The line's label is the period itself: this file is pure Dart
-  // and has no localizations, and an English sentence would read as
-  // English in a French demo. A line a visitor can read in any
-  // language is the honest choice here; prose belongs to the
-  // journeys (#1378), which have a BuildContext.
-  lines: [InvoiceLine(label: period, amountCents: totalCents)],
+  // #4861 -- the membership of the period, as the server bills it: the document words it in its own language and
+  // names the month.
+  lines: [demoMembershipLine(totalCents)],
   totalCents: totalCents,
   currency: 'EUR',
   memberName: who.name,
@@ -95,4 +92,6 @@ Invoice _demoInvoice({
   workspaceAddress: demoSpaceAddress,
   issuerName: 'Ada Lindqvist',
   signature: 'demo',
+  // #4861 -- due as the business's default terms say (Net 10), and printed so
+  dueOn: addCalendarDays(issuedAt, demoDueDays),
 );
