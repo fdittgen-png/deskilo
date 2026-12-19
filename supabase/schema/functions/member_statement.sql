@@ -113,10 +113,7 @@ begin
     select * into v_neg from public.price_negotiations n
      where n.member_id = p_member_id and n.status = 'active'
        and n.valid_from <= v_month_first;
-    if v_neg.id is not null then
-      if v_neg.fee_cents is not null then v_base := v_neg.fee_cents; end if;
-      if v_neg.overage_fee_cents is not null then v_overage_rate := v_neg.overage_fee_cents; end if;
-    end if;
+    -- #5248: the deal is applied only while Price negotiations is on; off, it is reported, not applied
     v_negotiated := jsonb_build_object(
       'default_fee_cents', v_default_fee,
       'default_overage_fee_cents', v_default_overage,
@@ -124,8 +121,13 @@ begin
       'overage_fee_cents', v_neg.overage_fee_cents,
       'discount_percent', v_neg.discount_percent,
       'valid_from', v_neg.valid_from,
-      'active', v_neg.id is not null);
-    v_discount := coalesce(v_neg.discount_percent, 0);
+      'active', v_neg.id is not null,
+      'applied', v_neg.id is not null and public.feature_effective(v_member.workspace_id, 'priceNegotiations'));
+    if (v_negotiated ->> 'applied')::boolean then
+      if v_neg.fee_cents is not null then v_base := v_neg.fee_cents; end if;
+      if v_neg.overage_fee_cents is not null then v_overage_rate := v_neg.overage_fee_cents; end if;
+      v_discount := coalesce(v_neg.discount_percent, 0);
+    end if;
   end;
 
   select count(*) into v_open_days

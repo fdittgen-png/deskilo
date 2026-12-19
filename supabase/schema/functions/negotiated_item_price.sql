@@ -11,5 +11,7 @@ AS $function$
     join public.members m on m.id = n.member_id
    where n.member_id = p_member_id and n.status = 'active' and n.valid_from <= current_date
      and public.is_member_of(m.workspace_id)
+     -- #5248: a deal applies only while Price negotiations is on; off, it stays stored
+     and public.feature_effective(m.workspace_id, 'priceNegotiations')
    limit 1;
 $function$
