@@ -21,6 +21,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'kpi_contract.dart';
 
+export 'kpi_contract.dart';
+
 const _bankTimeBasis =
     'the day the bank booked each statement line, whole months [from, to]; '
     'per account and currency, never added across them';
@@ -223,6 +225,121 @@ BankMovementsKpi bankMovementsFromJson(Map<String, Object?> json) {
     },
     reasons: [...r.strings('reasons'), if (inexact) 'amount_not_exact'],
     computedAt: r.dateTime('computed_at'),
+  );
+}
+
+/// One statement line as the figures read it: its booking day, its signed
+/// amount, what is left of money out once its payments are deducted, and
+/// its status by the server's name (`bank_line_status`).
+typedef BankLineFigure = ({
+  DateTime booking,
+  int amount,
+  int left,
+  String status,
+});
+
+/// Whether every day of [start, end] lies in one of [periods].
+bool _covers(
+  List<({DateTime from, DateTime to})> periods,
+  DateTime start,
+  DateTime end,
+) {
+  bool covered(DateTime d) =>
+      periods.any((p) => !d.isBefore(_day(p.from)) && !d.isAfter(_day(p.to)));
+  for (
+    var d = start;
+    !d.isAfter(end);
+    d = DateTime.utc(d.year, d.month, d.day + 1)
+  ) {
+    if (!covered(d)) return false;
+  }
+  return true;
+}
+
+/// One account over the days [start, end], by the rules of
+/// `kpi_bank_movements`: a duplicate is no movement, a line open or to
+/// review is unexplained (money out for what is left of it), a recorded
+/// payment and a line set aside are counted and reported apart. [periods]
+/// are the days its statements cover.
+BankAccountMovements bankAccountOf({
+  required String account,
+  required String currency,
+  required List<({DateTime from, DateTime to})> periods,
+  required Iterable<BankLineFigure> lines,
+  required DateTime start,
+  required DateTime end,
+}) {
+  final covers = _covers(periods, start, end);
+  var (inC, outC, unIn, unOut, recIn, asideIn, asideOut, n) = (
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+  );
+  for (final l in lines) {
+    final d = _day(l.booking);
+    if (d.isBefore(start) || d.isAfter(end) || l.status == 'duplicate') {
+      continue;
+    }
+    n++;
+    final open = l.status == 'open' || l.status == 'review';
+    final aside = l.status == 'set_aside';
+    if (l.amount > 0) {
+      inC += l.amount;
+      if (open) unIn += l.amount;
+      if (l.status == 'recorded') recIn += l.amount;
+      if (aside) asideIn += l.amount;
+    } else {
+      outC -= l.amount;
+      if (open) unOut += l.left;
+      if (aside) asideOut -= l.amount;
+    }
+  }
+  DateTime first(DateTime a, DateTime b) => a.isBefore(b) ? a : b;
+  DateTime last(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
+  return BankAccountMovements(
+    account: account,
+    currency: currency,
+    firstDay: _day(periods.map((p) => p.from).reduce(first)),
+    lastDay: _day(periods.map((p) => p.to).reduce(last)),
+    coversPeriod: covers,
+    inMinor: inC,
+    outMinor: outC,
+    unexplainedInMinor: unIn,
+    unexplainedOutMinor: unOut,
+    recordedInMinor: recIn,
+    setAsideInMinor: asideIn,
+    setAsideOutMinor: asideOut,
+    lines: n,
+  );
+}
+
+/// The answer over [accounts] for the whole months [fromMonth, toMonth],
+/// worded as the server words it: no statement is unknown, a day no
+/// statement covers is said, and a period not over yet is partial at [now].
+BankMovementsKpi bankMovementsOver(
+  String fromMonth,
+  String toMonth,
+  List<BankAccountMovements> accounts,
+  DateTime now,
+) {
+  final open = toMonth.compareTo(yearMonth(now.year, now.month)) >= 0;
+  final none = accounts.isEmpty;
+  return BankMovementsKpi(
+    fromMonth: fromMonth,
+    toMonth: toMonth,
+    accounts: accounts,
+    quality: {if (none) KpiQuality.unavailable, if (open) KpiQuality.partial},
+    reasons: [
+      if (none) 'no_statements',
+      if (!none && accounts.any((a) => !a.coversPeriod)) 'coverage_partial',
+      if (open) 'period_not_over',
+    ],
+    computedAt: now,
   );
 }
 

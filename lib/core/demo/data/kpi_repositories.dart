@@ -10,12 +10,13 @@
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
+import 'package:deskilo/features/workspace/domain/kpi_bank.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/workspace/domain/closure_day.dart';
 import '../../time/calendar_days.dart';
+import 'bank_statement_repository.dart';
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 import 'reservation_repository.dart';
@@ -228,5 +229,55 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
       reasons: [if (mixed) 'currency_mix', if (partial) 'period_not_over'],
       computedAt: now,
     );
+  }
+}
+
+/// #5206 -- the bank figures over the space's own statement lines, by the
+/// server's rules (`bankAccountOf`, `kpi_bank_movements`).
+class DemoBankKpiRepository implements BankKpiRepository {
+  DemoBankKpiRepository({required this.bank, required this.now});
+
+  final FakeBankStatementRepository bank;
+  final DateTime now;
+
+  @override
+  Future<BankMovementsKpi> movements(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+  }) async {
+    DateTime month(String m, [int day = 1]) => DateTime.utc(
+      int.parse(m.substring(0, 4)),
+      int.parse(m.substring(5)) + (day == 1 ? 0 : 1),
+      day,
+    );
+    final statements = await bank.fetchStatements(workspaceId);
+    final keys = {for (final s in statements) (s.account, s.currency)};
+    final accounts = [
+      for (final (account, currency) in keys)
+        bankAccountOf(
+          account: account,
+          currency: currency,
+          periods: [
+            for (final s in statements)
+              if (s.account == account && s.currency == currency)
+                (from: s.from, to: s.to),
+          ],
+          lines: [
+            for (final s in statements)
+              if (s.account == account && s.currency == currency)
+                for (final l in await bank.fetchLines(s.id))
+                  (
+                    booking: l.bookingDate,
+                    amount: l.amountCents,
+                    left: l.leftCents,
+                    status: l.status.wire,
+                  ),
+          ],
+          start: month(fromMonth),
+          end: month(toMonth, 0),
+        ),
+    ]..sort((a, b) => a.account.compareTo(b.account));
+    return bankMovementsOver(fromMonth, toMonth, accounts, now);
   }
 }

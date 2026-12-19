@@ -3,19 +3,13 @@
 // #5206 — the bank cards of the analytics page: what entered and left each
 // account and what is still unexplained, the bank's booking day as their
 // date, the days the statements cover, and what is reported apart.
-import 'package:intl/intl.dart';
-
-import '../../../../core/i18n/app_format.dart' show DateShape;
-import '../../../../core/time/workspace_time.dart';
+import '../../../../core/i18n/app_format.dart' show AppFormat, DateShape;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_bank.dart';
 import 'bi_module_section.dart';
 
 BankMovementsKpi? _bank(BiMeasure m) => m.detail as BankMovementsKpi?;
-
-String _money(int minor, String locale, String currency) =>
-    biMoneyCell(minor, locale, currency);
 
 /// What each account says beside the figure: its own figure when several
 /// are shown apart, the days its statements cover, and what is reported
@@ -26,14 +20,18 @@ List<String> _accountLines(
   AppLocalizations l10n,
   String locale,
 ) {
-  final date = DateFormat.yMMMd(locale);
+  // A statement's day is a calendar day: no clock or zone to follow.
+  final date = AppFormat(
+    locale: locale,
+    currencyCode: '',
+  ).dates(DateShape.date);
   final several = k.accounts.length > 1;
   return [
     for (final a in k.accounts) ...[
       if (several)
         l10n.biBankAccountFigure(
           a.account,
-          _money(a.figure(moduleId), locale, a.currency),
+          biMoneyCell(a.figure(moduleId), locale, a.currency),
         ),
       l10n.biBankCoverage(
         a.account,
@@ -41,12 +39,16 @@ List<String> _accountLines(
         date.format(a.lastDay),
       ),
       if (moduleId == bankInflowsKpiId && a.recordedInMinor != 0)
-        l10n.biBankRecordedApart(_money(a.recordedInMinor, locale, a.currency)),
+        l10n.biBankRecordedApart(
+          biMoneyCell(a.recordedInMinor, locale, a.currency),
+        ),
       if (moduleId == bankInflowsKpiId && a.setAsideInMinor != 0)
-        l10n.biBankSetAsideApart(_money(a.setAsideInMinor, locale, a.currency)),
+        l10n.biBankSetAsideApart(
+          biMoneyCell(a.setAsideInMinor, locale, a.currency),
+        ),
       if (moduleId == bankOutflowsKpiId && a.setAsideOutMinor != 0)
         l10n.biBankSetAsideApart(
-          _money(a.setAsideOutMinor, locale, a.currency),
+          biMoneyCell(a.setAsideOutMinor, locale, a.currency),
         ),
     ],
   ];
@@ -63,11 +65,11 @@ BiModuleView _bankView(
     final a? when !m.unknown =>
       moduleId == bankUnallocatedKpiId
           ? l10n.biBankUnallocatedBasis(
-              _money(a.unexplainedInMinor, locale, a.currency),
-              _money(a.unexplainedOutMinor, locale, a.currency),
+              biMoneyCell(a.unexplainedInMinor, locale, a.currency),
+              biMoneyCell(a.unexplainedOutMinor, locale, a.currency),
             )
           : l10n.biBankUnexplainedPart(
-              _money(
+              biMoneyCell(
                 moduleId == bankInflowsKpiId
                     ? a.unexplainedInMinor
                     : a.unexplainedOutMinor,
@@ -87,13 +89,7 @@ BiModuleView _bankView(
     if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
     l10n.biBankOwnTransfers,
   ],
-  details: (m, l10n, format) => [
-    definition(l10n),
-    if (_bank(m) case final k?)
-      l10n.biFinanceComputed(
-        format.dates(DateShape.date).format(WorkspaceTime.wall(k.computedAt)),
-      ),
-  ],
+  details: (m, l10n, format) => [definition(l10n)],
 );
 
 /// The bank cards, by module id.

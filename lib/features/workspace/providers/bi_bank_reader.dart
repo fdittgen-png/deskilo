@@ -11,7 +11,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../domain/bi_query.dart';
 import '../domain/bi_result.dart';
 import '../domain/kpi_bank.dart';
-import '../domain/kpi_contract.dart';
 import 'bi_providers.dart';
 import 'kpi_providers.dart';
 

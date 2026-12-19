@@ -14,20 +14,20 @@ declare
 begin
   perform public.bank_import_actor(p_workspace_id, 'read');
   if not public.kpi_readable(p_workspace_id, 'cash.bank_inflows') then
-    raise exception 'you may not read the bank figures' using errcode = '42501';
+    perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'you may not read the bank figures');
   end if;
   if p_from is null or p_to is null
      or p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
      or p_from > p_to
-     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + interval '23 months' then
-    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months'
-      using errcode = '22023';
+     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + make_interval(months => 23) then
+    perform public.refuse('DKB02', '{"reason": "months"}'::jsonb,
+      'the months must be YYYY-MM, from <= to, at most 24 months');
   end if;
 
   select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
   v_now_month := to_char(now() at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
-  v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
+  v_cut := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date - 1;
 
   with cover as (
     select s.account, s.currency, min(s.period_from) as first_day, max(s.period_to) as last_day
@@ -37,7 +37,7 @@ begin
   ), covered as (
     -- every day of the months lies in a statement of the account
     select c.*, not exists (
-             select 1 from generate_series(v_start, v_cut, interval '1 day') d(day)
+             select 1 from generate_series(v_start, v_cut, make_interval(days => 1)) d(day)
               where not exists (select 1 from public.bank_statements s
                                  where s.workspace_id = p_workspace_id and s.account = c.account
                                    and s.currency = c.currency

@@ -10,12 +10,10 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_bank.dart';
-import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/providers/bi_bank_reader.dart';
-import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -216,5 +214,38 @@ void main() {
       isTrue,
       reason: 'one read per month, shared by the three cards',
     );
+  });
+
+  test('the Demo reads its lines by the server\'s rule: the March fixture of '
+      'pgTAP 861', () {
+    final march = DateTime.utc(2026, 3, 15);
+    final a = bankAccountOf(
+      account: 'FR7630006000011234567890189',
+      currency: 'EUR',
+      periods: [(from: DateTime.utc(2026, 3), to: DateTime.utc(2026, 3, 31))],
+      lines: [
+        (booking: march, amount: 50000, left: 0, status: 'matched'),
+        (booking: march, amount: 12000, left: 0, status: 'open'),
+        (booking: march, amount: -8000, left: 0, status: 'reconciled'),
+        (booking: march, amount: -1200, left: 1200, status: 'open'),
+        (booking: march, amount: -8000, left: 8000, status: 'duplicate'),
+        (booking: march, amount: 4000, left: 0, status: 'recorded'),
+        (booking: march, amount: -500, left: 500, status: 'set_aside'),
+        (
+          booking: DateTime.utc(2026, 4, 2),
+          amount: 3000,
+          left: 0,
+          status: 'review',
+        ),
+      ],
+      start: DateTime.utc(2026, 3),
+      end: DateTime.utc(2026, 3, 31),
+    );
+    expect(
+      (a.inMinor, a.outMinor, a.unexplainedInMinor, a.unexplainedOutMinor),
+      (66000, 9700, 12000, 1200),
+    );
+    expect((a.recordedInMinor, a.setAsideOutMinor, a.lines), (4000, 500, 6));
+    expect(a.coversPeriod, isTrue);
   });
 }

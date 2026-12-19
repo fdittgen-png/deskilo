@@ -6,8 +6,9 @@
 -- has a line to review (unexplained, counted), a recorded customer payment (reported apart) and a set-aside fee
 -- (reported apart). A second account in EUR and a third in CHF are answered each on its own, never added; each
 -- account says the first and last day its statements cover. Refused: a member without the bank right, a reader of
--- the bank without the figures' rights, a stranger and an assistant's token (42501), the space whose flag is off
--- (0A000), months that are not months (22023). anon may not call it. The registry names the three figures.
+-- the bank without the figures' rights (DKO08), a stranger and an assistant's token (42501), the space whose
+-- flag is off (0A000), months that are not months (DKB02). anon may not call it. The registry names the three
+-- figures.
 begin;
 select plan(26);
 
@@ -200,11 +201,11 @@ select is((current_setting('t.fr')::jsonb ->> 'first_day', current_setting('t.fr
 
 -- Refusals.
 select is(pg_temp.kpi('analyst', '2026-03', '2026-03') ->> 'refused', '42501', 'a member without the bank right');
-select is(pg_temp.kpi('biller', '2026-03', '2026-03') ->> 'refused', '42501', 'a reader of the bank without the figures'' rights');
+select is(pg_temp.kpi('biller', '2026-03', '2026-03') ->> 'refused', 'DKO08', 'a reader of the bank without the figures'' rights');
 select is(pg_temp.kpi('stranger', '2026-03', '2026-03') ->> 'refused', '42501', 'a stranger');
 select is(pg_temp.kpi('owner', '2026-03', '2026-03', 'ws', true) ->> 'refused', '42501', 'an assistant''s token');
 select is(pg_temp.kpi('stranger', '2026-03', '2026-03', 'ws2') ->> 'refused', '0A000', 'the space whose flag is off');
-select is(pg_temp.kpi('owner', '2026-13', '2026-03') ->> 'refused', '22023', 'months that are not months');
+select is(pg_temp.kpi('owner', '2026-13', '2026-03') ->> 'refused', 'DKB02', 'months that are not months');
 reset role;
 
 select ok(not has_function_privilege('anon', 'public.kpi_bank_movements(uuid, text, text)', 'execute')

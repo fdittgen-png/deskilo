@@ -73,6 +73,9 @@ enum BankLineStatus {
       ? setAside
       : values.where((s) => s != setAside && s.name == wire).firstOrNull;
 
+  /// The name the server gives the status (`bank_line_status`).
+  String get wire => this == setAside ? 'set_aside' : name;
+
   /// #5136 L6, L8 -- an end reopened with a reason (reopen_bank_line_v1).
   bool get isClosed => this == payout || this == setAside;
 

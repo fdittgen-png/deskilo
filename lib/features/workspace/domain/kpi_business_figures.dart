@@ -7,7 +7,6 @@
 library;
 
 import 'kpi_bank.dart';
-import 'kpi_contract.dart';
 import 'kpi_customers.dart';
 import 'kpi_items.dart';
 import 'kpi_sales.dart';

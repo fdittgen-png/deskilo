@@ -12,7 +12,6 @@ import '../data/fan_out_batch_reader.dart';
 import '../data/supabase_kpi_repository.dart';
 import '../domain/bi_batch.dart';
 import '../domain/kpi_bank.dart';
-import '../domain/kpi_contract.dart';
 import '../domain/kpi_purchases.dart';
 import 'workspace_providers.dart';
 

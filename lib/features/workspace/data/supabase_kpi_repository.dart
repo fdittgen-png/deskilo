@@ -5,10 +5,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/bi_batch.dart';
 import '../domain/kpi_bank.dart';
-import '../domain/kpi_contract.dart';
 import '../domain/kpi_purchases.dart';
 
 class SupabaseKpiRepository implements KpiRepository {
@@ -144,26 +144,15 @@ class SupabasePurchaseKpiRepository implements PurchaseKpiRepository {
     String workspaceId, {
     required String fromMonth,
     required String toMonth,
-  }) async {
-    final Object? row;
-    try {
-      row = await _client.rpc<Object?>(
-        'kpi_purchases_summary',
-        params: {
-          'p_workspace_id': workspaceId,
-          'p_from': fromMonth,
-          'p_to': toMonth,
-        },
-      );
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: rethrown typed; the card shows it.
-      if (e.code == PgCode.insufficientPrivilege) {
-        Error.throwWithStackTrace(const KpiForbidden(), st);
-      }
-      rethrow;
-    }
-    return purchaseSummaryFromJson(Map<String, Object?>.from(row as Map));
-  }
+  }) async => purchaseSummaryFromJson(
+    await _monthsRpc(
+      _client,
+      'kpi_purchases_summary',
+      workspaceId,
+      fromMonth,
+      toMonth,
+    ),
+  );
 }
 
 /// #2582 C2 — the cost figures (`kpi_costs_summary`, 0529).
@@ -210,24 +199,45 @@ class SupabaseBankKpiRepository implements BankKpiRepository {
     String workspaceId, {
     required String fromMonth,
     required String toMonth,
-  }) async {
-    final Object? row;
-    try {
-      row = await _client.rpc<Object?>(
-        'kpi_bank_movements',
-        params: {
-          'p_workspace_id': workspaceId,
-          'p_from': fromMonth,
-          'p_to': toMonth,
-        },
-      );
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: rethrown typed; the card shows it.
-      if (e.code == PgCode.insufficientPrivilege) {
-        Error.throwWithStackTrace(const KpiForbidden(), st);
-      }
-      rethrow;
+  }) async => bankMovementsFromJson(
+    await _monthsRpc(
+      _client,
+      'kpi_bank_movements',
+      workspaceId,
+      fromMonth,
+      toMonth,
+      // A reader of the statements without the figures' rights.
+      forbidden: const {PgCode.insufficientPrivilege, DkCode.dko08},
+    ),
+  );
+}
+
+/// One read of a figure over the whole months [fromMonth, toMonth]; a
+/// refusal whose code is in [forbidden] is [KpiForbidden].
+Future<Map<String, Object?>> _monthsRpc(
+  SupabaseClient client,
+  String function,
+  String workspaceId,
+  String fromMonth,
+  String toMonth, {
+  Set<String> forbidden = const {PgCode.insufficientPrivilege},
+}) async {
+  final Object? row;
+  try {
+    row = await client.rpc<Object?>(
+      function,
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_from': fromMonth,
+        'p_to': toMonth,
+      },
+    );
+  } on PostgrestException catch (e, st) {
+    // trace-exempt: rethrown typed; the card shows it.
+    if (forbidden.contains(e.code)) {
+      Error.throwWithStackTrace(const KpiForbidden(), st);
     }
-    return bankMovementsFromJson(Map<String, Object?>.from(row! as Map));
+    rethrow;
   }
+  return Map<String, Object?>.from(row! as Map);
 }
