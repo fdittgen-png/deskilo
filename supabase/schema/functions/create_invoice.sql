@@ -173,10 +173,7 @@ begin
   -- business customer elsewhere (art. 44). The seller is the site the
   -- member's documents name; the capacity is the stated one (0349).
   v_site := public.document_site_for_member(v_subject.id);
-  v_seller_country := case when v_site.id is not null and not v_site.is_default
-                                and coalesce(v_site.country_code, '') <> ''
-                           then v_site.country_code
-                           else coalesce(v_workspace.country_code, '') end;
+  v_seller_country := public.member_issuer_country(p_workspace_id, v_subject.id);
   v_capacity := coalesce(public.invoice_legal_snapshot(
                   p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
   select coalesce(jsonb_agg(
@@ -430,6 +427,8 @@ begin
     end if;
   end if;
   v_essentials := v_essentials || v_st_missing;
+  -- #5113: a site that is a house, or a seller that changed while this invoice was made
+  v_essentials := v_essentials || public.invoice_issuer_refusals(p_workspace_id, v_parties);
   if cardinality(v_essentials) > 0 then
     raise exception 'invoice_essentials_missing'
       using errcode = 'DKI01', detail = array_to_string(v_essentials, ',');

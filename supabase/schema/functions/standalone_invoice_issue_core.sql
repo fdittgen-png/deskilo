@@ -64,7 +64,7 @@ begin
     v_missing := v_missing || 'currency'::text;
   end if;
   -- a seller that adds sales tax to net amounts is not supported by this producer
-  v_seller_country := coalesce(v_ws.country_code, '');
+  v_seller_country := public.member_issuer_country(p_workspace_id, v_subject.id);
   v_gate := public.issuing_gate_of(v_seller_country);
   if coalesce(v_gate ->> 'tax_system', 'vat') = 'sales_tax'
      and coalesce((v_gate ->> 'supported')::boolean, false)
@@ -82,10 +82,7 @@ begin
   v_treatment_reason := coalesce(v_buyer ->> 'tax_exemption_reason', '');
   v_buyer_country := coalesce(nullif(v_buyer ->> 'country', ''), v_ws.country_code);
   v_site := public.document_site_for_member(v_subject.id);
-  v_seller_country := case when v_site.id is not null and not v_site.is_default
-                                and coalesce(v_site.country_code, '') <> ''
-                           then v_site.country_code
-                           else coalesce(v_ws.country_code, '') end;
+  v_seller_country := public.member_issuer_country(p_workspace_id, v_subject.id);
   v_capacity := coalesce(public.invoice_legal_snapshot(
                   p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
   select r.id into v_default_rate from public.vat_rates r
@@ -204,6 +201,8 @@ begin
 
   v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
+  -- #5113: a site that is a house, or a seller that changed while this invoice was made
+  v_essentials := v_essentials || public.invoice_issuer_refusals(p_workspace_id, v_parties);
   if public.feature_effective(p_workspace_id, 'viesVerification')
      and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
      and v_reverse_charge
