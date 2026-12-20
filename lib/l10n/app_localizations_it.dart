@@ -10303,6 +10303,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get courtesyNone => 'Nessuna';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'File della dichiarazione IVA: solo a catalogo. $country è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'File della dichiarazione IVA: da configurare. Completi l\'identità legale che il file di dichiarazione di $country richiede.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'File della dichiarazione IVA: non applicabile. $country tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'File della dichiarazione IVA: qualificato. Segue $module e la sua accettazione è registrata.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a $module. Controlli il file prima di presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'File della dichiarazione IVA: solo in prova. Segue $module; è testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di $country, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell\'amministrazione.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per $country, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l\'obbligo con il Suo consulente fiscale.';
+  }
+
+  @override
   String get createHostAvailable => 'Accetta nuove attività';
 
   @override

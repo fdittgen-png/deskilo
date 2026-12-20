@@ -10237,6 +10237,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courtesyNone => 'None';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'VAT return file: catalogue only. $country is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'VAT return file: needs setup. Complete the legal identity the return file of $country asks for.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'VAT return file: not applicable. $country taxes sales, not value added: no VAT return file applies.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'VAT return file: qualified. It follows $module, and its acceptance is recorded.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'VAT return file: stale. The recorded proof no longer matches $module. Check the file before you file it.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'VAT return file: test only. It follows $module; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'VAT return file: unavailable. No installed module writes the return file of $country, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'VAT return file: unknown. The tax reference states no VAT rule for $country, so whether a return is due is not known here. Check the obligation with your tax adviser.';
+  }
+
+  @override
   String get createHostAvailable => 'Accepts new businesses';
 
   @override

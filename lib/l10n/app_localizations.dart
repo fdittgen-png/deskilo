@@ -15951,6 +15951,54 @@ abstract class AppLocalizations {
   /// **'None'**
   String get courtesyNone;
 
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.'**
+  String coverageVatFilingCatalogueOnly(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.'**
+  String coverageVatFilingNeedsSetup(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
+  String coverageVatFilingNotApplicable(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: qualified. It follows {module}, and its acceptance is recorded.'**
+  String coverageVatFilingQualified(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.'**
+  String coverageVatFilingStale(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  String coverageVatFilingTestOnly(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.'**
+  String coverageVatFilingUnavailable(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.'**
+  String coverageVatFilingUnknown(String country);
+
   /// #2562 C2c Create: an enrolled server that accepts new spaces
   ///
   /// In en, this message translates to:

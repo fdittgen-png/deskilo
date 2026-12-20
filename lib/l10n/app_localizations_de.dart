@@ -10325,6 +10325,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get courtesyNone => 'Keine';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'Datei der Umsatzsteuererklärung: nur im Katalog. $country steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'Datei der Umsatzsteuererklärung: Einrichtung nötig. Ergänzen Sie die rechtlichen Angaben, die die Erklärungsdatei für $country verlangt.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'Datei der Umsatzsteuererklärung: nicht anwendbar. $country besteuert Verkäufe, nicht den Mehrwert: Es gilt keine Datei einer Umsatzsteuererklärung.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt $module, und ihre Annahme ist erfasst.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu $module. Prüfen Sie die Datei vor der Abgabe.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'Datei der Umsatzsteuererklärung: nur getestet. Sie folgt $module; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für $country, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'Datei der Umsatzsteuererklärung: unbekannt. Die Steuerreferenz nennt für $country keine Umsatzsteuerregel, daher ist hier nicht bekannt, ob eine Erklärung fällig ist. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
   String get createHostAvailable => 'Nimmt neue Betriebe an';
 
   @override

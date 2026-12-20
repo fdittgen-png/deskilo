@@ -5442,6 +5442,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "File della dichiarazione IVA: da configurare. Completi l'identità legale che il file di dichiarazione di {country} richiede.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "File della dichiarazione IVA: non applicabile. {country} tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. Segue {module} e la sua accettazione è registrata.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a {module}. Controlli il file prima di presentarlo.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. Segue {module}; è testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per {country}, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Accetta nuove attività",
   "createHostChooseAgain": "Scelga un server",
   "createHostHere": "Questo server",

@@ -38,6 +38,9 @@ const List<PostalLayoutContribution> installedPostalLayouts = [
   UsPostalLayout(),
 ];
 
+/// #5116 -- the countries an installed postal layout names: every national module installs one.
+Set<String> get postalLayoutCountries => {for (final l in installedPostalLayouts) l.descriptor.country};
+
 /// How an address in [country] is written below its street. #4536: the
 /// region's list is the country's subdivisions of the reference
 /// ([PostalGeography]); a country without rows keeps a free-text region.

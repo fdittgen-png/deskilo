@@ -13516,6 +13516,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "VAT return file: qualified. It follows {module}, and its acceptance is recorded.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority's own portal.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Accepts new businesses",
   "@createHostAvailable": {
     "description": "#2562 C2c Create: an enrolled server that accepts new spaces"

@@ -67,6 +67,13 @@ enum EInvoiceProvider {
   /// not have to look the address up. A French accredited platform has none shared: its URLs are its own.
   final Map<EInvoiceField, String> sandbox;
 
+  /// #5116 -- the country whose national platform this connector reaches, from its stored name (`it_sdi` is `IT`, as
+  /// a capability id names its country); null for one that crosses borders (Peppol, the generic upload).
+  String? get country => RegExp(r'^([a-z]{2})_').firstMatch(wire)?.group(1)?.toUpperCase();
+
+  /// The national connector of [country], or null where none is installed.
+  static EInvoiceProvider? nationalOf(String country) => offered.where((p) => p.country == country).firstOrNull;
+
   /// The connectors an owner can choose.
   static final offered = [for (final p in values) if (p != unknown) p];
 
