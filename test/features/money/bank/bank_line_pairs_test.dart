@@ -99,7 +99,7 @@ void main() {
         'id': 'l4', 'position': 4, 'booking_date': '2026-12-31', 'value_date': '2026-12-31',
         'amount_cents': -200000, 'currency': 'EUR', 'status': 'open',
       })!;
-      expect(before.pairCandidates, isEmpty, reason: 'a server before 1217 proposes nothing');
+      expect(before.pairCandidates, isEmpty, reason: 'a server before 1219 proposes nothing');
       final other = open.pairCandidates.single;
       expect(bankLinesPair(amountCents: -200000, valueDate: DateTime.utc(2026, 12, 31), other: other, windowDays: 60),
           isTrue);

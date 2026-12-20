@@ -15,10 +15,10 @@
 --   transaction each payment the debit carries is unlinked from it (unreconcile_bank_line_out_v1) and each payment of a
 --   payable it made is reversed (reverse_purchase_allocation_v1), both with the reason given and both called as they
 --   are: the payable is due again. A debit that reconciles nothing is paired alone. Both lines end set aside as
---   'returned' and name each other (bank_statement_lines.paired_line_id, 1217); the pair is recorded once
+--   'returned' and name each other (bank_statement_lines.paired_line_id, 1219); the pair is recorded once
 --   (bank_line_pairs, kind 'returned'). Right: recordOutgoingPayments, with the gates of the undo (an assistant's
 --   token refused, bankImport, the bank's actor check). The same request id answers the same.
---   reopen_bank_line_v1 of either side frees both (1217): the payments stay reversed.
+--   reopen_bank_line_v1 of either side frees both (1219): the payments stay reversed.
 --   bank_statement_lines_v1 proposes for an open credit the debits of its account it could bring back
 --   ('return_candidates'): of its amount and currency, not later than it, the nearest day first, for the person who
 --   may undo a payment out.

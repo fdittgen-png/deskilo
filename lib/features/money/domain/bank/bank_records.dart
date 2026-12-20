@@ -300,7 +300,7 @@ class StoredBankLine implements StoredBankLineFacts {
 
   /// #5285 -- the line of another own account a transfer joins this one to,
   /// and the lines that could be its other side (for a person who may decide
-  /// both sides); empty from a server before 1217.
+  /// both sides); empty from a server before 1219.
   final BankPairLine? pairedLine;
   final List<BankPairLine> pairCandidates;
 

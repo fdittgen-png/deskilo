@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
--- #5285 (1217) -- the two lines of a transfer between own accounts close each other (pair_bank_lines_v1).
+-- #5285 (1219) -- the two lines of a transfer between own accounts close each other (pair_bank_lines_v1).
 -- 2,000.00 leaves account A on 31 Dec and reaches account B on 2 Jan: each is proposed to the other, the bank's
 -- transfer first, for the person who may decide both sides; paired, both read set aside as a transfer between own
 -- accounts and name each other, and nothing is booked. A third line of 2,000.00 can take neither; two lines of one
