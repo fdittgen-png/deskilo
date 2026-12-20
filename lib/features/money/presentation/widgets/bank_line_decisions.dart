@@ -35,6 +35,7 @@ import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_line_return_dialog.dart';
 import 'bank_match_task.dart';
+import 'bank_out_expected.dart' show recordExpectedBill;
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'purchases_sheet.dart' show showPurchaseDetail;
 
@@ -217,7 +218,7 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 }
 
 /// Money out: reconciled with a payment reported as made, or (L5) paying an open bill; #5201 the supplier's bill
-/// recorded from it or opened; #5202 one of its payments undone.
+/// recorded from it or opened; #5202 one of its payments undone; #5203 the bill of what a contract expects.
 Future<Future<void> Function()?> _askOut(
   BuildContext context,
   BankImportCommands commands,
@@ -241,6 +242,8 @@ Future<Future<void> Function()?> _askOut(
       break;
   }
   if (!context.mounted) return null;
+  // #5203 -- what a contract expects: the supplier's bill recorded from the line, then matched to it.
+  if (choice.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
   if (choice.setAside) return _askSetAside(context, commands, line);
   // BK1 (#5204) -- the refund paid on a credit note.
   final refund = choice.refund;

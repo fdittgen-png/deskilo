@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "bankOutExpectedHeading": "Previsto por un contrato",
+  "bankOutExpectedPeriod": "{what} de {month}",
+  "bankOutExpectedNamedIban": "Pagado al IBAN de {supplier}",
+  "bankOutExpectedNamedName": "Pagado a {supplier}, por su nombre",
+  "bankOutExpectedDue": "vence el {day}",
+  "bankOutExpectedFitExact": "el importe del cargo",
+  "bankOutExpectedFitSum": "con {other}, el importe del cargo",
+  "bankOutExpectedFitMore": "{difference} más de lo previsto",
+  "bankOutExpectedFitLess": "{difference} menos de lo previsto"
+}

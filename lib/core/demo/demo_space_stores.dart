@@ -299,7 +299,7 @@ DemoSpaceStores _home(DemoFixture fixture, _Orders orders) {
       valuations: seedDemoBookValues(now),
       commitments: seedDemoCommitments(now),
     ),
-  );
+  )..wireDemoExpected(); // #5203 -- the bank reads what the lease expects
 }
 
 DemoSpaceStores _london(DemoFixture fixture, _Orders orders) {

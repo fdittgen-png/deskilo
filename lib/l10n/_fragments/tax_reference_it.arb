@@ -302,5 +302,6 @@
   "@taxRefOutsideVatPostalCodes": {
     "description": "#2363 tax reference editor: taxRefOutsideVatPostalCodes"
   },
-  "taxRefCategories": "Altre categorie di righe che somma (separate da virgole, ad es. acquisition)"
+  "taxRefCategories": "Altre categorie di righe che somma (separate da virgole, ad es. acquisition)",
+  "taxRefRateComponentConflict": "Un'altra ripartizione di questa aliquota è in vigore quel giorno o dopo ({key}). La termini prima, oppure faccia iniziare questa il giorno in cui termina."
 }

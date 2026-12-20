@@ -3174,6 +3174,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutBillsHeading => 'Open bills it pays';
 
   @override
+  String bankOutExpectedDue(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String get bankOutExpectedFitExact => 'the debit\'s amount';
+
+  @override
+  String bankOutExpectedFitLess(String difference) {
+    return '$difference less than expected';
+  }
+
+  @override
+  String bankOutExpectedFitMore(String difference) {
+    return '$difference more than expected';
+  }
+
+  @override
+  String bankOutExpectedFitSum(String other) {
+    return 'with $other, the debit\'s amount';
+  }
+
+  @override
+  String get bankOutExpectedHeading => 'Expected by a contract';
+
+  @override
+  String bankOutExpectedNamedIban(String supplier) {
+    return 'Paid to $supplier\'s IBAN';
+  }
+
+  @override
+  String bankOutExpectedNamedName(String supplier) {
+    return 'Paid to $supplier, by name';
+  }
+
+  @override
+  String bankOutExpectedPeriod(String what, String month) {
+    return '$what of $month';
+  }
+
+  @override
   String get bankOutNone => 'No payment of this amount is recorded as made.';
 
   @override
@@ -51397,6 +51438,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxRefPosition => 'Position';
+
+  @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Another split of this rate is in force on that day or later ($key). End it first, or start this one the day it ends.';
+  }
 
   @override
   String get taxRefRateComponents =>

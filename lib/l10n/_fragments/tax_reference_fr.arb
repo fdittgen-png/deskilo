@@ -302,5 +302,6 @@
   "@taxRefOutsideVatPostalCodes": {
     "description": "#2363 tax reference editor: taxRefOutsideVatPostalCodes"
   },
-  "taxRefCategories": "Autres catégories de lignes qu'elle additionne (séparées par des virgules, p. ex. acquisition)"
+  "taxRefCategories": "Autres catégories de lignes qu'elle additionne (séparées par des virgules, p. ex. acquisition)",
+  "taxRefRateComponentConflict": "Une autre ventilation de ce taux est en vigueur ce jour-là ou après ({key}). Terminez-la d'abord, ou faites commencer celle-ci le jour où elle prend fin."
 }

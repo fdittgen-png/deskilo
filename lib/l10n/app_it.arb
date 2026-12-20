@@ -1267,6 +1267,15 @@
   "bankOutBillDue": "scade il {day}",
   "bankOutBillLeft": "{what} · restano {amount}",
   "bankOutBillsHeading": "Fatture aperte che paga",
+  "bankOutExpectedDue": "scadenza il {day}",
+  "bankOutExpectedFitExact": "l'importo dell'addebito",
+  "bankOutExpectedFitLess": "{difference} in meno del previsto",
+  "bankOutExpectedFitMore": "{difference} in più del previsto",
+  "bankOutExpectedFitSum": "con {other}, l'importo dell'addebito",
+  "bankOutExpectedHeading": "Previsto da un contratto",
+  "bankOutExpectedNamedIban": "Pagato all'IBAN di {supplier}",
+  "bankOutExpectedNamedName": "Pagato a {supplier}, per nome",
+  "bankOutExpectedPeriod": "{what} di {month}",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutOpenBill": "Aprire la fattura",
   "bankOutPaymentsHeading": "Pagamenti dichiarati come eseguiti",
@@ -29181,6 +29190,7 @@
   "@taxRefPosition": {
     "description": "#2477 tax reference: Field: order of a rate in its country; the first is the default."
   },
+  "taxRefRateComponentConflict": "Un'altra ripartizione di questa aliquota è in vigore quel giorno o dopo ({key}). La termini prima, oppure faccia iniziare questa il giorno in cui termina.",
   "taxRefRateComponents": "Imposte, una per riga: regime, autorità, percentuale (es. GST, CA, 5). La somma deve essere l'aliquota combinata.",
   "@taxRefRateComponents": {
     "description": "#2539 rate components: taxRefRateComponents"

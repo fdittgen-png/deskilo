@@ -204,4 +204,32 @@ extension TaxReferenceQueries on TaxReferenceSet {
           .map((r) => _keptDepositGateKeys[r.key]!)
           .firstOrNull ??
       'returned';
+
+  /// #5117 -- the key of another value of [country] that splits the same combined [percent] differently and is in
+  /// force on [validFrom] or later, or null: the twin of the server's `rate_component_conflict` (1226), which refuses
+  /// such a write with DKL02 `rate_component_conflict`. The split is chosen by country and rate only, so two splits of
+  /// one rate on a common day would leave the precedence undefined. Versions of [key] itself never compete (a new one
+  /// closes its predecessor), the same split under another key is no conflict, and a value that ended on or before
+  /// [validFrom] is history: an effective-date change starts the new split the day the old one ends.
+  String? rateComponentConflict({
+    required String country,
+    required String key,
+    required double percent,
+    required List<RateComponent> components,
+    required String validFrom,
+  }) {
+    final c = country.trim().toUpperCase();
+    final k = key.trim();
+    String split(List<RateComponent> parts) => [for (final p in parts) '${p.scheme}|${p.authority}|${p.percent}'].join(';');
+    final keys = [
+      for (final row in rows)
+        if (row.domain == TaxDomain.rateComponent && row.country == c && row.key != k)
+          if (row.value case final RateComponentValue v
+              when (v.percent - percent).abs() < 1e-9 &&
+                  split(v.components) != split(components) &&
+                  (row.validTo == null || row.validTo!.compareTo(validFrom) > 0))
+            row.key,
+    ]..sort();
+    return keys.firstOrNull;
+  }
 }

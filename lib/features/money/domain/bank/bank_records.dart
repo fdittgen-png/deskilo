@@ -11,12 +11,14 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_expected.dart';
 import 'bank_line_pair.dart';
 import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
+export 'bank_expected.dart';
 export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
@@ -155,6 +157,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.pairedLine,
     this.pairCandidates = const [],
     this.returnCandidates = const [],
+    this.expectedCandidates = const [],
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -223,6 +226,7 @@ class StoredBankLine implements StoredBankLineFacts {
       },
       pairCandidates: [for (final c in r.list('pair_candidates')) BankPairLine.fromJson(c)],
       returnCandidates: [for (final c in r.list('return_candidates')) BankPairLine.fromJson(c)],
+      expectedCandidates: [for (final c in r.list('expected_candidates')) ?ExpectedOccurrence.fromJson(c)],
     );
   }
 
@@ -309,6 +313,10 @@ class StoredBankLine implements StoredBankLineFacts {
   /// from a server before 1220.
   final List<BankPairLine> returnCandidates;
 
+  /// #5203 -- for money out still open, what a contract expects it could be (for a person who may match a bill to
+  /// it); empty from a server before 1227.
+  final List<ExpectedOccurrence> expectedCandidates;
+
   bool get isMoneyIn => amountCents > 0;
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
@@ -347,6 +355,7 @@ class StoredBankLine implements StoredBankLineFacts {
     ({BankPairLine? line})? pair,
     List<BankPairLine>? pairCandidates,
     List<BankPairLine>? returnCandidates,
+    List<ExpectedOccurrence>? expectedCandidates,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -381,6 +390,7 @@ class StoredBankLine implements StoredBankLineFacts {
     pairedLine: pair == null ? pairedLine : pair.line,
     pairCandidates: pairCandidates ?? this.pairCandidates,
     returnCandidates: returnCandidates ?? this.returnCandidates,
+    expectedCandidates: expectedCandidates ?? this.expectedCandidates,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

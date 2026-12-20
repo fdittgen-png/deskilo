@@ -1267,6 +1267,15 @@
   "bankOutBillDue": "vence el {day}",
   "bankOutBillLeft": "{what} · quedan {amount}",
   "bankOutBillsHeading": "Facturas abiertas que paga",
+  "bankOutExpectedDue": "vence el {day}",
+  "bankOutExpectedFitExact": "el importe del cargo",
+  "bankOutExpectedFitLess": "{difference} menos de lo previsto",
+  "bankOutExpectedFitMore": "{difference} más de lo previsto",
+  "bankOutExpectedFitSum": "con {other}, el importe del cargo",
+  "bankOutExpectedHeading": "Previsto por un contrato",
+  "bankOutExpectedNamedIban": "Pagado al IBAN de {supplier}",
+  "bankOutExpectedNamedName": "Pagado a {supplier}, por su nombre",
+  "bankOutExpectedPeriod": "{what} de {month}",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
   "bankOutOpenBill": "Abrir la factura",
   "bankOutPaymentsHeading": "Pagos declarados como hechos",
@@ -29181,6 +29190,7 @@
   "@taxRefPosition": {
     "description": "#2477 tax reference: Field: order of a rate in its country; the first is the default."
   },
+  "taxRefRateComponentConflict": "Otro desglose de este tipo está en vigor ese día o después ({key}). Finalícelo primero o haga que este empiece el día en que termina.",
   "taxRefRateComponents": "Impuestos, uno por línea: régimen, autoridad, porcentaje (p. ej. GST, CA, 5). La suma debe ser la tasa combinada.",
   "@taxRefRateComponents": {
     "description": "#2539 rate components: taxRefRateComponents"
