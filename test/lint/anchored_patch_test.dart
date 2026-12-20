@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // 1235 restates invoice_lines_for(uuid, text) (0182, patched by 0403, 0467, 0688, 0738 and 0901) from its snapshot
+  // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those patches;
+  // against it the change is the tax point read on the workspace's day (workspace_vat_tax_point). pgTAP 869 reads its
+  // lines east and west of UTC; 35, 191 and 404 keep their answers.
+  'invoice_lines_for@1235',
   // #5285: 1219 restates bank_statement_lines_v1 (1207, patched by 1208 and 1210) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches; against it the change is the
   // line a transfer between own accounts pairs it with and the lines that could be, inserted before 'bill_payment'.
@@ -586,7 +591,6 @@ const _overPatchCeiling = <String, int>{
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,
   'import_workspace_configuration': 21,
-  'invoice_lines_for': 5,
   'item_group_check_value': 5,
   'item_group_params': 3,
   'item_group_save_core': 3,
