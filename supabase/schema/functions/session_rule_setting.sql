@@ -14,7 +14,8 @@ begin
   if p_key is null or p_key <> all (array['sessions.booking_opens_days', 'sessions.booking_closes_minutes',
       'sessions.cancel_deadline_hours', 'sessions.late_cancel_cost', 'sessions.no_show_cost', 'sessions.min_participants',
       'sessions.min_participants_check_hours', 'sessions.max_places_per_person', 'sessions.waiting_list',
-      'sessions.waiting_promote_until_minutes', 'sessions.offer_hold_minutes']) then
+      'sessions.waiting_promote_until_minutes', 'sessions.offer_hold_minutes', 'sessions.appointment_hold_minutes',
+      'sessions.class_max_unpaid_purchases', 'sessions.class_rehold_cooldown_minutes']) then
     return null; -- not a booking rule: never another setting's value
   end if;
   select * into d from public.setting_definitions where key = p_key;

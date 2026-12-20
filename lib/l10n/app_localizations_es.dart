@@ -9220,6 +9220,100 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get classBuyAction => 'Comprar para esta clase';
+
+  @override
+  String classBuyCancelPolicy(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Cancelación gratuita hasta $hours horas antes de la clase',
+      one: 'Cancelación gratuita hasta $hours hora antes de la clase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBuyConfirm => 'Comprar y reservar la plaza';
+
+  @override
+  String get classBuyCovered => 'Un bono que usted tiene ya paga esta clase.';
+
+  @override
+  String classBuyHeldUntil(int minutes, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Plaza reservada hasta las $time (quedan $minutes minutos)',
+      one: 'Plaza reservada hasta las $time (queda $minutes minuto)',
+      zero: 'Su reserva ha vencido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyHoldFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Su plaza se le reserva $minutes minutos mientras paga.',
+      one: 'Su plaza se le reserva $minutes minuto mientras paga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyLate(String amount, String outcome) {
+    return '$amount llegaron después de vencer su reserva: $outcome';
+  }
+
+  @override
+  String get classBuyLateKept => 'guardado como su saldo';
+
+  @override
+  String get classBuyLateOpen =>
+      'el negocio se lo reembolsa o lo guarda como su saldo';
+
+  @override
+  String get classBuyLateRefunded => 'reembolsado';
+
+  @override
+  String get classBuyNoPass =>
+      'Aquí no se vende ningún bono que pague esta clase.';
+
+  @override
+  String get classBuyPass => 'Bono';
+
+  @override
+  String get classBuyPay => 'Pagar';
+
+  @override
+  String get classBuyPending => 'Pendiente de pago';
+
+  @override
+  String get classBuyRelease => 'Liberar la plaza';
+
+  @override
+  String get classBuyReleased =>
+      'La plaza se ha liberado y su factura se ha abonado.';
+
+  @override
+  String get classBuyResume => 'Reanudar la compra';
+
+  @override
+  String classBuySeller(String seller) {
+    return 'Vendedor: $seller';
+  }
+
+  @override
+  String get classBuyTitle => 'Comprar una plaza en esta clase';
+
+  @override
+  String classBuyTotal(String amount) {
+    return 'Importe total: $amount';
+  }
+
+  @override
   String get classDirectoryEmpty => 'No hay próximas clases.';
 
   @override
@@ -37144,6 +37238,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este bono no se puede congelar para estas fechas.';
 
   @override
+  String get refusalSessionGuestPurchaseOff =>
+      'Este negocio solo vende sus bonos a sus clientes.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un profesional se vincula a un miembro desde la ficha del miembro.';
 
@@ -37177,6 +37275,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionPractitionerTaken =>
       'El profesional ya está ocupado a esa hora.';
+
+  @override
+  String refusalSessionPurchaseCooldown(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutos',
+      one: '$minutes minuto',
+    );
+    return 'Liberó una plaza reservada hace un momento. Espere $_temp0 antes de reservar de nuevo una clase.';
+  }
+
+  @override
+  String get refusalSessionPurchasePending =>
+      'Esta clase ya está reservada para usted mientras se paga su bono. Reanude esa compra.';
 
   @override
   String get refusalSessionRequestReused =>
@@ -37306,6 +37419,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionSupplierElsewhere =>
       'Este proveedor pertenece a otro negocio';
+
+  @override
+  String refusalSessionTooManyUnpaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n plazas de clase',
+      one: '$n plaza de clase',
+    );
+    return 'Ya reserva $_temp0 con el bono sin pagar. Pague una, o espere a que venza su reserva, para comprar otra.';
+  }
 
   @override
   String get refusalStockConfig =>
@@ -42751,6 +42875,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.';
 
   @override
+  String get settingHintSessionsClassMaxUnpaidPurchases =>
+      'Cuántas plazas de clase con el bono sin pagar puede reservar una persona a la vez. Otra se rechaza hasta que una se pague o venza su reserva.';
+
+  @override
+  String get settingHintSessionsClassReholdCooldownMinutes =>
+      'Cuánto espera una persona antes de reservar de nuevo una clase después de que una de sus reservas sin pagar haya vencido o se haya liberado. 0 lo permite de inmediato.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Cómo se trata un anticipo pagado cuando la cita se cancela después de la cancelación gratuita o la persona no acude: retenido tal como se facturó, anulado con una factura rectificativa y una indemnización por cancelación no sujeta al IVA, o devuelto con una factura rectificativa. Mientras no elija, se devuelve. Confirme la elección con su asesor contable.';
 
@@ -43391,6 +43523,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Clases: apertura del registro (minutos antes)';
+
+  @override
+  String get settingLabelSessionsClassMaxUnpaidPurchases =>
+      'Clases: plazas sin pagar que una persona puede reservar';
+
+  @override
+  String get settingLabelSessionsClassReholdCooldownMinutes =>
+      'Clases: espera antes de reservar de nuevo una clase';
 
   @override
   String get settingLabelSessionsKeptDepositTreatment =>

@@ -9227,6 +9227,101 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get classBuyAction => 'Acquista per questa lezione';
+
+  @override
+  String classBuyCancelPolicy(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Cancellazione gratuita fino a $hours ore prima della lezione',
+      one: 'Cancellazione gratuita fino a $hours ora prima della lezione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBuyConfirm => 'Acquista e tieni il posto';
+
+  @override
+  String get classBuyCovered =>
+      'Un abbonamento che Lei possiede paga già questa lezione.';
+
+  @override
+  String classBuyHeldUntil(int minutes, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Posto tenuto fino alle $time (mancano $minutes minuti)',
+      one: 'Posto tenuto fino alle $time (manca $minutes minuto)',
+      zero: 'La Sua prenotazione è scaduta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyHoldFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Il Suo posto è tenuto per $minutes minuti mentre paga.',
+      one: 'Il Suo posto è tenuto per $minutes minuto mentre paga.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyLate(String amount, String outcome) {
+    return '$amount sono arrivati dopo la scadenza della Sua prenotazione: $outcome';
+  }
+
+  @override
+  String get classBuyLateKept => 'tenuto come Suo credito';
+
+  @override
+  String get classBuyLateOpen =>
+      'l’attività Le rimborsa l’importo o lo tiene come Suo credito';
+
+  @override
+  String get classBuyLateRefunded => 'rimborsato';
+
+  @override
+  String get classBuyNoPass =>
+      'Qui non è in vendita alcun abbonamento che paghi questa lezione.';
+
+  @override
+  String get classBuyPass => 'Abbonamento';
+
+  @override
+  String get classBuyPay => 'Paga';
+
+  @override
+  String get classBuyPending => 'In attesa di pagamento';
+
+  @override
+  String get classBuyRelease => 'Libera il posto';
+
+  @override
+  String get classBuyReleased =>
+      'Il posto è stato liberato e la sua fattura stornata.';
+
+  @override
+  String get classBuyResume => 'Riprendi l’acquisto';
+
+  @override
+  String classBuySeller(String seller) {
+    return 'Venditore: $seller';
+  }
+
+  @override
+  String get classBuyTitle => 'Acquistare un posto in questa lezione';
+
+  @override
+  String classBuyTotal(String amount) {
+    return 'Totale: $amount';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Nessun corso in programma.';
 
   @override
@@ -37200,6 +37295,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo carnet non può essere sospeso per queste date.';
 
   @override
+  String get refusalSessionGuestPurchaseOff =>
+      'Questa attività vende i suoi abbonamenti solo ai suoi clienti.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
 
@@ -37234,6 +37333,21 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionPractitionerTaken =>
       'Il professionista è già impegnato a quell\'ora.';
+
+  @override
+  String refusalSessionPurchaseCooldown(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minuti',
+      one: '$minutes minuto',
+    );
+    return 'Ha liberato un posto tenuto poco fa. Attenda $_temp0 prima di tenere di nuovo una lezione.';
+  }
+
+  @override
+  String get refusalSessionPurchasePending =>
+      'Questa lezione è già tenuta per Lei mentre si paga il suo abbonamento. Riprenda quell’acquisto.';
 
   @override
   String get refusalSessionRequestReused =>
@@ -37364,6 +37478,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionSupplierElsewhere =>
       'Questo fornitore appartiene a un’altra attività';
+
+  @override
+  String refusalSessionTooManyUnpaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posti di lezione',
+      one: '$n posto di lezione',
+    );
+    return 'Tiene già $_temp0 con abbonamento non pagato. Ne paghi uno, o attenda la scadenza della sua prenotazione, per acquistarne un altro.';
+  }
 
   @override
   String get refusalStockConfig =>
@@ -42819,6 +42944,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti minuti prima di una sessione il personale e l\'ingresso possono registrare le persone.';
 
   @override
+  String get settingHintSessionsClassMaxUnpaidPurchases =>
+      'Quanti posti di lezione con abbonamento non pagato una persona può tenere contemporaneamente. Un altro viene rifiutato finché uno non è pagato o la sua prenotazione non scade.';
+
+  @override
+  String get settingHintSessionsClassReholdCooldownMinutes =>
+      'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Come viene trattato un acconto pagato quando l’appuntamento è annullato dopo la cancellazione gratuita o la persona non si presenta: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Finché non sceglie, viene restituito. Confermi la scelta con il suo commercialista.';
 
@@ -43458,6 +43591,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Lezioni: apertura delle presenze (minuti prima)';
+
+  @override
+  String get settingLabelSessionsClassMaxUnpaidPurchases =>
+      'Lezioni: posti non pagati che una persona può tenere';
+
+  @override
+  String get settingLabelSessionsClassReholdCooldownMinutes =>
+      'Lezioni: attesa prima di tenere di nuovo una lezione';
 
   @override
   String get settingLabelSessionsKeptDepositTreatment =>

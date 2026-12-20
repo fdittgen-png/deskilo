@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false)
+CREATE OR REPLACE FUNCTION public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean DEFAULT false, p_hold_until timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS session_bookings
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -29,6 +29,12 @@ begin
   if v_b.id is not null then
     if now() > v_b.offered_until then
       perform public.refuse('DKO08', '{"reason": "offer_expired"}'::jsonb, 'the place held for this person has gone');
+    end if;
+    -- bought rather than paid from what the person holds: the offer becomes a hold until the purchase is settled
+    if p_hold_until is not null then
+      update public.session_bookings set state = 'held', held_until = p_hold_until, offered_until = null
+       where id = v_b.id returning * into v_b;
+      return v_b;
     end if;
     if coalesce(v_s.offered_price_minor, 0) > 0 then
       perform public.session_entitlement_take(p_workspace_id, v_b.id);
@@ -82,12 +88,14 @@ begin
     returning * into v_b;
     return v_b;
   end if;
-  insert into public.session_bookings (workspace_id, session_id, member_id, state, rule_version, cancel_deadline)
-  values (p_workspace_id, v_s.id, p_member_id, 'booked', v_version.version,
-          v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
+  -- a held place counts as taken from here on, so the session's lock gives a last place to one hold or one booking
+  insert into public.session_bookings (workspace_id, session_id, member_id, state, held_until, rule_version, cancel_deadline)
+  values (p_workspace_id, v_s.id, p_member_id, case when p_hold_until is null then 'booked' else 'held' end, p_hold_until,
+          v_version.version, v_s.starts_at - make_interval(hours => (v_rules ->> 'cancel_hours')::int))
   returning * into v_b;
-  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03)
-  if coalesce(v_s.offered_price_minor, 0) > 0 then
+  -- what pays, in the same transaction: nothing to take refuses the whole booking (DKO03); a held place is paid by its
+  -- purchase once settled
+  if coalesce(v_s.offered_price_minor, 0) > 0 and p_hold_until is null then
     perform public.session_entitlement_take(p_workspace_id, v_b.id);
   end if;
   return v_b;
