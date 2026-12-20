@@ -71,6 +71,7 @@ DesKilo speaks five languages: **English (canonical), French, German, Spanish an
 - Strings live in `lib/l10n/` (ARB files and per-feature fragments under `lib/l10n/_fragments/`); never write a literal in a widget.
 - The key-parity test fails CI if any locale lacks a key that `app_en.arb` has.
 - The user guides exist in all five languages; a native proofreader is as welcome as a developer.
+- Adding a language follows [Adding a language](docs/guides/ADDING_A_LANGUAGE.md): the bundles are the one list, and `test/lint/locale_lists_test.dart` names every place that still lists the old ones.
 
 ## Documentation
 
