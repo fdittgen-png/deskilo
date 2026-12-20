@@ -440,6 +440,28 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 
 **Voir aussi:** [Ce que l'espace doit : À payer](help:user.money.purchases.to-pay) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
 
+<!-- anchor: user.money.purchases.category -->
+### La catégorie d'une facture fournisseur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez classer chaque facture fournisseur selon ce qu'elle a payé, pour retrouver ensemble les achats d'un même genre.
+
+**Étapes**
+
+1. Quand vous saisissez une facture, choisissez sa **Catégorie** (facultative) parmi les catégories de dépenses de l'entreprise, ou **Sans catégorie**. Dès que vous choisissez le **Fournisseur**, la catégorie de la dernière facture de ce fournisseur est proposée : « Proposée d'après la dernière facture de ce fournisseur ».
+2. Pour retrouver les factures d'un même genre, ouvrez **Achats** et choisissez une **Catégorie** au-dessus de la liste des pièces. **Toutes les catégories** montre de nouveau toutes les pièces.
+3. Pour changer la catégorie d'une facture en brouillon, ouvrez-la depuis la liste et choisissez une autre **Catégorie** dans son détail. Seule la catégorie change ; le reste du brouillon reste tel quel.
+
+**Bon à savoir**
+
+- Les catégories sont la même liste que pour les dépenses, tenue dans **Catégories de dépenses**. Sans cette fonction, une facture n'a pas de catégorie et la liste n'a pas de filtre.
+- La proposition suit le fournisseur jusqu'à ce que vous choisissiez vous-même une catégorie. Une catégorie retirée depuis cette dernière facture n'est pas proposée.
+- Une fois la facture envoyée pour approbation, sa catégorie ne change plus : son détail l'affiche. La changer sur un brouillon demande **Saisir les factures fournisseur**.
+- Un brouillon garde une catégorie retirée après qu'elle a été choisie ; une catégorie retirée n'est proposée pour aucune autre facture. Le filtre propose aussi les catégories retirées, pour retrouver les factures plus anciennes classées dessous.
+
+**Voir aussi:** [Catégories de dépenses](help:user.money.expense.categories) · [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
+
 <!-- anchor: user.money.purchases.to-pay -->
 ### Ce que l'espace doit : À payer
 

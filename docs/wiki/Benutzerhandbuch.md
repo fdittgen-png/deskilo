@@ -2917,6 +2917,28 @@ Ein Lieferant hat eine Rechnung geschickt, und der Raum soll sie schulden, mit d
 
 **Siehe auch:** [Was der Raum schuldet: Zu zahlen](#was-der-raum-schuldet-zu-zahlen) · [Lieferantensalden](#lieferantensalden)
 
+<!-- anchor: user.money.purchases.category -->
+### Die Kategorie einer Lieferantenrechnung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten jede Lieferantenrechnung danach einordnen, wofür das Geld ausgegeben wurde, damit Einkäufe derselben Art zusammen zu finden sind.
+
+**Schritte**
+
+1. Wählen Sie beim Erfassen einer Rechnung ihre **Kategorie** (optional) unter den Ausgabenkategorien des Unternehmens, oder **Keine Kategorie**. Sobald Sie den **Lieferant** wählen, wird die Kategorie der letzten Rechnung dieses Lieferanten vorgeschlagen: „Vorgeschlagen aus der letzten Rechnung dieses Lieferanten“.
+2. Um die Rechnungen einer Art zu finden, öffnen Sie **Einkäufe** und wählen über der Liste der Belege eine **Kategorie**. **Alle Kategorien** zeigt wieder alle Belege.
+3. Um die Kategorie einer Rechnung im Entwurf zu ändern, öffnen Sie sie aus der Liste und wählen in ihrem Detail eine andere **Kategorie**. Nur die Kategorie ändert sich; der Rest des Entwurfs bleibt, wie er ist.
+
+**Gut zu wissen**
+
+- Die Kategorien sind dieselbe Liste wie für Ausgaben, gepflegt unter **Ausgabenkategorien**. Ohne diese Funktion hat eine Rechnung keine Kategorie und die Liste keinen Filter.
+- Der Vorschlag folgt dem Lieferanten, bis Sie selbst eine Kategorie wählen. Eine seit jener letzten Rechnung zurückgezogene Kategorie wird nicht vorgeschlagen.
+- Sobald eine Rechnung zur Genehmigung eingereicht ist, ändert sich ihre Kategorie nicht mehr: Ihr Detail zeigt sie. Sie in einem Entwurf zu ändern braucht **Lieferantenrechnungen erfassen**.
+- Ein Entwurf behält eine Kategorie, die nach ihrer Wahl zurückgezogen wurde; für keine andere Rechnung wird eine zurückgezogene Kategorie angeboten. Der Filter bietet auch zurückgezogene Kategorien an, damit ältere Rechnungen darunter zu finden bleiben.
+
+**Siehe auch:** [Ausgabenkategorien](#ausgabenkategorien) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
+
 <!-- anchor: user.money.purchases.to-pay -->
 ### Was der Raum schuldet: Zu zahlen
 

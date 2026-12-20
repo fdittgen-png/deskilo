@@ -5,6 +5,11 @@
 // units read and write it; the repository extends it, so the tests' fields stay where they were.
 import 'demo_purchases_domain.dart';
 
+/// An expense category as the Demo's purchases check it: its id and whether it is retired.
+typedef DemoCategory = ({String id, bool retired});
+
+/// The state of the Demo's purchases, shared by the units that read and write it; `FakePurchaseRepository` extends
+/// it, and the Demo's overrides wire into it what the space's other stores know.
 abstract class DemoPurchaseBook {
   DemoPurchaseBook({String Function()? actor, this.workspaceId})
     : actor = actor ?? _defaultActor;
@@ -22,6 +27,15 @@ abstract class DemoPurchaseBook {
 
   /// Whether the documents answer for [asked].
   bool holds(String asked) => workspaceId == null || workspaceId == asked;
+
+  /// The expense categories [workspaceId] holds, active and retired, as the Demo keeps them: a bill is filed only
+  /// under one it offers. Wired by the Demo's purchase overrides; null (a test that wires none) checks no category.
+  /// Plain records rather than the money feature's category type, so the Demo's units take no more of that feature.
+  Future<List<DemoCategory>> Function(String workspaceId)? expenseCategories;
+
+  /// The categories [workspaceId] holds, read before a write so the write itself stays synchronous and a replayed
+  /// request is answered before any category is checked; null when none are wired.
+  Future<List<DemoCategory>?> offeredCategories(String workspaceId) async => expenseCategories?.call(workspaceId);
 
   /// Told when an offset settles an invoice: the demo's then stands paid.
   void Function(String invoiceId, int cents)? onOffset;

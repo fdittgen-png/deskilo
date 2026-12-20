@@ -2789,6 +2789,27 @@ A supplier sent a bill and you want the space to owe it, with a second person's 
 
 **See also:** [What the space owes: To pay](help:user.money.purchases.to-pay) · [Supplier balances](help:user.money.suppliers.balance)
 
+### The category of a supplier bill
+
+**Audience:** Administrator · Owner
+
+You want each supplier bill filed under what it was spent on, so the purchases of one kind can be found together.
+
+**Steps**
+
+1. When you capture a bill, choose its **Category** (optional) among the business's expense categories, or **No category**. Once you pick the **Supplier**, the category of that supplier's last bill is proposed: "Proposed from this supplier's last bill".
+2. To find the bills of one kind, open **Purchases** and choose a **Category** above the list of documents. **All categories** shows every document again.
+3. To change the category of a draft bill, open it from the list and choose another **Category** in its detail. Only the category changes; the rest of the draft stays as it is.
+
+**Good to know**
+
+- The categories are the same list as for expenses, kept in **Expense categories**. Without that feature, a bill has no category and the list has no filter.
+- The proposal follows the supplier until you choose a category yourself. A category retired since that last bill is not proposed.
+- Once a bill is sent for approval, its category no longer changes: its detail shows it. Changing it on a draft needs **Capture supplier bills**.
+- A draft keeps a category retired after it was set; a retired category is not offered for any other bill. The filter offers retired categories too, so older bills are still found under them.
+
+**See also:** [Expense categories](help:user.money.expense.categories) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
 ### What the space owes: To pay
 
 **Audience:** Administrator · Owner

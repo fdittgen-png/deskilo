@@ -4,7 +4,9 @@
 // after a settlement, a document in another state, a supplier's payable once a bill is approved, a reversal.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../codes/dk_code.dart';
 import '../../../time/calendar_days.dart';
+import 'demo_purchase_book.dart' show DemoCategory;
 import 'demo_purchases_domain.dart';
 
 /// The day the demo claims arrived: three weeks before [today], by the calendar.
@@ -192,3 +194,21 @@ List<SettlementAllocation> demoReversed(
 
 /// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
 PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
+
+/// Refuses [categoryId] unless a bill may be filed under it, by the server's one rule at every door
+/// (`expense_category_resolve`): one of the business's own [offered] categories and active, or the retired one the
+/// draft already [held]. Anything else is DKX01, with the reason the app reads. No category (null) is always allowed:
+/// a draft not yet filed. [offered] null means the space wired no categories (a test), and nothing is checked.
+void demoRefuseCategory(List<DemoCategory>? offered, String? categoryId, {required String? held}) {
+  if (offered == null || categoryId == null) return;
+  final named = offered.where((c) => c.id == categoryId).firstOrNull;
+  // the held one stays allowed once retired, so a draft saved again keeps what it was filed under; any other
+  // retired pick is refused, or a retired category would come back through the draft save
+  if (named == null || (named.retired && categoryId != held)) {
+    throw const PostgrestException(
+      message: 'expense_category_unknown',
+      code: DkCode.dkx01,
+      details: 'expense_category_unknown',
+    );
+  }
+}

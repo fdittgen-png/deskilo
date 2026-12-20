@@ -122,6 +122,7 @@
   "user.money.guest-passes": "Vendre et révoquer un pass invité",
   "user.money.purchases": "La page Achats et Ajouter un achat / une dépense",
   "user.money.purchases.bills": "Une facture fournisseur, de la saisie à l'approbation",
+  "user.money.purchases.category": "La catégorie d'une facture fournisseur",
   "user.money.purchases.to-pay": "Ce que l'espace doit : À payer",
   "user.money.purchases.lease": "Le bail des locaux",
   "user.money.purchases.commitments": "Les échéances de loyer et les factures qui les règlent",
