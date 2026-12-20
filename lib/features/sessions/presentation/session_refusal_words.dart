@@ -99,6 +99,7 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.started => l10n.refusalSessionSubstituteStarted,
   SessionRosterRefusal.asked => l10n.refusalSessionSubstituteAsked,
   SessionRosterRefusal.note => l10n.refusalSessionSubstituteNote,
+  SessionRosterRefusal.notAssigned => l10n.refusalSessionNoteNotAssigned,
   SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
 };
 

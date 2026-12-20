@@ -7,6 +7,7 @@
   "bankOutOpenBill": "Abrir la factura",
   "bankOutUndoPayment": "Deshacer un pago",
   "bankUndoWhichPayment": "¿Qué pago se deshace?",
+  "purchaseBillCategoryProposed": "Propuesta a partir de la última factura de este proveedor",
   "purchaseBillNoCategory": "Sin categoría",
   "purchaseBankFrom": "Registrada desde el movimiento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}"

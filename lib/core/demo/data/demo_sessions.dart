@@ -26,6 +26,7 @@ import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
+import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
@@ -51,9 +52,8 @@ List<Override> demoSessionOverrides(
           )).any((s) => s.id == id && s.session.offered),
     ),
   ),
-  sessionBookingPortProvider.overrideWith(
-    (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
-  ),
+  sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
+  sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
   appointmentPortProvider.overrideWith(
       (ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),

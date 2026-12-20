@@ -36,6 +36,10 @@
   "@bankUndoWhichPayment": {
     "description": "#5202 Undo dialog: the debit carries several payments; the person picks one."
   },
+  "purchaseBillCategoryProposed": "Proposed from this supplier's last bill",
+  "@purchaseBillCategoryProposed": {
+    "description": "#5282 Bill dialog: under the category field, while the category shown is the one of the supplier's last bill."
+  },
   "purchaseBillNoCategory": "No category",
   "@purchaseBillNoCategory": {
     "description": "#5201 Bill dialog: the category choice that files the bill under none."

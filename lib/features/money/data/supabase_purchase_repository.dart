@@ -27,7 +27,7 @@ class SupabasePurchaseRepository implements PurchaseRepository {
           .from(ServerTable.purchaseDocuments)
           .select(
             'id, kind, state, category, original_reference, currency, '
-            'received_on, original_date, legacy_qualification, supplier_id, '
+            'received_on, original_date, legacy_qualification, supplier_id, category_id, '
             'purchase_lines(gross_cents, net_cents, tax_cents), '
             'purchase_sources(id)',
           )

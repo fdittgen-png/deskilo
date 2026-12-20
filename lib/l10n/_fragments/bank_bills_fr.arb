@@ -7,6 +7,7 @@
   "bankOutOpenBill": "Ouvrir la facture",
   "bankOutUndoPayment": "Annuler un paiement",
   "bankUndoWhichPayment": "Quel paiement est annulé ?",
+  "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
   "purchaseBillNoCategory": "Sans catégorie",
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}"

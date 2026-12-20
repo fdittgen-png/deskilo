@@ -40,6 +40,9 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// The clock the rules read.
   DateTime now() => _now();
 
+  /// #5253 -- [sessionId] of any practitioner, else null.
+  SessionRoster? sessionOf(String sessionId) => _sessions[sessionId];
+
   /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
   void close(String sessionId) {
     final s = _sessions[sessionId];

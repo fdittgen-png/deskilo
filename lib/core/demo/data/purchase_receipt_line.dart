@@ -47,6 +47,7 @@ PurchaseDetail demoDraftDetail(String id, PurchaseDraft draft) => PurchaseDetail
     grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
     receivedOn: draft.originalDate,
     supplierId: draft is PurchaseBillDraft ? draft.supplierId : null,
+    categoryId: draft is PurchaseBillDraft ? draft.categoryId : null,
   ),
   revision: draft.expectedRevision + 1,
   lines: [

@@ -6123,6 +6123,7 @@
   "@demoNameSalesFloor": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameSessionNote": "Lo Studio Lumière è riscaldato dalle 9:00. Porti un asciugamano, per favore; i tappetini sono nell'armadio vicino alla porta.",
   "demoNameShelfA": "Scaffale A",
   "@demoNameShelfA": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -19097,6 +19098,7 @@
   "purchaseApproveSelected": "{count, plural, one{Approva {count} documento} other{Approva {count} documenti}}",
   "purchaseBankFrom": "Registrata dal movimento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagata con il movimento bancario del {day}: {amount}",
+  "purchaseBillCategoryProposed": "Proposta dall'ultima fattura di questo fornitore",
   "purchaseBillForOrder": "Ordine di acquisto {reference}",
   "purchaseBillNoCategory": "Nessuna categoria",
   "purchaseBillNoOrder": "Nessun ordine",
@@ -20441,6 +20443,7 @@
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionNotAnEmployee": "Questa persona non è dipendente di questa attività",
+  "refusalSessionNoteNotAssigned": "Questa sessione è di un altro professionista.",
   "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
   "refusalSessionOfferExpired": "Il posto tenuto per lei è passato alla persona successiva.",
   "@refusalSessionOfferExpired": {
@@ -23485,6 +23488,17 @@
   "sessionHoursWeekday": "Giorno",
   "sessionHoursWeekly": "Orari settimanali",
   "sessionNameRequired": "Dagli un nome.",
+  "sessionNoteEdit": "Modifica la nota",
+  "sessionNoteField": "Nota",
+  "sessionNoteHelper": "Solo logistica: la sala, l'attrezzatura, ciò che occorre sapere per questa sessione. La salute di un cliente o i dettagli del suo caso appartengono alla scheda cliente. Lasci il campo vuoto per eliminare la nota.",
+  "sessionNoteLost": "La risposta non è arrivata. Può salvare di nuovo senza rischi: la sessione conserva una sola nota.",
+  "sessionNoteNone": "Nessuna nota per questa sessione.",
+  "sessionNoteSave": "Salva la nota",
+  "sessionNoteSaved": "La nota è stata salvata.",
+  "sessionNoteTitle": "Nota della sessione",
+  "sessionNoteWrite": "Scrivi una nota",
+  "sessionNoteWrittenAt": "Scritta {when}",
+  "sessionNoteWrittenBy": "Scritta da {name}, {when}",
   "sessionNoticeBooked": "Quando una prenotazione è confermata",
   "sessionNoticeReminder": "Un promemoria prima che inizi la sessione",
   "sessionNoticesIntro": "Nel suo account e con una notifica. Un posto tenuto per lei e una sessione annullata sono sempre comunicati.",

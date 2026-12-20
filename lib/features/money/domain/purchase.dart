@@ -199,6 +199,7 @@ class PurchaseSummary {
     this.originalDate,
     this.legacy = false,
     this.supplierId,
+    this.categoryId,
     this.netCents,
     this.taxCents,
     this.receipts = 0,
@@ -239,10 +240,14 @@ class PurchaseSummary {
       originalDate: DateTime.tryParse(r.stringOr('original_date')),
       legacy: r.stringOr('legacy_qualification', 'none') != 'none',
       supplierId: r.stringOrNull('supplier_id'),
+      categoryId: r.stringOrNull('category_id'),
     );
   }
 
   final String id;
+
+  /// #5282 -- the expense category the document is filed under; null when it names none.
+  final String? categoryId;
 
   /// The supplier the document is filed under; null when it names none.
   final String? supplierId;
@@ -344,6 +349,7 @@ class PurchaseDetail {
       originalDate: s.originalDate,
       legacy: s.legacy,
       supplierId: s.supplierId,
+      categoryId: s.categoryId,
       netCents: netStated
           ? lines.fold<int>(0, (a, l) => a + l.netCents!)
           : null,

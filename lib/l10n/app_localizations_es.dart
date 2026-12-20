@@ -11183,6 +11183,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameSalesFloor => 'Zona de venta';
 
   @override
+  String get demoNameSessionNote =>
+      'El Studio Lumière está climatizado desde las 9:00. Traiga una toalla, por favor; las esterillas están en el armario junto a la puerta.';
+
+  @override
   String get demoNameShelfA => 'Estante A';
 
   @override
@@ -34706,6 +34710,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillCategoryProposed =>
+      'Propuesta a partir de la última factura de este proveedor';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Pedido de compra $reference';
   }
@@ -37047,6 +37055,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionNotAnEmployee =>
       'Esta persona no es empleada de este negocio';
+
+  @override
+  String get refusalSessionNoteNotAssigned =>
+      'Esta sesión es de otro profesional.';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -41064,6 +41076,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Dale un nombre.';
+
+  @override
+  String get sessionNoteEdit => 'Modificar la nota';
+
+  @override
+  String get sessionNoteField => 'Nota';
+
+  @override
+  String get sessionNoteHelper =>
+      'Solo logística: la sala, el material, lo que conviene saber para esta sesión. La salud de un cliente o los detalles de su caso pertenecen a la ficha del cliente. Deje el campo vacío para eliminar la nota.';
+
+  @override
+  String get sessionNoteLost =>
+      'La respuesta no ha llegado. Puede guardar de nuevo sin riesgo: la sesión conserva una sola nota.';
+
+  @override
+  String get sessionNoteNone => 'No hay ninguna nota para esta sesión.';
+
+  @override
+  String get sessionNoteSave => 'Guardar la nota';
+
+  @override
+  String get sessionNoteSaved => 'La nota se ha guardado.';
+
+  @override
+  String get sessionNoteTitle => 'Nota de la sesión';
+
+  @override
+  String get sessionNoteWrite => 'Escribir una nota';
+
+  @override
+  String sessionNoteWrittenAt(String when) {
+    return 'Escrita $when';
+  }
+
+  @override
+  String sessionNoteWrittenBy(String name, String when) {
+    return 'Escrita por $name, $when';
+  }
 
   @override
   String get sessionNoticeBooked => 'Cuando se confirma una reserva';

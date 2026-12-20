@@ -138,7 +138,7 @@ void main() {
 
       // What the feed's Accept runs (decideEvent): the decision, then the refresh.
       await container.read(eventRepositoryProvider).respond('demo-join-request', accept: true);
-      for (final table in bookingMutationTables) {
+      for (final table in decisionMutationTables) {
         for (final provider in container.read(invalidationLookupProvider)(table).providers) {
           container.invalidate(provider);
         }

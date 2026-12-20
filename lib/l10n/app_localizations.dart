@@ -17426,6 +17426,12 @@ abstract class AppLocalizations {
   /// **'Sales floor'**
   String get demoNameSalesFloor;
 
+  /// #5253 the Demo: the logistical note of the class under way on the roster
+  ///
+  /// In en, this message translates to:
+  /// **'Studio Lumière is heated from 9:00. Please bring a towel; the mats are in the cupboard by the door.'**
+  String get demoNameSessionNote;
+
   /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -54485,6 +54491,12 @@ abstract class AppLocalizations {
   /// **'Paid by the bank line of {day}: {amount}'**
   String purchaseBankPaidBy(String day, String amount);
 
+  /// #5282 Bill dialog: under the category field, while the category shown is the one of the supplier's last bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed from this supplier\'s last bill'**
+  String get purchaseBillCategoryProposed;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -58271,6 +58283,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This person is not an employee of this business'**
   String get refusalSessionNotAnEmployee;
+
+  /// #5253 refusal DKO14 not_assigned: the note of a session the caller does not give, without the booking rights
+  ///
+  /// In en, this message translates to:
+  /// **'This session is another practitioner\'s.'**
+  String get refusalSessionNoteNotAssigned;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -64569,6 +64587,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it a name.'**
   String get sessionNameRequired;
+
+  /// #5253 the roster: opens the sheet to change the session's note
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the note'**
+  String get sessionNoteEdit;
+
+  /// #5253 the session note sheet: the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get sessionNoteField;
+
+  /// #5253 the session note sheet: what the note is for, and what never goes in it
+  ///
+  /// In en, this message translates to:
+  /// **'Logistics only: the room, the equipment, what to know for this session. A client\'s health or case details belong in the client records. Leave it empty to remove the note.'**
+  String get sessionNoteHelper;
+
+  /// #5253 the session note's answer was lost; saving again writes the same note
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Saving again is safe: the session keeps one note.'**
+  String get sessionNoteLost;
+
+  /// #5253 the roster: the session has no note yet
+  ///
+  /// In en, this message translates to:
+  /// **'No note for this session.'**
+  String get sessionNoteNone;
+
+  /// #5253 the session note sheet: the confirming button
+  ///
+  /// In en, this message translates to:
+  /// **'Save the note'**
+  String get sessionNoteSave;
+
+  /// #5253 after the session note was saved
+  ///
+  /// In en, this message translates to:
+  /// **'The note was saved.'**
+  String get sessionNoteSaved;
+
+  /// #5253 the roster of a session: the title of its logistical note, and of the sheet that writes it
+  ///
+  /// In en, this message translates to:
+  /// **'Session note'**
+  String get sessionNoteTitle;
+
+  /// #5253 the roster: opens the sheet to write the session's note
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note'**
+  String get sessionNoteWrite;
+
+  /// #5253 the roster: when the note was written last, its writer having no name
+  ///
+  /// In en, this message translates to:
+  /// **'Written {when}'**
+  String sessionNoteWrittenAt(String when);
+
+  /// #5253 the roster: who wrote the note last and when (weekday, date and time)
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {name}, {when}'**
+  String sessionNoteWrittenBy(String name, String when);
 
   /// #3639 a switch: told when a booking is confirmed
   ///
