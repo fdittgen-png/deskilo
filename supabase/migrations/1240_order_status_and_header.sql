@@ -162,7 +162,7 @@ $o$,
     $n$    'lines_input', v_rev.lines,
     'header', v_rev.header,
 $n$);
-  if v_def is null then raise exception '1238: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1240: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the new draft starts from the header of the revision in force, as from its lines
@@ -177,7 +177,7 @@ $n$);
 $o$,
     $n$v_last.frozen -> 'lines_input', v_last.payment_term_profile_id, v_last.header)
 $n$);
-  if v_def is null then raise exception '1238: amend_customer_order_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1240: amend_customer_order_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_get_functiondef('public.customer_order_json(public.customer_orders)'::regprocedure);
@@ -195,7 +195,7 @@ $o$,
     $n$        'payment_term_profile_id', r.payment_term_profile_id,
         'header', r.header,
 $n$);
-  if v_def is null then raise exception '1238: customer_order_json anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1240: customer_order_json anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -304,4 +304,4 @@ grant execute on function public.customer_order_history_v1(uuid, uuid) to authen
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1238);
+select public.set_deskilo_schema_version(1240);

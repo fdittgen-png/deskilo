@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Who moved an order and when (1238): customer_order_history_v1 reads the events from the rows the commands already
+-- Who moved an order and when (1240): customer_order_history_v1 reads the events from the rows the commands already
 -- write -- the order's creation, each amendment (a revision after the first), each confirmation with its revision, each
 -- delivery, the invoicing with its invoice number, the cancellation with its reason -- in time order, each with the
 -- member who acted. No table holds them. Two issuers share the work here: the owner drafts, confirms and delivers, an

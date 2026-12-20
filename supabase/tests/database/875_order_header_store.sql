@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The header store of an order revision (1238): one jsonb `header` the later header fields of an order are keys of.
+-- The header store of an order revision (1240): one jsonb `header` the later header fields of an order are keys of.
 -- save_customer_order_draft_v1 takes it as p_header, cleaned by customer_order_header_clean -- only the keys it knows,
 -- each validated; it knows none yet, so any key is refused (DKQ06 naming it), and a header that is no object too. A save
 -- that sends no header keeps the one stored, so an app of the last release loses nothing a newer app wrote; a header

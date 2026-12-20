@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The whole transition table of a sales order, pinned so that a later change cannot move it (1238 moves none of
+-- The whole transition table of a sales order, pinned so that a later change cannot move it (1240 moves none of
 -- it). The stored states are draft, confirmed, invoiced and cancelled. A draft is confirmed, never invoiced, never
 -- cancelled (it is discarded) and never amended. A confirmed order is amended once at a time, cancelled while nothing
 -- was delivered from it, and invoiced. An invoiced order and a cancelled one are never confirmed, amended or cancelled

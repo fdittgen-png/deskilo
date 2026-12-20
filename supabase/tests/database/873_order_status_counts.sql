@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The order list says where each order stands (1238). customer_orders_v1 read with its counts answers the orders and
+-- The order list says where each order stands (1240). customer_orders_v1 read with its counts answers the orders and
 -- one count per stored state, over every order of the business whatever the filter; the status filter returns exactly
 -- the orders in that state, and a state it does not know is refused (DKQ06). Read without the new arguments it answers
 -- the list as before, so an app of the last release reads what it read. Each order says whether a change is open on
