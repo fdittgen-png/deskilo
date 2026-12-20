@@ -116,7 +116,7 @@ class _Body extends ConsumerWidget {
         ),
         // one kind of order only, or every kind
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+          padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppCompactDropdown<OrderType?>(

@@ -9,9 +9,9 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
-import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'demo_orders_domain.dart';
 import 'fake_customer_order_rows.dart';
 import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
@@ -192,8 +192,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'cancel_reason': o.cancelReason,
     ...o.kind.toJson(_referenceOf),
     'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
-    // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only)
-    'goods_to_deliver': o.status != OrderStatus.cancelled && !_delivered.contains(o.id) &&
+    // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only); a
+    // return order delivers nothing
+    'goods_to_deliver': o.kind.type != OrderType.returnOrder && o.status != OrderStatus.cancelled &&
+        !_delivered.contains(o.id) &&
         o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
     'invoicing': switch (o.invoice) {
       final i? => {'invoice_id': i.id, 'number': i.number},

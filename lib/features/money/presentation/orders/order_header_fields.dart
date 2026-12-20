@@ -14,8 +14,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../projects/providers/project_providers.dart';
-import '../../../workspace/domain/workspace_feature.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../screens/money_view_data.dart';
@@ -83,7 +81,9 @@ class _OrderTypeField implements _OrderHeaderField {
     required ValueChanged<CustomerOrderHeader> onChanged,
     required bool locked,
     required OrderHeaderScope scope,
-  }) => _OrderTypeInputs(header: header, onChanged: onChanged, locked: locked, scope: scope);
+  }) =>
+      // recorder-key-exempt: hands the callback on; the controls inside carry their keys
+      _OrderTypeInputs(header: header, onChanged: onChanged, locked: locked, scope: scope);
 }
 
 /// The kind picker, then the order returned (a return order) or the project (a
@@ -101,7 +101,7 @@ class _OrderTypeInputs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final projectBook = MoneyViewData.gates(ref).features.contains(WorkspaceFeature.standaloneInvoicing);
+    final projectBook = MoneyViewData.gates(ref).projectBookOn;
     final type = header.type;
     final open = !locked && !scope.typeFixed;
     return Padding(
@@ -128,8 +128,10 @@ class _OrderTypeInputs extends ConsumerWidget {
                 : null,
           ),
           if (type == OrderType.returnOrder)
+            // recorder-key-exempt: hands the callback on to its keyed field
             _ReturnedOrderPicker(header: header, onChanged: open ? onChanged : null, scope: scope),
           if (type == OrderType.project)
+            // recorder-key-exempt: hands the callback on to its keyed field
             _ProjectPicker(header: header, onChanged: open ? onChanged : null, scope: scope),
         ],
       ),
@@ -184,7 +186,8 @@ class _ReturnedOrderPicker extends ConsumerWidget {
   }
 }
 
-/// The project a project order is for: a project of the business's project book.
+/// The project a project order is for: a project of the business's project book, read through the money seam
+/// the app wires to it.
 class _ProjectPicker extends ConsumerWidget {
   const _ProjectPicker({required this.header, required this.onChanged, required this.scope});
 
@@ -198,7 +201,7 @@ class _ProjectPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     // empty-ok: no project book read yet means nothing to choose, and the field says so
-    final projects = ref.watch(projectBookProvider(scope.workspaceId)).value?.projects ?? const [];
+    final projects = ref.watch(orderProjectChoicesProvider(scope.workspaceId)).value ?? const [];
     final current = header.projectId;
     final items = [
       if (current != null && !projects.any((p) => p.id == current)) (current, current),

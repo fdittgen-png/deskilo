@@ -9,7 +9,7 @@
 // order takes back against what was delivered: the server does.
 import 'package:meta/meta.dart';
 
-import '../../../features/money/domain/customer_order.dart';
+import 'demo_orders_domain.dart';
 
 /// One Demo order: its customer, number, state, kind and revisions.
 class DemoOrderRow {
@@ -73,7 +73,11 @@ class DemoOrderKind {
   /// with one (incomplete); a change while [fixed], after the first
   /// confirmation (state). [returnable] says whether an order of the business
   /// may be returned by this order's customer.
-  DemoOrderKind after(CustomerOrderHeader? header, {required bool fixed, required bool Function(String id) returnable}) {
+  DemoOrderKind after(
+    CustomerOrderHeader? header, {
+    required bool fixed,
+    required bool Function(String id) returnable,
+  }) {
     final wire = header?.toWire() ?? const <String, Object?>{};
     final whole = wire.containsKey(OrderTypeKeys.type);
     final next = DemoOrderKind(

@@ -46,6 +46,12 @@ final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderLi
   retry: (_, _) => null,
 );
 
+/// The projects a project order may name, as (id, title), of one workspace. The composition root wires it from the
+/// project book (money never imports the projects); with nothing wired there is none to choose.
+final orderProjectChoicesProvider = FutureProvider.autoDispose.family<List<({String id, String title})>, String>(
+  (ref, workspaceId) async => const [],
+);
+
 /// One order with its revisions, as the server answers it now.
 final customerOrderProvider = FutureProvider.autoDispose
     .family<CustomerOrder, ({String workspaceId, String orderId})>(

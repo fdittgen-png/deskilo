@@ -81,12 +81,16 @@ begin
      and (jsonb_typeof(p_header -> 'project_id') <> 'string' or (p_header ->> 'project_id') !~ v_uuid) then
     raise exception 'the project is named by its identity' using errcode = 'DKQ06', detail = 'project_id';
   end if;
+  -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
+  -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return p_header - 'order_type' - 'returns_order_id' - 'project_id';
 end;
 $fn$;
+-- restating keeps the grants, and the lint asks every created function to say who may not run it
+revoke execute on function public.customer_order_header_clean(uuid, jsonb) from public, anon, authenticated;
 
 -- ── what a return order takes back ───────────────────────────────────────────────────────────────────────────────────
 -- Refuses the lines [p_lines] of the return order [p_order] of [p_workspace_id] unless they take back what may be
@@ -270,6 +274,11 @@ $o$,
                        where p.workspace_id = o.workspace_id and p.id = o.project_id),
 $n$);
   if v_def is null then raise exception '1241: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  -- a return order delivers nothing, so it is never listed as having goods to deliver
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$    'goods_to_deliver', o.status in ('confirmed', 'invoiced') and exists ($o$,
+    $n$    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists ($n$);
+  if v_def is null then raise exception '1241: customer_order_json goods anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(

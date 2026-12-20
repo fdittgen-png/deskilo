@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.customer_order_header_clean(p_workspace_id uui
 AS $function$
 declare
   v_key text;
+  v_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$';
 begin
   if p_header is null or p_header = 'null'::jsonb then
     return '{}'::jsonb;
@@ -15,10 +16,24 @@ begin
   if jsonb_typeof(p_header) <> 'object' then
     raise exception 'an order header is an object of named fields' using errcode = 'DKQ06', detail = 'header';
   end if;
-  -- A key sent as JSON null is let through: the save reads it as the removal of that key.
-  for v_key in select jsonb_object_keys(p_header) loop
+  if coalesce(p_header -> 'order_type', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'order_type') <> 'string'
+          or (p_header ->> 'order_type') not in ('sales', 'return', 'project', 'retail')) then
+    raise exception 'an order is a sales, return, project or retail order' using errcode = 'DKQ06', detail = 'order_type';
+  end if;
+  if coalesce(p_header -> 'returns_order_id', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'returns_order_id') <> 'string' or (p_header ->> 'returns_order_id') !~ v_uuid) then
+    raise exception 'the order returned is named by its identity' using errcode = 'DKQ06', detail = 'returns_order_id';
+  end if;
+  if coalesce(p_header -> 'project_id', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'project_id') <> 'string' or (p_header ->> 'project_id') !~ v_uuid) then
+    raise exception 'the project is named by its identity' using errcode = 'DKQ06', detail = 'project_id';
+  end if;
+  -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
+  -- order's, not the header's: checked above, then left out of what the header keeps.
+  for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
-  return p_header;
+  return p_header - 'order_type' - 'returns_order_id' - 'project_id';
 end;
 $function$

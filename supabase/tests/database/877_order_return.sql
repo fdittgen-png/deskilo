@@ -4,7 +4,7 @@
 -- the other return orders of that order still hold (a cancelled return order holds nothing). It is confirmed, printed
 -- and cancelled as any order; goods never leave on it and it is never invoiced (DKQ11). Rolled back.
 begin;
-select plan(27);
+select plan(28);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00050783' || lpad(n::text, 4, '0'))::uuid;
@@ -172,6 +172,9 @@ select is(pg_temp.status(current_setting('o.r2')::uuid), 'confirmed', 'the retur
 select is((select count(*)::int from public.goods_deliveries where source_id = current_setting('o.r2')::uuid)
           + (select count(*)::int from public.standalone_invoice_drafts where origin_order_id = current_setting('o.r2')::uuid),
   0, 'no delivery and no invoice draft were written for it');
+select is((pg_temp.run_as(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.r2')))::jsonb
+            ->> 'goods_to_deliver'),
+  'false', 'a confirmed return order has no goods to deliver');
 select is(pg_temp.code(pg_temp.cancel(current_setting('o.r1')::uuid)), 'ok', 'a return order is cancelled');
 select is(pg_temp.status(current_setting('o.r1')::uuid), 'cancelled', 'the first return order is cancelled');
 select set_config('o.r3', pg_temp.order_of(pg_temp.ret(current_setting('o.src')::uuid, current_setting('o.line'), '1'))::text, false);

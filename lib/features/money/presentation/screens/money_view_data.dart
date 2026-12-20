@@ -158,6 +158,9 @@ class MoneyViewData {
   /// #4561 — goods leave on a delivery of their own: an invoice or a quote offers its goods to deliver.
   bool get goodsDeliveryOn => features.contains(WorkspaceFeature.goodsDelivery);
 
+  /// Whether the project book is available: its pages are shown, and an order may be a project order.
+  bool get projectBookOn => features.contains(WorkspaceFeature.standaloneInvoicing);
+
   bool _on(WorkspaceFeature f) => features.contains(f);
 
   // The feature gates the Money tab reads; callers ask the question, not the
