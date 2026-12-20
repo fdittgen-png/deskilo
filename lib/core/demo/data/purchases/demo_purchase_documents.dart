@@ -9,6 +9,8 @@ import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
 
+/// The life of the Demo's purchase documents (save, category change, submit, decide), kept by the rules the server
+/// applies; used by `FakePurchaseRepository`, which holds one over its book.
 class DemoPurchaseDocuments {
   DemoPurchaseDocuments(this._b);
 
@@ -34,15 +36,21 @@ class DemoPurchaseDocuments {
     );
   }
 
-  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new.
+  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
+  /// bill's category is one of the [offered] categories and active, or the one the draft already holds (DKX01).
   ({String id, PurchaseDetail? saved, bool added}) save(
     String requestId,
-    PurchaseDraft draft,
-  ) {
+    PurchaseDraft draft, {
+    List<DemoCategory>? offered,
+  }) {
     if (_b.requests[requestId] case final replay?) {
       return (id: replay, saved: null, added: false);
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
+    if (draft is PurchaseBillDraft) {
+      final at = _b.doc(id);
+      demoRefuseCategory(offered, draft.categoryId, held: at < 0 ? null : _b.held[at].summary.categoryId);
+    }
     final detail = demoDraftDetail(id, draft);
     _refuseTakenReference(detail);
     final i = _b.doc(id);
@@ -61,9 +69,13 @@ class DemoPurchaseDocuments {
 
   /// Files the draft bill [change] names under its category and keeps everything else, as `set_purchase_category_v1`
   /// does; returns its next revision and category. Refused as the server refuses it: an unknown document or one that
-  /// is not a bill (DKN01), one no longer a draft (DKD01) or one saved since [change] was read (DK409). The category
-  /// itself is not checked here: the Demo's picker offers only the business's own.
-  PurchaseCategorySet setCategory(String requestId, PurchaseBillCategoryChange change) {
+  /// is not a bill (DKN01), one no longer a draft (DKD01), one saved since [change] was read (DK409), or a category
+  /// not among the [offered] ones and active, other than the one the draft already holds (DKX01).
+  PurchaseCategorySet setCategory(
+    String requestId,
+    PurchaseBillCategoryChange change, {
+    List<DemoCategory>? offered,
+  }) {
     if (_categorySets[requestId] case final replay?) return replay;
     final i = _b.doc(change.purchaseId);
     // an unknown id answers as a receipt does: not a bill this command changes (DKN01)
@@ -73,6 +85,8 @@ class DemoPurchaseDocuments {
     final held = _b.held[i];
     if (held.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
     if (held.revision != change.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
+    // checked last, as the server does: a stale or posted bill answers its own refusal before its category is read
+    demoRefuseCategory(offered, change.categoryId, held: held.summary.categoryId);
     final refiled = demoRefiled(held, change.categoryId);
     _b.held[i] = refiled;
     return _categorySets[requestId] = (revision: refiled.revision, categoryId: refiled.summary.categoryId);
