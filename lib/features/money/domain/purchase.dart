@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'document_exchange_rate.dart';
+import 'purchase_bill_category.dart';
 import 'purchase_draft.dart';
 import 'purchase_obligation.dart';
 
@@ -462,6 +463,11 @@ abstract interface class PurchaseRepository {
     String requestId,
     PurchaseDraft draft,
   );
+
+  /// Files the draft bill [change] names under its category and changes nothing else; the same [requestId] answers
+  /// what it answered. Returns the bill's next revision and category. A bill no longer a draft (DKD01), a stale
+  /// revision (DK409) and a category the business does not offer (DKX01) are refused.
+  Future<PurchaseCategorySet> setBillCategory(String workspaceId, String requestId, PurchaseBillCategoryChange change);
 
   /// #2573 — the sites, levels and offices a purchase line can name, sites
   /// first, each level followed by its offices.

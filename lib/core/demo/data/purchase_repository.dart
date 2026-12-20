@@ -314,6 +314,14 @@ class FakePurchaseRepository extends DemoPurchaseBook
     ],
   );
 
+  /// The draft's category alone, as `set_purchase_category_v1` changes it.
+  @override
+  Future<PurchaseCategorySet> setBillCategory(
+    String workspaceId,
+    String requestId,
+    PurchaseBillCategoryChange change,
+  ) async => _documents.setCategory(requestId, change);
+
   @override
   Future<String> saveDraft(
     String workspaceId,
