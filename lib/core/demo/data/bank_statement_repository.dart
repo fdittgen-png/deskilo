@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_line_ends.dart';
+import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
 
@@ -24,7 +25,7 @@ export 'bank_statement_demo_seed.dart' show FakeBankAccountRepository, demoBankA
 /// out reconciles a reported payment, and that reconciliation is undone
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
-    with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks
+    with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
@@ -86,7 +87,8 @@ class FakeBankStatementRepository
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill)) // #5201
+    // #5201, #5285
+    for (final l in (_lines[statementId] ?? const <StoredBankLine>[]).map(withLineBill).map(withPairCandidates))
       if (l.status != BankLineStatus.open)
         l
       else if (l.isMoneyIn)
@@ -152,6 +154,16 @@ class FakeBankStatementRepository
 
   /// #4496 -- the account a statement is of: the one picked, else the one its name is a key of.
   final _accountOf = <String, String>{};
+
+  /// #5285 -- the names of the Demo's accounts, by the account a statement was imported into.
+  final accountNames = <String, String>{};
+
+  @override
+  ({String scope, String name}) accountOfLine(String lineId) {
+    final statement = statementOf(lineId);
+    final scope = _accountOf[statement] ?? statement;
+    return (scope: scope, name: accountNames[scope] ?? statements.firstWhere((s) => s.id == statement).account);
+  }
 
   BankImportResult _import(
     BankStatement statement,

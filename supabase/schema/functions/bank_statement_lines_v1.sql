@@ -162,6 +162,32 @@ begin
              from public.purchase_documents pd
             where pd.workspace_id = l.workspace_id and pd.source_bank_line_id = l.id
               and pd.state not in ('rejected', 'cancelled')) end,
+      -- #5285: the line of another own account a transfer joins this one to.
+      'paired_line', case when l.paired_line_id is not null then
+          (select jsonb_build_object('id', o.id, 'statement_id', o.statement_id, 'value_date', o.value_date,
+                    'amount_cents', o.amount_cents,
+                    'account', coalesce((select a.name from public.bank_accounts a where a.id = o.bank_account_id),
+                                        o.account))
+             from public.bank_statement_lines o where o.id = l.paired_line_id) end,
+      -- #5285: the lines of the business's other accounts that could be the other side of a transfer: the opposite
+      -- amount in the same currency, value days within the matching window, the bank's transfers first, the nearest
+      -- day next; for the person who may decide both sides.
+      'pair_candidates', case
+        when v_takes_payouts and v_pays_bills and public.bank_line_pairable(l) then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', o.id, 'statement_id', o.statement_id, 'value_date', o.value_date,
+                     'amount_cents', o.amount_cents, 'counterparty_name', o.counterparty_name, 'kind', o.kind,
+                     'account', coalesce((select a.name from public.bank_accounts a where a.id = o.bank_account_id),
+                                         o.account))
+                     order by (o.kind in ('transfer', 'instantTransfer')) is not true,
+                              abs(o.value_date - l.value_date), o.id)
+             from public.bank_statement_lines o
+            where o.workspace_id = l.workspace_id and o.bank_account_id <> l.bank_account_id
+              and o.amount_cents = -l.amount_cents and o.currency = l.currency
+              and abs(o.value_date - l.value_date)
+                  <= (public.setting_value(l.workspace_id, 'bank.match_window_days') #>> '{}')::int
+              and public.bank_line_pairable(o)), '[]'::jsonb)
+        else '[]'::jsonb end,
       'bill_payment', l.outgoing_payment_id is not null and exists (
           select 1 from public.purchase_settlement_allocations a
             join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id

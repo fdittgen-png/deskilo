@@ -148,6 +148,17 @@ abstract interface class BankStatementRepository {
     required String requestId,
   });
 
+  /// #5285 -- [lineId] and [otherLineId], a debit and a credit of two accounts
+  /// of the business of one amount, are the two sides of a transfer between
+  /// own accounts: both are set aside as one and name each other; nothing is
+  /// booked. [reopen] of either frees both. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> pairLines(
+    String lineId, {
+    required String otherLineId,
+    required String requestId,
+  });
+
   /// BK1 (#5213) -- money in still open is attached to the payment a customer
   /// declared and the business confirmed, [paymentLedgerId], of its amount: no
   /// second credit, the invoices stay settled as they were. Its undo is

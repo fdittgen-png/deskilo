@@ -4975,6 +4975,12 @@ abstract class AppLocalizations {
   /// **'To match'**
   String get bankLineOpen;
 
+  /// #5285 Movement status: the movement is one side of a transfer between the business's own accounts, paired with a movement of another account. account is that account's name; day arrives formatted, the other movement's value day.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer with {account} of {day}'**
+  String bankLinePaired(String account, String day);
+
   /// #5136 4b Movement status: money in marked as the arrival of a payment provider's payout. provider is the provider's name (Stripe, PayPal, Mollie), reference its own id of the payout.
   ///
   /// In en, this message translates to:
@@ -5190,6 +5196,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported statements'**
   String get bankPageStatements;
+
+  /// #5285 Dialog text: what pairing two movements of two own accounts does, and what it does not.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement may be one side of a transfer between the business\'s own accounts. Paired, both movements are set aside as a transfer and need no match. Nothing is recorded in the books. Reopening either one reopens both.'**
+  String get bankPairBody;
+
+  /// #5285 Dialog action: pair the movement with the chosen movement of another own account.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair them'**
+  String get bankPairConfirm;
+
+  /// #5285 Dialog action: the movement is not a transfer between own accounts; go on to the other decisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide otherwise'**
+  String get bankPairElse;
+
+  /// #5285 Dialog row: a movement of another own account that could be the other side; account is the account's name, day arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} · {day}'**
+  String bankPairLine(String account, String day);
+
+  /// #5285 Dialog title: the movement may be one side of a transfer between the business's own accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer between your own accounts?'**
+  String get bankPairTitle;
 
   /// #5136 4a Dialog text: what taking money in as a customer's payment does.
   ///

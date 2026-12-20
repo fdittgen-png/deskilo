@@ -9,7 +9,8 @@
 // movement set aside (L8); BK1 money in attached to a payment a customer
 // declared (#5213) and money out the refund paid on a credit note (#5204); and
 // each undone with a reason, a bill's payment reversed with it when the person
-// says so. One request id per decision: a
+// says so; #5285 the two sides of a transfer between own accounts paired,
+// proposed first. One request id per decision: a
 // retry of the send never acts on a later decision of the same movement.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +64,15 @@ class BankLineAsk {
 /// decided nothing (or went to Invoices).
 Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
+  // #5285 -- a line another own account's line could be the other side of: the transfer is proposed first.
+  if (line.pairCandidates.isNotEmpty && line.pairedLine == null) {
+    final pair = await showBankPairDialog(context, line);
+    if (pair == null || !context.mounted) return null;
+    if (pair.other case final other?) {
+      final requestId = newRequestId();
+      return () => ask.commands.pair(line, other: other, requestId: requestId);
+    }
+  }
   switch (line.status) {
     case BankLineStatus.review:
       final duplicate = await showBankReviewDialog(context);

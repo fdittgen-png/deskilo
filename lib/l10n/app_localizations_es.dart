@@ -3097,6 +3097,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineOpen => 'Por conciliar';
 
   @override
+  String bankLinePaired(String account, String day) {
+    return 'Transferencia con $account del $day';
+  }
+
+  @override
   String bankLinePayout(String provider, String reference) {
     return 'Liquidación de $provider $reference recibida';
   }
@@ -3236,6 +3241,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Extractos importados';
+
+  @override
+  String get bankPairBody =>
+      'Este movimiento puede ser un lado de una transferencia entre las cuentas propias de la empresa. Emparejados, ambos movimientos se apartan como transferencia y no necesitan conciliación. No se registra nada en la contabilidad. Reabrir uno reabre ambos.';
+
+  @override
+  String get bankPairConfirm => 'Emparejarlos';
+
+  @override
+  String get bankPairElse => 'Decidir de otro modo';
+
+  @override
+  String bankPairLine(String account, String day) {
+    return '$account · $day';
+  }
+
+  @override
+  String get bankPairTitle => '¿Una transferencia entre sus propias cuentas?';
 
   @override
   String get bankPayerBody =>

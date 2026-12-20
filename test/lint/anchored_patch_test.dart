@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #5285: 1219 restates bank_statement_lines_v1 (1207, patched by 1208 and 1210) from its snapshot (supabase/schema/
+  // functions, pg_get_functiondef of the replayed schema), which carries both patches; against it the change is the
+  // line a transfer between own accounts pairs it with and the lines that could be, inserted before 'bill_payment'.
+  // pgTAP 863 reads both; 857-860 keep their answers.
+  'bank_statement_lines_v1@1219',
   // #5114: 1217 restates create_invoice (0142, patched 33 times since) from its snapshot (supabase/schema/functions,
   // pg_get_functiondef of the replayed schema), which carries every one of those patches; against it the change is the
   // gate read on the issue day (issuing_gate_on), the components read on the period's tax point, and the signature's

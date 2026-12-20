@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "bankLinePaired": "Transferencia con {account} del {day}",
+  "bankPairTitle": "¿Una transferencia entre sus propias cuentas?",
+  "bankPairBody": "Este movimiento puede ser un lado de una transferencia entre las cuentas propias de la empresa. Emparejados, ambos movimientos se apartan como transferencia y no necesitan conciliación. No se registra nada en la contabilidad. Reabrir uno reabre ambos.",
+  "bankPairLine": "{account} · {day}",
+  "bankPairConfirm": "Emparejarlos",
+  "bankPairElse": "Decidir de otro modo"
+}

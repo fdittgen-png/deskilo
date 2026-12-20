@@ -184,6 +184,11 @@ const _overviewUnknown = {
   'assets.book_depreciation': 'book_coverage_incomplete',
   'finance.contribution_after_depreciation': 'book_coverage_incomplete',
   'customers.concentration': 'nothing_to_share',
+  // #5285 -- the Demo has a savings account beside the current account, and
+  // a bank figure is per account: the overview says it is not one number.
+  'cash.bank_inflows': 'several_accounts',
+  'cash.bank_outflows': 'several_accounts',
+  'cash.bank_unallocated': 'several_accounts',
 };
 
 final _overviewFigures = <double, Map<String, String>>{};

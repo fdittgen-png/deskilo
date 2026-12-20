@@ -320,6 +320,21 @@ class BankImportCommands {
     );
   }
 
+  /// #5285 -- [line], open or set aside alone as a transfer between own
+  /// accounts, and [other], one of the lines proposed for it, are the two
+  /// sides of one transfer; null when nothing was sent: [line] is paired
+  /// already, or [other] is not of the opposite amount.
+  Future<BankLineStatus?> pair(
+    StoredBankLine line, {
+    required BankPairLine other,
+    required String requestId,
+  }) async {
+    final alone = line.status == BankLineStatus.open ||
+        (line.status == BankLineStatus.setAside && line.setAside?.kind == BankSetAsideKind.ownTransfer);
+    if (!alone || line.pairedLine != null || other.amountCents != -line.amountCents) return null;
+    return _repository.pairLines(line.id, otherLineId: other.id, requestId: requestId);
+  }
+
   /// BK1 (#5213) -- [line], money in still open, is attached to the declared
   /// payment [payment]; null when nothing was sent: it is not open money in, or
   /// the payment is not of its amount.

@@ -11,11 +11,13 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_line_pair.dart';
 import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
+export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
 export 'bank_statement_store.dart';
@@ -150,6 +152,8 @@ class StoredBankLine implements StoredBankLineFacts {
     this.remainingCents,
     this.payments = const [],
     this.lineBill,
+    this.pairedLine,
+    this.pairCandidates = const [],
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -212,6 +216,11 @@ class StoredBankLine implements StoredBankLineFacts {
         null => null,
         final b => BankLineBill.fromJson(b),
       },
+      pairedLine: switch (r.raw('paired_line')) {
+        null => null,
+        final p => BankPairLine.fromJson(p),
+      },
+      pairCandidates: [for (final c in r.list('pair_candidates')) BankPairLine.fromJson(c)],
     );
   }
 
@@ -287,6 +296,12 @@ class StoredBankLine implements StoredBankLineFacts {
   /// #5201 -- the supplier's bill recorded from this debit, while it lives.
   final BankLineBill? lineBill;
 
+  /// #5285 -- the line of another own account a transfer joins this one to,
+  /// and the lines that could be its other side (for a person who may decide
+  /// both sides); empty from a server before 1219.
+  final BankPairLine? pairedLine;
+  final List<BankPairLine> pairCandidates;
+
   bool get isMoneyIn => amountCents > 0;
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
@@ -322,6 +337,8 @@ class StoredBankLine implements StoredBankLineFacts {
     List<RefundCandidate>? refundCandidates,
     ({int? remaining, List<BankLinePayment> payments})? parts,
     ({BankLineBill? bill})? bill,
+    ({BankPairLine? line})? pair,
+    List<BankPairLine>? pairCandidates,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -353,6 +370,8 @@ class StoredBankLine implements StoredBankLineFacts {
     remainingCents: parts == null ? remainingCents : parts.remaining,
     payments: parts == null ? payments : parts.payments,
     lineBill: bill == null ? lineBill : bill.bill,
+    pairedLine: pair == null ? pairedLine : pair.line,
+    pairCandidates: pairCandidates ?? this.pairCandidates,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

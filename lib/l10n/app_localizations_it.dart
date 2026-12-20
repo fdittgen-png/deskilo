@@ -3093,6 +3093,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineOpen => 'Da abbinare';
 
   @override
+  String bankLinePaired(String account, String day) {
+    return 'Giroconto con $account del $day';
+  }
+
+  @override
   String bankLinePayout(String provider, String reference) {
     return 'Versamento $provider $reference arrivato';
   }
@@ -3233,6 +3238,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Estratti importati';
+
+  @override
+  String get bankPairBody =>
+      'Questo movimento può essere un lato di un giroconto tra i conti dell\'azienda. Abbinati, entrambi i movimenti sono messi da parte come giroconto e non richiedono riconciliazione. Nulla viene registrato in contabilità. Riaprirne uno li riapre entrambi.';
+
+  @override
+  String get bankPairConfirm => 'Abbinarli';
+
+  @override
+  String get bankPairElse => 'Decidere diversamente';
+
+  @override
+  String bankPairLine(String account, String day) {
+    return '$account · $day';
+  }
+
+  @override
+  String get bankPairTitle => 'Un giroconto tra i Suoi conti?';
 
   @override
   String get bankPayerBody =>
