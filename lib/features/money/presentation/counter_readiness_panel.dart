@@ -10,6 +10,7 @@
 // why; a country the registry does not name says that nothing is supported. Nothing here is inferred: the outcome is
 // the server's, the evidence its registry's. The settings are the registry editor's own (`counter.*`), so the
 // declaration, the document channel and the customer rule are changed where every setting is.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,11 +25,13 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/read_only_chip.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/jurisdiction/installed_coverage.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
 import 'till_commissioning_panel.dart';
 import 'till_text.dart';
+import 'widgets/country_coverage_notice.dart';
 
 /// The owner's declaration, in words; #5230: a value this app does not read is shown as stored, never as one it knows.
 String _tillDeclarationText(AppLocalizations l10n, String declaration) => switch (FiscalObligation.fromWire(declaration)) {
@@ -66,6 +69,11 @@ class CounterReadinessPanel extends StatelessWidget {
             key: ValueKey('counter-readiness-summary-${sells ? 'ready' : 'blocked'}'),
           ),
         ),
+        if (counterOperationOf(readiness.fiscalObligation) case final op?)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: CoverageNotice(coverage: _coverage(readiness), operation: op),
+          ),
         if (readiness.unknownCountry)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -87,6 +95,13 @@ class CounterReadinessPanel extends StatelessWidget {
     );
   }
 }
+
+/// The country coverage of the till's country, its counter cell read from this very answer: the same words the
+/// setup and the VAT returns use, with nothing added to what the server said. The counter cell reads no tax
+/// reference (only the catalogue, the installed modules and the registry rows), so none is waited for here: an
+/// empty one keeps the panel drawable before the workspace context is ready.
+CountryCoverage _coverage(TillReadiness readiness) =>
+    installedCountryCoverage(readiness.country, const TaxReferenceSet([]), evidence: counterEvidenceOf(readiness));
 
 class _Operation extends StatelessWidget {
   const _Operation({required this.operation});

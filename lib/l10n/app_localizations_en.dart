@@ -10354,6 +10354,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courtesyNone => 'None';
 
   @override
+  String coverageCatalogueOnly(String operation, String country) {
+    return '$operation: catalogue only. $country is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.';
+  }
+
+  @override
+  String coverageNeedsSetup(String operation, String subject) {
+    return '$operation: needs setup. $subject is installed and not configured in this space. Enter its details in the e-invoicing platform settings.';
+  }
+
+  @override
+  String coverageNotApplicable(String operation, String country) {
+    return '$operation: not applicable. The rule does not apply in $country.';
+  }
+
+  @override
+  String get coverageOpCounterSale => 'Sale at the till';
+
+  @override
+  String get coverageOpEinvoiceGeneration => 'E-invoice file';
+
+  @override
+  String get coverageOpEinvoiceTransmission => 'E-invoice transmission';
+
+  @override
+  String get coverageOpFiscalCounterSale =>
+      'Sale at the till with a fiscal register';
+
+  @override
+  String coverageQualified(String operation, String subject) {
+    return '$operation: qualified. It follows $subject, and its acceptance is recorded.';
+  }
+
+  @override
+  String coverageStale(String operation, String subject) {
+    return '$operation: stale. The recorded proof no longer matches $subject. Check the result before you rely on it.';
+  }
+
+  @override
+  String get coverageSubjectCounterRegistry => 'the server\'s till registry';
+
+  @override
+  String coverageTestOnly(String operation, String subject) {
+    return '$operation: test only. It follows $subject; it is tested here, and no acceptance is recorded. Check the result before you rely on it.';
+  }
+
+  @override
+  String coverageUnavailable(String operation, String country) {
+    return '$operation: unavailable. $country asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.';
+  }
+
+  @override
+  String coverageUnknown(String operation, String country) {
+    return '$operation: unknown. Nothing here says whether $country requires it, which does not make it optional. Check the obligation with your tax adviser.';
+  }
+
+  @override
   String coverageVatFilingCatalogueOnly(String country) {
     return 'VAT return file: catalogue only. $country is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.';
   }

@@ -16118,6 +16118,84 @@ abstract class AppLocalizations {
   /// **'None'**
   String get courtesyNone;
 
+  /// #5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.'**
+  String coverageCatalogueOnly(String operation, String country);
+
+  /// #5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.'**
+  String coverageNeedsSetup(String operation, String subject);
+
+  /// #5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: not applicable. The rule does not apply in {country}.'**
+  String coverageNotApplicable(String operation, String country);
+
+  /// #5305 the operation name in a country coverage notice: a sale at the till with no fiscal register
+  ///
+  /// In en, this message translates to:
+  /// **'Sale at the till'**
+  String get coverageOpCounterSale;
+
+  /// #5305 the operation name in a country coverage notice
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice file'**
+  String get coverageOpEinvoiceGeneration;
+
+  /// #5305 the operation name in a country coverage notice
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice transmission'**
+  String get coverageOpEinvoiceTransmission;
+
+  /// #5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required
+  ///
+  /// In en, this message translates to:
+  /// **'Sale at the till with a fiscal register'**
+  String get coverageOpFiscalCounterSale;
+
+  /// #5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: qualified. It follows {subject}, and its acceptance is recorded.'**
+  String coverageQualified(String operation, String subject);
+
+  /// #5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.'**
+  String coverageStale(String operation, String subject);
+
+  /// #5305 what a till cell rests on, inserted as subject in the coverage sentences
+  ///
+  /// In en, this message translates to:
+  /// **'the server\'s till registry'**
+  String get coverageSubjectCounterRegistry;
+
+  /// #5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.'**
+  String coverageTestOnly(String operation, String subject);
+
+  /// #5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.'**
+  String coverageUnavailable(String operation, String country);
+
+  /// #5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
+  ///
+  /// In en, this message translates to:
+  /// **'{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.'**
+  String coverageUnknown(String operation, String country);
+
   /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code
   ///
   /// In en, this message translates to:

@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:ui' show Locale;
 
+import 'package:deskilo/app/country_coverage_wiring.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/overview_today_wiring.dart';
@@ -779,6 +780,7 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
+    countryChoiceNoticeFromMoney, // the coverage beside a country choice
     ...overviewTodayFromFeatures, // #4935
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked
     partyLinkRepositoryProvider.overrideWithValue(FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null)),

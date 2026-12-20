@@ -17,8 +17,10 @@ import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/jurisdiction/installed_coverage.dart';
 import '../../domain/einvoice_gateway.dart';
 import '../../providers/money_providers.dart';
+import '../widgets/country_coverage_notice.dart';
 import '../widgets/einvoice_inbox_section.dart';
 import '../widgets/einvoice_provider_section.dart';
 
@@ -405,6 +407,22 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                 ),
+                // The connector the country's transmission needs, read against what is stored (not what is being
+                // typed): "needs setup" turns to its evidence only once a save reached the server.
+                if (ref.watch(currentWorkspaceProvider).value?.countryCode case final country?) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  CountryCoverageNotices(
+                    country: country,
+                    operations: const [CoverageOperation.einvoiceTransmission],
+                    evidence: CoverageEvidence(
+                      channelConfigured: transmissionConnectorConfigured(
+                        country,
+                        configured: status.configured,
+                        provider: status.provider,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.lg),
                 EInvoiceProviderSection(
                   key: const ValueKey('einvoice-provider-section'),

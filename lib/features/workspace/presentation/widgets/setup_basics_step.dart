@@ -29,6 +29,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../application/save_workspace_basics.dart';
 import '../../domain/feature_countries.dart';
 import '../../domain/workspace.dart';
+import '../../providers/country_choice_notice.dart';
 import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
 import 'business_kind_sheet.dart';
@@ -269,6 +270,20 @@ class _BasicsForm extends StatelessWidget {
             items: [for (final c in CountryCatalog.countries) (c.code, localizedCountryName(l10n, c.code))],
             onChanged: busy ? null : onCountry,
           ),
+        ),
+        // What the chosen country's filing and e-invoicing can do in this build, before the owner saves it: the
+        // choice is the moment the reason matters, and a later screen would show it after the country is fixed.
+        Consumer(
+          builder: (context, ref, _) => switch (ref.watch(countryChoiceNoticeProvider)) {
+            final notice? => ValueListenableBuilder<String>(
+              valueListenable: country,
+              builder: (context, code, _) => Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: notice(code),
+              ),
+            ),
+            null => const SizedBox.shrink(),
+          },
         ),
         const SizedBox(height: AppSpacing.md),
         WorkspaceLocaleFields(
