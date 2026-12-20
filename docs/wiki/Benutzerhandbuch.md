@@ -8462,6 +8462,7 @@ Sie möchten, dass Ihr Assistent mit Ihren eigenen Buchungen und Ihrem Konto arb
 - Es klappt nicht? **Verbindung testen** sagt, worauf noch gewartet wird.
 - **Trennen** entfernt den Assistenten aus jedem Workspace dieser Datenbank. Was er schon gelesen hat, wird nicht zurückgenommen.
 - Bietet Ihr Unternehmen Kurse oder Termine an, kann Ihr Assistent sie auflisten, einen für Sie buchen (oder Sie auf die Warteliste setzen), Ihre Buchung stornieren und Ihre Buchungen und Karten auflisten. Er handelt nur für Sie, nach denselben Regeln wie die App: Ein noch nicht geöffneter Kurs, ein voller Kurs ohne Warteliste oder ein Kurs, den nichts von Ihrem Guthaben bezahlt, wird mit Begründung abgelehnt.
+- Dürfen Sie die Teilnehmerliste lesen oder Personen einchecken, kann Ihr Assistent das auch für Sie tun: die Kurse und Termine Ihres Tages auflisten, sehen, wer für einen Kurs gebucht ist, eine Person einchecken, eine Person als nicht erschienen markieren und eine Person ohne Buchung hinzufügen. Buchen Sie Termine für Kunden, kann er einen Ihrer Kunden nach Namen suchen und einen Termin für ihn buchen. Er verlangt dieselben Rechte wie die App und nennt dieselben Gründe, wenn er ablehnt. Ein neuer Kunde wird erst angelegt, nachdem Sie ihn in der App bestätigt haben.
 
 **Siehe auch:** [Freigaben](#freigaben-und-bestätigungen-für-assistenten)
 
@@ -8501,7 +8502,7 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 1. Öffnen Sie den [Assistentenzugriff](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Schalten Sie **Assistentendienste anbieten** ein.
 3. Wählen Sie unter **Daten, auf die ein Assistent zugreifen darf** **Nur eigene Daten** oder **Ganzer Arbeitsbereich**.
-4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**.
+4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Kurse, Termine und Kunden**.
 5. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

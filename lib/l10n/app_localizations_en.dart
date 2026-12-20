@@ -26618,6 +26618,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpGroupOwn => 'Own bookings and account';
 
   @override
+  String get mcpGroupSessions => 'Classes, appointments and clients';
+
+  @override
   String get mcpGroupSetup => 'Setting up the space';
 
   @override
@@ -26672,10 +26675,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server could not answer. Nothing is assumed; try again later.';
 
   @override
+  String get mcpOpAddWalkIn => 'Add a walk-in to a class';
+
+  @override
   String get mcpOpAvailability => 'See free places';
 
   @override
   String get mcpOpBookAppointment => 'Book an appointment for you';
+
+  @override
+  String get mcpOpBookAppointmentForClient =>
+      'Book an appointment for a client';
 
   @override
   String get mcpOpBookSession => 'Book a class or an appointment for you';
@@ -26698,10 +26708,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpCheckIn => 'Check you in';
 
   @override
+  String get mcpOpCheckInParticipant => 'Check a person in to a class';
+
+  @override
   String get mcpOpCheckOut => 'Check you out';
 
   @override
+  String get mcpOpCreateClient =>
+      'Create a new client, after your confirmation';
+
+  @override
   String get mcpOpCreateReservation => 'Book a place for you';
+
+  @override
+  String get mcpOpFindClients => 'Find a client by name';
 
   @override
   String get mcpOpGetPlace => 'Describe a place, and show it when you ask';
@@ -26719,6 +26739,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Your favourite places';
 
   @override
+  String get mcpOpListRosterSessions =>
+      'See the classes and appointments of your day';
+
+  @override
   String get mcpOpListSessions => 'See the classes and appointments';
 
   @override
@@ -26726,6 +26750,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpListWorkspaces => 'See which workspaces it may use';
+
+  @override
+  String get mcpOpMarkNotCome => 'Mark a person as not come';
 
   @override
   String get mcpOpMemberStatement => 'See a member\'s account statement';
@@ -26777,6 +26804,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Schedule a member\'s subscription share from a date';
+
+  @override
+  String get mcpOpSessionRoster => 'See who is booked in a class';
 
   @override
   String get mcpOpSetFavorite => 'Mark places as favourites';

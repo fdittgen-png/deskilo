@@ -8462,6 +8462,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 - Non funziona? **Prova la connessione** dice che cosa sta ancora aspettando.
 - **Disconnetti** rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.
 - Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.
+- Se lei può leggere l'elenco degli iscritti o registrare gli arrivi, il suo assistente può farlo anche per lei: elencare i corsi e gli appuntamenti della sua giornata, vedere chi è iscritto a un corso, registrare l'arrivo di una persona, segnare una persona come assente e aggiungere una persona senza prenotazione. Se lei prenota appuntamenti per i clienti, può cercare uno dei suoi clienti per nome e prenotargli un appuntamento. Chiede gli stessi diritti dell'app e dà gli stessi motivi quando rifiuta. Un nuovo cliente viene creato solo dopo la sua conferma nell'app.
 
 **Vedi anche:** [Approvazioni](#approvazioni-e-conferme-per-gli-assistenti)
 
@@ -8501,7 +8502,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**

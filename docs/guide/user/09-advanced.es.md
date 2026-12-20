@@ -284,6 +284,7 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 - ¿No funciona? **Probar la conexión** indica qué está esperando aún.
 - **Desconectar** elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.
 - Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.
+- Si usted puede leer la lista de inscritos o registrar llegadas, su asistente también puede hacerlo por usted: listar las clases y las citas de su día, ver quién está inscrito en una clase, registrar la llegada de una persona, marcar a una persona como no presentada y añadir a una persona sin reserva. Si usted pide citas para clientes, puede buscar a uno de sus clientes por su nombre y pedirle una cita. Pide los mismos derechos que la app y da los mismos motivos cuando rechaza. Un cliente nuevo solo se crea después de que usted lo confirme en la app.
 
 **Véase también:** [Aprobaciones](help:user.advanced.assistants-approve)
 
@@ -323,7 +324,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](app:/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**

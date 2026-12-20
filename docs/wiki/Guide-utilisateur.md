@@ -8462,6 +8462,7 @@ Vous voulez que votre assistant travaille avec vos propres réservations et votr
 - Ça ne marche pas ? **Tester la connexion** dit ce qu'elle attend encore.
 - **Déconnecter** retire l'assistant de tous les espaces de cette base de données. Ce qu'il a déjà lu n'est pas repris.
 - Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison.
+- Si vous pouvez lire la liste des inscrits ou enregistrer les arrivées, votre assistant peut le faire pour vous aussi : lister les cours et les rendez-vous de votre journée, voir qui est inscrit à un cours, enregistrer l'arrivée d'une personne, marquer une personne comme absente et ajouter une personne sans réservation. Si vous prenez des rendez-vous pour des clients, il peut trouver l'un de vos clients par son nom et lui prendre un rendez-vous. Il demande les mêmes droits que l'app et donne les mêmes raisons quand il refuse. Un nouveau client n'est créé qu'après votre confirmation dans l'app.
 
 **Voir aussi:** [Les autorisations](#autorisations-et-confirmations-pour-les-assistants)
 
@@ -8501,7 +8502,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

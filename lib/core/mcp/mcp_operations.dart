@@ -6,6 +6,7 @@
 import 'mcp_operations_financial.dart';
 import 'mcp_operations_membership.dart';
 import 'mcp_operations_own.dart';
+import 'mcp_operations_sessions.dart';
 import 'mcp_operations_setup.dart';
 import 'mcp_operations_validations.dart';
 import 'mcp_spec.dart';
@@ -66,4 +67,12 @@ const Map<String, McpOperationSpec> mcpOperations = {
   'list_my_session_bookings': mcpOpListMySessionBookings,
   'list_my_session_holdings': mcpOpListMySessionHoldings,
   'book_appointment': mcpOpBookAppointment,
+  'list_roster_sessions': mcpOpListRosterSessions,
+  'get_session_roster': mcpOpGetSessionRoster,
+  'check_in_participant': mcpOpCheckInParticipant,
+  'mark_not_come': mcpOpMarkNotCome,
+  'add_walk_in': mcpOpAddWalkIn,
+  'find_clients': mcpOpFindClients,
+  'book_appointment_for_client': mcpOpBookAppointmentForClient,
+  'create_client': mcpOpCreateClient,
 };

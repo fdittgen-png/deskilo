@@ -26888,6 +26888,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpGroupOwn => 'Eigene Buchungen und Konto';
 
   @override
+  String get mcpGroupSessions => 'Kurse, Termine und Kunden';
+
+  @override
   String get mcpGroupSetup => 'Einrichtung des Raums';
 
   @override
@@ -26942,10 +26945,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Server konnte nicht antworten. Es wird nichts angenommen; versuchen Sie es später erneut.';
 
   @override
+  String get mcpOpAddWalkIn =>
+      'Eine Person ohne Buchung zu einem Kurs hinzufügen';
+
+  @override
   String get mcpOpAvailability => 'Freie Plätze sehen';
 
   @override
   String get mcpOpBookAppointment => 'Einen Termin für Sie buchen';
+
+  @override
+  String get mcpOpBookAppointmentForClient =>
+      'Einen Termin für einen Kunden buchen';
 
   @override
   String get mcpOpBookSession => 'Einen Kurs oder Termin für Sie buchen';
@@ -26969,10 +26980,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpCheckIn => 'Sie einchecken';
 
   @override
+  String get mcpOpCheckInParticipant => 'Eine Person für einen Kurs einchecken';
+
+  @override
   String get mcpOpCheckOut => 'Sie auschecken';
 
   @override
+  String get mcpOpCreateClient =>
+      'Einen neuen Kunden anlegen, nach Ihrer Bestätigung';
+
+  @override
   String get mcpOpCreateReservation => 'Einen Platz für Sie buchen';
+
+  @override
+  String get mcpOpFindClients => 'Einen Kunden nach Namen suchen';
 
   @override
   String get mcpOpGetPlace => 'Einen Ort beschreiben und auf Wunsch zeigen';
@@ -26990,6 +27011,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Ihre Lieblingsplätze';
 
   @override
+  String get mcpOpListRosterSessions =>
+      'Die Kurse und Termine Ihres Tages sehen';
+
+  @override
   String get mcpOpListSessions => 'Die Kurse und Termine sehen';
 
   @override
@@ -26999,6 +27024,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get mcpOpListWorkspaces =>
       'Sehen, welche Arbeitsbereiche er nutzen darf';
+
+  @override
+  String get mcpOpMarkNotCome => 'Eine Person als nicht erschienen markieren';
 
   @override
   String get mcpOpMemberStatement => 'Den Kontoauszug eines Mitglieds sehen';
@@ -27051,6 +27079,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Abonnementanteil eines Mitglieds ab einem Datum planen';
+
+  @override
+  String get mcpOpSessionRoster => 'Sehen, wer für einen Kurs gebucht ist';
 
   @override
   String get mcpOpSetFavorite => 'Plätze als Favoriten markieren';

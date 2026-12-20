@@ -106,7 +106,15 @@
                           "deskilo_cancel_session_booking",
                           "deskilo_list_my_session_bookings",
                           "deskilo_list_my_session_holdings",
-                          "deskilo_book_appointment"
+                          "deskilo_book_appointment",
+                          "deskilo_list_roster_sessions",
+                          "deskilo_get_session_roster",
+                          "deskilo_check_in_participant",
+                          "deskilo_mark_not_come",
+                          "deskilo_add_walk_in",
+                          "deskilo_find_clients",
+                          "deskilo_book_appointment_for_client",
+                          "deskilo_create_client"
                         ]
                       },
                       "arguments": {
@@ -1251,7 +1259,15 @@
               "cancel_session_booking",
               "list_my_session_bookings",
               "list_my_session_holdings",
-              "book_appointment"
+              "book_appointment",
+              "list_roster_sessions",
+              "get_session_roster",
+              "check_in_participant",
+              "mark_not_come",
+              "add_walk_in",
+              "find_clients",
+              "book_appointment_for_client",
+              "create_client"
             ]
           },
           "workspace_id": {
@@ -3737,6 +3753,344 @@
           "starts_at"
         ],
         "x-operation": "book_appointment",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "ListRosterSessionsInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span start, ISO 8601 with an explicit offset. The span is at most 14 days.",
+            "examples": [
+              "2026-10-05T00:00:00+02:00"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span end, ISO 8601 with an explicit offset, after from.",
+            "examples": [
+              "2026-10-06T00:00:00+02:00"
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "true (the default): only the sessions the person gives; false: every session of the business.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "from",
+          "to"
+        ],
+        "x-operation": "list_roster_sessions",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "GetSessionRosterInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "get_session_roster",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "CheckInParticipantInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ],
+        "x-operation": "check_in_participant",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "MarkNotComeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ],
+        "x-operation": "mark_not_come",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "AddWalkInInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The person: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id",
+          "member_id"
+        ],
+        "x-operation": "add_walk_in",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "FindClientsInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A part of the client's name, at least 2 letters.",
+            "examples": [
+              "Clara"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "name"
+        ],
+        "x-operation": "find_clients",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "BookAppointmentForClientInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The appointment service to book.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          "practitioner_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who gives it; leave it out for anyone (only whoever books for any practitioner may).",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "The free time to book, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The client: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "service_id",
+          "starts_at",
+          "member_id"
+        ],
+        "x-operation": "book_appointment_for_client",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "CreateClientInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "first_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's first name. A first or a last name is needed.",
+            "examples": [
+              "Zoé"
+            ]
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's last name.",
+            "examples": [
+              "Neuve"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id"
+        ],
+        "x-operation": "create_client",
         "x-rpc": null,
         "x-handler": true
       }

@@ -147,6 +147,7 @@ class McpPolicyFormView extends ConsumerWidget {
       McpOperationGroups.membership => l10n.mcpGroupMembership,
       McpOperationGroups.validations => l10n.mcpGroupValidations,
       McpOperationGroups.setup => l10n.mcpGroupSetup,
+      McpOperationGroups.sessions => l10n.mcpGroupSessions,
       _ => l10n.mcpGroupOther,
     };
     return [

@@ -294,9 +294,10 @@ select is(pg_temp.says('ad', 'get_availability', jsonb_build_object('starts_at',
   'ends_at', current_setting('t.pm_e'))), 'completed', 'the workspace read under the workspace ceiling');
 -- #2873: setting the space up needs manageConfiguration, workspaceSettings
 -- manageBilling or manageIntegrations, none of which an administrator holds by default: those
--- operations are forbidden, not hidden.
+-- operations are forbidden, not hidden. So are the roster and the door (#5256): viewRoster and checkInSessions are
+-- not an administrator's by default.
 select is(pg_temp.refused(pg_temp.call('ad', 'get_capabilities')),
-  '{"request_refund": "not_exposed", "mark_setup_step": "forbidden", "get_setup_status": "forbidden", "list_setup_levels": "forbidden", "apply_setup_levels": "forbidden", "preview_setup_levels": "forbidden", "explain_setup_step": "forbidden", "set_workspace_basics": "forbidden", "set_member_permissions_preset": "forbidden", "set_opening_hours": "forbidden", "add_closure_days": "forbidden", "set_number_sequence": "forbidden", "create_membership_plan": "forbidden", "set_payment_instructions": "forbidden"}'::jsonb,
+  '{"request_refund": "not_exposed", "add_walk_in": "forbidden", "mark_not_come": "forbidden", "get_session_roster": "forbidden", "check_in_participant": "forbidden", "list_roster_sessions": "forbidden", "mark_setup_step": "forbidden", "get_setup_status": "forbidden", "list_setup_levels": "forbidden", "apply_setup_levels": "forbidden", "preview_setup_levels": "forbidden", "explain_setup_step": "forbidden", "set_workspace_basics": "forbidden", "set_member_permissions_preset": "forbidden", "set_opening_hours": "forbidden", "add_closure_days": "forbidden", "set_number_sequence": "forbidden", "create_membership_plan": "forbidden", "set_payment_instructions": "forbidden"}'::jsonb,
   'the administrator is refused only what the workspace does not expose, and setting the space up');
 select is(pg_temp.says('ad', 'create_invitations', '{"first_name": "Camille"}'),
   'requires_confirmation', 'an administrator with manageMembers may propose an invitation, never send it without confirmation');
