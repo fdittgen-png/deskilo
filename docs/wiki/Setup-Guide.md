@@ -392,6 +392,7 @@ You want the space to know where it lives. These four choices drive more than th
 **Good to know**
 
 - The app lists many countries, but issuing invoices inside DesKilo works for France and Germany only today. Elsewhere you keep statements and issue invoices outside the app.
+- What each country can do in this build, operation by operation (VAT filing, e-invoices, the counter), is in the [country coverage table](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). A site in another country with the space's currency stays a site of this space; another currency makes it a house, a business of its own with its country's rules: use **Add a house abroad** (see [Organisation](User-Guide#organisation-1)).
 - The workspace language is not your own app language, which is in your personal settings.
 
 **See also:** [Country](User-Guide#country) · [Currency and time zone](User-Guide#currency-and-time-zone) · [Workspace language](User-Guide#workspace-language)
