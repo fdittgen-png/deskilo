@@ -11,7 +11,6 @@
   "orderReturnsField": "Zurückgegebener Auftrag",
   "orderReturnsNone": "Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.",
   "orderReturnsLine": "Rücksendung zu {reference}",
-  "orderProjectField": "Projekt",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
   "orderProjectLine": "Projekt: {title}",
   "orderReturnNotMoved": "Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.",

@@ -11,7 +11,6 @@
   "orderReturnsField": "Commande retournée",
   "orderReturnsNone": "Ce client n'a aucune commande confirmée dont reprendre des marchandises.",
   "orderReturnsLine": "Retour de {reference}",
-  "orderProjectField": "Projet",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
   "orderProjectLine": "Projet : {title}",
   "orderReturnNotMoved": "Une commande de retour n'est qu'un document : aucune marchandise n'est livrée sur elle et elle n'est pas facturée.",

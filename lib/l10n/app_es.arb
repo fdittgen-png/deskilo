@@ -17379,7 +17379,6 @@
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
   "orderOrderedOnLine": "Pedido el {date}",
   "orderPageTitle": "Pedido {number}",
-  "orderProjectField": "Proyecto",
   "orderProjectLine": "Proyecto: {title}",
   "orderProjectNone": "El libro de proyectos aún no tiene ningún proyecto.",
   "orderReturnExceeds": "Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.",

@@ -17379,7 +17379,6 @@
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
   "orderOrderedOnLine": "Commandée le {date}",
   "orderPageTitle": "Commande {number}",
-  "orderProjectField": "Projet",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",

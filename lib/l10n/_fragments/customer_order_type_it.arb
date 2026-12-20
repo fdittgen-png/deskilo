@@ -11,7 +11,6 @@
   "orderReturnsField": "Ordine reso",
   "orderReturnsNone": "Questo cliente non ha alcun ordine confermato da cui riprendere merce.",
   "orderReturnsLine": "Reso di {reference}",
-  "orderProjectField": "Progetto",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderProjectLine": "Progetto: {title}",
   "orderReturnNotMoved": "Un ordine di reso è solo un documento: non si consegna merce su di esso e non viene fatturato.",

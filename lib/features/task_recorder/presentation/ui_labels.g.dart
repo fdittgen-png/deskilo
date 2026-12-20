@@ -8972,7 +8972,6 @@ Map<String, _Getter> _part16() => {
   'onboardingCreateButton': (l) => l.onboardingCreateButton,
   'onboardingShapeRealHint': (l) => l.onboardingShapeRealHint,
   'onboardingStartEmptyDesc': (l) => l.onboardingStartEmptyDesc,
-  'orderProjectField': (l) => l.orderProjectField,
   'orderReturnsNone': (l) => l.orderReturnsNone,
   'orderStale': (l) => l.orderStale,
   'orderTypeFactReturns': (l) => l.orderTypeFactReturns,

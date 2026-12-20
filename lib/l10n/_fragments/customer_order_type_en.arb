@@ -57,10 +57,6 @@
       }
     }
   },
-  "orderProjectField": "Project",
-  "@orderProjectField": {
-    "description": "the label of the picker of the project a project order is for"
-  },
   "orderProjectNone": "The project book holds no project yet.",
   "@orderProjectNone": {
     "description": "under the project picker when the business has no project yet"

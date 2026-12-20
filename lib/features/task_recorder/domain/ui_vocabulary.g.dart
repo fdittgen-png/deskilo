@@ -15804,7 +15804,6 @@ const Set<String> uiLabelKeys = {
   'orderNoCustomers',
   'orderNoInvoiceYet',
   'orderNotAllowedAction',
-  'orderProjectField',
   'orderProjectNone',
   'orderReturnExceeds',
   'orderReturnNotMoved',

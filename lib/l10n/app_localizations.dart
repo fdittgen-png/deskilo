@@ -48687,12 +48687,6 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
-  /// the label of the picker of the project a project order is for
-  ///
-  /// In en, this message translates to:
-  /// **'Project'**
-  String get orderProjectField;
-
   /// on a project order's page: the project it is for
   ///
   /// In en, this message translates to:

@@ -17379,7 +17379,6 @@
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",
   "orderOrderedOnLine": "Ordinato il {date}",
   "orderPageTitle": "Ordine {number}",
-  "orderProjectField": "Progetto",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",

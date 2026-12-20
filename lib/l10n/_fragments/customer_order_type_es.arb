@@ -11,7 +11,6 @@
   "orderReturnsField": "Pedido devuelto",
   "orderReturnsNone": "Este cliente no tiene ningún pedido confirmado del que recoger mercancía.",
   "orderReturnsLine": "Devolución de {reference}",
-  "orderProjectField": "Proyecto",
   "orderProjectNone": "El libro de proyectos aún no tiene ningún proyecto.",
   "orderProjectLine": "Proyecto: {title}",
   "orderReturnNotMoved": "Un pedido de devolución es solo un documento: no se entrega mercancía con él y no se factura.",

@@ -31045,9 +31045,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get orderProjectField => 'Progetto';
-
-  @override
   String orderProjectLine(String title) {
     return 'Progetto: $title';
   }

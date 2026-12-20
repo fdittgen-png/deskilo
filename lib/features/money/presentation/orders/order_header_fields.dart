@@ -155,8 +155,8 @@ class _ReturnedOrderPicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // empty-ok: no orders read yet means nothing to choose, and the field says so
-    final orders = ref.watch(businessOrdersProvider(scope.workspaceId)).value?.orders ?? const <CustomerOrder>[];
+    final orders = ref.watch(businessOrdersProvider(scope.workspaceId)).value?.orders ??
+        const <CustomerOrder>[]; // empty-ok: no orders read yet means nothing to choose, and the field says so
     final candidates = [
       for (final o in orders)
         if (o.subjectId == scope.subjectId &&
@@ -200,8 +200,8 @@ class _ProjectPicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // empty-ok: no project book read yet means nothing to choose, and the field says so
-    final projects = ref.watch(orderProjectChoicesProvider(scope.workspaceId)).value ?? const [];
+    final projects = ref.watch(orderProjectChoicesProvider(scope.workspaceId)).value ??
+        const []; // empty-ok: no project book read yet means nothing to choose, and the field says so
     final current = header.projectId;
     final items = [
       if (current != null && !projects.any((p) => p.id == current)) (current, current),
@@ -210,7 +210,7 @@ class _ProjectPicker extends ConsumerWidget {
     final change = onChanged;
     return AppDropdownField<String>(
       key: const ValueKey('order-project'),
-      label: l10n.orderProjectField,
+      label: l10n.projectsKindProject,
       value: current,
       items: items,
       itemKey: (id) => ValueKey('order-project-$id'),

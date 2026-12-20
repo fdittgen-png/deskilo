@@ -17379,7 +17379,6 @@
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
   "orderOrderedOnLine": "Bestellt am {date}",
   "orderPageTitle": "Auftrag {number}",
-  "orderProjectField": "Projekt",
   "orderProjectLine": "Projekt: {title}",
   "orderProjectNone": "Das Projektbuch enthält noch kein Projekt.",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",

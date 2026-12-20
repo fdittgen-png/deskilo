@@ -40743,10 +40743,6 @@
       }
     }
   },
-  "orderProjectField": "Project",
-  "@orderProjectField": {
-    "description": "the label of the picker of the project a project order is for"
-  },
   "orderProjectLine": "Project: {title}",
   "@orderProjectLine": {
     "description": "on a project order's page: the project it is for",
