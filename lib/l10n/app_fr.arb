@@ -1709,6 +1709,10 @@
   "biCardsDragHandle": "Glisser pour réordonner",
   "biCardsStandard": "Retour au standard",
   "biCardsUnavailable": "{count, plural, one{{count} analyse de cette vue ne vous est pas accessible et est omise.} other{{count} analyses de cette vue ne vous sont pas accessibles et sont omises.}}",
+  "biCashConfirmedDefinition": "Confirmé par la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où le paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.",
+  "@biCashConfirmedDefinition": {
+    "description": "#5294 purchase analytics: what confirmed by the bank means"
+  },
   "biCashNotBankBalance": "Des paiements enregistrés, pas un solde bancaire rapproché.",
   "@biCashNotBankBalance": {
     "description": "#2582 purchase analytics"
@@ -1719,6 +1723,15 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "biCashOutflowsConfirmed": "dont {amount} confirmés par la banque",
+  "@biCashOutflowsConfirmed": {
+    "description": "#5294 purchase analytics; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
       }
     }
   },

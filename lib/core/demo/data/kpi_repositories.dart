@@ -127,6 +127,23 @@ class DemoCapacityKpiRepository implements KpiRepository {
   }
 }
 
+/// #5294 -- what the lines out of [bank] carry of each payment, by its id:
+/// the legs `kpi_purchases_summary` reads to say what the bank confirmed.
+Future<Map<String, int>> demoBankPaymentLegs(
+  FakeBankStatementRepository bank,
+) async {
+  final legs = <String, int>{};
+  for (final s in bank.statements) {
+    for (final l in await bank.fetchLines(s.id)) {
+      if (l.isMoneyIn) continue;
+      for (final p in l.payments) {
+        legs[p.id] = (legs[p.id] ?? 0) + p.amountCents;
+      }
+    }
+  }
+  return legs;
+}
+
 /// `kpi_purchases_summary` over the demo's purchase documents and the
 /// claims and payables they left.
 class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
@@ -134,10 +151,15 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
     required this.purchases,
     required this.now,
     this.currency = 'EUR',
+    this.bankLegs,
   });
 
   final FakePurchaseRepository purchases;
   final DateTime now;
+
+  /// What the space's bank lines carry of each payment ([demoBankPaymentLegs]);
+  /// without bank lines nothing is confirmed.
+  final Future<Map<String, int>> Function()? bankLegs;
 
   /// The space's currency: a US space does not read in euros.
   final String currency;
@@ -154,12 +176,14 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
     int memberDue,
     int outflows,
     int outflowCount,
+    int confirmed,
     bool apMixed,
     bool memberMixed,
     bool outflowMixed,
   })
-  _payableFigures(bool Function(DateTime? d) inRange) {
+  _payableFigures(bool Function(DateTime? d) inRange, Map<String, int> legs) {
     var supplierDue = 0, memberDue = 0, outflows = 0, outflowCount = 0;
+    var confirmed = 0;
     var apMixed = false, memberMixed = false, outflowMixed = false;
     for (final row in purchases.payables) {
       final o = row.obligation;
@@ -176,6 +200,9 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
         if (a.isReversal || a.reversed || !inRange(a.paidOn)) continue;
         outflows += a.amountCents;
         outflowCount++;
+        // #5294 -- what the lines carry of it, never more than the payment.
+        final carried = legs[a.id] ?? 0;
+        confirmed += carried < a.amountCents ? carried : a.amountCents;
         outflowMixed |= other;
       }
     }
@@ -184,6 +211,7 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
       memberDue: memberDue,
       outflows: outflows,
       outflowCount: outflowCount,
+      confirmed: confirmed,
       apMixed: apMixed,
       memberMixed: memberMixed,
       outflowMixed: outflowMixed,
@@ -202,7 +230,8 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
       return month.compareTo(fromMonth) >= 0 && month.compareTo(toMonth) <= 0;
     }
 
-    final f = _payableFigures(inRange);
+    final legs = await bankLegs?.call() ?? const <String, int>{};
+    final f = _payableFigures(inRange, legs);
     final pending = [
       for (final p in await purchases.fetchPurchases(workspaceId))
         if (p.state == PurchaseState.pending) p,
@@ -222,6 +251,7 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
           : pending.fold<int>(0, (s, p) => s + p.grossCents),
       outflowsMinor: f.outflowMixed ? null : f.outflows,
       outflows: f.outflowCount,
+      outflowsConfirmedMinor: f.outflowMixed ? null : f.confirmed,
       quality: {
         if (mixed) KpiQuality.unavailable,
         if (partial) KpiQuality.partial,

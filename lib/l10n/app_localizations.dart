@@ -6277,6 +6277,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 analysis of this view is not available to you and are left out.} other{{count} analyses of this view are not available to you and are left out.}}'**
   String biCardsUnavailable(int count);
 
+  /// #5294 purchase analytics: what confirmed by the bank means
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the bank: the part of these payments that imported bank lines carry, counted in the month the payment was reported, even when the bank booked it later. A payment that came back is not confirmed.'**
+  String get biCashConfirmedDefinition;
+
   /// #2582 purchase analytics
   ///
   /// In en, this message translates to:
@@ -6288,6 +6294,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 payment} other{{count} payments}}'**
   String biCashOutflowsBasis(int count);
+
+  /// #5294 purchase analytics; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it confirmed by the bank'**
+  String biCashOutflowsConfirmed(String amount);
 
   /// #2582 purchase analytics
   ///

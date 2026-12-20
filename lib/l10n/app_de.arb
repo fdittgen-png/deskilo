@@ -1709,6 +1709,10 @@
   "biCardsDragHandle": "Zum Umsortieren ziehen",
   "biCardsStandard": "Zurück zum Standard",
   "biCardsUnavailable": "{count, plural, one{1 Analyse dieser Ansicht ist für Sie nicht verfügbar und wird ausgelassen.} other{{count} Analysen dieser Ansicht sind für Sie nicht verfügbar und werden ausgelassen.}}",
+  "biCashConfirmedDefinition": "Von der Bank bestätigt: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.",
+  "@biCashConfirmedDefinition": {
+    "description": "#5294 purchase analytics: what confirmed by the bank means"
+  },
   "biCashNotBankBalance": "Erfasste Zahlungen, kein abgestimmter Kontostand.",
   "@biCashNotBankBalance": {
     "description": "#2582 purchase analytics"
@@ -1719,6 +1723,15 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "biCashOutflowsConfirmed": "davon {amount} von der Bank bestätigt",
+  "@biCashOutflowsConfirmed": {
+    "description": "#5294 purchase analytics; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
       }
     }
   },
