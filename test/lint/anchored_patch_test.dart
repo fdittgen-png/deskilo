@@ -34,6 +34,16 @@ const _reviewed = {
   // line a transfer between own accounts pairs it with and the lines that could be, inserted before 'bill_payment'.
   // pgTAP 863 reads both; 857-860 keep their answers.
   'bank_statement_lines_v1@1219',
+  // #5114: 1217 restates create_invoice (0142, patched 33 times since) from its snapshot (supabase/schema/functions,
+  // pg_get_functiondef of the replayed schema), which carries every one of those patches; against it the change is the
+  // gate read on the issue day (issuing_gate_on), the components read on the period's tax point, and the signature's
+  // day read from one stamp taken at the start; its refusals keep their words and gain codes (#4415). pgTAP 806 issues
+  // through it; 183, 150 and 425 keep their answers.
+  'create_invoice@1217',
+  // #5114: 1217 restates invoice_essentials_missing (0600, patched by 0701 and 1212) from its snapshot, which carries
+  // those patches; against it the change is the gate and the default rate's validity read on the issue day
+  // (workspace_today) instead of the database's day (2 lines, migration_share). pgTAP 806 issues through it.
+  'invoice_essentials_missing@1217',
   // #5248: 1213 restates member_statement (whole in 1204) from its snapshot (supabase/schema/functions,
   // pg_get_functiondef of the replayed schema), which carries 1204's month units and its two DKN01 refusals; against that
   // body the change is the deal block alone, applied only while priceNegotiations is on (8 lines, migration_share).
@@ -567,7 +577,6 @@ const _overPatchCeiling = <String, int>{
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
   'compute_postings': 5,
-  'create_invoice': 33,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_reservation': 6,
   'create_sample_data': 3,

@@ -32,7 +32,7 @@ AS $function$
           cross join lateral jsonb_array_elements(coalesce(
                  public.vat_components_entry(w.country_code, a.percent,
                                              round((a.gross_cents - a.net_cents) * 100.0 / a.percent)::bigint,
-                                             a.gross_cents - a.net_cents) -> 'components', '[]'::jsonb))
+                                             a.gross_cents - a.net_cents, p_end) -> 'components', '[]'::jsonb))
                with ordinality o(c, ord)
          where a.direction = 'input' and w.id = p_workspace_id
       ) k on true
