@@ -16549,7 +16549,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Comptes tablette murale verrouillés sur le plan en direct ; les membres agissent par badge.';
+      'Comptes tablette murale : les membres agissent par badge sur le plan en direct, ou pointent à leur séance à l’entrée. Prêt dès que les places ou les séances sont activées.';
 
   @override
   String get featureLess => 'Moins';
@@ -24955,6 +24955,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kioskDone => 'C\'est fait — tout est en ordre.';
 
   @override
+  String get kioskDoorBackToPlan => 'Retour au plan';
+
+  @override
+  String get kioskDoorButton => 'Pointage des séances';
+
+  @override
+  String get kioskDoorCheckedIn => 'Votre arrivée est enregistrée';
+
+  @override
+  String get kioskDoorLost =>
+      'La réponse n’est pas arrivée. Veuillez présenter à nouveau votre badge : votre arrivée ne sera pas enregistrée deux fois.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Présentez votre badge pour pointer à votre séance.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'Cette tablette ne peut plus enregistrer les arrivées. Veuillez vous adresser à l’accueil.';
+
+  @override
+  String get kioskDoorTitle => 'Pointage des séances';
+
+  @override
   String get kioskEnrolAction => 'Enregistrer cet appareil';
 
   @override
@@ -25026,6 +25050,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'Aucun pointage actif trouvé — le plan vient peut-être de se mettre à jour.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Rien à pointer pour l’instant : cette entreprise ne réserve ni places ni séances.';
 
   @override
   String get kioskPeriodCheckInHint =>

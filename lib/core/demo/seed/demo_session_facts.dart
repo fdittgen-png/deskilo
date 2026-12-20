@@ -6,6 +6,7 @@
 // independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
 // times a refusal names; where the reference business's classes are held and its booking deadlines.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
@@ -72,3 +73,18 @@ const demoSessionCancelHours = 12;
 /// #3634 -- minutes before a class a person may check in from the app (the default of
 /// `sessions.self_check_in_minutes`, 1097).
 const demoSelfCheckInMinutes = 15;
+
+/// The badge the Demo's door treats as unknown, and the one it treats as revoked: both are refused as the server
+/// refuses them, so a visitor can see the door's refusal.
+@visibleForTesting
+const demoDoorUnknownBadge = 'bad-badge';
+@visibleForTesting
+const demoDoorRevokedBadge = 'revoked-badge';
+
+/// Who holds [badgeToken] at the Demo's door: nobody for the two refusal badges, and Jade, booked into the class under
+/// way, for any other code, so the first code a visitor types checks somebody in (as any code at the place kiosk is the
+/// Demo's member).
+String? demoDoorHolder(String badgeToken) => switch (badgeToken) {
+  demoDoorUnknownBadge || demoDoorRevokedBadge => null,
+  _ => 'demo-roster-member-jade',
+};

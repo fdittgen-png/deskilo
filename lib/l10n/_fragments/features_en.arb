@@ -188,7 +188,7 @@
   "@featureKioskMode": {
     "description": "Feature toggle: the wall-tablet module (0043)"
   },
-  "featureKioskModeDesc": "Wall-tablet accounts locked to the live plan; members act through badges.",
+  "featureKioskModeDesc": "Wall-tablet accounts: members act through badges on the live plan, or check in to their session at the door. Ready when places or sessions are on.",
   "@featureKioskModeDesc": {
     "description": "Subtitle of the kiosk-mode feature toggle"
   },

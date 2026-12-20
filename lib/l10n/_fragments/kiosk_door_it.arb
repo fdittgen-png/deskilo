@@ -1,0 +1,11 @@
+{
+  "@@locale": "it",
+  "kioskDoorTitle": "Check-in delle sessioni",
+  "kioskDoorPrompt": "Presenti il suo badge per registrare l’arrivo alla sessione.",
+  "kioskDoorCheckedIn": "Arrivo registrato",
+  "kioskDoorButton": "Check-in delle sessioni",
+  "kioskDoorBackToPlan": "Torna alla piantina",
+  "kioskDoorTabletRefused": "Questo tablet non può più registrare gli arrivi. Si rivolga al personale, per favore.",
+  "kioskDoorLost": "La risposta non è arrivata. Presenti di nuovo il badge: l’arrivo non verrà registrato due volte.",
+  "kioskNothingToCheckIn": "Ancora nulla da registrare: questa attività non prenota né posti né sessioni."
+}

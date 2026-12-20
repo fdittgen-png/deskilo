@@ -9481,7 +9481,7 @@
   "featureKioskMemberPhotosDesc": "El recibo del quiosco muestra la foto de perfil del miembro: el control visual de credencial equivocada.",
   "featureKioskMemberPhotosTitle": "Fotos de los miembros en el quiosco",
   "featureKioskMode": "Modo quiosco",
-  "featureKioskModeDesc": "Cuentas de tableta de pared bloqueadas en el plano en vivo; los miembros actúan con credencial.",
+  "featureKioskModeDesc": "Cuentas de tableta de pared: los miembros actúan con credencial en el plano en vivo o registran su llegada a la sesión en la entrada. Lista cuando las plazas o las sesiones están activas.",
   "featureLess": "Menos",
   "featureLetterStandard": "Estándar de carta para cada documento",
   "@featureLetterStandard": {
@@ -14351,6 +14351,13 @@
   "kioskDevicesListTitle": "Dispositivos registrados",
   "kioskDevicesTitle": "Dispositivos de quiosco",
   "kioskDone": "Listo — todo en orden.",
+  "kioskDoorBackToPlan": "Volver al plano",
+  "kioskDoorButton": "Registro de sesiones",
+  "kioskDoorCheckedIn": "Su llegada está registrada",
+  "kioskDoorLost": "La respuesta no llegó. Presente de nuevo su credencial: su llegada no se registrará dos veces.",
+  "kioskDoorPrompt": "Presente su credencial para registrar su llegada a la sesión.",
+  "kioskDoorTabletRefused": "Esta tableta ya no puede registrar llegadas. Diríjase al personal, por favor.",
+  "kioskDoorTitle": "Registro de sesiones",
   "kioskEnrolAction": "Registrar este dispositivo",
   "kioskEnrolDone": "Este dispositivo es ahora un quiosco de la empresa.",
   "kioskEnrolFailed": "No se pudo registrar este dispositivo. Inténtelo de nuevo.",
@@ -14371,6 +14378,7 @@
   "kioskNfcOff": "El NFC está desactivado en los ajustes de Android de esta tableta — actívelo para leer tarjetas RFID.",
   "kioskNfcUnsupported": "Esta tableta no tiene lector NFC — escanee la tarjeta QR en su lugar.",
   "kioskNotCheckedIn": "No hay ningún registro activo — puede que el plano se acabe de actualizar.",
+  "kioskNothingToCheckIn": "Aún no hay nada que registrar: esta empresa no reserva plazas ni sesiones.",
   "kioskPeriodCheckInHint": "¿Hasta cuándo se queda? El registro empieza ahora.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"

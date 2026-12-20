@@ -9481,7 +9481,7 @@
   "featureKioskMemberPhotosDesc": "Der Kiosk-Beleg zeigt das Profilfoto des Mitglieds — die visuelle Falsch-Badge-Kontrolle.",
   "featureKioskMemberPhotosTitle": "Mitgliederfotos am Kiosk",
   "featureKioskMode": "Kiosk-Modus",
-  "featureKioskModeDesc": "Wandtablet-Konten, verriegelt auf den Live-Plan; Mitglieder handeln per Badge.",
+  "featureKioskModeDesc": "Wandtablet-Konten: Mitglieder handeln per Badge auf dem Live-Plan oder checken am Eingang für ihren Kurs ein. Bereit, sobald Plätze oder Kurse aktiv sind.",
   "featureLess": "Weniger",
   "featureLetterStandard": "Briefstandard für jedes Dokument",
   "@featureLetterStandard": {
@@ -14351,6 +14351,13 @@
   "kioskDevicesListTitle": "Registrierte Geräte",
   "kioskDevicesTitle": "Kiosk-Geräte",
   "kioskDone": "Fertig — alles erledigt.",
+  "kioskDoorBackToPlan": "Zurück zum Plan",
+  "kioskDoorButton": "Check-in für Kurse",
+  "kioskDoorCheckedIn": "Sie sind eingecheckt",
+  "kioskDoorLost": "Die Antwort ist nicht angekommen. Bitte zeigen Sie Ihren Ausweis erneut vor: Sie werden nicht doppelt eingecheckt.",
+  "kioskDoorPrompt": "Bitte zeigen Sie Ihren Ausweis vor, um für Ihren Kurs einzuchecken.",
+  "kioskDoorTabletRefused": "Dieses Tablet darf niemanden mehr einchecken. Bitte wenden Sie sich an das Personal.",
+  "kioskDoorTitle": "Check-in für Kurse",
   "kioskEnrolAction": "Dieses Gerät registrieren",
   "kioskEnrolDone": "Dieses Gerät ist jetzt ein Kiosk des Unternehmens.",
   "kioskEnrolFailed": "Dieses Gerät konnte nicht registriert werden. Versuchen Sie es erneut.",
@@ -14371,6 +14378,7 @@
   "kioskNfcOff": "NFC ist in den Android-Einstellungen dieses Tablets ausgeschaltet — zum Lesen von RFID-Karten einschalten.",
   "kioskNfcUnsupported": "Dieses Tablet hat keinen NFC-Leser — stattdessen den QR-Badge scannen.",
   "kioskNotCheckedIn": "Kein aktiver Check-in gefunden — der Plan hat sich womöglich gerade aktualisiert.",
+  "kioskNothingToCheckIn": "Noch nichts zum Einchecken: Dieses Unternehmen bucht weder Plätze noch Kurse.",
   "kioskPeriodCheckInHint": "Bis wann bleiben Sie? Das Einchecken beginnt jetzt.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"

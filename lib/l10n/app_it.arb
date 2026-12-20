@@ -9481,7 +9481,7 @@
   "featureKioskMemberPhotosDesc": "La ricevuta del chiosco mostra la foto del profilo del membro — il controllo visivo del badge sbagliato.",
   "featureKioskMemberPhotosTitle": "Foto dei membri al chiosco",
   "featureKioskMode": "Modalità chiosco",
-  "featureKioskModeDesc": "Account tablet a parete bloccati sulla piantina live; i membri agiscono col badge.",
+  "featureKioskModeDesc": "Account tablet a parete: i membri agiscono col badge sulla piantina live o registrano l’arrivo alla sessione all’ingresso. Pronto quando i posti o le sessioni sono attivi.",
   "featureLess": "Meno",
   "featureLetterStandard": "Standard lettera per ogni documento",
   "@featureLetterStandard": {
@@ -14351,6 +14351,13 @@
   "kioskDevicesListTitle": "Dispositivi registrati",
   "kioskDevicesTitle": "Dispositivi chiosco",
   "kioskDone": "Fatto — è tutto a posto.",
+  "kioskDoorBackToPlan": "Torna alla piantina",
+  "kioskDoorButton": "Check-in delle sessioni",
+  "kioskDoorCheckedIn": "Arrivo registrato",
+  "kioskDoorLost": "La risposta non è arrivata. Presenti di nuovo il badge: l’arrivo non verrà registrato due volte.",
+  "kioskDoorPrompt": "Presenti il suo badge per registrare l’arrivo alla sessione.",
+  "kioskDoorTabletRefused": "Questo tablet non può più registrare gli arrivi. Si rivolga al personale, per favore.",
+  "kioskDoorTitle": "Check-in delle sessioni",
   "kioskEnrolAction": "Registrare questo dispositivo",
   "kioskEnrolDone": "Questo dispositivo è ora un chiosco dell’azienda.",
   "kioskEnrolFailed": "Non è stato possibile registrare questo dispositivo. Riprovi.",
@@ -14371,6 +14378,7 @@
   "kioskNfcOff": "L'NFC è disattivato nelle impostazioni Android di questo tablet — lo attivi per leggere le carte RFID.",
   "kioskNfcUnsupported": "Questo tablet non ha un lettore NFC — scansioni il badge QR.",
   "kioskNotCheckedIn": "Nessun check-in attivo trovato — la planimetria potrebbe essersi appena aggiornata.",
+  "kioskNothingToCheckIn": "Ancora nulla da registrare: questa attività non prenota né posti né sessioni.",
   "kioskPeriodCheckInHint": "Fino a quando resta? Il check-in inizia adesso.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"

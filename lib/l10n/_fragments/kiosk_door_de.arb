@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "kioskDoorTitle": "Check-in für Kurse",
+  "kioskDoorPrompt": "Bitte zeigen Sie Ihren Ausweis vor, um für Ihren Kurs einzuchecken.",
+  "kioskDoorCheckedIn": "Sie sind eingecheckt",
+  "kioskDoorButton": "Check-in für Kurse",
+  "kioskDoorBackToPlan": "Zurück zum Plan",
+  "kioskDoorTabletRefused": "Dieses Tablet darf niemanden mehr einchecken. Bitte wenden Sie sich an das Personal.",
+  "kioskDoorLost": "Die Antwort ist nicht angekommen. Bitte zeigen Sie Ihren Ausweis erneut vor: Sie werden nicht doppelt eingecheckt.",
+  "kioskNothingToCheckIn": "Noch nichts zum Einchecken: Dieses Unternehmen bucht weder Plätze noch Kurse."
+}

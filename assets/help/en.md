@@ -5375,6 +5375,7 @@ You want a tablet by the door where people check in with a badge.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.
+- With **Classes and appointments** on, the tablet also checks people in to their session. A business with places keeps its plan and gets **Session check-in** in the corner; a studio without places shows the door check-in alone. The person presents their badge and is checked in to their place in the session open for check-in now. An unknown or withdrawn badge, a person with nothing open now, and a tablet that is no longer a kiosk device are each refused by name. If the answer does not arrive, presenting the badge again is safe: nobody is checked in twice.
 
 **See also:** [NFC badge check-in](help:user.badges.nfc) · [Space QR codes (PDF)](help:user.workspace.export.space-qr)
 

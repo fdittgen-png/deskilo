@@ -47,7 +47,7 @@
   "featureAdminLevelAssign": "Admins können Etagen zuweisen",
   "featureAdminLevelAssignDesc": "Admins weisen Mitgliedern Etagen-Reservierungen zu. Der Inhaber kann es immer.",
   "featureKioskMode": "Kiosk-Modus",
-  "featureKioskModeDesc": "Wandtablet-Konten, verriegelt auf den Live-Plan; Mitglieder handeln per Badge.",
+  "featureKioskModeDesc": "Wandtablet-Konten: Mitglieder handeln per Badge auf dem Live-Plan oder checken am Eingang für ihren Kurs ein. Bereit, sobald Plätze oder Kurse aktiv sind.",
   "featureMembersDirectory": "Mitgliederverzeichnis",
   "featureMembersDirectoryDesc": "Der Community-Tab: wer da ist, Status, Präsenz.",
   "featureWhatsappIntegration": "WhatsApp-Integration",

@@ -9,6 +9,7 @@ import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fake_floor_plan_repository.dart';
@@ -37,6 +38,8 @@ Future<FakeReservationRepository> pumpKiosk(
   // #3620 — the pocket guards walk the kiosk tablet in both orientations.
   Size? size,
   FakeReservationRepository? repo,
+  // the door check-in's port, or any other provider a suite answers itself
+  List<Override> extra = const [],
 }) async {
   if (size != null) {
     tester.view.physicalSize = size;
@@ -75,7 +78,7 @@ Future<FakeReservationRepository> pumpKiosk(
         qrScan: qrScan,
         realtime: realtime,
         clock: kioskClock,
-      ),
+      ) + extra,
       child: const DeskiloApp(),
     ),
   );

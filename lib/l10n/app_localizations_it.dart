@@ -16487,7 +16487,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Account tablet a parete bloccati sulla piantina live; i membri agiscono col badge.';
+      'Account tablet a parete: i membri agiscono col badge sulla piantina live o registrano l’arrivo alla sessione all’ingresso. Pronto quando i posti o le sessioni sono attivi.';
 
   @override
   String get featureLess => 'Meno';
@@ -24874,6 +24874,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kioskDone => 'Fatto — è tutto a posto.';
 
   @override
+  String get kioskDoorBackToPlan => 'Torna alla piantina';
+
+  @override
+  String get kioskDoorButton => 'Check-in delle sessioni';
+
+  @override
+  String get kioskDoorCheckedIn => 'Arrivo registrato';
+
+  @override
+  String get kioskDoorLost =>
+      'La risposta non è arrivata. Presenti di nuovo il badge: l’arrivo non verrà registrato due volte.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Presenti il suo badge per registrare l’arrivo alla sessione.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'Questo tablet non può più registrare gli arrivi. Si rivolga al personale, per favore.';
+
+  @override
+  String get kioskDoorTitle => 'Check-in delle sessioni';
+
+  @override
   String get kioskEnrolAction => 'Registrare questo dispositivo';
 
   @override
@@ -24945,6 +24969,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'Nessun check-in attivo trovato — la planimetria potrebbe essersi appena aggiornata.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Ancora nulla da registrare: questa attività non prenota né posti né sessioni.';
 
   @override
   String get kioskPeriodCheckInHint =>

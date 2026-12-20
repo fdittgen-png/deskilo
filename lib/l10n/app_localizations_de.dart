@@ -16514,7 +16514,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Wandtablet-Konten, verriegelt auf den Live-Plan; Mitglieder handeln per Badge.';
+      'Wandtablet-Konten: Mitglieder handeln per Badge auf dem Live-Plan oder checken am Eingang für ihren Kurs ein. Bereit, sobald Plätze oder Kurse aktiv sind.';
 
   @override
   String get featureLess => 'Weniger';
@@ -24912,6 +24912,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get kioskDone => 'Fertig — alles erledigt.';
 
   @override
+  String get kioskDoorBackToPlan => 'Zurück zum Plan';
+
+  @override
+  String get kioskDoorButton => 'Check-in für Kurse';
+
+  @override
+  String get kioskDoorCheckedIn => 'Sie sind eingecheckt';
+
+  @override
+  String get kioskDoorLost =>
+      'Die Antwort ist nicht angekommen. Bitte zeigen Sie Ihren Ausweis erneut vor: Sie werden nicht doppelt eingecheckt.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Bitte zeigen Sie Ihren Ausweis vor, um für Ihren Kurs einzuchecken.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'Dieses Tablet darf niemanden mehr einchecken. Bitte wenden Sie sich an das Personal.';
+
+  @override
+  String get kioskDoorTitle => 'Check-in für Kurse';
+
+  @override
   String get kioskEnrolAction => 'Dieses Gerät registrieren';
 
   @override
@@ -24983,6 +25007,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'Kein aktiver Check-in gefunden — der Plan hat sich womöglich gerade aktualisiert.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Noch nichts zum Einchecken: Dieses Unternehmen bucht weder Plätze noch Kurse.';
 
   @override
   String get kioskPeriodCheckInHint =>
