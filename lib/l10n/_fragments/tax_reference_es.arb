@@ -302,5 +302,6 @@
   "@taxRefOutsideVatPostalCodes": {
     "description": "#2363 tax reference editor: taxRefOutsideVatPostalCodes"
   },
-  "taxRefCategories": "Otras categorías de líneas que suma (separadas por comas, p. ej. acquisition)"
+  "taxRefCategories": "Otras categorías de líneas que suma (separadas por comas, p. ej. acquisition)",
+  "taxRefRateComponentConflict": "Otro desglose de este tipo está en vigor ese día o después ({key}). Finalícelo primero o haga que este empiece el día en que termina."
 }

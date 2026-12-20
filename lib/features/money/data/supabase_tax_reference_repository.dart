@@ -1,9 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert' show jsonDecode;
+
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/cache/cache_store.dart';
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/instance/data/installation_tax_reference.dart';
+import '../domain/rate_component_conflict.dart';
 
 /// #2477 — the tax reference store through its definer functions (0427).
 ///
@@ -28,18 +34,25 @@ class SupabaseTaxReferenceRepository
 
   @override
   Future<TaxReferenceRow> setVersion(TaxVersionDraft draft) async {
-    final row = await _client.rpc<Object?>(
-      'set_tax_reference',
-      params: {
-        'p_domain': draft.domain.wire,
-        'p_country': draft.country,
-        'p_key': draft.key,
-        'p_value': draft.value.toJson(),
-        'p_source': draft.source,
-        'p_confirmed': draft.confirmed,
-        'p_valid_from': draft.validFrom,
-      },
-    );
+    final Object? row;
+    try {
+      row = await _client.rpc<Object?>(
+        'set_tax_reference',
+        params: {
+          'p_domain': draft.domain.wire,
+          'p_country': draft.country,
+          'p_key': draft.key,
+          'p_value': draft.value.toJson(),
+          'p_source': draft.source,
+          'p_confirmed': draft.confirmed,
+          'p_valid_from': draft.validFrom,
+        },
+      );
+    } on Object catch (e, st) {
+      final conflict = rateComponentConflictOf(e);
+      if (conflict == null) rethrow;
+      Error.throwWithStackTrace(conflict, st);
+    }
     await _cache.invalidatePrefix(_prefix);
     return TaxReferenceRow.fromJson(row);
   }
@@ -62,4 +75,15 @@ class SupabaseTaxReferenceRepository
     );
     await _cache.invalidatePrefix(_prefix);
   }
+}
+
+/// #5117 -- the server's refusal of a second split of one rate (DKL02 `rate_component_conflict`, 1226), decoded; null
+/// for any other failure.
+@visibleForTesting
+RateComponentConflict? rateComponentConflictOf(Object error) {
+  final detail = serverErrorDetails(error)?.trim() ?? '';
+  if (serverErrorCode(error) != DkCode.dkl02 || !detail.startsWith('{')) return null;
+  final data = jsonDecode(detail);
+  if (data is! Map || data['reason'] != 'rate_component_conflict') return null;
+  return RateComponentConflict('${data['key'] ?? ''}');
 }

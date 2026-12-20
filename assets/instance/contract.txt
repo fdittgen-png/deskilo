@@ -5761,6 +5761,8 @@ routine public.push_delivery_headers(p_anon_key text) -> jsonb | function | defi
 routine public.put_away_receipt_v1(p_workspace_id uuid, p_receipt_id uuid, p_request_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:90a795dd947a
 routine public.qrr_check_digit(p_body text) -> integer | function | invoker | immutable | exec:service_role | body:4ae5fed98fba
 routine public.quote_draft_guard() -> trigger | function | invoker | volatile | exec:service_role | body:22a105c48cb4
+routine public.rate_component_conflict(p_country text, p_key text, p_percent numeric, p_components jsonb, p_valid_from date, p_valid_to date) -> text | function | invoker | stable | exec:service_role | body:7d9aa1fd7125
+routine public.rate_component_one_split() -> trigger | function | invoker | volatile | exec:service_role | body:b3f5a7dab6d9
 routine public.react_to_message(p_kind text, p_message_id uuid, p_emoji text) -> void | function | definer | volatile | exec:authenticated,service_role | body:30da61c7ed4b
 routine public.readiness_section_revision(p_section jsonb) -> text | function | invoker | immutable | exec:service_role | body:c7d33070eecf
 routine public.realtime_deletion_signal() -> trigger | function | definer | volatile | exec:service_role | body:14324dc6ed47
@@ -7529,6 +7531,7 @@ trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers
 trigger suppliers.suppliers_person_by_command CREATE TRIGGER suppliers_person_by_command BEFORE INSERT OR UPDATE OF person_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_person_by_command()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_exemption_certificates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger tax_reference.rate_component_one_split CREATE TRIGGER rate_component_one_split BEFORE INSERT OR UPDATE OF valid_to, value ON public.tax_reference FOR EACH ROW WHEN ((new.domain = 'rate_component'::text)) EXECUTE FUNCTION rate_component_one_split()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger template_field_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.template_field_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_categories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_categories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

@@ -52023,6 +52023,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefPosition => 'Position';
 
   @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Eine andere Aufteilung dieses Satzes gilt an diesem Tag oder später ($key). Beenden Sie sie zuerst oder lassen Sie diese an ihrem Endtag beginnen.';
+  }
+
+  @override
   String get taxRefRateComponents =>
       'Steuern, eine je Zeile: Regime, Behörde, Prozent (z. B. GST, CA, 5). Die Prozentwerte müssen den kombinierten Satz ergeben.';
 

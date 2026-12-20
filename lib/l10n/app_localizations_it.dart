@@ -51924,6 +51924,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taxRefPosition => 'Posizione';
 
   @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Un\'altra ripartizione di questa aliquota è in vigore quel giorno o dopo ($key). La termini prima, oppure faccia iniziare questa il giorno in cui termina.';
+  }
+
+  @override
   String get taxRefRateComponents =>
       'Imposte, una per riga: regime, autorità, percentuale (es. GST, CA, 5). La somma deve essere l\'aliquota combinata.';
 

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/rate_component_conflict.dart';
 
 /// #3487 — a rate typed in a tax reference field: one separator, `.` or
 /// `,`, always the decimal one.
@@ -52,3 +53,23 @@ Widget rateComponentsField(FormControllers fields, AppLocalizations l10n) =>
       label: l10n.taxRefRateComponents,
       maxLines: 4,
     );
+
+/// #5117 -- the key of a stored value that would split the same combined [percent] differently on a common day, for
+/// the form's `country`, `key`, `components` and `valid_from` ([TaxReferenceQueries.rateComponentConflict], the twin
+/// of the server's check); null when nothing competes or nothing is loaded (the server checks again).
+String? rateComponentConflictIn(TaxReferenceSet? set, FormControllers fields, double percent) {
+  final parts = parseRateComponents(fields.text('components'));
+  if (set == null || parts == null) return null;
+  return set.rateComponentConflict(
+    country: fields.text('country'),
+    key: fields.text('key'),
+    percent: percent,
+    components: parts,
+    validFrom: fields.text('valid_from').trim(),
+  );
+}
+
+/// #5117 -- the words of the server's refusal of a second split of one rate ([RateComponentConflict]): the same the
+/// form shows before sending. Null for any other failure.
+String? rateComponentRefusalText(AppLocalizations l10n, Object error) =>
+    error is RateComponentConflict ? l10n.taxRefRateComponentConflict(error.key) : null;

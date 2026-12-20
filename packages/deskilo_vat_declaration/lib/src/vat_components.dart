@@ -27,11 +27,15 @@ List<RateComponent> _componentRates(
   String? asOf,
   TaxReferenceSet set,
 ) {
+  // #5117 -- as the server reads it: of the rows in force, the latest start answers (a second split of one rate on
+  // a common day is refused when it is written, 1226).
+  TaxReferenceRow? latest;
   for (final row in set.ownRows(TaxDomain.rateComponent, country, asOf: asOf)) {
     final value = row.value as RateComponentValue;
-    if ((value.percent - percent).abs() < 1e-9) return value.components;
+    if ((value.percent - percent).abs() >= 1e-9) continue;
+    if (latest == null || row.validFrom.compareTo(latest.validFrom) > 0) latest = row;
   }
-  return const [];
+  return (latest?.value as RateComponentValue?)?.components ?? const [];
 }
 
 /// One tax of an invoice total, as frozen at issue.

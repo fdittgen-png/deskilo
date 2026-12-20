@@ -51440,6 +51440,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefPosition => 'Position';
 
   @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Another split of this rate is in force on that day or later ($key). End it first, or start this one the day it ends.';
+  }
+
+  @override
   String get taxRefRateComponents =>
       'Taxes, one per line: scheme, authority, percent (e.g. GST, CA, 5). The percents must add up to the combined rate.';
 
