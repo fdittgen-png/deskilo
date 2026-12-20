@@ -37,7 +37,7 @@ out "| Check | Result | When it is not ok |"
 out "| --- | --- | --- |"
 row "Migration replay" "${REPLAY:-}" "a migration does not apply onto an empty database: read the replay step"
 row "Policies" "${POLICIES:-}" "commit \`policies.txt\` of the artifact as \`assets/instance/policies.txt\`" file
-row "Effective contract" "${CONTRACT:-}" "commit \`contract.txt\` of the artifact as \`assets/instance/contract.txt\`, then run the preflight generators" file
+row "Effective contract" "${CONTRACT:-}" "commit \`contract.txt\` of the artifact as \`assets/instance/contract.txt\` and its \`functions/\` over \`supabase/schema/functions/\`, then run the preflight generators" file
 row "Database tests" "${PGTAP:-}" "read \`pgtap.log\` of the artifact: the failing file and its plan are named there"
 out ""
 if [ "$rc" -eq 0 ] && [ "$files" -eq 1 ]; then
