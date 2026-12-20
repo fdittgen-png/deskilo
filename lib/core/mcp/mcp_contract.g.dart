@@ -56,6 +56,14 @@ enum McpOperationId {
   listMySessionBookings('list_my_session_bookings'),
   listMySessionHoldings('list_my_session_holdings'),
   bookAppointment('book_appointment'),
+  listRosterSessions('list_roster_sessions'),
+  getSessionRoster('get_session_roster'),
+  checkInParticipant('check_in_participant'),
+  markNotCome('mark_not_come'),
+  addWalkIn('add_walk_in'),
+  findClients('find_clients'),
+  bookAppointmentForClient('book_appointment_for_client'),
+  createClient('create_client'),
   ;
 
   const McpOperationId(this.id);

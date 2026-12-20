@@ -340,6 +340,7 @@ Vuole inserire in un colpo solo i giorni festivi di un intero anno come giorni d
 - Nulla viene creato prima della sua conferma, e i giorni già presenti sono contrassegnati.
 - I mesi già fatturati vengono saltati.
 - Queste voci compaiono quando la funzionalità **Giorni festivi** è attiva. **Importa i giorni festivi (dati aperti)** richiede anche la funzionalità **Importa i giorni festivi**.
+- Reimportare lo stesso anno e la stessa regione mostra prima cosa ha cambiato la fonte open data: giorni rinominati, giorni non più indicati (restano finché non li rimuove) e date indicate due volte. I Suoi giorni di chiusura non vengono mai sovrascritti, e i giorni nuovi partono non selezionati così una festività in cui resta aperto resta aperta. Ogni giorno importato mostra fonte, anno, regione e ultima conferma.
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days)
 

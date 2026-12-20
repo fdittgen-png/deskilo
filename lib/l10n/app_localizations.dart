@@ -14439,6 +14439,17 @@ abstract class AppLocalizations {
   /// **'This function is switched off in this business.'**
   String get closedPageSwitchedOff;
 
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported from {source} ({year}, {region}), last confirmed {date}'**
+  String closureDayImportedFrom(
+    String source,
+    String year,
+    String region,
+    String date,
+  );
+
   /// Member-sheet action opening the co-owner dialog (0058)
   ///
   /// In en, this message translates to:
@@ -31160,11 +31171,35 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Import 1 closure day} other{Import {count} closure days}}'**
   String holidayImportConfirm(int count);
 
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the list (nothing new to import)'**
+  String get holidayImportConfirmRefresh;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'The source lists no regional holidays for this country or this year. Regional holidays are unknown here, not absent: check your region’s calendar yourself.'**
+  String get holidayImportCoverageUnknown;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Listed more than once on one date; the first name is used:'**
+  String get holidayImportDuplicatesTitle;
+
   /// #2051 open-data holiday import
   ///
   /// In en, this message translates to:
   /// **'The holidays could not be checked or imported. Nothing was changed.'**
   String get holidayImportFailed;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported before for this year and region, last confirmed on {date}. New days start unticked, so a holiday you kept open stays open.'**
+  String holidayImportLastRefresh(String date);
 
   /// #2051 open-data holiday import
   ///
@@ -31172,11 +31207,47 @@ abstract class AppLocalizations {
   /// **'Nationwide holidays only'**
   String get holidayImportNationwide;
 
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed by the source; today “{previous}”'**
+  String holidayImportOriginChanged(String previous);
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Already one of your own closure days: kept as it is'**
+  String get holidayImportOriginLocal;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Already imported for another region or year: kept as it is'**
+  String get holidayImportOriginOther;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'Already imported'**
+  String get holidayImportOriginSame;
+
   /// #2051 open-data holiday import
   ///
   /// In en, this message translates to:
   /// **'Region'**
   String get holidayImportRegion;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'No longer listed by the source. They stay in your calendar; remove one by hand if the space opens that day.'**
+  String get holidayImportRemovedTitle;
+
+  /// #5119 holiday re-import
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 closure day renamed} other{{count} closure days renamed}}'**
+  String holidayImportRenamed(int count);
 
   /// #2051 open-data holiday import
   ///
@@ -42010,6 +42081,12 @@ abstract class AppLocalizations {
   /// **'Own bookings and account'**
   String get mcpGroupOwn;
 
+  /// #5256 mcp_settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes, appointments and clients'**
+  String get mcpGroupSessions;
+
   /// #2873 mcp_settings
   ///
   /// In en, this message translates to:
@@ -42094,6 +42171,12 @@ abstract class AppLocalizations {
   /// **'The server could not answer. Nothing is assumed; try again later.'**
   String get mcpNextUnavailable;
 
+  /// #2394 generated from contracts/mcp/operations.json (add_walk_in)
+  ///
+  /// In en, this message translates to:
+  /// **'Add a walk-in to a class'**
+  String get mcpOpAddWalkIn;
+
   /// #2394 generated from contracts/mcp/operations.json (get_availability)
   ///
   /// In en, this message translates to:
@@ -42105,6 +42188,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book an appointment for you'**
   String get mcpOpBookAppointment;
+
+  /// #2394 generated from contracts/mcp/operations.json (book_appointment_for_client)
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for a client'**
+  String get mcpOpBookAppointmentForClient;
 
   /// #2394 generated from contracts/mcp/operations.json (book_session)
   ///
@@ -42142,17 +42231,35 @@ abstract class AppLocalizations {
   /// **'Check you in'**
   String get mcpOpCheckIn;
 
+  /// #2394 generated from contracts/mcp/operations.json (check_in_participant)
+  ///
+  /// In en, this message translates to:
+  /// **'Check a person in to a class'**
+  String get mcpOpCheckInParticipant;
+
   /// #2394 generated from contracts/mcp/operations.json (check_out)
   ///
   /// In en, this message translates to:
   /// **'Check you out'**
   String get mcpOpCheckOut;
 
+  /// #2394 generated from contracts/mcp/operations.json (create_client)
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new client, after your confirmation'**
+  String get mcpOpCreateClient;
+
   /// #2394 generated from contracts/mcp/operations.json (create_reservation)
   ///
   /// In en, this message translates to:
   /// **'Book a place for you'**
   String get mcpOpCreateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (find_clients)
+  ///
+  /// In en, this message translates to:
+  /// **'Find a client by name'**
+  String get mcpOpFindClients;
 
   /// #2394 generated from contracts/mcp/operations.json (get_place)
   ///
@@ -42184,6 +42291,12 @@ abstract class AppLocalizations {
   /// **'Your favourite places'**
   String get mcpOpListMyFavorites;
 
+  /// #2394 generated from contracts/mcp/operations.json (list_roster_sessions)
+  ///
+  /// In en, this message translates to:
+  /// **'See the classes and appointments of your day'**
+  String get mcpOpListRosterSessions;
+
   /// #2394 generated from contracts/mcp/operations.json (list_sessions)
   ///
   /// In en, this message translates to:
@@ -42201,6 +42314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See which workspaces it may use'**
   String get mcpOpListWorkspaces;
+
+  /// #2394 generated from contracts/mcp/operations.json (mark_not_come)
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a person as not come'**
+  String get mcpOpMarkNotCome;
 
   /// #2394 generated from contracts/mcp/operations.json (get_member_statement)
   ///
@@ -42297,6 +42416,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule a member\'s subscription share from a date'**
   String get mcpOpScheduleShare;
+
+  /// #2394 generated from contracts/mcp/operations.json (get_session_roster)
+  ///
+  /// In en, this message translates to:
+  /// **'See who is booked in a class'**
+  String get mcpOpSessionRoster;
 
   /// #2394 generated from contracts/mcp/operations.json (set_favorite)
   ///
@@ -55128,6 +55253,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt submitted: it awaits approval.'**
   String get purchaseReceiptSubmitted;
+
+  /// #5203 Button under that offer: opens the form of a recurring expense with the business paying, the supplier, the amount and the day proposed.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes back every month'**
+  String get purchaseRecurringOfferAction;
+
+  /// #5203 In the detail of an approved bill recorded from a bank debit: the offer to make it a contract the business pays itself (telephone, internet, insurance).
+  ///
+  /// In en, this message translates to:
+  /// **'Does this debit come back every month? Make it a contract the business pays: the supplier\'s next bills are matched to it and none is counted twice.'**
+  String get purchaseRecurringOfferText;
 
   /// #2577 the three status chips of a purchase document
   ///

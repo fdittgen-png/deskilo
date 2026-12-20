@@ -9311,6 +9311,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This function is switched off in this business.';
 
   @override
+  String closureDayImportedFrom(
+    String source,
+    String year,
+    String region,
+    String date,
+  ) {
+    return 'Imported from $source ($year, $region), last confirmed $date';
+  }
+
+  @override
   String get coOwnerAction => 'Co-ownership';
 
   @override
@@ -19565,14 +19575,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get holidayImportConfirmRefresh =>
+      'Confirm the list (nothing new to import)';
+
+  @override
+  String get holidayImportCoverageUnknown =>
+      'The source lists no regional holidays for this country or this year. Regional holidays are unknown here, not absent: check your region’s calendar yourself.';
+
+  @override
+  String get holidayImportDuplicatesTitle =>
+      'Listed more than once on one date; the first name is used:';
+
+  @override
   String get holidayImportFailed =>
       'The holidays could not be checked or imported. Nothing was changed.';
+
+  @override
+  String holidayImportLastRefresh(String date) {
+    return 'Imported before for this year and region, last confirmed on $date. New days start unticked, so a holiday you kept open stays open.';
+  }
 
   @override
   String get holidayImportNationwide => 'Nationwide holidays only';
 
   @override
+  String holidayImportOriginChanged(String previous) {
+    return 'Renamed by the source; today “$previous”';
+  }
+
+  @override
+  String get holidayImportOriginLocal =>
+      'Already one of your own closure days: kept as it is';
+
+  @override
+  String get holidayImportOriginOther =>
+      'Already imported for another region or year: kept as it is';
+
+  @override
+  String get holidayImportOriginSame => 'Already imported';
+
+  @override
   String get holidayImportRegion => 'Region';
+
+  @override
+  String get holidayImportRemovedTitle =>
+      'No longer listed by the source. They stay in your calendar; remove one by hand if the space opens that day.';
+
+  @override
+  String holidayImportRenamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count closure days renamed',
+      one: '1 closure day renamed',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get holidayImportRetry => 'Try again';
@@ -26659,6 +26717,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpGroupOwn => 'Own bookings and account';
 
   @override
+  String get mcpGroupSessions => 'Classes, appointments and clients';
+
+  @override
   String get mcpGroupSetup => 'Setting up the space';
 
   @override
@@ -26713,10 +26774,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server could not answer. Nothing is assumed; try again later.';
 
   @override
+  String get mcpOpAddWalkIn => 'Add a walk-in to a class';
+
+  @override
   String get mcpOpAvailability => 'See free places';
 
   @override
   String get mcpOpBookAppointment => 'Book an appointment for you';
+
+  @override
+  String get mcpOpBookAppointmentForClient =>
+      'Book an appointment for a client';
 
   @override
   String get mcpOpBookSession => 'Book a class or an appointment for you';
@@ -26739,10 +26807,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpCheckIn => 'Check you in';
 
   @override
+  String get mcpOpCheckInParticipant => 'Check a person in to a class';
+
+  @override
   String get mcpOpCheckOut => 'Check you out';
 
   @override
+  String get mcpOpCreateClient =>
+      'Create a new client, after your confirmation';
+
+  @override
   String get mcpOpCreateReservation => 'Book a place for you';
+
+  @override
+  String get mcpOpFindClients => 'Find a client by name';
 
   @override
   String get mcpOpGetPlace => 'Describe a place, and show it when you ask';
@@ -26760,6 +26838,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Your favourite places';
 
   @override
+  String get mcpOpListRosterSessions =>
+      'See the classes and appointments of your day';
+
+  @override
   String get mcpOpListSessions => 'See the classes and appointments';
 
   @override
@@ -26767,6 +26849,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpListWorkspaces => 'See which workspaces it may use';
+
+  @override
+  String get mcpOpMarkNotCome => 'Mark a person as not come';
 
   @override
   String get mcpOpMemberStatement => 'See a member\'s account statement';
@@ -26818,6 +26903,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Schedule a member\'s subscription share from a date';
+
+  @override
+  String get mcpOpSessionRoster => 'See who is booked in a class';
 
   @override
   String get mcpOpSetFavorite => 'Mark places as favourites';
@@ -34860,6 +34948,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseReceiptSubmitted =>
       'Receipt submitted: it awaits approval.';
+
+  @override
+  String get purchaseRecurringOfferAction => 'This comes back every month';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      'Does this debit come back every month? Make it a contract the business pays: the supplier\'s next bills are matched to it and none is counted twice.';
 
   @override
   String get purchaseSettlementNothingOwed => 'Nothing owed';

@@ -768,6 +768,34 @@
   "duration_minutes": {
    "class": "operational",
    "purpose": "an appointment service: how long it lasts (#3637)"
+  },
+  "room": {
+   "class": "operational",
+   "purpose": "the business's own name of a room a session is held in: configuration, never a person (#5256)"
+  },
+  "booked": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "attended": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "closes_at": {
+   "class": "operational",
+   "purpose": "when a session's attendance closes (#5256)"
+  },
+  "places": {
+   "class": "operational",
+   "purpose": "the places of a session's roster, each by its booking and person reference (#5256)"
+  },
+  "checked_in_via": {
+   "class": "operational",
+   "purpose": "how a person was checked in to a session (#5256)"
+  },
+  "last_with_me": {
+   "class": "operational",
+   "purpose": "when the person last had a client in a session (#5256)"
   }
  },
  "operations": [
@@ -4594,6 +4622,558 @@
     "de": "Einen Termin f\u00fcr Sie buchen",
     "es": "Pedir una cita para usted",
     "it": "Prenotare un appuntamento per lei"
+   },
+   "destructive": false
+  },
+  {
+   "id": "list_roster_sessions",
+   "dispatch": true,
+   "handler": true,
+   "title": "List the sessions of a day",
+   "description": "The classes and appointments the business holds in a span (at most 14 days), oldest first: by default those the person gives as a linked practitioner, with mine false all of them. Each has its session_id, state, service, room, capacity, and how many places are booked and how many people came. Needs the right to read the roster. A span longer than 14 days is refused with reason span. Use deskilo_get_session_roster for who is booked.",
+   "rpc": null,
+   "authority": {
+    "kind": "permission",
+    "permission": "viewRoster"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "from": {
+     "type": "datetime",
+     "required": true,
+     "description": "Span start, ISO 8601 with an explicit offset. The span is at most 14 days.",
+     "examples": [
+      "2026-10-05T00:00:00+02:00"
+     ]
+    },
+    "to": {
+     "type": "datetime",
+     "required": true,
+     "description": "Span end, ISO 8601 with an explicit offset, after from.",
+     "examples": [
+      "2026-10-06T00:00:00+02:00"
+     ]
+    },
+    "mine": {
+     "type": "boolean",
+     "required": false,
+     "description": "true (the default): only the sessions the person gives; false: every session of the business.",
+     "examples": [
+      true
+     ]
+    }
+   },
+   "output": [
+    "items",
+    "session_id",
+    "starts_at",
+    "ends_at",
+    "state",
+    "service",
+    "room",
+    "capacity",
+    "booked",
+    "attended"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpListRosterSessions",
+    "en": "See the classes and appointments of your day",
+    "fr": "Voir les cours et les rendez-vous de votre journ\u00e9e",
+    "de": "Die Kurse und Termine Ihres Tages sehen",
+    "es": "Ver las clases y las citas de su d\u00eda",
+    "it": "Vedere i corsi e gli appuntamenti della sua giornata"
+   }
+  },
+  {
+   "id": "get_session_roster",
+   "dispatch": true,
+   "handler": true,
+   "title": "Read a session's roster",
+   "description": "One session and its places, by its session_id from deskilo_list_roster_sessions: for each place its booking_id, member_id, state (booked, held, attended, no_show) and when and how the person was checked in, with closes_at, when the attendance closes. Waiting and cancelled places are not on it. The person's name is sent only where the business and the person allow it. Needs the right to read the roster; an unknown session is refused with reason unknown.",
+   "rpc": null,
+   "authority": {
+    "kind": "permission",
+    "permission": "viewRoster"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "session_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The session: a session_id from deskilo_list_roster_sessions.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000c1"
+     ]
+    }
+   },
+   "output": [
+    "session_id",
+    "starts_at",
+    "ends_at",
+    "state",
+    "service",
+    "room",
+    "capacity",
+    "closes_at",
+    "places",
+    "booking_id",
+    "member_id",
+    "name",
+    "checked_in_at",
+    "checked_in_via"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpSessionRoster",
+    "en": "See who is booked in a class",
+    "fr": "Voir qui est inscrit \u00e0 un cours",
+    "de": "Sehen, wer f\u00fcr einen Kurs gebucht ist",
+    "es": "Ver qui\u00e9n est\u00e1 inscrito en una clase",
+    "it": "Vedere chi \u00e8 iscritto a un corso"
+   }
+  },
+  {
+   "id": "check_in_participant",
+   "dispatch": true,
+   "handler": true,
+   "title": "Check a person in",
+   "description": "Checks in the person of one place on a roster, by its booking_id from deskilo_get_session_roster, as the roster in the app does: from the business's check-in opening before the start until the attendance closes. Asked again, the same answer. Needs the right to check people in. A refusal names its reason: too_early, closed, not_held, not_booked or unknown.",
+   "rpc": null,
+   "authority": {
+    "kind": "permission",
+    "permission": "checkInSessions"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "booking_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The place: a booking_id from deskilo_get_session_roster.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "checked_in_at",
+    "replayed"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpCheckInParticipant",
+    "en": "Check a person in to a class",
+    "fr": "Enregistrer l'arriv\u00e9e d'une personne \u00e0 un cours",
+    "de": "Eine Person f\u00fcr einen Kurs einchecken",
+    "es": "Registrar la llegada de una persona a una clase",
+    "it": "Registrare l'arrivo di una persona a un corso"
+   },
+   "destructive": false
+  },
+  {
+   "id": "mark_not_come",
+   "dispatch": true,
+   "handler": true,
+   "title": "Mark a person as not come",
+   "description": "Marks the person of one place as not come, by its booking_id from deskilo_get_session_roster, after the start and before the attendance closes, as the roster in the app does: state no_show. A person checked in by mistake is marked too; checking them in again undoes it. Needs the right to check people in. A refusal names its reason: too_early, closed, not_booked or unknown.",
+   "rpc": null,
+   "authority": {
+    "kind": "permission",
+    "permission": "checkInSessions"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "booking_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The place: a booking_id from deskilo_get_session_roster.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "replayed"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpMarkNotCome",
+    "en": "Mark a person as not come",
+    "fr": "Marquer une personne comme absente",
+    "de": "Eine Person als nicht erschienen markieren",
+    "es": "Marcar a una persona como no presentada",
+    "it": "Segnare una persona come assente"
+   },
+   "destructive": false
+  },
+  {
+   "id": "add_walk_in",
+   "dispatch": true,
+   "handler": true,
+   "title": "Add a walk-in",
+   "description": "Adds a person who walks in to a session and checks them in, in one step, as the roster in the app does: a person already booked is checked in on their own place; anyone else is booked past the booking window, under the session's places and payment rules. member_id is a client from deskilo_find_clients or deskilo_create_client. Needs the right to check people in. A refusal names its reason, such as full, too_early, not_allowed or payment_needed.",
+   "rpc": null,
+   "authority": {
+    "kind": "permission",
+    "permission": "checkInSessions"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "session_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The session: a session_id from deskilo_list_roster_sessions.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000c1"
+     ]
+    },
+    "member_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The person: a member_id from deskilo_find_clients or deskilo_create_client.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000e1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "checked_in_at",
+    "member_id",
+    "name",
+    "replayed"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpAddWalkIn",
+    "en": "Add a walk-in to a class",
+    "fr": "Ajouter une personne sans r\u00e9servation \u00e0 un cours",
+    "de": "Eine Person ohne Buchung zu einem Kurs hinzuf\u00fcgen",
+    "es": "A\u00f1adir a una persona sin reserva a una clase",
+    "it": "Aggiungere una persona senza prenotazione a un corso"
+   },
+   "destructive": false
+  },
+  {
+   "id": "find_clients",
+   "dispatch": true,
+   "handler": true,
+   "title": "Find a client",
+   "description": "Finds at most 20 clients by a part of their name (at least 2 letters): each with member_id and last_with_me, when the person last had them in a session. Whoever neither books for any practitioner nor reads the directory finds only their own clients. The name is sent only where the business and the person allow it. Needs the right to check people in, to book one's own appointments, or to book for any practitioner.",
+   "rpc": null,
+   "authority": {
+    "kind": "member"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "name": {
+     "type": "text",
+     "required": true,
+     "maxLength": 80,
+     "description": "A part of the client's name, at least 2 letters.",
+     "examples": [
+      "Clara"
+     ]
+    }
+   },
+   "output": [
+    "items",
+    "member_id",
+    "name",
+    "last_with_me"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpFindClients",
+    "en": "Find a client by name",
+    "fr": "Trouver un client par son nom",
+    "de": "Einen Kunden nach Namen suchen",
+    "es": "Buscar un cliente por su nombre",
+    "it": "Cercare un cliente per nome"
+   }
+  },
+  {
+   "id": "book_appointment_for_client",
+   "dispatch": true,
+   "handler": true,
+   "title": "Book an appointment for a client",
+   "description": "Books an appointment for a client (member_id from deskilo_find_clients or deskilo_create_client) under the same rules as in the app: whoever holds only the right to book their own appointments books with the practitioner linked to them (else refused with reason own_only) and only their own clients (else not_allowed). A time no longer free is refused with reason taken and the next free times in next. Where the service asks a deposit, the time is held: state held with held_until.",
+   "rpc": null,
+   "authority": {
+    "kind": "member"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionAppointments"
+   ],
+   "scope": "workspace",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "service_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The appointment service to book.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d1"
+     ]
+    },
+    "practitioner_id": {
+     "type": "uuid",
+     "required": false,
+     "description": "Who gives it; leave it out for anyone (only whoever books for any practitioner may).",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d2"
+     ]
+    },
+    "starts_at": {
+     "type": "datetime",
+     "required": true,
+     "description": "The free time to book, ISO 8601 with an explicit offset.",
+     "examples": [
+      "2026-10-05T10:00:00+02:00"
+     ]
+    },
+    "member_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The client: a member_id from deskilo_find_clients or deskilo_create_client.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000e1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "held_until",
+    "starts_at",
+    "ends_at",
+    "cancel_deadline",
+    "replayed",
+    "next",
+    "member_id",
+    "name"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpBookAppointmentForClient",
+    "en": "Book an appointment for a client",
+    "fr": "Prendre un rendez-vous pour un client",
+    "de": "Einen Termin f\u00fcr einen Kunden buchen",
+    "es": "Pedir una cita para un cliente",
+    "it": "Prenotare un appuntamento per un cliente"
+   },
+   "destructive": false
+  },
+  {
+   "id": "create_client",
+   "dispatch": true,
+   "handler": true,
+   "title": "Create a client",
+   "description": "Creates a new client with a name only, for a walk-in or an appointment: a record without sign-in and without a subscription. Two clients of one name stay two records, so look for the client with deskilo_find_clients first. The person confirms it in the DesKilo app before it is made: the answer is requires_confirmation, then call again with the same request_id and arguments. Needs the right to check people in, to book one's own appointments, or to book for any practitioner.",
+   "rpc": null,
+   "authority": {
+    "kind": "member"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "workspace",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "native",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "first_name": {
+     "type": "text",
+     "required": false,
+     "maxLength": 80,
+     "description": "The client's first name. A first or a last name is needed.",
+     "examples": [
+      "Zo\u00e9"
+     ]
+    },
+    "last_name": {
+     "type": "text",
+     "required": false,
+     "maxLength": 80,
+     "description": "The client's last name.",
+     "examples": [
+      "Neuve"
+     ]
+    }
+   },
+   "output": [
+    "created",
+    "member_id",
+    "name"
+   ],
+   "group": "sessions",
+   "label": {
+    "key": "mcpOpCreateClient",
+    "en": "Create a new client, after your confirmation",
+    "fr": "Cr\u00e9er un nouveau client, apr\u00e8s votre confirmation",
+    "de": "Einen neuen Kunden anlegen, nach Ihrer Best\u00e4tigung",
+    "es": "Crear un cliente nuevo, tras su confirmaci\u00f3n",
+    "it": "Creare un nuovo cliente, dopo la sua conferma"
    },
    "destructive": false
   }

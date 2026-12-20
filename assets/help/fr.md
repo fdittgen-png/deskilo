@@ -4301,6 +4301,7 @@ Vous voulez créer d'un coup tous les jours fériés d'une année comme jours de
 - Rien n'est créé avant votre confirmation, et les jours qui existent déjà sont signalés.
 - Les mois déjà facturés sont ignorés.
 - Ces entrées apparaissent quand la fonctionnalité **Jours fériés** est activée. **Importer les jours fériés (données ouvertes)** demande aussi la fonctionnalité **Importer les jours fériés**.
+- Réimporter la même année et la même région montre d’abord ce que la source open data a changé : jours renommés, jours qu’elle ne liste plus (ils restent jusqu’à ce que vous les retiriez) et dates listées deux fois. Vos propres jours de fermeture ne sont jamais écrasés, et les nouveaux jours ne sont pas cochés : un jour férié où vous restez ouvert le reste. Chaque jour importé indique sa source, son année, sa région et sa dernière confirmation.
 
 **Voir aussi:** [Jours de fermeture](help:user.workspace.availability.closure-days)
 
@@ -6238,6 +6239,7 @@ Vous payez quelque chose qui revient, comme internet ou l'électricité. Vous la
 - Une nouvelle programmation est **En attente de validation** jusqu'à ce que les validateurs la confirment, puis **Active**. Elle peut aussi finir **Rejetée** ou **Terminée**.
 - Chaque échéance vous est ensuite présentée avant de compter : confirmez-la au montant validé, ou à un autre montant avec une explication, qui est validé à nouveau.
 - Touchez **Terminer cette programmation** pour en arrêter une. Les programmations terminées sont listées sous **Terminées et refusées**.
+- Une facture que l'entreprise a payée par un prélèvement bancaire, une fois approuvée, propose **Cela revient chaque mois** dans son détail : ce formulaire s'ouvre avec **L'entreprise paie le fournisseur** choisi, et le fournisseur, le montant et le jour proposés, chaque mois à partir d'un mois après le prélèvement. L'offre n'est plus montrée dès que ce fournisseur a un contrat de ce montant.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
 **Voir aussi:** [Règles de validation](help:user.validation.overview)
@@ -8002,6 +8004,7 @@ Vous voulez que votre assistant travaille avec vos propres réservations et votr
 - Ça ne marche pas ? **Tester la connexion** dit ce qu'elle attend encore.
 - **Déconnecter** retire l'assistant de tous les espaces de cette base de données. Ce qu'il a déjà lu n'est pas repris.
 - Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison.
+- Si vous pouvez lire la liste des inscrits ou enregistrer les arrivées, votre assistant peut le faire pour vous aussi : lister les cours et les rendez-vous de votre journée, voir qui est inscrit à un cours, enregistrer l'arrivée d'une personne, marquer une personne comme absente et ajouter une personne sans réservation. Si vous prenez des rendez-vous pour des clients, il peut trouver l'un de vos clients par son nom et lui prendre un rendez-vous. Il demande les mêmes droits que l'app et donne les mêmes raisons quand il refuse. Un nouveau client n'est créé qu'après votre confirmation dans l'app.
 
 **Voir aussi:** [Les autorisations](help:user.advanced.assistants-approve)
 
@@ -8039,7 +8042,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](app:/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

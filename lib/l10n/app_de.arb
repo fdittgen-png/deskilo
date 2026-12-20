@@ -4942,6 +4942,24 @@
   "clientRecordsOpen": "Kundenakten öffnen",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
   "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
+  "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
+  "@closureDayImportedFrom": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "coOwnerAction": "Mit-Inhaberschaft",
   "coOwnerActivate": "Jetzt zum Inhaber machen",
   "coOwnerActive": "Aktiver Mitinhaber — Inhaber-Rechte sofort, automatische Nachfolge",
@@ -11135,17 +11153,72 @@
       }
     }
   },
+  "holidayImportConfirmRefresh": "Liste bestätigen (nichts Neues zu importieren)",
+  "@holidayImportConfirmRefresh": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportCoverageUnknown": "Die Quelle nennt für dieses Land oder dieses Jahr keine regionalen Feiertage. Regionale Feiertage sind hier unbekannt, nicht abwesend: Prüfen Sie den Kalender Ihrer Region selbst.",
+  "@holidayImportCoverageUnknown": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportDuplicatesTitle": "Mehrfach am selben Datum genannt; der erste Name gilt:",
+  "@holidayImportDuplicatesTitle": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportFailed": "Die Feiertage konnten nicht geprüft oder importiert werden. Es wurde nichts geändert.",
   "@holidayImportFailed": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportLastRefresh": "Für dieses Jahr und diese Region schon importiert, zuletzt bestätigt am {date}. Neue Tage sind nicht angehakt, damit ein Feiertag, an dem Sie geöffnet haben, offen bleibt.",
+  "@holidayImportLastRefresh": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "holidayImportNationwide": "Nur bundesweite Feiertage",
   "@holidayImportNationwide": {
     "description": "#2051 open-data holiday import"
   },
+  "holidayImportOriginChanged": "Von der Quelle umbenannt; heute „{previous}“",
+  "@holidayImportOriginChanged": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportOriginLocal": "Schon einer Ihrer eigenen Schließtage: bleibt, wie er ist",
+  "@holidayImportOriginLocal": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginOther": "Schon für eine andere Region oder ein anderes Jahr importiert: bleibt, wie er ist",
+  "@holidayImportOriginOther": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginSame": "Schon importiert",
+  "@holidayImportOriginSame": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportRegion": "Region",
   "@holidayImportRegion": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportRemovedTitle": "Von der Quelle nicht mehr genannt. Sie bleiben in Ihrem Kalender; entfernen Sie einen Tag von Hand, wenn der Raum an dem Tag öffnet.",
+  "@holidayImportRemovedTitle": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportRenamed": "{count, plural, one{1 Schließtag umbenannt} other{{count} Schließtage umbenannt}}",
+  "@holidayImportRenamed": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "holidayImportRetry": "Erneut versuchen",
   "@holidayImportRetry": {
@@ -15500,6 +15573,7 @@
   "mcpGroupMembership": "Mitgliedschaftsanfragen",
   "mcpGroupOther": "Weitere Vorgänge mit Berechtigung",
   "mcpGroupOwn": "Eigene Buchungen und Konto",
+  "mcpGroupSessions": "Kurse, Termine und Kunden",
   "mcpGroupSetup": "Einrichtung des Raums",
   "mcpGroupValidations": "Freigaben",
   "mcpIdentityConflict": "Ein anderes Konto hält diese Identität hier bereits — ein Datenbankadministrator kann das klären.",
@@ -15514,24 +15588,31 @@
   "mcpNextRoleDenied": "Ihre Rolle lässt hier keinen Vorgang zu. Die Inhaberin oder der Inhaber des Arbeitsbereichs entscheidet, was jede Rolle darf.",
   "mcpNextSignInGoogle": "Assistenten verwenden Ihre Google-Anmeldung. Melden Sie sich mit Google an, um fortzufahren.",
   "mcpNextUnavailable": "Der Server konnte nicht antworten. Es wird nichts angenommen; versuchen Sie es später erneut.",
+  "mcpOpAddWalkIn": "Eine Person ohne Buchung zu einem Kurs hinzufügen",
   "mcpOpAvailability": "Freie Plätze sehen",
   "mcpOpBookAppointment": "Einen Termin für Sie buchen",
+  "mcpOpBookAppointmentForClient": "Einen Termin für einen Kunden buchen",
   "mcpOpBookSession": "Einen Kurs oder Termin für Sie buchen",
   "mcpOpCancelReservation": "Ihre noch nicht begonnenen Buchungen stornieren",
   "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
   "mcpOpCancelTermChange": "Eine noch nicht wirksame Änderung abbrechen",
   "mcpOpCapabilities": "Sehen, was er dort tun darf",
   "mcpOpCheckIn": "Sie einchecken",
+  "mcpOpCheckInParticipant": "Eine Person für einen Kurs einchecken",
   "mcpOpCheckOut": "Sie auschecken",
+  "mcpOpCreateClient": "Einen neuen Kunden anlegen, nach Ihrer Bestätigung",
   "mcpOpCreateReservation": "Einen Platz für Sie buchen",
+  "mcpOpFindClients": "Einen Kunden nach Namen suchen",
   "mcpOpGetPlace": "Einen Ort beschreiben und auf Wunsch zeigen",
   "mcpOpGetValidation": "Eine Freigabeanfrage lesen",
   "mcpOpInvoiceIssue": "Rechnung ausstellen",
   "mcpOpInvoiceVoid": "Rechnung stornieren",
   "mcpOpListMyFavorites": "Ihre Lieblingsplätze",
+  "mcpOpListRosterSessions": "Die Kurse und Termine Ihres Tages sehen",
   "mcpOpListSessions": "Die Kurse und Termine sehen",
   "mcpOpListTermChanges": "Geplante Änderungen eines Mitglieds lesen",
   "mcpOpListWorkspaces": "Sehen, welche Arbeitsbereiche er nutzen darf",
+  "mcpOpMarkNotCome": "Eine Person als nicht erschienen markieren",
   "mcpOpMemberStatement": "Den Kontoauszug eines Mitglieds sehen",
   "mcpOpMemberStatus": "Status eines Mitglieds ändern",
   "mcpOpMembershipPlan": "Ein neues Abo-Modell anbieten",
@@ -15548,6 +15629,7 @@
   "mcpOpRespond": "Auf eine Freigabeanfrage antworten",
   "mcpOpSchedulePause": "Pause eines Mitglieds planen",
   "mcpOpScheduleShare": "Abonnementanteil eines Mitglieds ab einem Datum planen",
+  "mcpOpSessionRoster": "Sehen, wer für einen Kurs gebucht ist",
   "mcpOpSetFavorite": "Plätze als Favoriten markieren",
   "mcpOpSetupBasics": "Zeitzone, Sprache und Adresse festlegen",
   "mcpOpSetupClosures": "Schließtage hinzufügen",
@@ -19177,6 +19259,8 @@
   "purchaseReceiptRemoveLine": "Diese Position entfernen",
   "purchaseReceiptSubmit": "Beleg einreichen",
   "purchaseReceiptSubmitted": "Beleg eingereicht: Er wartet auf die Genehmigung.",
+  "purchaseRecurringOfferAction": "Das kommt jeden Monat wieder",
+  "purchaseRecurringOfferText": "Kommt diese Lastschrift jeden Monat wieder? Machen Sie daraus einen Vertrag, den das Unternehmen zahlt: Die nächsten Rechnungen des Lieferanten werden ihm zugeordnet und keine wird doppelt gezählt.",
   "purchaseSettlementNothingOwed": "Nichts geschuldet",
   "purchaseSettlementOnceApproved": "Fällig nach Freigabe",
   "purchaseSettlementPartly": "Teilweise beglichen",

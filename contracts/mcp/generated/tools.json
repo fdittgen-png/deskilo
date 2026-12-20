@@ -5527,6 +5527,850 @@
         "idempotentHint": true,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "deskilo_list_roster_sessions",
+      "title": "List the sessions of a day",
+      "description": "The classes and appointments the business holds in a span (at most 14 days), oldest first: by default those the person gives as a linked practitioner, with mine false all of them. Each has its session_id, state, service, room, capacity, and how many places are booked and how many people came. Needs the right to read the roster. A span longer than 14 days is refused with reason span. Use deskilo_get_session_roster for who is booked.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span start, ISO 8601 with an explicit offset. The span is at most 14 days.",
+            "examples": [
+              "2026-10-05T00:00:00+02:00"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span end, ISO 8601 with an explicit offset, after from.",
+            "examples": [
+              "2026-10-06T00:00:00+02:00"
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "true (the default): only the sessions the person gives; false: every session of the business.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "from",
+          "to"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "list_roster_sessions"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "List the sessions of a day",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_get_session_roster",
+      "title": "Read a session's roster",
+      "description": "One session and its places, by its session_id from deskilo_list_roster_sessions: for each place its booking_id, member_id, state (booked, held, attended, no_show) and when and how the person was checked in, with closes_at, when the attendance closes. Waiting and cancelled places are not on it. The person's name is sent only where the business and the person allow it. Needs the right to read the roster; an unknown session is refused with reason unknown.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "session_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "get_session_roster"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Read a session's roster",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_check_in_participant",
+      "title": "Check a person in",
+      "description": "Checks in the person of one place on a roster, by its booking_id from deskilo_get_session_roster, as the roster in the app does: from the business's check-in opening before the start until the attendance closes. Asked again, the same answer. Needs the right to check people in. A refusal names its reason: too_early, closed, not_held, not_booked or unknown.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "check_in_participant"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Check a person in",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_mark_not_come",
+      "title": "Mark a person as not come",
+      "description": "Marks the person of one place as not come, by its booking_id from deskilo_get_session_roster, after the start and before the attendance closes, as the roster in the app does: state no_show. A person checked in by mistake is marked too; checking them in again undoes it. Needs the right to check people in. A refusal names its reason: too_early, closed, not_booked or unknown.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "mark_not_come"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Mark a person as not come",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_add_walk_in",
+      "title": "Add a walk-in",
+      "description": "Adds a person who walks in to a session and checks them in, in one step, as the roster in the app does: a person already booked is checked in on their own place; anyone else is booked past the booking window, under the session's places and payment rules. member_id is a client from deskilo_find_clients or deskilo_create_client. Needs the right to check people in. A refusal names its reason, such as full, too_early, not_allowed or payment_needed.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The person: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id",
+          "member_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "add_walk_in"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Add a walk-in",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_find_clients",
+      "title": "Find a client",
+      "description": "Finds at most 20 clients by a part of their name (at least 2 letters): each with member_id and last_with_me, when the person last had them in a session. Whoever neither books for any practitioner nor reads the directory finds only their own clients. The name is sent only where the business and the person allow it. Needs the right to check people in, to book one's own appointments, or to book for any practitioner.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A part of the client's name, at least 2 letters.",
+            "examples": [
+              "Clara"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "find_clients"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Find a client",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_book_appointment_for_client",
+      "title": "Book an appointment for a client",
+      "description": "Books an appointment for a client (member_id from deskilo_find_clients or deskilo_create_client) under the same rules as in the app: whoever holds only the right to book their own appointments books with the practitioner linked to them (else refused with reason own_only) and only their own clients (else not_allowed). A time no longer free is refused with reason taken and the next free times in next. Where the service asks a deposit, the time is held: state held with held_until.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The appointment service to book.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          "practitioner_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who gives it; leave it out for anyone (only whoever books for any practitioner may).",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "The free time to book, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The client: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "service_id",
+          "starts_at",
+          "member_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "book_appointment_for_client"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Book an appointment for a client",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deskilo_create_client",
+      "title": "Create a client",
+      "description": "Creates a new client with a name only, for a walk-in or an appointment: a record without sign-in and without a subscription. Two clients of one name stay two records, so look for the client with deskilo_find_clients first. The person confirms it in the DesKilo app before it is made: the answer is requires_confirmation, then call again with the same request_id and arguments. Needs the right to check people in, to book one's own appointments, or to book for any practitioner.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "first_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's first name. A first or a last name is needed.",
+            "examples": [
+              "Zoé"
+            ]
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's last name.",
+            "examples": [
+              "Neuve"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "const": "create_client"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "pending_validation",
+              "requires_confirmation",
+              "denied",
+              "conflict",
+              "validation_error",
+              "not_found",
+              "rate_limited"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "title": "Create a client",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ]
 }

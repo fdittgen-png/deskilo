@@ -36,6 +36,10 @@ class CalendarClosure {
     required this.day,
     required this.reason,
     this.system = SystemColumns.none,
+    this.source,
+    this.sourceYear,
+    this.sourceRegion,
+    this.refreshedAt,
   });
 
   final String id;
@@ -45,6 +49,14 @@ class CalendarClosure {
   /// The server's stamp on the row, carried for the screens that show it.
   final SystemColumns system;
 
+  /// #5119 — where an imported day came from: the source (null = the
+  /// workspace's own day), its year, its region (null = nationwide) and the
+  /// last import that found it. Carried for the screens that show it.
+  final String? source;
+  final int? sourceYear;
+  final String? sourceRegion;
+  final DateTime? refreshedAt;
+
   String get isoDay => date_text.isoDay(day);
 
   @override
@@ -52,10 +64,22 @@ class CalendarClosure {
       other is CalendarClosure &&
       other.id == id &&
       other.day == day &&
-      other.reason == reason;
+      other.reason == reason &&
+      other.source == source &&
+      other.sourceYear == sourceYear &&
+      other.sourceRegion == sourceRegion &&
+      other.refreshedAt == refreshedAt;
 
   @override
-  int get hashCode => Object.hash(id, day, reason);
+  int get hashCode => Object.hash(
+    id,
+    day,
+    reason,
+    source,
+    sourceYear,
+    sourceRegion,
+    refreshedAt,
+  );
 }
 
 bool _tzReady = false;

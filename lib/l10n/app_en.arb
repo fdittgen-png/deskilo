@@ -12259,6 +12259,24 @@
   "@closedPageSwitchedOff": {
     "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
   },
+  "closureDayImportedFrom": "Imported from {source} ({year}, {region}), last confirmed {date}",
+  "@closureDayImportedFrom": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
     "description": "Member-sheet action opening the co-owner dialog (0058)"
@@ -25893,17 +25911,72 @@
       }
     }
   },
+  "holidayImportConfirmRefresh": "Confirm the list (nothing new to import)",
+  "@holidayImportConfirmRefresh": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportCoverageUnknown": "The source lists no regional holidays for this country or this year. Regional holidays are unknown here, not absent: check your region’s calendar yourself.",
+  "@holidayImportCoverageUnknown": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportDuplicatesTitle": "Listed more than once on one date; the first name is used:",
+  "@holidayImportDuplicatesTitle": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportFailed": "The holidays could not be checked or imported. Nothing was changed.",
   "@holidayImportFailed": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportLastRefresh": "Imported before for this year and region, last confirmed on {date}. New days start unticked, so a holiday you kept open stays open.",
+  "@holidayImportLastRefresh": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "holidayImportNationwide": "Nationwide holidays only",
   "@holidayImportNationwide": {
     "description": "#2051 open-data holiday import"
   },
+  "holidayImportOriginChanged": "Renamed by the source; today “{previous}”",
+  "@holidayImportOriginChanged": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportOriginLocal": "Already one of your own closure days: kept as it is",
+  "@holidayImportOriginLocal": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginOther": "Already imported for another region or year: kept as it is",
+  "@holidayImportOriginOther": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginSame": "Already imported",
+  "@holidayImportOriginSame": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportRegion": "Region",
   "@holidayImportRegion": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportRemovedTitle": "No longer listed by the source. They stay in your calendar; remove one by hand if the space opens that day.",
+  "@holidayImportRemovedTitle": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportRenamed": "{count, plural, one{1 closure day renamed} other{{count} closure days renamed}}",
+  "@holidayImportRenamed": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "holidayImportRetry": "Try again",
   "@holidayImportRetry": {
@@ -35245,6 +35318,10 @@
   "@mcpGroupOwn": {
     "description": "#1626 #1627 #1628 mcp_settings"
   },
+  "mcpGroupSessions": "Classes, appointments and clients",
+  "@mcpGroupSessions": {
+    "description": "#5256 mcp_settings"
+  },
   "mcpGroupSetup": "Setting up the space",
   "@mcpGroupSetup": {
     "description": "#2873 mcp_settings"
@@ -35301,6 +35378,10 @@
   "@mcpNextUnavailable": {
     "description": "#1625 MCP status: mcpNextUnavailable"
   },
+  "mcpOpAddWalkIn": "Add a walk-in to a class",
+  "@mcpOpAddWalkIn": {
+    "description": "#2394 generated from contracts/mcp/operations.json (add_walk_in)"
+  },
   "mcpOpAvailability": "See free places",
   "@mcpOpAvailability": {
     "description": "#2394 generated from contracts/mcp/operations.json (get_availability)"
@@ -35308,6 +35389,10 @@
   "mcpOpBookAppointment": "Book an appointment for you",
   "@mcpOpBookAppointment": {
     "description": "#2394 generated from contracts/mcp/operations.json (book_appointment)"
+  },
+  "mcpOpBookAppointmentForClient": "Book an appointment for a client",
+  "@mcpOpBookAppointmentForClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_appointment_for_client)"
   },
   "mcpOpBookSession": "Book a class or an appointment for you",
   "@mcpOpBookSession": {
@@ -35333,13 +35418,25 @@
   "@mcpOpCheckIn": {
     "description": "#2394 generated from contracts/mcp/operations.json (check_in)"
   },
+  "mcpOpCheckInParticipant": "Check a person in to a class",
+  "@mcpOpCheckInParticipant": {
+    "description": "#2394 generated from contracts/mcp/operations.json (check_in_participant)"
+  },
   "mcpOpCheckOut": "Check you out",
   "@mcpOpCheckOut": {
     "description": "#2394 generated from contracts/mcp/operations.json (check_out)"
   },
+  "mcpOpCreateClient": "Create a new client, after your confirmation",
+  "@mcpOpCreateClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (create_client)"
+  },
   "mcpOpCreateReservation": "Book a place for you",
   "@mcpOpCreateReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (create_reservation)"
+  },
+  "mcpOpFindClients": "Find a client by name",
+  "@mcpOpFindClients": {
+    "description": "#2394 generated from contracts/mcp/operations.json (find_clients)"
   },
   "mcpOpGetPlace": "Describe a place, and show it when you ask",
   "@mcpOpGetPlace": {
@@ -35361,6 +35458,10 @@
   "@mcpOpListMyFavorites": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_favorites)"
   },
+  "mcpOpListRosterSessions": "See the classes and appointments of your day",
+  "@mcpOpListRosterSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_roster_sessions)"
+  },
   "mcpOpListSessions": "See the classes and appointments",
   "@mcpOpListSessions": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_sessions)"
@@ -35372,6 +35473,10 @@
   "mcpOpListWorkspaces": "See which workspaces it may use",
   "@mcpOpListWorkspaces": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_workspaces)"
+  },
+  "mcpOpMarkNotCome": "Mark a person as not come",
+  "@mcpOpMarkNotCome": {
+    "description": "#2394 generated from contracts/mcp/operations.json (mark_not_come)"
   },
   "mcpOpMemberStatement": "See a member's account statement",
   "@mcpOpMemberStatement": {
@@ -35436,6 +35541,10 @@
   "mcpOpScheduleShare": "Schedule a member's subscription share from a date",
   "@mcpOpScheduleShare": {
     "description": "#2394 generated from contracts/mcp/operations.json (schedule_member_share_change)"
+  },
+  "mcpOpSessionRoster": "See who is booked in a class",
+  "@mcpOpSessionRoster": {
+    "description": "#2394 generated from contracts/mcp/operations.json (get_session_roster)"
   },
   "mcpOpSetFavorite": "Mark places as favourites",
   "@mcpOpSetFavorite": {
@@ -46001,6 +46110,14 @@
   "purchaseReceiptSubmitted": "Receipt submitted: it awaits approval.",
   "@purchaseReceiptSubmitted": {
     "description": "#2573 purchase lines: place and several-line receipts"
+  },
+  "purchaseRecurringOfferAction": "This comes back every month",
+  "@purchaseRecurringOfferAction": {
+    "description": "#5203 Button under that offer: opens the form of a recurring expense with the business paying, the supplier, the amount and the day proposed."
+  },
+  "purchaseRecurringOfferText": "Does this debit come back every month? Make it a contract the business pays: the supplier's next bills are matched to it and none is counted twice.",
+  "@purchaseRecurringOfferText": {
+    "description": "#5203 In the detail of an approved bill recorded from a bank debit: the offer to make it a contract the business pays itself (telephone, internet, insurance)."
   },
   "purchaseSettlementNothingOwed": "Nothing owed",
   "@purchaseSettlementNothingOwed": {

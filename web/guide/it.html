@@ -3140,6 +3140,7 @@
 <li>Nulla viene creato prima della sua conferma, e i giorni già presenti sono contrassegnati.</li>
 <li>I mesi già fatturati vengono saltati.</li>
 <li>Queste voci compaiono quando la funzionalità <strong>Giorni festivi</strong> è attiva. <strong>Importa i giorni festivi (dati aperti)</strong> richiede anche la funzionalità <strong>Importa i giorni festivi</strong>.</li>
+<li>Reimportare lo stesso anno e la stessa regione mostra prima cosa ha cambiato la fonte open data: giorni rinominati, giorni non più indicati (restano finché non li rimuove) e date indicate due volte. I Suoi giorni di chiusura non vengono mai sovrascritti, e i giorni nuovi partono non selezionati così una festività in cui resta aperto resta aperta. Ogni giorno importato mostra fonte, anno, regione e ultima conferma.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.workspace.availability.closure-days">Giorni di chiusura</a></p>
 </div></article><article class="section" id="user.workspace.availability.policies" data-roles="owner admin"><header><h3>Regole di prenotazione <a class="permalink" href="#user.workspace.availability.policies" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-admin">Amministratore con il permesso</span></div></header><div class="body"><p>Vuole allentare o rendere più severe le regole di prenotazione. Ciò che imposta qui vale per ogni modo di prenotare: l'app, un codice scansionato e il chiosco.</p>
@@ -4511,6 +4512,7 @@
 <li>Una nuova programmazione è <strong>In attesa di validazione</strong> finché i validatori non la confermano, poi <strong>Attiva</strong>. Può anche finire <strong>Rifiutata</strong> o <strong>Terminata</strong>.</li>
 <li>Ogni scadenza Le viene poi presentata prima di essere conteggiata: la confermi all'importo convalidato, oppure a un altro importo con una spiegazione, che viene convalidata di nuovo.</li>
 <li>Tocchi <strong>Termina questa programmazione</strong> per fermarne una. Quelle concluse sono elencate sotto <strong>Terminate e rifiutate</strong>.</li>
+<li>Una fattura che l'azienda ha pagato con un addebito bancario, una volta approvata, offre <strong>Questo torna ogni mese</strong> nel suo dettaglio: apre questo modulo con <strong>L'azienda paga il fornitore</strong> scelto e il fornitore, l'importo e il giorno proposti, ogni mese da un mese dopo l'addebito. L'offerta non compare più non appena quel fornitore ha un contratto di quell'importo.</li>
 <li>La funzione deve essere attiva in <a href="#un-interruttore-di-funzionalit%C3%A0">Funzionalità</a>.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.validation.overview">Regole di convalida</a></p>
@@ -5774,6 +5776,7 @@
 <li>Non funziona? <strong>Prova la connessione</strong> dice che cosa sta ancora aspettando.</li>
 <li><strong>Disconnetti</strong> rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.</li>
 <li>Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.</li>
+<li>Se lei può leggere l'elenco degli iscritti o registrare gli arrivi, il suo assistente può farlo anche per lei: elencare i corsi e gli appuntamenti della sua giornata, vedere chi è iscritto a un corso, registrare l'arrivo di una persona, segnare una persona come assente e aggiungere una persona senza prenotazione. Se lei prenota appuntamenti per i clienti, può cercare uno dei suoi clienti per nome e prenotargli un appuntamento. Chiede gli stessi diritti dell'app e dà gli stessi motivi quando rifiuta. Un nuovo cliente viene creato solo dopo la sua conferma nell'app.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.advanced.assistants-approve">Approvazioni</a></p>
 </div></article><article class="section no-media" id="user.advanced.assistants-approve" data-roles="owner operator"><header><h3>Approvazioni e conferme per gli assistenti <a class="permalink" href="#user.advanced.assistants-approve" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-operator">Operatore</span></div></header><div class="body"><p>Gli assistenti sono approvati a livelli, così una persona non può attivarne uno da sola.</p>
@@ -5799,7 +5802,7 @@
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/assistants">Accesso degli assistenti</a>.</li>
 <li>Attivi <strong>Offri i servizi per assistenti</strong>.</li>
 <li>Sotto <strong>Dati su cui un assistente può agire</strong>, scelga <strong>Solo i propri dati</strong> o <strong>Tutto lo spazio</strong>.</li>
-<li>Spunti le operazioni, per gruppi: <strong>Prenotazioni e conto personali</strong>, <strong>Richieste finanziarie</strong>, <strong>Richieste di iscrizione</strong>, <strong>Convalide</strong>.</li>
+<li>Spunti le operazioni, per gruppi: <strong>Prenotazioni e conto personali</strong>, <strong>Richieste finanziarie</strong>, <strong>Richieste di iscrizione</strong>, <strong>Convalide</strong>, <strong>Corsi, appuntamenti e clienti</strong>.</li>
 <li>Tocchi <strong>Salva</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>

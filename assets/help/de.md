@@ -4301,6 +4301,7 @@ Sie möchten die Feiertage eines ganzen Jahres auf einmal als Schließtage eintr
 - Vor Ihrer Bestätigung wird nichts angelegt, und bereits vorhandene Tage sind markiert.
 - Bereits abgerechnete Monate werden übersprungen.
 - Diese Einträge erscheinen, wenn die Funktion **Feiertage** eingeschaltet ist. **Feiertage importieren (Open Data)** braucht außerdem die Funktion **Feiertage importieren**.
+- Ein erneuter Import desselben Jahres und derselben Region zeigt zuerst, was die Open-Data-Quelle geändert hat: umbenannte Tage, nicht mehr genannte Tage (sie bleiben, bis Sie sie entfernen) und doppelt genannte Daten. Ihre eigenen Schließtage werden nie überschrieben, und neue Tage sind nicht angehakt, damit ein Feiertag, an dem Sie geöffnet haben, offen bleibt. Jeder importierte Tag nennt Quelle, Jahr, Region und die letzte Bestätigung.
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days)
 
@@ -6238,6 +6239,7 @@ Sie bezahlen etwas, das wiederkehrt, etwa Internet oder Strom. Sie beschreiben e
 - Ein neuer Plan ist **Wartet auf Validierung**, bis die Prüfenden ihn bestätigen, danach **Aktiv**. Er kann auch als **Abgelehnt** oder **Beendet** enden.
 - Jeder Fälligkeitstermin wird Ihnen dann vorgelegt, bevor er zählt: Bestätigen Sie ihn zum validierten Betrag oder zu einem anderen Betrag mit einer Erklärung, der erneut validiert wird.
 - Tippen Sie auf **Diesen Plan beenden**, um einen zu stoppen. Beendete stehen unter **Beendet und abgelehnt**.
+- Eine Rechnung, die das Unternehmen per Lastschrift bezahlt hat, bietet nach ihrer Freigabe in ihrem Detail **Das kommt jeden Monat wieder** an: Dieses Formular öffnet sich mit **Das Unternehmen zahlt den Lieferanten** gewählt und mit Lieferant, Betrag und Tag vorgeschlagen, monatlich ab einem Monat nach der Lastschrift. Das Angebot erscheint nicht mehr, sobald dieser Lieferant einen Vertrag über diesen Betrag hat.
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
 
 **Siehe auch:** [Validierungsregeln](help:user.validation.overview)
@@ -8002,6 +8004,7 @@ Sie möchten, dass Ihr Assistent mit Ihren eigenen Buchungen und Ihrem Konto arb
 - Es klappt nicht? **Verbindung testen** sagt, worauf noch gewartet wird.
 - **Trennen** entfernt den Assistenten aus jedem Workspace dieser Datenbank. Was er schon gelesen hat, wird nicht zurückgenommen.
 - Bietet Ihr Unternehmen Kurse oder Termine an, kann Ihr Assistent sie auflisten, einen für Sie buchen (oder Sie auf die Warteliste setzen), Ihre Buchung stornieren und Ihre Buchungen und Karten auflisten. Er handelt nur für Sie, nach denselben Regeln wie die App: Ein noch nicht geöffneter Kurs, ein voller Kurs ohne Warteliste oder ein Kurs, den nichts von Ihrem Guthaben bezahlt, wird mit Begründung abgelehnt.
+- Dürfen Sie die Teilnehmerliste lesen oder Personen einchecken, kann Ihr Assistent das auch für Sie tun: die Kurse und Termine Ihres Tages auflisten, sehen, wer für einen Kurs gebucht ist, eine Person einchecken, eine Person als nicht erschienen markieren und eine Person ohne Buchung hinzufügen. Buchen Sie Termine für Kunden, kann er einen Ihrer Kunden nach Namen suchen und einen Termin für ihn buchen. Er verlangt dieselben Rechte wie die App und nennt dieselben Gründe, wenn er ablehnt. Ein neuer Kunde wird erst angelegt, nachdem Sie ihn in der App bestätigt haben.
 
 **Siehe auch:** [Freigaben](help:user.advanced.assistants-approve)
 
@@ -8039,7 +8042,7 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 1. Öffnen Sie den [Assistentenzugriff](app:/settings/assistants).
 2. Schalten Sie **Assistentendienste anbieten** ein.
 3. Wählen Sie unter **Daten, auf die ein Assistent zugreifen darf** **Nur eigene Daten** oder **Ganzer Arbeitsbereich**.
-4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**.
+4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Kurse, Termine und Kunden**.
 5. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

@@ -340,6 +340,7 @@ You want a whole year of public holidays as closure days in one go.
 - Nothing is created before you confirm, and days that already exist are marked.
 - Months that are already invoiced are skipped.
 - These entries appear when the **Public holidays** feature is on. **Import public holidays (open data)** also needs the **Import public holidays** feature.
+- Importing the same year and region again first shows what the open-data source changed: renamed days, days it no longer lists (they stay until you remove them) and dates listed twice. Your own closure days are never overwritten, and new days start unticked so a holiday you kept open stays open. Each imported day shows its source, year, region and when it was last confirmed.
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days)
 

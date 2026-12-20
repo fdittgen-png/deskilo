@@ -597,5 +597,103 @@
     },
     "input": "e133f792d9ad64aa",
     "output": "7554e30483f6be5a"
+  },
+  "list_roster_sessions": {
+    "name": "deskilo_list_roster_sessions",
+    "title": "List the sessions of a day",
+    "annotations": {
+      "title": "List the sessions of a day",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "0f67de9533a4680f",
+    "output": "21555eac1ae2462c"
+  },
+  "get_session_roster": {
+    "name": "deskilo_get_session_roster",
+    "title": "Read a session's roster",
+    "annotations": {
+      "title": "Read a session's roster",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "1b286d37860b9f78",
+    "output": "4ff76869e0e8b6c9"
+  },
+  "check_in_participant": {
+    "name": "deskilo_check_in_participant",
+    "title": "Check a person in",
+    "annotations": {
+      "title": "Check a person in",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "41d3625132259e3e",
+    "output": "2e97171b6ebb0767"
+  },
+  "mark_not_come": {
+    "name": "deskilo_mark_not_come",
+    "title": "Mark a person as not come",
+    "annotations": {
+      "title": "Mark a person as not come",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "41d3625132259e3e",
+    "output": "6a39032694076e94"
+  },
+  "add_walk_in": {
+    "name": "deskilo_add_walk_in",
+    "title": "Add a walk-in",
+    "annotations": {
+      "title": "Add a walk-in",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "58b3889d807abcc0",
+    "output": "36af5fa8fd80e559"
+  },
+  "find_clients": {
+    "name": "deskilo_find_clients",
+    "title": "Find a client",
+    "annotations": {
+      "title": "Find a client",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "8eea9ae1ccfe7606",
+    "output": "4257e9c2f3af589c"
+  },
+  "book_appointment_for_client": {
+    "name": "deskilo_book_appointment_for_client",
+    "title": "Book an appointment for a client",
+    "annotations": {
+      "title": "Book an appointment for a client",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "204ce678d06a29f1",
+    "output": "6a0334eb179a93d8"
+  },
+  "create_client": {
+    "name": "deskilo_create_client",
+    "title": "Create a client",
+    "annotations": {
+      "title": "Create a client",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "8f054a5f29003846",
+    "output": "4a53344158a66c83"
   }
 }

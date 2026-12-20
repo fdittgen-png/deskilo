@@ -195,21 +195,29 @@ mixin SupabaseBookingRules implements BookingRulesRepository {
   }
 
   @override
-  Future<HolidayGeneration> importClosureDays(
+  Future<HolidayReimport> importClosureDays(
     String workspaceId, {
-    required List<({DateTime day, String name})> days,
+    required HolidayImportScope scope,
+    required List<({DateTime day, String name, bool keep})> days,
     bool apply = false,
   }) async {
-    // #2051 — the same rules as generate_closure_days, on the owner's list.
-    final row = await client.rpc<dynamic>('import_closure_days', params: {
+    // #2051 — the same rules as generate_closure_days, on the owner's list;
+    // #5119 — with the scope each written day keeps.
+    final row = await client.rpc<dynamic>('import_closure_days_v2', params: {
       'p_workspace_id': workspaceId,
       'p_days': [
         for (final d in days)
-          {'day': d.day.toIso8601String().substring(0, 10), 'name': d.name},
+          {'day': _isoDate(d.day), 'name': d.name, 'keep': d.keep},
       ],
+      'p_source': {
+        'source': scope.source,
+        'year': scope.year,
+        'region': scope.region,
+        'coverage': scope.coverage,
+      },
       'p_apply': apply,
     });
-    return holidayGenerationFromJson(Map<String, dynamic>.from(row as Map));
+    return holidayReimportFromJson(row);
   }
 
   @override
@@ -244,5 +252,10 @@ ClosureDay _closureDayFromRow(Map<String, dynamic> row) => ClosureDay(
         workspaceId: row['workspace_id'] as String,
         day: DateTime.parse(row['day'] as String),
         reason: row['reason'] as String? ?? '',
+        // #5119 — where an imported day came from.
+        source: JsonReader(row).stringOrNull('source'),
+        sourceYear: JsonReader(row).intOrNull('source_year'),
+        sourceRegion: JsonReader(row).stringOrNull('source_region'),
+        refreshedAt: JsonReader(row).dateTimeOrNull('refreshed_at'),
       );
 }

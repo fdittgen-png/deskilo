@@ -3140,6 +3140,7 @@
 <li>No se crea nada antes de que confirme, y los días que ya existen aparecen marcados.</li>
 <li>Los meses que ya están facturados se omiten.</li>
 <li>Estas entradas aparecen cuando la función <strong>Días festivos</strong> está activada. <strong>Importar días festivos (datos abiertos)</strong> requiere además la función <strong>Importar días festivos</strong>.</li>
+<li>Volver a importar el mismo año y la misma región muestra primero lo que cambió la fuente de datos abiertos: días renombrados, días que ya no indica (se quedan hasta que los quite) y fechas indicadas dos veces. Sus propios días de cierre nunca se sobrescriben, y los días nuevos empiezan sin marcar para que un festivo en el que abre siga abierto. Cada día importado muestra su fuente, año, región y última confirmación.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#d%C3%ADas-de-cierre">Días de cierre</a></p>
 </div></article><article class="section" id="user.workspace.availability.policies" data-roles="owner admin"><header><h3>Políticas de reserva <a class="permalink" href="#user.workspace.availability.policies" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-admin">Administrador/a con el permiso</span></div></header><div class="body"><p>Usted quiere flexibilizar o endurecer las reglas de reserva. Lo que fije aquí vale para todas las formas de reservar: la app, un código escaneado y el quiosco.</p>
@@ -4511,6 +4512,7 @@
 <li>Una programación nueva está <strong>Pendiente de validación</strong> hasta que los validadores la confirman, y después <strong>Activa</strong>. También puede acabar <strong>Rechazada</strong> o <strong>Terminada</strong>.</li>
 <li>Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.</li>
 <li>Pulse <strong>Terminar esta programación</strong> para detener una. Las finalizadas figuran en <strong>Finalizadas y rechazadas</strong>.</li>
+<li>Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece <strong>Esto se repite cada mes</strong> en su detalle: abre este formulario con <strong>La empresa paga al proveedor</strong> elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.</li>
 <li>La función debe estar activada en <a href="#un-interruptor-de-funci%C3%B3n">Funciones</a>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">Reglas de validación</a></p>
@@ -5774,6 +5776,7 @@
 <li>¿No funciona? <strong>Probar la conexión</strong> indica qué está esperando aún.</li>
 <li><strong>Desconectar</strong> elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.</li>
 <li>Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.</li>
+<li>Si usted puede leer la lista de inscritos o registrar llegadas, su asistente también puede hacerlo por usted: listar las clases y las citas de su día, ver quién está inscrito en una clase, registrar la llegada de una persona, marcar a una persona como no presentada y añadir a una persona sin reserva. Si usted pide citas para clientes, puede buscar a uno de sus clientes por su nombre y pedirle una cita. Pide los mismos derechos que la app y da los mismos motivos cuando rechaza. Un cliente nuevo solo se crea después de que usted lo confirme en la app.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.advanced.assistants-approve">Aprobaciones</a></p>
 </div></article><article class="section no-media" id="user.advanced.assistants-approve" data-roles="owner operator"><header><h3>Aprobaciones y confirmaciones de los asistentes <a class="permalink" href="#user.advanced.assistants-approve" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-operator">Operador/a</span></div></header><div class="body"><p>Los asistentes se aprueban por capas, para que una persona no pueda activar uno por sí sola.</p>
@@ -5799,7 +5802,7 @@
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/assistants">Acceso de asistentes</a>.</li>
 <li>Active <strong>Ofrecer servicios de asistente</strong>.</li>
 <li>Bajo <strong>Registros sobre los que puede actuar un asistente</strong>, elija <strong>Solo registros propios</strong> o <strong>Todo el espacio</strong>.</li>
-<li>Marque las operaciones, por grupos: <strong>Reservas y cuenta propias</strong>, <strong>Solicitudes financieras</strong>, <strong>Solicitudes de membresía</strong>, <strong>Validaciones</strong>.</li>
+<li>Marque las operaciones, por grupos: <strong>Reservas y cuenta propias</strong>, <strong>Solicitudes financieras</strong>, <strong>Solicitudes de membresía</strong>, <strong>Validaciones</strong>, <strong>Clases, citas y clientes</strong>.</li>
 <li>Pulse <strong>Guardar</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>

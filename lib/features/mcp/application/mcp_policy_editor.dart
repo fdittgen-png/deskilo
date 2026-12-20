@@ -29,6 +29,7 @@ abstract final class McpOperationGroups {
   static const membership = 'membership';
   static const validations = 'validations';
   static const setup = 'setup';
+  static const sessions = 'sessions';
 }
 
 @visibleForTesting

@@ -400,7 +400,9 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
         liveAssociation: association),
     activityText: (entry) => annexEntryText(words, entry),
     strings: strings,
-    money: moneyFormat(invoice.currency, locale: formatLocale).formatMinor,
+    // #5121 -- every amount of the printed invoice names a shared symbol's
+    // currency by its code (#3851), on the banded sheet as on a layout.
+    money: documentMoneyFormat(invoice.currency, locale: formatLocale).formatMinor,
     dateLabel: dateFormat.format(invoice.issuedAt),
     // The stored title is the raw period ('2026-07'); the document reads
     // the month like a human would.

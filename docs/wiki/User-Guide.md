@@ -4520,6 +4520,7 @@ You want a whole year of public holidays as closure days in one go.
 - Nothing is created before you confirm, and days that already exist are marked.
 - Months that are already invoiced are skipped.
 - These entries appear when the **Public holidays** feature is on. **Import public holidays (open data)** also needs the **Import public holidays** feature.
+- Importing the same year and region again first shows what the open-data source changed: renamed days, days it no longer lists (they stay until you remove them) and dates listed twice. Your own closure days are never overwritten, and new days start unticked so a holiday you kept open stays open. Each imported day shows its source, year, region and when it was last confirmed.
 
 **See also:** [Closure days](#closure-days)
 
@@ -6564,6 +6565,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
+- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
 - The feature must be on in [Features](#a-feature-switch).
 
 **See also:** [Validation rules](#validation-rules-domain-by-domain)
@@ -8462,6 +8464,7 @@ You want your assistant to work with your own bookings and account.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
 - Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
+- If you may read the roster or check people in, your assistant can do it for you too: list the classes and appointments of your day, read who is booked in one, check a person in, mark a person as not come and add a walk-in. If you book appointments for clients, it can find a client of yours by name and book an appointment for them. It asks the same rights as the app and gives the same reasons when it refuses. A new client is only made after you confirm it in the app.
 
 **See also:** [Approvals](#approvals-and-confirmations-for-assistants)
 
@@ -8501,7 +8504,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**.
+4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**

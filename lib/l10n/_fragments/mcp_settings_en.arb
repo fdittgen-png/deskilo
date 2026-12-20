@@ -195,5 +195,9 @@
   "mcpGroupSetup": "Setting up the space",
   "@mcpGroupSetup": {
     "description": "#2873 mcp_settings"
+  },
+  "mcpGroupSessions": "Classes, appointments and clients",
+  "@mcpGroupSessions": {
+    "description": "#5256 mcp_settings"
   }
 }

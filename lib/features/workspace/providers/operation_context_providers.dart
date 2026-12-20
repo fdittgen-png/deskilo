@@ -83,7 +83,16 @@ Future<WorkspaceCalendar> captureWorkspaceCalendar(
     workHours: await hours,
     closures: [
       for (final c in await closures)
-        CalendarClosure(id: c.id, day: c.day, reason: c.reason, system: c.system),
+        CalendarClosure(
+          id: c.id,
+          day: c.day,
+          reason: c.reason,
+          system: c.system,
+          source: c.source,
+          sourceYear: c.sourceYear,
+          sourceRegion: c.sourceRegion,
+          refreshedAt: c.refreshedAt,
+        ),
     ],
   );
 }

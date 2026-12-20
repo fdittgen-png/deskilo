@@ -3140,6 +3140,7 @@
 <li>Vor Ihrer Bestätigung wird nichts angelegt, und bereits vorhandene Tage sind markiert.</li>
 <li>Bereits abgerechnete Monate werden übersprungen.</li>
 <li>Diese Einträge erscheinen, wenn die Funktion <strong>Feiertage</strong> eingeschaltet ist. <strong>Feiertage importieren (Open Data)</strong> braucht außerdem die Funktion <strong>Feiertage importieren</strong>.</li>
+<li>Ein erneuter Import desselben Jahres und derselben Region zeigt zuerst, was die Open-Data-Quelle geändert hat: umbenannte Tage, nicht mehr genannte Tage (sie bleiben, bis Sie sie entfernen) und doppelt genannte Daten. Ihre eigenen Schließtage werden nie überschrieben, und neue Tage sind nicht angehakt, damit ein Feiertag, an dem Sie geöffnet haben, offen bleibt. Jeder importierte Tag nennt Quelle, Jahr, Region und die letzte Bestätigung.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#schlie%C3%9Ftage">Schließtage</a></p>
 </div></article><article class="section" id="user.workspace.availability.policies" data-roles="owner admin"><header><h3>Buchungsregeln <a class="permalink" href="#user.workspace.availability.policies" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span><span class="role role-admin">Administrator:in mit Berechtigung</span></div></header><div class="body"><p>Sie möchten die Buchungsregeln lockern oder verschärfen. Was Sie hier festlegen, gilt für jeden Weg zu buchen: die App, einen gescannten Code und den Kiosk.</p>
@@ -4511,6 +4512,7 @@
 <li>Ein neuer Plan ist <strong>Wartet auf Validierung</strong>, bis die Prüfenden ihn bestätigen, danach <strong>Aktiv</strong>. Er kann auch als <strong>Abgelehnt</strong> oder <strong>Beendet</strong> enden.</li>
 <li>Jeder Fälligkeitstermin wird Ihnen dann vorgelegt, bevor er zählt: Bestätigen Sie ihn zum validierten Betrag oder zu einem anderen Betrag mit einer Erklärung, der erneut validiert wird.</li>
 <li>Tippen Sie auf <strong>Diesen Plan beenden</strong>, um einen zu stoppen. Beendete stehen unter <strong>Beendet und abgelehnt</strong>.</li>
+<li>Eine Rechnung, die das Unternehmen per Lastschrift bezahlt hat, bietet nach ihrer Freigabe in ihrem Detail <strong>Das kommt jeden Monat wieder</strong> an: Dieses Formular öffnet sich mit <strong>Das Unternehmen zahlt den Lieferanten</strong> gewählt und mit Lieferant, Betrag und Tag vorgeschlagen, monatlich ab einem Monat nach der Lastschrift. Das Angebot erscheint nicht mehr, sobald dieser Lieferant einen Vertrag über diesen Betrag hat.</li>
 <li>Die Funktion muss unter <a href="#user.features.switch">Funktionen</a> eingeschaltet sein.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a></p>
@@ -5774,6 +5776,7 @@
 <li>Es klappt nicht? <strong>Verbindung testen</strong> sagt, worauf noch gewartet wird.</li>
 <li><strong>Trennen</strong> entfernt den Assistenten aus jedem Workspace dieser Datenbank. Was er schon gelesen hat, wird nicht zurückgenommen.</li>
 <li>Bietet Ihr Unternehmen Kurse oder Termine an, kann Ihr Assistent sie auflisten, einen für Sie buchen (oder Sie auf die Warteliste setzen), Ihre Buchung stornieren und Ihre Buchungen und Karten auflisten. Er handelt nur für Sie, nach denselben Regeln wie die App: Ein noch nicht geöffneter Kurs, ein voller Kurs ohne Warteliste oder ein Kurs, den nichts von Ihrem Guthaben bezahlt, wird mit Begründung abgelehnt.</li>
+<li>Dürfen Sie die Teilnehmerliste lesen oder Personen einchecken, kann Ihr Assistent das auch für Sie tun: die Kurse und Termine Ihres Tages auflisten, sehen, wer für einen Kurs gebucht ist, eine Person einchecken, eine Person als nicht erschienen markieren und eine Person ohne Buchung hinzufügen. Buchen Sie Termine für Kunden, kann er einen Ihrer Kunden nach Namen suchen und einen Termin für ihn buchen. Er verlangt dieselben Rechte wie die App und nennt dieselben Gründe, wenn er ablehnt. Ein neuer Kunde wird erst angelegt, nachdem Sie ihn in der App bestätigt haben.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#freigaben-und-best%C3%A4tigungen-f%C3%BCr-assistenten">Freigaben</a></p>
 </div></article><article class="section no-media" id="user.advanced.assistants-approve" data-roles="owner operator"><header><h3>Freigaben und Bestätigungen für Assistenten <a class="permalink" href="#user.advanced.assistants-approve" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span><span class="role role-operator">Betreiber:in</span></div></header><div class="body"><p>Assistenten werden in Schichten freigegeben, damit eine Person nicht allein einen einschalten kann.</p>
@@ -5799,7 +5802,7 @@
 <li>Öffnen Sie den <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/assistants">Assistentenzugriff</a>.</li>
 <li>Schalten Sie <strong>Assistentendienste anbieten</strong> ein.</li>
 <li>Wählen Sie unter <strong>Daten, auf die ein Assistent zugreifen darf</strong> <strong>Nur eigene Daten</strong> oder <strong>Ganzer Arbeitsbereich</strong>.</li>
-<li>Haken Sie die Vorgänge an, in Gruppen: <strong>Eigene Buchungen und Konto</strong>, <strong>Finanzanfragen</strong>, <strong>Mitgliedschaftsanfragen</strong>, <strong>Freigaben</strong>.</li>
+<li>Haken Sie die Vorgänge an, in Gruppen: <strong>Eigene Buchungen und Konto</strong>, <strong>Finanzanfragen</strong>, <strong>Mitgliedschaftsanfragen</strong>, <strong>Freigaben</strong>, <strong>Kurse, Termine und Kunden</strong>.</li>
 <li>Tippen Sie auf <strong>Speichern</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>

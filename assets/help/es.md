@@ -4301,6 +4301,7 @@ Usted quiere todos los días festivos de un año como días de cierre de una sol
 - No se crea nada antes de que confirme, y los días que ya existen aparecen marcados.
 - Los meses que ya están facturados se omiten.
 - Estas entradas aparecen cuando la función **Días festivos** está activada. **Importar días festivos (datos abiertos)** requiere además la función **Importar días festivos**.
+- Volver a importar el mismo año y la misma región muestra primero lo que cambió la fuente de datos abiertos: días renombrados, días que ya no indica (se quedan hasta que los quite) y fechas indicadas dos veces. Sus propios días de cierre nunca se sobrescriben, y los días nuevos empiezan sin marcar para que un festivo en el que abre siga abierto. Cada día importado muestra su fuente, año, región y última confirmación.
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days)
 
@@ -6238,6 +6239,7 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 - Una programación nueva está **Pendiente de validación** hasta que los validadores la confirman, y después **Activa**. También puede acabar **Rechazada** o **Terminada**.
 - Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.
 - Pulse **Terminar esta programación** para detener una. Las finalizadas figuran en **Finalizadas y rechazadas**.
+- Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece **Esto se repite cada mes** en su detalle: abre este formulario con **La empresa paga al proveedor** elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [Reglas de validación](help:user.validation.overview)
@@ -8002,6 +8004,7 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 - ¿No funciona? **Probar la conexión** indica qué está esperando aún.
 - **Desconectar** elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.
 - Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.
+- Si usted puede leer la lista de inscritos o registrar llegadas, su asistente también puede hacerlo por usted: listar las clases y las citas de su día, ver quién está inscrito en una clase, registrar la llegada de una persona, marcar a una persona como no presentada y añadir a una persona sin reserva. Si usted pide citas para clientes, puede buscar a uno de sus clientes por su nombre y pedirle una cita. Pide los mismos derechos que la app y da los mismos motivos cuando rechaza. Un cliente nuevo solo se crea después de que usted lo confirme en la app.
 
 **Véase también:** [Aprobaciones](help:user.advanced.assistants-approve)
 
@@ -8039,7 +8042,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](app:/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**

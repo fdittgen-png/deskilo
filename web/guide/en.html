@@ -3140,6 +3140,7 @@
 <li>Nothing is created before you confirm, and days that already exist are marked.</li>
 <li>Months that are already invoiced are skipped.</li>
 <li>These entries appear when the <strong>Public holidays</strong> feature is on. <strong>Import public holidays (open data)</strong> also needs the <strong>Import public holidays</strong> feature.</li>
+<li>Importing the same year and region again first shows what the open-data source changed: renamed days, days it no longer lists (they stay until you remove them) and dates listed twice. Your own closure days are never overwritten, and new days start unticked so a holiday you kept open stays open. Each imported day shows its source, year, region and when it was last confirmed.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.workspace.availability.closure-days">Closure days</a></p>
 </div></article><article class="section" id="user.workspace.availability.policies" data-roles="owner admin"><header><h3>Booking policies <a class="permalink" href="#user.workspace.availability.policies" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator with the permission</span></div></header><div class="body"><p>You want to relax or tighten the rules of booking. Whatever you set here holds on every way of booking: the app, a scanned code and the kiosk.</p>
@@ -4511,6 +4512,7 @@
 <li>A new schedule is <strong>Awaiting validation</strong> until the validators confirm it, then <strong>Active</strong>. It can also end <strong>Rejected</strong> or <strong>Ended</strong>.</li>
 <li>Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.</li>
 <li>Tap <strong>End this schedule</strong> to stop one. Finished ones are listed under <strong>Ended and rejected</strong>.</li>
+<li>A bill the business paid by a bank debit, once approved, offers <strong>This comes back every month</strong> in its detail: it opens this form with <strong>The business pays the supplier</strong> chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.</li>
 <li>The feature must be on in <a href="#user.features.switch">Features</a>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.validation.overview">Validation rules</a></p>
@@ -5774,6 +5776,7 @@
 <li>Not working? <strong>Test the connection</strong> says what it still waits for.</li>
 <li><strong>Disconnect</strong> removes the assistant from every workspace on this database. What it already read is not taken back.</li>
 <li>Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.</li>
+<li>If you may read the roster or check people in, your assistant can do it for you too: list the classes and appointments of your day, read who is booked in one, check a person in, mark a person as not come and add a walk-in. If you book appointments for clients, it can find a client of yours by name and book an appointment for them. It asks the same rights as the app and gives the same reasons when it refuses. A new client is only made after you confirm it in the app.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.advanced.assistants-approve">Approvals</a></p>
 </div></article><article class="section no-media" id="user.advanced.assistants-approve" data-roles="owner operator"><header><h3>Approvals and confirmations for assistants <a class="permalink" href="#user.advanced.assistants-approve" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-operator">Operator</span></div></header><div class="body"><p>Assistants are approved in layers, so a person cannot switch one on alone.</p>
@@ -5799,7 +5802,7 @@
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/assistants">Assistant access</a>.</li>
 <li>Switch <strong>Offer assistant services</strong> on.</li>
 <li>Under <strong>Records an assistant may act on</strong>, choose <strong>Own records only</strong> or <strong>Workspace-wide</strong>.</li>
-<li>Tick the operations, in groups: <strong>Own bookings and account</strong>, <strong>Financial requests</strong>, <strong>Membership requests</strong>, <strong>Validations</strong>.</li>
+<li>Tick the operations, in groups: <strong>Own bookings and account</strong>, <strong>Financial requests</strong>, <strong>Membership requests</strong>, <strong>Validations</strong>, <strong>Classes, appointments and clients</strong>.</li>
 <li>Tap <strong>Save</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>

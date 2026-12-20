@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/format/cents.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -52,6 +53,18 @@ class _ScheduleDraft {
   final requestId = newRequestId();
   final everyFocus = FocusNode();
   final timesFocus = FocusNode();
+
+  /// #5203 PR 3 -- what an approved bill recorded from a debit proposes: the business pays its supplier, the amount
+  /// and the day; the person may change anything before it is saved.
+  void propose(BusinessContractDraft proposal) {
+    payer = SchedulePayer.business;
+    supplierId = proposal.supplierId;
+    title.text = proposal.title;
+    if (proposal.amountCents case final cents?) amount.text = centsToMajor(cents);
+    unit = proposal.unit;
+    startsOn = proposal.startsOn;
+    starts = (date: startsOn, problem: null);
+  }
 
   /// #5217 -- the interval and the count as typed, read exactly: never "1" for a malformed interval, never "no
   /// limit" for a malformed count.
@@ -165,13 +178,15 @@ class _ScheduleDraft {
 /// The workspace a schedule is created for: its id, VAT regime and country, as the list read them.
 typedef ScheduleTarget = ({String id, String vatRegime, String countryCode});
 
-/// The creation form: what, how much, from when, how often, how long.
+/// The creation form: what, how much, from when, how often, how long. #5203 PR 3 -- [proposal]: a contract of the
+/// business proposed by an approved bill recorded from a debit, its fields filled in.
 Future<bool> showCreateExpenseScheduleSheet(
   BuildContext context,
   WidgetRef ref,
   MoneyFormat currency,
-  ScheduleTarget workspace,
-) async {
+  ScheduleTarget workspace, {
+  BusinessContractDraft? proposal,
+}) async {
   final l10n = context.l10n;
   final draft = _ScheduleDraft(ref.read(clockProvider).now());
   // #2357 — the VAT every occurrence will carry.
@@ -186,6 +201,7 @@ Future<bool> showCreateExpenseScheduleSheet(
   final workspaceId = workspace.id;
   // #5203 -- the business pays a contract itself only where its bills are captured: purchases on, managePurchases held
   final mayContract = ref.read(mayCapturePurchasesProvider);
+  if (proposal != null && mayContract) draft.propose(proposal);
 
   final submitted = await showTask<bool>(
     context,

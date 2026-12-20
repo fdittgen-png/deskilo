@@ -4520,6 +4520,7 @@ Vuole inserire in un colpo solo i giorni festivi di un intero anno come giorni d
 - Nulla viene creato prima della sua conferma, e i giorni già presenti sono contrassegnati.
 - I mesi già fatturati vengono saltati.
 - Queste voci compaiono quando la funzionalità **Giorni festivi** è attiva. **Importa i giorni festivi (dati aperti)** richiede anche la funzionalità **Importa i giorni festivi**.
+- Reimportare lo stesso anno e la stessa regione mostra prima cosa ha cambiato la fonte open data: giorni rinominati, giorni non più indicati (restano finché non li rimuove) e date indicate due volte. I Suoi giorni di chiusura non vengono mai sovrascritti, e i giorni nuovi partono non selezionati così una festività in cui resta aperto resta aperta. Ogni giorno importato mostra fonte, anno, regione e ultima conferma.
 
 **Vedi anche:** [Giorni di chiusura](#giorni-di-chiusura)
 
@@ -6564,6 +6565,7 @@ Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una
 - Una nuova programmazione è **In attesa di validazione** finché i validatori non la confermano, poi **Attiva**. Può anche finire **Rifiutata** o **Terminata**.
 - Ogni scadenza Le viene poi presentata prima di essere conteggiata: la confermi all'importo convalidato, oppure a un altro importo con una spiegazione, che viene convalidata di nuovo.
 - Tocchi **Termina questa programmazione** per fermarne una. Quelle concluse sono elencate sotto **Terminate e rifiutate**.
+- Una fattura che l'azienda ha pagato con un addebito bancario, una volta approvata, offre **Questo torna ogni mese** nel suo dettaglio: apre questo modulo con **L'azienda paga il fornitore** scelto e il fornitore, l'importo e il giorno proposti, ogni mese da un mese dopo l'addebito. L'offerta non compare più non appena quel fornitore ha un contratto di quell'importo.
 - La funzione deve essere attiva in [Funzionalità](#un-interruttore-di-funzionalità).
 
 **Vedi anche:** [Regole di convalida](#regole-di-convalida-ambito-per-ambito)
@@ -8462,6 +8464,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 - Non funziona? **Prova la connessione** dice che cosa sta ancora aspettando.
 - **Disconnetti** rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.
 - Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.
+- Se lei può leggere l'elenco degli iscritti o registrare gli arrivi, il suo assistente può farlo anche per lei: elencare i corsi e gli appuntamenti della sua giornata, vedere chi è iscritto a un corso, registrare l'arrivo di una persona, segnare una persona come assente e aggiungere una persona senza prenotazione. Se lei prenota appuntamenti per i clienti, può cercare uno dei suoi clienti per nome e prenotargli un appuntamento. Chiede gli stessi diritti dell'app e dà gli stessi motivi quando rifiuta. Un nuovo cliente viene creato solo dopo la sua conferma nell'app.
 
 **Vedi anche:** [Approvazioni](#approvazioni-e-conferme-per-gli-assistenti)
 
@@ -8501,7 +8504,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**

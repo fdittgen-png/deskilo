@@ -38,7 +38,7 @@ const _allowed = <String, (int, String)>{
     "a document: the GoBD procedure document prints in its own language",
   ),
   'lib/features/money/presentation/invoice_documents.dart': (
-    2,
+    1,
     "a document: the invoice files print in the document's locale",
   ),
   'lib/features/money/presentation/invoice_pdf_file_parts.dart': (
