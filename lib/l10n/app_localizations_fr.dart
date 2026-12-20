@@ -3048,6 +3048,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineBillAwaiting => 'Facture en attente d\'approbation';
 
   @override
+  String bankLineCameBack(String day) {
+    return 'Revenu le $day';
+  }
+
+  @override
   String bankLineCustomerPayment(String name) {
     return 'Paiement de $name, à affecter dans Factures';
   }
@@ -3131,6 +3136,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String bankLineRefund(String number) {
     return 'Remboursement de l\'avoir $number';
+  }
+
+  @override
+  String bankLineReturnOf(String day) {
+    return 'Retour du paiement du $day';
   }
 
   @override
@@ -3552,6 +3562,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankReopenTitle => 'Rouvrir ce mouvement ?';
 
   @override
+  String get bankReturnBody =>
+      'Cette entrée d\'argent rapporte peut-être un paiement sorti du même compte. Confirmé, chaque paiement fait par la sortie est annulé avec votre motif, une facture qu\'elle a payée est de nouveau due, et les deux mouvements se nomment l\'un l\'autre. Rouvrir l\'un rouvre les deux ; les paiements restent annulés.';
+
+  @override
+  String get bankReturnConfirm => 'Confirmer le retour';
+
+  @override
+  String bankReturnLine(String day) {
+    return 'Payé le $day';
+  }
+
+  @override
+  String get bankReturnReasonLabel => 'Pourquoi il est revenu';
+
+  @override
+  String get bankReturnReasonRequired =>
+      'Indiquez pourquoi le paiement est revenu';
+
+  @override
+  String get bankReturnTitle => 'Un paiement revenu ?';
+
+  @override
   String get bankReviewBody =>
       'Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n\'a donné d\'identifiant à aucun des deux. Conservez-le s\'il s\'agit d\'un second paiement.';
 
@@ -3585,6 +3617,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSetAsideKindPrivate => 'Privé';
+
+  @override
+  String get bankSetAsideKindReturned => 'Paiement revenu';
 
   @override
   String get bankSetAsideKindTax => 'Impôt ou taxe';

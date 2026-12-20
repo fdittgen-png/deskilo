@@ -3010,6 +3010,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineBillAwaiting => 'Bill awaiting approval';
 
   @override
+  String bankLineCameBack(String day) {
+    return 'Came back on $day';
+  }
+
+  @override
   String bankLineCustomerPayment(String name) {
     return '$name\'s payment, to assign in Invoices';
   }
@@ -3093,6 +3098,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String bankLineRefund(String number) {
     return 'Refund of credit note $number';
+  }
+
+  @override
+  String bankLineReturnOf(String day) {
+    return 'Return of the payment of $day';
   }
 
   @override
@@ -3512,6 +3522,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankReopenTitle => 'Reopen this movement?';
 
   @override
+  String get bankReturnBody =>
+      'This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.';
+
+  @override
+  String get bankReturnConfirm => 'Confirm the return';
+
+  @override
+  String bankReturnLine(String day) {
+    return 'Paid out on $day';
+  }
+
+  @override
+  String get bankReturnReasonLabel => 'Why it came back';
+
+  @override
+  String get bankReturnReasonRequired => 'Say why the payment came back';
+
+  @override
+  String get bankReturnTitle => 'A payment that came back?';
+
+  @override
   String get bankReviewBody =>
       'Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.';
 
@@ -3545,6 +3576,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSetAsideKindPrivate => 'Private';
+
+  @override
+  String get bankSetAsideKindReturned => 'Payment that came back';
 
   @override
   String get bankSetAsideKindTax => 'Tax';

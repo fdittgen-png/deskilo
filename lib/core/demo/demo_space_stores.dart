@@ -45,7 +45,6 @@ import 'seed/demo_beans_bill_seed.dart';
 import 'seed/demo_billing_access_seed.dart';
 import 'seed/demo_billing_customer_seed.dart';
 import 'seed/demo_book_period_seed.dart';
-import 'seed/demo_city_bank_seed.dart';
 import 'seed/demo_city_books_seed.dart';
 import 'seed/demo_city_purchase_seed.dart';
 import 'seed/demo_freelancer_seed.dart';

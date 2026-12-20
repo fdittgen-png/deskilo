@@ -629,6 +629,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap **Confirm**.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
+12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 
 **Good to know**
 
@@ -640,6 +641,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 - A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
 - **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
+- A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.

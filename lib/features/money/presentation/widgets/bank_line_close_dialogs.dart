@@ -152,7 +152,7 @@ class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
               key: const ValueKey('bank-set-aside-kind'),
               label: l10n.bankSetAsideKindLabel,
               value: _kind,
-              items: [for (final k in BankSetAsideKind.values) (k, bankSetAsideKindLabel(l10n, k))],
+              items: [for (final k in BankSetAsideKind.chosen) (k, bankSetAsideKindLabel(l10n, k))],
               onChanged: (k) => setState(() {
                 _kind = k ?? _kind;
                 _error = null;

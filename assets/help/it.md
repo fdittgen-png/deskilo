@@ -2970,6 +2970,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate **Confermi**.
 11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
+12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
 
 **Da sapere**
 
@@ -2981,6 +2982,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare.
 - **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
 - Due movimenti abbinati come giroconto tra i vostri conti non registrano nulla in contabilità: entrambi sono messi da parte come tale e si nominano a vicenda. Abbinarli richiede sia **Emettere fatture e riconciliare pagamenti** sia **Registrare i pagamenti ai soci**. Riaprirne uno li riapre entrambi.
+- Un ritorno annulla ogni pagamento fatto dal movimento in uscita, con il vostro motivo, e una fattura che ha pagato torna da pagare; i due movimenti sono messi da parte come pagamento tornato e si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.
 - Un movimento collegato a un pagamento dichiarato non registra nulla di nuovo: il pagamento ha già saldato le sue fatture. Due pagamenti dichiarati dello stesso importo sono mostrati entrambi e nessuno è scelto per voi. **Stacca** riapre il movimento, con un motivo che resta registrato; il pagamento conserva le sue fatture.
 - Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, che deve essere rimborsata per quell'importo e confermata. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.

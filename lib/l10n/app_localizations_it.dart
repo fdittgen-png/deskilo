@@ -3033,6 +3033,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineBillAwaiting => 'Fattura in attesa di approvazione';
 
   @override
+  String bankLineCameBack(String day) {
+    return 'Tornato il $day';
+  }
+
+  @override
   String bankLineCustomerPayment(String name) {
     return 'Pagamento di $name, da assegnare in Fatture';
   }
@@ -3116,6 +3121,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String bankLineRefund(String number) {
     return 'Rimborso della nota di credito $number';
+  }
+
+  @override
+  String bankLineReturnOf(String day) {
+    return 'Ritorno del pagamento del $day';
   }
 
   @override
@@ -3538,6 +3548,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankReopenTitle => 'Riaprire questo movimento?';
 
   @override
+  String get bankReturnBody =>
+      'Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall\'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.';
+
+  @override
+  String get bankReturnConfirm => 'Conferma il ritorno';
+
+  @override
+  String bankReturnLine(String day) {
+    return 'Pagato il $day';
+  }
+
+  @override
+  String get bankReturnReasonLabel => 'Perché è tornato';
+
+  @override
+  String get bankReturnReasonRequired => 'Indica perché il pagamento è tornato';
+
+  @override
+  String get bankReturnTitle => 'Un pagamento tornato?';
+
+  @override
   String get bankReviewBody =>
       'Un altro estratto contiene un movimento con lo stesso giorno, importo e dati, e la banca non ha dato un identificativo a nessuno dei due. Lo conservi se si tratta di un secondo pagamento.';
 
@@ -3571,6 +3602,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSetAsideKindPrivate => 'Privato';
+
+  @override
+  String get bankSetAsideKindReturned => 'Pagamento tornato';
 
   @override
   String get bankSetAsideKindTax => 'Imposta';

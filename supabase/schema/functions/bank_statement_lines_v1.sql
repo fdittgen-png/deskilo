@@ -188,6 +188,20 @@ begin
                   <= (public.setting_value(l.workspace_id, 'bank.match_window_days') #>> '{}')::int
               and public.bank_line_pairable(o)), '[]'::jsonb)
         else '[]'::jsonb end,
+      -- #5286: the debits of the line's account a credit could bring back: of its amount and currency, not later
+      -- than it, open, the nearest day first; for the person who may undo a payment out.
+      'return_candidates', case
+        when l.amount_cents > 0 and l.state = 'open' and v_pays_bills and public.bank_line_pairable(l) then
+          coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', o.id, 'statement_id', o.statement_id, 'value_date', o.value_date,
+                     'amount_cents', o.amount_cents, 'counterparty_name', o.counterparty_name,
+                     'reconciled', o.outgoing_payment_id is not null)
+                     order by l.value_date - o.value_date, o.id)
+             from public.bank_statement_lines o
+            where o.workspace_id = l.workspace_id and o.bank_account_id = l.bank_account_id
+              and o.amount_cents = -l.amount_cents and o.currency = l.currency and o.value_date <= l.value_date
+              and public.bank_line_returnable(o)), '[]'::jsonb)
+        else '[]'::jsonb end,
       'bill_payment', l.outgoing_payment_id is not null and exists (
           select 1 from public.purchase_settlement_allocations a
             join public.purchase_obligations o on o.id = a.obligation_id and o.workspace_id = a.workspace_id

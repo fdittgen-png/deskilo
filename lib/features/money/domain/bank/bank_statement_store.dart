@@ -159,6 +159,18 @@ abstract interface class BankStatementRepository {
     required String requestId,
   });
 
+  /// #5286 -- [lineId], a payment out, came back as [returnLineId], a later
+  /// credit of its account of its amount: each payment [lineId] carries is
+  /// unlinked and a payable's payment it made reversed, for [reason]; both
+  /// lines are set aside as a payment that came back and name each other.
+  /// [reopen] of either frees both. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> returnLine(
+    String lineId, {
+    required String returnLineId,
+    required String reason,
+    required String requestId,
+  });
+
   /// BK1 (#5213) -- money in still open is attached to the payment a customer
   /// declared and the business confirmed, [paymentLedgerId], of its amount: no
   /// second credit, the invoices stay settled as they were. Its undo is

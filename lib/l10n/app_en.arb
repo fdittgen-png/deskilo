@@ -3906,6 +3906,16 @@
   "@bankLineBillAwaiting": {
     "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
   },
+  "bankLineCameBack": "Came back on {day}",
+  "@bankLineCameBack": {
+    "description": "#5286 Movement status: a payment out that came back; day arrives formatted, the value day of the money that brought it back.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the value day of the return, arrives formatted"
+      }
+    }
+  },
   "bankLineCustomerPayment": "{name}'s payment, to assign in Invoices",
   "@bankLineCustomerPayment": {
     "description": "#5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.",
@@ -4040,6 +4050,16 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "bankLineReturnOf": "Return of the payment of {day}",
+  "@bankLineReturnOf": {
+    "description": "#5286 Movement status: money in that brought back a payment out; day arrives formatted, the value day of that payment.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the value day of the payment that came back, arrives formatted"
       }
     }
   },
@@ -4590,6 +4610,36 @@
   "@bankReopenTitle": {
     "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
   },
+  "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
+  "@bankReturnBody": {
+    "description": "#5286 Dialog text: what confirming a returned payment does."
+  },
+  "bankReturnConfirm": "Confirm the return",
+  "@bankReturnConfirm": {
+    "description": "#5286 Dialog action: the chosen payment out came back; undo its payments and pair the two movements."
+  },
+  "bankReturnLine": "Paid out on {day}",
+  "@bankReturnLine": {
+    "description": "#5286 Dialog row: a payment out of the account that could have come back; day arrives formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the payment's value day, arrives formatted"
+      }
+    }
+  },
+  "bankReturnReasonLabel": "Why it came back",
+  "@bankReturnReasonLabel": {
+    "description": "#5286 Field label: the reason the payment came back, kept with the undo of its payments."
+  },
+  "bankReturnReasonRequired": "Say why the payment came back",
+  "@bankReturnReasonRequired": {
+    "description": "#5286 Field error: a return needs a reason."
+  },
+  "bankReturnTitle": "A payment that came back?",
+  "@bankReturnTitle": {
+    "description": "#5286 Dialog title: this money in may bring back a payment out of the same account."
+  },
   "bankReviewBody": "Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.",
   "@bankReviewBody": {
     "description": "#2380 Review dialog: why the movement waits."
@@ -4633,6 +4683,10 @@
   "bankSetAsideKindPrivate": "Private",
   "@bankSetAsideKindPrivate": {
     "description": "#5136 4b Kind of a movement set aside: a private movement of the owner, not the business's."
+  },
+  "bankSetAsideKindReturned": "Payment that came back",
+  "@bankSetAsideKindReturned": {
+    "description": "#5286 Kind of a movement set aside: a payment out and the money that brought it back."
   },
   "bankSetAsideKindTax": "Tax",
   "@bankSetAsideKindTax": {
