@@ -61104,12 +61104,6 @@ abstract class AppLocalizations {
   /// **'Fit the width'**
   String get reportPreviewFit;
 
-  /// Warning above the quick preview of a document: characters the PDF's embedded fonts cannot draw. characters lists each one as the character and its code point, for example "א (U+05D0)", joined by commas; it is not a count.
-  ///
-  /// In en, this message translates to:
-  /// **'Not printed: the document\'s font has no glyph for {characters}. These characters are left out of the PDF.'**
-  String reportPreviewGlyphGap(String characters);
-
   /// #5221 Title of the quick preview of one invoice: number is the invoice's document number, a reference (not a count); period is the period it covers, already worded. Never the newest by default.
   ///
   /// In en, this message translates to:

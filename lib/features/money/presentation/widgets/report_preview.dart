@@ -12,7 +12,6 @@ import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_report.dart';
 import 'report_page_style.dart';
-import 'report_preview_glyph_gaps.dart';
 
 /// The report blocks rendered as Flutter widgets with PRINT FIDELITY
 /// (#474, refit in #548): every style, padding, color and the font
@@ -161,11 +160,6 @@ Future<void> showReportQuickPreview(
                             : l10n.reportQuickView),
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
-                ),
-                // Above the pages, so the person reads it before deciding
-                // to print or send.
-                PreviewGlyphGapNotice(
-                  reports: [report, for (final annex in annexes) annex.report],
                 ),
                 Flexible(
                   child: _ZoomablePages(

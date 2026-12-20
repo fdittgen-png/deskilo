@@ -435,7 +435,6 @@
   "invoiceTemplateDocReminder": "Relance {level}",
   "reportPreviewZoomIn": "Agrandir",
   "reportPreviewZoomOut": "Réduire",
-  "reportPreviewGlyphGap": "Non imprimé : la police du document n'a pas de glyphe pour {characters}. Ces caractères sont absents du PDF.",
   "reportPreviewFit": "Ajuster à la largeur",
   "reportPreviewTitle": "Aperçu rapide — votre facture la plus récente",
   "reportPreviewSimulated": "Aperçu rapide — données d'exemple",

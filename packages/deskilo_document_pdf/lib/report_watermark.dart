@@ -10,7 +10,6 @@ import 'dart:math' as math;
 
 import 'package:pdf/widgets.dart' as pw;
 
-import 'pdf_text.dart';
 import 'report_style.dart';
 
 /// The point size a [watermark] of that length is drawn at.
@@ -28,7 +27,7 @@ pw.Widget Function(pw.Context)? reportWatermarkForeground(String watermark) {
       child: pw.Center(
         child: pw.Transform.rotate(
           angle: math.pi / 4,
-          child: PdfText(
+          child: pw.Text(
             watermark,
             style: pw.TextStyle(
               fontSize: markSize,

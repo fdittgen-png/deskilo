@@ -21831,7 +21831,6 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Adatta alla larghezza",
-  "reportPreviewGlyphGap": "Non stampato: il carattere del documento non ha un glifo per {characters}. Questi caratteri mancano nel PDF.",
   "reportPreviewOfInvoice": "Anteprima rapida — {number}, {period}",
   "reportPreviewOfPeriod": "Anteprima rapida — {period}",
   "reportPreviewSimulated": "Anteprima rapida — dati di esempio",

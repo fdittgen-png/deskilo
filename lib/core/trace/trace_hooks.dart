@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -27,9 +26,6 @@ TraceLogger createAppTraceLogger() => TraceLogger(
 /// as a zone mismatch. Work run on another isolate reports through
 /// `tracedCompute` (traced_compute.dart).
 void installGlobalTraceHooks(TraceLogger logger) {
-  // Installed with the error hooks so every PDF made after start-up is
-  // covered, whichever screen or tool renders it.
-  installPdfGlyphGapTrace(logger);
   final previous = FlutterError.onError;
   FlutterError.onError = (details) {
     logger.error(
@@ -49,17 +45,4 @@ void installGlobalTraceHooks(TraceLogger logger) {
     );
     return false;
   };
-}
-
-/// Routes the PDF package's report of an undrawable character to [logger] as
-/// a warning in the `documents` area. A character no embedded font can draw
-/// is left out of the PDF; without this the omission would be silent. The
-/// entry names the code point only, because the words around it may be a
-/// person's name. Called by [installGlobalTraceHooks]; public for its test.
-@visibleForTesting
-void installPdfGlyphGapTrace(TraceLogger logger) {
-  PdfGlyphGaps.onGap = (rune) => logger.warn(
-    'documents',
-    'a PDF left out ${codePointLabel(rune)}: no embedded font has its glyph',
-  );
 }

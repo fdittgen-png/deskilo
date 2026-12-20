@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:pdf/widgets.dart' as pw;
 
-import 'pdf_text.dart';
 import 'report_style.dart';
 
 /// Space for the continuation page number is identical on every sheet.
@@ -26,7 +25,7 @@ pw.Widget reportPageFooter(
       child: numberFirstPage || context.pageNumber > 1
           ? pw.Align(
               alignment: pw.Alignment.bottomRight,
-              child: PdfText(
+              child: pw.Text(
                 '$pageLabel ${context.pageNumber}/${context.pagesCount}',
                 style: const pw.TextStyle(
                   fontSize: reportSmallSize,

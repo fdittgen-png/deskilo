@@ -6,7 +6,6 @@
 // other documents (ADR 0007): no l10n, the fonts are handed in (real TTFs, so accents encode).
 import 'dart:typed_data';
 
-import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -45,14 +44,14 @@ Future<Uint8List> buildPlaceLabelsPdf({
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
-        PdfText(
+        pw.Text(
           l.address,
           maxLines: 2,
           overflow: pw.TextOverflow.clip,
           style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold),
         ),
         if (l.name.isNotEmpty)
-          PdfText(l.name, maxLines: 1, overflow: pw.TextOverflow.clip, style: const pw.TextStyle(fontSize: 9)),
+          pw.Text(l.name, maxLines: 1, overflow: pw.TextOverflow.clip, style: const pw.TextStyle(fontSize: 9)),
         pw.BarcodeWidget(
           barcode: pw.Barcode.code128(),
           data: l.barcode,

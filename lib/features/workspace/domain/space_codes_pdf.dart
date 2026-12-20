@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
-import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_flow_page.dart';
 import 'package:meta/meta.dart';
 import 'package:pdf/pdf.dart';
@@ -158,7 +157,7 @@ Future<Uint8List> buildSpaceCodesPdf({
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 mainAxisAlignment: pw.MainAxisAlignment.center,
                 children: [
-                  PdfText(
+                  pw.Text(
                     entry.name,
                     maxLines: 2,
                     overflow: pw.TextOverflow.clip,
@@ -168,7 +167,7 @@ Future<Uint8List> buildSpaceCodesPdf({
                     ),
                   ),
                   pw.SizedBox(height: 3),
-                  PdfText(
+                  pw.Text(
                     entry.kindLabel,
                     maxLines: 1,
                     style: pw.TextStyle(
@@ -178,7 +177,7 @@ Future<Uint8List> buildSpaceCodesPdf({
                   ),
                   for (final line in entry.contextLines) ...[
                     pw.SizedBox(height: 2),
-                    PdfText(
+                    pw.Text(
                       line,
                       maxLines: 1,
                       overflow: pw.TextOverflow.clip,
