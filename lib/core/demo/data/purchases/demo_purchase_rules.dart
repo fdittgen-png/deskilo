@@ -5,6 +5,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../../codes/pg_code.dart';
 import '../../../time/calendar_days.dart';
 import 'demo_purchase_book.dart' show DemoCategory;
 import 'demo_purchases_domain.dart';
@@ -90,20 +91,25 @@ PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRest
 PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) => _restated(d, state: state);
 
 /// The draft [d] filed under [categoryId] (null: none), as `set_purchase_category_v1` stores it: its next revision,
-/// everything else as it was.
-PurchaseDetail demoRefiled(PurchaseDetail d, String? categoryId) =>
-    _restated(d, category: (id: categoryId), revision: d.revision + 1);
+/// the category's [text] beside the id (empty for none), everything else as it was.
+PurchaseDetail demoRefiled(PurchaseDetail d, String? categoryId, {String text = ''}) =>
+    _restated(d, category: (id: categoryId, text: text), revision: d.revision + 1);
 
 /// [d] with the parts given changed. [category] is a record so that "file it under none" (an id of null) differs
-/// from "leave it" (no record).
-PurchaseDetail _restated(PurchaseDetail d, {PurchaseState? state, ({String? id})? category, int? revision}) {
+/// from "leave it" (no record); its text replaces the old one, since every reader of the text reads the category held.
+PurchaseDetail _restated(
+  PurchaseDetail d, {
+  PurchaseState? state,
+  ({String? id, String text})? category,
+  int? revision,
+}) {
   final x = d.summary;
   return PurchaseDetail(
     summary: PurchaseSummary(
       id: x.id,
       kind: x.kind,
       state: state ?? x.state,
-      category: x.category,
+      category: category == null ? x.category : category.text,
       reference: x.reference,
       currency: x.currency,
       grossCents: x.grossCents,
@@ -195,20 +201,47 @@ List<SettlementAllocation> demoReversed(
 /// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
 PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
 
-/// Refuses [categoryId] unless a bill may be filed under it, by the server's one rule at every door
-/// (`expense_category_resolve`): one of the business's own [offered] categories and active, or the retired one the
-/// draft already [held]. Anything else is DKX01, with the reason the app reads. No category (null) is always allowed:
-/// a draft not yet filed. [offered] null means the space wired no categories (a test), and nothing is checked.
-void demoRefuseCategory(List<DemoCategory>? offered, String? categoryId, {required String? held}) {
-  if (offered == null || categoryId == null) return;
-  final named = offered.where((c) => c.id == categoryId).firstOrNull;
+/// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
+/// edit, in its order and with its bare raises (P0001, no detail): an unknown purchase, a member receipt [submitter]
+/// did not save when [actor] is someone else, a change of kind, a document no longer a draft, a stale revision.
+/// Returns normally when the save may go on to its category.
+void demoRefuseDraftEdit(
+  List<PurchaseDetail> held,
+  int heldAt,
+  PurchaseDraft draft, {
+  required String? submitter,
+  required String actor,
+}) {
+  PostgrestException refused(String message) => demoRefused(PgCode.raiseException, message);
+  if (heldAt < 0) throw refused('unknown purchase');
+  final d = held[heldAt];
+  // a receipt handed over without a saver names no one, so nobody is refused it
+  if (d.summary.kind == PurchaseKind.memberReceipt && submitter != null && submitter != actor) {
+    throw refused('not your purchase');
+  }
+  if (d.summary.kind != draft.kind) throw refused('the kind of a purchase does not change');
+  if (d.summary.state != PurchaseState.draft) throw refused('only a draft can be edited');
+  if (d.revision != draft.expectedRevision) throw refused('stale revision');
+}
+
+/// The category a purchase is filed under, by the server's one rule at every door (`expense_category_resolve`): named
+/// by its [id] when one is given, otherwise by the [text] read as a code (trimmed, case-folded), as a member receipt
+/// names it. It is one of the business's own [offered] categories and active, or the retired one the draft already
+/// [held]; anything else is refused with DKX01 and the reason the app reads. Returns null when nothing is named (a
+/// draft not yet filed) or when [offered] is null (the space wired no categories: a test), so nothing is checked.
+DemoCategory? demoResolveCategory(List<DemoCategory>? offered, {String? id, String text = '', required String? held}) {
+  final code = text.trim().toLowerCase();
+  if (offered == null || (id == null && code.isEmpty)) return null;
+  // an id wins over the text, as on the server: a bill names its category by id and sends no text
+  final named = offered.where((c) => id != null ? c.id == id : c.code == code).firstOrNull;
   // the held one stays allowed once retired, so a draft saved again keeps what it was filed under; any other
   // retired pick is refused, or a retired category would come back through the draft save
-  if (named == null || (named.retired && categoryId != held)) {
+  if (named == null || (named.retired && named.id != held)) {
     throw const PostgrestException(
       message: 'expense_category_unknown',
       code: DkCode.dkx01,
       details: 'expense_category_unknown',
     );
   }
+  return named;
 }

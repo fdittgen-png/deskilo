@@ -19,7 +19,9 @@ declare
 begin
   v_stmt := public.member_statement(p_member_id, p_period);
   select workspace_id into v_workspace from public.members where id = p_member_id;
-  v_tax_point := public.vat_tax_point(p_period);
+  -- The workspace's day, the tax point create_invoice takes for the same period: on the database's day (UTC) a
+  -- workspace far from UTC showed, near midnight, the rate of another day than the one its invoice is taxed on.
+  v_tax_point := public.workspace_vat_tax_point(v_workspace, p_period);
   v_default := public.workspace_default_vat_percent(v_workspace, v_tax_point);
   v_tariff := public.workspace_tariff_vat_percent(v_workspace, v_tax_point);
 
