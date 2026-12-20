@@ -11,12 +11,16 @@ AS $function$
     'origin_quote_id', o.origin_quote_id,
     'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
     'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
+    'has_open_change', o.status = 'confirmed' and exists (
+      select 1 from public.customer_order_revisions d where d.order_id = o.id and d.status = 'draft'),
     'created_at', o.created_datetime,
     'revisions', coalesce((select jsonb_agg(jsonb_build_object(
         'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
         'ordered_on', r.ordered_on, 'requested_on', r.requested_on,
         'buyer_reference', r.buyer_reference, 'notes', r.notes,
         'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
         'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
         -- #4996: each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)
         'line_numbers', public.document_line_numbers(r.lines),

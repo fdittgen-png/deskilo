@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb)
+CREATE OR REPLACE FUNCTION public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -11,12 +11,14 @@ declare
   v_o public.customer_orders;
   v_rev public.customer_order_revisions;
   v_lines jsonb;
+  v_header jsonb;
   v_on date;
   v_chk text[];
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
+  v_header := public.customer_order_header_clean(p_workspace_id, p_header);
   v_on := coalesce(p_ordered_on, public.workspace_today(p_workspace_id));
   if p_requested_on is not null and (p_requested_on < v_on or p_requested_on > v_on + 366) then
     raise exception 'the delivery date is out of range' using errcode = 'DKQ06', detail = 'requested_on';
@@ -29,9 +31,11 @@ begin
     insert into public.customer_orders (workspace_id, subject_member_id)
     values (p_workspace_id, p_subject) returning * into v_o;
     insert into public.customer_order_revisions
-      (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines)
+      (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, header)
     values (v_o.id, p_workspace_id, 1, v_on, p_requested_on, coalesce(btrim(p_buyer_reference), ''),
-            coalesce(btrim(p_notes), ''), v_lines)
+            coalesce(btrim(p_notes), ''), v_lines,
+            (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+               from jsonb_each(v_header) e where e.value <> 'null'::jsonb))
     returning * into v_rev;
     -- the series exists before the first number, so the owner may set it first
     insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
@@ -61,9 +65,14 @@ begin
       ordered_on = v_on, requested_on = p_requested_on,
       buyer_reference = coalesce(btrim(p_buyer_reference), ''),
       notes = coalesce(btrim(p_notes), ''), lines = v_lines,
+      -- no header sent keeps the stored one, so a save of an app that knows no header loses no key a newer app wrote;
+      -- a header sent is merged key by key, and a key sent as null is removed
+      header = case when p_header is null then v_rev.header
+                    else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+                            from jsonb_each(v_rev.header || v_header) e where e.value <> 'null'::jsonb) end,
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;
   return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version);
-end
+end;
 $function$
