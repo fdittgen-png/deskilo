@@ -44,6 +44,18 @@
   "@purchaseBillNoCategory": {
     "description": "#5201 Bill dialog: the category choice that files the bill under none."
   },
+  "purchaseCategoryAll": "All categories",
+  "@purchaseCategoryAll": {
+    "description": "Purchase list: the category filter's choice that shows every purchase."
+  },
+  "purchaseCategoryNone": "No purchase under this category.",
+  "@purchaseCategoryNone": {
+    "description": "Purchase list: no purchase is filed under the category the list is narrowed to."
+  },
+  "purchaseCategoryNotChanged": "The category was not changed. Try again.",
+  "@purchaseCategoryNotChanged": {
+    "description": "Purchase detail: changing a draft bill's category was refused or failed; the bill keeps its category."
+  },
   "purchaseBankFrom": "Recorded from the bank line of {day}: {amount}",
   "@purchaseBankFrom": {
     "description": "#5201 Purchase detail: the bank debit the bill was recorded from; {day} and {amount} arrive formatted.",

@@ -43,7 +43,11 @@ class DemoPurchaseDocuments {
       return (id: replay, saved: null, added: false);
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
-    final detail = demoDraftDetail(id, draft);
+    final detail = switch (draft) {
+      // Only the category changes: the draft keeps everything else, as the server's save of the whole draft does.
+      PurchaseBillCategoryChange() => demoRefiled(_heldDraft(draft), draft.categoryId),
+      _ => demoDraftDetail(id, draft),
+    };
     _refuseTakenReference(detail);
     final i = _b.doc(id);
     if (i < 0) {
@@ -53,6 +57,17 @@ class DemoPurchaseDocuments {
     }
     _b.requests[requestId] = id;
     return (id: id, saved: detail, added: i < 0);
+  }
+
+  /// The held draft [change] names, refused as the server refuses an edit: an unknown document, one that is no
+  /// longer a draft, or one saved since [change] was read (a stale revision).
+  PurchaseDetail _heldDraft(PurchaseBillCategoryChange change) {
+    final i = _b.doc(change.purchaseId!);
+    if (i < 0) throw StateError('unknown purchase');
+    final held = _b.held[i];
+    if (held.summary.state != PurchaseState.draft) throw StateError('only a draft can be edited');
+    if (held.revision != change.expectedRevision) throw StateError('stale revision');
+    return held;
   }
 
   /// #4968 -- a bill's reference is held once per supplier, whatever the other

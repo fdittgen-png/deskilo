@@ -9,6 +9,9 @@
   "bankUndoWhichPayment": "Quel paiement est annulé ?",
   "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
   "purchaseBillNoCategory": "Sans catégorie",
+  "purchaseCategoryAll": "Toutes les catégories",
+  "purchaseCategoryNone": "Aucun achat dans cette catégorie.",
+  "purchaseCategoryNotChanged": "La catégorie n'a pas été modifiée. Réessayez.",
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}"
 }

@@ -9,6 +9,9 @@
   "bankUndoWhichPayment": "¿Qué pago se deshace?",
   "purchaseBillCategoryProposed": "Propuesta a partir de la última factura de este proveedor",
   "purchaseBillNoCategory": "Sin categoría",
+  "purchaseCategoryAll": "Todas las categorías",
+  "purchaseCategoryNone": "Ninguna compra en esta categoría.",
+  "purchaseCategoryNotChanged": "La categoría no se ha cambiado. Inténtelo de nuevo.",
   "purchaseBankFrom": "Registrada desde el movimiento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagada con el movimiento bancario del {day}: {amount}"
 }

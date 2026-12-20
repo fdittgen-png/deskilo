@@ -54557,6 +54557,24 @@ abstract class AppLocalizations {
   /// **'Supplier and document'**
   String get purchaseBillSectionSupplier;
 
+  /// Purchase list: the category filter's choice that shows every purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get purchaseCategoryAll;
+
+  /// Purchase list: no purchase is filed under the category the list is narrowed to.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase under this category.'**
+  String get purchaseCategoryNone;
+
+  /// Purchase detail: changing a draft bill's category was refused or failed; the bill keeps its category.
+  ///
+  /// In en, this message translates to:
+  /// **'The category was not changed. Try again.'**
+  String get purchaseCategoryNotChanged;
+
   /// #2577 the guided purchase / expense entry
   ///
   /// In en, this message translates to:

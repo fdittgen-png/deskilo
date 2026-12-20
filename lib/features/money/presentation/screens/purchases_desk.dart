@@ -29,6 +29,7 @@ import '../../domain/purchase.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../widgets/purchase_category_filter.dart';
 import '../widgets/purchase_labels.dart';
 import '../widgets/purchases_sheet.dart';
 
@@ -75,7 +76,7 @@ Widget _supplierText(
 }
 
 /// The purchases table, with the open document beside it.
-class PurchasesDesk extends ConsumerWidget {
+class PurchasesDesk extends ConsumerStatefulWidget {
   const PurchasesDesk({
     super.key,
     required this.workspaceId,
@@ -92,12 +93,23 @@ class PurchasesDesk extends ConsumerWidget {
   final List<Widget> doors;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => OpenRecord(
+  ConsumerState<PurchasesDesk> createState() => _PurchasesDeskState();
+}
+
+/// The table's state: the expense category it is narrowed to.
+class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
+  /// The category the person narrowed the table to; null for every purchase.
+  String? _category;
+
+  String get workspaceId => widget.workspaceId;
+
+  @override
+  Widget build(BuildContext context) => OpenRecord(
     listPath: purchaseDocPath,
     builder: (context, id) => ListDetailScaffold(
       id: 'purchases',
       paneStore: ref.watch(paneWidthStoreProvider),
-      list: _list(context, ref),
+      list: _list(context),
       selected: recordBesideList(context) ? id : null,
       onClose: () => context.go(_purchasesPath),
       onMove: (id) => moveToRecord(context, purchaseDocPath, id),
@@ -105,13 +117,13 @@ class PurchasesDesk extends ConsumerWidget {
         key: ValueKey('purchase-panel-$id'),
         workspaceId: workspaceId,
         purchaseId: id,
-        held: held,
+        held: widget.held,
         onClose: () => context.go(_purchasesPath),
       ),
     ),
   );
 
-  Widget _list(BuildContext context, WidgetRef ref) {
+  Widget _list(BuildContext context) {
     final purchases = ref.watch(purchasesProvider(workspaceId));
     // What is open is read from the payables, for who may read them; a
     // payables read that fails leaves the column empty, never at zero.
@@ -130,8 +142,9 @@ class PurchasesDesk extends ConsumerWidget {
       final id = p.obligation.purchaseId;
       open[id] = (open[id] ?? 0) + p.obligation.remainingCents;
     }
+    final category = purchaseCategoryShown(ref, workspaceId, _category);
     final rows = <_Row>[
-      for (final d in purchases.value ?? const <PurchaseSummary>[]) // empty-ok: the table shows loading or failed while it is not read
+      for (final d in purchasesInCategory(purchases.value ?? const <PurchaseSummary>[], category)) // empty-ok: the table shows loading or failed while it is not read
         (
           doc: d,
           supplier: suppliers[d.supplierId] ?? '',
@@ -141,7 +154,7 @@ class PurchasesDesk extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (doors.isNotEmpty)
+        if (widget.doors.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(
               left: AppSpacing.md,
@@ -151,9 +164,17 @@ class PurchasesDesk extends ConsumerWidget {
             child: Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
-              children: doors,
+              children: widget.doors,
             ),
           ),
+        // The table's own filters are chips of one choice; a category is chosen beside them, so both apply.
+        PurchaseCategoryFilter(
+          workspaceId: workspaceId,
+          value: _category,
+          // recorder-key-exempt: a data callback; the filter's dropdown is keyed.
+          onChanged: (c) => setState(() => _category = c),
+          padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
+        ),
         Expanded(
           child: _PurchasesTable(
             rows: rows,

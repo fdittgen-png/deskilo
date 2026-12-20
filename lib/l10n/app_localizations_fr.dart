@@ -34909,6 +34909,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseBillSectionSupplier => 'Fournisseur et document';
 
   @override
+  String get purchaseCategoryAll => 'Toutes les catégories';
+
+  @override
+  String get purchaseCategoryNone => 'Aucun achat dans cette catégorie.';
+
+  @override
+  String get purchaseCategoryNotChanged =>
+      'La catégorie n\'a pas été modifiée. Réessayez.';
+
+  @override
   String get purchaseEntryAdd => 'Ajouter un achat / une dépense';
 
   @override

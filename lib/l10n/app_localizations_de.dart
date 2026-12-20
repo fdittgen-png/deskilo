@@ -34858,6 +34858,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseBillSectionSupplier => 'Lieferant und Beleg';
 
   @override
+  String get purchaseCategoryAll => 'Alle Kategorien';
+
+  @override
+  String get purchaseCategoryNone => 'Kein Einkauf in dieser Kategorie.';
+
+  @override
+  String get purchaseCategoryNotChanged =>
+      'Die Kategorie wurde nicht geändert. Bitte erneut versuchen.';
+
+  @override
   String get purchaseEntryAdd => 'Einkauf / Ausgabe hinzufügen';
 
   @override
