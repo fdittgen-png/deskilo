@@ -6,6 +6,7 @@
 // and the Swiss cross of 7 x 7 mm in its middle. Sizes and type sizes are
 // those of the SIX guidelines: titles 11 pt, headings 6 pt (receipt) and
 // 8 pt (payment part), values 8 pt and 10 pt, further information 7 pt.
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -47,13 +48,13 @@ class SwissQrBillStrings {
 
 const double _mm = PdfPageFormat.mm;
 
-pw.Widget _heading(String text, double size) => pw.Text(
+pw.Widget _heading(String text, double size) => PdfText(
   text,
   style: pw.TextStyle(fontSize: size, fontWeight: pw.FontWeight.bold),
 );
 
 pw.Widget _value(String text, double size) =>
-    pw.Text(text, style: pw.TextStyle(fontSize: size, lineSpacing: 1));
+    PdfText(text, style: pw.TextStyle(fontSize: size, lineSpacing: 1));
 
 List<String> _addressLines(
   SwissQrAddress a,
@@ -163,7 +164,7 @@ pw.Page swissQrBillPage({
             pw.Positioned(
               left: 0,
               top: 0,
-              child: pw.Text(
+              child: PdfText(
                 strings.receipt,
                 style: pw.TextStyle(
                   fontSize: 11,
@@ -238,7 +239,7 @@ pw.Page swissQrBillPage({
           pw.Positioned(
             left: 5 * _mm,
             top: 5 * _mm,
-            child: pw.Text(
+            child: PdfText(
               strings.paymentPart,
               style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold),
             ),
@@ -334,7 +335,7 @@ pw.Page swissQrBillPage({
           child: pw.SizedBox(
             width: 210 * _mm,
             child: pw.Center(
-              child: pw.Text(
+              child: PdfText(
                 strings.separate,
                 style: const pw.TextStyle(fontSize: 6),
               ),

@@ -435,6 +435,7 @@
   "invoiceTemplateDocReminder": "Recordatorio {level}",
   "reportPreviewZoomIn": "Acercar",
   "reportPreviewZoomOut": "Alejar",
+  "reportPreviewGlyphGap": "No se imprime: la fuente del documento no tiene glifo para {characters}. Estos caracteres faltan en el PDF.",
   "reportPreviewFit": "Ajustar al ancho",
   "reportPreviewTitle": "Vista rápida — su factura más reciente",
   "reportPreviewSimulated": "Vista rápida — datos de ejemplo",

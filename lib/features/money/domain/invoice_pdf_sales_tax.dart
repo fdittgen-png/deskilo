@@ -4,6 +4,7 @@
 // States): the subtotal at net prices, then each jurisdiction's tax on its
 // own line under its own name -- no VAT wording -- the customer's exemption
 // certificate when one took lines out of the tax, the payments and the total.
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:meta/meta.dart';
 import 'package:pdf/pdf.dart';
@@ -68,12 +69,12 @@ pw.Widget salesTaxTotals({
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
         pw.Expanded(
-          child: pw.Text(
+          child: PdfText(
             caption,
             style: pw.TextStyle(fontSize: 9, color: muted),
           ),
         ),
-        pw.Text(amount, style: pw.TextStyle(fontSize: 9, color: muted)),
+        PdfText(amount, style: pw.TextStyle(fontSize: 9, color: muted)),
       ],
     ),
   );
@@ -114,8 +115,8 @@ pw.Widget salesTaxTotals({
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text(totalCaption, style: bold),
-                pw.Text(money(invoice.totalCents), style: bold),
+                PdfText(totalCaption, style: bold),
+                PdfText(money(invoice.totalCents), style: bold),
               ],
             ),
           ],

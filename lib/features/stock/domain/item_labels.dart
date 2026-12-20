@@ -7,6 +7,7 @@
 // amounts are formatted by the caller, the fonts are handed in.
 import 'dart:typed_data';
 
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:pdf/pdf.dart';
@@ -212,7 +213,7 @@ pw.Widget _shelfLabel(LabelFormat format, PrintedLabel l, double w, double h) {
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
         if (format.prints(LabelField.name))
-          pw.Text(
+          PdfText(
             l.name,
             maxLines: 2,
             overflow: pw.TextOverflow.clip,
@@ -223,11 +224,11 @@ pw.Widget _shelfLabel(LabelFormat format, PrintedLabel l, double w, double h) {
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             if (format.prints(LabelField.unitPrice) && l.unitPrice.isNotEmpty)
-              pw.Text(l.unitPrice, style: pw.TextStyle(fontSize: small ? 7 : 8))
+              PdfText(l.unitPrice, style: pw.TextStyle(fontSize: small ? 7 : 8))
             else
               pw.SizedBox(),
             if (format.prints(LabelField.price) && l.price.isNotEmpty)
-              pw.Text(
+              PdfText(
                 l.price,
                 style: pw.TextStyle(fontSize: small ? 14 : 18, fontWeight: pw.FontWeight.bold),
               ),
