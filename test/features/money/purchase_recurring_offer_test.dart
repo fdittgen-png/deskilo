@@ -3,7 +3,7 @@
 // #5203 PR 3 -- "this comes back every month". In the detail of an approved bill recorded from a bank debit, the
 // offer to make it a contract the business pays itself; it opens the form of a recurring expense with "The business
 // pays the supplier" chosen and the supplier, the amount and the day proposed: monthly, from the debit's day one month
-// later. Absent when that supplier already has a contract of that amount, for a bill not recorded from a debit, for a
+// later. Absent when that supplier already has a live contract of that amount and rhythm, for a bill not recorded from a debit, for a
 // bill not approved, and without the form's own gate (scheduled expenses on, managePurchases held).
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/bank/bank_line_parts.dart';
@@ -55,14 +55,20 @@ final _debit = PurchaseBankLines(
   ),
 );
 
-ExpenseSchedule _contract(int cents, {ScheduleStatus status = ScheduleStatus.active}) => ExpenseSchedule(
+ExpenseSchedule _contract(
+  int cents, {
+  ScheduleStatus status = ScheduleStatus.active,
+  ScheduleUnit unit = ScheduleUnit.month,
+  int every = 1,
+}) => ExpenseSchedule(
   id: 'contract-9',
   workspaceId: 'ws-1',
   memberId: 'member-1',
   title: 'Telephone',
   amountCents: cents,
   startsOn: DateTime(2026),
-  unit: ScheduleUnit.month,
+  unit: unit,
+  every: every,
   status: status,
   supplierId: _phone.id,
   contractId: 'contract-9',
@@ -126,6 +132,14 @@ void main() {
 
   testWidgets('a contract of another amount, or one that has ended, does not cover the bill', (tester) async {
     final money = DemoMoney()..expenseSchedules.addAll([_contract(3500), _contract(4790, status: ScheduleStatus.ended)]);
+    await _pump(tester, money);
+    expect(_offer, findsOneWidget);
+  });
+
+  testWidgets('a quarterly contract of the same supplier and amount leaves the monthly offer', (tester) async {
+    // the server refuses only a second live contract of the same supplier, amount AND rhythm, so it saves this one
+    final money = DemoMoney()
+      ..expenseSchedules.addAll([_contract(4790, every: 3), _contract(4790, unit: ScheduleUnit.year)]);
     await _pump(tester, money);
     expect(_offer, findsOneWidget);
   });

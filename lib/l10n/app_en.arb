@@ -45613,6 +45613,18 @@
   "@purchaseBillSectionSupplier": {
     "description": "#4065 — a heading of the supplier-bill form."
   },
+  "purchaseCategoryAll": "All categories",
+  "@purchaseCategoryAll": {
+    "description": "Purchase list: the category filter's choice that shows every purchase."
+  },
+  "purchaseCategoryNone": "No purchase under this category.",
+  "@purchaseCategoryNone": {
+    "description": "Purchase list: no purchase is filed under the category the list is narrowed to."
+  },
+  "purchaseCategoryNotChanged": "The category was not changed. Try again.",
+  "@purchaseCategoryNotChanged": {
+    "description": "Purchase detail: changing a draft bill's category was refused or failed; the bill keeps its category."
+  },
   "purchaseEntryAdd": "Add purchase / expense",
   "@purchaseEntryAdd": {
     "description": "#2577 the guided purchase / expense entry"
