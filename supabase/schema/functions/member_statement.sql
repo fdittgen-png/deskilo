@@ -160,7 +160,9 @@ begin
   v_remaining := greatest(0, v_cap - v_used);
 
   if v_supp_on and v_supp_since is not null then
-    v_tax_point := public.vat_tax_point(p_period);
+    -- The workspace's day, the tax point create_invoice takes for the same period: on the database's day (UTC) a
+    -- workspace far from UTC priced its accessories, near midnight, at another day's rate than its invoice's.
+    v_tax_point := public.workspace_vat_tax_point(v_member.workspace_id, p_period);
     v_acc_default := public.workspace_default_vat_percent(v_member.workspace_id, v_tax_point);
     if v_gran = 'hours' then
       -- #446: half-day-equivalent units per seat and day. #542: seat
