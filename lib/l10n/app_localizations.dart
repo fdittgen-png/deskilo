@@ -14181,6 +14181,126 @@ abstract class AppLocalizations {
   /// **'Times in the business\'s time zone ({zone})'**
   String classBookedZone(String zone);
 
+  /// On a priced class in the class directory: opens the purchase of a pass that pays for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for this class'**
+  String get classBuyAction;
+
+  /// The cancellation policy of the class, in hours before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{Free cancellation until {hours} hour before the class} other{Free cancellation until {hours} hours before the class}}'**
+  String classBuyCancelPolicy(int hours);
+
+  /// The action buying the chosen pass; the place is then held while it is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy and hold the place'**
+  String get classBuyConfirm;
+
+  /// In the purchase dialog: nothing needs buying, the class is booked with what the person holds.
+  ///
+  /// In en, this message translates to:
+  /// **'A pass you hold already pays for this class.'**
+  String get classBuyCovered;
+
+  /// Until when a bought place is held and how many minutes are left; 0 once the hold has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Your hold has ended} one{Place held until {time} ({minutes} minute left)} other{Place held until {time} ({minutes} minutes left)}}'**
+  String classBuyHeldUntil(int minutes, String time);
+
+  /// How long a bought place is held while its invoice is paid, before buying.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Your place is held for {minutes} minute while you pay.} other{Your place is held for {minutes} minutes while you pay.}}'**
+  String classBuyHoldFor(int minutes);
+
+  /// Money that arrived after a held place was let go, and what the business does with it; amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} arrived after your hold ended: {outcome}'**
+  String classBuyLate(String amount, String outcome);
+
+  /// Late money the business keeps as the person's credit.
+  ///
+  /// In en, this message translates to:
+  /// **'kept as your credit'**
+  String get classBuyLateKept;
+
+  /// Late money not yet settled by the business.
+  ///
+  /// In en, this message translates to:
+  /// **'the business refunds it or keeps it as your credit'**
+  String get classBuyLateOpen;
+
+  /// Late money the business refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'refunded'**
+  String get classBuyLateRefunded;
+
+  /// In the purchase dialog: the business sells no pass that pays for the class.
+  ///
+  /// In en, this message translates to:
+  /// **'No pass that pays for this class is on sale here.'**
+  String get classBuyNoPass;
+
+  /// Label over the choice of the pass to buy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get classBuyPass;
+
+  /// Opens the person's invoices to pay the held place's invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get classBuyPay;
+
+  /// A class whose place is held while its pass is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment'**
+  String get classBuyPending;
+
+  /// Lets a held place go before it is paid; its invoice is credited.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the place'**
+  String get classBuyRelease;
+
+  /// Said once a held place is released.
+  ///
+  /// In en, this message translates to:
+  /// **'The place was released and its invoice credited.'**
+  String get classBuyReleased;
+
+  /// On a class whose place is held: opens its pending purchase again.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume purchase'**
+  String get classBuyResume;
+
+  /// The business that sells the pass, named in the purchase dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller: {seller}'**
+  String classBuySeller(String seller);
+
+  /// Title of the dialog buying a place in a class with a pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a place in this class'**
+  String get classBuyTitle;
+
+  /// The total to pay for the chosen pass; amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {amount}'**
+  String classBuyTotal(String amount);
+
   /// #4993 the class directory when no class is coming.
   ///
   /// In en, this message translates to:
@@ -58416,6 +58536,12 @@ abstract class AppLocalizations {
   /// **'This pass cannot be frozen for these dates.'**
   String get refusalSessionFreezeRefused;
 
+  /// A purchase refused: the business does not sell passes to people who are not its clients.
+  ///
+  /// In en, this message translates to:
+  /// **'This business sells its passes to its clients only.'**
+  String get refusalSessionGuestPurchaseOff;
+
   /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
   ///
   /// In en, this message translates to:
@@ -58469,6 +58595,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The practitioner is already busy at that time.'**
   String get refusalSessionPractitionerTaken;
+
+  /// A purchase refused: the person released or let lapse a held place too recently.
+  ///
+  /// In en, this message translates to:
+  /// **'You let a held place go a moment ago. Please wait {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} before holding a class again.'**
+  String refusalSessionPurchaseCooldown(int minutes);
+
+  /// A purchase refused: the person already holds this class unpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This class is already held for you while its pass is paid. Resume that purchase.'**
+  String get refusalSessionPurchasePending;
 
   /// #3632 a session booking refused
   ///
@@ -58667,6 +58805,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This supplier belongs to another business'**
   String get refusalSessionSupplierElsewhere;
+
+  /// A purchase refused: the person holds as many unpaid class places as the business allows.
+  ///
+  /// In en, this message translates to:
+  /// **'You already hold {n, plural, one{{n} class place} other{{n} class places}} with an unpaid pass. Pay one, or wait until its hold ends, to buy another.'**
+  String refusalSessionTooManyUnpaid(int n);
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
@@ -67011,6 +67155,18 @@ abstract class AppLocalizations {
   /// **'How many minutes before a session staff and the door can check people in.'**
   String get settingHintSessionsCheckInOpensMinutes;
 
+  /// The hint of the unpaid class place limit.
+  ///
+  /// In en, this message translates to:
+  /// **'How many class places with an unpaid pass one person may hold at a time. Another is refused until one is paid or its hold ends.'**
+  String get settingHintSessionsClassMaxUnpaidPurchases;
+
+  /// The hint of the wait before the same class is held again.
+  ///
+  /// In en, this message translates to:
+  /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
+  String get settingHintSessionsClassReholdCooldownMinutes;
+
   /// #3637 the setting's hint
   ///
   /// In en, this message translates to:
@@ -68012,6 +68168,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: check-in opens (minutes before)'**
   String get settingLabelSessionsCheckInOpensMinutes;
+
+  /// The setting: how many class places with an unpaid pass one person may hold at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: unpaid places a person may hold'**
+  String get settingLabelSessionsClassMaxUnpaidPurchases;
+
+  /// The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: wait before holding a class again'**
+  String get settingLabelSessionsClassReholdCooldownMinutes;
 
   /// #3637 the setting: how a kept deposit is treated
   ///

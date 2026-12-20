@@ -56,6 +56,16 @@ class _NoClasses implements ClassDirectory {
 
   @override
   Future<void> reserve(String workspace, String id, String? cancel) async {}
+
+  @override
+  Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('the peek never buys a class');
+
+  @override
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+      throw UnimplementedError('the peek never buys a class');
+
+  @override
+  Future<ClassPurchase> release(String workspace, String purchase) => throw UnimplementedError('the peek never buys a class');
 }
 
 Finder _inPeek(Finder finder) =>
