@@ -49,11 +49,11 @@ $o$,
     raise exception 'this supplier already has a live contract of this amount and rhythm' using errcode = 'DKX14';
   end if;
 $n$);
-  if v_def is null then raise exception '1230: save_business_contract_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1231: save_business_contract_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $migration$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1230);
+select public.set_deskilo_schema_version(1231);

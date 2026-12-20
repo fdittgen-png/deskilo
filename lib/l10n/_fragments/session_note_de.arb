@@ -1,0 +1,15 @@
+{
+  "sessionNoteTitle": "Notiz zur Einheit",
+  "sessionNoteNone": "Keine Notiz zu dieser Einheit.",
+  "sessionNoteWrittenBy": "Geschrieben von {name}, {when}",
+  "sessionNoteWrittenAt": "Geschrieben {when}",
+  "sessionNoteWrite": "Notiz schreiben",
+  "sessionNoteEdit": "Notiz bearbeiten",
+  "sessionNoteField": "Notiz",
+  "sessionNoteHelper": "Nur Organisatorisches: der Raum, das Material, was Sie für diese Einheit wissen sollten. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören in die Kundenakte. Lassen Sie das Feld leer, um die Notiz zu entfernen.",
+  "sessionNoteSave": "Notiz speichern",
+  "sessionNoteSaved": "Die Notiz wurde gespeichert.",
+  "sessionNoteLost": "Die Antwort ist nicht angekommen. Erneut speichern ist sicher: die Einheit behält eine einzige Notiz.",
+  "refusalSessionNoteNotAssigned": "Diese Einheit gehört einer anderen leitenden Person.",
+  "demoNameSessionNote": "Das Studio Lumière ist ab 9:00 Uhr geheizt. Bitte bringen Sie ein Handtuch mit; die Matten liegen im Schrank neben der Tür."
+}

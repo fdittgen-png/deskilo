@@ -29,7 +29,7 @@ Future<String?> decideEvent(WidgetRef ref, String eventId,
         .error('events', 'respond failed', error: e, stackTrace: st);
     return serverErrorMessage(e) ?? '';
   }
-  invalidateBookingData(ref);
+  invalidateDecisionData(ref);
   return null;
 }
 
@@ -46,7 +46,7 @@ Future<({bool approved, bool pending})> decideEventAndRead(
 }) async {
   final events = ref.read(eventRepositoryProvider);
   await events.respond(eventId, accept: accept);
-  invalidateBookingData(ref);
+  invalidateDecisionData(ref);
   final event = await events.fetchEvent(eventId);
   return (
     approved: event?.status == EventStatus.confirmed ||

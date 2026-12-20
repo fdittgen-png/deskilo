@@ -11219,6 +11219,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameSalesFloor => 'Verkaufsfläche';
 
   @override
+  String get demoNameSessionNote =>
+      'Das Studio Lumière ist ab 9:00 Uhr geheizt. Bitte bringen Sie ein Handtuch mit; die Matten liegen im Schrank neben der Tür.';
+
+  @override
   String get demoNameShelfA => 'Regal A';
 
   @override
@@ -37170,6 +37174,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person ist nicht bei diesem Betrieb angestellt';
 
   @override
+  String get refusalSessionNoteNotAssigned =>
+      'Diese Einheit gehört einer anderen leitenden Person.';
+
+  @override
   String get refusalSessionNothingToTake =>
       'Nichts, was diese Person hält, bezahlt diese Sitzung.';
 
@@ -41203,6 +41211,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
+
+  @override
+  String get sessionNoteEdit => 'Notiz bearbeiten';
+
+  @override
+  String get sessionNoteField => 'Notiz';
+
+  @override
+  String get sessionNoteHelper =>
+      'Nur Organisatorisches: der Raum, das Material, was Sie für diese Einheit wissen sollten. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören in die Kundenakte. Lassen Sie das Feld leer, um die Notiz zu entfernen.';
+
+  @override
+  String get sessionNoteLost =>
+      'Die Antwort ist nicht angekommen. Erneut speichern ist sicher: die Einheit behält eine einzige Notiz.';
+
+  @override
+  String get sessionNoteNone => 'Keine Notiz zu dieser Einheit.';
+
+  @override
+  String get sessionNoteSave => 'Notiz speichern';
+
+  @override
+  String get sessionNoteSaved => 'Die Notiz wurde gespeichert.';
+
+  @override
+  String get sessionNoteTitle => 'Notiz zur Einheit';
+
+  @override
+  String get sessionNoteWrite => 'Notiz schreiben';
+
+  @override
+  String sessionNoteWrittenAt(String when) {
+    return 'Geschrieben $when';
+  }
+
+  @override
+  String sessionNoteWrittenBy(String name, String when) {
+    return 'Geschrieben von $name, $when';
+  }
 
   @override
   String get sessionNoticeBooked => 'Wenn eine Buchung bestätigt ist';

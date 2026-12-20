@@ -6123,6 +6123,7 @@
   "@demoNameSalesFloor": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameSessionNote": "Das Studio Lumière ist ab 9:00 Uhr geheizt. Bitte bringen Sie ein Handtuch mit; die Matten liegen im Schrank neben der Tür.",
   "demoNameShelfA": "Regal A",
   "@demoNameShelfA": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -20443,6 +20444,7 @@
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
   "refusalSessionNotARecurrence": "Dieser Eintrag hat an diesem Tag keine Sitzung.",
   "refusalSessionNotAnEmployee": "Diese Person ist nicht bei diesem Betrieb angestellt",
+  "refusalSessionNoteNotAssigned": "Diese Einheit gehört einer anderen leitenden Person.",
   "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
   "refusalSessionOfferExpired": "Der für Sie gehaltene Platz ist an die nächste Person gegangen.",
   "@refusalSessionOfferExpired": {
@@ -23487,6 +23489,17 @@
   "sessionHoursWeekday": "Tag",
   "sessionHoursWeekly": "Wochenzeiten",
   "sessionNameRequired": "Geben Sie einen Namen ein.",
+  "sessionNoteEdit": "Notiz bearbeiten",
+  "sessionNoteField": "Notiz",
+  "sessionNoteHelper": "Nur Organisatorisches: der Raum, das Material, was Sie für diese Einheit wissen sollten. Gesundheit oder Falldetails einer Kundin oder eines Kunden gehören in die Kundenakte. Lassen Sie das Feld leer, um die Notiz zu entfernen.",
+  "sessionNoteLost": "Die Antwort ist nicht angekommen. Erneut speichern ist sicher: die Einheit behält eine einzige Notiz.",
+  "sessionNoteNone": "Keine Notiz zu dieser Einheit.",
+  "sessionNoteSave": "Notiz speichern",
+  "sessionNoteSaved": "Die Notiz wurde gespeichert.",
+  "sessionNoteTitle": "Notiz zur Einheit",
+  "sessionNoteWrite": "Notiz schreiben",
+  "sessionNoteWrittenAt": "Geschrieben {when}",
+  "sessionNoteWrittenBy": "Geschrieben von {name}, {when}",
   "sessionNoticeBooked": "Wenn eine Buchung bestätigt ist",
   "sessionNoticeReminder": "Eine Erinnerung vor Beginn der Einheit",
   "sessionNoticesIntro": "Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.",

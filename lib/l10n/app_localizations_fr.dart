@@ -11241,6 +11241,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameSalesFloor => 'Surface de vente';
 
   @override
+  String get demoNameSessionNote =>
+      'Le Studio Lumière est chauffé dès 9 h. Merci d\'apporter une serviette ; les tapis sont dans le placard près de la porte.';
+
+  @override
   String get demoNameShelfA => 'Étagère A';
 
   @override
@@ -37216,6 +37220,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette personne n’est pas salariée de cette entreprise';
 
   @override
+  String get refusalSessionNoteNotAssigned =>
+      'Cette séance est celle d\'un autre intervenant.';
+
+  @override
   String get refusalSessionNothingToTake =>
       'Rien de ce que cette personne détient ne paie cette séance.';
 
@@ -41253,6 +41261,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Donnez-lui un nom.';
+
+  @override
+  String get sessionNoteEdit => 'Modifier la note';
+
+  @override
+  String get sessionNoteField => 'Contenu de la note';
+
+  @override
+  String get sessionNoteHelper =>
+      'Logistique uniquement : la salle, le matériel, ce qu\'il faut savoir pour cette séance. La santé d\'un client ou les détails de son dossier relèvent du dossier client. Laissez le champ vide pour supprimer la note.';
+
+  @override
+  String get sessionNoteLost =>
+      'La réponse n\'est pas arrivée. Vous pouvez enregistrer à nouveau sans risque : la séance garde une seule note.';
+
+  @override
+  String get sessionNoteNone => 'Aucune note pour cette séance.';
+
+  @override
+  String get sessionNoteSave => 'Enregistrer la note';
+
+  @override
+  String get sessionNoteSaved => 'La note a été enregistrée.';
+
+  @override
+  String get sessionNoteTitle => 'Note de la séance';
+
+  @override
+  String get sessionNoteWrite => 'Écrire une note';
+
+  @override
+  String sessionNoteWrittenAt(String when) {
+    return 'Écrite $when';
+  }
+
+  @override
+  String sessionNoteWrittenBy(String name, String when) {
+    return 'Écrite par $name, $when';
+  }
 
   @override
   String get sessionNoticeBooked => 'Quand une réservation est confirmée';

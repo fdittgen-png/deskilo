@@ -43,6 +43,7 @@ enum DemoName {
   size,
   red,
   blue,
+  sessionNote,
 }
 
 /// The language the Demo's names are written in, fixed when its data is built.
@@ -77,6 +78,7 @@ abstract final class DemoNames {
       DemoName.installationCable => l.demoNameInstallationCable,
       DemoName.tenClassCard => l.demoNameTenClassCard,
       DemoName.trialClass => l.demoNameTrialClass,
+      DemoName.sessionNote => l.demoNameSessionNote, // #5253
       _ => _stock(l, name),
     };
   }

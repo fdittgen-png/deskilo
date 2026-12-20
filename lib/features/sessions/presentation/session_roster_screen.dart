@@ -7,7 +7,7 @@
 // a request validators decide (1178), the place unchanged until they do. #3635 -- and someone who walks in is added
 // from here: booked and checked in in one step. #5254 -- a command whose answer was lost waits on the device: its place
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
-// review" until someone has seen it.
+// review" until someone has seen it. #5253 -- the session's logistical note stands above its people.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,6 +33,7 @@ import '../application/session_roster_commands.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
+import 'session_note_card.dart';
 import 'session_roster_words.dart';
 import 'session_walk_in_sheet.dart';
 
@@ -140,6 +141,8 @@ class _Places extends ConsumerWidget {
             key: const ValueKey('roster-closed'),
           ),
         ],
+        // #5253 -- the session's logistical note, for whoever may see it
+        SessionNoteCard(workspaceId: workspaceId, sessionId: roster.sessionId),
         const FormGap(),
         Text(
           lexiconText(

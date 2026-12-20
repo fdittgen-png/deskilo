@@ -148,8 +148,26 @@ Future<int> myPendingEventCount(Ref ref) async =>
 /// #577 — the provider sets come from the SAME table → providers map the
 /// realtime invalidator uses, so the local and remote freshness paths
 /// cannot drift apart again.
-void invalidateBookingData(WidgetRef ref) {
-  for (final table in bookingMutationTables) {
+///
+/// Called after a booking, a cancellation or a money action. It leaves the
+/// members alone; a decision that can admit a member calls
+/// [invalidateDecisionData].
+void invalidateBookingData(WidgetRef ref) =>
+    _invalidateTables(ref, bookingMutationTables);
+
+/// Invalidates what a decision on a pending event can change: the booking
+/// data, and the members, because an accepted join makes its person a
+/// member. Called by decideEvent, decideEventAndRead and the events feed's
+/// pull to refresh. A booking calls [invalidateBookingData] instead: the
+/// members also drive the plan, and re-reading it after every booking is
+/// four wasted round trips.
+void invalidateDecisionData(WidgetRef ref) =>
+    _invalidateTables(ref, decisionMutationTables);
+
+/// Invalidates every provider the shared table map lists for [tables], the
+/// same map the realtime feed reads, so both freshness paths agree.
+void _invalidateTables(WidgetRef ref, List<String> tables) {
+  for (final table in tables) {
     for (final provider in ref.read(invalidationLookupProvider)(table).providers) {
       ref.invalidate(provider);
     }

@@ -154,7 +154,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
   }
 
   Widget _emptyFeed(AppLocalizations l10n) => RefreshIndicator(
-                onRefresh: () async => invalidateBookingData(ref),
+                onRefresh: () async => invalidateDecisionData(ref),
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
@@ -222,7 +222,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
   }
 
   Widget _refreshable(List<Widget> children) => RefreshIndicator(
-    onRefresh: () async => invalidateBookingData(ref),
+    onRefresh: () async => invalidateDecisionData(ref),
     child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: children),
   );
 
