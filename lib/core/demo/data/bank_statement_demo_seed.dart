@@ -37,7 +37,8 @@ const _demoBankFeeCents = 950;
 /// #5201 -- the internet of the month, debited with no bill behind it.
 const _demoInternetCents = 4990;
 
-/// #5203 -- the lessor's debit of the month: the lease's rent and service charge advance (demo_lease_seed.dart).
+/// #5203 -- the lessor's debit of the month: the lease's rent and service charge advance (demo_lease_seed.dart) in
+/// one debit; one bill recorded from it is matched to both.
 const _demoRentAndChargesCents = 222000 + 15000;
 
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
@@ -123,7 +124,6 @@ FakeBankStatementRepository seedDemoBankStatements(
     line(8, _demoDeclaredCents, text: 'Invoices March to May', payer: 'Atelier Nord'),
     // #5201 -- the internet of the month, debited with no bill behind it: the bill is recorded from the line.
     line(10, -_demoInternetCents, text: 'Fibre subscription', payer: 'Fibre Nord'),
-    // #5203 -- the rent and the advance of the month in one debit: one bill from it is matched to both.
     line(14, -_demoRentAndChargesCents, text: 'Loyer et charges', payer: 'SCI LES REMPARTS'),
     // #5202 -- one transfer for two bills of the space: each is paid from it in turn.
     if (pair.length == 2)
