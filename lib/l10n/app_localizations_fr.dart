@@ -9265,6 +9265,103 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get classBuyAction => 'Acheter pour ce cours';
+
+  @override
+  String classBuyCancelPolicy(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Annulation gratuite jusqu’à $hours heures avant le cours',
+      one: 'Annulation gratuite jusqu’à $hours heure avant le cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBuyConfirm => 'Acheter et réserver la place';
+
+  @override
+  String get classBuyCovered =>
+      'Un abonnement que vous détenez paie déjà ce cours.';
+
+  @override
+  String classBuyHeldUntil(int minutes, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Place réservée jusqu’à $time (encore $minutes minutes)',
+      one: 'Place réservée jusqu’à $time (encore $minutes minute)',
+      zero: 'Votre réservation a expiré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyHoldFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other:
+          'Votre place vous est réservée $minutes minutes pendant que vous payez.',
+      one:
+          'Votre place vous est réservée $minutes minute pendant que vous payez.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyLate(String amount, String outcome) {
+    return '$amount sont arrivés après l’expiration de votre réservation : $outcome';
+  }
+
+  @override
+  String get classBuyLateKept => 'gardé comme avoir';
+
+  @override
+  String get classBuyLateOpen =>
+      'l’établissement vous le rembourse ou le garde comme avoir';
+
+  @override
+  String get classBuyLateRefunded => 'remboursé';
+
+  @override
+  String get classBuyNoPass =>
+      'Aucun abonnement payant ce cours n’est en vente ici.';
+
+  @override
+  String get classBuyPass => 'Abonnement';
+
+  @override
+  String get classBuyPay => 'Payer';
+
+  @override
+  String get classBuyPending => 'En attente de paiement';
+
+  @override
+  String get classBuyRelease => 'Libérer la place';
+
+  @override
+  String get classBuyReleased =>
+      'La place a été libérée et sa facture annulée par un avoir.';
+
+  @override
+  String get classBuyResume => 'Reprendre l’achat';
+
+  @override
+  String classBuySeller(String seller) {
+    return 'Vendeur : $seller';
+  }
+
+  @override
+  String get classBuyTitle => 'Acheter une place dans ce cours';
+
+  @override
+  String classBuyTotal(String amount) {
+    return 'Total : $amount';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Aucun cours à venir.';
 
   @override
@@ -37304,6 +37401,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette carte ne peut pas être gelée pour ces dates.';
 
   @override
+  String get refusalSessionGuestPurchaseOff =>
+      'Cet établissement ne vend ses abonnements qu’à ses clients.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Un intervenant se lie à un membre depuis la fiche du membre.';
 
@@ -37338,6 +37439,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionPractitionerTaken =>
       'L\'intervenant est déjà pris à ce moment-là.';
+
+  @override
+  String refusalSessionPurchaseCooldown(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '$minutes minute',
+    );
+    return 'Vous avez libéré une place réservée il y a peu. Veuillez attendre $_temp0 avant de réserver à nouveau un cours.';
+  }
+
+  @override
+  String get refusalSessionPurchasePending =>
+      'Ce cours vous est déjà réservé pendant le paiement de son abonnement. Reprenez cet achat.';
 
   @override
   String get refusalSessionRequestReused =>
@@ -37467,6 +37583,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionSupplierElsewhere =>
       'Ce fournisseur appartient à une autre entreprise';
+
+  @override
+  String refusalSessionTooManyUnpaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places de cours',
+      one: '$n place de cours',
+    );
+    return 'Vous réservez déjà $_temp0 dont l’abonnement n’est pas payé. Payez-en une, ou attendez l’expiration de sa réservation, pour en acheter une autre.';
+  }
 
   @override
   String get refusalStockConfig =>
@@ -42940,6 +43067,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de minutes avant une séance l\'équipe et l\'entrée peuvent pointer les personnes.';
 
   @override
+  String get settingHintSessionsClassMaxUnpaidPurchases =>
+      'Nombre de places de cours dont l’abonnement n’est pas encore payé qu’une personne peut réserver en même temps. Une autre est refusée tant qu’aucune n’est payée ou que sa réservation n’a pas expiré.';
+
+  @override
+  String get settingHintSessionsClassReholdCooldownMinutes =>
+      'Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Comment un acompte payé est traité quand le rendez-vous est annulé après l’annulation gratuite ou que la personne ne vient pas : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Tant que vous n’avez pas choisi, il est rendu. Confirmez ce choix avec votre comptable.';
 
@@ -43575,6 +43710,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Cours : ouverture du pointage (minutes avant)';
+
+  @override
+  String get settingLabelSessionsClassMaxUnpaidPurchases =>
+      'Cours : places impayées qu’une personne peut réserver';
+
+  @override
+  String get settingLabelSessionsClassReholdCooldownMinutes =>
+      'Cours : délai avant de réserver à nouveau un cours';
 
   @override
   String get settingLabelSessionsKeptDepositTreatment =>

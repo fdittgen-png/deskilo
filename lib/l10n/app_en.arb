@@ -12063,6 +12063,122 @@
       }
     }
   },
+  "classBuyAction": "Buy for this class",
+  "@classBuyAction": {
+    "description": "On a priced class in the class directory: opens the purchase of a pass that pays for it."
+  },
+  "classBuyCancelPolicy": "{hours, plural, one{Free cancellation until {hours} hour before the class} other{Free cancellation until {hours} hours before the class}}",
+  "@classBuyCancelPolicy": {
+    "description": "The cancellation policy of the class, in hours before it starts.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "classBuyConfirm": "Buy and hold the place",
+  "@classBuyConfirm": {
+    "description": "The action buying the chosen pass; the place is then held while it is paid."
+  },
+  "classBuyCovered": "A pass you hold already pays for this class.",
+  "@classBuyCovered": {
+    "description": "In the purchase dialog: nothing needs buying, the class is booked with what the person holds."
+  },
+  "classBuyHeldUntil": "{minutes, plural, =0{Your hold has ended} one{Place held until {time} ({minutes} minute left)} other{Place held until {time} ({minutes} minutes left)}}",
+  "@classBuyHeldUntil": {
+    "description": "Until when a bought place is held and how many minutes are left; 0 once the hold has ended.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classBuyHoldFor": "{minutes, plural, one{Your place is held for {minutes} minute while you pay.} other{Your place is held for {minutes} minutes while you pay.}}",
+  "@classBuyHoldFor": {
+    "description": "How long a bought place is held while its invoice is paid, before buying.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "classBuyLate": "{amount} arrived after your hold ended: {outcome}",
+  "@classBuyLate": {
+    "description": "Money that arrived after a held place was let go, and what the business does with it; amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "classBuyLateKept": "kept as your credit",
+  "@classBuyLateKept": {
+    "description": "Late money the business keeps as the person's credit."
+  },
+  "classBuyLateOpen": "the business refunds it or keeps it as your credit",
+  "@classBuyLateOpen": {
+    "description": "Late money not yet settled by the business."
+  },
+  "classBuyLateRefunded": "refunded",
+  "@classBuyLateRefunded": {
+    "description": "Late money the business refunded."
+  },
+  "classBuyNoPass": "No pass that pays for this class is on sale here.",
+  "@classBuyNoPass": {
+    "description": "In the purchase dialog: the business sells no pass that pays for the class."
+  },
+  "classBuyPass": "Pass",
+  "@classBuyPass": {
+    "description": "Label over the choice of the pass to buy."
+  },
+  "classBuyPay": "Pay",
+  "@classBuyPay": {
+    "description": "Opens the person's invoices to pay the held place's invoice."
+  },
+  "classBuyPending": "Awaiting payment",
+  "@classBuyPending": {
+    "description": "A class whose place is held while its pass is paid."
+  },
+  "classBuyRelease": "Release the place",
+  "@classBuyRelease": {
+    "description": "Lets a held place go before it is paid; its invoice is credited."
+  },
+  "classBuyReleased": "The place was released and its invoice credited.",
+  "@classBuyReleased": {
+    "description": "Said once a held place is released."
+  },
+  "classBuyResume": "Resume purchase",
+  "@classBuyResume": {
+    "description": "On a class whose place is held: opens its pending purchase again."
+  },
+  "classBuySeller": "Seller: {seller}",
+  "@classBuySeller": {
+    "description": "The business that sells the pass, named in the purchase dialog.",
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "classBuyTitle": "Buy a place in this class",
+  "@classBuyTitle": {
+    "description": "Title of the dialog buying a place in a class with a pass."
+  },
+  "classBuyTotal": "Total: {amount}",
+  "@classBuyTotal": {
+    "description": "The total to pay for the chosen pass; amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "classDirectoryEmpty": "No upcoming classes here.",
   "@classDirectoryEmpty": {
     "description": "#4993 the class directory when no class is coming."
@@ -48632,6 +48748,10 @@
   "@refusalSessionFreezeRefused": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
+  "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
+  "@refusalSessionGuestPurchaseOff": {
+    "description": "A purchase refused: the business does not sell passes to people who are not its clients."
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
@@ -48667,6 +48787,20 @@
   "refusalSessionPractitionerTaken": "The practitioner is already busy at that time.",
   "@refusalSessionPractitionerTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionPractitionerTaken"
+  },
+  "refusalSessionPurchaseCooldown": "You let a held place go a moment ago. Please wait {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} before holding a class again.",
+  "@refusalSessionPurchaseCooldown": {
+    "description": "A purchase refused: the person released or let lapse a held place too recently.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "refusalSessionPurchasePending": "This class is already held for you while its pass is paid. Resume that purchase.",
+  "@refusalSessionPurchasePending": {
+    "description": "A purchase refused: the person already holds this class unpaid."
   },
   "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
   "@refusalSessionRequestReused": {
@@ -48799,6 +48933,16 @@
   "refusalSessionSupplierElsewhere": "This supplier belongs to another business",
   "@refusalSessionSupplierElsewhere": {
     "description": "#4352 practitioner engagements: the server refused a supplier of another business"
+  },
+  "refusalSessionTooManyUnpaid": "You already hold {n, plural, one{{n} class place} other{{n} class places}} with an unpaid pass. Pay one, or wait until its hold ends, to buy another.",
+  "@refusalSessionTooManyUnpaid": {
+    "description": "A purchase refused: the person holds as many unpaid class places as the business allows.",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "1"
+      }
+    }
   },
   "refusalStockConfig": "This stock configuration is not valid: the field it names says why.",
   "@refusalStockConfig": {
@@ -55500,6 +55644,14 @@
   "@settingHintSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: hint of sessions.check_in_opens_minutes"
   },
+  "settingHintSessionsClassMaxUnpaidPurchases": "How many class places with an unpaid pass one person may hold at a time. Another is refused until one is paid or its hold ends.",
+  "@settingHintSessionsClassMaxUnpaidPurchases": {
+    "description": "The hint of the unpaid class place limit."
+  },
+  "settingHintSessionsClassReholdCooldownMinutes": "How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.",
+  "@settingHintSessionsClassReholdCooldownMinutes": {
+    "description": "The hint of the wait before the same class is held again."
+  },
   "settingHintSessionsKeptDepositTreatment": "How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.",
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
@@ -56172,6 +56324,14 @@
   "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
   "@settingLabelSessionsCheckInOpensMinutes": {
     "description": "#3635 settings: label of sessions.check_in_opens_minutes"
+  },
+  "settingLabelSessionsClassMaxUnpaidPurchases": "Classes: unpaid places a person may hold",
+  "@settingLabelSessionsClassMaxUnpaidPurchases": {
+    "description": "The setting: how many class places with an unpaid pass one person may hold at once."
+  },
+  "settingLabelSessionsClassReholdCooldownMinutes": "Classes: wait before holding a class again",
+  "@settingLabelSessionsClassReholdCooldownMinutes": {
+    "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
   },
   "settingLabelSessionsKeptDepositTreatment": "Appointments: a deposit kept",
   "@settingLabelSessionsKeptDepositTreatment": {

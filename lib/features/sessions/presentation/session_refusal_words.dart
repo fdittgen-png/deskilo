@@ -58,7 +58,25 @@ String _bookedWords(AppLocalizations l10n, String? details) => switch (details) 
 };
 
 /// A booking refused (1078): the reason the detail names.
-String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionRefusal.of(DkCode.dko08, details).reason) {
+String _bookingWords(AppLocalizations l10n, String? details) {
+  final reason = SessionRefusal.of(DkCode.dko08, details).reason;
+  return _purchaseWords(l10n, reason, details) ?? _placeWords(l10n, reason, details);
+}
+
+/// A class place bought refused: the person's unpaid places, this class held already, a held place let go a moment ago,
+/// or a business selling to its clients only; null for any other reason.
+String? _purchaseWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {
+  SessionBookingRefusal.tooManyUnpaid => l10n.refusalSessionTooManyUnpaid(
+      _detailNumber(details, 'max') ?? SettingDefaults.sessionsClassMaxUnpaidPurchases),
+  SessionBookingRefusal.purchasePending => l10n.refusalSessionPurchasePending,
+  SessionBookingRefusal.purchaseCooldown => l10n.refusalSessionPurchaseCooldown(
+      _detailNumber(details, 'minutes') ?? SettingDefaults.sessionsClassReholdCooldownMinutes),
+  SessionBookingRefusal.guestPurchaseOff => l10n.refusalSessionGuestPurchaseOff,
+  _ => null,
+};
+
+/// A place refused for any other reason the detail names.
+String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? details) => switch (reason) {
   SessionBookingRefusal.notOpen => l10n.refusalSessionBookingNotOpen,
   SessionBookingRefusal.closed => l10n.refusalSessionBookingClosed,
   SessionBookingRefusal.full || SessionBookingRefusal.waitingClosed => l10n.refusalSessionBookingFull,
@@ -77,8 +95,13 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
   SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
   SessionBookingRefusal.clientName => l10n.refusalSessionClientName,
-  SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
+  // not bookable, and the purchase reasons answered above
+  _ => l10n.refusalSessionBookingNotBookable,
 };
+
+/// The number the refusal's detail names under [key], when it names one.
+int? _detailNumber(String? details, String key) =>
+    int.tryParse(RegExp('"$key":\\s*(\\d+)').firstMatch(details ?? '')?.group(1) ?? '');
 
 /// A roster command refused (1097): the reason the detail names.
 String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRosterRefusal.ofDetails(details)) {

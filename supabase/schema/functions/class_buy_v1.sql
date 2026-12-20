@@ -1,0 +1,120 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.class_buy_v1(p_workspace uuid, p_request_id uuid, p_session uuid, p_product uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  actor uuid := public.class_account_v1();
+  v_who public.members;
+  v_done jsonb;
+  v_s public.sessions;
+  v_p public.session_entitlement_products;
+  v_b public.session_bookings;
+  v_pp public.session_place_purchases;
+  v_sale jsonb;
+  v_hold timestamptz;
+  v_max int;
+  v_wait int;
+begin
+  if p_request_id is null or p_session is null then
+    perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'a purchase names its request and its class');
+  end if;
+  v_who := public.class_buyer_of(p_workspace, actor);
+  -- an account that is no member of the business buys no place: buying as a guest is a later item, and until then a
+  -- pass is invoiced to members only. Refused before anything is written.
+  if v_who.id is null then
+    perform public.refuse('DKO08', '{"reason": "guest_purchase_off"}'::jsonb, 'this business sells passes to its members only');
+  end if;
+  if not public.session_may_act_for(p_workspace, v_who.id) then
+    perform public.refuse('DKN01', null, 'not allowed to book for this person');
+  end if;
+  v_done := public.session_request_begin(p_workspace, p_request_id, 'book',
+    md5(concat_ws('|', 'class_buy', actor, p_session, coalesce(p_product::text, 'none'))));
+  if v_done is not null then
+    return v_done;
+  end if;
+  -- the person's lock, then the session's, taken here as the booking core takes them, so they stay held for the whole
+  -- purchase: the attempt below that is rolled back to its savepoint does not let them go between two judgements
+  perform pg_advisory_xact_lock(hashtextextended('session_member:' || v_who.id::text, 0));
+  select * into v_s from public.sessions s where s.workspace_id = p_workspace and s.id = p_session for update;
+  if v_s.id is null or not public.class_visible_v1(v_s) then
+    perform public.refuse('DKN01', null, 'this class is not open to you');
+  end if;
+  -- one hold per person and class: the pending purchase is resumed from the offer, never held a second time (the same
+  -- request is answered above as it was)
+  if exists (select 1 from public.session_place_purchases pp join public.session_bookings b on b.id = pp.booking_id
+              where pp.session_id = v_s.id and pp.state = 'held' and b.member_id = v_who.id) then
+    perform public.refuse('DKO08', '{"reason": "purchase_pending"}'::jsonb, 'this person already holds this class unpaid');
+  end if;
+  -- a place the person already has (or waits for) is answered as it stands: a second one would break the one live
+  -- booking per person and session
+  select * into v_b from public.session_bookings b
+   where b.session_id = v_s.id and b.member_id = v_who.id and b.state in ('booked', 'attended', 'waiting');
+  if v_b.id is not null then
+    return public.session_request_end(p_workspace, p_request_id, jsonb_build_object('state', v_b.state,
+      'booking_id', v_b.id, 'session_id', v_s.id, 'replayed', false));
+  end if;
+  -- a free class, or one what the person holds pays for, is booked as the directory books it; only "nothing pays for
+  -- it" (DKO03) goes on to the purchase, every other refusal of the core stands
+  begin
+    v_b := public.session_book_core(p_workspace, v_s.id, v_who.id, false);
+  exception when sqlstate 'DKO03' then
+    v_b := null;
+  end;
+  if v_b.id is not null then
+    return public.session_request_end(p_workspace, p_request_id, jsonb_build_object('state', v_b.state,
+      'booking_id', v_b.id, 'session_id', v_s.id, 'replayed', false));
+  end if;
+  -- at most sessions.class_max_unpaid_purchases unpaid places per person, counted under the person's lock: each hold
+  -- keeps a place from everyone else and issues an invoice, so one person cannot hold many classes at once unpaid
+  v_max := (public.session_rule_setting(p_workspace, 'sessions.class_max_unpaid_purchases') #>> '{}')::int;
+  if (select count(*) from public.session_place_purchases pp join public.session_bookings b on b.id = pp.booking_id
+       where pp.workspace_id = p_workspace and pp.state = 'held' and b.member_id = v_who.id) >= v_max then
+    perform public.refuse('DKO08', jsonb_build_object('reason', 'too_many_unpaid', 'max', v_max),
+                          'this person holds as many unpaid places as the business allows');
+  end if;
+  -- after a hold of any class that ended or was released, the person waits sessions.class_rehold_cooldown_minutes
+  -- before the next one: holding and letting go in a loop, of one class or across several, would keep places from the
+  -- waiting lists and issue an invoice each time. Per person, not per class, so turning from class to class is bounded.
+  v_wait := (public.session_rule_setting(p_workspace, 'sessions.class_rehold_cooldown_minutes') #>> '{}')::int;
+  if v_wait > 0 and exists (select 1 from public.session_place_purchases pp join public.session_bookings b on b.id = pp.booking_id
+                             where pp.workspace_id = p_workspace and pp.state = 'lapsed' and b.member_id = v_who.id
+                               and pp.lapsed_at > now() - make_interval(mins => v_wait)) then
+    perform public.refuse('DKO08', jsonb_build_object('reason', 'purchase_cooldown', 'minutes', v_wait),
+                          'this person let a held place go a moment ago');
+  end if;
+  -- refused before anything is written: a pass that does not pay for this class, or a purchase this business could not
+  -- invoice and credit again when its hold ends
+  v_p := public.session_entitlement_product_for_sale(p_workspace, p_product, v_who.id);
+  if not public.session_place_product_applies(v_p, v_s) then
+    perform public.refuse('DKO07', '{"reason": "product_unknown"}'::jsonb, 'this pass does not pay for this class');
+  end if;
+  if not (public.feature_effective(p_workspace, 'standaloneInvoicing')
+          and public.feature_effective(p_workspace, 'invoiceCreditNotes')) then
+    perform public.refuse('DKO08', '{"reason": "payment_needed"}'::jsonb,
+                          'a place is bought where its invoice can be issued and credited');
+  end if;
+  -- held until the hold time ends, at most until the class starts
+  v_hold := least(now() + make_interval(mins => (public.session_rule_setting(p_workspace, 'sessions.appointment_hold_minutes')
+                                                 #>> '{}')::int), v_s.starts_at);
+  v_b := public.session_book_core(p_workspace, v_s.id, v_who.id, false, false, v_hold);
+  -- the sale's invoice is issued on the buyer's action, its issuer the buyer: nothing here waits on a payment provider,
+  -- the person pays the invoice afterwards through the payment path, and the hold is a state, not a lock. It is issued
+  -- now and not when the payment starts: the payment path (an online claim, a transfer matched to it) pays an issued
+  -- invoice, never a draft, so the caps above bound how many a person can cause. The sale's request id is the
+  -- purchase's own, per buyer: a client's request id never names another sale.
+  v_sale := public.session_entitlement_sell_core(p_workspace, md5('class_buy_sale:' || p_request_id::text || actor::text)::uuid,
+                                                 v_who.id, v_p.id, null, v_who);
+  insert into public.session_place_purchases (workspace_id, session_id, booking_id, entitlement_id, invoice_id, request_id,
+                                              amount_minor, currency, hold_until)
+  select p_workspace, v_s.id, v_b.id, (v_sale ->> 'entitlement_id')::uuid, i.id, p_request_id, i.total_cents, i.currency,
+         v_hold
+    from public.invoices i where i.id = (v_sale ->> 'invoice_id')::uuid
+  returning * into v_pp;
+  return public.session_request_end(p_workspace, p_request_id, public.session_place_purchase_answer(v_pp)
+                                    || '{"replayed": false}'::jsonb);
+end;
+$function$
