@@ -38838,6 +38838,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportPreviewFit => 'Ajustar al ancho';
 
   @override
+  String reportPreviewGlyphGap(String characters) {
+    return 'No se imprime: la fuente del documento no tiene glifo para $characters. Estos caracteres faltan en el PDF.';
+  }
+
+  @override
   String reportPreviewOfInvoice(String number, String period) {
     return 'Vista rápida — $number, $period';
   }
