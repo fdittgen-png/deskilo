@@ -12,8 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/expense_category.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
@@ -21,7 +19,7 @@ import '../expense_category_names.dart';
 import '../screens/money_view_data.dart';
 
 /// The category of [supplierId]'s last bill that named one still on offer; null for none. [purchases] newest first.
-String? lastBillCategory(List<PurchaseSummary> purchases, String? supplierId, List<ExpenseCategory> active) {
+String? _lastBillCategory(List<PurchaseSummary> purchases, String? supplierId, List<ExpenseCategory> active) {
   if (supplierId == null) return null;
   final offered = {for (final c in active) c.id};
   for (final p in purchases) {
@@ -60,10 +58,14 @@ class _PurchaseBillCategoryFieldState extends ConsumerState<PurchaseBillCategory
   /// Bumped when a proposal lands, so the field shows it.
   var _proposed = 0;
 
+  /// The business keeps its expense categories, as the last build read it.
+  var _on = false;
+
   @override
   void initState() {
     super.initState();
-    unawaited(_propose());
+    // The first proposal once the gate is read.
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_propose()));
   }
 
   @override
@@ -72,14 +74,12 @@ class _PurchaseBillCategoryFieldState extends ConsumerState<PurchaseBillCategory
     if (old.supplierId != widget.supplierId) unawaited(_propose());
   }
 
-  bool get _on => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.expenseCategories);
-
   Future<void> _propose() async {
     final supplier = widget.supplierId;
     if (_chosen || !_on) return;
     final String? proposal;
     try {
-      proposal = lastBillCategory(
+      proposal = _lastBillCategory(
         await ref.read(purchasesProvider(widget.workspaceId).future),
         supplier,
         activeExpenseCategories(await ref.read(expenseCategoriesProvider(widget.workspaceId).future)),
@@ -98,7 +98,8 @@ class _PurchaseBillCategoryFieldState extends ConsumerState<PurchaseBillCategory
 
   @override
   Widget build(BuildContext context) {
-    if (!MoneyViewData.gates(ref).expenseCategoriesOn) return const SizedBox.shrink();
+    _on = MoneyViewData.gates(ref).expenseCategoriesOn;
+    if (!_on) return const SizedBox.shrink();
     final l10n = context.l10n;
     ref.watch(purchasesProvider(widget.workspaceId)); // held while the proposal reads it
     final all = ref.watch(expenseCategoriesProvider(widget.workspaceId)).value;
