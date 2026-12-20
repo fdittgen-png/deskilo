@@ -9413,6 +9413,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette fonction est désactivée dans cette entreprise.';
 
   @override
+  String closureDayImportedFrom(
+    String source,
+    String year,
+    String region,
+    String date,
+  ) {
+    return 'Importé de $source ($year, $region), confirmé pour la dernière fois le $date';
+  }
+
+  @override
   String get coOwnerAction => 'Copropriété';
 
   @override
@@ -19798,14 +19808,62 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get holidayImportConfirmRefresh =>
+      'Confirmer la liste (rien de nouveau à importer)';
+
+  @override
+  String get holidayImportCoverageUnknown =>
+      'La source ne donne aucun jour férié régional pour ce pays ou cette année. Les jours fériés régionaux sont inconnus ici, pas absents : vérifiez vous-même le calendrier de votre région.';
+
+  @override
+  String get holidayImportDuplicatesTitle =>
+      'Listés plusieurs fois à la même date ; le premier nom est retenu :';
+
+  @override
   String get holidayImportFailed =>
       'Les jours fériés n\'ont pas pu être vérifiés ni importés. Rien n\'a été modifié.';
+
+  @override
+  String holidayImportLastRefresh(String date) {
+    return 'Déjà importé pour cette année et cette région, confirmé pour la dernière fois le $date. Les nouveaux jours ne sont pas cochés : un jour férié où vous restez ouvert le reste.';
+  }
 
   @override
   String get holidayImportNationwide => 'Jours fériés nationaux uniquement';
 
   @override
+  String holidayImportOriginChanged(String previous) {
+    return 'Renommé par la source ; aujourd’hui « $previous »';
+  }
+
+  @override
+  String get holidayImportOriginLocal =>
+      'Déjà l’un de vos propres jours de fermeture : conservé tel quel';
+
+  @override
+  String get holidayImportOriginOther =>
+      'Déjà importé pour une autre région ou une autre année : conservé tel quel';
+
+  @override
+  String get holidayImportOriginSame => 'Déjà importé';
+
+  @override
   String get holidayImportRegion => 'Région';
+
+  @override
+  String get holidayImportRemovedTitle =>
+      'Plus listés par la source. Ils restent dans votre calendrier ; retirez-en un à la main si l’espace ouvre ce jour-là.';
+
+  @override
+  String holidayImportRenamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours de fermeture renommés',
+      one: '$count jour de fermeture renommé',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get holidayImportRetry => 'Réessayer';

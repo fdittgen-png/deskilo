@@ -4952,6 +4952,7 @@ routine public.identity_status_reissue() -> integer | function | definer | volat
 routine public.import_bank_statement_v1(p_workspace_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0c7884b1300e
 routine public.import_bank_statement_v2(p_workspace_id uuid, p_bank_account_id uuid, p_statement jsonb, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e53b67f01d04
 routine public.import_closure_days(p_workspace_id uuid, p_days jsonb, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e99f11021cb3
+routine public.import_closure_days_v2(p_workspace_id uuid, p_days jsonb, p_source jsonb, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a74adb5ef6b6
 routine public.import_floor_plan(p_workspace_id uuid, p_plan jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:bc90d83d1544
 routine public.import_floor_plan_v2(p_workspace_id uuid, p_plan jsonb, p_accessories jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:f20c38cf0ab5
 routine public.import_floor_plan_v3(p_workspace_id uuid, p_plan jsonb, p_accessories jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:0d1d17272fcd

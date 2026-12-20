@@ -19,14 +19,25 @@
 // Pure Dart: no Flutter, no l10n, no HTTP.
 library;
 
+import 'package:meta/meta.dart';
+
 import 'holiday_regions.dart';
 
 /// The one open-data source, as the sheet credits it.
 const holidaySourceName = 'Nager.Date (date.nager.at)';
 
+/// The version of [holidaySourceCoverage]: the day it was measured. An
+/// imported closure day keeps it (`closure_days.source_coverage`, #5119),
+/// so a later re-measure says which days were imported under which table.
+/// The table is read here, in the app, and pinned by a test against the
+/// catalogue: a live call to the source is not a test.
+const holidaySourceCoverageVersion = '2026-10-01';
+
 /// Every country of `CountryCatalog`, and whether the source lists
-/// regional holidays for it (measured 2026-10-01 on the 2026 calendar).
-/// `true` means the import offers a region picker.
+/// regional holidays for it (measured [holidaySourceCoverageVersion] on the
+/// 2026 calendar). `true` means the import offers a region picker. Read
+/// through [holidayRegionCoverage]; the test pins it to the catalogue.
+@visibleForTesting
 const holidaySourceCoverage = <String, bool>{
   'AT': true,
   'BE': false,
@@ -61,6 +72,35 @@ const holidaySourceCoverage = <String, bool>{
   'US': true,
   'CA': true,
 };
+
+/// What the import knows about a country's regional holidays (#5119).
+enum HolidayRegionCoverage {
+  /// The source lists regional days: a region picker is offered.
+  regional,
+
+  /// The source lists nationwide days only, as measured.
+  nationalOnly,
+
+  /// Not measured, or the source listed no region where it used to: the
+  /// regional days are unknown, never an empty calendar.
+  unknown,
+}
+
+/// The coverage of [country] for the list the source just gave ([days]).
+/// A country measured as regional whose list names no region this year is
+/// [HolidayRegionCoverage.unknown]: the source lost its regions, the
+/// region did not lose its holidays.
+HolidayRegionCoverage holidayRegionCoverage(
+  String country,
+  List<ImportedHoliday> days,
+) {
+  final measured = holidaySourceCoverage[country.toUpperCase()];
+  if (measured == null) return HolidayRegionCoverage.unknown;
+  if (!measured) return HolidayRegionCoverage.nationalOnly;
+  return days.any((d) => d.regions.isNotEmpty)
+      ? HolidayRegionCoverage.regional
+      : HolidayRegionCoverage.unknown;
+}
 
 /// One day as the source names it.
 typedef ImportedHoliday = ({
@@ -146,10 +186,17 @@ List<String> holidayRegions(List<ImportedHoliday> days) =>
 List<ImportedHoliday> holidaysFor(List<ImportedHoliday> days, String? region) {
   final dates = <DateTime>{};
   return [
-    for (final d in days)
-      if ((d.regions.isEmpty ||
-              (region != null && d.regions.contains(region))) &&
-          dates.add(d.day))
-        d,
+    for (final d in holidaysInScope(days, region))
+      if (dates.add(d.day)) d,
   ];
 }
+
+/// Every day that applies in [region], a date named twice included: what
+/// the import sends, so the server names the duplicates (#5119).
+List<ImportedHoliday> holidaysInScope(
+  List<ImportedHoliday> days,
+  String? region,
+) => [
+  for (final d in days)
+    if (d.regions.isEmpty || (region != null && d.regions.contains(region))) d,
+];

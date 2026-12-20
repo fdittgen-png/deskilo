@@ -84,6 +84,9 @@ Future<List<ClosureDay>> closureDays(Ref ref) async {
   return [
     for (final c in context?.calendar.closures ?? const <CalendarClosure>[])
       ClosureDay(id: c.id, workspaceId: context!.target.workspaceId,
-          day: c.day, reason: c.reason, system: c.system),
+          day: c.day, reason: c.reason, system: c.system,
+          // #5119 — an imported day keeps where it came from.
+          source: c.source, sourceYear: c.sourceYear,
+          sourceRegion: c.sourceRegion, refreshedAt: c.refreshedAt),
   ];
 }

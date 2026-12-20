@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/workspace/domain/closure_day.dart';
 import 'package:deskilo/features/workspace/domain/holiday_import.dart';
 import 'package:deskilo/features/workspace/presentation/screens/availability_screen.dart';
 import 'package:deskilo/features/workspace/providers/holiday_import_providers.dart';
@@ -17,9 +18,12 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 
 class _FakeSource implements HolidaySource {
-  _FakeSource({this.down = false});
+  _FakeSource({this.down = false, this.regional = true});
 
   bool down;
+
+  /// False: the source lists no region this year (#5119).
+  final bool regional;
   int calls = 0;
 
   @override
@@ -37,13 +41,13 @@ class _FakeSource implements HolidaySource {
         day: DateTime(year, 1, 6),
         localName: 'Heilige Drei Könige',
         name: 'Epiphany',
-        regions: const ['DE-BY'],
+        regions: regional ? const ['DE-BY'] : const <String>[],
       ),
       (
         day: DateTime(year, 3, 8),
         localName: 'Frauentag',
         name: "Women's Day",
-        regions: const ['XX-99', 'DE-BW'],
+        regions: regional ? const ['XX-99', 'DE-BW'] : const <String>[],
       ),
       (
         day: DateTime(year, 5),
@@ -96,6 +100,14 @@ FakeWorkspaceRepository _workspace({bool importOn = true}) =>
 
 const _tile = ValueKey('availability-holiday-import');
 
+Future<void> _openSheet(WidgetTester tester) async {
+    await tester.scrollUntilVisible(find.byKey(_tile), 200,
+        scrollable: find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(_tile));
+    await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the action is absent until the feature is asked for', (
     tester,
@@ -111,11 +123,7 @@ void main() {
   ) async {
     final workspace = _workspace();
     await _open(tester, workspace, _FakeSource());
-    await tester.scrollUntilVisible(find.byKey(_tile), 200,
-        scrollable: find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(_tile));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
 
     final preview = workspace.holidayImportCalls.single;
     expect(preview.apply, isFalse, reason: 'opening the sheet writes nothing');
@@ -136,7 +144,8 @@ void main() {
 
     final apply = workspace.holidayImportCalls.last;
     expect(apply.apply, isTrue);
-    expect(apply.days.map((d) => d.name), [
+    expect(apply.scope.region, isNull);
+    expect(apply.days.where((d) => d.keep).map((d) => d.name), [
       'Neujahr',
       'Sommertag',
       'Weihnachtstag',
@@ -155,11 +164,7 @@ void main() {
     workspace.invoicedMonths.add('${kTestNow.year}-07');
     await _open(tester, workspace, _FakeSource());
 
-    await tester.scrollUntilVisible(find.byKey(_tile), 200,
-        scrollable: find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(_tile));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     final year = workspace.holidayImportCalls.single.days.first.day.year;
     final summer = tester.widget<CheckboxListTile>(
       find.byKey(ValueKey('holiday-import-day-$year-07-01')),
@@ -180,11 +185,7 @@ void main() {
     final source = _FakeSource(down: true);
     await _open(tester, workspace, source);
 
-    await tester.scrollUntilVisible(find.byKey(_tile), 200,
-        scrollable: find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(_tile));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
     expect(
       find.byKey(const ValueKey('holiday-import-unavailable')),
       findsOneWidget,
@@ -206,11 +207,7 @@ void main() {
   ) async {
     final workspace = _workspace();
     await _open(tester, workspace, _FakeSource());
-    await tester.scrollUntilVisible(find.byKey(_tile), 200,
-        scrollable: find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(_tile));
-    await tester.pumpAndSettle();
+    await _openSheet(tester);
 
     await tester.tap(find.byKey(const ValueKey('holiday-import-region')));
     await tester.pumpAndSettle();
@@ -230,5 +227,91 @@ void main() {
       findsNothing,
       reason: 'a code without a name is shown once, as itself',
     );
+  });
+
+  testWidgets('a re-import names the renamed and the dropped days, and ticks '
+      'no new day (#5119)', (tester) async {
+    final workspace = _workspace();
+    final y = kTestNow.year;
+    ClosureDay imported(String id, DateTime day, String reason) => ClosureDay(
+      id: id,
+      workspaceId: 'ws-1',
+      day: day,
+      reason: reason,
+      source: holidaySourceName,
+      sourceYear: y,
+      refreshedAt: DateTime(y, 1, 2),
+    );
+    workspace.closureDays.addAll([
+      // Renamed by the source since: it lists "Weihnachtstag".
+      imported('xmas', DateTime(y, 12, 25), 'Christtag'),
+      // No longer listed by the source.
+      imported('gone', DateTime(y, 10, 3), 'Einheit'),
+    ]);
+    await _open(tester, workspace, _FakeSource());
+    await _openSheet(tester);
+
+    expect(workspace.holidayImportCalls.single.scope.year, y);
+    expect(find.byKey(const ValueKey('holiday-import-last-refresh')),
+        findsOneWidget);
+    expect(find.byKey(const ValueKey('holiday-import-removed')),
+        findsOneWidget);
+    expect(find.textContaining('Einheit'), findsWidgets);
+    final xmas = tester.widget<CheckboxListTile>(
+      find.byKey(ValueKey('holiday-import-day-$y-12-25')),
+    );
+    expect(xmas.value, isTrue, reason: 'a renamed day starts ticked');
+    final newYear = tester.widget<CheckboxListTile>(
+      find.byKey(ValueKey('holiday-import-day-$y-01-01')),
+    );
+    expect(newYear.value, isFalse,
+        reason: 'a day the owner removed to stay open is not ticked again');
+    expect(newYear.onChanged, isNotNull);
+
+    await tester.tap(find.byKey(const ValueKey('holiday-import-confirm')));
+    await tester.pumpAndSettle();
+    expect(
+      workspace.closureDays.map((c) => (c.id, c.reason)),
+      containsAll([('xmas', 'Weihnachtstag'), ('gone', 'Einheit')]),
+      reason: 'the rename is written, the dropped day is kept',
+    );
+    expect(workspace.closureDays.where((c) => c.day == DateTime(y)), isEmpty);
+  });
+
+  testWidgets('a regional country with no region this year says the regions '
+      'are unknown (#5119)', (tester) async {
+    final workspace = _workspace();
+    await _open(tester, workspace, _FakeSource(regional: false));
+    await _openSheet(tester);
+    expect(
+      find.byKey(const ValueKey('holiday-import-coverage-unknown')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('holiday-import-region')), findsNothing);
+  });
+
+  testWidgets('an imported closure day says where it came from (#5119)', (
+    tester,
+  ) async {
+    final workspace = _workspace();
+    final y = kTestNow.year;
+    workspace.closureDays.add(ClosureDay(
+      id: 'imported',
+      workspaceId: 'ws-1',
+      day: DateTime(y, 12, 26),
+      reason: 'Zweiter Weihnachtstag',
+      source: holidaySourceName,
+      sourceYear: y,
+      sourceRegion: 'DE-BY',
+      refreshedAt: DateTime(y, 1, 2),
+    ));
+    await _open(tester, workspace, _FakeSource());
+    final provenance =
+        find.textContaining('$holidaySourceName ($y, Bayern)', findRichText: true);
+    final page = find.descendant(of: find.byType(AvailabilityScreen), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.byKey(_tile), 200, scrollable: page);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(provenance, 200, scrollable: page);
+    expect(provenance, findsOneWidget);
   });
 }

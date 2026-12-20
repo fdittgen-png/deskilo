@@ -14,6 +14,19 @@ sealed class ClosureDay with _$ClosureDay implements SystemStamped {
     required String workspaceId,
     required DateTime day,
     required String reason,
+
+    /// #5119 — the open-data source this day was imported from; null = the
+    /// workspace's own day.
+    String? source,
+
+    /// The year and the region (ISO 3166-2; null = nationwide) the import
+    /// was for.
+    int? sourceYear,
+    String? sourceRegion,
+
+    /// The last import that found this day in the source.
+    DateTime? refreshedAt,
+
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ClosureDay;

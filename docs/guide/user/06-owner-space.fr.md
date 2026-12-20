@@ -340,6 +340,7 @@ Vous voulez créer d'un coup tous les jours fériés d'une année comme jours de
 - Rien n'est créé avant votre confirmation, et les jours qui existent déjà sont signalés.
 - Les mois déjà facturés sont ignorés.
 - Ces entrées apparaissent quand la fonctionnalité **Jours fériés** est activée. **Importer les jours fériés (données ouvertes)** demande aussi la fonctionnalité **Importer les jours fériés**.
+- Réimporter la même année et la même région montre d’abord ce que la source open data a changé : jours renommés, jours qu’elle ne liste plus (ils restent jusqu’à ce que vous les retiriez) et dates listées deux fois. Vos propres jours de fermeture ne sont jamais écrasés, et les nouveaux jours ne sont pas cochés : un jour férié où vous restez ouvert le reste. Chaque jour importé indique sa source, son année, sa région et sa dernière confirmation.
 
 **Voir aussi:** [Jours de fermeture](help:user.workspace.availability.closure-days)
 

@@ -145,14 +145,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     tier: FeatureTier.core,
     requires: WorkspaceFeature.memberNotifications,
   ),
-  // #2051 — closure days written from an open-data list change what a
-  // subscription includes, like publicHolidays: asked for, Platform, off.
+  // #2051, #5119 — open-data closure days change a subscription, like publicHolidays: asked for, Platform, off.
   WorkspaceFeature.holidayImport: FeatureManifestEntry(
     feature: WorkspaceFeature.holidayImport,
     surface: FeatureSurface.settings,
     tier: FeatureTier.platform,
     defaultOn: false,
     requires: WorkspaceFeature.publicHolidays,
+    since: 1229,
   ),
   // #1918 — a management figure, asked for: Platform, off.
   WorkspaceFeature.capacityKpi: FeatureManifestEntry(

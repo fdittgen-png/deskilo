@@ -340,6 +340,7 @@ Usted quiere todos los días festivos de un año como días de cierre de una sol
 - No se crea nada antes de que confirme, y los días que ya existen aparecen marcados.
 - Los meses que ya están facturados se omiten.
 - Estas entradas aparecen cuando la función **Días festivos** está activada. **Importar días festivos (datos abiertos)** requiere además la función **Importar días festivos**.
+- Volver a importar el mismo año y la misma región muestra primero lo que cambió la fuente de datos abiertos: días renombrados, días que ya no indica (se quedan hasta que los quite) y fechas indicadas dos veces. Sus propios días de cierre nunca se sobrescriben, y los días nuevos empiezan sin marcar para que un festivo en el que abre siga abierto. Cada día importado muestra su fuente, año, región y última confirmación.
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days)
 

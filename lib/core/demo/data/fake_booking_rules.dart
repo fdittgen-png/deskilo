@@ -15,13 +15,18 @@ import 'package:deskilo/features/workspace/domain/public_holidays.dart';
 import 'package:deskilo/features/workspace/domain/work_hours_provenance.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'fixture_clock.dart';
+
 mixin FakeBookingRules implements BookingRulesRepository {
   /// The host's id counter (`FakeWorkspaceRepository`).
   int get nextId;
   set nextId(int value);
 
-  final holidayImportCalls =
-      <({List<({DateTime day, String name})> days, bool apply})>[];
+  final holidayImportCalls = <({
+    HolidayImportScope scope,
+    List<({DateTime day, String name, bool keep})> days,
+    bool apply,
+  })>[];
 
   /// ISO open weekdays (1=Mon..7=Sun) per workspace; Mon–Fri when unseeded.
   final Map<String, List<int>> openWeekdays = {};
@@ -229,45 +234,120 @@ mixin FakeBookingRules implements BookingRulesRepository {
   }
 
   @override
-  Future<HolidayGeneration> importClosureDays(
+  Future<HolidayReimport> importClosureDays(
     String workspaceId, {
-    required List<({DateTime day, String name})> days,
+    required HolidayImportScope scope,
+    required List<({DateTime day, String name, bool keep})> days,
     bool apply = false,
   }) async {
-    holidayImportCalls.add((days: List.of(days), apply: apply));
+    // The rules of `import_closure_days_v2` (#2051, #5119).
+    holidayImportCalls.add((scope: scope, days: List.of(days), apply: apply));
     String month(DateTime d) => yearMonth(d.year, d.month);
-    bool present(DateTime d) => closureDays.any(
-        (c) => c.workspaceId == workspaceId && c.day == d);
-    final answer = [
-      for (final d in days)
+    final seen = <DateTime>{};
+    final duplicates = <HolidayNamedDay>[];
+    final listed = <({DateTime day, String name, bool keep})>[];
+    for (final d in days) {
+      seen.add(d.day) ? listed.add(d) : duplicates.add((day: d.day, key: d.name));
+    }
+    listed.sort((a, b) => a.day.compareTo(b.day));
+    final scoped = [
+      for (final c in closureDays)
+        if (_inImportScope(c, workspaceId, scope)) c,
+    ];
+    final answer = <HolidayVerdict>[
+      for (final d in listed)
         (
           day: d.day,
           key: d.name,
           locked: invoicedMonths.contains(month(d.day)),
-          present: present(d.day),
+          origin: _importOrigin(workspaceId, scope, d.day, d.name),
+          previous: _closureOn(workspaceId, d.day)?.reason,
         ),
     ];
-    var created = 0;
-    if (apply) {
-      for (final d in answer.where((d) => !d.locked && !d.present)) {
-        closureDays.add(ClosureDay(
-          id: 'closure-${nextId++}',
-          workspaceId: workspaceId,
-          day: d.day,
-          reason: d.key,
-        ));
-        created++;
-      }
-    }
-    return HolidayGeneration(
+    final written = apply
+        ? _applyImport(workspaceId, scope, answer, [for (final d in listed) d.keep])
+        : (created: 0, updated: 0);
+    return HolidayReimport(
       days: answer,
       lockedMonths: {
         for (final d in answer)
           if (d.locked) month(d.day),
       }.toList()
         ..sort(),
-      created: created,
+      created: written.created,
+      updated: written.updated,
+      removed: [
+        for (final c in scoped)
+          if (!seen.contains(c.day)) (day: c.day, key: c.reason),
+      ]..sort((a, b) => a.day.compareTo(b.day)),
+      duplicates: duplicates,
+      lastRefreshedAt: scoped
+          .map((c) => c.refreshedAt)
+          .nonNulls
+          .fold<DateTime?>(null, (a, b) => a == null || b.isAfter(a) ? b : a),
     );
+  }
+
+  bool _inImportScope(ClosureDay c, String workspaceId, HolidayImportScope scope) =>
+      c.workspaceId == workspaceId &&
+      c.source == scope.source &&
+      c.sourceYear == scope.year &&
+      c.sourceRegion == scope.region;
+
+  ClosureDay? _closureOn(String workspaceId, DateTime day) => closureDays
+      .where((c) => c.workspaceId == workspaceId && c.day == day)
+      .firstOrNull;
+
+  HolidayOrigin _importOrigin(
+    String workspaceId,
+    HolidayImportScope scope,
+    DateTime day,
+    String name,
+  ) => switch (_closureOn(workspaceId, day)) {
+    null => HolidayOrigin.fresh,
+    ClosureDay(source: null) => HolidayOrigin.local,
+    final c when _inImportScope(c, workspaceId, scope) =>
+      c.reason == name ? HolidayOrigin.same : HolidayOrigin.changed,
+    _ => HolidayOrigin.other,
+  };
+
+  /// Creates the kept new days, renames the kept changed days and confirms
+  /// the days already imported. An invoiced month takes no new day and no
+  /// new name; a day already there is still confirmed.
+  ({int created, int updated}) _applyImport(
+    String workspaceId,
+    HolidayImportScope scope,
+    List<HolidayVerdict> answer,
+    List<bool> kept,
+  ) {
+    // The fixture instant: the demo and the tests read one clock.
+    final now = kTestNow;
+    var created = 0;
+    var updated = 0;
+    for (final (i, v) in answer.indexed) {
+      final keep = kept[i] && !v.locked;
+      final c = _closureOn(workspaceId, v.day);
+      if (v.origin == HolidayOrigin.fresh && keep) {
+        closureDays.add(ClosureDay(
+          id: 'closure-${nextId++}',
+          workspaceId: workspaceId,
+          day: v.day,
+          reason: v.key,
+          source: scope.source,
+          sourceYear: scope.year,
+          sourceRegion: scope.region,
+          refreshedAt: now,
+        ));
+        created++;
+      } else if (c != null &&
+          (v.origin == HolidayOrigin.same ||
+              (v.origin == HolidayOrigin.changed && keep))) {
+        closureDays[closureDays.indexOf(c)] =
+            c.copyWith(reason: v.key, refreshedAt: now);
+        if (v.origin == HolidayOrigin.changed) updated++;
+      }
+    }
+    return (created: created, updated: updated);
   }
 
   @override
