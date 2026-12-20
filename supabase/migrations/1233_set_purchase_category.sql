@@ -10,14 +10,14 @@
 -- so a category change could reset what another door saved.
 --
 --   * set_purchase_category_v1(workspace, document, category, revision, request id) changes category_id (and the
---     category label kept beside it) of a draft bill and nothing else. It asks what the draft save asks: an active
---     member, purchases on, managePurchases, the revision read. The category is resolved as at every door
+--     category label kept beside it) of a draft bill and nothing else. It asks what the draft save asks of a bill: an
+--     active member with managePurchases (DKN01), purchases on (0A000), the revision read. The category is resolved as at every door
 --     (expense_category_resolve): one of the business's own and active, or the retired one the draft already holds;
 --     none files the draft under none. It answers the new revision, the category id and its label. A bill that is no
---     longer a draft is DKD01, a stale revision DK409 with the revision held, a category not the business's DKX01; a
---     document that is not a bill is 22023. The request id replays its answer (purchase_request_begin/_end).
+--     longer a draft is DKD01, a stale revision DK409 with the revision held, a category not the business's DKX01; an
+--     unknown document or one that is not a bill is DKN01. The request id replays its answer (purchase_request_begin/_end).
 --   * purchase_detail_v1 names the category id, so the detail is read in one call (anchored patch of its answer).
--- A refusal carries a DK code the app already reads (DKD01, DK409, DKX01).
+-- A refusal carries a DK code the app already reads (DKN01, DKD01, DK409, DKG30, DKX01); no new code.
 
 create or replace function public.set_purchase_category_v1(
   p_workspace_id uuid, p_document_id uuid, p_category_id uuid, p_revision integer, p_request_id uuid)
@@ -31,12 +31,14 @@ declare
   v_cat_text text;
   v_result jsonb;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  -- the draft save's right for a bill: an active member who captures supplier bills (no session finds no member)
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
+  if v_me is null or not public.has_permission(p_workspace_id, 'managePurchases') then
+    raise exception 'only whoever captures supplier bills changes a bill''s category' using errcode = 'DKN01';
+  end if;
   if not public.feature_effective(p_workspace_id, 'purchases') then
-    raise exception 'purchases are switched off in this space';
+    raise exception 'purchases are switched off in this space' using errcode = '0A000';
   end if;
   -- the request is what was asked: the document, the category (none written '-', so clearing it is a request of its
   -- own) and the revision read. The same id with any of them different is refused (DKG30), never answered.
@@ -45,17 +47,14 @@ begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'set_category', v_digest);
   if v_done is not null then return v_done; end if;
 
-  if not public.has_permission(p_workspace_id, 'managePurchases') then
-    raise exception 'not allowed to capture supplier bills';
-  end if;
   -- locked: a draft save of the same bill waits, then meets the revision this one wrote
   select * into v_doc from public.purchase_documents
    where id = p_document_id and workspace_id = p_workspace_id for update;
-  if v_doc.id is null then raise exception 'unknown purchase'; end if;
   -- a member's receipt is the member's own document: its category changes through its own save, which checks the
-  -- submitter; this command checks only the bills right
-  if v_doc.kind <> 'bill' then
-    raise exception 'only a supplier bill changes its category here' using errcode = '22023';
+  -- submitter, never through the bills right this command checks. An unknown id answers the same, so the refusal
+  -- tells nothing of what another business holds.
+  if v_doc.id is null or v_doc.kind <> 'bill' then
+    raise exception 'only a supplier bill of this space changes its category here' using errcode = 'DKN01';
   end if;
   -- an approved bill is booked under its category; a pending one waits for a decision on what was sent
   if v_doc.state <> 'draft' then
@@ -82,6 +81,7 @@ begin
 end;
 $fn$;
 revoke execute on function public.set_purchase_category_v1(uuid, uuid, uuid, integer, uuid) from public, anon;
+grant execute on function public.set_purchase_category_v1(uuid, uuid, uuid, integer, uuid) to authenticated;
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$

@@ -60,15 +60,17 @@ class DemoPurchaseDocuments {
   final _categorySets = <String, PurchaseCategorySet>{};
 
   /// Files the draft bill [change] names under its category and keeps everything else, as `set_purchase_category_v1`
-  /// does; returns its next revision and category. Refused as the server refuses it: an unknown document, one that is
-  /// not a bill, one no longer a draft (DKD01) or one saved since [change] was read (DK409). The category itself is
-  /// not checked here: the Demo's picker offers only the business's own.
+  /// does; returns its next revision and category. Refused as the server refuses it: an unknown document or one that
+  /// is not a bill (DKN01), one no longer a draft (DKD01) or one saved since [change] was read (DK409). The category
+  /// itself is not checked here: the Demo's picker offers only the business's own.
   PurchaseCategorySet setCategory(String requestId, PurchaseBillCategoryChange change) {
     if (_categorySets[requestId] case final replay?) return replay;
     final i = _b.doc(change.purchaseId);
-    if (i < 0) throw StateError('unknown purchase');
+    // an unknown id answers as a receipt does: not a bill this command changes (DKN01)
+    if (i < 0 || _b.held[i].summary.kind != PurchaseKind.bill) {
+      throw demoRefused(DkCode.dkn01, 'only a supplier bill of this space changes its category here');
+    }
     final held = _b.held[i];
-    if (held.summary.kind != PurchaseKind.bill) throw StateError('only a supplier bill changes its category here');
     if (held.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
     if (held.revision != change.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
     final refiled = demoRefiled(held, change.categoryId);

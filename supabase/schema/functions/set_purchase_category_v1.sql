@@ -15,12 +15,14 @@ declare
   v_cat_text text;
   v_result jsonb;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  -- the draft save's right for a bill: an active member who captures supplier bills (no session finds no member)
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null then raise exception 'not an active member'; end if;
+  if v_me is null or not public.has_permission(p_workspace_id, 'managePurchases') then
+    raise exception 'only whoever captures supplier bills changes a bill''s category' using errcode = 'DKN01';
+  end if;
   if not public.feature_effective(p_workspace_id, 'purchases') then
-    raise exception 'purchases are switched off in this space';
+    raise exception 'purchases are switched off in this space' using errcode = '0A000';
   end if;
   -- the request is what was asked: the document, the category (none written '-', so clearing it is a request of its
   -- own) and the revision read. The same id with any of them different is refused (DKG30), never answered.
@@ -29,17 +31,14 @@ begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'set_category', v_digest);
   if v_done is not null then return v_done; end if;
 
-  if not public.has_permission(p_workspace_id, 'managePurchases') then
-    raise exception 'not allowed to capture supplier bills';
-  end if;
   -- locked: a draft save of the same bill waits, then meets the revision this one wrote
   select * into v_doc from public.purchase_documents
    where id = p_document_id and workspace_id = p_workspace_id for update;
-  if v_doc.id is null then raise exception 'unknown purchase'; end if;
   -- a member's receipt is the member's own document: its category changes through its own save, which checks the
-  -- submitter; this command checks only the bills right
-  if v_doc.kind <> 'bill' then
-    raise exception 'only a supplier bill changes its category here' using errcode = '22023';
+  -- submitter, never through the bills right this command checks. An unknown id answers the same, so the refusal
+  -- tells nothing of what another business holds.
+  if v_doc.id is null or v_doc.kind <> 'bill' then
+    raise exception 'only a supplier bill of this space changes its category here' using errcode = 'DKN01';
   end if;
   -- an approved bill is booked under its category; a pending one waits for a decision on what was sent
   if v_doc.state <> 'draft' then

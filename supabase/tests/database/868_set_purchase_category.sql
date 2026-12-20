@@ -4,8 +4,9 @@
 -- draft save asks (an active member with managePurchases, purchases on, the revision read), resolves the category as
 -- every door does (one of the business's own, active, or the retired one the draft already holds; none clears it) and
 -- answers the new revision and category. A bill that is no longer a draft is DKD01, a stale revision DK409, a category
--- that is not the business's DKX01; each refusal is followed by a readback that nothing moved. The request id replays
--- the answer, and the same id with other arguments is DKG30. The purchase detail names the category id. Rolled back.
+-- that is not the business's DKX01, no right or a document that is not a bill DKN01; each refusal is followed by a
+-- readback that nothing moved. The request id replays the answer, and the same id with other arguments is DKG30. The
+-- purchase detail names the category id. Rolled back.
 begin;
 select plan(24);
 
@@ -101,7 +102,7 @@ select is(pg_temp.row_of(current_setting('t.id')) like '2|draft|equipment|%', tr
 
 -- ── who may ──
 select is(pg_temp.set_cat(2, current_setting('t.id'), pg_temp.cat(101, 'coffee'), 2, gen_random_uuid()),
-  'ERR P0001', 'a member without managePurchases is refused');
+  'ERR DKN01', 'a member without managePurchases is refused');
 select is(pg_temp.row_of(current_setting('t.id')) like '2|draft|equipment|%', true, 'readback: the draft is as it was');
 
 -- ── none clears it; a category retired since is kept by the draft that holds it ──
@@ -134,7 +135,7 @@ select is(pg_temp.row_of(current_setting('t.id')),
 select set_config('t.receipt', pg_temp.draft(2, jsonb_build_object('kind', 'member_receipt', 'category_id', pg_temp.cat(101, 'coffee'),
   'lines', jsonb_build_array(jsonb_build_object('description', 'Beans', 'gross_cents', 900)))), false);
 select is(pg_temp.set_cat(1, current_setting('t.receipt')::jsonb ->> 'purchase_id', pg_temp.cat(101, 'supplies'), 1, gen_random_uuid()),
-  'ERR 22023', 'a member''s receipt changes its category through its own save, not here');
+  'ERR DKN01', 'a member''s receipt changes its category through its own save, not here');
 select is(pg_temp.row_of(current_setting('t.receipt')::jsonb ->> 'purchase_id') like '1|draft|coffee|%', true,
   'readback: the receipt is as it was');
 
