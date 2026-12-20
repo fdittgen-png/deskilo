@@ -7,5 +7,7 @@
   "scheduleBusinessSaved": "El contrato está guardado. Las facturas de su proveedor se concilian con él en Vencimientos.",
   "scheduleBusinessPays": "Pagado por la empresa",
   "businessContractCommitmentsIntro": "Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.",
-  "refusalBusinessContract": "Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas."
+  "refusalBusinessContract": "Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas.",
+  "purchaseRecurringOfferText": "¿Este cargo se repite cada mes? Conviértalo en un contrato que paga la empresa: las próximas facturas del proveedor se concilian con él y ninguna se cuenta dos veces.",
+  "purchaseRecurringOfferAction": "Esto se repite cada mes"
 }

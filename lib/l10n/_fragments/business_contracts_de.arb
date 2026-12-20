@@ -7,5 +7,7 @@
   "scheduleBusinessSaved": "Der Vertrag ist gespeichert. Die Rechnungen seines Lieferanten werden ihm unter Fälligkeiten zugeordnet.",
   "scheduleBusinessPays": "Vom Unternehmen bezahlt",
   "businessContractCommitmentsIntro": "Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.",
-  "refusalBusinessContract": "Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten."
+  "refusalBusinessContract": "Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten.",
+  "purchaseRecurringOfferText": "Kommt diese Lastschrift jeden Monat wieder? Machen Sie daraus einen Vertrag, den das Unternehmen zahlt: Die nächsten Rechnungen des Lieferanten werden ihm zugeordnet und keine wird doppelt gezählt.",
+  "purchaseRecurringOfferAction": "Das kommt jeden Monat wieder"
 }

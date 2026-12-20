@@ -34862,6 +34862,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Receipt submitted: it awaits approval.';
 
   @override
+  String get purchaseRecurringOfferAction => 'This comes back every month';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      'Does this debit come back every month? Make it a contract the business pays: the supplier\'s next bills are matched to it and none is counted twice.';
+
+  @override
   String get purchaseSettlementNothingOwed => 'Nothing owed';
 
   @override

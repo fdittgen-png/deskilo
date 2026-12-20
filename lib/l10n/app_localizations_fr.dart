@@ -35264,6 +35264,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Justificatif soumis : il attend son approbation.';
 
   @override
+  String get purchaseRecurringOfferAction => 'Cela revient chaque mois';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      'Ce prélèvement revient-il chaque mois ? Faites-en un contrat que l\'entreprise paie : les prochaines factures du fournisseur y sont rapprochées et aucune n\'est comptée deux fois.';
+
+  @override
   String get purchaseSettlementNothingOwed => 'Rien de dû';
 
   @override

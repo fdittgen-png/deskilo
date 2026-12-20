@@ -29,6 +29,7 @@ import 'purchase_line_match_section.dart';
 import 'purchase_link_inbox.dart';
 import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
+import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
 import 'supplier_payables_view.dart';
 
@@ -412,6 +413,7 @@ class _PurchaseDetailView extends ConsumerWidget {
         _decisionBar(detail),
         PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
         PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
+        PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month
         // #4173 — the goods put away against this bill's order, each opening its movement.
         ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
         const SizedBox(height: AppSpacing.sm),

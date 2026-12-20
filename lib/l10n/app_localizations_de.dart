@@ -35217,6 +35217,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beleg eingereicht: Er wartet auf die Genehmigung.';
 
   @override
+  String get purchaseRecurringOfferAction => 'Das kommt jeden Monat wieder';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      'Kommt diese Lastschrift jeden Monat wieder? Machen Sie daraus einen Vertrag, den das Unternehmen zahlt: Die nächsten Rechnungen des Lieferanten werden ihm zugeordnet und keine wird doppelt gezählt.';
+
+  @override
   String get purchaseSettlementNothingOwed => 'Nichts geschuldet';
 
   @override

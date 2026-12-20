@@ -55129,6 +55129,18 @@ abstract class AppLocalizations {
   /// **'Receipt submitted: it awaits approval.'**
   String get purchaseReceiptSubmitted;
 
+  /// #5203 Button under that offer: opens the form of a recurring expense with the business paying, the supplier, the amount and the day proposed.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes back every month'**
+  String get purchaseRecurringOfferAction;
+
+  /// #5203 In the detail of an approved bill recorded from a bank debit: the offer to make it a contract the business pays itself (telephone, internet, insurance).
+  ///
+  /// In en, this message translates to:
+  /// **'Does this debit come back every month? Make it a contract the business pays: the supplier\'s next bills are matched to it and none is counted twice.'**
+  String get purchaseRecurringOfferText;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
