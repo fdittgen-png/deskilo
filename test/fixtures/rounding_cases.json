@@ -1,0 +1,55 @@
+{
+  "note": "#5120 -- ONE table of how an amount is read and rounded, stage by stage, answered by the app (test/parity/rounding_cases_test.dart), the server (supabase/tests/database/926_rounding_case_parity.sql, GENERATED from this file by dart run tool/build_rounding_pgtap.dart) and the Edge functions (supabase/functions/_shared/rounding_cases_test.ts). Stages: amount (a canonical machine payload read in a currency's minor units, never rounded), line (quantity x unit price / base quantity, half away from zero once per line, in the currency's own minor digits), tax (the net in a gross, half away from zero, per line), invoice (the plain sum of the rounded lines, never a rounding of the sum). An item's price in one of its units is the table of test/parity/unit_price_cases.dart. No cash-tender rounding exists: none is configured, none is applied.",
+  "currencies": [
+    {"code": "JPY", "minor_digits": 0},
+    {"code": "EUR", "minor_digits": 2},
+    {"code": "CHF", "minor_digits": 2},
+    {"code": "CAD", "minor_digits": 2},
+    {"code": "KWD", "minor_digits": 3},
+    {"code": "TND", "minor_digits": 3},
+    {"code": "XYZ", "minor_digits": null}
+  ],
+  "amounts": [
+    {"id": "a01", "currency": "EUR", "major": "1234.56", "minor": 123456, "why": "two minor digits"},
+    {"id": "a02", "currency": "EUR", "major": "0.5", "minor": 50, "why": "fewer digits than the currency are padded, not guessed"},
+    {"id": "a03", "currency": "JPY", "major": "1250", "minor": 1250, "why": "no minor unit: a yen is one unit"},
+    {"id": "a04", "currency": "JPY", "major": "12.5", "minor": null, "why": "a fraction of a yen is refused, never rounded"},
+    {"id": "a05", "currency": "KWD", "major": "1.234", "minor": 1234, "why": "three minor digits"},
+    {"id": "a06", "currency": "KWD", "major": "1.2345", "minor": null, "why": "a fourth digit of a dinar is refused, never rounded"},
+    {"id": "a07", "currency": "EUR", "major": "12.345", "minor": null, "why": "a third digit of a euro is refused, never rounded"},
+    {"id": "a08", "currency": "EUR", "major": "1,50", "minor": null, "why": "a machine payload has a dot: a comma is the reader's, not the wire's"},
+    {"id": "a09", "currency": "EUR", "major": "1 234.56", "minor": null, "why": "a machine payload has no grouping"},
+    {"id": "a10", "currency": "XYZ", "major": "1.00", "minor": null, "why": "a currency with no reviewed exponent is refused, never read as two decimals"},
+    {"id": "a11", "currency": "EUR", "major": "-19.99", "minor": -1999, "why": "a credit keeps its sign"},
+    {"id": "a12", "currency": "TND", "major": "0.005", "minor": 5, "why": "the smallest millime"}
+  ],
+  "lines": [
+    {"id": "l01", "currency": "EUR", "quantity": "3", "unit_price": "19.99", "base_quantity": "1", "basis": "net", "percent": "20", "net": 5997, "tax": 1199, "gross": 7196, "why": "a net price: the tax is added once per line"},
+    {"id": "l02", "currency": "EUR", "quantity": "0.333333", "unit_price": "10.00", "base_quantity": "1", "basis": "net", "percent": "0", "net": 333, "tax": 0, "gross": 333, "why": "a fractional quantity of six decimals, 333.3333 cents rounded once"},
+    {"id": "l03", "currency": "EUR", "quantity": "2.5", "unit_price": "0.03", "base_quantity": "1", "basis": "gross", "percent": "20", "net": 7, "tax": 1, "gross": 8, "why": "7.5 cents: a half goes away from zero"},
+    {"id": "l04", "currency": "JPY", "quantity": "3", "unit_price": "333.5", "base_quantity": "1", "basis": "net", "percent": "10", "net": 1001, "tax": 100, "gross": 1101, "why": "a unit price finer than the yen, the line rounded to whole yen"},
+    {"id": "l05", "currency": "KWD", "quantity": "1.5", "unit_price": "2.345", "base_quantity": "1", "basis": "net", "percent": "5", "net": 3518, "tax": 176, "gross": 3694, "why": "three minor digits: 3517.5 fils rounded once"},
+    {"id": "l06", "currency": "EUR", "quantity": "250", "unit_price": "12.00", "base_quantity": "1000", "basis": "net", "percent": "5.5", "net": 300, "tax": 17, "gross": 317, "why": "a price per thousand; the tax 16.5 cents goes away from zero"},
+    {"id": "l07", "currency": "CHF", "quantity": "1", "unit_price": "0.05", "base_quantity": "1", "basis": "gross", "percent": "7.7", "net": 5, "tax": 0, "gross": 5, "why": "a gross of five centimes holds no centime of tax"},
+    {"id": "l08", "currency": "CAD", "quantity": "1", "unit_price": "100.00", "base_quantity": "1", "basis": "net", "percent": "9.975", "net": 10000, "tax": 998, "gross": 10998, "why": "a rate of three decimals: the tax 997.5 cents goes away from zero"},
+    {"id": "l09", "currency": "CAD", "quantity": "1", "unit_price": "109.98", "base_quantity": "1", "basis": "gross", "percent": "9.975", "net": 10000, "tax": 998, "gross": 10998, "why": "the same line priced gross gives back the same net"},
+    {"id": "l10", "currency": "EUR", "quantity": "0.5", "unit_price": "0.01", "base_quantity": "1", "basis": "net", "percent": "0", "net": 1, "tax": 0, "gross": 1, "why": "half a cent is a cent, away from zero"},
+    {"id": "l11", "currency": "EUR", "quantity": "1.000001", "unit_price": "100", "base_quantity": "1", "basis": "net", "percent": "20", "net": 10000, "tax": 2000, "gross": 12000, "why": "a millionth of a quantity below half a cent is dropped once"},
+    {"id": "l12", "currency": "EUR", "quantity": "3", "unit_price": "0.333333", "base_quantity": "1", "basis": "net", "percent": "0", "net": 100, "tax": 0, "gross": 100, "why": "a unit price of six decimals, 99.9999 cents rounded once"}
+  ],
+  "taxes": [
+    {"id": "t01", "gross": 7196, "percent": "20", "net": 5997, "why": "the net in a gross at 20 %"},
+    {"id": "t02", "gross": 3, "percent": "20", "net": 3, "why": "2.5 cents: a half goes away from zero"},
+    {"id": "t03", "gross": 10998, "percent": "9.975", "net": 10000, "why": "a rate of three decimals, exactly"},
+    {"id": "t04", "gross": 105, "percent": "5.5", "net": 100, "why": "a rate of one decimal"},
+    {"id": "t05", "gross": 1000, "percent": "0", "net": 1000, "why": "no tax: the gross is the net"},
+    {"id": "t06", "gross": -3, "percent": "20", "net": -3, "why": "a credit: -2.5 cents goes away from zero, the mirror of t02"},
+    {"id": "t07", "gross": -7196, "percent": "20", "net": -5997, "why": "a credit is the mirror of its invoice line"},
+    {"id": "t08", "gross": 1101, "percent": "10", "net": 1001, "why": "yen: the same rule in whole units"}
+  ],
+  "invoices": [
+    {"id": "i01", "lines": ["l02", "l02", "l02"], "currency": "EUR", "gross": 999, "why": "three thirds are 999 cents: each line is rounded, the total is their sum, never rounded again to 1000"},
+    {"id": "i02", "lines": ["l01", "l06", "l10"], "currency": "EUR", "gross": 7514, "why": "the sum of the rounded lines"},
+    {"id": "i03", "lines": ["l01", "l04"], "currency": null, "gross": null, "why": "euros and yen have no total without a stated conversion basis"}
+  ]
+}
