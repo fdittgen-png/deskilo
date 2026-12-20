@@ -36709,6 +36709,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette opération n\'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n\'a été numéroté et rien n\'a été encaissé.';
 
   @override
+  String get refusalCurrencyWithdrawn =>
+      'Cette devise a été retirée et n\'a plus cours légal. Choisissez la devise en usage aujourd\'hui.';
+
+  @override
   String get refusalExpenseCategory =>
       'Cette catégorie de dépenses ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.';
 
