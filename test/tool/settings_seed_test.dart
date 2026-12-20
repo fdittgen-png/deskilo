@@ -36,6 +36,28 @@ void main() {
     }
   });
 
+  test('every migration that revises rows carries exactly its revision block (#5297)', () {
+    for (final since in {for (final v in settingRevisions) v.since}) {
+      final file = Directory('supabase/migrations')
+          .listSync()
+          .whereType<File>()
+          .singleWhere((f) => f.path.endsWith('_$since.sql'));
+      expect(settingRevisionBlockOf(file.readAsStringSync()), settingRevisionSql(since),
+          reason: 'dart run tool/build_settings_seed.dart --migration ${file.path} --since $since');
+    }
+  });
+
+  test('a revision names a seeded row and keeps its default among the choices (#5297)', () {
+    for (final v in settingRevisions) {
+      final row = settingSeeds.singleWhere((s) => s.row.key == v.key, orElse: () => throw StateError(v.key)).row;
+      expect(row.choices, isNotNull, reason: '${v.key} has no choices to revise');
+      expect(v.choices, contains(row.defaultValue), reason: v.key);
+      expect(liveSettingSeeds.singleWhere((s) => s.row.key == v.key).row.choices,
+          settingRevisions.lastWhere((r) => r.key == v.key).choices,
+          reason: 'the registry reads the newest revision of ${v.key}');
+    }
+  });
+
   test('a retired setting is removed by the migration it names (#4514)', () {
     for (final e in retiredSettingKeys.entries) {
       final file = Directory('supabase/migrations').listSync().whereType<File>().singleWhere((f) => f.path.endsWith('_${e.value}.sql'));
