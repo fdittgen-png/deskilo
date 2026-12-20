@@ -314,6 +314,15 @@ class FakePurchaseRepository extends DemoPurchaseBook
     ],
   );
 
+  /// The draft's category alone, as `set_purchase_category_v1` changes it: refused with DKX01 for a category the
+  /// business does not offer, or a retired one the draft does not already hold.
+  @override
+  Future<PurchaseCategorySet> setBillCategory(
+    String workspaceId,
+    String requestId,
+    PurchaseBillCategoryChange change,
+  ) async => _documents.setCategory(requestId, change, offered: await offeredCategories(workspaceId));
+
   @override
   Future<String> saveDraft(
     String workspaceId,
@@ -327,7 +336,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
             d.summary.state != PurchaseState.rejected && d.summary.state != PurchaseState.cancelled))) {
       throw const PostgrestException(message: 'this bank movement already has a bill', code: DkCode.dkb01);
     }
-    final (:id, :saved, :added) = _documents.save(requestId, draft);
+    final (:id, :saved, :added) = _documents.save(requestId, draft, offered: await offeredCategories(workspaceId));
     if (added && line != null) sourceLines[id] = line;
     if (saved == null) return id;
     if (added && saved.summary.kind == PurchaseKind.bill) {

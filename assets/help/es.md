@@ -2789,6 +2789,27 @@ Un proveedor envió una factura y quiere que el espacio la deba, con la aprobaci
 
 **Véase también:** [Lo que debe el espacio: Por pagar](help:user.money.purchases.to-pay) · [Saldos de proveedores](help:user.money.suppliers.balance)
 
+### La categoría de una factura de proveedor
+
+**Público:** Administrador/a · Propietario
+
+Quiere clasificar cada factura de proveedor según aquello en lo que se gastó, para encontrar juntas las compras de un mismo tipo.
+
+**Pasos**
+
+1. Al registrar una factura, elija su **Categoría** (opcional) entre las categorías de gastos de la empresa, o **Sin categoría**. En cuanto elige el **Proveedor**, se propone la categoría de la última factura de ese proveedor: «Propuesta a partir de la última factura de este proveedor».
+2. Para encontrar las facturas de un tipo, abra **Compras** y elija una **Categoría** encima de la lista de documentos. **Todas las categorías** vuelve a mostrar todos los documentos.
+3. Para cambiar la categoría de una factura en borrador, ábrala desde la lista y elija otra **Categoría** en su detalle. Solo cambia la categoría; el resto del borrador queda como está.
+
+**Conviene saber**
+
+- Las categorías son la misma lista que para los gastos, mantenida en **Categorías de gastos**. Sin esa función, una factura no tiene categoría y la lista no tiene filtro.
+- La propuesta sigue al proveedor hasta que usted elige una categoría. Una categoría retirada desde esa última factura no se propone.
+- Una vez enviada a aprobación, la categoría de una factura ya no cambia: su detalle la muestra. Cambiarla en un borrador requiere **Registrar facturas de proveedor**.
+- Un borrador conserva una categoría retirada después de elegirla; una categoría retirada no se ofrece para ninguna otra factura. El filtro ofrece también las categorías retiradas, para seguir encontrando las facturas anteriores clasificadas en ellas.
+
+**Véase también:** [Categorías de gastos](help:user.money.expense.categories) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
 ### Lo que debe el espacio: Por pagar
 
 **Público:** Administrador/a · Propietario

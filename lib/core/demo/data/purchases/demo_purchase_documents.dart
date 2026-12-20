@@ -9,6 +9,8 @@ import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
 
+/// The life of the Demo's purchase documents (save, category change, submit, decide), kept by the rules the server
+/// applies; used by `FakePurchaseRepository`, which holds one over its book.
 class DemoPurchaseDocuments {
   DemoPurchaseDocuments(this._b);
 
@@ -34,20 +36,22 @@ class DemoPurchaseDocuments {
     );
   }
 
-  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new.
+  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
+  /// bill's category is one of the [offered] categories and active, or the one the draft already holds (DKX01).
   ({String id, PurchaseDetail? saved, bool added}) save(
     String requestId,
-    PurchaseDraft draft,
-  ) {
+    PurchaseDraft draft, {
+    List<DemoCategory>? offered,
+  }) {
     if (_b.requests[requestId] case final replay?) {
       return (id: replay, saved: null, added: false);
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
-    final detail = switch (draft) {
-      // Only the category changes: the draft keeps everything else, as the server's save of the whole draft does.
-      PurchaseBillCategoryChange() => demoRefiled(_heldDraft(draft), draft.categoryId),
-      _ => demoDraftDetail(id, draft),
-    };
+    if (draft is PurchaseBillDraft) {
+      final at = _b.doc(id);
+      demoRefuseCategory(offered, draft.categoryId, held: at < 0 ? null : _b.held[at].summary.categoryId);
+    }
+    final detail = demoDraftDetail(id, draft);
     _refuseTakenReference(detail);
     final i = _b.doc(id);
     if (i < 0) {
@@ -59,15 +63,33 @@ class DemoPurchaseDocuments {
     return (id: id, saved: detail, added: i < 0);
   }
 
-  /// The held draft [change] names, refused as the server refuses an edit: an unknown document, one that is no
-  /// longer a draft, or one saved since [change] was read (a stale revision).
-  PurchaseDetail _heldDraft(PurchaseBillCategoryChange change) {
-    final i = _b.doc(change.purchaseId!);
-    if (i < 0) throw StateError('unknown purchase');
+  /// The answer each category change gave, by request id: a lost reply retried answers the same, as the server's
+  /// request log does.
+  final _categorySets = <String, PurchaseCategorySet>{};
+
+  /// Files the draft bill [change] names under its category and keeps everything else, as `set_purchase_category_v1`
+  /// does; returns its next revision and category. Refused as the server refuses it: an unknown document or one that
+  /// is not a bill (DKN01), one no longer a draft (DKD01), one saved since [change] was read (DK409), or a category
+  /// not among the [offered] ones and active, other than the one the draft already holds (DKX01).
+  PurchaseCategorySet setCategory(
+    String requestId,
+    PurchaseBillCategoryChange change, {
+    List<DemoCategory>? offered,
+  }) {
+    if (_categorySets[requestId] case final replay?) return replay;
+    final i = _b.doc(change.purchaseId);
+    // an unknown id answers as a receipt does: not a bill this command changes (DKN01)
+    if (i < 0 || _b.held[i].summary.kind != PurchaseKind.bill) {
+      throw demoRefused(DkCode.dkn01, 'only a supplier bill of this space changes its category here');
+    }
     final held = _b.held[i];
-    if (held.summary.state != PurchaseState.draft) throw StateError('only a draft can be edited');
-    if (held.revision != change.expectedRevision) throw StateError('stale revision');
-    return held;
+    if (held.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
+    if (held.revision != change.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
+    // checked last, as the server does: a stale or posted bill answers its own refusal before its category is read
+    demoRefuseCategory(offered, change.categoryId, held: held.summary.categoryId);
+    final refiled = demoRefiled(held, change.categoryId);
+    _b.held[i] = refiled;
+    return _categorySets[requestId] = (revision: refiled.revision, categoryId: refiled.summary.categoryId);
   }
 
   /// #4968 -- a bill's reference is held once per supplier, whatever the other

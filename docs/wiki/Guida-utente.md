@@ -2917,6 +2917,28 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](#ciò-che-lo-spazio-deve-da-pagare) · [Saldi dei fornitori](#saldi-dei-fornitori)
 
+<!-- anchor: user.money.purchases.category -->
+### La categoria di una fattura fornitore
+
+**Destinatari:** Amministratore · Proprietario
+
+Vuole classificare ogni fattura fornitore secondo ciò per cui si è speso, così da ritrovare insieme gli acquisti dello stesso tipo.
+
+**Passaggi**
+
+1. Quando registra una fattura, scelga la sua **Categoria** (facoltativa) tra le categorie di spesa dell'azienda, oppure **Nessuna categoria**. Appena sceglie il **Fornitore**, viene proposta la categoria dell'ultima fattura di quel fornitore: «Proposta dall'ultima fattura di questo fornitore».
+2. Per ritrovare le fatture di un tipo, apra **Acquisti** e scelga una **Categoria** sopra l'elenco dei documenti. **Tutte le categorie** mostra di nuovo tutti i documenti.
+3. Per cambiare la categoria di una fattura in bozza, la apra dall'elenco e scelga un'altra **Categoria** nel suo dettaglio. Cambia solo la categoria; il resto della bozza resta com'è.
+
+**Da sapere**
+
+- Le categorie sono lo stesso elenco delle spese, tenuto in **Categorie di spesa**. Senza questa funzione, una fattura non ha categoria e l'elenco non ha filtro.
+- La proposta segue il fornitore finché non sceglie Lei una categoria. Una categoria ritirata dopo quell'ultima fattura non viene proposta.
+- Una volta inviata all'approvazione, la categoria di una fattura non cambia più: il suo dettaglio la mostra. Cambiarla in una bozza richiede **Registrare le fatture dei fornitori**.
+- Una bozza conserva una categoria ritirata dopo che è stata scelta; una categoria ritirata non è offerta per nessun'altra fattura. Il filtro offre anche le categorie ritirate, così le fatture più vecchie restano reperibili sotto di esse.
+
+**Vedi anche:** [Categorie di spesa](#categorie-di-spesa) · [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
 <!-- anchor: user.money.purchases.to-pay -->
 ### Ciò che lo spazio deve: Da pagare
 

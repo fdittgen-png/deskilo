@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A bill's expense category after its capture: the purchase detail names it, the purchase list (the sheet and the
-// table) is narrowed to one category, and a draft bill's category is changed from its detail through the bill's own
-// save, which sends the draft again whole. All of it only while the business keeps its expense categories.
+// table) is narrowed to one category, and a draft bill's category is changed from its detail through the category
+// command alone, never a save of the whole draft (which would reset what the detail does not read back). The Demo
+// repository refuses and replays that command as the server does. All of it only while the business keeps its expense
+// categories.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/screens/purchases_desk.dart';
@@ -17,18 +20,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 final _en = AppLocalizationsEn();
 const _ws = 'ws';
 
-/// The drafts the screens sent, as the server would read them.
+/// The drafts and the category changes the screens sent, as the server would read them.
 class _Recording extends FakePurchaseRepository {
   final sent = <Map<String, Object?>>[];
+  final categorySets = <({String requestId, String purchaseId, String? categoryId, int revision})>[];
 
   @override
   Future<String> saveDraft(String workspaceId, String requestId, PurchaseDraft draft) {
     sent.add(draft.toPayload());
     return super.saveDraft(workspaceId, requestId, draft);
+  }
+
+  @override
+  Future<PurchaseCategorySet> setBillCategory(String workspaceId, String requestId, PurchaseBillCategoryChange change) {
+    categorySets.add((
+      requestId: requestId,
+      purchaseId: change.purchaseId,
+      categoryId: change.categoryId,
+      revision: change.expectedRevision,
+    ));
+    return super.setBillCategory(workspaceId, requestId, change);
   }
 }
 
@@ -157,24 +173,28 @@ void main() {
     expect(_row('DESK-3'), findsOneWidget);
   });
 
-  testWidgets("a draft's category is changed from its detail; the draft is sent again whole", (tester) async {
+  testWidgets("a draft's category is changed from its detail by the category command alone", (tester) async {
     final repo = await _bills();
+    final before = repo.held.firstWhere((d) => d.summary.reference == 'PAPER-1');
     await _sheet(tester, repo);
     await _open(tester, 'PAPER-1');
     await _choose(tester, 'purchase-category-change', _en.expenseCategoryEquipment);
 
-    final sent = repo.sent.single;
-    expect(sent['category_id'], '$_ws-cat-equipment');
-    expect(sent['purchase_id'], isNotNull);
-    expect((sent['supplier_id'], sent['original_reference'], sent['due_on']), ('s-1', 'PAPER-1', '2027-01-15'));
-    final line = (sent['lines']! as List).single as Map<String, Object?>;
+    final change = repo.categorySets.single;
     expect(
-      (line['gross_cents'], line['tax_cents'], line['description'], line['resource_kind'], line['resource_id']),
-      (1200, 200, 'Printer paper', 'office', 'office-2'),
+      (change.purchaseId, change.categoryId, change.revision),
+      (before.summary.id, '$_ws-cat-equipment', before.revision),
+      reason: 'the bill, the category chosen and the revision the detail read',
     );
+    expect(repo.sent, isEmpty, reason: 'the draft is not saved again whole');
     final saved = repo.held.firstWhere((d) => d.summary.reference == 'PAPER-1');
     expect(saved.summary.categoryId, '$_ws-cat-equipment');
-    expect(saved.revision, 2);
+    expect(saved.revision, before.revision + 1);
+    expect(
+      (saved.dueOn, saved.lines.single.grossCents, saved.lines.single.taxCents, saved.lines.single.resourceId),
+      (before.dueOn, 1200, 200, 'office-2'),
+      reason: 'everything but the category is kept',
+    );
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('purchase-category-change')),
@@ -183,6 +203,41 @@ void main() {
       findsOneWidget,
       reason: 'the detail reads the draft again',
     );
+  });
+
+  test('the Demo refuses and replays a category change as the server does', () async {
+    final repo = await _bills();
+    final draft = repo.held.firstWhere((d) => d.summary.reference == 'PAPER-1');
+    final approved = repo.held.firstWhere((d) => d.summary.reference == 'DESK-3');
+    final change = PurchaseBillCategoryChange(detail: draft, categoryId: '$_ws-cat-equipment');
+
+    final first = await repo.setBillCategory(_ws, 'c-1', change);
+    expect(first, (revision: draft.revision + 1, categoryId: '$_ws-cat-equipment'));
+    expect(await repo.setBillCategory(_ws, 'c-1', change), first, reason: 'the same request id answers the same');
+
+    Future<String?> refusal(String requestId, PurchaseBillCategoryChange c) async {
+      try {
+        await repo.setBillCategory(_ws, requestId, c);
+        return null;
+      } on PostgrestException catch (e) {
+        return e.code;
+      }
+    }
+
+    expect(await refusal('c-2', change), DkCode.dk409, reason: 'read before the first change: a stale revision');
+    expect(
+      await refusal('c-3', PurchaseBillCategoryChange(detail: approved, categoryId: '$_ws-cat-coffee')),
+      DkCode.dkd01,
+      reason: 'an approved bill keeps its category',
+    );
+    expect(repo.held.firstWhere((d) => d.summary.reference == 'DESK-3').summary.categoryId, '$_ws-cat-equipment');
+
+    final cleared = await repo.setBillCategory(
+      _ws,
+      'c-clear',
+      PurchaseBillCategoryChange(detail: repo.held.firstWhere((d) => d.summary.id == draft.summary.id), categoryId: null),
+    );
+    expect(cleared.categoryId, isNull, reason: 'none files the draft under none');
   });
 
   testWidgets('who may not capture bills reads the draft\'s category without changing it', (tester) async {

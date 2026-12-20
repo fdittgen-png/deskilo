@@ -25,16 +25,17 @@ class PurchaseCommands {
     return _repository.saveDraft(workspaceId, requestId, draft);
   }
 
-  /// Files the draft bill [change] names under its new category through the bill's own save, under [requestId]
-  /// (the same id retries the same save). Null, nothing sent, for a document that is not a draft bill. A refusal (a
-  /// stale revision, a category the business retired, no right) propagates.
-  Future<String?> changeBillCategory(
+  /// Files the draft bill [change] names under its new category, and changes nothing else, under [requestId] (the same
+  /// id retries the same change). Returns the bill's next revision and category; null, nothing sent, for a document
+  /// that is not a draft bill. A refusal (a stale revision, a category the business does not offer, no right)
+  /// propagates.
+  Future<PurchaseCategorySet?> changeBillCategory(
     String workspaceId,
     String requestId,
     PurchaseBillCategoryChange change,
   ) async {
     if (!mayChangeBillCategory(change.detail)) return null;
-    return _repository.saveDraft(workspaceId, requestId, change);
+    return _repository.setBillCategory(workspaceId, requestId, change);
   }
 
   /// Records [entry] as the exchange rate of [purchase], a document in
