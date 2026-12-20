@@ -145,7 +145,7 @@ void main() {
         'id': 'r2', 'position': 2, 'booking_date': '2026-11-25', 'value_date': '2026-11-25',
         'amount_cents': 30000, 'currency': 'EUR', 'status': 'open',
       })!;
-      expect(before.returnCandidates, isEmpty, reason: 'a server before 1221 proposes nothing');
+      expect(before.returnCandidates, isEmpty, reason: 'a server before 1220 proposes nothing');
     });
   });
 

@@ -306,7 +306,7 @@ class StoredBankLine implements StoredBankLineFacts {
 
   /// #5286 -- for money in still open, the payments out of its account it could
   /// bring back, the nearest day first (for a person who may undo them); empty
-  /// from a server before 1221.
+  /// from a server before 1220.
   final List<BankPairLine> returnCandidates;
 
   bool get isMoneyIn => amountCents > 0;
