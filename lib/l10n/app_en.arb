@@ -46038,6 +46038,14 @@
   "@purchaseReceiptSubmitted": {
     "description": "#2573 purchase lines: place and several-line receipts"
   },
+  "purchaseRecurringOfferAction": "This comes back every month",
+  "@purchaseRecurringOfferAction": {
+    "description": "#5203 Button under that offer: opens the form of a recurring expense with the business paying, the supplier, the amount and the day proposed."
+  },
+  "purchaseRecurringOfferText": "Does this debit come back every month? Make it a contract the business pays: the supplier's next bills are matched to it and none is counted twice.",
+  "@purchaseRecurringOfferText": {
+    "description": "#5203 In the detail of an approved bill recorded from a bank debit: the offer to make it a contract the business pays itself (telephone, internet, insurance)."
+  },
   "purchaseSettlementNothingOwed": "Nothing owed",
   "@purchaseSettlementNothingOwed": {
     "description": "#2577 the three status chips of a purchase document"

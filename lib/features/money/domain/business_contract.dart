@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'expense_schedule.dart';
+import 'purchase.dart';
 import 'schedule_cadence.dart';
 
 /// Who pays a recurring cost.
@@ -88,4 +89,38 @@ BusinessContractOutcome? businessContractProblem(BusinessContractDraft draft) {
     return BusinessContractOutcome.incomplete;
   }
   return null;
+}
+
+/// #5203 PR 3 -- "this comes back every month": the contract an approved bill recorded from a bank debit proposes,
+/// or null when it proposes none. Proposed: the bill's supplier and amount, monthly from the debit's day one month
+/// later (this month's bill is already recorded, so its month needs no expectation), titled by the supplier. None
+/// for a document that is not an approved bill, for a bill not recorded from a debit ([debitDay] null), for a bill
+/// without its supplier, for a bill in another currency than the space's [currency] (a contract is in the space's),
+/// or when that supplier already has a live contract of that amount among [schedules].
+BusinessContractDraft? recurringContractOffer({
+  required PurchaseDetail bill,
+  required DateTime? debitDay,
+  required Iterable<ExpenseSchedule> schedules,
+  required String currency,
+}) {
+  final s = bill.summary;
+  final supplierId = s.supplierId;
+  final cents = bill.grossCents;
+  if (s.kind != PurchaseKind.bill || s.state != PurchaseState.approved) return null;
+  if (debitDay == null || supplierId == null || supplierId.isEmpty || cents <= 0) return null;
+  if (s.currency.isNotEmpty && s.currency != currency) return null;
+  final covered = schedules.any((c) =>
+      c.contractId != null &&
+      c.supplierId == supplierId &&
+      c.amountCents == cents &&
+      (c.status == ScheduleStatus.pending || c.status == ScheduleStatus.active));
+  if (covered) return null;
+  final next = scheduleFirstDates(startsOn: debitDay, unit: ScheduleUnit.month, every: 1, count: 2).last;
+  return BusinessContractDraft(
+    supplierId: supplierId,
+    title: bill.supplierName ?? '',
+    amountCents: cents,
+    startsOn: next,
+    unit: ScheduleUnit.month,
+  );
 }

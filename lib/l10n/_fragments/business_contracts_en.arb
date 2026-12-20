@@ -34,5 +34,13 @@
   "refusalBusinessContract": "This contract cannot be saved: check its supplier, title, amount, rhythm and dates.",
   "@refusalBusinessContract": {
     "description": "#5203 Refusal DKX13: the server refused a value of a contract of the business."
+  },
+  "purchaseRecurringOfferText": "Does this debit come back every month? Make it a contract the business pays: the supplier's next bills are matched to it and none is counted twice.",
+  "@purchaseRecurringOfferText": {
+    "description": "#5203 In the detail of an approved bill recorded from a bank debit: the offer to make it a contract the business pays itself (telephone, internet, insurance)."
+  },
+  "purchaseRecurringOfferAction": "This comes back every month",
+  "@purchaseRecurringOfferAction": {
+    "description": "#5203 Button under that offer: opens the form of a recurring expense with the business paying, the supplier, the amount and the day proposed."
   }
 }

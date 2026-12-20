@@ -19186,6 +19186,8 @@
   "purchaseReceiptRemoveLine": "Retirer cette ligne",
   "purchaseReceiptSubmit": "Soumettre le justificatif",
   "purchaseReceiptSubmitted": "Justificatif soumis : il attend son approbation.",
+  "purchaseRecurringOfferAction": "Cela revient chaque mois",
+  "purchaseRecurringOfferText": "Ce prélèvement revient-il chaque mois ? Faites-en un contrat que l'entreprise paie : les prochaines factures du fournisseur y sont rapprochées et aucune n'est comptée deux fois.",
   "purchaseSettlementNothingOwed": "Rien de dû",
   "purchaseSettlementOnceApproved": "Dû une fois approuvé",
   "purchaseSettlementPartly": "Réglé en partie",

@@ -19186,6 +19186,8 @@
   "purchaseReceiptRemoveLine": "Quitar esta línea",
   "purchaseReceiptSubmit": "Presentar el justificante",
   "purchaseReceiptSubmitted": "Justificante presentado: espera su aprobación.",
+  "purchaseRecurringOfferAction": "Esto se repite cada mes",
+  "purchaseRecurringOfferText": "¿Este cargo se repite cada mes? Conviértalo en un contrato que paga la empresa: las próximas facturas del proveedor se concilian con él y ninguna se cuenta dos veces.",
   "purchaseSettlementNothingOwed": "Nada adeudado",
   "purchaseSettlementOnceApproved": "Se deberá una vez aprobado",
   "purchaseSettlementPartly": "Saldado en parte",

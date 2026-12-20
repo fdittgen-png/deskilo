@@ -635,6 +635,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
+- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
 - The feature must be on in [Features](help:user.features.switch).
 
 **See also:** [Validation rules](help:user.validation.overview)

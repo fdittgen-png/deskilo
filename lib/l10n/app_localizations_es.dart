@@ -35135,6 +35135,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Justificante presentado: espera su aprobación.';
 
   @override
+  String get purchaseRecurringOfferAction => 'Esto se repite cada mes';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      '¿Este cargo se repite cada mes? Conviértalo en un contrato que paga la empresa: las próximas facturas del proveedor se concilian con él y ninguna se cuenta dos veces.';
+
+  @override
   String get purchaseSettlementNothingOwed => 'Nada adeudado';
 
   @override

@@ -19186,6 +19186,8 @@
   "purchaseReceiptRemoveLine": "Togliere questa riga",
   "purchaseReceiptSubmit": "Presentare la ricevuta",
   "purchaseReceiptSubmitted": "Ricevuta presentata: è in attesa di approvazione.",
+  "purchaseRecurringOfferAction": "Questo torna ogni mese",
+  "purchaseRecurringOfferText": "Questo addebito torna ogni mese? Rendilo un contratto che paga l'azienda: le prossime fatture del fornitore vi vengono abbinate e nessuna è contata due volte.",
   "purchaseSettlementNothingOwed": "Nulla di dovuto",
   "purchaseSettlementOnceApproved": "Dovuto una volta approvato",
   "purchaseSettlementPartly": "Saldato in parte",

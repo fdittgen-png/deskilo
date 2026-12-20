@@ -35196,6 +35196,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ricevuta presentata: è in attesa di approvazione.';
 
   @override
+  String get purchaseRecurringOfferAction => 'Questo torna ogni mese';
+
+  @override
+  String get purchaseRecurringOfferText =>
+      'Questo addebito torna ogni mese? Rendilo un contratto che paga l\'azienda: le prossime fatture del fornitore vi vengono abbinate e nessuna è contata due volte.';
+
+  @override
   String get purchaseSettlementNothingOwed => 'Nulla di dovuto';
 
   @override

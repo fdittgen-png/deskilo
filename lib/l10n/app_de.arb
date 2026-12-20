@@ -19186,6 +19186,8 @@
   "purchaseReceiptRemoveLine": "Diese Position entfernen",
   "purchaseReceiptSubmit": "Beleg einreichen",
   "purchaseReceiptSubmitted": "Beleg eingereicht: Er wartet auf die Genehmigung.",
+  "purchaseRecurringOfferAction": "Das kommt jeden Monat wieder",
+  "purchaseRecurringOfferText": "Kommt diese Lastschrift jeden Monat wieder? Machen Sie daraus einen Vertrag, den das Unternehmen zahlt: Die nächsten Rechnungen des Lieferanten werden ihm zugeordnet und keine wird doppelt gezählt.",
   "purchaseSettlementNothingOwed": "Nichts geschuldet",
   "purchaseSettlementOnceApproved": "Fällig nach Freigabe",
   "purchaseSettlementPartly": "Teilweise beglichen",
