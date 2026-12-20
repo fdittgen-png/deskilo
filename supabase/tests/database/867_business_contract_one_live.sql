@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5316 / 1230: a supplier has one live contract of the business per amount and rhythm. The owner saves a telephone
+-- 1230: a supplier has one live contract of the business per amount and rhythm. The owner saves a telephone
 -- contract of 35.00 a month. A buyer who holds managePurchases but neither viewFinances nor approveExpenses reads no
 -- schedule of the owner's, so the offer "this comes back every month" stays open for them: saving the same supplier,
 -- amount and rhythm is refused (DKX14) and the readback finds one contract. The owner's request id still replays its
@@ -92,10 +92,11 @@ begin
   insert into public.suppliers (id, workspace_id, supplier_number, name, status) values
    ('00000000-0000-4000-8000-0000531600a1', current_setting('t.a')::uuid, '1', 'Opale Telecom', 'active');
   perform set_config('t.c', coalesce(pg_temp.save(pg_temp.u(1), pg_temp.phone(), 1), ''), true);
-end
+end;
 $seed$;
 
 select ok(current_setting('t.c') ~ '^[0-9a-f-]{36}$', 'the owner saves a telephone contract of 35.00 a month');
+-- the premise: without viewFinances or approveExpenses, row security shows a buyer only the schedules they made
 select is(pg_temp.visible(pg_temp.u(2)), 0, 'the buyer reads no schedule of the owner''s, so the offer stays open');
 
 -- ── the second live contract is refused ─────────────────────────────────
@@ -114,6 +115,7 @@ select ok(pg_temp.save(pg_temp.u(2), pg_temp.phone('{"amount_cents": 4500}'), 4)
   'the same supplier at another amount is another contract');
 select ok(pg_temp.save(pg_temp.u(2), pg_temp.phone('{"every": 3}'), 5) ~ '^[0-9a-f-]{36}$',
   'the same supplier and amount every three months is another contract');
+-- ended directly: how a contract ends does not matter here, only that an ended one is no longer live
 update public.expense_schedules set status = 'ended' where id = current_setting('t.c')::uuid;
 select ok(pg_temp.save(pg_temp.u(2), pg_temp.phone(), 6) ~ '^[0-9a-f-]{36}$',
   'once the first contract has ended, the same contract is saved again');

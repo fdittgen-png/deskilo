@@ -4,8 +4,8 @@
 -- (one more refusal of an existing command; an app of the last release reads DKX14 as an unknown refusal and saves
 --  nothing, as it does for every other refusal of the command)
 --
--- #5316 -- a supplier has one live contract per amount and rhythm. The offer "this comes back every month" (#5203
--- PR 3) hides itself when it reads such a contract among the schedules, but a person who holds managePurchases
+-- A supplier has one live contract per amount and rhythm. The offer "this comes back every month" on an approved bill
+-- recorded from a debit hides itself when it reads such a contract among the schedules, but a person who holds managePurchases
 -- without viewFinances or approveExpenses reads only the schedules they made, so the offer stays open beside a
 -- contract someone else made. The server keeps the rule for every door:
 --
@@ -16,14 +16,15 @@
 --     at the same moment cannot both pass it. The refusal names no schedule: the person learns that the contract
 --     exists, nothing of it.
 --
--- Anchored patch of the insert only (1215 created the function whole).
+-- Anchored patch of the insert only (1215 created the function whole): a restatement would carry the whole body for
+-- seven new lines and drop any later patch without a word.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
 begin
   if position(p_old in p_def) = 0 then return null; end if;
   return replace(p_def, p_old, p_new);
-end
+end;
 $f$;
 revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
 
@@ -35,6 +36,10 @@ begin
     pg_get_functiondef('public.save_business_contract_v1(uuid, jsonb, uuid)'::regprocedure),
     $o$  if v_done is not null then return v_done; end if;
 $o$,
+    -- The check goes right after the replay: a request already answered must answer its own contract, which the
+    -- check would otherwise find and refuse. The lock serialises two saves of the same supplier, else both would
+    -- read no contract and both insert. contract_id, not origin, says "a contract": a lease or a rented room of the
+    -- supplier already expects that bill, as the offer in the app reads it.
     $n$  if v_done is not null then return v_done; end if;
   perform pg_advisory_xact_lock(hashtextextended('business_contract:' || p_workspace_id::text || v_supplier::text, 0));
   if exists (select 1 from public.expense_schedules es
@@ -46,7 +51,7 @@ $o$,
 $n$);
   if v_def is null then raise exception '1230: save_business_contract_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
-end
+end;
 $migration$;
 
 notify pgrst, 'reload schema';
