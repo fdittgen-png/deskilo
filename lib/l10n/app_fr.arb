@@ -5497,6 +5497,122 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageCatalogueOnly": "{operation} : catalogue seulement. {country} figure au catalogue, mais aucun de ses modules n'est installé. Vérifiez chaque obligation avec votre conseiller fiscal.",
+  "@coverageCatalogueOnly": {
+    "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNeedsSetup": "{operation} : à configurer. {subject} est installé et n'est pas configuré dans cet espace. Saisissez ses données dans les réglages de la plateforme de facturation électronique.",
+  "@coverageNeedsSetup": {
+    "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNotApplicable": "{operation} : sans objet. La règle ne s'applique pas en {country}.",
+  "@coverageNotApplicable": {
+    "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageOpCounterSale": "Vente en caisse",
+  "@coverageOpCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpEinvoiceGeneration": "Fichier de facture électronique",
+  "@coverageOpEinvoiceGeneration": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpEinvoiceTransmission": "Transmission de la facture électronique",
+  "@coverageOpEinvoiceTransmission": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpFiscalCounterSale": "Vente en caisse avec registre fiscal",
+  "@coverageOpFiscalCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageQualified": "{operation} : qualifié. Il suit {subject}, et son acceptation est enregistrée.",
+  "@coverageQualified": {
+    "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStale": "{operation} : périmé. La preuve enregistrée ne correspond plus à {subject}. Vérifiez le résultat avant de vous y fier.",
+  "@coverageStale": {
+    "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageSubjectCounterRegistry": "le registre des caisses du serveur",
+  "@coverageSubjectCounterRegistry": {
+    "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
+  },
+  "coverageTestOnly": "{operation} : en test seulement. Il suit {subject} ; il est testé ici, et aucune acceptation n'est enregistrée. Vérifiez le résultat avant de vous y fier.",
+  "@coverageTestOnly": {
+    "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnavailable": "{operation} : indisponible. {country} l'exige, et rien d'installé ici ne le prend en charge. Passez par le service de l'administration ou d'un prestataire.",
+  "@coverageUnavailable": {
+    "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnknown": "{operation} : inconnu. Rien ici ne dit si {country} l'exige, ce qui ne le rend pas facultatif. Vérifiez l'obligation avec votre conseiller fiscal.",
+  "@coverageUnknown": {
+    "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "coverageVatFilingCatalogueOnly": "Fichier de déclaration de TVA : catalogue seulement. {country} figure au catalogue, mais aucun de ses modules n'est installé : rien de propre au pays n'est écrit. Vérifiez chaque obligation avec votre conseiller fiscal.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
@@ -9365,7 +9481,7 @@
   "featureKioskMemberPhotosDesc": "Le reçu de la borne affiche la photo de profil du membre — le contrôle visuel du mauvais badge.",
   "featureKioskMemberPhotosTitle": "Photos des membres à la borne",
   "featureKioskMode": "Mode borne",
-  "featureKioskModeDesc": "Comptes tablette murale verrouillés sur le plan en direct ; les membres agissent par badge.",
+  "featureKioskModeDesc": "Comptes tablette murale : les membres agissent par badge sur le plan en direct, ou pointent à leur séance à l’entrée. Prêt dès que les places ou les séances sont activées.",
   "featureLess": "Moins",
   "featureLetterStandard": "Standard lettre pour chaque document",
   "@featureLetterStandard": {
@@ -14235,6 +14351,13 @@
   "kioskDevicesListTitle": "Appareils enregistrés",
   "kioskDevicesTitle": "Appareils kiosque",
   "kioskDone": "C'est fait — tout est en ordre.",
+  "kioskDoorBackToPlan": "Retour au plan",
+  "kioskDoorButton": "Pointage des séances",
+  "kioskDoorCheckedIn": "Votre arrivée est enregistrée",
+  "kioskDoorLost": "La réponse n’est pas arrivée. Veuillez présenter à nouveau votre badge : votre arrivée ne sera pas enregistrée deux fois.",
+  "kioskDoorPrompt": "Présentez votre badge pour pointer à votre séance.",
+  "kioskDoorTabletRefused": "Cette tablette ne peut plus enregistrer les arrivées. Veuillez vous adresser à l’accueil.",
+  "kioskDoorTitle": "Pointage des séances",
   "kioskEnrolAction": "Enregistrer cet appareil",
   "kioskEnrolDone": "Cet appareil est désormais un kiosque de l’entreprise.",
   "kioskEnrolFailed": "Cet appareil n’a pas pu être enregistré. Réessayez.",
@@ -14255,6 +14378,7 @@
   "kioskNfcOff": "Le NFC est désactivé dans les paramètres Android de cette tablette — activez-le pour lire les cartes RFID.",
   "kioskNfcUnsupported": "Cette tablette n'a pas de lecteur NFC — scannez le badge QR à la place.",
   "kioskNotCheckedIn": "Aucun pointage actif trouvé — le plan vient peut-être de se mettre à jour.",
+  "kioskNothingToCheckIn": "Rien à pointer pour l’instant : cette entreprise ne réserve ni places ni séances.",
   "kioskPeriodCheckInHint": "Jusqu'à quand restez-vous ? Le pointage commence maintenant.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"
@@ -19109,6 +19233,9 @@
   "purchaseBillSectionAmount": "Montant et taxe",
   "purchaseBillSectionDescription": "Description et article",
   "purchaseBillSectionSupplier": "Fournisseur et document",
+  "purchaseCategoryAll": "Toutes les catégories",
+  "purchaseCategoryNone": "Aucun achat dans cette catégorie.",
+  "purchaseCategoryNotChanged": "La catégorie n'a pas été modifiée. Réessayez.",
   "purchaseEntryAdd": "Ajouter un achat / une dépense",
   "purchaseEntryMe": "J'ai payé moi-même",
   "purchaseEntryMeHint": "Déclarez-la comme votre dépense : une fois validée, l'espace vous la doit.",
@@ -20275,6 +20402,7 @@
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
   "refusalBusinessContract": "Ce contrat ne peut pas être enregistré : vérifiez son fournisseur, son titre, son montant, son rythme et ses dates.",
+  "refusalBusinessContractLive": "Ce fournisseur a déjà un contrat de ce montant et de ce rythme. Rien n'a été enregistré : ses factures sont rapprochées du contrat existant.",
   "refusalCalendarRange": "Le calendrier affiche une période plus courte à la fois. Choisissez moins de jours.",
   "refusalChangedMeanwhile": "Cet élément a changé entre-temps. Rouvrez-le pour voir où il en est.",
   "refusalChoiceInUse": "Un choix déjà fait ne peut être ni supprimé ni renommé : retirez-le plutôt, il reste sur les réponses qui le portent.",
@@ -21830,6 +21958,7 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajuster à la largeur",
+  "reportPreviewGlyphGap": "Non imprimé : la police du document n'a pas de glyphe pour {characters}. Ces caractères sont absents du PDF.",
   "reportPreviewOfInvoice": "Aperçu rapide — {number}, {period}",
   "reportPreviewOfPeriod": "Aperçu rapide — {period}",
   "reportPreviewSimulated": "Aperçu rapide — données d'exemple",

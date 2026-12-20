@@ -25,14 +25,17 @@ void main() {
     final p = proposalFor(profile: const {'placeBooking': false}, raw: raw);
     expect(p.switchesOff, contains(WorkspaceFeature.placeBooking));
     // The dependants go with their parent, and are listed so nothing
-    // disappears unannounced.
+    // disappears unannounced; the wall tablet is not one of them, since it
+    // also checks people in to sessions.
+    expect(p.switchesOff, contains(WorkspaceFeature.planDecor));
     expect(
       p.switchesOff,
-      containsAll([
-        WorkspaceFeature.kioskMode,
-        WorkspaceFeature.nfcBadges,
-        WorkspaceFeature.planDecor,
-      ]),
+      isNot(
+        anyOf(
+          contains(WorkspaceFeature.kioskMode),
+          contains(WorkspaceFeature.nfcBadges),
+        ),
+      ),
     );
     expect(p.switchesOn, isEmpty);
     // Only the profile's own key is written: the children keep their

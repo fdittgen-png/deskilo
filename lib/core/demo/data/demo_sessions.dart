@@ -60,11 +60,11 @@ List<Override> demoSessionOverrides(
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
       returning: demoReturningClients(money(ref).clock(), SessionClient.new))),
-  // #3635 -- today's rosters: a class under way with each state once
+  // #3635 -- today's rosters: a class under way with each state once; the door's badges resolve over them
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
     final seed = demoSessionRosters(clock());
-    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock);
+    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder);
   }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(

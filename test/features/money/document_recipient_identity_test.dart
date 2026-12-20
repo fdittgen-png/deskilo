@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_document_model/deskilo_document_model.dart';
+import 'package:deskilo_document_pdf/pdf_text.dart' show pdfText;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -206,7 +207,12 @@ void main() {
             if (line.trim().isNotEmpty) _plain(line.trim()),
         ];
         expect(block, contains(contains(buyer.postalCode)));
-        for (final line in [buyer.name, ...block]) {
+        for (final typed in [buyer.name, ...block]) {
+          // The PDF composes what it prints (a decomposed "e" + U+0301 comes
+          // out as the font's "é"), so the line is looked for in the same
+          // composed form; the fixture keeps the decomposed input on purpose.
+          final line = pdfText(typed);
+          expect(line.trim(), isNotEmpty);
           final printed = page.where((l) => l.text.contains(line)).toList();
           expect(printed, isNotEmpty, reason: '"$line" whole in $texts');
           expect(

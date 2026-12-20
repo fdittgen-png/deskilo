@@ -9,5 +9,6 @@
   "businessContractCommitmentsIntro": "Ce que le contrat attend à chaque échéance et les factures du fournisseur qui y sont rapprochées. Une facture rapprochée remplace son attente : elle n'ajoute jamais un second coût.",
   "refusalBusinessContract": "Ce contrat ne peut pas être enregistré : vérifiez son fournisseur, son titre, son montant, son rythme et ses dates.",
   "purchaseRecurringOfferText": "Ce prélèvement revient-il chaque mois ? Faites-en un contrat que l'entreprise paie : les prochaines factures du fournisseur y sont rapprochées et aucune n'est comptée deux fois.",
-  "purchaseRecurringOfferAction": "Cela revient chaque mois"
+  "purchaseRecurringOfferAction": "Cela revient chaque mois",
+  "refusalBusinessContractLive": "Ce fournisseur a déjà un contrat de ce montant et de ce rythme. Rien n'a été enregistré : ses factures sont rapprochées du contrat existant."
 }

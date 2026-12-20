@@ -43,11 +43,24 @@ class SupabasePurchaseRepository implements PurchaseRepository {
     String workspaceId,
     String purchaseId,
   ) async {
-    final json = await _client.rpc<Object?>(
-      'purchase_detail_v1',
-      params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
+    // The detail command does not name the document's expense category; the row the purchase list reads does,
+    // under the same reading rights. Read beside it, so the detail shows the category without another command.
+    final (json, row) = await (
+      _client.rpc<Object?>(
+        'purchase_detail_v1',
+        params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
+      ),
+      _client
+          .from(ServerTable.purchaseDocuments)
+          .select('category_id')
+          .eq('workspace_id', workspaceId)
+          .eq('id', purchaseId)
+          .maybeSingle(),
+    ).wait;
+    final categoryId = row?['category_id'];
+    return PurchaseDetail.fromJson(
+      json is Map<String, Object?> && categoryId != null ? {...json, 'category_id': categoryId} : json,
     );
-    return PurchaseDetail.fromJson(json);
   }
 
   @override

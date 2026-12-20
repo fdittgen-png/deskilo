@@ -9,6 +9,7 @@ import 'package:meta/meta.dart';
 import '../../../../core/country/country_seed.g.dart';
 import '../../../../core/jurisdiction/installed_invoice_mentions.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
+import '../../domain/counter_till.dart';
 import '../../domain/country_coverage.dart';
 import '../../domain/einvoice_providers.dart';
 import 'installed_invoice_profiles.dart';
@@ -56,3 +57,50 @@ CountryCoverage installedCountryCoverage(
     evidence: evidence,
   );
 }
+
+/// The connector that carries [country]'s e-invoice transmission (its national one, or Peppol where it has
+/// none) against the one this space stored: false while another, or none, is configured. It is the reading the
+/// coverage takes as `channelConfigured`, so the connector settings, the setup and the send sheet agree on "needs
+/// setup".
+bool transmissionConnectorConfigured(String country, {required bool configured, required EInvoiceProvider provider}) {
+  final modules = installedModulesOf(country);
+  // A stored connector of another kind does not carry this country's obligation: a generic upload configured in
+  // Italy still leaves the national platform to set up, so "configured" alone would hide the step.
+  final expected = modules.channel ?? modules.crossBorderChannel;
+  return configured && expected != null && provider.wire == expected;
+}
+
+/// [country]'s coverage on [day] (`YYYY-MM-DD`) with the stored connector read as [transmissionConnectorConfigured]
+/// reads it: the cell the e-invoice sheet shows beside Send, so the sheet and the connector settings say the same.
+CountryCoverage connectorCoverage(
+  String country,
+  TaxReferenceSet reference,
+  String day, {
+  required bool configured,
+  required EInvoiceProvider provider,
+}) => installedCountryCoverage(
+  country,
+  reference.on(day),
+  evidence: CoverageEvidence(
+    channelConfigured: transmissionConnectorConfigured(country, configured: configured, provider: provider),
+  ),
+);
+
+/// The till's own answer (`counter_readiness_v1`) as the counter evidence, nothing added: its rows under the
+/// declared regime. A row the registry does not have (`no_row`) is left out, so it reads unknown, never unavailable.
+CoverageEvidence counterEvidenceOf(TillReadiness readiness) => CoverageEvidence(
+  counter: {
+    readiness.fiscalObligation: [
+      for (final o in readiness.operations)
+        if (TillUnavailableReason.fromWire(o.reason) != TillUnavailableReason.noRow) (operation: o.operation, supported: o.supported, confirmed: o.confirmed),
+    ],
+  },
+);
+
+/// The counter cell a declaration reads; null for a declaration this app does not know, which is shown as stored
+/// elsewhere and never guessed into a regime.
+CoverageOperation? counterOperationOf(String fiscalObligation) => switch (FiscalObligation.fromWire(fiscalObligation)) {
+  FiscalObligation.none => CoverageOperation.counterSale,
+  FiscalObligation.registerRequired => CoverageOperation.fiscalCounterSale,
+  null => null,
+};

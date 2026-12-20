@@ -9,6 +9,9 @@
   "bankUndoWhichPayment": "Welche Zahlung wird rückgängig gemacht?",
   "purchaseBillCategoryProposed": "Vorgeschlagen aus der letzten Rechnung dieses Lieferanten",
   "purchaseBillNoCategory": "Keine Kategorie",
+  "purchaseCategoryAll": "Alle Kategorien",
+  "purchaseCategoryNone": "Kein Einkauf in dieser Kategorie.",
+  "purchaseCategoryNotChanged": "Die Kategorie wurde nicht geändert. Bitte erneut versuchen.",
   "purchaseBankFrom": "Erfasst aus der Bankbuchung vom {day}: {amount}",
   "purchaseBankPaidBy": "Bezahlt mit der Bankbuchung vom {day}: {amount}"
 }

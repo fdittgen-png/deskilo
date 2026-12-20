@@ -2,7 +2,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -45,7 +44,6 @@ import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_availability.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import '../../device_pin.dart';
 import '../../domain/kiosk_act.dart';
 import '../widgets/kiosk_act_sheet.dart';
 import '../widgets/kiosk_success_card.dart';
@@ -74,18 +72,14 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     // Wall displays live forever — keep seat states following the clock.
     _minuteTick =
         Timer.periodic(_clockTick, (_) => setState(() {}));
-    // Lockdown (field request): confirmed kiosk mode owns the pad —
-    // hide the system bars and pin the app so nothing else can be
-    // opened. Leaving kiosk mode = restarting the pad.
-    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky));
-    unawaited(KioskDevicePin.pin());
+    // The lockdown (system bars hidden, the app pinned) is held by the
+    // kiosk route around every surface of the tablet, not by the plan:
+    // switching between the plan and the door never releases it.
   }
 
   @override
   void dispose() {
     _minuteTick?.cancel();
-    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
-    unawaited(KioskDevicePin.unpin());
     super.dispose();
   }
 

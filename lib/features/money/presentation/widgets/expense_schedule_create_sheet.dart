@@ -165,6 +165,7 @@ class _ScheduleDraft {
       BusinessContractOutcome.supplierMissing => l10n.scheduleBusinessSupplierMissing,
       BusinessContractOutcome.incomplete => l10n.scheduleMissingFields,
       BusinessContractOutcome.refused => l10n.refusalBusinessContract,
+      BusinessContractOutcome.alreadyLive => l10n.refusalBusinessContractLive,
     };
     if (refusal != null) {
       AppSnack.error(context, refusal);

@@ -5375,6 +5375,7 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 - Il badge è la conferma: identifica il membro, esegue l'azione e la schermata si svuota per la persona successiva. Un posto occupato da un'altra persona mostra chi lo occupa e rimanda all'app.
 - I badge hanno le proprie funzionalità, **Badge RFID / NFC** e i badge QR, entrambe sotto **Modalità chiosco**.
 - Un tablet a muro non può essere mostrato qui: il chiosco si avvia solo su un dispositivo contrassegnato come tale.
+- Con **Lezioni e appuntamenti** attivi, il tablet registra anche l’arrivo alle sessioni. Un’attività con posti mantiene la piantina e offre **Check-in delle sessioni** nell’angolo; uno studio senza posti mostra solo il check-in all’ingresso. La persona presenta il badge e l’arrivo viene registrato sul suo posto nella sessione aperta in quel momento. Un badge sconosciuto o ritirato, una persona senza sessione aperta e un tablet che non è più un dispositivo chiosco vengono rifiutati, ciascuno con il suo motivo. Se la risposta non arriva, presentare di nuovo il badge è sicuro: nessuno viene registrato due volte.
 
 **Vedi anche:** [Check-in con badge NFC](help:user.badges.nfc) · [Codici QR degli spazi (PDF)](help:user.workspace.export.space-qr)
 
@@ -8840,6 +8841,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 **Da sapere**
 
 - L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo oggi funziona solo per la Francia e la Germania. Altrove conserva gli estratti conto ed emette le fatture fuori dall’app.
+- Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](help:user.workspace.settings.organisation)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone) · [Lingua dello spazio](help:user.workspace.settings.language)

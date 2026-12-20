@@ -20,9 +20,11 @@ import '../../providers/purchase_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'purchase_approval_evidence.dart';
 import 'purchase_bank_lines_section.dart';
+import 'purchase_category_detail.dart';
 import 'purchase_claims.dart';
 import 'purchase_decision_bar.dart';
 import 'purchase_dialogs.dart';
+import 'purchase_document_list.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
@@ -179,40 +181,17 @@ class _PurchasesViewState extends ConsumerState<PurchasesView> {
             label: Text(l10n.purchaseReceiptAdd),
           ),
           const SizedBox(height: AppSpacing.lg),
-          if (standIn != null) standIn else ...[
-            if (purchases.isEmpty) Text(l10n.purchasesEmpty),
-            ..._documents(context, purchases),
-          ],
+          if (standIn != null)
+            standIn
+          else
+            PurchaseDocumentList(
+              workspaceId: workspaceId,
+              purchases: purchases,
+              onOpen: (id) => _showDetailSheet(context, workspaceId, id, widget),
+            ),
         ],
       ],
     );
-  }
-
-  List<Widget> _documents(
-    BuildContext context,
-    List<PurchaseSummary> purchases,
-  ) {
-    final l10n = context.l10n;
-    return [
-      for (final p in purchases)
-        ListTile(
-          key: ValueKey('purchase-${p.id}'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(
-            p.reference.isEmpty
-                ? purchaseKindLabel(l10n, p.kind)
-                : '${purchaseKindLabel(l10n, p.kind)} · ${p.reference}',
-          ),
-          subtitle: Text(
-            [
-              purchaseStateLabel(l10n, p.state, wire: p.stateWire),
-              if (p.category.isNotEmpty) p.category,
-            ].join(' · '),
-          ),
-          trailing: Text(appFormatOf(context).moneyIn(p.currency).formatMinor(p.grossCents)),
-          onTap: () => _showDetailSheet(context, workspaceId, p.id, widget),
-        ),
-    ];
   }
 }
 
@@ -420,6 +399,7 @@ class _PurchaseDetailView extends ConsumerWidget {
         Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
         if (s.reference.isNotEmpty)
           Text(l10n.labelWithValue(l10n.purchasesReference, s.reference)),
+        PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: canCapture),
         if (detail.dueOn != null)
           Text(
             l10n.purchasesDueOn(

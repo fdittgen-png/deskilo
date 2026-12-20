@@ -85,13 +85,22 @@ PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRest
 );
 
 /// [d] in [state], everything else as it was.
-PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) {
+PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) => _restated(d, state: state);
+
+/// The draft [d] saved again under [categoryId] (null: none), as the server's save of a draft stores it: its next
+/// revision, everything else as it was.
+PurchaseDetail demoRefiled(PurchaseDetail d, String? categoryId) =>
+    _restated(d, category: (id: categoryId), revision: d.revision + 1);
+
+/// [d] with the parts given changed. [category] is a record so that "file it under none" (an id of null) differs
+/// from "leave it" (no record).
+PurchaseDetail _restated(PurchaseDetail d, {PurchaseState? state, ({String? id})? category, int? revision}) {
   final x = d.summary;
   return PurchaseDetail(
     summary: PurchaseSummary(
       id: x.id,
       kind: x.kind,
-      state: state,
+      state: state ?? x.state,
       category: x.category,
       reference: x.reference,
       currency: x.currency,
@@ -99,10 +108,10 @@ PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) {
       receivedOn: x.receivedOn,
       originalDate: x.originalDate,
       supplierId: x.supplierId,
-      categoryId: x.categoryId,
+      categoryId: category == null ? x.categoryId : category.id,
       legacy: x.legacy,
     ),
-    revision: d.revision,
+    revision: revision ?? d.revision,
     lines: d.lines,
     sources: d.sources,
     supplierName: d.supplierName,

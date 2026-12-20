@@ -2,6 +2,7 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_document_pdf/paper_format.dart';
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_block_widgets.dart';
 import 'package:deskilo_document_pdf/report_page_footer.dart';
 import 'package:deskilo_document_pdf/report_watermark.dart';
@@ -142,7 +143,7 @@ class InvoiceSheet {
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text(invoice.workspaceName,
+                    PdfText(invoice.workspaceName,
                         style: pw.TextStyle(
                             fontSize: 20,
                             fontWeight: pw.FontWeight.bold,
@@ -150,7 +151,7 @@ class InvoiceSheet {
                     if (invoice.workspaceAddress.isNotEmpty)
                       pw.Padding(
                         padding: const pw.EdgeInsets.only(top: 3),
-                        child: pw.Text(invoice.workspaceAddress,
+                        child: PdfText(invoice.workspaceAddress,
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfMuted)),
                       ),
@@ -166,18 +167,18 @@ class InvoiceSheet {
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
-                  pw.Text(numberLine,
+                  PdfText(numberLine,
                       style: pw.TextStyle(
                           fontSize: 14,
                           fontWeight: pw.FontWeight.bold,
                           color: pdfAccent)),
                   pw.SizedBox(height: 3),
-                  pw.Text(issuedOnLine,
+                  PdfText(issuedOnLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-                  pw.Text(issuedByLine,
+                  PdfText(issuedByLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
                   if (invoice.replacesNumber.isNotEmpty)
-                    pw.Text(replacesLine,
+                    PdfText(replacesLine,
                         style:
                             const pw.TextStyle(fontSize: 9, color: pdfMuted)),
                 ],
@@ -231,9 +232,9 @@ class InvoiceSheet {
             child: pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text(invoice.workspaceName,
+                PdfText(invoice.workspaceName,
                     style: const pw.TextStyle(fontSize: 8, color: pdfMuted)),
-                pw.Text(numberLine,
+                PdfText(numberLine,
                     style: const pw.TextStyle(fontSize: 8, color: pdfMuted)),
               ],
             ),
@@ -355,18 +356,18 @@ class InvoiceSheet {
   List<pw.Widget> _identification() {
     if (!(windowOn && report == null)) return const <pw.Widget>[];
     return [
-            pw.Text(numberLine,
+            PdfText(numberLine,
                 style: pw.TextStyle(
                     fontSize: 14,
                     fontWeight: pw.FontWeight.bold,
                     color: pdfAccent)),
             pw.SizedBox(height: 3),
-            pw.Text(issuedOnLine,
+            PdfText(issuedOnLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-            pw.Text(issuedByLine,
+            PdfText(issuedByLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
             if (invoice.replacesNumber.isNotEmpty)
-              pw.Text(replacesLine,
+              PdfText(replacesLine,
                   style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
             pw.SizedBox(height: 12),
     ];
@@ -384,7 +385,7 @@ class InvoiceSheet {
                 border: pw.Border.all(color: pdfAccent),
                 borderRadius: const pw.BorderRadius.all(pw.Radius.circular(3)),
               ),
-              child: pw.Text(strings.voided,
+              child: PdfText(strings.voided,
                   style: pw.TextStyle(
                       fontSize: 10,
                       color: pdfAccent,
@@ -406,9 +407,9 @@ class InvoiceSheet {
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(strings.signature,
+                PdfText(strings.signature,
                     style: const pw.TextStyle(fontSize: 7, color: pdfMuted)),
-                pw.Text(invoice.signature,
+                PdfText(invoice.signature,
                     style: const pw.TextStyle(fontSize: 7, color: pdfMuted)),
               ],
             ),

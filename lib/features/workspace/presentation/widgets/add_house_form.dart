@@ -23,6 +23,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/master_data_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/organisation.dart';
+import '../../providers/country_choice_notice.dart';
 import '../../providers/organisation_providers.dart';
 import 'organisation_sheet.dart' show organisationRefusalText;
 
@@ -72,6 +73,8 @@ abstract final class AddHouseForm {
     final commands = ref.read(organisationCommandsProvider);
     final requestId = newRequestId();
     final proposed = ref.read(houseCountryProposalProvider);
+    // Read once as the form opens: the app sets it at start and it never changes while a form is open.
+    final countryNotice = ref.read(countryChoiceNoticeProvider);
     // #5115 -- a proposal the catalogue does not list is no proposal: the visible, editable first choice
     var country = CountryCatalog.lookup(proposed) ?? CountryCatalog.countries.first;
     final language = proposedHouseLanguage(country.code);
@@ -140,6 +143,12 @@ abstract final class AddHouseForm {
               refresh();
             },
           ),
+          // A house abroad is a business of its own in that country: what its filing and e-invoicing can do here is
+          // shown while the country is still a choice, not after the legal entity exists.
+          if (countryNotice != null) ...[
+            const FormGap.small(),
+            KeyedSubtree(key: ValueKey('house-add-coverage-${country.code}'), child: countryNotice(country.code)),
+          ],
           const FormGap(),
           CurrencyField(
             controller: fields['currency'],

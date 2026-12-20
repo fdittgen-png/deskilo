@@ -11,6 +11,8 @@
 // regime it is issued with. Cancel saves nothing.
 // One column on a phone.
 import 'package:deskilo/app/routes/setup_grow_pages.dart';
+import 'package:deskilo/features/money/application/jurisdiction/installed_coverage.dart' show CoverageOperation;
+import 'package:deskilo/features/money/presentation/widgets/country_coverage_notice.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -182,5 +184,18 @@ void main() {
     expect(find.byKey(const ValueKey('setup-legal-lock')), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-step-one-column')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the VAT return file of the country is said before the numbers '
+      'it will carry', (tester) async {
+    await _pump(tester, _repo());
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CoverageNotice &&
+            w.operation == CoverageOperation.vatFiling,
+      ),
+      findsOneWidget,
+    );
   });
 }

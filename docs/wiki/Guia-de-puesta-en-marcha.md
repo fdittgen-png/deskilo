@@ -392,6 +392,7 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 **Conviene saber**
 
 - La aplicación enumera muchos países, pero emitir facturas dentro de DesKilo solo funciona hoy para Francia y Alemania. En otros países conserva los estados de cuenta y emite las facturas fuera de la aplicación.
+- Lo que cada país permite en esta versión, operación por operación (declaración de IVA, facturas electrónicas, la caja), está en la [tabla de cobertura por país](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede en otro país con la moneda del espacio sigue siendo una sede de este espacio; otra moneda la convierte en una casa, una empresa propia con las reglas de su país: use **Añadir una casa en el extranjero** (véase [Organización](Guia-de-usuario#organización-1)).
 - El idioma del espacio no es el idioma de su aplicación, que está en sus ajustes personales.
 
 **Véase también:** [País](Guia-de-usuario#país) · [Moneda y zona horaria](Guia-de-usuario#moneda-y-zona-horaria) · [Idioma del espacio](Guia-de-usuario#idioma-del-espacio)

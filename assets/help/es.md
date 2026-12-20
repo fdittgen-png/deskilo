@@ -5375,6 +5375,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
+- Con **Clases y citas** activadas, la tableta también registra la llegada a las sesiones. Una empresa con plazas conserva su plano y ofrece **Registro de sesiones** en la esquina; un estudio sin plazas muestra solo el registro en la entrada. La persona presenta su credencial y su llegada queda registrada en su plaza de la sesión abierta en ese momento. Una credencial desconocida o retirada, una persona sin sesión abierta y una tableta que ya no es un dispositivo quiosco se rechazan, cada una con su motivo. Si la respuesta no llega, presentar de nuevo la credencial es seguro: nadie queda registrado dos veces.
 
 **Véase también:** [Registro con credencial NFC](help:user.badges.nfc) · [Códigos QR de espacios (PDF)](help:user.workspace.export.space-qr)
 
@@ -8840,6 +8841,7 @@ Usted quiere que el espacio sepa dónde vive. Estas cuatro elecciones determinan
 **Conviene saber**
 
 - La aplicación enumera muchos países, pero emitir facturas dentro de DesKilo solo funciona hoy para Francia y Alemania. En otros países conserva los estados de cuenta y emite las facturas fuera de la aplicación.
+- Lo que cada país permite en esta versión, operación por operación (declaración de IVA, facturas electrónicas, la caja), está en la [tabla de cobertura por país](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede en otro país con la moneda del espacio sigue siendo una sede de este espacio; otra moneda la convierte en una casa, una empresa propia con las reglas de su país: use **Añadir una casa en el extranjero** (véase [Organización](help:user.workspace.settings.organisation)).
 - El idioma del espacio no es el idioma de su aplicación, que está en sus ajustes personales.
 
 **Véase también:** [País](help:user.workspace.settings.country) · [Moneda y zona horaria](help:user.workspace.settings.currency-timezone) · [Idioma del espacio](help:user.workspace.settings.language)

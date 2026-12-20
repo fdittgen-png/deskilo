@@ -1,0 +1,11 @@
+{
+  "@@locale": "es",
+  "kioskDoorTitle": "Registro de sesiones",
+  "kioskDoorPrompt": "Presente su credencial para registrar su llegada a la sesión.",
+  "kioskDoorCheckedIn": "Su llegada está registrada",
+  "kioskDoorButton": "Registro de sesiones",
+  "kioskDoorBackToPlan": "Volver al plano",
+  "kioskDoorTabletRefused": "Esta tableta ya no puede registrar llegadas. Diríjase al personal, por favor.",
+  "kioskDoorLost": "La respuesta no llegó. Presente de nuevo su credencial: su llegada no se registrará dos veces.",
+  "kioskNothingToCheckIn": "Aún no hay nada que registrar: esta empresa no reserva plazas ni sesiones."
+}

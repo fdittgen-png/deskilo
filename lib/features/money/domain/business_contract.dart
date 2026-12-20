@@ -71,7 +71,22 @@ enum BusinessContractOutcome {
 
   /// The server refused a value of it (DKX13): nothing was saved.
   refused,
+
+  /// The supplier already has a live contract of this amount and rhythm (DKX14), perhaps one this person cannot
+  /// read: nothing was saved.
+  alreadyLive,
 }
+
+/// Whether [schedule] is a live (pending or active) contract that [draft] would repeat: the same supplier, amount
+/// and rhythm, whatever its title and dates. A supplier has one such contract; `save_business_contract_v1` refuses
+/// the second.
+bool repeatsLiveContract(ExpenseSchedule schedule, BusinessContractDraft draft) =>
+    schedule.contractId != null &&
+    schedule.supplierId == draft.supplierId &&
+    schedule.amountCents == draft.amountCents &&
+    schedule.unit == draft.unit &&
+    schedule.every == draft.every &&
+    (schedule.status == ScheduleStatus.pending || schedule.status == ScheduleStatus.active);
 
 /// Why [draft] cannot be sent, or null when it can.
 BusinessContractOutcome? businessContractProblem(BusinessContractDraft draft) {
@@ -96,7 +111,7 @@ BusinessContractOutcome? businessContractProblem(BusinessContractDraft draft) {
 /// later (this month's bill is already recorded, so its month needs no expectation), titled by the supplier. None
 /// for a document that is not an approved bill, for a bill not recorded from a debit ([debitDay] null), for a bill
 /// without its supplier, for a bill in another currency than the space's [currency] (a contract is in the space's),
-/// or when that supplier already has a live contract of that amount among [schedules].
+/// or when [schedules] hold a live contract the proposal would repeat (same supplier, amount and rhythm).
 BusinessContractDraft? recurringContractOffer({
   required PurchaseDetail bill,
   required DateTime? debitDay,
@@ -109,18 +124,17 @@ BusinessContractDraft? recurringContractOffer({
   if (s.kind != PurchaseKind.bill || s.state != PurchaseState.approved) return null;
   if (debitDay == null || supplierId == null || supplierId.isEmpty || cents <= 0) return null;
   if (s.currency.isNotEmpty && s.currency != currency) return null;
-  final covered = schedules.any((c) =>
-      c.contractId != null &&
-      c.supplierId == supplierId &&
-      c.amountCents == cents &&
-      (c.status == ScheduleStatus.pending || c.status == ScheduleStatus.active));
-  if (covered) return null;
   final next = scheduleFirstDates(startsOn: debitDay, unit: ScheduleUnit.month, every: 1, count: 2).last;
-  return BusinessContractDraft(
+  final proposal = BusinessContractDraft(
     supplierId: supplierId,
     title: bill.supplierName ?? '',
     amountCents: cents,
     startsOn: next,
     unit: ScheduleUnit.month,
   );
+  // The server's own refusal rule (DKX14), read on the proposal itself: a contract of the supplier and amount in
+  // another rhythm (a quarterly one) does not cover a monthly bill, and the server would save the monthly one. A
+  // looser check here would hide an offer the server accepts.
+  if (schedules.any((c) => repeatsLiveContract(c, proposal))) return null;
+  return proposal;
 }

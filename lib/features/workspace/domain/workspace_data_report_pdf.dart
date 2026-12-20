@@ -8,6 +8,7 @@
 // [WorkspaceDataReportStrings], the plan pictures as PNG bytes.
 import 'dart:typed_data';
 
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_page_footer.dart';
 import 'package:deskilo_document_pdf/report_watermark.dart';
 import 'package:pdf/pdf.dart';
@@ -151,7 +152,7 @@ Future<Uint8List> buildWorkspaceDataReportPdf(
         ),
         footer: footer,
         build: (context) => [
-          pw.Header(text: s.part(section.part)),
+          _header(s.part(section.part)),
           for (final table in section.tables)
             ..._titledTable(s, table, titled: section.tables.length > 1),
           for (final level in section.levels) ..._level(request, level),
@@ -167,7 +168,7 @@ Future<Uint8List> buildWorkspaceDataReportPdf(
       build: (context) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Header(level: 0, child: pw.Text(s.contents)),
+          pw.Header(level: 0, child: PdfText(s.contents)),
           pw.TableOfContent(),
           pw.Spacer(),
           footer(context),
@@ -192,20 +193,20 @@ List<pw.Widget> _cover(WorkspaceDataReportPdfRequest request) {
       children: [
         pw.SizedBox(
           width: 140,
-          child: pw.Text(label, style: const pw.TextStyle(color: _muted)),
+          child: PdfText(label, style: const pw.TextStyle(color: _muted)),
         ),
-        pw.Expanded(child: pw.Text(value)),
+        pw.Expanded(child: PdfText(value)),
       ],
     ),
   );
   return [
     pw.SizedBox(height: 120),
-    pw.Text(
+    PdfText(
       s.title,
       style: pw.TextStyle(fontSize: 26, fontWeight: pw.FontWeight.bold),
     ),
     pw.SizedBox(height: 8),
-    pw.Text(r.workspaceName, style: const pw.TextStyle(fontSize: 16)),
+    PdfText(r.workspaceName, style: const pw.TextStyle(fontSize: 16)),
     pw.SizedBox(height: 32),
     line(s.workspace, r.workspaceName),
     line(s.period, period),
@@ -221,7 +222,7 @@ List<pw.Widget> _titledTable(
   DataReportTable table, {
   required bool titled,
 }) => [
-  if (titled) pw.Header(level: 2, text: s.table(table.key)),
+  if (titled) _header(s.table(table.key), level: 2),
   _table(s, table),
   pw.SizedBox(height: 12),
 ];
@@ -233,11 +234,11 @@ List<pw.Widget> _level(
   final s = request.strings;
   final image = request.planImages[level.levelId];
   return [
-    pw.Header(level: 2, text: level.name),
+    _header(level.name, level: 2),
     if (level.wholePriceCents case final cents?)
       pw.Padding(
         padding: const pw.EdgeInsets.only(bottom: 6),
-        child: pw.Text(s.wholeLevel(cents == 0 ? '' : s.money(cents))),
+        child: PdfText(s.wholeLevel(cents == 0 ? '' : s.money(cents))),
       ),
     if (image != null)
       pw.Container(
@@ -279,7 +280,7 @@ String _cell(WorkspaceDataReportStrings s, DataReportCell kind, Object? v) =>
 /// totals row is bold under a rule.
 pw.Widget _table(WorkspaceDataReportStrings s, DataReportTable table) {
   if (table.rows.isEmpty) {
-    return pw.Text(s.none, style: const pw.TextStyle(color: _muted));
+    return PdfText(s.none, style: const pw.TextStyle(color: _muted));
   }
   final align = [
     for (final c in table.columns)
@@ -291,7 +292,7 @@ pw.Widget _table(WorkspaceDataReportStrings s, DataReportTable table) {
   pw.Widget text(String value, int i, {bool bold = false}) => pw.Container(
     padding: _cellPadding,
     alignment: align[i],
-    child: pw.Text(
+    child: PdfText(
       value,
       style: bold ? pw.TextStyle(fontWeight: pw.FontWeight.bold) : null,
     ),
@@ -336,3 +337,19 @@ pw.Widget _table(WorkspaceDataReportStrings s, DataReportTable table) {
     ],
   );
 }
+
+/// Returns a section heading in its [level]'s theme style, drawn as
+/// [PdfText] so it is composed and what has no glyph is reported.
+/// `pw.Header(text:)` would draw a bare `pw.Text`; passing both `text` and
+/// `child` keeps the outline entry (named by `text`) and the look unchanged.
+/// The Builder is needed because the theme style is only known at layout.
+pw.Header _header(String text, {int level = 1}) => pw.Header(
+      level: level,
+      text: pdfText(text),
+      child: pw.Builder(
+        builder: (context) => PdfText(text,
+            style: level == 1
+                ? pw.Theme.of(context).header1
+                : pw.Theme.of(context).header2),
+      ),
+    );

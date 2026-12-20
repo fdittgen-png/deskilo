@@ -47,7 +47,7 @@
   "featureAdminLevelAssign": "Gli admin possono assegnare piani",
   "featureAdminLevelAssignDesc": "Gli admin assegnano prenotazioni di piano ai membri. Il proprietario può sempre.",
   "featureKioskMode": "Modalità chiosco",
-  "featureKioskModeDesc": "Account tablet a parete bloccati sulla piantina live; i membri agiscono col badge.",
+  "featureKioskModeDesc": "Account tablet a parete: i membri agiscono col badge sulla piantina live o registrano l’arrivo alla sessione all’ingresso. Pronto quando i posti o le sessioni sono attivi.",
   "featureMembersDirectory": "Elenco dei membri",
   "featureMembersDirectoryDesc": "La scheda comunità: chi c'è, stati, presenza.",
   "featureWhatsappIntegration": "Integrazione WhatsApp",

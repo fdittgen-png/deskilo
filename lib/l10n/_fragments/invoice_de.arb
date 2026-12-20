@@ -435,6 +435,7 @@
   "invoiceTemplateDocReminder": "Mahnung {level}",
   "reportPreviewZoomIn": "Vergrößern",
   "reportPreviewZoomOut": "Verkleinern",
+  "reportPreviewGlyphGap": "Nicht gedruckt: Die Schrift des Dokuments hat kein Zeichen für {characters}. Diese Zeichen fehlen im PDF.",
   "reportPreviewFit": "An die Breite anpassen",
   "reportPreviewTitle": "Schnellvorschau — Ihre neueste Rechnung",
   "reportPreviewSimulated": "Schnellvorschau — Beispieldaten",

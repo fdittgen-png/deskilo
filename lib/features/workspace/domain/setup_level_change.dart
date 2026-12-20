@@ -85,7 +85,7 @@ _additionsInto(
     for (final MapEntry(key: a, value: want) in asked.entries)
       if (want) a,
   ]) {
-    final missing = _missingParents(a, after);
+    final missing = _missingParents(a, after, country: country);
     if (missing.isEmpty) continue;
     conflicts[a.id] = missing;
     delta.on.removeAll(a.features.where((f) => !stored.contains(f)));
@@ -93,16 +93,28 @@ _additionsInto(
   return (asked: asked, conflicts: conflicts);
 }
 
-/// The parents outside [a] its features need that [after] leaves off.
+/// The parents outside [a] its features need that [after] leaves off, and the features of the level of its process
+/// that [a] needs (and of the levels below it) that [after] leaves off. Returns them in that order; empty when the
+/// addition can be applied.
 List<WorkspaceFeature> _missingParents(
   SetupAddition a,
-  Set<WorkspaceFeature> after,
-) => {
-  for (final f in a.features)
-    if (featureManifest[f]?.requires case final parent?
-        when !a.features.contains(parent) && !after.contains(parent))
-      parent,
-}.toList();
+  Set<WorkspaceFeature> after, {
+  String? country,
+}) {
+  // the server refuses an addition whose process stays below the level it needs (a gap), whatever the feature
+  // parents say: the door tablet's terminal is a root, yet the addition still needs bookings at "simple"
+  final levels = setupLevels[a.process] ?? const <SetupLevel>[];
+  final upTo = levels.indexWhere((l) => l.id == a.needs);
+  return {
+    for (final f in a.features)
+      if (featureManifest[f]?.requires case final parent?
+          when !a.features.contains(parent) && !after.contains(parent))
+        parent,
+    for (final level in levels.take(upTo + 1))
+      for (final f in level.features)
+        if (!after.contains(f) && !a.features.contains(f) && _offered(f, country)) f,
+  }.toList();
+}
 
 /// What choosing [chosen] over [current] writes.
 class SetupLevelChange {

@@ -5497,6 +5497,122 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageCatalogueOnly": "{operation}: solo a catalogo. {country} è a catalogo, ma nessun suo modulo è installato. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "@coverageCatalogueOnly": {
+    "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNeedsSetup": "{operation}: da configurare. {subject} è installato e non configurato in questo spazio. Inserisca i suoi dati nelle impostazioni della piattaforma di fatturazione elettronica.",
+  "@coverageNeedsSetup": {
+    "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNotApplicable": "{operation}: non applicabile. La regola non si applica in {country}.",
+  "@coverageNotApplicable": {
+    "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageOpCounterSale": "Vendita in cassa",
+  "@coverageOpCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpEinvoiceGeneration": "File della fattura elettronica",
+  "@coverageOpEinvoiceGeneration": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpEinvoiceTransmission": "Trasmissione della fattura elettronica",
+  "@coverageOpEinvoiceTransmission": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpFiscalCounterSale": "Vendita in cassa con registratore fiscale",
+  "@coverageOpFiscalCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageQualified": "{operation}: qualificato. Segue {subject} e la sua accettazione è registrata.",
+  "@coverageQualified": {
+    "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStale": "{operation}: superato. La prova registrata non corrisponde più a {subject}. Controlli il risultato prima di farvi affidamento.",
+  "@coverageStale": {
+    "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageSubjectCounterRegistry": "il registro delle casse del server",
+  "@coverageSubjectCounterRegistry": {
+    "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
+  },
+  "coverageTestOnly": "{operation}: solo in prova. Segue {subject}; è testato qui e non è registrata alcuna accettazione. Controlli il risultato prima di farvi affidamento.",
+  "@coverageTestOnly": {
+    "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnavailable": "{operation}: non disponibile. {country} lo richiede e nulla di installato qui lo copre. Usi il servizio dell'amministrazione o di un fornitore.",
+  "@coverageUnavailable": {
+    "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnknown": "{operation}: sconosciuto. Nulla qui indica se {country} lo richiede, il che non lo rende facoltativo. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "@coverageUnknown": {
+    "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
@@ -9365,7 +9481,7 @@
   "featureKioskMemberPhotosDesc": "La ricevuta del chiosco mostra la foto del profilo del membro — il controllo visivo del badge sbagliato.",
   "featureKioskMemberPhotosTitle": "Foto dei membri al chiosco",
   "featureKioskMode": "Modalità chiosco",
-  "featureKioskModeDesc": "Account tablet a parete bloccati sulla piantina live; i membri agiscono col badge.",
+  "featureKioskModeDesc": "Account tablet a parete: i membri agiscono col badge sulla piantina live o registrano l’arrivo alla sessione all’ingresso. Pronto quando i posti o le sessioni sono attivi.",
   "featureLess": "Meno",
   "featureLetterStandard": "Standard lettera per ogni documento",
   "@featureLetterStandard": {
@@ -14235,6 +14351,13 @@
   "kioskDevicesListTitle": "Dispositivi registrati",
   "kioskDevicesTitle": "Dispositivi chiosco",
   "kioskDone": "Fatto — è tutto a posto.",
+  "kioskDoorBackToPlan": "Torna alla piantina",
+  "kioskDoorButton": "Check-in delle sessioni",
+  "kioskDoorCheckedIn": "Arrivo registrato",
+  "kioskDoorLost": "La risposta non è arrivata. Presenti di nuovo il badge: l’arrivo non verrà registrato due volte.",
+  "kioskDoorPrompt": "Presenti il suo badge per registrare l’arrivo alla sessione.",
+  "kioskDoorTabletRefused": "Questo tablet non può più registrare gli arrivi. Si rivolga al personale, per favore.",
+  "kioskDoorTitle": "Check-in delle sessioni",
   "kioskEnrolAction": "Registrare questo dispositivo",
   "kioskEnrolDone": "Questo dispositivo è ora un chiosco dell’azienda.",
   "kioskEnrolFailed": "Non è stato possibile registrare questo dispositivo. Riprovi.",
@@ -14255,6 +14378,7 @@
   "kioskNfcOff": "L'NFC è disattivato nelle impostazioni Android di questo tablet — lo attivi per leggere le carte RFID.",
   "kioskNfcUnsupported": "Questo tablet non ha un lettore NFC — scansioni il badge QR.",
   "kioskNotCheckedIn": "Nessun check-in attivo trovato — la planimetria potrebbe essersi appena aggiornata.",
+  "kioskNothingToCheckIn": "Ancora nulla da registrare: questa attività non prenota né posti né sessioni.",
   "kioskPeriodCheckInHint": "Fino a quando resta? Il check-in inizia adesso.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"
@@ -19109,6 +19233,9 @@
   "purchaseBillSectionAmount": "Importo e imposta",
   "purchaseBillSectionDescription": "Descrizione e articolo",
   "purchaseBillSectionSupplier": "Fornitore e documento",
+  "purchaseCategoryAll": "Tutte le categorie",
+  "purchaseCategoryNone": "Nessun acquisto in questa categoria.",
+  "purchaseCategoryNotChanged": "La categoria non è stata modificata. Riprova.",
   "purchaseEntryAdd": "Aggiungi acquisto / spesa",
   "purchaseEntryMe": "Ho pagato io",
   "purchaseEntryMeHint": "La presenti come sua spesa: una volta approvata, lo spazio gliela deve.",
@@ -20275,6 +20402,7 @@
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
   "refusalBusinessContract": "Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.",
+  "refusalBusinessContractLive": "Questo fornitore ha già un contratto di questo importo e ritmo. Non è stato salvato nulla: le sue fatture vengono abbinate al contratto esistente.",
   "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
   "refusalChangedMeanwhile": "Nel frattempo è cambiato. Lo riapra per vedere a che punto è.",
   "refusalChoiceInUse": "Una scelta già fatta non può essere rimossa né rinominata: ritiratela, e resterà sulle risposte che la contengono.",
@@ -21830,6 +21958,7 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Adatta alla larghezza",
+  "reportPreviewGlyphGap": "Non stampato: il carattere del documento non ha un glifo per {characters}. Questi caratteri mancano nel PDF.",
   "reportPreviewOfInvoice": "Anteprima rapida — {number}, {period}",
   "reportPreviewOfPeriod": "Anteprima rapida — {period}",
   "reportPreviewSimulated": "Anteprima rapida — dati di esempio",

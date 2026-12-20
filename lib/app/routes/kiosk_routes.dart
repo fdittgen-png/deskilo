@@ -6,8 +6,8 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/kiosk/presentation/screens/kiosk_gate_screen.dart';
-import '../../features/kiosk/presentation/screens/kiosk_screen.dart';
 import '../route_env.dart';
+import 'kiosk_route.dart';
 
 /// Routes of the kiosk feature.
 List<RouteBase> kioskRoutes(RouteEnv env) {
@@ -16,6 +16,7 @@ List<RouteBase> kioskRoutes(RouteEnv env) {
       path: '/kiosk-gate',
       builder: (context, state) => const KioskGateScreen(),
     ),
-    GoRoute(path: '/kiosk', builder: (context, state) => const KioskScreen()),
+    // what the terminal shows (plan, door or both) follows the business's places and sessions
+    GoRoute(path: '/kiosk', builder: (context, state) => const KioskRoute()),
   ];
 }

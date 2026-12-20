@@ -9,25 +9,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/jurisdiction/installed_coverage.dart';
+import 'country_coverage_notice.dart';
 
-/// The sentence for [coverage]'s VAT filing: its status, the reason, the next action.
-String _text(AppLocalizations l10n, CountryCoverage coverage) {
-  final cell = coverage[CoverageOperation.vatFiling];
-  final country = coverage.country;
-  return switch (cell.status) {
-    CoverageStatus.notApplicable => l10n.coverageVatFilingNotApplicable(country),
-    CoverageStatus.unknown => l10n.coverageVatFilingUnknown(country),
-    CoverageStatus.unavailable => l10n.coverageVatFilingUnavailable(country),
-    CoverageStatus.needsSetup => l10n.coverageVatFilingNeedsSetup(country),
-    CoverageStatus.testOnly => l10n.coverageVatFilingTestOnly(cell.detail),
-    CoverageStatus.qualified => l10n.coverageVatFilingQualified(cell.detail),
-    CoverageStatus.stale => l10n.coverageVatFilingStale(cell.detail),
-    CoverageStatus.catalogueOnly => l10n.coverageVatFilingCatalogueOnly(country),
-  };
-}
-
+/// The VAT filing cell on the VAT returns screen, over the business's country and the rules of the given day.
 class VatFilingCoverageNotice extends StatelessWidget {
   const VatFilingCoverageNotice({super.key, required this.country, required this.reference, required this.day});
 
@@ -40,16 +25,14 @@ class VatFilingCoverageNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     final coverage = installedCountryCoverage(country, reference.on(day));
     final status = coverage[CoverageOperation.vatFiling].status;
-    final known = status == CoverageStatus.testOnly ||
-        status == CoverageStatus.qualified ||
-        status == CoverageStatus.notApplicable;
+    final known = coverageSettled(status);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       child: InlineBanner(
         key: const ValueKey('vat-decl-coverage'),
         icon: known ? Icons.info_outline : Icons.report_outlined,
         severity: known ? InlineBannerSeverity.info : InlineBannerSeverity.error,
-        text: _text(context.l10n, coverage),
+        text: vatFilingCoverageText(context.l10n, coverage),
       ),
     );
   }

@@ -4,9 +4,11 @@
 // zone and the documents' language proposed from it and still editable;
 // what travels, what arrives to be priced and what does not, said before
 // the button; one opened form is one request; a refusal is said.
+import 'package:deskilo/app/country_coverage_wiring.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/text/text_limits.dart';
+import 'package:deskilo/features/money/presentation/widgets/country_coverage_notice.dart';
 import 'package:deskilo/features/workspace/domain/organisation.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/add_house_form.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/house_birth_view.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/test_workspace_context.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -73,7 +76,11 @@ _open(WidgetTester tester, {HouseRole role = HouseRole.owner}) async {
       ),
     ),
     size: const Size(420, 1400),
-    overrides: [organisationRepositoryProvider.overrideWithValue(repository)],
+    overrides: [
+      organisationRepositoryProvider.overrideWithValue(repository),
+      testReadyWorkspaceContext(),
+      countryChoiceNoticeFromMoney,
+    ],
   );
   await tester.tap(find.byKey(const ValueKey('open')));
   await tester.pumpAndSettle();
@@ -115,6 +122,13 @@ void main() {
       language: 'it',
     );
     expect(kept, (currency: 'CHF', timezone: 'Europe/Zurich', language: 'it'));
+  });
+
+  testWidgets('the country chosen says what its filing and e-invoicing can do '
+      'here, before the house exists', (tester) async {
+    await _open(tester);
+    expect(find.byType(CountryCoverageNotices), findsOneWidget);
+    expect(find.byType(CoverageNotice), findsNWidgets(setupCoverageOperations.length));
   });
 
   testWidgets('what travels is said before the button, and the house is made '
