@@ -48,6 +48,9 @@ enum KnownRefusal {
   /// workspace.
   personalHomeHostsNoWorkspace,
 
+  /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
+  currencyWithdrawn,
+
   /// #3636 — DKO12: the calendar was asked for more days than it shows at once.
   calendarRange,
 
@@ -147,6 +150,8 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dks02: KnownRefusal.changedMeanwhile,
   DkCode.dkd01: KnownRefusal.alreadyDecided,
   DkCode.dkr01: KnownRefusal.personalHomeHostsNoWorkspace,
+  // #5287 -- a new workspace in a withdrawn currency (1218).
+  DkCode.dkr04: KnownRefusal.currencyWithdrawn,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
   DkCode.dko12: KnownRefusal.calendarRange,
   DkCode.dko13: KnownRefusal.permission,
@@ -245,6 +250,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
       KnownRefusal.personalHomeHostsNoWorkspace =>
         l10n.refusalPersonalHomeHostsNoWorkspace,
+      KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
       final KnownRefusal other => _counterRefusalText(l10n, other),
       null => null,
     };

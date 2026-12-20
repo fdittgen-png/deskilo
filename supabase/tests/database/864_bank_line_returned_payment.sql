@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
--- #5286 (1221) -- a payment out that came back names its original and opens the bill again
+-- #5286 (1220) -- a payment out that came back names its original and opens the bill again
 -- (return_bank_line_out_v1). A bill of 300.00 is paid by a debit on 20 Nov; a credit of 300.00 of the same account
 -- comes back on 25 Nov, the bank's returned direct debit: it is proposed the debit. Confirmed, the payable is open with
 -- 300.00 due, the payment is reversed, one undo record exists, and both lines name each other. The same request

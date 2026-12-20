@@ -3,5 +3,9 @@
   "refusalPersonalHomeHostsNoWorkspace": "Questa installazione è uno spazio personale: non ospita alcuno spazio di lavoro. Crei lo spazio di lavoro su un'installazione che ne ospita.",
   "@refusalPersonalHomeHostsNoWorkspace": {
     "description": "#3811 refusal DKR01: a workspace cannot be created on an installation that is a personal home"
+  },
+  "refusalCurrencyWithdrawn": "Questa valuta è stata ritirata e non ha più corso legale. Scelga la valuta in uso oggi.",
+  "@refusalCurrencyWithdrawn": {
+    "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
   }
 }

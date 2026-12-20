@@ -8972,6 +8972,7 @@ Map<String, _Getter> _part16() => {
   'recordsLocationTitle': (l) => l.recordsLocationTitle,
   'refStatusDecided': (l) => l.refStatusDecided,
   'refusalCounterTenders': (l) => l.refusalCounterTenders,
+  'refusalCurrencyWithdrawn': (l) => l.refusalCurrencyWithdrawn,
   'refusalPayableRelease': (l) => l.refusalPayableRelease,
   'refusalPermission': (l) => l.refusalPermission,
   'refusalRequestOfAnother': (l) => l.refusalRequestOfAnother,

@@ -35,6 +35,8 @@ void main() {
       knownRefusalOf(_refused(DkCode.dkr01)),
       KnownRefusal.personalHomeHostsNoWorkspace,
     );
+    // #5287 -- a new workspace in a withdrawn currency (1218).
+    expect(knownRefusalOf(_refused(DkCode.dkr04)), KnownRefusal.currencyWithdrawn);
   });
 
   test('they say what they mean in the five languages', () {
@@ -53,6 +55,9 @@ void main() {
       final home = knownRefusalText(l10n, _refused(DkCode.dkr01));
       expect(home, l10n.refusalPersonalHomeHostsNoWorkspace, reason: language);
       expect(home, isNotEmpty, reason: language);
+      final withdrawn = knownRefusalText(l10n, _refused(DkCode.dkr04));
+      expect(withdrawn, l10n.refusalCurrencyWithdrawn, reason: language);
+      expect(withdrawn, isNotEmpty, reason: language);
     }
   });
 

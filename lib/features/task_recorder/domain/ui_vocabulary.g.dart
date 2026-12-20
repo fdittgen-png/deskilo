@@ -17030,6 +17030,7 @@ const Set<String> uiLabelKeys = {
   'refusalCounterTenders',
   'refusalCounterTill',
   'refusalCounterUnsupported',
+  'refusalCurrencyWithdrawn',
   'refusalExpenseCategory',
   'refusalExpenseVat',
   'refusalMasterReference',

@@ -36620,6 +36620,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.';
 
   @override
+  String get refusalCurrencyWithdrawn =>
+      'Esta moneda se retiró y ya no tiene curso legal. Elija la moneda en uso hoy.';
+
+  @override
   String get refusalExpenseCategory =>
       'Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.';
 

@@ -13,7 +13,7 @@
 --
 -- Date basis: the month the payment was reported paid, the date basis of outflows_minor, so the two figures of a month
 -- speak of the same payments. 500.00 reported on 31 Dec and booked by the bank on 2 Jan is confirmed in December.
--- A payment that came back (return_bank_line_out_v1, 1221) is unlinked from its line: nothing confirms it any more.
+-- A payment that came back (return_bank_line_out_v1, 1220) is unlinked from its line: nothing confirms it any more.
 -- Read now: a line reconciled after the period confirms the period's payment. No refusal changes.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
