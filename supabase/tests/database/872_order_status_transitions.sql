@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The whole transition table of a sales order (1238 pins it; it changes no command). The stored states are draft,
--- confirmed, invoiced and cancelled. A draft is confirmed, never invoiced, never cancelled (it is discarded) and never
--- amended. A confirmed order is amended once at a time, cancelled while nothing was delivered from it, and invoiced.
--- An invoiced order and a cancelled one are never confirmed, amended or cancelled again; a cancelled one is neither
--- invoiced nor delivered from. Confirming a revision that is already confirmed answers `replayed` and changes nothing.
--- A later step that moves one of these lines fails here first. Rolled back.
+-- The whole transition table of a sales order, pinned so that a later change cannot move it (1238 moves none of
+-- it). The stored states are draft, confirmed, invoiced and cancelled. A draft is confirmed, never invoiced, never
+-- cancelled (it is discarded) and never amended. A confirmed order is amended once at a time, cancelled while nothing
+-- was delivered from it, and invoiced. An invoiced order and a cancelled one are never confirmed, amended or cancelled
+-- again; a cancelled one is neither invoiced nor delivered from. Confirming a revision that is already confirmed
+-- answers `replayed` and changes nothing. Rolled back.
 begin;
 select plan(28);
 
