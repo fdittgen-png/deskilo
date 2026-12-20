@@ -202,6 +202,41 @@ void main() {
   });
 
   testWidgets(
+      'beside Send, the transmission cell of the country: a stored upload that '
+      'is not the connector the country needs reads needs setup, and Send '
+      'stays offered', (tester) async {
+    final money = await _seeded()
+      ..einvoiceGateway = const EInvoiceGatewayConfig(configured: true);
+    await _pumpArchive(tester, money: money);
+
+    await _openEInvoiceSheet(tester, money.invoices.single.id);
+
+    expect(
+      find.byKey(const ValueKey('coverage-einvoiceTransmission-needsSetup')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('invoice-einvoice-send')), findsOneWidget);
+  });
+
+  testWidgets(
+      'with the connector the country needs stored, the cell reads what its '
+      'evidence says', (tester) async {
+    final money = await _seeded()
+      ..einvoiceGateway = const EInvoiceGatewayConfig(
+        configured: true,
+        provider: EInvoiceProvider.peppol,
+      );
+    await _pumpArchive(tester, money: money);
+
+    await _openEInvoiceSheet(tester, money.invoices.single.id);
+
+    expect(
+      find.byKey(const ValueKey('coverage-einvoiceTransmission-testOnly')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
       'while an earlier submission is unsettled the sheet offers no Send '
       '(#3335): the files stay, the button does not', (tester) async {
     final money = await _seeded()

@@ -30,9 +30,11 @@ import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/jurisdiction/installed_coverage.dart' show CoverageOperation;
 import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
+import 'country_coverage_notice.dart';
 import 'legal_form_field.dart';
 import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
@@ -209,6 +211,13 @@ class _SetupLegalIdentityStepState
             Text(l10n.setupStepHint('legal_identity')),
             const FormGap.large(),
             const _AskYourAccountant(),
+            const FormGap(),
+            // The VAT return file is what this identity feeds: say what the country's filing is in this build before
+            // the owner fills in the numbers it will carry.
+            CountryCoverageNotices(
+              country: _stored?.countryCode ?? '',
+              operations: const [CoverageOperation.vatFiling],
+            ),
             const FormGap.large(),
             ValueListenableBuilder<VatRegime>(
               valueListenable: _regime,

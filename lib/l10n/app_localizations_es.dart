@@ -10413,6 +10413,63 @@ class AppLocalizationsEs extends AppLocalizations {
   String get courtesyNone => 'Ninguno';
 
   @override
+  String coverageCatalogueOnly(String operation, String country) {
+    return '$operation: solo en el catálogo. $country figura en el catálogo, pero no hay ningún módulo suyo instalado. Compruebe cada obligación con su asesor fiscal.';
+  }
+
+  @override
+  String coverageNeedsSetup(String operation, String subject) {
+    return '$operation: requiere configuración. $subject está instalado y no configurado en este espacio. Introduzca sus datos en los ajustes de la plataforma de facturación electrónica.';
+  }
+
+  @override
+  String coverageNotApplicable(String operation, String country) {
+    return '$operation: no aplicable. La norma no se aplica en $country.';
+  }
+
+  @override
+  String get coverageOpCounterSale => 'Venta en caja';
+
+  @override
+  String get coverageOpEinvoiceGeneration => 'Fichero de factura electrónica';
+
+  @override
+  String get coverageOpEinvoiceTransmission =>
+      'Transmisión de la factura electrónica';
+
+  @override
+  String get coverageOpFiscalCounterSale => 'Venta en caja con registro fiscal';
+
+  @override
+  String coverageQualified(String operation, String subject) {
+    return '$operation: cualificado. Sigue $subject y su aceptación consta.';
+  }
+
+  @override
+  String coverageStale(String operation, String subject) {
+    return '$operation: desactualizado. La prueba registrada ya no corresponde a $subject. Revise el resultado antes de confiar en él.';
+  }
+
+  @override
+  String get coverageSubjectCounterRegistry =>
+      'el registro de cajas del servidor';
+
+  @override
+  String coverageTestOnly(String operation, String subject) {
+    return '$operation: solo en pruebas. Sigue $subject; está probado aquí y no consta ninguna aceptación. Revise el resultado antes de confiar en él.';
+  }
+
+  @override
+  String coverageUnavailable(String operation, String country) {
+    return '$operation: no disponible. $country lo exige y nada instalado aquí lo cubre. Use para ello el servicio de la administración o de un proveedor.';
+  }
+
+  @override
+  String coverageUnknown(String operation, String country) {
+    return '$operation: desconocido. Nada aquí indica si $country lo exige, lo que no lo hace opcional. Compruebe la obligación con su asesor fiscal.';
+  }
+
+  @override
   String coverageVatFilingCatalogueOnly(String country) {
     return 'Fichero de la declaración de IVA: solo en el catálogo. $country figura en el catálogo, pero no hay ningún módulo suyo instalado: no se escribe nada propio del país. Compruebe cada obligación con su asesor fiscal.';
   }

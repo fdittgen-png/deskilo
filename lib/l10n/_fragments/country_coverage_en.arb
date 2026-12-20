@@ -71,5 +71,121 @@
         "type": "String"
       }
     }
+  },
+  "coverageOpEinvoiceGeneration": "E-invoice file",
+  "@coverageOpEinvoiceGeneration": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpEinvoiceTransmission": "E-invoice transmission",
+  "@coverageOpEinvoiceTransmission": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpCounterSale": "Sale at the till",
+  "@coverageOpCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpFiscalCounterSale": "Sale at the till with a fiscal register",
+  "@coverageOpFiscalCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageSubjectCounterRegistry": "the server's till registry",
+  "@coverageSubjectCounterRegistry": {
+    "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
+  },
+  "coverageNotApplicable": "{operation}: not applicable. The rule does not apply in {country}.",
+  "@coverageNotApplicable": {
+    "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnknown": "{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.",
+  "@coverageUnknown": {
+    "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnavailable": "{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority's or a provider's own service for it.",
+  "@coverageUnavailable": {
+    "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNeedsSetup": "{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.",
+  "@coverageNeedsSetup": {
+    "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageTestOnly": "{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.",
+  "@coverageTestOnly": {
+    "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageQualified": "{operation}: qualified. It follows {subject}, and its acceptance is recorded.",
+  "@coverageQualified": {
+    "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStale": "{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.",
+  "@coverageStale": {
+    "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageCatalogueOnly": "{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.",
+  "@coverageCatalogueOnly": {
+    "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
   }
 }

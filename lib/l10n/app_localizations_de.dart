@@ -10443,6 +10443,62 @@ class AppLocalizationsDe extends AppLocalizations {
   String get courtesyNone => 'Keine';
 
   @override
+  String coverageCatalogueOnly(String operation, String country) {
+    return '$operation: nur im Katalog. $country steht im Katalog, aber kein Modul dafür ist installiert. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
+  String coverageNeedsSetup(String operation, String subject) {
+    return '$operation: Einrichtung nötig. $subject ist installiert und in diesem Bereich nicht eingerichtet. Tragen Sie die Angaben in den Einstellungen der E-Rechnungsplattform ein.';
+  }
+
+  @override
+  String coverageNotApplicable(String operation, String country) {
+    return '$operation: nicht anwendbar. Die Regel gilt in $country nicht.';
+  }
+
+  @override
+  String get coverageOpCounterSale => 'Verkauf an der Kasse';
+
+  @override
+  String get coverageOpEinvoiceGeneration => 'E-Rechnungsdatei';
+
+  @override
+  String get coverageOpEinvoiceTransmission => 'Übermittlung der E-Rechnung';
+
+  @override
+  String get coverageOpFiscalCounterSale =>
+      'Verkauf an der Kasse mit Fiskalregister';
+
+  @override
+  String coverageQualified(String operation, String subject) {
+    return '$operation: qualifiziert. Es folgt $subject, und seine Annahme ist erfasst.';
+  }
+
+  @override
+  String coverageStale(String operation, String subject) {
+    return '$operation: veraltet. Der erfasste Nachweis passt nicht mehr zu $subject. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.';
+  }
+
+  @override
+  String get coverageSubjectCounterRegistry => 'das Kassenregister des Servers';
+
+  @override
+  String coverageTestOnly(String operation, String subject) {
+    return '$operation: nur getestet. Es folgt $subject; es ist hier getestet, eine Annahme ist nicht erfasst. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.';
+  }
+
+  @override
+  String coverageUnavailable(String operation, String country) {
+    return '$operation: nicht verfügbar. $country verlangt es, und nichts hier Installiertes leistet es. Nutzen Sie dafür den Dienst der Behörde oder eines Anbieters.';
+  }
+
+  @override
+  String coverageUnknown(String operation, String country) {
+    return '$operation: unbekannt. Nichts hier sagt, ob $country es verlangt; freiwillig ist es dadurch nicht. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
   String coverageVatFilingCatalogueOnly(String country) {
     return 'Datei der Umsatzsteuererklärung: nur im Katalog. $country steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.';
   }

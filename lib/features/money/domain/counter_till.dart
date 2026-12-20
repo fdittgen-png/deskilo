@@ -482,7 +482,11 @@ enum TillUnavailableReason {
   adapterMissing('adapter_missing'),
 
   /// #4371 -- the adapter exists but what it needs is off in this business (the French journal, `counterIscaFr`).
-  adapterOff('adapter_off');
+  adapterOff('adapter_off'),
+
+  /// The registry has no row for this operation in this country and case: nothing is known, so it reads unknown,
+  /// never unavailable.
+  noRow('no_row');
 
   const TillUnavailableReason(this.wire);
   final String wire;

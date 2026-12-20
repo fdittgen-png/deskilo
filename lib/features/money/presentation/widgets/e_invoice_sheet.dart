@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -9,12 +10,17 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/jurisdiction/installed_coverage.dart';
 import '../../domain/e_invoice_routing.dart';
 import '../../domain/einvoice_channel_check.dart';
 import '../../domain/einvoice_mandates.dart';
+import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart';
+import 'country_coverage_notice.dart';
 
 /// What to do with the generated XML.
 enum EInvoiceExport {
@@ -355,30 +361,7 @@ class _EInvoiceBody extends StatelessWidget {
                 // never has to touch the user's downloads folder. Two legs
                 // (#568): the government platform the mandate points at,
                 // and the customer's own delivery service.
-                if (canSend) ...[
-                  FilledButton.icon(
-                    key: const ValueKey('invoice-einvoice-send'),
-                    onPressed: () =>
-                        Navigator.of(context).pop(EInvoiceExport.send),
-                    icon: const Icon(Icons.account_balance_outlined),
-                    label: Text(
-                      l10n.invoiceSendAction,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                ],
-                if (canSendCustomer) ...[
-                  (canSend ? OutlinedButton.icon : FilledButton.icon)(
-                    key: const ValueKey('invoice-einvoice-send-customer'),
-                    onPressed: () => Navigator.of(context)
-                        .pop(EInvoiceExport.sendCustomer),
-                    icon: const Icon(Icons.send_outlined),
-                    label: Text(
-                      l10n.invoiceSendCustomerAction,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                ],
+                _SendLegs(canSend: canSend, canSendCustomer: canSendCustomer),
                 // The hybrid document first: one file, both readers.
                 ((canSend || canSendCustomer)
                     ? OutlinedButton.icon
@@ -446,6 +429,61 @@ class _EInvoiceBody extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The two send legs of a ready document (the government platform, the customer's own delivery service), with the
+/// country's transmission cell above them: the owner reads what the channel is (tested only, qualified, still to set
+/// up) where they decide to send. The cell informs only; whether Send is offered stays [canSend], the server's
+/// conditions as the caller read them.
+class _SendLegs extends ConsumerWidget {
+  const _SendLegs({required this.canSend, required this.canSendCustomer});
+
+  final bool canSend;
+  final bool canSendCustomer;
+
+  /// The transmission coverage of the space's country with the connector the server stored; null until the
+  /// workspace, its tax reference and the stored connector are all read, so no cell is drawn on a guess.
+  CountryCoverage? _coverage(WidgetRef ref) {
+    final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
+    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
+    final gateway = ref.watch(eInvoiceGatewayProvider).value;
+    if (country == null || reference == null || gateway == null) return null;
+    final day = ref.watch(clockProvider).now().toIso8601String().substring(0, 10);
+    return connectorCoverage(country, reference, day, configured: gateway.configured, provider: gateway.provider);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final coverage = _coverage(ref);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (coverage != null) ...[
+          CoverageNotice(coverage: coverage, operation: CoverageOperation.einvoiceTransmission),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        if (canSend) ...[
+          FilledButton.icon(
+            key: const ValueKey('invoice-einvoice-send'),
+            onPressed: () => Navigator.of(context).pop(EInvoiceExport.send),
+            icon: const Icon(Icons.account_balance_outlined),
+            label: Text(l10n.invoiceSendAction),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        if (canSendCustomer) ...[
+          (canSend ? OutlinedButton.icon : FilledButton.icon)(
+            key: const ValueKey('invoice-einvoice-send-customer'),
+            onPressed: () => Navigator.of(context).pop(EInvoiceExport.sendCustomer),
+            icon: const Icon(Icons.send_outlined),
+            label: Text(l10n.invoiceSendCustomerAction),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
     );
   }
 }
