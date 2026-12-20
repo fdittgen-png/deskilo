@@ -162,7 +162,7 @@ begin
   -- #2356 — a 0 % line is what the seller's own 0 % rate says it is.
   v_zero_category := public.vat_zero_category(
     p_workspace_id, coalesce(v_workspace.vat_regime, 'not_subject'),
-    public.vat_tax_point(p_period));
+    public.workspace_vat_tax_point(p_workspace_id, p_period));
 
   -- One entry per rate. Charges only: a credit is money moving.
   -- #895 — intra-EU B2B: a VAT-registered seller invoicing a business
@@ -195,7 +195,7 @@ begin
     from (
       select t.line, t.ord, k.supply,
              public.supply_vat_category_for(
-               p_workspace_id, public.vat_tax_point(p_period), v_treatment, k.supply,
+               p_workspace_id, public.workspace_vat_tax_point(p_workspace_id, p_period), v_treatment, k.supply,
                coalesce(v_workspace.vat_regime, 'not_subject'), v_seller_country,
                coalesce(nullif(v_member_country, ''), v_workspace.country_code),
                v_capacity,
@@ -230,7 +230,7 @@ begin
       case when v_site.id is not null and not v_site.is_default
                 and (v_site.street <> '' or v_site.city <> '')
            then v_site.postal_code else coalesce(v_workspace.postal_code, '') end,
-      v_lines, public.vat_tax_point(p_period));
+      v_lines, public.workspace_vat_tax_point(p_workspace_id, p_period));
     v_lines := v_st -> 'lines';
     v_vat_totals := v_st -> 'vat_totals';
     v_total := (v_st ->> 'total_cents')::int;
@@ -256,15 +256,15 @@ begin
       'net_cents', net,
       'vat_cents', gross - net)
       -- #2361: a Canadian total states its GST / HST / QST apart.
-      || public.vat_components_entry(v_seller_country, percent, net, gross - net, public.vat_tax_point(p_period))
+      || public.vat_components_entry(v_seller_country, percent, net, gross - net, public.workspace_vat_tax_point(p_workspace_id, p_period))
       || case when line_category = 'E' and percent = 0
                    and coalesce(v_workspace.vat_regime, 'not_subject') = 'vat_registered'
                    and coalesce(v_treatment, 'auto') in ('auto', 'domestic')
                    and public.vat_zero_exemption_reason(
-                         p_workspace_id, public.vat_tax_point(p_period)) <> ''
+                         p_workspace_id, public.workspace_vat_tax_point(p_workspace_id, p_period)) <> ''
               then jsonb_build_object('exemption_reason',
                      public.vat_zero_exemption_reason(
-                       p_workspace_id, public.vat_tax_point(p_period)))
+                       p_workspace_id, public.workspace_vat_tax_point(p_workspace_id, p_period)))
               else '{}'::jsonb end
       order by percent desc, line_category), '[]'::jsonb)
     into v_vat_totals
