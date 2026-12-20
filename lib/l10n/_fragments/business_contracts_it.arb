@@ -9,5 +9,6 @@
   "businessContractCommitmentsIntro": "Ciò che il contratto attende a ogni scadenza e le fatture del fornitore abbinate. Una fattura abbinata sostituisce la sua attesa: non aggiunge mai un secondo costo.",
   "refusalBusinessContract": "Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.",
   "purchaseRecurringOfferText": "Questo addebito torna ogni mese? Rendilo un contratto che paga l'azienda: le prossime fatture del fornitore vi vengono abbinate e nessuna è contata due volte.",
-  "purchaseRecurringOfferAction": "Questo torna ogni mese"
+  "purchaseRecurringOfferAction": "Questo torna ogni mese",
+  "refusalBusinessContractLive": "Questo fornitore ha già un contratto di questo importo e ritmo. Non è stato salvato nulla: le sue fatture vengono abbinate al contratto esistente."
 }

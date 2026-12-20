@@ -57786,6 +57786,12 @@ abstract class AppLocalizations {
   /// **'This contract cannot be saved: check its supplier, title, amount, rhythm and dates.'**
   String get refusalBusinessContract;
 
+  /// #5316 Refusal DKX14: the supplier already has a pending or active contract of the same amount and rhythm, possibly one this person cannot see.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier already has a contract of this amount and rhythm. Nothing was saved: its bills are matched to the contract that exists.'**
+  String get refusalBusinessContractLive;
+
   /// #3636 DKO12: the calendar was asked for more days than it shows at once
   ///
   /// In en, this message translates to:

@@ -4,7 +4,8 @@
 // asks no VAT (it is on the supplier's bills) and saves a contract of the space through its command; the list says
 // the business pays it and opens its commitments, where the existing match dialog matches the supplier's bills.
 // Without purchases the form asks nothing new. The command sends nothing without a supplier and reads the server's
-// refusal (DKX13) as refused.
+// refusals: a value (DKX13) as refused, a second live contract of the supplier (DKX14) as one that exists,
+// which the form explains in a sentence.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
@@ -79,6 +80,11 @@ Future<void> _pump(
   );
   await tester.tap(find.byKey(const ValueKey('scheduled-expenses-button')));
   await tester.pumpAndSettle();
+  await _openNew(tester);
+}
+
+/// Opens the creation form from the list of scheduled expenses.
+Future<void> _openNew(WidgetTester tester) async {
   await tester.ensureVisible(find.byKey(const ValueKey('schedule-new')));
   await tester.pump();
   await tester.tap(find.byKey(const ValueKey('schedule-new')));
@@ -168,6 +174,39 @@ void main() {
     );
   });
 
+  // A person who cannot read every schedule may save a contract someone else made: the server refuses the second
+  // live contract of the supplier (DKX14) and the form says why in a sentence. The Demo keeps the server's rule, so
+  // saving the same contract twice here meets that refusal.
+  testWidgets(
+    'a second contract of the same supplier, amount and rhythm is refused with its sentence',
+    (tester) async {
+      final money = DemoMoney();
+      await _pump(tester, money);
+      await _choose(tester, 'schedule-payer', 'The business pays the supplier');
+      await _choose(tester, 'schedule-supplier', '3 · Opale Telecom');
+      await _fillAndSubmit(tester);
+      expect(money.expenseSchedules, hasLength(1));
+
+      // the success sentence of the first save is removed through the messenger that shows it (not the page's,
+      // which shows nothing), so it no longer covers the button below and the sentence found later is the refusal's
+      ScaffoldMessenger.of(tester.element(find.byType(SnackBar))).removeCurrentSnackBar();
+      await tester.pump();
+      await _openNew(tester);
+      await _choose(tester, 'schedule-payer', 'The business pays the supplier');
+      await _choose(tester, 'schedule-supplier', '3 · Opale Telecom');
+      await _fillAndSubmit(tester);
+
+      expect(
+        find.text(
+          'This supplier already has a contract of this amount and rhythm. Nothing was saved: '
+          'its bills are matched to the contract that exists.',
+        ),
+        findsOneWidget,
+      );
+      expect(money.expenseSchedules, hasLength(1), reason: 'readback: one contract');
+    },
+  );
+
   testWidgets('without purchases the form does not ask who pays', (
     tester,
   ) async {
@@ -230,7 +269,7 @@ void main() {
     });
 
     test('reads the server refusal DKX13 as refused', () async {
-      final command = ExpenseSchedules(_Refusing());
+      final command = ExpenseSchedules(_Refusing(DkCode.dkx13));
       expect(
         await command.contract(
           workspaceId: 'ws-1',
@@ -239,6 +278,38 @@ void main() {
         ),
         BusinessContractOutcome.refused,
       );
+    });
+
+    test('reads the server refusal DKX14 as a live contract that exists, and the Demo refuses it too', () async {
+      expect(
+        await ExpenseSchedules(_Refusing(DkCode.dkx14)).contract(
+          workspaceId: 'ws-1',
+          draft: draft(),
+          requestId: 'r4',
+        ),
+        BusinessContractOutcome.alreadyLive,
+      );
+      final money = DemoMoney();
+      final command = ExpenseSchedules(money.expenses);
+      expect(
+        await command.contract(workspaceId: 'ws-1', draft: draft(), requestId: 'r5'),
+        BusinessContractOutcome.saved,
+      );
+      expect(
+        await command.contract(workspaceId: 'ws-1', draft: draft(), requestId: 'r6'),
+        BusinessContractOutcome.alreadyLive,
+      );
+      expect(
+        await command.contract(workspaceId: 'ws-1', draft: draft(), requestId: 'r5'),
+        BusinessContractOutcome.saved,
+        reason: 'the request already answered still replays its contract',
+      );
+      expect(
+        await command.contract(workspaceId: 'ws-1', draft: draft(cents: 4500), requestId: 'r7'),
+        BusinessContractOutcome.saved,
+        reason: 'another amount is another contract',
+      );
+      expect(money.expenseSchedules, hasLength(2));
     });
 
     test('a schedule row reads a contract of the business', () {
@@ -264,17 +335,16 @@ void main() {
   });
 }
 
-/// The server refusing every value of a contract.
+/// The server refusing every contract with [code].
 class _Refusing extends DemoExpenses {
-  _Refusing() : super(DemoMoney());
+  _Refusing(this.code) : super(DemoMoney());
+
+  final String code;
 
   @override
   Future<String> saveBusinessContract(
     String workspaceId,
     BusinessContractDraft draft, {
     required String requestId,
-  }) => throw const PostgrestException(
-    message: 'the amount is refused',
-    code: DkCode.dkx13,
-  );
+  }) => throw PostgrestException(message: 'the contract is refused', code: code);
 }

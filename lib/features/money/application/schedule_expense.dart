@@ -145,7 +145,8 @@ class ExpenseSchedules {
   }
 
   /// #5203 -- saves a contract the business pays itself, and says what it came to. Nothing is sent for a draft
-  /// without its supplier or with a value the server refuses; a value refused by the server (DKX13) saves nothing.
+  /// without its supplier or with a value the server refuses; a value refused by the server (DKX13) saves nothing,
+  /// nor does a second live contract of the same supplier, amount and rhythm (DKX14).
   Future<BusinessContractOutcome> contract({
     required String workspaceId,
     required BusinessContractDraft draft,
@@ -156,7 +157,9 @@ class ExpenseSchedules {
     try {
       await _money.saveBusinessContract(workspaceId, draft, requestId: requestId);
     } on Object catch (e, st) {
-      if (serverErrorCode(e) == DkCode.dkx13) return BusinessContractOutcome.refused;
+      final code = serverErrorCode(e);
+      if (code == DkCode.dkx13) return BusinessContractOutcome.refused;
+      if (code == DkCode.dkx14) return BusinessContractOutcome.alreadyLive;
       Error.throwWithStackTrace(e, st); // the guarded caller traces every other failure
     }
     return BusinessContractOutcome.saved;

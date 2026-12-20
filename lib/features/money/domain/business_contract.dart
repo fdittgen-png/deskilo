@@ -71,7 +71,22 @@ enum BusinessContractOutcome {
 
   /// The server refused a value of it (DKX13): nothing was saved.
   refused,
+
+  /// The supplier already has a live contract of this amount and rhythm (DKX14), perhaps one this person cannot
+  /// read: nothing was saved.
+  alreadyLive,
 }
+
+/// Whether [schedule] is a live (pending or active) contract that [draft] would repeat: the same supplier, amount
+/// and rhythm, whatever its title and dates. A supplier has one such contract; `save_business_contract_v1` refuses
+/// the second.
+bool repeatsLiveContract(ExpenseSchedule schedule, BusinessContractDraft draft) =>
+    schedule.contractId != null &&
+    schedule.supplierId == draft.supplierId &&
+    schedule.amountCents == draft.amountCents &&
+    schedule.unit == draft.unit &&
+    schedule.every == draft.every &&
+    (schedule.status == ScheduleStatus.pending || schedule.status == ScheduleStatus.active);
 
 /// Why [draft] cannot be sent, or null when it can.
 BusinessContractOutcome? businessContractProblem(BusinessContractDraft draft) {

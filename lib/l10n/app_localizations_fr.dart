@@ -36874,6 +36874,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contrat ne peut pas être enregistré : vérifiez son fournisseur, son titre, son montant, son rythme et ses dates.';
 
   @override
+  String get refusalBusinessContractLive =>
+      'Ce fournisseur a déjà un contrat de ce montant et de ce rythme. Rien n\'a été enregistré : ses factures sont rapprochées du contrat existant.';
+
+  @override
   String get refusalCalendarRange =>
       'Le calendrier affiche une période plus courte à la fois. Choisissez moins de jours.';
 
