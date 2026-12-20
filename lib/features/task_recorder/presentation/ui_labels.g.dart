@@ -7386,6 +7386,7 @@ Map<String, _Getter> _part13() => {
   'projectsFieldSupplier': (l) => l.projectsFieldSupplier,
   'projectsNoValue': (l) => l.projectsNoValue,
   'publicPageFactsHelp': (l) => l.publicPageFactsHelp,
+  'purchaseBillCategoryProposed': (l) => l.purchaseBillCategoryProposed,
   'purchaseOrderSummaryVat': (l) => l.purchaseOrderSummaryVat,
   'purchaseReceiptDeductible': (l) => l.purchaseReceiptDeductible,
   'purchasesFxEnter': (l) => l.purchasesFxEnter,

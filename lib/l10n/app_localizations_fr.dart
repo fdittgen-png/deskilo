@@ -34866,6 +34866,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillCategoryProposed =>
+      'Proposée d\'après la dernière facture de ce fournisseur';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Bon de commande $reference';
   }

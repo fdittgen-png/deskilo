@@ -19097,6 +19097,7 @@
   "purchaseApproveSelected": "{count, plural, one{Approuver {count} document} other{Approuver {count} documents}}",
   "purchaseBankFrom": "Saisie depuis la ligne bancaire du {day} : {amount}",
   "purchaseBankPaidBy": "Payée par la ligne bancaire du {day} : {amount}",
+  "purchaseBillCategoryProposed": "Proposée d'après la dernière facture de ce fournisseur",
   "purchaseBillForOrder": "Bon de commande {reference}",
   "purchaseBillNoCategory": "Sans catégorie",
   "purchaseBillNoOrder": "Aucune commande",

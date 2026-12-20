@@ -54485,6 +54485,12 @@ abstract class AppLocalizations {
   /// **'Paid by the bank line of {day}: {amount}'**
   String purchaseBankPaidBy(String day, String amount);
 
+  /// #5282 Bill dialog: under the category field, while the category shown is the one of the supplier's last bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed from this supplier\'s last bill'**
+  String get purchaseBillCategoryProposed;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
