@@ -9,7 +9,9 @@ import 'package:deskilo/core/realtime/realtime_sync.dart';
 import 'package:deskilo/core/realtime/resume_resync.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -56,6 +58,26 @@ void main() {
     expect(reached, contains(myLedgerProvider));
     expect(reached, contains(reservationsForDayProvider));
     expect(reached, contains(myUpcomingReservationsProvider));
+  });
+
+  test('a booking re-reads neither the plan nor the members; a decision '
+      'refreshes the members', () {
+    Set<Object> reach(List<String> tables) =>
+        {for (final table in tables) ...invalidationFor(table).providers};
+    final booking = reach(bookingMutationTables);
+    for (final provider in [
+      levelsProvider,
+      floorPlanProvider,
+      targetNamesProvider,
+      myMemberProvider,
+      workspaceMembersProvider,
+    ]) {
+      expect(booking, isNot(contains(provider)));
+    }
+    final decision = reach(decisionMutationTables);
+    expect(decision, containsAll(booking));
+    expect(decision, contains(workspaceMembersProvider));
+    expect(decision, contains(myMemberProvider));
   });
 
   // #572 gave `members` the bust because a membership change widens what

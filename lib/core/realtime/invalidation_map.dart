@@ -48,12 +48,22 @@ const mappedTables = [
 /// keeps every screen alive, so a mutation on one tab must refresh the
 /// others or they stay frozen pre-mutation).
 ///
-/// #4840 -- `members` too: accepting a request to join makes its person a
-/// member, so the members list and "What needs you" refresh with the
-/// decision (the Demo has no realtime feed to do it for them).
+/// Not `members`: a booking changes no membership, and the members table
+/// also invalidates this user's member row and the whole plan (levels,
+/// plan, target names), so listing it here cost four round trips after
+/// every booking.
 const bookingMutationTables = [
   'reservations',
   'events',
   'ledger_entries',
+];
+
+/// What a DECISION on a pending event invalidates, read by
+/// invalidateDecisionData: the booking tables, and `members`, because
+/// accepting a request to join makes its person a member, so the members
+/// list and "What needs you" refresh with the decision (the Demo has no
+/// realtime feed to do it for them).
+const decisionMutationTables = [
+  ...bookingMutationTables,
   'members',
 ];
