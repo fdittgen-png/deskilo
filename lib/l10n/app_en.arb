@@ -45334,6 +45334,10 @@
       }
     }
   },
+  "purchaseBillCategoryProposed": "Proposed from this supplier's last bill",
+  "@purchaseBillCategoryProposed": {
+    "description": "#5282 Bill dialog: under the category field, while the category shown is the one of the supplier's last bill."
+  },
   "purchaseBillForOrder": "Purchase order {reference}",
   "@purchaseBillForOrder": {
     "description": "#3307 goods receipts",

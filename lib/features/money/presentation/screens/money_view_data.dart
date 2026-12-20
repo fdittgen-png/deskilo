@@ -203,6 +203,9 @@ class MoneyViewData {
   /// #4518 — the suppliers' contacts, their roles and the terms agreed with each supplier.
   bool get supplierContactsOn => _on(WorkspaceFeature.supplierContacts);
 
+  /// #5282 — the business keeps its expense categories: a bill names one.
+  bool get expenseCategoriesOn => _on(WorkspaceFeature.expenseCategories);
+
   /// #2573 — the purchase documents: a member's own receipts, and the
   /// supplier bills of those who manage them.
   bool get purchasesOn => _on(WorkspaceFeature.purchases);

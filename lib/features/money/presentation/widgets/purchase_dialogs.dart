@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ import '../../domain/purchase_order.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../screens/money_view_data.dart';
+import 'purchase_bill_category_field.dart';
 import 'purchase_bill_order_field.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_item_fields.dart';
@@ -63,6 +65,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final _tax = TextEditingController();
   final _itemChanged = ValueNotifier<int>(0);
   String? _supplierId;
+  String? _categoryId; // #5282
 
   /// #3307 — the order the bill charges, when one is picked.
   String? _orderId;
@@ -183,6 +186,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       exchangeRate: _money.rate,
       item: item,
       sourceBankLineId: widget.proposal?.lineId,
+      categoryId: _categoryId,
     );
   }
 
@@ -270,19 +274,8 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     });
   }
 
-  static bool _same(PurchaseBillDraft a, PurchaseBillDraft b) =>
-      a.grossCents == b.grossCents &&
-      a.taxCents == b.taxCents &&
-      a.supplierId == b.supplierId &&
-      a.reference == b.reference &&
-      a.description == b.description &&
-      a.originalDate == b.originalDate &&
-      a.recognitionKind == b.recognitionKind &&
-      a.place == b.place &&
-      a.currency == b.currency &&
-      a.exchangeRate == b.exchangeRate &&
-      a.dueOn == b.dueOn &&
-      a.item == b.item;
+  /// The same entries: what the server would be sent is the same.
+  static bool _same(PurchaseBillDraft a, PurchaseBillDraft b) => jsonEncode(a.toPayload()) == jsonEncode(b.toPayload());
 
   // An order picked below sets the supplier: rebuilt with it.
   Widget _supplierField(AppLocalizations l10n, List<Supplier> suppliers) =>
@@ -343,6 +336,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       workspaceId: widget.workspaceId,
       value: _place,
       onChanged: (p) => _place = p,
+    ),
+    // #5282 -- the expense category, proposed from the supplier's last bill.
+    PurchaseBillCategoryField(
+      workspaceId: widget.workspaceId,
+      supplierId: _supplierId,
+      // recorder-key-exempt: a data callback; the dropdown is keyed.
+      onChanged: (c) => _categoryId = c,
     ),
   ]);
 

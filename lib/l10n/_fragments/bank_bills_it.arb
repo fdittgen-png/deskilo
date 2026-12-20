@@ -7,6 +7,7 @@
   "bankOutOpenBill": "Aprire la fattura",
   "bankOutUndoPayment": "Annullare un pagamento",
   "bankUndoWhichPayment": "Quale pagamento viene annullato?",
+  "purchaseBillCategoryProposed": "Proposta dall'ultima fattura di questo fornitore",
   "purchaseBillNoCategory": "Nessuna categoria",
   "purchaseBankFrom": "Registrata dal movimento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagata con il movimento bancario del {day}: {amount}"

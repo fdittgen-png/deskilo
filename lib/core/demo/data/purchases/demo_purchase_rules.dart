@@ -99,6 +99,7 @@ PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) {
       receivedOn: x.receivedOn,
       originalDate: x.originalDate,
       supplierId: x.supplierId,
+      categoryId: x.categoryId,
       legacy: x.legacy,
     ),
     revision: d.revision,

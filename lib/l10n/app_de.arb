@@ -19024,6 +19024,7 @@
   "purchaseApproveSelected": "{count, plural, one{{count} Beleg freigeben} other{{count} Belege freigeben}}",
   "purchaseBankFrom": "Erfasst aus der Bankbuchung vom {day}: {amount}",
   "purchaseBankPaidBy": "Bezahlt mit der Bankbuchung vom {day}: {amount}",
+  "purchaseBillCategoryProposed": "Vorgeschlagen aus der letzten Rechnung dieses Lieferanten",
   "purchaseBillForOrder": "Bestellung {reference}",
   "purchaseBillNoCategory": "Keine Kategorie",
   "purchaseBillNoOrder": "Keine Bestellung",

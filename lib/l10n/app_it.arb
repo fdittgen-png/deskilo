@@ -19024,6 +19024,7 @@
   "purchaseApproveSelected": "{count, plural, one{Approva {count} documento} other{Approva {count} documenti}}",
   "purchaseBankFrom": "Registrata dal movimento bancario del {day}: {amount}",
   "purchaseBankPaidBy": "Pagata con il movimento bancario del {day}: {amount}",
+  "purchaseBillCategoryProposed": "Proposta dall'ultima fattura di questo fornitore",
   "purchaseBillForOrder": "Ordine di acquisto {reference}",
   "purchaseBillNoCategory": "Nessuna categoria",
   "purchaseBillNoOrder": "Nessun ordine",

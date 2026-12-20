@@ -34648,6 +34648,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get purchaseBillCategoryProposed =>
+      'Propuesta a partir de la última factura de este proveedor';
+
+  @override
   String purchaseBillForOrder(String reference) {
     return 'Pedido de compra $reference';
   }
