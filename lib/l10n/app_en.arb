@@ -47902,6 +47902,10 @@
   "@refusalCounterUnsupported": {
     "description": "#4184 refusal"
   },
+  "refusalCurrencyWithdrawn": "This currency was withdrawn and is no longer legal tender. Choose the currency in use today.",
+  "@refusalCurrencyWithdrawn": {
+    "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
+  },
   "refusalExpenseCategory": "This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"

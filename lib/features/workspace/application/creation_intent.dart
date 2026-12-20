@@ -21,6 +21,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/prefs_stores.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/workspace.dart';
@@ -185,6 +186,11 @@ bool isTemplateRefusal(Object error) {
       message.contains('not supported:') ||
       message.contains('applies a template');
 }
+
+/// #5287 -- whether [error] is the server refusing the currency as withdrawn on the new workspace's day (DKR04,
+/// 1218). Like a template refusal it rolls the whole creation back: nothing was made, and the person picks another
+/// currency in the form they filled.
+bool isCurrencyWithdrawnRefusal(Object error) => knownRefusalOf(error) == KnownRefusal.currencyWithdrawn;
 
 /// The device's copy of the one pending creation.
 abstract class CreationDraftStore {

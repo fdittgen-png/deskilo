@@ -20123,6 +20123,10 @@
   "refusalCounterTenders": "I pagamenti non saldano esattamente questa vendita, oppure uno di essi non è accettato qui.",
   "refusalCounterTill": "La cassa non è pronta per questo: la apra prima, oppure è già aperta o chiusa.",
   "refusalCounterUnsupported": "Questa operazione non è supportata per il Suo paese nel caso dichiarato nelle impostazioni: non è stato numerato nulla e non è stato incassato nulla.",
+  "refusalCurrencyWithdrawn": "Questa valuta è stata ritirata e non ha più corso legale. Scelga la valuta in uso oggi.",
+  "@refusalCurrencyWithdrawn": {
+    "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
+  },
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"

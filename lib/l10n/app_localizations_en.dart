@@ -36349,6 +36349,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
 
   @override
+  String get refusalCurrencyWithdrawn =>
+      'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.';
+
+  @override
   String get refusalExpenseCategory =>
       'This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 

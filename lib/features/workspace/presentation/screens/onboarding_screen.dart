@@ -217,16 +217,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       });
     if (!succeeded) {
       if (mounted) {
+        final failure = _failureOf(l10n, error);
         setState(() {
           _busy = false;
-          _failure = _joinMode
-              ? l10n.workspaceGenericError
-              : l10n.onboardingUnconfirmed;
-          // #1636 — only the server refusing the template means nothing
-          // was made; any other failure may have created it.
-          final refused = error != null && isTemplateRefusal(error!);
-          _failedWithTemplate = _templateId != null && refused;
-          if (!_joinMode && error != null) _uncertain = !refused;
+          _failure = failure.text;
+          _failedWithTemplate = _templateId != null && failure.template;
+          if (!_joinMode && error != null) _uncertain = !failure.nothingMade;
         });
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final target = _feedbackKey.currentContext;
@@ -236,6 +232,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     if (mounted) setState(() => _busy = false);
+  }
+
+  /// What the banner says after a failed action, and what the server's refusal means. #1636 — only the server refusing
+  /// the template means nothing was made; #5287 — so does a withdrawn currency, and every typed value stays for another
+  /// currency. Any other failure may have created the workspace.
+  ({String text, bool template, bool nothingMade}) _failureOf(AppLocalizations l10n, Object? error) {
+    final template = error != null && isTemplateRefusal(error);
+    final withdrawn = error != null && isCurrencyWithdrawnRefusal(error);
+    final text = _joinMode
+        ? l10n.workspaceGenericError
+        : withdrawn ? l10n.refusalCurrencyWithdrawn : l10n.onboardingUnconfirmed;
+    return (text: text, template: template, nothingMade: template || withdrawn);
   }
 
   // #1656 — the person chose the template's region; each value only when

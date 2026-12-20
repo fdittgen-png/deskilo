@@ -57655,6 +57655,12 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
+  /// #5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.'**
+  String get refusalCurrencyWithdrawn;
+
   /// #4512 expense categories: refusalExpenseCategory
   ///
   /// In en, this message translates to:

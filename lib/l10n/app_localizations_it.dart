@@ -36663,6 +36663,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa operazione non è supportata per il Suo paese nel caso dichiarato nelle impostazioni: non è stato numerato nulla e non è stato incassato nulla.';
 
   @override
+  String get refusalCurrencyWithdrawn =>
+      'Questa valuta è stata ritirata e non ha più corso legale. Scelga la valuta in uso oggi.';
+
+  @override
   String get refusalExpenseCategory =>
       'Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.';
 

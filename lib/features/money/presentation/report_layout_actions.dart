@@ -23,6 +23,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/address_window.dart';
+import '../domain/invoice_issuer_country.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/pinned_pdf.dart';
 import '../domain/report_kind.dart';
@@ -214,7 +215,7 @@ String? invoiceLayoutXmlOf(
   String? standard() => resolveLayoutXmlFor(
     template: template,
     kindId: 'invoice',
-    countryCode: invoice.sellerParty?.country ?? workspace?.countryCode ?? '',
+    countryCode: invoiceIssuerCountry(invoice, businessCountry: workspace?.countryCode ?? ''),
     letterStandard: letterStandard,
     l10n: l10n,
   );
