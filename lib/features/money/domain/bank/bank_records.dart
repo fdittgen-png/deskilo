@@ -226,7 +226,7 @@ class StoredBankLine implements StoredBankLineFacts {
       },
       pairCandidates: [for (final c in r.list('pair_candidates')) BankPairLine.fromJson(c)],
       returnCandidates: [for (final c in r.list('return_candidates')) BankPairLine.fromJson(c)],
-      expectedCandidates: [for (final c in r.list('expected_candidates')) ExpectedOccurrence.fromJson(c)],
+      expectedCandidates: [for (final c in r.list('expected_candidates')) ?ExpectedOccurrence.fromJson(c)],
     );
   }
 

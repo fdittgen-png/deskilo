@@ -31,34 +31,36 @@ class ExpectedOccurrence {
     required this.supplier,
     this.termKind,
     this.label = '',
-    this.namedBy = ExpectedNamedBy.name,
-    this.fit = ExpectedFit.differs,
+    required this.namedBy,
+    required this.fit,
     this.differenceCents = 0,
     this.partner,
   });
 
-  /// A row of 'expected_candidates'; its partner is of the same supplier.
-  factory ExpectedOccurrence.fromJson(Object? json, {ExpectedOccurrence? of}) {
+  /// A row of 'expected_candidates'; null when it says a fit or a naming this build does not know. Its partner
+  /// is of the same supplier, named and fitting as it does.
+  static ExpectedOccurrence? fromJson(Object? json, {ExpectedOccurrence? of}) {
     final r = JsonReader.of(json, context: 'bank expected');
+    final namedBy = of?.namedBy ?? ExpectedNamedBy.values.asNameMap()[r.stringOrNull('named_by')];
+    final fit = of?.fit ?? ExpectedFit.values.asNameMap()[r.stringOrNull('fit')];
+    if (namedBy == null || fit == null) return null;
     final day = r.dateTime('due_on');
-    final supplierId = of?.supplierId ?? r.string('supplier_id');
-    final supplier = of?.supplier ?? r.stringOr('supplier');
     final kind = r.stringOrNull('term_kind');
-    final partner = r.raw('partner');
     final self = ExpectedOccurrence(
       id: r.string('occurrence_id'),
       dueOn: DateTime.utc(day.year, day.month, day.day),
       amountCents: r.integer('amount_cents'),
-      supplierId: supplierId,
-      supplier: supplier,
+      supplierId: of?.supplierId ?? r.string('supplier_id'),
+      supplier: of?.supplier ?? r.stringOr('supplier'),
       termKind: kind == null ? null : LeaseTermKind.of(kind),
       label: r.stringOr('label'),
-      namedBy: ExpectedNamedBy.values.asNameMap()[r.stringOrNull('named_by')] ?? ExpectedNamedBy.name,
-      fit: ExpectedFit.values.asNameMap()[r.stringOrNull('fit')] ?? ExpectedFit.differs,
+      namedBy: namedBy,
+      fit: fit,
       differenceCents: r.intOrNull('difference_cents') ?? 0,
     );
-    if (partner == null || of != null) return self;
-    return self.withPartner(ExpectedOccurrence.fromJson(partner, of: self));
+    final partner = of == null ? r.raw('partner') : null;
+    final other = partner == null ? null : ExpectedOccurrence.fromJson(partner, of: self);
+    return other == null ? self : self.withPartner(other);
   }
 
   /// The occurrence (expense_occurrences.id).

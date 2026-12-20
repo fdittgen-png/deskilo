@@ -21,7 +21,7 @@ import 'premises_lease_term_dialogs.dart' show leaseTermKindLabel;
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 
 /// What [e] is for its month: "Rent of January".
-String expectedPeriodLabel(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) {
+String _periodLabel(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) {
   final kind = e.termKind;
   final what = kind == null || (kind == LeaseTermKind.other && e.label.isNotEmpty)
       ? e.label
@@ -30,11 +30,11 @@ String expectedPeriodLabel(AppLocalizations l10n, AppFormat format, ExpectedOccu
 }
 
 /// The title proposed for the bill of [e] and its partner: "Rent of January, Service charge advance of January".
-String expectedBillTitle(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) =>
-    [for (final o in e.together) expectedPeriodLabel(l10n, format, o)].join(', ');
+String _billTitle(AppLocalizations l10n, AppFormat format, ExpectedOccurrence e) =>
+    [for (final o in e.together) _periodLabel(l10n, format, o)].join(', ');
 
 /// Why [e] is proposed for the debit: how its supplier is named, its due day, and how its amount fits.
-String expectedReason(AppLocalizations l10n, AppFormat format, String currency, ExpectedOccurrence e) {
+String _reason(AppLocalizations l10n, AppFormat format, String currency, ExpectedOccurrence e) {
   final money = format.moneyIn(currency);
   final difference = money.formatMinor(e.differenceCents.abs());
   return [
@@ -46,7 +46,7 @@ String expectedReason(AppLocalizations l10n, AppFormat format, String currency, 
     switch (e.fit) {
       ExpectedFit.exact => l10n.bankOutExpectedFitExact,
       ExpectedFit.sum => switch (e.partner) {
-        final p? => l10n.bankOutExpectedFitSum(expectedPeriodLabel(l10n, format, p)),
+        final p? => l10n.bankOutExpectedFitSum(_periodLabel(l10n, format, p)),
         null => l10n.bankOutExpectedFitExact,
       },
       ExpectedFit.differs when e.differenceCents >= 0 => l10n.bankOutExpectedFitMore(difference),
@@ -76,8 +76,8 @@ class BankOutExpectedOptions extends StatelessWidget {
             key: ValueKey('bank-out-expected-${e.id}'),
             value: 'e:${e.id}',
             contentPadding: EdgeInsets.zero,
-            title: Text('${expectedPeriodLabel(l10n, format, e)} · ${money.formatMinor(e.amountCents)}'),
-            subtitle: Text(expectedReason(l10n, format, line.currency, e)),
+            title: Text('${_periodLabel(l10n, format, e)} · ${money.formatMinor(e.amountCents)}'),
+            subtitle: Text(_reason(l10n, format, line.currency, e)),
           ),
       ],
     );
@@ -101,7 +101,7 @@ Future<Future<void> Function()?> recordExpectedBill(
   final proposal = BankBillProposal.expected(
     line,
     expected,
-    title: expectedBillTitle(context.l10n, appFormatOf(context), expected),
+    title: _billTitle(context.l10n, appFormatOf(context), expected),
     onSaved: (purchaseId) => match(workspaceId, purchaseId),
   );
   final saved = await showPurchaseBillDialog(context, workspaceId, proposal: proposal);

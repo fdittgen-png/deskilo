@@ -8,7 +8,7 @@
 // January under the bills with its reason; chosen, the bill dialog opens with the lessor, 1,000.00 and "Rent of
 // January", and once saved the bill is sent to approval and its line matched to the rent. A rent of 1,000.00 and an
 // advance of 150.00 in one debit are both matched to the bill's one line.
-import 'package:deskilo/core/demo/data/bank_line_expected.dart';
+import 'package:deskilo/core/demo/data/bank_accounts_and_returns.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
@@ -46,6 +46,8 @@ ExpectedOccurrence _occ(String id, int cents, {int month = 1, LeaseTermKind kind
       supplierId: _lessor,
       supplier: 'SCI Les Tilleuls',
       termKind: kind,
+      namedBy: ExpectedNamedBy.iban,
+      fit: ExpectedFit.exact,
     );
 
 CommitmentOccurrence _commitment(String id, int cents, String term, {int matched = 0}) => CommitmentOccurrence(
