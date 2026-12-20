@@ -5033,7 +5033,7 @@ routine public.invoice_legal_snapshot_ruled(p_invoice invoices) -> jsonb | funct
 routine public.invoice_line_description(p_line jsonb) -> text | function | invoker | immutable | exec:service_role | body:d7cbcac20db2
 routine public.invoice_line_net_cents(p_line jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:12bbb2e70db4
 routine public.invoice_line_tracks_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:080930b693d8
-routine public.invoice_lines_for(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:service_role | body:e4e6acc3be21
+routine public.invoice_lines_for(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:service_role | body:f88eb34e1234
 routine public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text) -> jsonb | function | definer | stable | exec:service_role | body:4ab86eeb0aaa
 routine public.invoice_match_blocker(p_invoice uuid) -> text | function | definer | stable | exec:service_role | body:e6da79730a3e
 routine public.invoice_match_event_status_at(p_event_id uuid, p_cutoff timestamp with time zone) -> text | function | definer | stable | exec:service_role | body:3b256535288c
