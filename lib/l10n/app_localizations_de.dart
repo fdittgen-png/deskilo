@@ -36823,6 +36823,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Vertrag kann nicht gespeichert werden: prüfen Sie Lieferant, Titel, Betrag, Rhythmus und Daten.';
 
   @override
+  String get refusalBusinessContractLive =>
+      'Dieser Lieferant hat bereits einen Vertrag mit diesem Betrag und Rhythmus. Nichts wurde gespeichert: Seine Rechnungen werden dem bestehenden Vertrag zugeordnet.';
+
+  @override
   String get refusalCalendarRange =>
       'Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.';
 

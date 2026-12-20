@@ -36450,6 +36450,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This contract cannot be saved: check its supplier, title, amount, rhythm and dates.';
 
   @override
+  String get refusalBusinessContractLive =>
+      'This supplier already has a contract of this amount and rhythm. Nothing was saved: its bills are matched to the contract that exists.';
+
+  @override
   String get refusalCalendarRange =>
       'The calendar shows a shorter period at once. Choose fewer days.';
 

@@ -20274,6 +20274,7 @@
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
   "refusalBusinessContract": "Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.",
+  "refusalBusinessContractLive": "Questo fornitore ha già un contratto di questo importo e ritmo. Non è stato salvato nulla: le sue fatture vengono abbinate al contratto esistente.",
   "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
   "refusalChangedMeanwhile": "Nel frattempo è cambiato. Lo riapra per vedere a che punto è.",
   "refusalChoiceInUse": "Una scelta già fatta non può essere rimossa né rinominata: ritiratela, e resterà sulle risposte che la contengono.",

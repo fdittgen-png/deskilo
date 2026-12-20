@@ -3060,6 +3060,7 @@ Map<String, _Getter> _part5() => {
   'readinessStateNeedsOperator': (l) => l.readinessStateNeedsOperator,
   'recordsLocationCraOutside': (l) => l.recordsLocationCraOutside,
   'refusalBankMatchBeyondLink': (l) => l.refusalBankMatchBeyondLink,
+  'refusalBusinessContractLive': (l) => l.refusalBusinessContractLive,
   'refusalCounterDayOpen': (l) => l.refusalCounterDayOpen,
   'refusalCounterGoods': (l) => l.refusalCounterGoods,
   'refusalSessionNotAnEmployee': (l) => l.refusalSessionNotAnEmployee,

@@ -74,6 +74,13 @@ begin
   v_digest := md5(v_me::text || p_contract::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'business_contract_save', v_digest);
   if v_done is not null then return v_done; end if;
+  perform pg_advisory_xact_lock(hashtextextended('business_contract:' || p_workspace_id::text || v_supplier::text, 0));
+  if exists (select 1 from public.expense_schedules es
+              where es.workspace_id = p_workspace_id and es.supplier_id = v_supplier and es.contract_id is not null
+                and es.amount_cents = v_amount and es.unit = v_unit and es.every = v_every
+                and es.status in ('pending', 'active')) then
+    raise exception 'this supplier already has a live contract of this amount and rhythm' using errcode = 'DKX14';
+  end if;
 
   insert into public.expense_schedules
     (id, workspace_id, member_id, supplier_id, title, description, amount_cents, starts_on, ends_on,

@@ -118,7 +118,7 @@ class DemoExpenses implements ExpenseRepository {
   }
 
   /// #5203 -- a contract the business pays itself: the space's schedule, active from its start, its own contract.
-  /// The same request saves it once.
+  /// The same request saves it once; a second live contract of the same supplier, amount and rhythm is refused.
   @override
   Future<String> saveBusinessContract(
     String workspaceId,
@@ -129,6 +129,9 @@ class DemoExpenses implements ExpenseRepository {
     if (known != null) return known;
     if (businessContractProblem(draft) != null) {
       throw const PostgrestException(message: 'the contract is refused', code: DkCode.dkx13);
+    }
+    if (_m.expenseSchedules.any((s) => repeatsLiveContract(s, draft))) {
+      throw const PostgrestException(message: 'the supplier has this contract already', code: DkCode.dkx14);
     }
     final id = 'contract-${_m.expenseSchedules.length + 1}';
     _m.expenseSchedules.add(

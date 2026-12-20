@@ -17044,6 +17044,7 @@ const Set<String> uiLabelKeys = {
   'refusalBankMatchUndoLaterFirst',
   'refusalBooksClosedPeriodDated',
   'refusalBusinessContract',
+  'refusalBusinessContractLive',
   'refusalCalendarRange',
   'refusalChangedMeanwhile',
   'refusalChoiceInUse',

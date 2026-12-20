@@ -36711,6 +36711,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este contrato no se puede guardar: revise su proveedor, título, importe, ritmo y fechas.';
 
   @override
+  String get refusalBusinessContractLive =>
+      'Este proveedor ya tiene un contrato de este importe y ritmo. No se ha guardado nada: sus facturas se concilian con el contrato existente.';
+
+  @override
   String get refusalCalendarRange =>
       'El calendario muestra un periodo más corto a la vez. Elija menos días.';
 

@@ -36766,6 +36766,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.';
 
   @override
+  String get refusalBusinessContractLive =>
+      'Questo fornitore ha già un contratto di questo importo e ritmo. Non è stato salvato nulla: le sue fatture vengono abbinate al contratto esistente.';
+
+  @override
   String get refusalCalendarRange =>
       'Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.';
 
