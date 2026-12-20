@@ -52034,6 +52034,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxRefPosition => 'Position';
 
   @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Une autre ventilation de ce taux est en vigueur ce jour-là ou après ($key). Terminez-la d\'abord, ou faites commencer celle-ci le jour où elle prend fin.';
+  }
+
+  @override
   String get taxRefRateComponents =>
       'Taxes, une par ligne : régime, autorité, pourcentage (p. ex. GST, CA, 5). Leur somme doit égaler le taux combiné.';
 

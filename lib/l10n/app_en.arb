@@ -66900,6 +66900,15 @@
   "@taxRefPosition": {
     "description": "#2477 tax reference: Field: order of a rate in its country; the first is the default."
   },
+  "taxRefRateComponentConflict": "Another split of this rate is in force on that day or later ({key}). End it first, or start this one the day it ends.",
+  "@taxRefRateComponentConflict": {
+    "description": "#5117 tax reference: a second split of the same combined rate would be in force on a common day; {key} is the key of the value already in force",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
   "taxRefRateComponents": "Taxes, one per line: scheme, authority, percent (e.g. GST, CA, 5). The percents must add up to the combined rate.",
   "@taxRefRateComponents": {
     "description": "#2539 rate components: taxRefRateComponents"

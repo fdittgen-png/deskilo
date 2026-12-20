@@ -302,5 +302,6 @@
   "@taxRefOutsideVatPostalCodes": {
     "description": "#2363 tax reference editor: taxRefOutsideVatPostalCodes"
   },
-  "taxRefCategories": "Weitere Zeilenkategorien, die sie zusammenzählt (durch Komma getrennt, z. B. acquisition)"
+  "taxRefCategories": "Weitere Zeilenkategorien, die sie zusammenzählt (durch Komma getrennt, z. B. acquisition)",
+  "taxRefRateComponentConflict": "Eine andere Aufteilung dieses Satzes gilt an diesem Tag oder später ({key}). Beenden Sie sie zuerst oder lassen Sie diese an ihrem Endtag beginnen."
 }

@@ -35,7 +35,7 @@ export 'tax_reference_labels.dart';
 
 /// The state of one version form: its text fields and its three choices.
 class _VersionForm {
-  _VersionForm(this.domain, this.from, String today, this.format)
+  _VersionForm(this.domain, this.from, String today, this.format, [this.set])
       : fields = FormControllers({
           'country': from?.country ?? '',
           'key': from?.key ?? '',
@@ -116,6 +116,7 @@ class _VersionForm {
   final TaxDomain domain;
   final TaxReferenceRow? from;
   final AppFormat format;
+  final TaxReferenceSet? set; // #5117 -- the stored values a new split must not compete with
   final FormControllers fields;
   String group;
   String category;
@@ -292,7 +293,9 @@ class _VersionForm {
       if (domain == TaxDomain.rateComponent) ...{
         if (p == null || p <= 0 || p > 99.999) 'percent': l10n.taxRefInvalidNumber,
         if (!rateComponentsAddUp(parseRateComponents(fields.text('components')), p))
-          'components': l10n.taxRefInvalidRateComponents,
+          'components': l10n.taxRefInvalidRateComponents
+        else if (rateComponentConflictIn(set, fields, p!) case final other?)
+          'components': l10n.taxRefRateComponentConflict(other),
       },
       if (domain == TaxDomain.accountMap) ...{
         'role': ?need('role'),
@@ -460,12 +463,12 @@ Future<bool> showTaxReferenceVersionSheet(
   BuildContext context, {
   required TaxReferenceCommands commands,
   required String today,
-  required VoidCallback onSaved,
   required TaxDomain domain,
   TaxReferenceRow? from,
+  TaxReferenceSet? set,
 }) {
   final l10n = context.l10n;
-  final form = _VersionForm(domain, from, today, appFormatOf(context));
+  final form = _VersionForm(domain, from, today, appFormatOf(context), set);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -477,12 +480,11 @@ Future<bool> showTaxReferenceVersionSheet(
       onSubmit: () async {
         try {
           await commands.saveVersion(form.draft());
-          onSaved();
           return null;
         } on Object catch (e, st) {
           TraceLogger.instance.error('money', 'tax reference save failed',
               error: e, stackTrace: st);
-          return l10n.taxRefCouldNotSave;
+          return rateComponentRefusalText(l10n, e) ?? l10n.taxRefCouldNotSave;
         }
       },
       builder: (context, refresh) => form.build(l10n, refresh),
