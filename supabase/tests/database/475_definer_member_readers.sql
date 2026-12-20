@@ -26,10 +26,6 @@ insert into listed (sig, reason) values
    'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),
   ('class_reserve_v1(uuid,uuid,uuid)',
    'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
-  ('appointment_book_for_client_v1(uuid,uuid,uuid,uuid,timestamp with time zone,uuid,jsonb)',
-   'books one appointment for an active person of the business, or for a new client it makes with a name only, under bookOwnAppointments (own practitioner) or the booking rights; answers the client''s name only (#4356)'),
-  ('session_walk_in_v1(uuid,uuid,uuid,uuid,jsonb)',
-   'books and checks in one active person of the business, or a new client it makes with a name only, under checkInSessions; answers the person''s name only (#3635)'),
   ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
    'a cashier of the business (counter_actor) names an active approver of the same business holding approveCounterDiscounts; the approver''s memberships elsewhere are joined only to count their wrong PINs for the lockout'),
   ('my_finance_overview_v2()',
@@ -140,8 +136,6 @@ insert into listed (sig, reason) values
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
   ('session_room_place_clashes_v1(uuid,uuid)',
    'under manageServices: the bookings that meet a class room''s planned classes, each booked person''s name, so the owner moves the booking or the class (#4719)'),
-  ('session_roster_v1(uuid,uuid)',
-   'a session''s roster under viewRoster: each booked person''s name, a customer-only subject included, since the business books it'),
   ('set_managed_access(uuid,jsonb)',
    'the managed-profile handover of one subject id: refused for a customer-only row (its managed columns are frozen by members_customer_frozen)'),
   ('set_member_customer_capacity(uuid,text)',
@@ -253,7 +247,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
+select ok((select count(*) from listed) = 73, 'the list holds 73 reasoned exceptions');
 
 select * from finish();
 rollback;

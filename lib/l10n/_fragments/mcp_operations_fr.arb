@@ -47,5 +47,13 @@
   "mcpOpCancelSessionBooking": "Annuler votre réservation d'un cours ou d'un rendez-vous",
   "mcpOpMySessionBookings": "Voir vos réservations de cours et de rendez-vous",
   "mcpOpMySessionHoldings": "Voir vos carnets et abonnements",
-  "mcpOpBookAppointment": "Prendre un rendez-vous pour vous"
+  "mcpOpBookAppointment": "Prendre un rendez-vous pour vous",
+  "mcpOpListRosterSessions": "Voir les cours et les rendez-vous de votre journée",
+  "mcpOpSessionRoster": "Voir qui est inscrit à un cours",
+  "mcpOpCheckInParticipant": "Enregistrer l'arrivée d'une personne à un cours",
+  "mcpOpMarkNotCome": "Marquer une personne comme absente",
+  "mcpOpAddWalkIn": "Ajouter une personne sans réservation à un cours",
+  "mcpOpFindClients": "Trouver un client par son nom",
+  "mcpOpBookAppointmentForClient": "Prendre un rendez-vous pour un client",
+  "mcpOpCreateClient": "Créer un nouveau client, après votre confirmation"
 }

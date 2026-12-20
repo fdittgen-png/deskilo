@@ -8002,6 +8002,7 @@ You want your assistant to work with your own bookings and account.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
 - Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
+- If you may read the roster or check people in, your assistant can do it for you too: list the classes and appointments of your day, read who is booked in one, check a person in, mark a person as not come and add a walk-in. If you book appointments for clients, it can find a client of yours by name and book an appointment for them. It asks the same rights as the app and gives the same reasons when it refuses. A new client is only made after you confirm it in the app.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
@@ -8039,7 +8040,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](app:/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**.
+4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**

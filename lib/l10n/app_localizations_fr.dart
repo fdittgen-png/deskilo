@@ -26970,6 +26970,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpGroupOwn => 'Réservations et compte personnels';
 
   @override
+  String get mcpGroupSessions => 'Cours, rendez-vous et clients';
+
+  @override
   String get mcpGroupSetup => 'Mise en place de l\'espace';
 
   @override
@@ -27024,10 +27027,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur n\'a pas pu répondre. Rien n\'est présumé ; réessayez plus tard.';
 
   @override
+  String get mcpOpAddWalkIn =>
+      'Ajouter une personne sans réservation à un cours';
+
+  @override
   String get mcpOpAvailability => 'Voir les places libres';
 
   @override
   String get mcpOpBookAppointment => 'Prendre un rendez-vous pour vous';
+
+  @override
+  String get mcpOpBookAppointmentForClient =>
+      'Prendre un rendez-vous pour un client';
 
   @override
   String get mcpOpBookSession =>
@@ -27052,10 +27063,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpOpCheckIn => 'Faire votre arrivée';
 
   @override
+  String get mcpOpCheckInParticipant =>
+      'Enregistrer l\'arrivée d\'une personne à un cours';
+
+  @override
   String get mcpOpCheckOut => 'Faire votre départ';
 
   @override
+  String get mcpOpCreateClient =>
+      'Créer un nouveau client, après votre confirmation';
+
+  @override
   String get mcpOpCreateReservation => 'Réserver une place pour vous';
+
+  @override
+  String get mcpOpFindClients => 'Trouver un client par son nom';
 
   @override
   String get mcpOpGetPlace => 'Décrire un lieu, et le montrer sur demande';
@@ -27073,6 +27095,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Vos lieux favoris';
 
   @override
+  String get mcpOpListRosterSessions =>
+      'Voir les cours et les rendez-vous de votre journée';
+
+  @override
   String get mcpOpListSessions => 'Voir les cours et les rendez-vous';
 
   @override
@@ -27081,6 +27107,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mcpOpListWorkspaces => 'Voir les espaces qu\'il peut utiliser';
+
+  @override
+  String get mcpOpMarkNotCome => 'Marquer une personne comme absente';
 
   @override
   String get mcpOpMemberStatement => 'Voir le relevé de compte d\'un membre';
@@ -27135,6 +27164,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mcpOpScheduleShare =>
       'Planifier la part d\'abonnement d\'un membre à partir d\'une date';
+
+  @override
+  String get mcpOpSessionRoster => 'Voir qui est inscrit à un cours';
 
   @override
   String get mcpOpSetFavorite => 'Marquer des lieux en favoris';

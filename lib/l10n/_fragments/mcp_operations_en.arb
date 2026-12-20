@@ -194,5 +194,37 @@
   "mcpOpBookAppointment": "Book an appointment for you",
   "@mcpOpBookAppointment": {
     "description": "#2394 generated from contracts/mcp/operations.json (book_appointment)"
+  },
+  "mcpOpListRosterSessions": "See the classes and appointments of your day",
+  "@mcpOpListRosterSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_roster_sessions)"
+  },
+  "mcpOpSessionRoster": "See who is booked in a class",
+  "@mcpOpSessionRoster": {
+    "description": "#2394 generated from contracts/mcp/operations.json (get_session_roster)"
+  },
+  "mcpOpCheckInParticipant": "Check a person in to a class",
+  "@mcpOpCheckInParticipant": {
+    "description": "#2394 generated from contracts/mcp/operations.json (check_in_participant)"
+  },
+  "mcpOpMarkNotCome": "Mark a person as not come",
+  "@mcpOpMarkNotCome": {
+    "description": "#2394 generated from contracts/mcp/operations.json (mark_not_come)"
+  },
+  "mcpOpAddWalkIn": "Add a walk-in to a class",
+  "@mcpOpAddWalkIn": {
+    "description": "#2394 generated from contracts/mcp/operations.json (add_walk_in)"
+  },
+  "mcpOpFindClients": "Find a client by name",
+  "@mcpOpFindClients": {
+    "description": "#2394 generated from contracts/mcp/operations.json (find_clients)"
+  },
+  "mcpOpBookAppointmentForClient": "Book an appointment for a client",
+  "@mcpOpBookAppointmentForClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_appointment_for_client)"
+  },
+  "mcpOpCreateClient": "Create a new client, after your confirmation",
+  "@mcpOpCreateClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (create_client)"
   }
 }

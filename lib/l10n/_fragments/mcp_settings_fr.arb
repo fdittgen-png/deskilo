@@ -46,5 +46,6 @@
   "mfaVerify": "Vérifier",
   "mcpApiReference": "Référence de l’API",
   "mcpApiReferenceHint": "Ce qu’un assistant peut appeler, et comment c’est autorisé",
-  "mcpGroupSetup": "Mise en place de l'espace"
+  "mcpGroupSetup": "Mise en place de l'espace",
+  "mcpGroupSessions": "Cours, rendez-vous et clients"
 }

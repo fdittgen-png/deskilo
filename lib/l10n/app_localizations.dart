@@ -42010,6 +42010,12 @@ abstract class AppLocalizations {
   /// **'Own bookings and account'**
   String get mcpGroupOwn;
 
+  /// #5256 mcp_settings
+  ///
+  /// In en, this message translates to:
+  /// **'Classes, appointments and clients'**
+  String get mcpGroupSessions;
+
   /// #2873 mcp_settings
   ///
   /// In en, this message translates to:
@@ -42094,6 +42100,12 @@ abstract class AppLocalizations {
   /// **'The server could not answer. Nothing is assumed; try again later.'**
   String get mcpNextUnavailable;
 
+  /// #2394 generated from contracts/mcp/operations.json (add_walk_in)
+  ///
+  /// In en, this message translates to:
+  /// **'Add a walk-in to a class'**
+  String get mcpOpAddWalkIn;
+
   /// #2394 generated from contracts/mcp/operations.json (get_availability)
   ///
   /// In en, this message translates to:
@@ -42105,6 +42117,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book an appointment for you'**
   String get mcpOpBookAppointment;
+
+  /// #2394 generated from contracts/mcp/operations.json (book_appointment_for_client)
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment for a client'**
+  String get mcpOpBookAppointmentForClient;
 
   /// #2394 generated from contracts/mcp/operations.json (book_session)
   ///
@@ -42142,17 +42160,35 @@ abstract class AppLocalizations {
   /// **'Check you in'**
   String get mcpOpCheckIn;
 
+  /// #2394 generated from contracts/mcp/operations.json (check_in_participant)
+  ///
+  /// In en, this message translates to:
+  /// **'Check a person in to a class'**
+  String get mcpOpCheckInParticipant;
+
   /// #2394 generated from contracts/mcp/operations.json (check_out)
   ///
   /// In en, this message translates to:
   /// **'Check you out'**
   String get mcpOpCheckOut;
 
+  /// #2394 generated from contracts/mcp/operations.json (create_client)
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new client, after your confirmation'**
+  String get mcpOpCreateClient;
+
   /// #2394 generated from contracts/mcp/operations.json (create_reservation)
   ///
   /// In en, this message translates to:
   /// **'Book a place for you'**
   String get mcpOpCreateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (find_clients)
+  ///
+  /// In en, this message translates to:
+  /// **'Find a client by name'**
+  String get mcpOpFindClients;
 
   /// #2394 generated from contracts/mcp/operations.json (get_place)
   ///
@@ -42184,6 +42220,12 @@ abstract class AppLocalizations {
   /// **'Your favourite places'**
   String get mcpOpListMyFavorites;
 
+  /// #2394 generated from contracts/mcp/operations.json (list_roster_sessions)
+  ///
+  /// In en, this message translates to:
+  /// **'See the classes and appointments of your day'**
+  String get mcpOpListRosterSessions;
+
   /// #2394 generated from contracts/mcp/operations.json (list_sessions)
   ///
   /// In en, this message translates to:
@@ -42201,6 +42243,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See which workspaces it may use'**
   String get mcpOpListWorkspaces;
+
+  /// #2394 generated from contracts/mcp/operations.json (mark_not_come)
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a person as not come'**
+  String get mcpOpMarkNotCome;
 
   /// #2394 generated from contracts/mcp/operations.json (get_member_statement)
   ///
@@ -42297,6 +42345,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule a member\'s subscription share from a date'**
   String get mcpOpScheduleShare;
+
+  /// #2394 generated from contracts/mcp/operations.json (get_session_roster)
+  ///
+  /// In en, this message translates to:
+  /// **'See who is booked in a class'**
+  String get mcpOpSessionRoster;
 
   /// #2394 generated from contracts/mcp/operations.json (set_favorite)
   ///

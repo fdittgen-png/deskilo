@@ -47,5 +47,13 @@
   "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
   "mcpOpMySessionBookings": "Ihre Buchungen von Kursen und Terminen sehen",
   "mcpOpMySessionHoldings": "Ihre Karten und Mitgliedschaften sehen",
-  "mcpOpBookAppointment": "Einen Termin für Sie buchen"
+  "mcpOpBookAppointment": "Einen Termin für Sie buchen",
+  "mcpOpListRosterSessions": "Die Kurse und Termine Ihres Tages sehen",
+  "mcpOpSessionRoster": "Sehen, wer für einen Kurs gebucht ist",
+  "mcpOpCheckInParticipant": "Eine Person für einen Kurs einchecken",
+  "mcpOpMarkNotCome": "Eine Person als nicht erschienen markieren",
+  "mcpOpAddWalkIn": "Eine Person ohne Buchung zu einem Kurs hinzufügen",
+  "mcpOpFindClients": "Einen Kunden nach Namen suchen",
+  "mcpOpBookAppointmentForClient": "Einen Termin für einen Kunden buchen",
+  "mcpOpCreateClient": "Einen neuen Kunden anlegen, nach Ihrer Bestätigung"
 }

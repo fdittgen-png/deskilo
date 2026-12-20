@@ -132,12 +132,17 @@ void main() {
         McpOperationGroups.validations,
       );
       expect(mcpOperationGroup('apply_setup_levels'), McpOperationGroups.setup);
+      // the roster, the door and the practitioner's clients share one group, whichever right each asks
+      for (final op in ['get_session_roster', 'check_in_participant', 'find_clients', 'create_client']) {
+        expect(mcpOperationGroup(op), McpOperationGroups.sessions, reason: op);
+      }
       expect(mcpOperationGroups, [
         McpOperationGroups.own,
         McpOperationGroups.financial,
         McpOperationGroups.membership,
         McpOperationGroups.validations,
         McpOperationGroups.setup,
+        McpOperationGroups.sessions,
       ]);
     });
     test('#2391 the group comes from the contract: a new permission gets '

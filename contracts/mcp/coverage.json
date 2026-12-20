@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "b258886403b594f3e4dcb28b6f47eea650498a1e7753798572c585b90806e3a3",
+ "contract_sha256": "287ec1e061720f344364b1626986d7cb2178682550342eec9099ca7905cb1b00",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",
@@ -541,6 +541,85 @@
    ],
    "state": [
     "supabase/tests/database/785_mcp_book_appointment.sql"
+   ]
+  },
+  "list_roster_sessions": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "get_session_roster": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "check_in_participant": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "state": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "mark_not_come": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "state": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "add_walk_in": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "state": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "find_clients": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "book_appointment_for_client": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "state": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ]
+  },
+  "create_client": {
+   "positive": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
+   ],
+   "state": [
+    "supabase/tests/database/811_mcp_session_roster.sql"
    ]
   }
  }

@@ -35245,6 +35245,10 @@
   "@mcpGroupOwn": {
     "description": "#1626 #1627 #1628 mcp_settings"
   },
+  "mcpGroupSessions": "Classes, appointments and clients",
+  "@mcpGroupSessions": {
+    "description": "#5256 mcp_settings"
+  },
   "mcpGroupSetup": "Setting up the space",
   "@mcpGroupSetup": {
     "description": "#2873 mcp_settings"
@@ -35301,6 +35305,10 @@
   "@mcpNextUnavailable": {
     "description": "#1625 MCP status: mcpNextUnavailable"
   },
+  "mcpOpAddWalkIn": "Add a walk-in to a class",
+  "@mcpOpAddWalkIn": {
+    "description": "#2394 generated from contracts/mcp/operations.json (add_walk_in)"
+  },
   "mcpOpAvailability": "See free places",
   "@mcpOpAvailability": {
     "description": "#2394 generated from contracts/mcp/operations.json (get_availability)"
@@ -35308,6 +35316,10 @@
   "mcpOpBookAppointment": "Book an appointment for you",
   "@mcpOpBookAppointment": {
     "description": "#2394 generated from contracts/mcp/operations.json (book_appointment)"
+  },
+  "mcpOpBookAppointmentForClient": "Book an appointment for a client",
+  "@mcpOpBookAppointmentForClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_appointment_for_client)"
   },
   "mcpOpBookSession": "Book a class or an appointment for you",
   "@mcpOpBookSession": {
@@ -35333,13 +35345,25 @@
   "@mcpOpCheckIn": {
     "description": "#2394 generated from contracts/mcp/operations.json (check_in)"
   },
+  "mcpOpCheckInParticipant": "Check a person in to a class",
+  "@mcpOpCheckInParticipant": {
+    "description": "#2394 generated from contracts/mcp/operations.json (check_in_participant)"
+  },
   "mcpOpCheckOut": "Check you out",
   "@mcpOpCheckOut": {
     "description": "#2394 generated from contracts/mcp/operations.json (check_out)"
   },
+  "mcpOpCreateClient": "Create a new client, after your confirmation",
+  "@mcpOpCreateClient": {
+    "description": "#2394 generated from contracts/mcp/operations.json (create_client)"
+  },
   "mcpOpCreateReservation": "Book a place for you",
   "@mcpOpCreateReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (create_reservation)"
+  },
+  "mcpOpFindClients": "Find a client by name",
+  "@mcpOpFindClients": {
+    "description": "#2394 generated from contracts/mcp/operations.json (find_clients)"
   },
   "mcpOpGetPlace": "Describe a place, and show it when you ask",
   "@mcpOpGetPlace": {
@@ -35361,6 +35385,10 @@
   "@mcpOpListMyFavorites": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_favorites)"
   },
+  "mcpOpListRosterSessions": "See the classes and appointments of your day",
+  "@mcpOpListRosterSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_roster_sessions)"
+  },
   "mcpOpListSessions": "See the classes and appointments",
   "@mcpOpListSessions": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_sessions)"
@@ -35372,6 +35400,10 @@
   "mcpOpListWorkspaces": "See which workspaces it may use",
   "@mcpOpListWorkspaces": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_workspaces)"
+  },
+  "mcpOpMarkNotCome": "Mark a person as not come",
+  "@mcpOpMarkNotCome": {
+    "description": "#2394 generated from contracts/mcp/operations.json (mark_not_come)"
   },
   "mcpOpMemberStatement": "See a member's account statement",
   "@mcpOpMemberStatement": {
@@ -35436,6 +35468,10 @@
   "mcpOpScheduleShare": "Schedule a member's subscription share from a date",
   "@mcpOpScheduleShare": {
     "description": "#2394 generated from contracts/mcp/operations.json (schedule_member_share_change)"
+  },
+  "mcpOpSessionRoster": "See who is booked in a class",
+  "@mcpOpSessionRoster": {
+    "description": "#2394 generated from contracts/mcp/operations.json (get_session_roster)"
   },
   "mcpOpSetFavorite": "Mark places as favourites",
   "@mcpOpSetFavorite": {

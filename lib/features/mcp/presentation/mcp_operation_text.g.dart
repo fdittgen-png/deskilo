@@ -107,5 +107,21 @@ String mcpOperationLabel(AppLocalizations l10n, String op) =>
         l10n.mcpOpMySessionHoldings,
       McpOperationId.bookAppointment =>
         l10n.mcpOpBookAppointment,
+      McpOperationId.listRosterSessions =>
+        l10n.mcpOpListRosterSessions,
+      McpOperationId.getSessionRoster =>
+        l10n.mcpOpSessionRoster,
+      McpOperationId.checkInParticipant =>
+        l10n.mcpOpCheckInParticipant,
+      McpOperationId.markNotCome =>
+        l10n.mcpOpMarkNotCome,
+      McpOperationId.addWalkIn =>
+        l10n.mcpOpAddWalkIn,
+      McpOperationId.findClients =>
+        l10n.mcpOpFindClients,
+      McpOperationId.bookAppointmentForClient =>
+        l10n.mcpOpBookAppointmentForClient,
+      McpOperationId.createClient =>
+        l10n.mcpOpCreateClient,
       null => op,
     };

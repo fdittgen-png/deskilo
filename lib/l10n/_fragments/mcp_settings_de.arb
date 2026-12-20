@@ -46,5 +46,6 @@
   "mfaVerify": "Bestätigen",
   "mcpApiReference": "API-Referenz",
   "mcpApiReferenceHint": "Was ein Assistent aufrufen kann und wie es autorisiert wird",
-  "mcpGroupSetup": "Einrichtung des Raums"
+  "mcpGroupSetup": "Einrichtung des Raums",
+  "mcpGroupSessions": "Kurse, Termine und Kunden"
 }
