@@ -196,6 +196,8 @@ List<Override> _kpiOverrides(
       purchases: buying.at(key).purchases,
       now: now,
       currency: key.currency,
+      // #5294 -- what the space's own bank lines confirm of the payments.
+      bankLegs: () => demoBankPaymentLegs(fixture.stores.at(key).bank),
     ),
   );
   return [

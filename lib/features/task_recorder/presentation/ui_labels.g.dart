@@ -4911,6 +4911,7 @@ Map<String, _Getter> _part9() => {
   'bankUndoBody': (l) => l.bankUndoBody,
   'biAssetsAcquisitionsTitle': (l) => l.biAssetsAcquisitionsTitle,
   'biBasisInvoiceMonth': (l) => l.biBasisInvoiceMonth,
+  'biCashConfirmedDefinition': (l) => l.biCashConfirmedDefinition,
   'biContributionNotProfit': (l) => l.biContributionNotProfit,
   'biEditorBasisPayableDue': (l) => l.biEditorBasisPayableDue,
   'biEditorCoverageStatements': (l) => l.biEditorCoverageStatements,

@@ -9902,6 +9902,7 @@ const Set<String> uiLabelKeys = {
   'biCards',
   'biCardsDragHandle',
   'biCardsStandard',
+  'biCashConfirmedDefinition',
   'biCashNotBankBalance',
   'biCashOutflowsDefinition',
   'biCashOutflowsTitle',

@@ -3928,6 +3928,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get biCashConfirmedDefinition =>
+      'Confirmed by the bank: the part of these payments that imported bank lines carry, counted in the month the payment was reported, even when the bank booked it later. A payment that came back is not confirmed.';
+
+  @override
   String get biCashNotBankBalance =>
       'Recorded payments, not a reconciled bank balance.';
 
@@ -3940,6 +3944,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 payment',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biCashOutflowsConfirmed(String amount) {
+    return '$amount of it confirmed by the bank';
   }
 
   @override
