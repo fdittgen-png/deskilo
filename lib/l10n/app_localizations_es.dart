@@ -37183,6 +37183,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalSessionClosedDay => 'La empresa está cerrada ese día.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas.';
+
+  @override
   String get refusalSessionConsent =>
       'Solo el profesional puede aceptar aparecer en la página pública.';
 
@@ -41073,6 +41077,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Tiene una plaza';
+
+  @override
+  String get sessionBusinessCancelAction => 'Cancelar en nombre del negocio';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'El negocio cancela la reserva de $person. Una cancelación del negocio nunca es tardía y no le cuesta nada a la persona.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Indemnización (arras)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'El anticipo son arras: el negocio que cancela debe otro tanto. Rellenado con $amount; puede reducirlo.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Como máximo $amount, el importe de las arras.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'El anticipo de $amount se devuelve íntegramente mediante una factura rectificativa.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Un anticipo pagado se devuelve íntegramente mediante una factura rectificativa.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'La reserva de $person está cancelada.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'La reserva de $person está cancelada y la indemnización abonada.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Cancelar la reserva';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Cancelar esta reserva en nombre del negocio';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'No se ha podido leer lo que devuelve esta cancelación. Inténtelo de nuevo.';
 
   @override
   String get sessionClientChange => 'Cambiar';

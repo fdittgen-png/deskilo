@@ -7,7 +7,8 @@
 // a request validators decide (1178), the place unchanged until they do. #3635 -- and someone who walks in is added
 // from here: booked and checked in in one step. #5254 -- a command whose answer was lost waits on the device: its place
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
-// review" until someone has seen it. #5253 -- the session's logistical note stands above its people.
+// review" until someone has seen it. #5253 -- the session's logistical note stands above its people. A booked place
+// still to come may be cancelled for the business by whoever manages the bookings or the services.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,6 +34,7 @@ import '../application/session_roster_commands.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
+import 'business_cancel_sheet.dart';
 import 'session_note_card.dart';
 import 'session_roster_words.dart';
 import 'session_walk_in_sheet.dart';
@@ -104,9 +106,11 @@ class _Places extends ConsumerWidget {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     final theme = Theme.of(context);
-    final mayCheckIn = ref
-        .watch(myPermissionsProvider)
-        .contains(WorkspacePermission.checkInSessions);
+    final permissions = ref.watch(myPermissionsProvider);
+    final mayCheckIn = permissions.contains(WorkspacePermission.checkInSessions);
+    // who manages the bookings or the services cancels for the business; the server decides it again from the caller
+    final mayCancel = permissions.contains(WorkspacePermission.manageReservations) ||
+        permissions.contains(WorkspacePermission.manageServices);
     final started = !ref.watch(clockProvider).now().isBefore(roster.startsAt);
     final key = (workspaceId: workspaceId, sessionId: roster.sessionId);
     final queued = {
@@ -191,6 +195,7 @@ class _Places extends ConsumerWidget {
               workspaceId: workspaceId,
               acts: mayCheckIn && !roster.closed,
               reportsLate: mayCheckIn && roster.closed,
+              cancels: mayCancel && !roster.closed && !started,
               started: started,
               sessionId: roster.sessionId,
               queued: queued[p.bookingId],
@@ -206,6 +211,7 @@ class _PlaceTile extends ConsumerWidget {
     required this.workspaceId,
     required this.acts,
     required this.reportsLate,
+    required this.cancels,
     required this.started,
     required this.sessionId,
     this.queued,
@@ -223,6 +229,9 @@ class _PlaceTile extends ConsumerWidget {
 
   /// The person may act and the attendance is closed: a no-show can be reported as checked in late.
   final bool reportsLate;
+
+  /// The person may cancel a booked place for the business: the session is still to come and its attendance open.
+  final bool cancels;
 
   /// The session has started: only then is anyone marked as not come.
   final bool started;
@@ -283,6 +292,15 @@ class _PlaceTile extends ConsumerWidget {
                 ],
               ),
             ],
+            if (cancels && !waits && (state == RosterPlaceState.booked || state == RosterPlaceState.held))
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: ValueKey('roster-business-cancel-${place.bookingId}'),
+                  onPressed: () => BusinessCancelSheet.open(context, ref, workspaceId: workspaceId, place: place),
+                  child: Text(l10n.sessionBusinessCancelAction),
+                ),
+              ),
             if (reportsLate && !waits && state == RosterPlaceState.noShow) ...[
               const SizedBox(height: AppSpacing.sm),
               Align(

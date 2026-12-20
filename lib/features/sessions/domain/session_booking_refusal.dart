@@ -35,6 +35,8 @@ enum SessionBookingRefusal {
   purchasePending('purchase_pending'),
   purchaseCooldown('purchase_cooldown'),
   guestPurchaseOff('guest_purchase_off'),
+  // a compensation on arrhes refused: not arrhes, no paid deposit, more than the deposit, or no right to issue it
+  compensation('compensation'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);
