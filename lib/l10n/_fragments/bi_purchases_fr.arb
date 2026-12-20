@@ -65,6 +65,19 @@
   "@biCashNotBankBalance": {
     "description": "#2582 purchase analytics"
   },
+  "biCashOutflowsConfirmed": "dont {amount} confirmés par la banque",
+  "@biCashOutflowsConfirmed": {
+    "description": "#5294 purchase analytics; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biCashConfirmedDefinition": "Confirmé par la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où le paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.",
+  "@biCashConfirmedDefinition": {
+    "description": "#5294 purchase analytics: what confirmed by the bank means"
+  },
   "biCostsOperatingTitle": "Charges d'exploitation (enregistrées)",
   "@biCostsOperatingTitle": {
     "description": "#2582 cost figures"

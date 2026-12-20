@@ -3186,10 +3186,47 @@ const Map<String, String> retiredSettingKeys = {
   'counter.cash_reasons': 'counter_cash_reasons',
 };
 
-/// The rows the registry holds today.
+/// #5297 -- a later migration's change to the choices of a row it did not create. The row above keeps what its
+/// creating migration wrote (that block never changes); the registry, the compile-time defaults and the editor read
+/// the newest revision, and the migration [since] names carries its block: one idempotent update per revision.
+typedef SettingRevision = ({String key, String since, List<String> choices});
+
+/// Every revision, oldest first.
+const List<SettingRevision> settingRevisions = [
+  // Bulgaria pays in euros since 1 January 2026 (#5174): BGN is no longer offered as the platform currency.
+  (
+    key: 'locale.default_currency',
+    since: 'default_currency_drops_bgn',
+    choices: ['EUR', 'CZK', 'DKK', 'HUF', 'PLN', 'RON', 'SEK', 'CHF', 'NOK', 'GBP', 'USD', 'CAD'],
+  ),
+];
+
+/// [r] as its newest revision leaves it.
+SettingSeed _revised(SettingSeed r) {
+  final revisions = settingRevisions.where((v) => v.key == r.key);
+  if (revisions.isEmpty) return r;
+  return (
+    key: r.key,
+    type: r.type,
+    defaultValue: r.defaultValue,
+    min: r.min,
+    max: r.max,
+    unit: r.unit,
+    group: r.group,
+    scopes: r.scopes,
+    editPermission: r.editPermission,
+    floor: r.floor,
+    editable: r.editable,
+    choices: revisions.last.choices,
+    source: r.source,
+    note: r.note,
+  );
+}
+
+/// The rows the registry holds today, as revised.
 List<({SettingSeed row, String since})> get liveSettingSeeds => [
   for (final s in settingSeeds)
-    if (!retiredSettingKeys.containsKey(s.row.key)) s,
+    if (!retiredSettingKeys.containsKey(s.row.key)) (row: _revised(s.row), since: s.since),
 ];
 
 String _q(String s) => "'${s.replaceAll("'", "''")}'";
@@ -3221,26 +3258,52 @@ String settingSeedSql(String since) {
 const seedBegin = '-- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)';
 const seedEnd = '-- END GENERATED SEED';
 
-/// [migration] with its seed block replaced by the rows [since] created.
-String withSettingSeed(String migration, String since) {
-  final start = migration.indexOf(seedBegin);
+/// The revision block of the migration [since] names: one update per revision, a no-op once applied.
+String settingRevisionSql(String since) => [
+  for (final v in settingRevisions)
+    if (v.since == since)
+      'update public.setting_definitions\n'
+          '   set choices = ${_q(jsonEncode(v.choices))}::jsonb\n'
+          ' where key = ${_q(v.key)}\n'
+          '   and choices is distinct from ${_q(jsonEncode(v.choices))}::jsonb;',
+].join('\n');
+
+const revisionBegin = '-- BEGIN GENERATED REVISION (dart run tool/build_settings_seed.dart)';
+const revisionEnd = '-- END GENERATED REVISION';
+
+/// [migration] with the block between [begin] and its [end] replaced by [body].
+String _withBlock(String migration, String begin, String end, String body) {
+  final start = migration.indexOf(begin);
   // the end that closes this block: a migration may carry another tool's block too
-  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
-  if (start < 0 || end < start) {
-    throw StateError('the migration has no seed block');
+  final stop = start < 0 ? -1 : migration.indexOf(end, start);
+  if (start < 0 || stop < start) {
+    throw StateError('the migration has no block "$begin"');
   }
-  return '${migration.substring(0, start)}$seedBegin\n'
-      '${settingSeedSql(since)}\n${migration.substring(end)}';
+  return '${migration.substring(0, start)}$begin\n$body\n${migration.substring(stop)}';
 }
 
-/// The seed block of [migration], as written.
-String? settingSeedBlockOf(String migration) {
-  final start = migration.indexOf(seedBegin);
+/// The block of [migration] between [begin] and its [end], as written.
+String? _blockOf(String migration, String begin, String end) {
+  final start = migration.indexOf(begin);
   // the end that closes this block: a migration may carry another tool's block too
-  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
-  if (start < 0 || end < start) return null;
-  return migration.substring(start + seedBegin.length + 1, end - 1);
+  final stop = start < 0 ? -1 : migration.indexOf(end, start);
+  if (start < 0 || stop < start) return null;
+  return migration.substring(start + begin.length + 1, stop - 1);
 }
+
+/// [migration] with its seed block replaced by the rows [since] created.
+String withSettingSeed(String migration, String since) =>
+    _withBlock(migration, seedBegin, seedEnd, settingSeedSql(since));
+
+/// The seed block of [migration], as written.
+String? settingSeedBlockOf(String migration) => _blockOf(migration, seedBegin, seedEnd);
+
+/// [migration] with its revision block replaced by the revisions [since] makes.
+String withSettingRevision(String migration, String since) =>
+    _withBlock(migration, revisionBegin, revisionEnd, settingRevisionSql(since));
+
+/// The revision block of [migration], as written.
+String? settingRevisionBlockOf(String migration) => _blockOf(migration, revisionBegin, revisionEnd);
 
 /// The app's offline copy: one row per line, sorted by key.
 String settingRegistryJson() {

@@ -29,7 +29,12 @@ BiModuleView _purchaseView(
   bool count = false,
   String Function(PurchaseSummaryKpi k, AppLocalizations l10n, String locale)?
   basis,
-  String Function(AppLocalizations l10n)? always,
+  List<String> Function(
+    PurchaseSummaryKpi? k,
+    AppLocalizations l10n,
+    String locale,
+  )?
+  also,
 }) => BiModuleView(
   title: title,
   value: count ? _countCell : biMoneyCell,
@@ -43,7 +48,8 @@ BiModuleView _purchaseView(
     if (m.reasons.contains('period_not_over')) l10n.biFinancePartial,
     if (count && m.reasons.contains('current_queue'))
       l10n.biPurchasesCurrentQueue,
-    if (always != null) always(l10n),
+    if (also != null)
+      ...also(m.unknown ? null : _purchase(m), l10n, locale),
   ],
   details: (m, l10n, format) => [
     definition(l10n),
@@ -170,7 +176,14 @@ final purchaseModuleViews = <String, BiModuleView>{
     (l10n) => l10n.biCashOutflowsTitle,
     (l10n) => l10n.biCashOutflowsDefinition,
     basis: (k, l10n, locale) => l10n.biCashOutflowsBasis(k.outflows),
-    always: (l10n) => l10n.biCashNotBankBalance,
+    also: (k, l10n, locale) => [
+      l10n.biCashNotBankBalance,
+      // How much of it the bank confirmed, when known, and what confirmed
+      // means.
+      if ((k, k?.outflowsConfirmedMinor) case (final k?, final c?))
+        l10n.biCashOutflowsConfirmed(biMoneyCell(c, locale, k.currency)),
+      l10n.biCashConfirmedDefinition,
+    ],
   ),
   'purchases.operating_costs': _costView(
     (l10n) => l10n.biCostsOperatingTitle,
