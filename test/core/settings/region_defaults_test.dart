@@ -17,7 +17,7 @@ import '../../../tool/settings/seed.dart';
 
 SettingsSet _stored({String? currency, String? country, String? locale}) {
   final defs = {
-    for (final s in settingSeeds.where((s) => s.row.key.startsWith('locale.default_')))
+    for (final s in liveSettingSeeds.where((s) => s.row.key.startsWith('locale.default_')))
       s.row.key: SettingDefinition(
         key: s.row.key,
         type: SettingType.choice,
@@ -35,7 +35,7 @@ SettingsSet _stored({String? currency, String? country, String? locale}) {
 }
 
 List<String> _choices(String key) =>
-    [for (final c in settingSeeds.singleWhere((s) => s.row.key == key).row.choices!) c];
+    [for (final c in liveSettingSeeds.singleWhere((s) => s.row.key == key).row.choices!) c];
 
 void main() {
   test('the registry defaults are what the app used until now', () {
@@ -88,14 +88,12 @@ void main() {
   test('every catalogue country and currency is a choice, and nothing else is', () {
     expect(_choices('locale.default_country'),
         [for (final c in CountryCatalog.countries) c.code]);
-    // #5174: Bulgaria pays in euros now, but the seeded platform row still
-    // offers BGN until a registry revision drops it (#5297).
-    const withdrawnStillOffered = {'BGN'};
+    // #5297: the platform row's choices as revised; Bulgaria pays in euros (#5174).
     expect(_choices('locale.default_currency').toSet(),
-        {for (final c in CountryCatalog.countries) c.currencyCode, ...withdrawnStillOffered});
+        {for (final c in CountryCatalog.countries) c.currencyCode});
     expect(_choices('locale.default_locale'), kFormatLocales);
     for (final key in ['locale.default_country', 'locale.default_currency', 'locale.default_locale']) {
-      final row = settingSeeds.singleWhere((s) => s.row.key == key).row;
+      final row = liveSettingSeeds.singleWhere((s) => s.row.key == key).row;
       expect(_choices(key), contains(row.defaultValue), reason: key);
     }
   });
