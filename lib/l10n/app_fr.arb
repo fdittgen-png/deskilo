@@ -6123,6 +6123,7 @@
   "@demoNameSalesFloor": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameSessionNote": "Le Studio Lumière est chauffé dès 9 h. Merci d'apporter une serviette ; les tapis sont dans le placard près de la porte.",
   "demoNameShelfA": "Étagère A",
   "@demoNameShelfA": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -20442,6 +20443,7 @@
   "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
   "refusalSessionNotARecurrence": "Cette ligne n'a pas de séance ce jour-là.",
   "refusalSessionNotAnEmployee": "Cette personne n’est pas salariée de cette entreprise",
+  "refusalSessionNoteNotAssigned": "Cette séance est celle d'un autre intervenant.",
   "refusalSessionNothingToTake": "Rien de ce que cette personne détient ne paie cette séance.",
   "refusalSessionOfferExpired": "La place qui vous était réservée est passée à la personne suivante.",
   "@refusalSessionOfferExpired": {
@@ -23486,6 +23488,17 @@
   "sessionHoursWeekday": "Jour",
   "sessionHoursWeekly": "Horaires de la semaine",
   "sessionNameRequired": "Donnez-lui un nom.",
+  "sessionNoteEdit": "Modifier la note",
+  "sessionNoteField": "Contenu de la note",
+  "sessionNoteHelper": "Logistique uniquement : la salle, le matériel, ce qu'il faut savoir pour cette séance. La santé d'un client ou les détails de son dossier relèvent du dossier client. Laissez le champ vide pour supprimer la note.",
+  "sessionNoteLost": "La réponse n'est pas arrivée. Vous pouvez enregistrer à nouveau sans risque : la séance garde une seule note.",
+  "sessionNoteNone": "Aucune note pour cette séance.",
+  "sessionNoteSave": "Enregistrer la note",
+  "sessionNoteSaved": "La note a été enregistrée.",
+  "sessionNoteTitle": "Note de la séance",
+  "sessionNoteWrite": "Écrire une note",
+  "sessionNoteWrittenAt": "Écrite {when}",
+  "sessionNoteWrittenBy": "Écrite par {name}, {when}",
   "sessionNoticeBooked": "Quand une réservation est confirmée",
   "sessionNoticeReminder": "Un rappel avant le début de la séance",
   "sessionNoticesIntro": "Dans votre compte et par notification. Une place gardée pour vous et une séance annulée sont toujours signalées.",

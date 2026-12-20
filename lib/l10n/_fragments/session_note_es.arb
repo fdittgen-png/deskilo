@@ -1,0 +1,15 @@
+{
+  "sessionNoteTitle": "Nota de la sesión",
+  "sessionNoteNone": "No hay ninguna nota para esta sesión.",
+  "sessionNoteWrittenBy": "Escrita por {name}, {when}",
+  "sessionNoteWrittenAt": "Escrita {when}",
+  "sessionNoteWrite": "Escribir una nota",
+  "sessionNoteEdit": "Modificar la nota",
+  "sessionNoteField": "Nota",
+  "sessionNoteHelper": "Solo logística: la sala, el material, lo que conviene saber para esta sesión. La salud de un cliente o los detalles de su caso pertenecen a la ficha del cliente. Deje el campo vacío para eliminar la nota.",
+  "sessionNoteSave": "Guardar la nota",
+  "sessionNoteSaved": "La nota se ha guardado.",
+  "sessionNoteLost": "La respuesta no ha llegado. Puede guardar de nuevo sin riesgo: la sesión conserva una sola nota.",
+  "refusalSessionNoteNotAssigned": "Esta sesión es de otro profesional.",
+  "demoNameSessionNote": "El Studio Lumière está climatizado desde las 9:00. Traiga una toalla, por favor; las esterillas están en el armario junto a la puerta."
+}
