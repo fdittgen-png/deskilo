@@ -29,6 +29,7 @@ on:
       - 'supabase/functions/**'
       - 'contracts/mcp/**'
       - 'contracts/embedded_till/**'  # #4452: the till adapter reads the terminal contract's fixtures
+      - 'test/fixtures/rounding_cases.json'  # #5120: the money boundary answers the rounding table's cases
       - '.github/workflows/edge-functions.yml'
   workflow_dispatch:
     inputs:
