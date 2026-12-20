@@ -18,6 +18,11 @@ declare
   v_skipped jsonb := '[]'::jsonb;
   v_step interval;
   v_dow int;
+  -- #5310: the first occurrence's local start and end, the occurrence's number and local day
+  v_first_local timestamp;
+  v_end_local timestamp;
+  v_k int := 0;
+  v_day date;
   v_office_of uuid;
   v_level_of uuid;
   v_space boolean;
@@ -107,11 +112,18 @@ begin
   end if;
 
   v_step := case when p_pattern = 'weekly' then make_interval(days => 7) else make_interval(days => 1) end;
+  -- #5310: every occurrence keeps the first one's wall times in the workspace's zone (spec section 11)
+  v_first_local := p_first_start at time zone v_tz;
+  v_end_local := p_first_end at time zone v_tz;
+  v_day := v_first_local::date;
 
   while v_start <= p_until loop
     -- weekday filter recurs in workspace-local time (spec §11 DST rule)
-    v_dow := extract(isodow from v_start at time zone v_tz)::int;
-    if p_pattern <> 'weekdays' or v_dow between 1 and 5 then
+    v_dow := extract(isodow from v_day)::int;
+    if (p_pattern <> 'weekdays' or v_dow between 1 and 5) and v_end <= v_start then
+      -- #5310: the clock change leaves this date no time between its wall start and end: skipped, never shifted
+      v_skipped := v_skipped || to_jsonb(v_start);
+    elsif p_pattern <> 'weekdays' or v_dow between 1 and 5 then
       begin
         -- closed days raise here and land in the skipped report, exactly
         -- like conflicts
@@ -150,8 +162,16 @@ begin
         v_skipped := v_skipped || to_jsonb(v_start);
       end;
     end if;
-    v_start := v_start + v_step;
-    v_end := v_end + v_step;
+    -- #5310: the next occurrence is the first one's wall times on its own local day, resolved by session_wall_instant
+    -- with the timetable's default policy: a skipped time reads with the offset before the change, a repeated time is
+    -- the first one. Adding days to the instant would add them in the session's zone and move the wall time.
+    v_k := v_k + 1;
+    v_day := (v_first_local + v_step * v_k)::date;
+    select w.instant into v_start
+      from public.session_wall_instant(v_day, (v_first_local + v_step * v_k)::time, v_tz, 'earlier') w;
+    select w.instant into v_end
+      from public.session_wall_instant((v_end_local + v_step * v_k)::date, (v_end_local + v_step * v_k)::time, v_tz,
+                                       'earlier') w;
   end loop;
 
   return jsonb_build_object(
