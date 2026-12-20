@@ -145,12 +145,15 @@ const _unbilledCommitmentsKpi = KpiDefinition(
 
 const _costAllocationKpi = KpiDefinition(
   id: 'finance.cost_allocation',
-  version: 1,
+  version: 2,
   unit: 'currency_minor',
   timeBasis:
-      'the operating costs of [from, to] by the document\'s date, spread over '
-      'levels, offices, desks and seats by the rule revision in force that '
-      'day; direct, shared and unallocated add up to the operating costs',
+      'the operating costs of [from, to] by the document\'s date, each line '
+      'spread once over levels, offices, desks and seats by the rule revision '
+      'in force that day, so a range is the sum of its months; a line naming '
+      'its resource is placed on it, one naming its site alone and spread by '
+      'no rule on the site; direct, shared and unallocated add up to the '
+      'operating costs',
   dateBasis: KpiDateBasis.documentDate,
   coverage: KpiCoverage.currentRecords,
   dimensions: ['resource'],

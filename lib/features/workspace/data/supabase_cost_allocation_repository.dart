@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2582 C2 — the cost allocation over Supabase (0531): the period's
-// allocation, the rules with every revision, and appending one.
+// allocation, the rules with every revision, and appending one; #5208
+// (1216) the shares behind one resource's or site's amount.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/pg_code.dart';
@@ -37,6 +38,24 @@ class SupabaseCostAllocationRepository implements CostAllocationRepository {
       'p_to': toMonth,
     });
     return costAllocationFromJson(Map<String, Object?>.from(row! as Map));
+  }
+
+  @override
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
+  }) async {
+    final row = await _call('kpi_cost_allocation_lines', {
+      'p_workspace_id': workspaceId,
+      'p_from': fromMonth,
+      'p_to': toMonth,
+      'p_resource_kind': resourceKind,
+      'p_resource_id': resourceId,
+    });
+    return costAllocationLinesFromJson(Map<String, Object?>.from(row! as Map));
   }
 
   @override

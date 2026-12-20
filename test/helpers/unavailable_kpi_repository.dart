@@ -95,6 +95,15 @@ class UnavailableCostAllocationRepository implements CostAllocationRepository {
   }) async => throw const KpiUnavailable('no server in this mode');
 
   @override
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
+  }) async => throw const KpiUnavailable('no server in this mode');
+
+  @override
   Future<List<AllocationRule>> rules(String workspaceId) async =>
       throw const KpiUnavailable('no server in this mode');
 
