@@ -1096,7 +1096,7 @@
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
-<li>Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.</li>
+<li>Una regla abarca actos como pagos, gastos, servicios, medias jornadas extra, eliminaciones de reservas, reservas, registros tardíos en una clase, sustitutos para una sesión, cambios de rol, nuevos miembros, facturas, reembolsos y cambios de suscripción.</li>
 <li>Cada decisión es un evento: quién decidió, cuándo y sobre qué. Nada se valida en silencio.</li>
 <li>El aviso de la parte superior se aplica a todas las reglas: <strong>Nadie valida lo propio</strong>.</li>
 <li>Necesita el permiso para configurar las reglas de validación; los propietarios siempre lo tienen.</li>
@@ -2264,6 +2264,7 @@
 <li>Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En <strong>Pagos declarados por el cliente</strong> aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque <strong>Confirmar</strong>.</li>
 <li>Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en <strong>Reembolsos de facturas rectificativas</strong> y toque <strong>Confirmar</strong>.</li>
 <li>Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. <strong>¿Una transferencia entre sus propias cuentas?</strong> propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque <strong>Emparejarlos</strong>, o <strong>Decidir de otro modo</strong> para pasar a las demás opciones.</li>
+<li>Dinero devuelto: toque el movimiento de entrada. <strong>¿Un pago devuelto?</strong> propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene <strong>Por qué se devolvió</strong> y toque <strong>Confirmar la devolución</strong>, o <strong>Decidir de otro modo</strong> para pasar a las demás opciones.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
@@ -2275,6 +2276,7 @@
 <li>Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar.</li>
 <li><strong>Reabrir</strong> vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.</li>
 <li>Dos movimientos emparejados como transferencia entre sus propias cuentas no registran nada en la contabilidad: ambos se apartan como tal y se nombran entre sí. Emparejarlos requiere <strong>Emitir facturas y conciliar pagos</strong> y <strong>Registrar pagos a miembros</strong>. Reabrir uno reabre ambos.</li>
+<li>Una devolución anula cada pago hecho por el movimiento de salida, con su motivo, y una factura que pagó vuelve a estar pendiente; ambos movimientos se apartan como pago devuelto y se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.</li>
 <li>Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. <strong>Separar</strong> vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.</li>
 <li>El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, que debe estar reembolsada por ese importe y confirmada. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.</li>
 <li>Pagar una factura o deshacer ese pago requiere <strong>Registrar pagos a miembros</strong>; conciliar dinero recibido o registrar el pago de un cliente requiere <strong>Emitir facturas y conciliar pagos</strong>.</li>
@@ -3543,6 +3545,7 @@
 <li>Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: <strong>Registrado desde la app</strong> para una persona que se registró ella misma, <strong>Registrado en la entrada</strong> para una tarjeta en la tableta de la entrada.</li>
 <li>La asistencia se cierra 30 minutos después del final por defecto (ajuste <strong>Clases: cierre de la asistencia (minutos después)</strong>): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.</li>
 <li>Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque <strong>Comunicar un registro tardío</strong> en su fila. Es una solicitud que deciden los validadores (regla de validación <strong>Registro tardío en una clase</strong>); la fila sigue en <strong>No vino</strong> hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.</li>
+<li>En una sesión de <strong>Las mías</strong> aún por venir, toque <strong>Pedir un sustituto</strong> si no puede impartirla. Añada una nota si lo desea y toque <strong>Enviar la solicitud</strong>: las personas que planifican las sesiones la reciben una sola vez y deciden sobre ella (regla de validación <strong>Sustituto para una sesión</strong>). Usted sigue siendo quien imparte la sesión hasta que la planificación lo cambie; mientras una solicitud está abierta, una segunda para la misma sesión se rechaza.</li>
 <li>La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en <strong>Vocabulario</strong>.</li>
 <li>Una persona sin reserva ocupa una plaza de la sesión y paga como cualquier reserva: una clase de pago toma lo que la persona tiene, y desde la lista no se vende nada. Si nada de lo que tiene la paga, se le indica y no se añade a nadie.</li>
 <li>Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.</li>

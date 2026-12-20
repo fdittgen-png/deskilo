@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "bankLineCameBack": "Devuelto el {day}",
+  "bankLineReturnOf": "Devolución del pago del {day}",
+  "bankSetAsideKindReturned": "Pago devuelto",
+  "bankReturnTitle": "¿Un pago devuelto?",
+  "bankReturnBody": "Este ingreso puede devolver un pago salido de la misma cuenta. Confirmado, cada pago hecho por la salida se anula con su motivo, una factura que pagó vuelve a estar pendiente y ambos movimientos se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.",
+  "bankReturnLine": "Pagado el {day}",
+  "bankReturnReasonLabel": "Por qué se devolvió",
+  "bankReturnReasonRequired": "Indique por qué se devolvió el pago",
+  "bankReturnConfirm": "Confirmar la devolución"
+}

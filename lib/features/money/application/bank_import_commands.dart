@@ -335,6 +335,23 @@ class BankImportCommands {
     return _repository.pairLines(line.id, otherLineId: other.id, requestId: requestId);
   }
 
+  /// #5286 -- [line], money in still open, brought back [original], one of the
+  /// payments out of its account proposed for it: each payment [original]
+  /// made is undone for [reason] and a bill it paid is due again; null when
+  /// nothing was sent: [line] is not open money in, [original] is not of its
+  /// amount, or no reason is given.
+  Future<BankLineStatus?> returnPayment(
+    StoredBankLine line, {
+    required BankPairLine original,
+    required String reason,
+    required String requestId,
+  }) async {
+    final said = reason.trim();
+    if (!line.isMoneyIn || line.status != BankLineStatus.open || original.amountCents != -line.amountCents) return null;
+    if (said.isEmpty) return null;
+    return _repository.returnLine(original.id, returnLineId: line.id, reason: said, requestId: requestId);
+  }
+
   /// BK1 (#5213) -- [line], money in still open, is attached to the declared
   /// payment [payment]; null when nothing was sent: it is not open money in, or
   /// the payment is not of its amount.

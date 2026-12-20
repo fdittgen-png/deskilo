@@ -4885,6 +4885,12 @@ abstract class AppLocalizations {
   /// **'Bill awaiting approval'**
   String get bankLineBillAwaiting;
 
+  /// #5286 Movement status: a payment out that came back; day arrives formatted, the value day of the money that brought it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Came back on {day}'**
+  String bankLineCameBack(String day);
+
   /// #5136 4a Movement status: money in taken as a customer's payment with no invoice yet; it waits in Invoices, To do.
   ///
   /// In en, this message translates to:
@@ -5010,6 +5016,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refund of credit note {number}'**
   String bankLineRefund(String number);
+
+  /// #5286 Movement status: money in that brought back a payment out; day arrives formatted, the value day of that payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Return of the payment of {day}'**
+  String bankLineReturnOf(String day);
 
   /// #2380 Movement status: it resembles a movement of another statement.
   ///
@@ -5635,6 +5647,42 @@ abstract class AppLocalizations {
   /// **'Reopen this movement?'**
   String get bankReopenTitle;
 
+  /// #5286 Dialog text: what confirming a returned payment does.
+  ///
+  /// In en, this message translates to:
+  /// **'This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.'**
+  String get bankReturnBody;
+
+  /// #5286 Dialog action: the chosen payment out came back; undo its payments and pair the two movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the return'**
+  String get bankReturnConfirm;
+
+  /// #5286 Dialog row: a payment out of the account that could have come back; day arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out on {day}'**
+  String bankReturnLine(String day);
+
+  /// #5286 Field label: the reason the payment came back, kept with the undo of its payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it came back'**
+  String get bankReturnReasonLabel;
+
+  /// #5286 Field error: a return needs a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the payment came back'**
+  String get bankReturnReasonRequired;
+
+  /// #5286 Dialog title: this money in may bring back a payment out of the same account.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment that came back?'**
+  String get bankReturnTitle;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
@@ -5700,6 +5748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Private'**
   String get bankSetAsideKindPrivate;
+
+  /// #5286 Kind of a movement set aside: a payment out and the money that brought it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment that came back'**
+  String get bankSetAsideKindReturned;
 
   /// #5136 4b Kind of a movement set aside: a tax paid or refunded.
   ///
@@ -15987,6 +16041,54 @@ abstract class AppLocalizations {
   /// **'None'**
   String get courtesyNone;
 
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.'**
+  String coverageVatFilingCatalogueOnly(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: needs setup. Complete the legal identity the return file of {country} asks for.'**
+  String coverageVatFilingNeedsSetup(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: not applicable. {country} taxes sales, not value added: no VAT return file applies.'**
+  String coverageVatFilingNotApplicable(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: qualified. It follows {module}, and its acceptance is recorded.'**
+  String coverageVatFilingQualified(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: stale. The recorded proof no longer matches {module}. Check the file before you file it.'**
+  String coverageVatFilingStale(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: test only. It follows {module}; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.'**
+  String coverageVatFilingTestOnly(String module);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: unavailable. No installed module writes the return file of {country}, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.'**
+  String coverageVatFilingUnavailable(String country);
+
+  /// #5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code
+  ///
+  /// In en, this message translates to:
+  /// **'VAT return file: unknown. The tax reference states no VAT rule for {country}, so whether a return is due is not known here. Check the obligation with your tax adviser.'**
+  String coverageVatFilingUnknown(String country);
+
   /// #2562 C2c Create: an enrolled server that accepts new spaces
   ///
   /// In en, this message translates to:
@@ -22557,6 +22659,12 @@ abstract class AppLocalizations {
   /// **'A session you booked starts soon'**
   String get eventSessionReminder;
 
+  /// #5255 events feed: which practitioner asks for a substitute for which class
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asks for a substitute for {service}'**
+  String eventSessionSubstituteLine(String actor, String service);
+
   /// #3510 the alert that a settlement report waits for review
   ///
   /// In en, this message translates to:
@@ -22868,6 +22976,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session reminder'**
   String get eventTypeSessionReminder;
+
+  /// #5255 validation domain: a practitioner asks for a substitute for a session of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute for a session'**
+  String get eventTypeSessionSubstitute;
 
   /// #3510 the alert that a settlement report waits for review
   ///
@@ -58153,6 +58267,30 @@ abstract class AppLocalizations {
   /// **'This subscription changed since you opened it: reload it and try again.'**
   String get refusalSessionSubscriptionMoved;
 
+  /// #5255 refusal DKO14 asked: one open request per session
+  ///
+  /// In en, this message translates to:
+  /// **'A substitute has already been requested for this session.'**
+  String get refusalSessionSubstituteAsked;
+
+  /// #5255 refusal DKO14 not_scheduled: a substitute asked for a session closed or called off
+  ///
+  /// In en, this message translates to:
+  /// **'This session is no longer planned.'**
+  String get refusalSessionSubstituteNotScheduled;
+
+  /// #5255 refusal DKO14 note
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long.'**
+  String get refusalSessionSubstituteNote;
+
+  /// #5255 refusal DKO14 started
+  ///
+  /// In en, this message translates to:
+  /// **'This session has already started.'**
+  String get refusalSessionSubstituteStarted;
+
   /// #4352 practitioner engagements: the server refused a supplier of another business
   ///
   /// In en, this message translates to:
@@ -65175,6 +65313,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly subscriptions'**
   String get sessionSubscriptionsSection;
+
+  /// #5255 the roster's day, a session of the practitioner's own still to come: ask those who plan sessions for a substitute
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a substitute'**
+  String get sessionSubstituteAsk;
+
+  /// #5255 the substitute request sheet: what happens to the request (the session and its date and time)
+  ///
+  /// In en, this message translates to:
+  /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. You remain its practitioner until they change it.'**
+  String sessionSubstituteLead(String service, String when);
+
+  /// #5255 the substitute request's answer was lost; sending again uses the same request
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: the request is sent only once.'**
+  String get sessionSubstituteLost;
+
+  /// #5255 the substitute request sheet: the optional note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the planners'**
+  String get sessionSubstituteNote;
+
+  /// #5255 the substitute request sheet: helper under the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: what those who plan sessions should know.'**
+  String get sessionSubstituteNoteHelper;
+
+  /// #5255 the substitute request sheet: the confirming button, sends the request once
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get sessionSubstituteSend;
+
+  /// #5255 after the substitute request was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
+  String get sessionSubstituteSent;
 
   /// #3631 the timetable: sessionTimetableAdd
   ///

@@ -29,14 +29,16 @@ void main() {
     expect(find.text('Reservation'), findsOneWidget);
     // #816 — no Adjustment card: nothing ever emitted that event type.
     expect(find.text('Adjustment'), findsNothing);
+    // #5255 -- a practitioner's request for a substitute is a domain of its own.
+    expect(find.text('Substitute for a session'), findsOneWidget);
 
     // No stored rows: every card shows the built-in defaults and
     // inherits. #1221 — the rule reads as the PROCESS now: who asks,
     // who decides and how many, and what happens then.
-    expect(find.text('Someone asks · Never your own'), findsNWidgets(27));
-    expect(find.text('All admins — any 1'), findsNWidgets(27));
-    expect(find.text('it takes effect'), findsNWidgets(27));
-    expect(find.text('Inherits default'), findsNWidgets(27));
+    expect(find.text('Someone asks · Never your own'), findsNWidgets(28));
+    expect(find.text('All admins — any 1'), findsNWidgets(28));
+    expect(find.text('it takes effect'), findsNWidgets(28));
+    expect(find.text('Inherits default'), findsNWidgets(28));
     expect(find.text('Customized'), findsNothing);
   });
 
@@ -206,7 +208,7 @@ void main() {
     );
 
     expect(find.text('Customized'), findsOneWidget);
-    expect(find.text('Inherits default'), findsNWidgets(26));
+    expect(find.text('Inherits default'), findsNWidgets(27));
     // #1221 — the customized rule, read as its process: two admins
     // decide, and the owner is always one of the accepts.
     expect(find.text('All admins — any 2'), findsOneWidget);

@@ -1096,7 +1096,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.</li>
+<li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.</li>
 <li>Every decision is an event: who decided, when, and on what. Nothing is validated silently.</li>
 <li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>.</li>
 <li>You need the permission to configure validation policies; owners always have it.</li>
@@ -2264,6 +2264,7 @@
 <li>Money in a customer already declared, and you accepted: tap the movement. Under <strong>Payments the customer declared</strong> the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap <strong>Confirm</strong>.</li>
 <li>Money out that paid back a refunded credit note: tap the movement, pick the credit note under <strong>Refunds paid on credit notes</strong> and tap <strong>Confirm</strong>.</li>
 <li>A transfer between your own accounts: tap the movement that left one account. <strong>A transfer between your own accounts?</strong> proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap <strong>Pair them</strong>, or <strong>Decide otherwise</strong> to go on to the other choices.</li>
+<li>Money that came back: tap the movement in. <strong>A payment that came back?</strong> proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in <strong>Why it came back</strong> and tap <strong>Confirm the return</strong>, or <strong>Decide otherwise</strong> to go on to the other choices.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -2275,6 +2276,7 @@
 <li>A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.</li>
 <li><strong>Reopen</strong> opens a payout's arrival or a movement set aside again, with a reason that stays on record.</li>
 <li>Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both <strong>Issue invoices &amp; match payments</strong> and <strong>Record payments to members</strong>. Reopening either one reopens both.</li>
+<li>A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.</li>
 <li>A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. <strong>Detach</strong> opens the movement again, with a reason that stays on record, and the payment keeps its invoices.</li>
 <li>A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.</li>
 <li>Paying a bill or undoing that payment needs <strong>Record payments to members</strong>; matching money in or taking a customer's payment needs <strong>Issue invoices &amp; match payments</strong>.</li>
@@ -3543,6 +3545,7 @@
 <li>Beside the time a person came, the roster says how when it was not staff: <strong>Checked in from the app</strong> for a person who checked themselves in, <strong>Checked in at the door</strong> for a badge at the door tablet.</li>
 <li>The attendance closes 30 minutes after the end by default (setting <strong>Classes: attendance closes (minutes after)</strong>): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.</li>
 <li>After the close, a person marked as not come who did come can still count: tap <strong>Report a late check-in</strong> on their row. It is a request the validators decide (validation rule <strong>Late check-in to a class</strong>); the row stays <strong>Did not come</strong> until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.</li>
+<li>On a session of <strong>Mine</strong> still to come, tap <strong>Ask for a substitute</strong> if you cannot give it. Add a note if you wish and tap <strong>Send the request</strong>: those who plan sessions receive it once and decide it (validation rule <strong>Substitute for a session</strong>). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.</li>
 <li>The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in <strong>Wording</strong>.</li>
 <li>A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.</li>
 <li>A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.</li>

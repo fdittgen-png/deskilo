@@ -1347,7 +1347,7 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 **Good to know**
 
-- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.
+- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, substitutes for a session, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
 - The banner on top applies to every rule: **Nobody validates their own**.
 - You need the permission to configure validation policies; owners always have it.
@@ -3106,6 +3106,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap **Confirm**.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
+12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 
 **Good to know**
 
@@ -3117,6 +3118,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 - A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map.
 - **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
+- A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
 - A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
@@ -5097,6 +5099,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
+- On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 - A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.

@@ -154,6 +154,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.lineBill,
     this.pairedLine,
     this.pairCandidates = const [],
+    this.returnCandidates = const [],
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -221,6 +222,7 @@ class StoredBankLine implements StoredBankLineFacts {
         final p => BankPairLine.fromJson(p),
       },
       pairCandidates: [for (final c in r.list('pair_candidates')) BankPairLine.fromJson(c)],
+      returnCandidates: [for (final c in r.list('return_candidates')) BankPairLine.fromJson(c)],
     );
   }
 
@@ -302,6 +304,11 @@ class StoredBankLine implements StoredBankLineFacts {
   final BankPairLine? pairedLine;
   final List<BankPairLine> pairCandidates;
 
+  /// #5286 -- for money in still open, the payments out of its account it could
+  /// bring back, the nearest day first (for a person who may undo them); empty
+  /// from a server before 1220.
+  final List<BankPairLine> returnCandidates;
+
   bool get isMoneyIn => amountCents > 0;
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
@@ -339,6 +346,7 @@ class StoredBankLine implements StoredBankLineFacts {
     ({BankLineBill? bill})? bill,
     ({BankPairLine? line})? pair,
     List<BankPairLine>? pairCandidates,
+    List<BankPairLine>? returnCandidates,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -372,6 +380,7 @@ class StoredBankLine implements StoredBankLineFacts {
     lineBill: bill == null ? lineBill : bill.bill,
     pairedLine: pair == null ? pairedLine : pair.line,
     pairCandidates: pairCandidates ?? this.pairCandidates,
+    returnCandidates: returnCandidates ?? this.returnCandidates,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

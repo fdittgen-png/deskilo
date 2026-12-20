@@ -105,6 +105,7 @@ const Set<String> validationRuleKeys = {
   'lease_change',
   'commitment_variance',
   'session_late_check_in',
+  'session_substitute',
   'badge_security_alert',
   'privacy_incident',
   'settlement_review',

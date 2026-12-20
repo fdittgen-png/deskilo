@@ -1,0 +1,12 @@
+{
+  "@@locale": "it",
+  "bankLineCameBack": "Tornato il {day}",
+  "bankLineReturnOf": "Ritorno del pagamento del {day}",
+  "bankSetAsideKindReturned": "Pagamento tornato",
+  "bankReturnTitle": "Un pagamento tornato?",
+  "bankReturnBody": "Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.",
+  "bankReturnLine": "Pagato il {day}",
+  "bankReturnReasonLabel": "Perché è tornato",
+  "bankReturnReasonRequired": "Indica perché il pagamento è tornato",
+  "bankReturnConfirm": "Conferma il ritorno"
+}

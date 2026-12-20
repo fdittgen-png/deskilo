@@ -67,9 +67,9 @@ String bankLineStatusLabel(
         bankPayoutProviderLabel(line.payout?.provider ?? ''),
         line.payout?.reference ?? '',
       ),
-      // #5285 -- one side of a transfer between own accounts: the other side's account and day.
+      // #5285 -- one side of a transfer between own accounts, #5286 or of a payment that came back: the other side.
       BankLineStatus.setAside when line.pairedLine != null && date != null =>
-        l10n.bankLinePaired(line.pairedLine!.account, date(line.pairedLine!.valueDate)),
+        _pairedLabel(l10n, line, line.pairedLine!, date),
       BankLineStatus.setAside => l10n.bankLineSetAside(
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
@@ -99,12 +99,22 @@ const _payoutProviderNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 
 String bankPayoutProviderLabel(String wire) => _payoutProviderNames[wire] ?? wire;
 
 /// #5136 L8 -- what a movement set aside is.
+/// #5285 -- the other side of a transfer between own accounts: its account and day. #5286 -- of a payment out that
+/// came back, the day of the other: the return's, or the payment's.
+String _pairedLabel(AppLocalizations l10n, StoredBankLine line, BankPairLine other, String Function(DateTime day) date) =>
+    switch (line.setAside?.kind) {
+      BankSetAsideKind.returned when line.isMoneyIn => l10n.bankLineReturnOf(date(other.valueDate)),
+      BankSetAsideKind.returned => l10n.bankLineCameBack(date(other.valueDate)),
+      _ => l10n.bankLinePaired(other.account, date(other.valueDate)),
+    };
+
 String bankSetAsideKindLabel(AppLocalizations l10n, BankSetAsideKind k) => switch (k) {
   BankSetAsideKind.bankFee => l10n.bankSetAsideKindBankFee,
   BankSetAsideKind.tax => l10n.bankSetAsideKindTax,
   BankSetAsideKind.ownTransfer => l10n.bankSetAsideKindOwnTransfer,
   BankSetAsideKind.private => l10n.bankSetAsideKindPrivate,
   BankSetAsideKind.other => l10n.bankSetAsideKindOther,
+  BankSetAsideKind.returned => l10n.bankSetAsideKindReturned,
 };
 
 /// #5136 L5 -- why a bill is suggested for a movement out.

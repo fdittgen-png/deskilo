@@ -292,6 +292,19 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   });
 
   @override
+  Future<BankLineStatus?> returnLine(
+    String lineId, {
+    required String returnLineId,
+    required String reason,
+    required String requestId,
+  }) => _status('return_bank_line_out_v1', {
+    'p_line_id': lineId,
+    'p_return_line_id': returnLineId,
+    'p_reason': reason,
+    'p_request_id': requestId,
+  });
+
+  @override
   Future<BankLineStatus?> attachDeclared(
     String lineId, {
     required String paymentLedgerId,

@@ -1228,6 +1228,7 @@
   "bankImportedOriginalLost": "{imported} Non è stato possibile conservare il file stesso. Importi di nuovo lo stesso file per conservarlo.",
   "bankLineBillApproved": "Approvata: pagare con questo movimento",
   "bankLineBillAwaiting": "Fattura in attesa di approvazione",
+  "bankLineCameBack": "Tornato il {day}",
   "bankLineCustomerPayment": "Pagamento di {name}, da assegnare in Fatture",
   "bankLineDeclared": "Pagamento dichiarato da {payer} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
   "bankLineDuplicate": "Duplicato",
@@ -1249,6 +1250,7 @@
   "bankLineReconciled": "Riconciliato con un pagamento registrato",
   "bankLineRecorded": "Pagamento registrato, ancora senza fattura",
   "bankLineRefund": "Rimborso della nota di credito {number}",
+  "bankLineReturnOf": "Ritorno del pagamento del {day}",
   "bankLineReview": "Forse già importato: da verificare",
   "bankLineSetAside": "Messo da parte: {kind}",
   "bankLineSuggested": "Proposta: {number} ({why})",
@@ -1425,6 +1427,12 @@
   "bankReopenBody": "Il movimento è di nuovo aperto e attende l'abbinamento. Ciò che era resta registrato con il suo motivo.",
   "bankReopenConfirm": "Riapri",
   "bankReopenTitle": "Riaprire questo movimento?",
+  "bankReturnBody": "Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.",
+  "bankReturnConfirm": "Conferma il ritorno",
+  "bankReturnLine": "Pagato il {day}",
+  "bankReturnReasonLabel": "Perché è tornato",
+  "bankReturnReasonRequired": "Indica perché il pagamento è tornato",
+  "bankReturnTitle": "Un pagamento tornato?",
   "bankReviewBody": "Un altro estratto contiene un movimento con lo stesso giorno, importo e dati, e la banca non ha dato un identificativo a nessuno dei due. Lo conservi se si tratta di un secondo pagamento.",
   "bankReviewDuplicate": "È un duplicato",
   "bankReviewKeep": "Conservarlo",
@@ -1436,6 +1444,7 @@
   "bankSetAsideKindOther": "Altro",
   "bankSetAsideKindOwnTransfer": "Giroconto tra conti propri",
   "bankSetAsideKindPrivate": "Privato",
+  "bankSetAsideKindReturned": "Pagamento tornato",
   "bankSetAsideKindTax": "Imposta",
   "bankSetAsideNoteLabel": "Nota",
   "bankSetAsideNoteRequired": "Dica che cos'è questo movimento.",
@@ -5448,6 +5457,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "File della dichiarazione IVA: solo a catalogo. {country} è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "File della dichiarazione IVA: da configurare. Completi l'identità legale che il file di dichiarazione di {country} richiede.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "File della dichiarazione IVA: non applicabile. {country} tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "File della dichiarazione IVA: qualificato. Segue {module} e la sua accettazione è registrata.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a {module}. Controlli il file prima di presentarlo.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "File della dichiarazione IVA: solo in prova. Segue {module}; è testato qui e non è registrata alcuna accettazione da parte dell'amministrazione. Controlli il file prima di presentarlo.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di {country}, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell'amministrazione.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per {country}, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l'obbligo con il Suo consulente fiscale.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Accetta nuove attività",
   "createHostChooseAgain": "Scelga un server",
   "createHostHere": "Questo server",
@@ -8320,6 +8401,7 @@
   "eventSessionPaidBack": "ciò che l’ha pagata le viene restituito",
   "eventSessionPlaceOffered": "Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo",
   "eventSessionReminder": "Una sessione che ha prenotato inizia a breve",
+  "eventSessionSubstituteLine": "{actor} chiede un sostituto per {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
   "eventSpaceReservationRequested": "{actor} chiede di prenotare tutto {place}",
@@ -8402,6 +8484,7 @@
   "eventTypeSessionMoved": "Sessione spostata",
   "eventTypeSessionPlaceOffered": "Posto dalla lista d’attesa",
   "eventTypeSessionReminder": "Promemoria di sessione",
+  "eventTypeSessionSubstitute": "Sostituto per una sessione",
   "eventTypeSettlementReview": "Liquidazione da verificare",
   "eventTypeSpaceReservation": "Prenotazioni di spazi interi",
   "eventTypeStockCountOverdue": "Inventario ciclico in ritardo",
@@ -20300,6 +20383,10 @@
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.",
+  "refusalSessionSubstituteAsked": "Per questa sessione è già stato chiesto un sostituto.",
+  "refusalSessionSubstituteNotScheduled": "Questa sessione non è più pianificata.",
+  "refusalSessionSubstituteNote": "La nota è troppo lunga.",
+  "refusalSessionSubstituteStarted": "Questa sessione è già iniziata.",
   "refusalSessionSupplierElsewhere": "Questo fornitore appartiene a un’altra attività",
   "refusalStockConfig": "Questa configurazione di magazzino non è valida: il campo indicato ne spiega il motivo.",
   "refusalStockCountDecided": "Questo conteggio è già stato deciso ed è definitivo. Conti di nuovo se la cifra è ancora sbagliata.",
@@ -23507,6 +23594,13 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
+  "sessionSubstituteAsk": "Chiedere un sostituto",
+  "sessionSubstituteLead": "Le persone che pianificano le sessioni ricevono la Sua richiesta per {service} il {when} e decidono. Lei ne resta l'insegnante finché non lo cambiano.",
+  "sessionSubstituteLost": "La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.",
+  "sessionSubstituteNote": "Nota per la pianificazione",
+  "sessionSubstituteNoteHelper": "Facoltativo: ciò che le persone che pianificano le sessioni devono sapere.",
+  "sessionSubstituteSend": "Inviare la richiesta",
+  "sessionSubstituteSent": "La Sua richiesta di un sostituto è stata inviata. Lei resta l'insegnante di questa sessione finché la pianificazione non lo cambia.",
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
   "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
   "sessionTimetableAddShort": "Aggiungi",
