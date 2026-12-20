@@ -4382,7 +4382,6 @@ const Set<String> uiKeys = {
   'report-markup-guide',
   'report-preview-directory-close',
   'report-preview-download',
-  'report-preview-glyph-gaps',
   'report-quick-preview',
   'report-texts-add',
   'report-texts-expand',

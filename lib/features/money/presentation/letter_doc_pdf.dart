@@ -9,7 +9,6 @@
 // fetched from it. invoice_documents.dart re-exports this file.
 import 'dart:typed_data';
 
-import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,7 +101,7 @@ Future<({Uint8List bytes, String fileName})> letterPdfOf(
           for (final notice in mandatoryNotices)
             pw.Padding(
               padding: const pw.EdgeInsets.only(top: AppSpacing.sm),
-              child: PdfText(notice),
+              child: pw.Text(notice),
             ),
         ],
       ),

@@ -21830,7 +21830,6 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "An die Breite anpassen",
-  "reportPreviewGlyphGap": "Nicht gedruckt: Die Schrift des Dokuments hat kein Zeichen für {characters}. Diese Zeichen fehlen im PDF.",
   "reportPreviewOfInvoice": "Schnellvorschau — {number}, {period}",
   "reportPreviewOfPeriod": "Schnellvorschau — {period}",
   "reportPreviewSimulated": "Schnellvorschau — Beispieldaten",

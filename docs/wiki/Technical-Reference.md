@@ -567,7 +567,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 | `share_plus` | ^13.2.0 | hand a file or link to another app |
 | `url_launcher` | ^6.3.1 | open links, mail, maps |
 | `file_selector`, `path_provider` | ^1.1.0, ^2.1.6 | import, export, temporary files |
-| `pdf` | ^3.12.0 | every printed document: invoices, letters, reports, badges; its words composed to Unicode NFC by `unorm_dart` (^0.3.4, MIT, pure Dart, through `deskilo_document_pdf`, #5314) |
+| `pdf` | ^3.12.0 | every printed document: invoices, letters, reports, badges |
 | `liquify` | ^1.6.1 | the Liquid dialect of the report designer |
 | `xml` | ^6.6.1 | e-invoices, accounting files, VAT declarations, the configuration file |
 | `archive` | ^4.0.9 | zip bundles: exports, instance bundle |
