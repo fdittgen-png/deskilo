@@ -53,7 +53,8 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'percent', g.pct, 'category', g.cat,
            'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net)
-         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net)
+         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net,
+           coalesce((v_inv.lines #>> '{0,commercial,tax_facts,tax_point}')::date, v_inv.service_date))
          || coalesce((select jsonb_build_object('exemption_reason', t ->> 'exemption_reason')
                         from jsonb_array_elements(v_inv.vat_totals) t
                        where (t ->> 'percent')::numeric = g.pct and t ->> 'category' = g.cat

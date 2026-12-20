@@ -8,6 +8,8 @@ CREATE OR REPLACE FUNCTION public.create_invoice(p_workspace_id uuid, p_member_i
 AS $function$
 declare
   v_actor public.members;
+  -- the instant the row is stamped with (issued_at defaults to now()); the signature states its day
+  v_issued timestamptz := now();
   v_subject public.members;
   v_workspace public.workspaces;
   v_replaced public.invoices;
@@ -54,7 +56,7 @@ declare
   v_st_missing text[] := '{}';
 begin
   if p_kind not in ('full', 'subscription', 'usage') then
-    raise exception 'unknown invoice kind';
+    raise exception 'unknown invoice kind' using errcode = 'DKN02';
   end if;
   -- #802 — the nightly run calls this with no session. It still writes a
   -- real issuer on the row (the owner), because issuer_member_id is NOT
@@ -64,7 +66,7 @@ begin
     select * into v_actor from public.members
       where workspace_id = p_workspace_id and is_owner and status = 'active'
       order by joined_at limit 1;
-    if v_actor.id is null then raise exception 'workspace has no owner'; end if;
+    if v_actor.id is null then raise exception 'workspace has no owner' using errcode = 'DKN04'; end if;
   else
     -- #816 — the matrix alone decides who issues.
     v_actor := public.issuing_member(p_workspace_id);
@@ -75,7 +77,7 @@ begin
   -- has_permission for compatibility.
   if auth.uid() is not null
      and not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'admins may not issue invoices here';
+    raise exception 'admins may not issue invoices here' using errcode = 'DKN01';
   end if;
   -- #3994: a correction is of the kind of the invoice it replaces
   if p_replaces is not null then
@@ -105,9 +107,9 @@ begin
        and i.voided_at is null and i.id is distinct from p_replaces) then
     raise exception 'this month has a full invoice — void and replace it to add later use' using errcode = 'DKI07';
   end if;
-  if v_subject.id is null then raise exception 'unknown subject member'; end if;
+  if v_subject.id is null then raise exception 'unknown subject member' using errcode = 'DKN04'; end if;
   if p_period is null or p_period !~ '^[0-9]{4}-[0-9]{2}$' then
-    raise exception 'invalid period';
+    raise exception 'invalid period' using errcode = 'DKN02';
   end if;
   if exists (
     select 1 from public.invoices i
@@ -131,7 +133,7 @@ begin
   select coalesce(jsonb_agg(l || jsonb_build_object('vat_percent', coalesce((l->>'vat_percent')::numeric, 0))), '[]'::jsonb)
     into v_lines from jsonb_array_elements(v_lines) l;
   if jsonb_array_length(v_lines) = 0 and not p_allow_zero then
-    raise exception 'nothing to invoice for this period';
+    raise exception 'nothing to invoice for this period' using errcode = 'DKN02';
   end if;
   select coalesce(sum((l->>'amount_cents')::int), 0) into v_total
     from jsonb_array_elements(v_lines) l;
@@ -218,7 +220,7 @@ begin
     and exists (select 1 from jsonb_array_elements(v_lines) l where l->>'supply' = 'general');
   -- #2362: a seller in sales-tax mode adds the tax of the site's postal code
   -- to NET line amounts, per jurisdiction; every other seller is untouched.
-  v_gate := public.issuing_gate_of(v_seller_country);
+  v_gate := public.issuing_gate_on(v_seller_country, public.workspace_today(p_workspace_id));
   v_sales_tax := coalesce(v_gate ->> 'tax_system', 'vat') = 'sales_tax'
                  and coalesce((v_gate ->> 'supported')::boolean, false)
                  and public.feature_effective(p_workspace_id, 'salesTax');
@@ -254,7 +256,7 @@ begin
       'net_cents', net,
       'vat_cents', gross - net)
       -- #2361: a Canadian total states its GST / HST / QST apart.
-      || public.vat_components_entry(v_seller_country, percent, net, gross - net)
+      || public.vat_components_entry(v_seller_country, percent, net, gross - net, public.vat_tax_point(p_period))
       || case when line_category = 'E' and percent = 0
                    and coalesce(v_workspace.vat_regime, 'not_subject') = 'vat_registered'
                    and coalesce(v_treatment, 'auto') in ('auto', 'domestic')
@@ -327,7 +329,7 @@ begin
   if p_detailed then
     v_tz := v_workspace.timezone;
     v_period_start := to_timestamp(p_period || '-01', 'YYYY-MM-DD') at time zone v_tz;
-    v_period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + interval '1 month') at time zone v_tz;
+    v_period_end := (to_timestamp(p_period || '-01', 'YYYY-MM-DD') + make_interval(months => 1)) at time zone v_tz;
     v_details := jsonb_build_object(
       'ledger', coalesce((
         select jsonb_agg(jsonb_build_object(
@@ -377,7 +379,7 @@ begin
       raise exception 'invoice_essentials_missing'
         using errcode = 'DKI01', detail = 'standalone_not_replaceable';
     end if;
-    if v_replaced.id is null then raise exception 'unknown invoice'; end if;
+    if v_replaced.id is null then raise exception 'unknown invoice' using errcode = 'DKN04'; end if;
     if exists (select 1 from public.invoices
                 where replaces_invoice_id = p_replaces) then
       raise exception 'invoice already replaced' using errcode = 'DKI05';
@@ -387,7 +389,7 @@ begin
       raise exception 'invoice is matched' using errcode = 'DKI04';
     end if;
     if v_replaced.settled_by_invoice_id is not null then
-      raise exception 'invoice is settled';
+      raise exception 'invoice is settled' using errcode = 'DKI04';
     end if;
     if v_replaced.voided_at is null then
       update public.invoices
@@ -453,7 +455,7 @@ begin
           then btrim(v_site.street || ', ' || v_site.postal_code || ' ' || v_site.city, ', ')
           else coalesce(v_workspace.address, '') end, v_issuer_name,
       p_period, v_lines::text, v_total::text, v_workspace.currency_code,
-      now()::date::text, coalesce(p_replaces::text, ''),
+      v_issued::date::text, coalesce(p_replaces::text, ''),
       v_replaces_number, coalesce(v_details::text, ''),
       v_parties::text, v_vat_totals::text, p_kind),
       'UTF8'), 'sha256'), 'hex');
