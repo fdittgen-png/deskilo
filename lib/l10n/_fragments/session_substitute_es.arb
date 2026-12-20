@@ -1,0 +1,15 @@
+{
+  "sessionSubstituteAsk": "Pedir un sustituto",
+  "sessionSubstituteLead": "Las personas que planifican las sesiones reciben su solicitud para {service} el {when} y deciden sobre ella. Usted sigue siendo quien la imparte hasta que lo cambien.",
+  "sessionSubstituteNote": "Nota para la planificación",
+  "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
+  "sessionSubstituteSend": "Enviar la solicitud",
+  "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
+  "sessionSubstituteLost": "La respuesta no llegó. Volver a enviarla es seguro: la solicitud se envía una sola vez.",
+  "eventTypeSessionSubstitute": "Sustituto para una sesión",
+  "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
+  "refusalSessionSubstituteNotScheduled": "Esta sesión ya no está planificada.",
+  "refusalSessionSubstituteStarted": "Esta sesión ya ha comenzado.",
+  "refusalSessionSubstituteAsked": "Ya se ha pedido un sustituto para esta sesión.",
+  "refusalSessionSubstituteNote": "La nota es demasiado larga."
+}

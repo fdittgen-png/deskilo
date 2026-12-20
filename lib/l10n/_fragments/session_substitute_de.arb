@@ -1,0 +1,15 @@
+{
+  "sessionSubstituteAsk": "Vertretung anfragen",
+  "sessionSubstituteLead": "Die Personen, die die Einheiten planen, erhalten Ihre Anfrage für {service} am {when} und entscheiden darüber. Sie bleiben die leitende Person, bis die Planung dies ändert.",
+  "sessionSubstituteNote": "Hinweis für die Planung",
+  "sessionSubstituteNoteHelper": "Optional: was die Planung wissen sollte.",
+  "sessionSubstituteSend": "Anfrage senden",
+  "sessionSubstituteSent": "Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.",
+  "sessionSubstituteLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: die Anfrage wird nur einmal gesendet.",
+  "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
+  "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
+  "refusalSessionSubstituteNotScheduled": "Diese Einheit ist nicht mehr geplant.",
+  "refusalSessionSubstituteStarted": "Diese Einheit hat bereits begonnen.",
+  "refusalSessionSubstituteAsked": "Für diese Einheit wurde bereits eine Vertretung angefragt.",
+  "refusalSessionSubstituteNote": "Der Hinweis ist zu lang."
+}

@@ -15,7 +15,8 @@ String? noticeSessionIdOf(WorkspaceEvent event) =>
 bool noticePaidBackOf(WorkspaceEvent event) =>
     event.payload['paid_back'] == true;
 
-/// The class a late check-in's [event] asks about, by its service's name ('' when the payload names none).
+/// The class a late check-in's or a substitute request's [event] asks about, by its service's name ('' when the payload
+/// names none).
 String lateCheckInServiceOf(WorkspaceEvent event) => switch (event.payload['service']) {
   final String name => name,
   _ => '',

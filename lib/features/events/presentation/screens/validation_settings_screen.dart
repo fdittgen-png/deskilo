@@ -68,6 +68,8 @@ const _cardTypes = [
   EventType.commitmentVariance,
   // #3635 -- a late check-in to a class, reviewed before it counts
   EventType.sessionLateCheckIn,
+  // #5255 -- a practitioner's request for a substitute, decided by those who plan sessions
+  EventType.sessionSubstitute,
 ];
 
 /// A pickable validator: an active non-owner admin (owners always may

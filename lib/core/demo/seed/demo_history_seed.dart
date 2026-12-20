@@ -381,3 +381,31 @@ void seedDemoSessionNotices(FakeEventRepository events, DateTime now) {
       ),
     );
 }
+
+// #5255 -- a practitioner's request for a substitute waits for those who plan sessions: Chiara asks for one for her
+// Yoga flow in three days, as the server files it (the session, its class and its times). The class keeps her until a
+// planner changes it.
+/// Adds the pending substitute request to the Demo's [events].
+void seedDemoSubstituteRequest(FakeEventRepository events, DateTime now) {
+  final day = demoDateOf(now);
+  final start = demoAt(day.year, day.month, day.day + 3, 9);
+  events.events.add(
+    WorkspaceEvent(
+      id: 'demo-substitute',
+      workspaceId: 'ws-1',
+      type: EventType.sessionSubstitute,
+      action: EventAction.submitted,
+      actorMemberId: 'member-3',
+      subjectMemberId: 'member-3',
+      payload: {
+        'session_id': 'demo-session-yoga-3',
+        'service': 'Yoga flow',
+        'starts_at': start.toUtc().toIso8601String(),
+        'ends_at': start.add(const Duration(hours: 1)).toUtc().toIso8601String(),
+        'note': '',
+      },
+      status: EventStatus.pending,
+      createdAt: now.subtract(const Duration(hours: 2)),
+    ),
+  );
+}

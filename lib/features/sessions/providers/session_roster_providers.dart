@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 (studio S6) -- the roster port, its commands, and what the roster pages read: the sessions of a day and the people
-// of one session. The Demo overrides the port.
+// of one session. The Demo overrides the port. #5255 -- the substitute requests beside it.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
@@ -10,14 +10,26 @@ import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider, workspaceContextProvider;
 import '../application/roster_outbox.dart';
 import '../application/session_roster_commands.dart';
+import '../data/in_memory_session_roster.dart';
+import '../data/in_memory_session_substitute.dart';
 import '../data/prefs_roster_outbox_store.dart';
 import '../data/supabase_session_roster.dart';
+import '../data/supabase_session_substitute.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
+import '../domain/session_substitute.dart';
 
 /// Where rosters are read and attendance is written. The Demo overrides it.
 final sessionRosterPortProvider = Provider<SessionRosterPort>(
   (ref) => SupabaseSessionRoster(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #5255 -- where a practitioner asks for a substitute: the server, or in memory beside the Demo's rosters.
+final sessionSubstitutePortProvider = Provider<SessionSubstitutePort>(
+  (ref) => switch (ref.watch(sessionRosterPortProvider)) {
+    final InMemorySessionRoster roster => InMemorySessionSubstitute(roster),
+    _ => SupabaseSessionSubstitute(ref.watch(selectedWorkspaceClientProvider)),
+  },
 );
 
 /// The commands of the roster pages: one per port, so a lost answer is recovered with the same request id.
