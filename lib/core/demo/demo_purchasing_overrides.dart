@@ -69,11 +69,11 @@ List<Override> demoPurchasingOverrides(
         // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
         // until the viewer is known; the repository is built again once they are)
         ..ownOnlyFor = (() => seesAll || me == null ? null : me)
-        // the categories the picker offers are the ones a bill is checked against, so a retired or foreign pick is
-        // refused here as the server refuses it
+        // the categories the pickers offer are the ones a bill and a receipt are checked against, so a retired or
+        // foreign pick is refused here as the server refuses it; a receipt keeps the text the server would keep
         ..expenseCategories = ((workspaceId) async => [
           for (final c in await ref.read(expenseCategoryRepositoryProvider).categories(workspaceId))
-            (id: c.id, retired: c.retired),
+            (id: c.id, code: c.code, filed: c.filedText, retired: c.retired),
         ]);
       return purchases;
     }),

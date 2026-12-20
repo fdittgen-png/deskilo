@@ -78,7 +78,10 @@ void main() {
     await retire(_supplies);
     final kept = await save('r-2', receipt('supplies', purchaseId: first.summary.id, expectedRevision: first.revision));
     expect((kept.summary.categoryId, kept.summary.category), (_supplies, 'supplies'));
-    final moved = await save('r-3', receipt('equipment', purchaseId: first.summary.id, expectedRevision: kept.revision));
+    final moved = await save(
+      'r-3',
+      receipt('equipment', purchaseId: first.summary.id, expectedRevision: kept.revision),
+    );
     expect(moved.summary.categoryId, _equipment);
     await expectLater(
       save('r-4', receipt('supplies', purchaseId: first.summary.id, expectedRevision: moved.revision)),
