@@ -177,6 +177,10 @@ enum EventType {
   /// back once (1178).
   sessionLateCheckIn('session_late_check_in'),
 
+  /// #5255 -- a practitioner asks for a substitute for a session of their own, still to come: those who plan sessions
+  /// read and decide it; the session keeps its practitioner until a planner changes it (1221).
+  sessionSubstitute('session_substitute'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

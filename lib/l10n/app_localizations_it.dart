@@ -10369,6 +10369,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get courtesyNone => 'Nessuna';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'File della dichiarazione IVA: solo a catalogo. $country è nel catalogo, ma nessun suo modulo è installato: non viene scritto nulla di specifico del paese. Verifichi ogni obbligo con il Suo consulente fiscale.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'File della dichiarazione IVA: da configurare. Completi l\'identità legale che il file di dichiarazione di $country richiede.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'File della dichiarazione IVA: non applicabile. $country tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'File della dichiarazione IVA: qualificato. Segue $module e la sua accettazione è registrata.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'File della dichiarazione IVA: prova scaduta. La prova registrata non corrisponde più a $module. Controlli il file prima di presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'File della dichiarazione IVA: solo in prova. Segue $module; è testato qui e non è registrata alcuna accettazione da parte dell\'amministrazione. Controlli il file prima di presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'File della dichiarazione IVA: non disponibile. Nessun modulo installato scrive il file di dichiarazione di $country, anche se le sue aliquote IVA sono note. Prepari la dichiarazione qui sotto e la presenti sul portale dell\'amministrazione.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'File della dichiarazione IVA: sconosciuto. Il riferimento fiscale non indica alcuna regola IVA per $country, quindi qui non si sa se una dichiarazione è dovuta. Verifichi l\'obbligo con il Suo consulente fiscale.';
+  }
+
+  @override
   String get createHostAvailable => 'Accetta nuove attività';
 
   @override
@@ -14517,6 +14557,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una sessione che ha prenotato inizia a breve';
 
   @override
+  String eventSessionSubstituteLine(String actor, String service) {
+    return '$actor chiede un sostituto per $service';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -14698,6 +14743,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Promemoria di sessione';
+
+  @override
+  String get eventTypeSessionSubstitute => 'Sostituto per una sessione';
 
   @override
   String get eventTypeSettlementReview => 'Liquidazione da verificare';
@@ -37049,6 +37097,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.';
 
   @override
+  String get refusalSessionSubstituteAsked =>
+      'Per questa sessione è già stato chiesto un sostituto.';
+
+  @override
+  String get refusalSessionSubstituteNotScheduled =>
+      'Questa sessione non è più pianificata.';
+
+  @override
+  String get refusalSessionSubstituteNote => 'La nota è troppo lunga.';
+
+  @override
+  String get refusalSessionSubstituteStarted =>
+      'Questa sessione è già iniziata.';
+
+  @override
   String get refusalSessionSupplierElsewhere =>
       'Questo fornitore appartiene a un’altra attività';
 
@@ -41607,6 +41670,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Abbonamenti mensili';
+
+  @override
+  String get sessionSubstituteAsk => 'Chiedere un sostituto';
+
+  @override
+  String sessionSubstituteLead(String service, String when) {
+    return 'Le persone che pianificano le sessioni ricevono la Sua richiesta per $service il $when e decidono. Lei ne resta l\'insegnante finché non lo cambiano.';
+  }
+
+  @override
+  String get sessionSubstituteLost =>
+      'La risposta non è arrivata. Reinviare è sicuro: la richiesta viene inviata una sola volta.';
+
+  @override
+  String get sessionSubstituteNote => 'Nota per la pianificazione';
+
+  @override
+  String get sessionSubstituteNoteHelper =>
+      'Facoltativo: ciò che le persone che pianificano le sessioni devono sapere.';
+
+  @override
+  String get sessionSubstituteSend => 'Inviare la richiesta';
+
+  @override
+  String get sessionSubstituteSent =>
+      'La Sua richiesta di un sostituto è stata inviata. Lei resta l\'insegnante di questa sessione finché la pianificazione non lo cambia.';
 
   @override
   String get sessionTimetableAdd => 'Aggiungi una lezione alla settimana';

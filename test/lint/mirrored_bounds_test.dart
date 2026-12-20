@@ -211,6 +211,9 @@ const _mirrors = <Mirror>[
   // the scale of a stored quantity: the stock ledger's numeric(18, 6)
   Mirror('exactQuantityScale (0847)', 'packages/deskilo_money_kernel/lib/src/exact_quantity.dart',
       'exactQuantityScale', r'loaded numeric\(18, (\d+)\)', migration: '0847'),
+  // #5255 -- the note a practitioner sends with a request for a substitute
+  Mirror('substituteNoteMaxLength (1221)', 'lib/features/sessions/domain/session_substitute.dart',
+      'substituteNoteMaxLength', r'char_length\(v_note\) > (\d+)', migration: '1221'),
 ];
 
 const _order = 'lib/features/money/domain/purchase_order.dart';

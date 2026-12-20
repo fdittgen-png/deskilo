@@ -5470,6 +5470,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "Fichero de la declaración de IVA: solo en el catálogo. {country} figura en el catálogo, pero no hay ningún módulo suyo instalado: no se escribe nada propio del país. Compruebe cada obligación con su asesor fiscal.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "Fichero de la declaración de IVA: requiere configuración. Complete la identidad legal que pide el fichero de declaración de {country}.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "Fichero de la declaración de IVA: no aplicable. {country} grava las ventas, no el valor añadido: no se aplica ningún fichero de declaración de IVA.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "Fichero de la declaración de IVA: cualificado. Sigue {module} y consta su aceptación.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "Fichero de la declaración de IVA: prueba caducada. La prueba registrada ya no corresponde a {module}. Revise el fichero antes de presentarlo.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "Fichero de la declaración de IVA: solo en pruebas. Sigue {module}; está probado aquí y no consta ninguna aceptación por la administración. Revise el fichero antes de presentarlo.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "Fichero de la declaración de IVA: no disponible. Ningún módulo instalado escribe el fichero de declaración de {country}, aunque se conocen sus tipos de IVA. Prepare la declaración abajo y preséntela en el portal de la administración.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "Fichero de la declaración de IVA: desconocido. La referencia fiscal no fija ninguna regla de IVA para {country}, así que aquí no se sabe si se debe una declaración. Compruebe la obligación con su asesor fiscal.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Acepta nuevos negocios",
   "createHostChooseAgain": "Elija un servidor",
   "createHostHere": "Este servidor",
@@ -8342,6 +8414,7 @@
   "eventSessionPaidBack": "lo que la pagó se le devuelve",
   "eventSessionPlaceOffered": "Le guardamos una plaza de la lista de espera: resérvela para conservarla",
   "eventSessionReminder": "Una sesión que reservó empieza pronto",
+  "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
   "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
@@ -8424,6 +8497,7 @@
   "eventTypeSessionMoved": "Sesión cambiada",
   "eventTypeSessionPlaceOffered": "Plaza desde la lista de espera",
   "eventTypeSessionReminder": "Recordatorio de sesión",
+  "eventTypeSessionSubstitute": "Sustituto para una sesión",
   "eventTypeSettlementReview": "Liquidación por revisar",
   "eventTypeSpaceReservation": "Reservas de espacios enteros",
   "eventTypeStockCountOverdue": "Recuento cíclico vencido",
@@ -20322,6 +20396,10 @@
   "refusalSessionServiceNotOffered": "Este servicio no se ofrece como clase, cita ni curso.",
   "refusalSessionSharedRoomPending": "Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.",
   "refusalSessionSubscriptionMoved": "Esta suscripción cambió desde que la abrió: vuelva a cargarla e inténtelo de nuevo.",
+  "refusalSessionSubstituteAsked": "Ya se ha pedido un sustituto para esta sesión.",
+  "refusalSessionSubstituteNotScheduled": "Esta sesión ya no está planificada.",
+  "refusalSessionSubstituteNote": "La nota es demasiado larga.",
+  "refusalSessionSubstituteStarted": "Esta sesión ya ha comenzado.",
   "refusalSessionSupplierElsewhere": "Este proveedor pertenece a otro negocio",
   "refusalStockConfig": "Esta configuración de existencias no es válida: el campo indicado explica el motivo.",
   "refusalStockCountDecided": "Este recuento ya está decidido y es definitivo. Cuente de nuevo si la cifra sigue siendo incorrecta.",
@@ -23529,6 +23607,13 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
+  "sessionSubstituteAsk": "Pedir un sustituto",
+  "sessionSubstituteLead": "Las personas que planifican las sesiones reciben su solicitud para {service} el {when} y deciden sobre ella. Usted sigue siendo quien la imparte hasta que lo cambien.",
+  "sessionSubstituteLost": "La respuesta no llegó. Volver a enviarla es seguro: la solicitud se envía una sola vez.",
+  "sessionSubstituteNote": "Nota para la planificación",
+  "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
+  "sessionSubstituteSend": "Enviar la solicitud",
+  "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
   "sessionTimetableAdd": "Añadir una clase a la semana",
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionTimetableAddShort": "Añadir",

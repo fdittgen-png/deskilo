@@ -2,8 +2,9 @@
 -- #3635 (1178): the event types are rows (event_type_entries), and event_type_waits_for_decision and
 -- event_type_view_permissions read them. For every type the events_type_check constraint names, and for a type it does
 -- not name, the two functions answer exactly what their bodies answered before 1178 (copied here verbatim from the
--- replayed definitions, 1108 with 1166's and 1167's patches) -- except the one type 1178 adds, which waits for a
--- decision and is read by whoever checks people in. Every type of the constraint has its row. Rolled back.
+-- replayed definitions, 1108 with 1166's and 1167's patches) -- except the types added since: 1178's late check-in,
+-- which waits for a decision and is read by whoever checks people in, and #5255's substitute request (its own pgTAP,
+-- 807). Every type of the constraint has its row. Rolled back.
 begin;
 select plan(5);
 
@@ -65,12 +66,12 @@ select is((select string_agg(t, ', ' order by t) from pg_temp.types() t
           null, 'every event type has its row');
 select is((select string_agg(t || ': ' || coalesce(public.event_type_waits_for_decision(t)::text, 'null') || ' was '
                              || coalesce(pg_temp.old_waits_for_decision(t)::text, 'null'), '; ' order by t)
-             from (select t from pg_temp.types() t where t <> 'session_late_check_in' union all select 'no_such_type') x(t)
+             from (select t from pg_temp.types() t where t not in ('session_late_check_in', 'session_substitute') union all select 'no_such_type') x(t)
             where public.event_type_waits_for_decision(t) is distinct from pg_temp.old_waits_for_decision(t)),
           null, 'whether a type waits for a decision is what it was, for every type and for a type with no row');
 select is((select string_agg(t || ': ' || public.event_type_view_permissions(t)::text || ' was '
                              || pg_temp.old_view_permissions(t)::text, '; ' order by t)
-             from (select t from pg_temp.types() t where t <> 'session_late_check_in' union all select 'no_such_type') x(t)
+             from (select t from pg_temp.types() t where t not in ('session_late_check_in', 'session_substitute') union all select 'no_such_type') x(t)
             where public.event_type_view_permissions(t) is distinct from pg_temp.old_view_permissions(t)),
           null, 'who reads a type is what it was, for every type and for a type with no row');
 select is(public.event_type_waits_for_decision('session_late_check_in')::text || ' '

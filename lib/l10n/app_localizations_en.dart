@@ -10303,6 +10303,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courtesyNone => 'None';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'VAT return file: catalogue only. $country is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'VAT return file: needs setup. Complete the legal identity the return file of $country asks for.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'VAT return file: not applicable. $country taxes sales, not value added: no VAT return file applies.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'VAT return file: qualified. It follows $module, and its acceptance is recorded.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'VAT return file: stale. The recorded proof no longer matches $module. Check the file before you file it.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'VAT return file: test only. It follows $module; it is tested here, and no acceptance by the authority is recorded. Check the file before you file it.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'VAT return file: unavailable. No installed module writes the return file of $country, although its VAT rates are known. Prepare the return below and file it on the authority\'s own portal.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'VAT return file: unknown. The tax reference states no VAT rule for $country, so whether a return is due is not known here. Check the obligation with your tax adviser.';
+  }
+
+  @override
   String get createHostAvailable => 'Accepts new businesses';
 
   @override
@@ -14403,6 +14443,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionReminder => 'A session you booked starts soon';
 
   @override
+  String eventSessionSubstituteLine(String actor, String service) {
+    return '$actor asks for a substitute for $service';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'the provider changed its costs after it was recorded',
@@ -14576,6 +14621,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Session reminder';
+
+  @override
+  String get eventTypeSessionSubstitute => 'Substitute for a session';
 
   @override
   String get eventTypeSettlementReview => 'Settlement to review';
@@ -36733,6 +36781,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'This subscription changed since you opened it: reload it and try again.';
 
   @override
+  String get refusalSessionSubstituteAsked =>
+      'A substitute has already been requested for this session.';
+
+  @override
+  String get refusalSessionSubstituteNotScheduled =>
+      'This session is no longer planned.';
+
+  @override
+  String get refusalSessionSubstituteNote => 'The note is too long.';
+
+  @override
+  String get refusalSessionSubstituteStarted =>
+      'This session has already started.';
+
+  @override
   String get refusalSessionSupplierElsewhere =>
       'This supplier belongs to another business';
 
@@ -41248,6 +41311,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Monthly subscriptions';
+
+  @override
+  String get sessionSubstituteAsk => 'Ask for a substitute';
+
+  @override
+  String sessionSubstituteLead(String service, String when) {
+    return 'Those who plan sessions receive your request for $service on $when and decide on it. You remain its practitioner until they change it.';
+  }
+
+  @override
+  String get sessionSubstituteLost =>
+      'The answer did not arrive. Sending it again is safe: the request is sent only once.';
+
+  @override
+  String get sessionSubstituteNote => 'Note for the planners';
+
+  @override
+  String get sessionSubstituteNoteHelper =>
+      'Optional: what those who plan sessions should know.';
+
+  @override
+  String get sessionSubstituteSend => 'Send the request';
+
+  @override
+  String get sessionSubstituteSent =>
+      'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.';
 
   @override
   String get sessionTimetableAdd => 'Add a class to the week';

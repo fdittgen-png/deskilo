@@ -22,6 +22,12 @@ enum SessionRosterRefusal {
   reviewed('reviewed'),
   notNoShow('not_no_show'),
   notClosed('not_closed'),
+  // #5255 (1221) -- a substitute asked for a session no longer planned, under way, already asked for, or with too long
+  // a note
+  notScheduled('not_scheduled'),
+  started('started'),
+  asked('asked'),
+  note('note'),
   refused('');
 
   const SessionRosterRefusal(this.wire);

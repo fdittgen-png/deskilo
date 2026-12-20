@@ -4,6 +4,7 @@
 // (the server answers all only to those who may see every practitioner's). A tap opens the session's people.
 // #4691 -- a person who gives no class opens on all of them; at the desk the chosen session's people stand beside the list.
 // #4356 -- the bar offers to book an appointment for a client.
+// #5255 -- on a session of "Mine" still to come, the practitioner asks for a substitute.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,7 @@ import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show AppointmentForClientButton;
 import 'session_roster_screen.dart' show SessionRosterView;
+import 'session_substitute_sheet.dart';
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
   const SessionRosterDayScreen({super.key, this.initialDay});
@@ -307,6 +309,7 @@ class _Day extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, day: day, mine: mine);
+    final now = ref.watch(clockProvider).now();
     return AsyncReadBody<List<RosterDaySession>>.part(
       value: ref.watch(rosterDayProvider(key)),
       onRetry: () => ref.invalidate(rosterDayProvider(key)),
@@ -322,6 +325,10 @@ class _Day extends ConsumerWidget {
                     session: s,
                     selected: s.id == selected,
                     onOpen: onOpen,
+                    // #5255 -- the practitioner's own session, still planned and not yet started
+                    onSubstitute: mine && s.state == RosterSessionState.scheduled && s.startsAt.isAfter(now)
+                        ? () => showSubstituteSheet(context, workspaceId: workspaceId, session: s)
+                        : null,
                   ),
               ],
             ),
@@ -334,11 +341,15 @@ class _SessionTile extends StatelessWidget {
     required this.session,
     required this.selected,
     required this.onOpen,
+    this.onSubstitute,
   });
 
   final RosterDaySession session;
   final bool selected;
   final ValueChanged<String>? onOpen;
+
+  /// Asks for a substitute; null when the session is not the caller's own still to come.
+  final VoidCallback? onSubstitute;
 
   @override
   Widget build(BuildContext context) {
@@ -365,6 +376,16 @@ class _SessionTile extends StatelessWidget {
           ),
           if (session.capacity > 0)
             LinearProgressIndicator(value: (session.booked / session.capacity).clamp(0.0, 1.0).toDouble()),
+          if (onSubstitute case final ask?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: ValueKey('roster-substitute-${session.id}'),
+                icon: const Icon(Icons.person_search_outlined),
+                onPressed: ask,
+                label: Text(l10n.sessionSubstituteAsk),
+              ),
+            ),
         ],
       ),
       isThreeLine: true,

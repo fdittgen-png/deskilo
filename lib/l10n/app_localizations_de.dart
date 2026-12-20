@@ -10392,6 +10392,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get courtesyNone => 'Keine';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'Datei der Umsatzsteuererklärung: nur im Katalog. $country steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'Datei der Umsatzsteuererklärung: Einrichtung nötig. Ergänzen Sie die rechtlichen Angaben, die die Erklärungsdatei für $country verlangt.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'Datei der Umsatzsteuererklärung: nicht anwendbar. $country besteuert Verkäufe, nicht den Mehrwert: Es gilt keine Datei einer Umsatzsteuererklärung.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt $module, und ihre Annahme ist erfasst.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu $module. Prüfen Sie die Datei vor der Abgabe.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'Datei der Umsatzsteuererklärung: nur getestet. Sie folgt $module; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für $country, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'Datei der Umsatzsteuererklärung: unbekannt. Die Steuerreferenz nennt für $country keine Umsatzsteuerregel, daher ist hier nicht bekannt, ob eine Erklärung fällig ist. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.';
+  }
+
+  @override
   String get createHostAvailable => 'Nimmt neue Betriebe an';
 
   @override
@@ -14546,6 +14586,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit beginnt bald';
 
   @override
+  String eventSessionSubstituteLine(String actor, String service) {
+    return '$actor fragt eine Vertretung für $service an';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -14727,6 +14772,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Erinnerung an eine Einheit';
+
+  @override
+  String get eventTypeSessionSubstitute => 'Vertretung für eine Einheit';
 
   @override
   String get eventTypeSettlementReview => 'Zu prüfende Abrechnung';
@@ -37109,6 +37157,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.';
 
   @override
+  String get refusalSessionSubstituteAsked =>
+      'Für diese Einheit wurde bereits eine Vertretung angefragt.';
+
+  @override
+  String get refusalSessionSubstituteNotScheduled =>
+      'Diese Einheit ist nicht mehr geplant.';
+
+  @override
+  String get refusalSessionSubstituteNote => 'Der Hinweis ist zu lang.';
+
+  @override
+  String get refusalSessionSubstituteStarted =>
+      'Diese Einheit hat bereits begonnen.';
+
+  @override
   String get refusalSessionSupplierElsewhere =>
       'Dieser Lieferant gehört zu einem anderen Betrieb';
 
@@ -41675,6 +41738,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Monatliche Abonnements';
+
+  @override
+  String get sessionSubstituteAsk => 'Vertretung anfragen';
+
+  @override
+  String sessionSubstituteLead(String service, String when) {
+    return 'Die Personen, die die Einheiten planen, erhalten Ihre Anfrage für $service am $when und entscheiden darüber. Sie bleiben die leitende Person, bis die Planung dies ändert.';
+  }
+
+  @override
+  String get sessionSubstituteLost =>
+      'Die Antwort ist nicht angekommen. Erneut senden ist sicher: die Anfrage wird nur einmal gesendet.';
+
+  @override
+  String get sessionSubstituteNote => 'Hinweis für die Planung';
+
+  @override
+  String get sessionSubstituteNoteHelper =>
+      'Optional: was die Planung wissen sollte.';
+
+  @override
+  String get sessionSubstituteSend => 'Anfrage senden';
+
+  @override
+  String get sessionSubstituteSent =>
+      'Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.';
 
   @override
   String get sessionTimetableAdd => 'Kurs zur Woche hinzufügen';

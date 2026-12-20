@@ -5470,6 +5470,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "Fichier de déclaration de TVA : catalogue seulement. {country} figure au catalogue, mais aucun de ses modules n'est installé : rien de propre au pays n'est écrit. Vérifiez chaque obligation avec votre conseiller fiscal.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "Fichier de déclaration de TVA : à configurer. Complétez l'identité légale que demande le fichier de déclaration de {country}.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "Fichier de déclaration de TVA : sans objet. {country} taxe les ventes, pas la valeur ajoutée : aucun fichier de déclaration de TVA ne s'applique.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "Fichier de déclaration de TVA : qualifié. Il suit {module}, et son acceptation est enregistrée.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus à {module}. Vérifiez le fichier avant de le déposer.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "Fichier de déclaration de TVA : en test seulement. Il suit {module} ; il est testé ici, et aucune acceptation par l'administration n'est enregistrée. Vérifiez le fichier avant de le déposer.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "Fichier de déclaration de TVA : indisponible. Aucun module installé n'écrit le fichier de déclaration de {country}, bien que ses taux de TVA soient connus. Préparez la déclaration ci-dessous et déposez-la sur le portail de l'administration.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "Fichier de déclaration de TVA : inconnu. La référence fiscale ne pose aucune règle de TVA pour {country} : on ne sait pas ici si une déclaration est due. Vérifiez l'obligation avec votre conseiller fiscal.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Accepte de nouvelles entreprises",
   "createHostChooseAgain": "Choisir un serveur",
   "createHostHere": "Ce serveur",
@@ -8342,6 +8414,7 @@
   "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
   "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
   "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
+  "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
   "eventSpaceReservationRequested": "{actor} demande à réserver tout l'espace {place}",
@@ -8424,6 +8497,7 @@
   "eventTypeSessionMoved": "Séance déplacée",
   "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
   "eventTypeSessionReminder": "Rappel de séance",
+  "eventTypeSessionSubstitute": "Remplaçant pour une séance",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",
   "eventTypeStockCountOverdue": "Inventaire tournant en retard",
@@ -20322,6 +20396,10 @@
   "refusalSessionServiceNotOffered": "Cette prestation n'est proposée ni en cours, ni en rendez-vous, ni en cycle.",
   "refusalSessionSharedRoomPending": "Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l'emploi du temps.",
   "refusalSessionSubscriptionMoved": "Cet abonnement a changé depuis que vous l'avez ouvert : rechargez-le et réessayez.",
+  "refusalSessionSubstituteAsked": "Un remplaçant a déjà été demandé pour cette séance.",
+  "refusalSessionSubstituteNotScheduled": "Cette séance n'est plus planifiée.",
+  "refusalSessionSubstituteNote": "La note est trop longue.",
+  "refusalSessionSubstituteStarted": "Cette séance a déjà commencé.",
   "refusalSessionSupplierElsewhere": "Ce fournisseur appartient à une autre entreprise",
   "refusalStockConfig": "Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.",
   "refusalStockCountDecided": "Ce comptage est déjà décidé et reste définitif. Comptez à nouveau si le chiffre est toujours faux.",
@@ -23529,6 +23607,13 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
+  "sessionSubstituteAsk": "Demander un remplaçant",
+  "sessionSubstituteLead": "Les personnes qui planifient les séances reçoivent votre demande pour {service} le {when} et en décident. Vous en restez l'intervenant jusqu'à ce qu'elles le changent.",
+  "sessionSubstituteLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : la demande n'est envoyée qu'une fois.",
+  "sessionSubstituteNote": "Note pour la planification",
+  "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
+  "sessionSubstituteSend": "Envoyer la demande",
+  "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionTimetableAddShort": "Ajouter",

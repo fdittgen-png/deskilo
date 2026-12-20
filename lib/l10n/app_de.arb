@@ -5470,6 +5470,78 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageVatFilingCatalogueOnly": "Datei der Umsatzsteuererklärung: nur im Katalog. {country} steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "Datei der Umsatzsteuererklärung: Einrichtung nötig. Ergänzen Sie die rechtlichen Angaben, die die Erklärungsdatei für {country} verlangt.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNotApplicable": "Datei der Umsatzsteuererklärung: nicht anwendbar. {country} besteuert Verkäufe, nicht den Mehrwert: Es gilt keine Datei einer Umsatzsteuererklärung.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Sie folgt {module}, und ihre Annahme ist erfasst.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu {module}. Prüfen Sie die Datei vor der Abgabe.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie folgt {module}; sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für {country}, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "Datei der Umsatzsteuererklärung: unbekannt. Die Steuerreferenz nennt für {country} keine Umsatzsteuerregel, daher ist hier nicht bekannt, ob eine Erklärung fällig ist. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "createHostAvailable": "Nimmt neue Betriebe an",
   "createHostChooseAgain": "Server wählen",
   "createHostHere": "Dieser Server",
@@ -8342,6 +8414,7 @@
   "eventSessionPaidBack": "was dafür bezahlt wurde, erhalten Sie zurück",
   "eventSessionPlaceOffered": "Ein Platz von der Warteliste wird für Sie freigehalten: buchen Sie ihn, um ihn zu behalten",
   "eventSessionReminder": "Eine von Ihnen gebuchte Einheit beginnt bald",
+  "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
@@ -8424,6 +8497,7 @@
   "eventTypeSessionMoved": "Einheit verlegt",
   "eventTypeSessionPlaceOffered": "Platz von der Warteliste",
   "eventTypeSessionReminder": "Erinnerung an eine Einheit",
+  "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",
   "eventTypeStockCountOverdue": "Permanente Inventur überfällig",
@@ -20322,6 +20396,10 @@
   "refusalSessionServiceNotOffered": "Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.",
   "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
   "refusalSessionSubscriptionMoved": "Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.",
+  "refusalSessionSubstituteAsked": "Für diese Einheit wurde bereits eine Vertretung angefragt.",
+  "refusalSessionSubstituteNotScheduled": "Diese Einheit ist nicht mehr geplant.",
+  "refusalSessionSubstituteNote": "Der Hinweis ist zu lang.",
+  "refusalSessionSubstituteStarted": "Diese Einheit hat bereits begonnen.",
   "refusalSessionSupplierElsewhere": "Dieser Lieferant gehört zu einem anderen Betrieb",
   "refusalStockConfig": "Diese Bestandskonfiguration ist ungültig: Das genannte Feld nennt den Grund.",
   "refusalStockCountDecided": "Diese Zählung ist bereits entschieden und endgültig. Zählen Sie erneut, wenn die Zahl noch falsch ist.",
@@ -23529,6 +23607,13 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
+  "sessionSubstituteAsk": "Vertretung anfragen",
+  "sessionSubstituteLead": "Die Personen, die die Einheiten planen, erhalten Ihre Anfrage für {service} am {when} und entscheiden darüber. Sie bleiben die leitende Person, bis die Planung dies ändert.",
+  "sessionSubstituteLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: die Anfrage wird nur einmal gesendet.",
+  "sessionSubstituteNote": "Hinweis für die Planung",
+  "sessionSubstituteNoteHelper": "Optional: was die Planung wissen sollte.",
+  "sessionSubstituteSend": "Anfrage senden",
+  "sessionSubstituteSent": "Ihre Anfrage nach einer Vertretung wurde gesendet. Sie bleiben die leitende Person dieser Einheit, bis die Planung dies ändert.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
   "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
   "sessionTimetableAddShort": "Hinzufügen",

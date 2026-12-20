@@ -1,0 +1,70 @@
+{
+  "sessionSubstituteAsk": "Ask for a substitute",
+  "@sessionSubstituteAsk": {
+    "description": "#5255 the roster's day, a session of the practitioner's own still to come: ask those who plan sessions for a substitute"
+  },
+  "sessionSubstituteLead": "Those who plan sessions receive your request for {service} on {when} and decide on it. You remain its practitioner until they change it.",
+  "@sessionSubstituteLead": {
+    "description": "#5255 the substitute request sheet: what happens to the request (the session and its date and time)",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubstituteNote": "Note for the planners",
+  "@sessionSubstituteNote": {
+    "description": "#5255 the substitute request sheet: the optional note field"
+  },
+  "sessionSubstituteNoteHelper": "Optional: what those who plan sessions should know.",
+  "@sessionSubstituteNoteHelper": {
+    "description": "#5255 the substitute request sheet: helper under the note field"
+  },
+  "sessionSubstituteSend": "Send the request",
+  "@sessionSubstituteSend": {
+    "description": "#5255 the substitute request sheet: the confirming button, sends the request once"
+  },
+  "sessionSubstituteSent": "Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.",
+  "@sessionSubstituteSent": {
+    "description": "#5255 after the substitute request was sent"
+  },
+  "sessionSubstituteLost": "The answer did not arrive. Sending it again is safe: the request is sent only once.",
+  "@sessionSubstituteLost": {
+    "description": "#5255 the substitute request's answer was lost; sending again uses the same request"
+  },
+  "eventTypeSessionSubstitute": "Substitute for a session",
+  "@eventTypeSessionSubstitute": {
+    "description": "#5255 validation domain: a practitioner asks for a substitute for a session of their own"
+  },
+  "eventSessionSubstituteLine": "{actor} asks for a substitute for {service}",
+  "@eventSessionSubstituteLine": {
+    "description": "#5255 events feed: which practitioner asks for a substitute for which class",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSessionSubstituteNotScheduled": "This session is no longer planned.",
+  "@refusalSessionSubstituteNotScheduled": {
+    "description": "#5255 refusal DKO14 not_scheduled: a substitute asked for a session closed or called off"
+  },
+  "refusalSessionSubstituteStarted": "This session has already started.",
+  "@refusalSessionSubstituteStarted": {
+    "description": "#5255 refusal DKO14 started"
+  },
+  "refusalSessionSubstituteAsked": "A substitute has already been requested for this session.",
+  "@refusalSessionSubstituteAsked": {
+    "description": "#5255 refusal DKO14 asked: one open request per session"
+  },
+  "refusalSessionSubstituteNote": "The note is too long.",
+  "@refusalSessionSubstituteNote": {
+    "description": "#5255 refusal DKO14 note"
+  }
+}
