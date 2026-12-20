@@ -149,7 +149,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       ];
     }
     if (draft == null) {
-      if (order.status != OrderStatus.confirmed) return const [];
+      // a return order is a document only: it is never invoiced
+      if (order.status != OrderStatus.confirmed || !order.movesGoods) return const [];
       return [
         RecordPageAction(
           key: const ValueKey('order-invoice'),
@@ -192,9 +193,10 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     final order = read == null || read.hasError ? null : read.value;
     final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
     final actions = acts ? _actions(id, order) : const <RecordPageAction>[];
-    // #4996 an order is numbered when created; a server before 1160 left a draft without one.
-    final title = switch (order?.reference) {
-      final reference? => l10n.orderPageTitle(reference),
+    // #4996 an order is numbered when created; a server before 1160 left a draft without one. An order of another
+    // kind than a sales order is named by its kind.
+    final title = switch (order) {
+      final read? => orderPageTitle(l10n, read),
       null => l10n.orderDocName,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the order on a phone
@@ -204,7 +206,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
         PageMoreMenu(
           key: const ValueKey('order-more'),
           enabled: !_busy,
-          entries: [...recordMoreEntries(context, actions), ..._corrections(id, order)],
+          // a confirmed return order has no action of the moment, only its corrections
+          entries: [if (actions.isNotEmpty) ...recordMoreEntries(context, actions), ..._corrections(id, order)],
         ),
     ];
     return Scaffold(
@@ -242,9 +245,12 @@ class _Content extends ConsumerWidget {
   /// What the last action answered when it was not done.
   final String? said;
 
-  /// #4623 SO4 -- the revision the goods are delivered from: the one in force, once the order stands.
+  /// #4623 SO4 -- the revision the goods are delivered from: the one in force, once the order stands; none for a
+  /// return order, on which no goods leave.
   OrderRevision? get _delivered =>
-      order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced ? order.current : null;
+      order.movesGoods && (order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced)
+          ? order.current
+          : null;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

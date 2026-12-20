@@ -31134,6 +31134,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get orderProjectField => 'Projet';
+
+  @override
+  String orderProjectLine(String title) {
+    return 'Projet : $title';
+  }
+
+  @override
+  String get orderProjectNone =>
+      'Le carnet de projets ne contient encore aucun projet.';
+
+  @override
+  String get orderReturnExceeds =>
+      'Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.';
+
+  @override
+  String get orderReturnNotMoved =>
+      'Une commande de retour n\'est qu\'un document : aucune marchandise n\'est livrée sur elle et elle n\'est pas facturée.';
+
+  @override
+  String get orderReturnsField => 'Commande retournée';
+
+  @override
+  String orderReturnsLine(String reference) {
+    return 'Retour de $reference';
+  }
+
+  @override
+  String get orderReturnsNone =>
+      'Ce client n\'a aucune commande confirmée dont reprendre des marchandises.';
+
+  @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
 
@@ -31155,6 +31187,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderStatusOpen => 'Ouverte';
+
+  @override
+  String get orderTypeAll => 'Tous les types';
+
+  @override
+  String get orderTypeFactProject => 'le projet';
+
+  @override
+  String get orderTypeFactReturns => 'la commande retournée';
+
+  @override
+  String get orderTypeFactType => 'le type de commande';
+
+  @override
+  String get orderTypeField => 'Type de commande';
+
+  @override
+  String get orderTypeFixedHelper =>
+      'Fixé depuis la confirmation de la commande';
+
+  @override
+  String get orderTypeProject => 'Commande de projet';
+
+  @override
+  String get orderTypeRetail => 'Commande comptoir';
+
+  @override
+  String get orderTypeReturn => 'Commande de retour';
+
+  @override
+  String get orderTypeSales => 'Commande de vente';
+
+  @override
+  String orderTypedTitle(String kind, String reference) {
+    return '$kind $reference';
+  }
 
   @override
   String get orderUnreached =>

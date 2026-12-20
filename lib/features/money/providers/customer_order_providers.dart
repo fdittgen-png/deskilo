@@ -17,10 +17,31 @@ final customerOrderCommandProvider = Provider<CustomerOrderCommands>(
   (ref) => CustomerOrderCommands(ref.watch(customerOrderRepositoryProvider)),
 );
 
-/// The orders of one workspace. A refusal (no right, switched off, an older
-/// host) stays an error the screen words; it is never read as "no orders".
-/// No silent retry: the screen offers its own.
+/// The kind of order the order list shows, chosen above it; null shows every
+/// kind. It is forgotten when the list closes, so the list opens on every kind.
+final orderListTypeProvider = NotifierProvider.autoDispose<OrderListType, OrderType?>(OrderListType.new);
+
+/// The kind the order list is filtered by; the server does the filtering.
+class OrderListType extends Notifier<OrderType?> {
+  @override
+  OrderType? build() => null;
+
+  /// Shows the orders of [type] only; null shows every kind.
+  void choose(OrderType? type) => state = type;
+}
+
+/// The orders of one workspace, of the kind the list is filtered by. A refusal
+/// (no right, switched off, an older host) stays an error the screen words; it
+/// is never read as "no orders". No silent retry: the screen offers its own.
 final customerOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderList, String>(
+  (ref, workspaceId) =>
+      ref.watch(customerOrderRepositoryProvider).orders(workspaceId, type: ref.watch(orderListTypeProvider)),
+  retry: (_, _) => null,
+);
+
+/// Every order of one workspace, whatever the list shows: the orders the editor
+/// offers a return order to name.
+final businessOrdersProvider = FutureProvider.autoDispose.family<CustomerOrderList, String>(
   (ref, workspaceId) => ref.watch(customerOrderRepositoryProvider).orders(workspaceId),
   retry: (_, _) => null,
 );

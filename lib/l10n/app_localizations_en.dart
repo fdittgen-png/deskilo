@@ -30778,6 +30778,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderProjectField => 'Project';
+
+  @override
+  String orderProjectLine(String title) {
+    return 'Project: $title';
+  }
+
+  @override
+  String get orderProjectNone => 'The project book holds no project yet.';
+
+  @override
+  String get orderReturnExceeds =>
+      'A return takes back only lines of the order returned, and no more than was delivered and not returned yet.';
+
+  @override
+  String get orderReturnNotMoved =>
+      'A return order is a document only: no goods are delivered on it and it is not invoiced.';
+
+  @override
+  String get orderReturnsField => 'Order returned';
+
+  @override
+  String orderReturnsLine(String reference) {
+    return 'Returns $reference';
+  }
+
+  @override
+  String get orderReturnsNone =>
+      'This customer has no confirmed order to take goods back from.';
+
+  @override
   String get orderStale =>
       'This draft changed since you opened it. Open it again to see the current one.';
 
@@ -30799,6 +30830,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderStatusOpen => 'Open';
+
+  @override
+  String get orderTypeAll => 'All types';
+
+  @override
+  String get orderTypeFactProject => 'the project';
+
+  @override
+  String get orderTypeFactReturns => 'the order returned';
+
+  @override
+  String get orderTypeFactType => 'the order type';
+
+  @override
+  String get orderTypeField => 'Order type';
+
+  @override
+  String get orderTypeFixedHelper => 'Fixed once the order was confirmed';
+
+  @override
+  String get orderTypeProject => 'Project order';
+
+  @override
+  String get orderTypeRetail => 'Retail order';
+
+  @override
+  String get orderTypeReturn => 'Return order';
+
+  @override
+  String get orderTypeSales => 'Sales order';
+
+  @override
+  String orderTypedTitle(String kind, String reference) {
+    return '$kind $reference';
+  }
 
   @override
   String get orderUnreached =>

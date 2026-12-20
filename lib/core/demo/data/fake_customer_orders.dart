@@ -12,12 +12,14 @@
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'fake_customer_order_rows.dart';
 import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quotes_domain.dart' show StandaloneDraft, StandaloneInvoiceCommands;
 
+export 'fake_customer_order_rows.dart' show DemoOrderKind;
 export 'fake_customer_order_seams.dart';
 
 /// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
@@ -48,7 +50,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Who moved each order and when, noted by every command below.
   final DemoOrderStory _story;
 
-  final Map<String, DemoTable<_Order>> _byWorkspace = {};
+  final Map<String, DemoTable<DemoOrderRow>> _byWorkspace = {};
   int _next = 1;
   int _reference = 1;
   int _line = 1;
@@ -58,6 +60,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The calls the screens made, for tests.
   final List<String> calls = [];
+
+  /// The kind each read of the list asked for (null: every kind), for tests.
+  final List<OrderType?> typesAsked = [];
 
   /// #4623 SO2 -- the accepted quote an order is made from, as the space's quotes read it (null: unknown or not
   /// accepted).
@@ -89,8 +94,16 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return o == null ? null : (id: o.id, reference: o.reference, status: o.status.name);
   }
 
-  DemoTable<_Order> _of(String workspaceId) =>
-      _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<_Order>((o) => o.id));
+  /// The number of the order [id], whichever space holds it: what a return order names.
+  String? _referenceOf(String id) {
+    for (final table in _byWorkspace.values) {
+      if (table.byId(id) case final o?) return o.reference;
+    }
+    return null;
+  }
+
+  DemoTable<DemoOrderRow> _of(String workspaceId) =>
+      _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
 
   void _check(String call, {bool write = false}) {
     calls.add(call);
@@ -102,7 +115,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     if (write && !mayIssue()) throw const OrderRefusal(OrderRefusalKind.notAllowed);
   }
 
-  _Order _find(String workspaceId, String id) =>
+  DemoOrderRow _find(String workspaceId, String id) =>
       _of(workspaceId).byId(id) ?? (throw const OrderRefusal(OrderRefusalKind.state));
 
   DateTime get _today {
@@ -117,9 +130,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
   }) {
-    final o = _Order('order-${_next++}', subjectId)
+    final o = DemoOrderRow('order-${_next++}', subjectId)
       ..reference = _newReference(orderedOn)
-      ..revisions.add(_Rev(1, orderedOn, _withIds(lines)));
+      ..revisions.add(DemoOrderRevision(1, orderedOn, _withIds(lines)));
     _of(workspaceId).add(o);
     _story.note(o.id, OrderEventKind.created, revision: 1);
   }
@@ -136,16 +149,18 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       buyerReference: '',
       notes: '',
     ),
+    DemoOrderKind kind = const DemoOrderKind(),
   }) {
-    final rev = _Rev(1, orderedOn, _withIds(lines))
+    final rev = DemoOrderRevision(1, orderedOn, _withIds(lines))
       ..requestedOn = extras.requestedOn
       ..buyerReference = extras.buyerReference
       ..notes = extras.notes;
     _freeze(rev);
-    final o = _Order('order-${_next++}', subjectId)
+    final o = DemoOrderRow('order-${_next++}', subjectId)
       ..revisions.add(rev)
       ..reference = _newReference(orderedOn)
-      ..status = OrderStatus.confirmed;
+      ..status = OrderStatus.confirmed
+      ..kind = kind;
     _of(workspaceId).add(o);
     _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
   }
@@ -156,7 +171,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   String _newReference(DateTime on) =>
       drawNumber?.call('order') ?? 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
 
-  void _freeze(_Rev rev) {
+  void _freeze(DemoOrderRevision rev) {
     rev
       ..confirmed = true
       ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)]
@@ -167,7 +182,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The order as `customer_order_v1` answers it, read back through the same
   /// reader the real repository uses: the Demo cannot drift from the shape.
-  CustomerOrder _view(_Order o) => CustomerOrder.fromJson({
+  CustomerOrder _view(DemoOrderRow o) => CustomerOrder.fromJson({
     'order_id': o.id,
     'subject_id': o.subjectId,
     'reference': o.reference,
@@ -175,6 +190,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'origin_quote_id': o.quoteId,
     'origin_quote_reference': o.quoteReference,
     'cancel_reason': o.cancelReason,
+    ...o.kind.toJson(_referenceOf),
     'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
     // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only)
     'goods_to_deliver': o.status != OrderStatus.cancelled && !_delivered.contains(o.id) &&
@@ -203,9 +219,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   });
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status}) async {
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async {
     _check('orders');
-    final all = _of(workspaceId).reversed;
+    typesAsked.add(type);
+    final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
     return CustomerOrderList(
       orders: [for (final o in all) if (status == null || o.status == status) _view(o)],
       counts: OrderCounts.tally([for (final o in all) o.status]),
@@ -243,14 +260,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
     }
     final o = orderId == null
-        ? (_Order('order-${_next++}', input.subjectId)
+        ? (DemoOrderRow('order-${_next++}', input.subjectId)
             ..reference = _newReference(on)
-            ..revisions.add(_Rev(1, on, const [])))
+            ..revisions.add(DemoOrderRevision(1, on, const [])))
         : _find(workspaceId, orderId);
     if (o.subjectId != input.subjectId) throw const OrderRefusal(OrderRefusalKind.state);
     final rev = o.revisions.last;
     if (rev.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     if (orderId != null && expectedVersion != rev.version) throw const OrderRefusal(OrderRefusalKind.stale);
+    // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
+    o.kind = o.kind.after(input.header, fixed: o.revisions.any((r) => r.confirmed), returnable: (id) => switch (
+        _of(workspaceId).byId(id)) {
+      final src? => src.subjectId == o.subjectId && src.kind.type != OrderType.returnOrder &&
+          (src.status == OrderStatus.confirmed || src.status == OrderStatus.invoiced),
+      null => false,
+    });
     rev
       ..orderedOn = on
       ..requestedOn = wanted
@@ -260,7 +284,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
     if (input.header case final header?) {
-      rev.header = {...rev.header, ...header.toWire()}..removeWhere((_, v) => v == null);
+      rev.header = {...rev.header, ...header.toWire()}
+        ..removeWhere((k, v) => v == null || k == OrderTypeKeys.type || k == OrderTypeKeys.returnsOrder ||
+            k == OrderTypeKeys.project);
     }
     if (orderId == null) {
       _of(workspaceId).add(o);
@@ -311,7 +337,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
     final last = o.revisions.last;
-    final next = _Rev(last.revision + 1, last.orderedOn, last.lines)
+    final next = DemoOrderRevision(last.revision + 1, last.orderedOn, last.lines)
       ..requestedOn = last.requestedOn
       ..buyerReference = last.buyerReference
       ..notes = last.notes
@@ -329,7 +355,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _cancel(o, reason);
   }
 
-  void _cancel(_Order o, String reason) {
+  void _cancel(DemoOrderRow o, String reason) {
     if (o.status != OrderStatus.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     o
       ..revisions.removeWhere((r) => !r.confirmed)
@@ -356,13 +382,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return OrderFromQuote(orderId: _makeFromQuote(workspaceId, quoteId, _today).id, replayed: false);
   }
 
-  _Order _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
+  DemoOrderRow _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
     final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
-    final rev = _Rev(1, on, _withIds(quote.lines))
+    final rev = DemoOrderRevision(1, on, _withIds(quote.lines))
       ..buyerReference = quote.customerReference
       ..notes = quote.notes
       ..termsProfileId = quote.termsProfileId;
-    final o = _Order('order-${_next++}', quote.subjectId)
+    final o = DemoOrderRow('order-${_next++}', quote.subjectId)
       ..quoteId = quoteId
       ..quoteReference = quote.reference
       ..reference = _newReference(on) // #4996 numbered when it is created
@@ -373,7 +399,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The revision an order is invoiced from: the confirmed one in force; an open amendment refuses.
-  _Rev _inForce(_Order o) {
+  DemoOrderRevision _inForce(DemoOrderRow o) {
+    // a return order is a document only, as on the server
+    if (o.kind.type == OrderType.returnOrder) throw const OrderRefusal(OrderRefusalKind.returnNotMoved);
     if (o.status != OrderStatus.confirmed || o.invoice != null) throw const OrderRefusal(OrderRefusalKind.state);
     if (o.revisions.any((r) => !r.confirmed)) throw const OrderRefusal(OrderRefusalKind.state);
     return o.revisions.lastWhere((r) => r.confirmed && !r.superseded);
@@ -434,7 +462,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// #4880 -- the invoice of [o]: issued through the space's money from the prepared draft, else the placeholder.
   Future<({String id, String? number})> _issue(
     String workspaceId,
-    _Order o,
+    DemoOrderRow o,
     ({int revision, String requestId, String? digest}) review,
   ) async {
     final commands = invoicing;
@@ -455,44 +483,4 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o.status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }
-}
-
-class _Order {
-  _Order(this.id, this.subjectId);
-
-  final String id;
-  final String subjectId;
-  String? reference;
-  OrderStatus status = OrderStatus.draft;
-  String cancelReason = '';
-  String? quoteId;
-  String? quoteReference;
-  ({String id, String? number})? invoice;
-  final List<_Rev> revisions = [];
-
-  /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
-  String? draft;
-  String digest = '';
-}
-
-class _Rev {
-  _Rev(this.revision, this.orderedOn, List<StandaloneLine> lines) : lines = [...lines];
-
-  final int revision;
-  DateTime orderedOn;
-  DateTime? requestedOn;
-  List<StandaloneLine> lines;
-  String buyerReference = '';
-  String notes = '';
-  int version = 1;
-  bool confirmed = false;
-  bool superseded = false;
-  int totalCents = 0;
-  String? termsProfileId;
-
-  /// The header fields, as the server's header store keeps them.
-  Map<String, Object?> header = {};
-
-  /// The invoice line snapshots of a confirmed revision.
-  List<Map<String, Object?>> frozen = const [];
 }

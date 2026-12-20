@@ -5,7 +5,9 @@
 // the quotes beside it: number, customer, state, the day it is wanted and the
 // amount as columns (cards on a phone), a filter, the states as chips and the
 // total per currency. A list that could not be read says so: it is never shown
-// as "no orders". The right to issue invoices opens the New order door.
+// as "no orders". The right to issue invoices opens the New order door. A
+// picker above the table shows one kind of order only (the server filters, and
+// its counts then count that kind).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +20,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
@@ -94,6 +97,7 @@ class _Body extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final orders = ref.watch(customerOrdersProvider(workspaceId));
+    final type = ref.watch(orderListTypeProvider);
     final names = quoteCustomerNames(
       ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
     );
@@ -107,6 +111,24 @@ class _Body extends ConsumerWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
               child: Text(l10n.ordersIntro, style: Theme.of(context).textTheme.bodyMedium),
+            ),
+          ),
+        ),
+        // one kind of order only, or every kind
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppCompactDropdown<OrderType?>(
+              key: const ValueKey('orders-type-filter'),
+              semanticLabel: l10n.orderTypeField,
+              value: type,
+              items: [
+                (null, l10n.orderTypeAll),
+                for (final t in OrderType.values) (t, orderTypeLabel(l10n, t)),
+              ],
+              itemKey: (t) => ValueKey('orders-type-${t?.wire ?? 'all'}'),
+              onChanged: (t) => ref.read(orderListTypeProvider.notifier).choose(t),
             ),
           ),
         ),
@@ -204,6 +226,14 @@ class _OrdersTable extends StatelessWidget {
           cell: (_, o) => Text(o.reference ?? ''),
         ),
         RecordColumn(
+          id: 'type',
+          label: l10n.orderTypeField,
+          staysBeside: false,
+          flex: 3,
+          sortKey: (o) => o.type.index,
+          cell: (_, o) => Text(orderTypeLabel(l10n, o.type), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
           flex: 4,
@@ -236,7 +266,12 @@ class _OrdersTable extends StatelessWidget {
       ],
       cardBuilder: (context, o) {
         // Its number and its customer name the card (#4996: a draft has its number too).
-        final head = [?o.reference, if (customer(o).isNotEmpty) customer(o)];
+        // An order of another kind than a sales order says its kind first.
+        final head = [
+          if (o.type != OrderType.sales) orderTypeLabel(l10n, o.type),
+          ?o.reference,
+          if (customer(o).isNotEmpty) customer(o),
+        ];
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),

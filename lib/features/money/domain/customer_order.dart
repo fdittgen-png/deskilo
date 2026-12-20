@@ -11,6 +11,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
 import 'customer_order_status.dart';
+import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
@@ -18,6 +19,8 @@ import 'standalone_invoice.dart';
 
 // where orders stand: the counts of the list and the story of one order
 export 'customer_order_status.dart';
+// what kind an order is
+export 'customer_order_type.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
 export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
@@ -59,6 +62,31 @@ class CustomerOrderHeader {
 
   /// The header as `save_customer_order_draft_v1` takes it as `p_header`: every key held.
   Map<String, Object?> toWire() => {..._values};
+
+  /// The kind of order this header names; none names a sales order.
+  OrderType get type => OrderType.of(_values[OrderTypeKeys.type]);
+
+  /// The order a return order takes goods back from, as this header names it.
+  String? get returnsOrderId => switch (_values[OrderTypeKeys.returnsOrder]) {
+    final String id => id,
+    _ => null,
+  };
+
+  /// The project a project order is for, as this header names it.
+  String? get projectId => switch (_values[OrderTypeKeys.project]) {
+    final String id => id,
+    _ => null,
+  };
+
+  /// This header naming the order's kind whole: [type] with the order returned
+  /// (a return order) or the project (a project order), and the other one
+  /// named as none, so the server reads exactly this kind. The other keys stay.
+  CustomerOrderHeader withKind(OrderType type, {String? returnsOrderId, String? projectId}) => CustomerOrderHeader({
+    ..._values,
+    OrderTypeKeys.type: type.wire,
+    OrderTypeKeys.returnsOrder: type == OrderType.returnOrder ? returnsOrderId : null,
+    OrderTypeKeys.project: type == OrderType.project ? projectId : null,
+  });
 }
 
 /// One revision of an order: the working draft (editable at its version) or a
@@ -162,6 +190,11 @@ class CustomerOrder {
     this.invoice,
     this.goodsToDeliver = false,
     this.hasOpenChange = false,
+    this.type = OrderType.sales,
+    this.returnsOrderId,
+    this.returnsOrderReference,
+    this.projectId,
+    this.projectTitle,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -181,6 +214,11 @@ class CustomerOrder {
       cancelReason: r.stringOr('cancel_reason'),
       goodsToDeliver: r.isTrue('goods_to_deliver'),
       hasOpenChange: r.isTrue('has_open_change'),
+      type: OrderType.of(r.stringOrNull(OrderTypeKeys.type)),
+      returnsOrderId: r.stringOrNull(OrderTypeKeys.returnsOrder),
+      returnsOrderReference: r.stringOrNull('returns_order_reference'),
+      projectId: r.stringOrNull(OrderTypeKeys.project),
+      projectTitle: r.stringOrNull('project_title'),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -216,6 +254,31 @@ class CustomerOrder {
   /// A confirmed order whose amendment is open: the confirmed revision still
   /// holds, the change waits to be confirmed or discarded (the server says so).
   final bool hasOpenChange;
+
+  /// What kind of order it is; a server before the kinds answers none, read as a sales order.
+  final OrderType type;
+
+  /// A return order: the order it takes goods back from, and that order's number.
+  final String? returnsOrderId;
+  final String? returnsOrderReference;
+
+  /// A project order: the project it is for, and the project's title.
+  final String? projectId;
+  final String? projectTitle;
+
+  /// The header of the working draft with the order's kind in it, so a save
+  /// sends the kind the order has unless the issuer changes it.
+  CustomerOrderHeader get draftHeader => (draft?.header ?? const CustomerOrderHeader()).withKind(
+    type,
+    returnsOrderId: returnsOrderId,
+    projectId: projectId,
+  );
+
+  /// Whether the kind is fixed: it is from the first confirmation on.
+  bool get typeFixed => revisions.any((r) => r.confirmed);
+
+  /// Goods leave on deliveries of the order and it is invoiced: every kind but a return order, which is a document only.
+  bool get movesGoods => type != OrderType.returnOrder;
 
   /// The revision an edit works on: the open draft, else none.
   OrderRevision? get draft => revisions.where((r) => !r.confirmed).lastOrNull;
@@ -340,6 +403,13 @@ enum OrderRefusalKind {
 
   /// DKN01 / DKQ07: not allowed (right, or an assistant session).
   notAllowed,
+
+  /// DKQ11: a return order is a document only: no goods are delivered on it and it is not invoiced.
+  returnNotMoved,
+
+  /// DKQ12: a return line names a line not on the order returned, or takes back more than was delivered and not
+  /// returned yet.
+  returnExceeds,
 }
 
 class OrderRefusal implements TypedRefusal {
@@ -356,9 +426,10 @@ class OrderRefusal implements TypedRefusal {
 
 /// The server's reads and writes of sales orders.
 abstract interface class CustomerOrderRepository {
-  /// The orders of the business, newest first, only those in [status] when it
-  /// is given, with the count of every state over all of them.
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status});
+  /// The orders of the business, newest first, only those in [status] and of
+  /// the kind [type] when they are given, with the count of every state over
+  /// all the orders of that kind (of every kind without [type]).
+  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type});
 
   /// Who moved [orderId] and when, oldest first, as the server reads it from
   /// the order's own rows.

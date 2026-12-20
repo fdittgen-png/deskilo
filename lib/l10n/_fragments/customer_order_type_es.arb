@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "orderTypeField": "Tipo de pedido",
+  "orderTypeSales": "Pedido de venta",
+  "orderTypeReturn": "Pedido de devolución",
+  "orderTypeProject": "Pedido de proyecto",
+  "orderTypeRetail": "Pedido de mostrador",
+  "orderTypeAll": "Todos los tipos",
+  "orderTypeFixedHelper": "Fijado desde que se confirmó el pedido",
+  "orderTypedTitle": "{kind} {reference}",
+  "orderReturnsField": "Pedido devuelto",
+  "orderReturnsNone": "Este cliente no tiene ningún pedido confirmado del que recoger mercancía.",
+  "orderReturnsLine": "Devolución de {reference}",
+  "orderProjectField": "Proyecto",
+  "orderProjectNone": "El libro de proyectos aún no tiene ningún proyecto.",
+  "orderProjectLine": "Proyecto: {title}",
+  "orderReturnNotMoved": "Un pedido de devolución es solo un documento: no se entrega mercancía con él y no se factura.",
+  "orderReturnExceeds": "Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.",
+  "orderTypeFactType": "el tipo de pedido",
+  "orderTypeFactReturns": "el pedido devuelto",
+  "orderTypeFactProject": "el proyecto"
+}
