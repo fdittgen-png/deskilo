@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5203 PR 1 / 1226: an open debit reads the occurrences a contract of the business expects. The lessor SCI Les
+-- #5203 PR 1 / 1228: an open debit reads the occurrences a contract of the business expects. The lessor SCI Les
 -- Tilleuls (its IBAN on file) has a rent of 1,000.00 from January to March 2026 and an advance of 150.00 in January;
 -- Opale Télécom (no IBAN) a telephone of 35.00 in January. Contracts saved by the owner with purchases and scheduled
 -- expenses on, occurrences made by the sweep. A debit of 1,000.00 to the lessor's IBAN on 3 January proposes the rent

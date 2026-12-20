@@ -5,8 +5,13 @@
 -- of 5.00 waiting for a decision. Owed at the end of March 10.00 and at the
 -- end of April 4.00; due to the member 0.70; paid out 0.50 in March and 6.00
 -- in April. A plain member and a space without the flag read nothing.
+-- #5294 (1225): beside the payments recorded, what the bank confirmed of them, read over the legs that tie bank lines
+-- to payments and counted in the month each payment was reported. 500.00 reported on 31 Dec 2026 and reconciled by a
+-- line booked on 2 Jan, 750.00 reported on 5 Jan and not reconciled: December recorded 500.00 and confirmed 500.00,
+-- January recorded 750.00 and confirmed 0. 800.00 in February confirmed by two lines (300.00 and 500.00), 400.00 in
+-- March of which a line confirms 250.00, and 200.00 in April confirmed until its line comes back.
 begin;
-select plan(12);
+select plan(20);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000002582'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -117,6 +122,76 @@ select is(current_setting('t.march')::jsonb ->> 'pending_minor', '500', 'worth 5
 select ok(current_setting('t.march')::jsonb -> 'reasons' ? 'current_queue',
   'a past period says the queue is the current one');
 select is(current_setting('t.march')::jsonb ->> 'currency', 'EUR', 'in the workspace currency');
+-- #5294: the payments of December to April and the lines that evidence them. Inserted as the database stores them:
+-- the commands below reconcile and return through the server's own rules.
+reset role;
+do $s$
+declare
+  ws uuid := '00000000-0000-4000-8000-0000002582b1';
+  me uuid := '00000000-0000-4000-8000-0000002582c1';
+  acc uuid; st uuid;
+begin
+  update public.workspaces set feature_flags = feature_flags || '{"invoicing": true, "bankImport": true}'
+   where id = ws;
+  insert into public.outgoing_payments (id, workspace_id, payee_kind, payee_supplier_id, currency, amount_cents, method,
+                                        reported_paid_on, state, actor_member_id, request_id)
+  select ('00000000-0000-4000-8000-0000002582d' || p.n)::uuid, ws, 'supplier', '00000000-0000-4000-8000-0000002582f1',
+         'EUR', p.cents, 'bank_transfer', p.day::date, p.state, me, gen_random_uuid()
+    from (values (1, 50000, '2026-12-31', 'reported'), (2, 75000, '2027-01-05', 'reported'),
+                 (3, 80000, '2027-02-03', 'reconciled'), (4, 40000, '2027-03-03', 'reconciled'),
+                 (5, 20000, '2027-04-14', 'reported')) p(n, cents, day, state);
+  insert into public.bank_accounts (workspace_id, name, currency) values (ws, 'Current', 'EUR') returning id into acc;
+  insert into public.bank_statements (workspace_id, bank_account_id, format, account, currency, source_sha256,
+                                      period_from, period_to)
+  values (ws, acc, 'camt053', 'Current', 'EUR', repeat('c', 64), '2027-01-01', '2027-04-30') returning id into st;
+  -- 1 reconciles the 500.00; 2 carries the 800.00 first and 3 the rest of it; 4 carries 250.00 of the 400.00;
+  -- 5 reconciles the 200.00 and 6 brings it back.
+  insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash,
+                                           outgoing_payment_id)
+  select ('00000000-0000-4000-8000-00000025827' || l.n)::uuid, st, ws, 'Current', l.n, l.day::date, l.day::date,
+         l.cents, 'EUR', 'T' || l.n, '', repeat(l.n::text, 64), l.pay::uuid
+    from (values (1, '2027-01-02', -50000, null), (2, '2027-02-04', -30000, '00000000-0000-4000-8000-0000002582d3'),
+                 (3, '2027-02-05', -50000, null), (4, '2027-03-04', -25000, null),
+                 (5, '2027-04-15', -20000, null), (6, '2027-04-20', 20000, null)) l(n, day, cents, pay);
+  insert into public.bank_line_payments (workspace_id, line_id, outgoing_payment_id, amount_cents, actor_member_id)
+  values (ws, '00000000-0000-4000-8000-000000258273', '00000000-0000-4000-8000-0000002582d3', 50000, me),
+         (ws, '00000000-0000-4000-8000-000000258274', '00000000-0000-4000-8000-0000002582d4', 25000, me);
+end
+$s$;
+set local role authenticated;
+select pg_temp.call('00000000-0000-4000-8000-0000002582a1',
+  format('select public.reconcile_bank_line_out_v1(%L, %L)',
+    '00000000-0000-4000-8000-000000258271', '00000000-0000-4000-8000-0000002582d1'));
+select pg_temp.call('00000000-0000-4000-8000-0000002582a1',
+  format('select public.reconcile_bank_line_out_v1(%L, %L)',
+    '00000000-0000-4000-8000-000000258275', '00000000-0000-4000-8000-0000002582d5'));
+select set_config('t.apr_before', pg_temp.kpi('a1', '2027-04', '2027-04')::text, true);
+select pg_temp.call('00000000-0000-4000-8000-0000002582a1',
+  format('select public.return_bank_line_out_v1(%L, %L, %L, %L)', '00000000-0000-4000-8000-000000258275',
+    '00000000-0000-4000-8000-000000258276', 'the bank sent it back', gen_random_uuid()));
+select set_config('t.dec', pg_temp.kpi('a1', '2026-12', '2026-12')::text, true);
+select set_config('t.jan', pg_temp.kpi('a1', '2027-01', '2027-01')::text, true);
+select set_config('t.feb', pg_temp.kpi('a1', '2027-02', '2027-02')::text, true);
+select set_config('t.mar', pg_temp.kpi('a1', '2027-03', '2027-03')::text, true);
+select set_config('t.apr', pg_temp.kpi('a1', '2027-04', '2027-04')::text, true);
+select set_config('t.all', pg_temp.kpi('a1', '2026-12', '2027-04')::text, true);
+
+select is(current_setting('t.dec')::jsonb ->> 'outflows_minor', '50000', 'December: 500.00 recorded');
+select is(current_setting('t.dec')::jsonb ->> 'outflows_confirmed_minor', '50000',
+  'December: the 500.00 confirmed, in the month it was reported though the bank booked it on 2 January');
+select is(current_setting('t.jan')::jsonb ->> 'outflows_minor', '75000', 'January: 750.00 recorded');
+select is(current_setting('t.jan')::jsonb ->> 'outflows_confirmed_minor', '0',
+  'January: nothing confirmed, no line evidences the 750.00');
+select is(current_setting('t.feb')::jsonb ->> 'outflows_confirmed_minor', '80000',
+  'February: one payment confirmed by two lines, 300.00 and 500.00');
+select is((current_setting('t.mar')::jsonb ->> 'outflows_minor', current_setting('t.mar')::jsonb ->> 'outflows_confirmed_minor'),
+  ('40000'::text, '25000'::text), 'March: 400.00 recorded, a line confirms 250.00 of it');
+select is((current_setting('t.apr_before')::jsonb ->> 'outflows_confirmed_minor',
+           current_setting('t.apr')::jsonb ->> 'outflows_confirmed_minor', current_setting('t.apr')::jsonb ->> 'outflows_minor'),
+  ('20000'::text, '0'::text, '20000'::text), 'April: 200.00 confirmed until its line came back, then recorded and not confirmed');
+select is((current_setting('t.all')::jsonb ->> 'outflows_minor', current_setting('t.all')::jsonb ->> 'outflows_confirmed_minor'),
+  ('265000'::text, '155000'::text), 'December to April: both summed over the months');
 select is(pg_temp.err('a2', '2026-03', '2026-03'), '42501', 'a plain member reads no figure');
 reset role;
 update public.workspaces set feature_flags = feature_flags || '{"purchaseAnalytics": false}'

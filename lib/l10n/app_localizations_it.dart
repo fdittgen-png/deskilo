@@ -4002,6 +4002,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get biCashConfirmedDefinition =>
+      'Confermato dalla banca: la parte di questi pagamenti che le righe bancarie importate riportano, contata nel mese in cui il pagamento è stato dichiarato, anche se la banca l\'ha registrato più tardi. Un pagamento tornato indietro non è confermato.';
+
+  @override
   String get biCashNotBankBalance =>
       'Pagamenti registrati, non un saldo bancario riconciliato.';
 
@@ -4014,6 +4018,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '1 pagamento',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biCashOutflowsConfirmed(String amount) {
+    return 'di cui $amount confermati dalla banca';
   }
 
   @override

@@ -4006,6 +4006,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get biCashConfirmedDefinition =>
+      'Von der Bank bestätigt: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.';
+
+  @override
   String get biCashNotBankBalance =>
       'Erfasste Zahlungen, kein abgestimmter Kontostand.';
 
@@ -4018,6 +4022,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Zahlung',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biCashOutflowsConfirmed(String amount) {
+    return 'davon $amount von der Bank bestätigt';
   }
 
   @override

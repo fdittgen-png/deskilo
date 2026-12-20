@@ -9,6 +9,10 @@
 //   * a stock (owed, to reimburse) is read at the end of the period's last
 //     month, from what was dated by then — never a sum of months;
 //   * a flow (paid out) is the payments reported inside the period;
+//   * of that flow, what the bank confirmed (#5294): the part of those same
+//     payments that imported bank lines carry, read over the legs that tie
+//     lines to payments, in the month the payment was reported -- never more
+//     than the payment, and nothing of one that came back;
 //   * the review queue is the current one: no history of it is kept, so a
 //     past period says so instead of guessing;
 //   * a member's claim applied to an invoice is settled by that invoice,
@@ -121,6 +125,7 @@ class PurchaseSummaryKpi {
     required this.pendingMinor,
     required this.outflowsMinor,
     required this.outflows,
+    required this.outflowsConfirmedMinor,
     required this.quality,
     required this.reasons,
     required this.computedAt,
@@ -137,6 +142,10 @@ class PurchaseSummaryKpi {
 
   /// How many payments out the outflows are made of.
   final int outflows;
+
+  /// Of [outflowsMinor], what bank lines confirm, in the month each payment
+  /// was reported. Null when unknown (a server before 1225, or inexact).
+  final int? outflowsConfirmedMinor;
   final Set<KpiQuality> quality;
   final List<String> reasons;
   final DateTime computedAt;
@@ -160,8 +169,15 @@ PurchaseSummaryKpi purchaseSummaryFromJson(Map<String, Object?> json) {
   final member = exactMinor(r.raw('member_due_minor'));
   final pending = exactMinor(r.raw('pending_minor'));
   final out = exactMinor(r.raw('outflows_minor'));
+  // Absent from a server before 1225: unknown, and the rest stays exact.
+  final confirmedRaw = r.raw('outflows_confirmed_minor');
+  final confirmed = exactMinor(confirmedRaw);
   final inexact =
-      ap == null || member == null || pending == null || out == null;
+      ap == null ||
+      member == null ||
+      pending == null ||
+      out == null ||
+      (confirmedRaw != null && confirmed == null);
   final currency = r.stringOr('currency');
   final pendingCount = r.integer('pending_count');
   final outflows = r.integer('outflows');
@@ -178,6 +194,7 @@ PurchaseSummaryKpi purchaseSummaryFromJson(Map<String, Object?> json) {
     pendingMinor: pending,
     outflowsMinor: out,
     outflows: outflows,
+    outflowsConfirmedMinor: confirmed,
     quality: {
       for (final q in quality) kpiQualityOf(q) ?? KpiQuality.unavailable,
       if (inexact || currency.isEmpty) KpiQuality.unavailable,

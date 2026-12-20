@@ -1718,6 +1718,10 @@
   "biCardsDragHandle": "Arrastrar para reordenar",
   "biCardsStandard": "Volver al estándar",
   "biCardsUnavailable": "{count, plural, one{1 análisis de esta vista no está disponible para usted y se omite.} other{{count} análisis de esta vista no están disponibles para usted y se omiten.}}",
+  "biCashConfirmedDefinition": "Confirmado por el banco: la parte de estos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró el pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.",
+  "@biCashConfirmedDefinition": {
+    "description": "#5294 purchase analytics: what confirmed by the bank means"
+  },
   "biCashNotBankBalance": "Pagos registrados, no un saldo bancario conciliado.",
   "@biCashNotBankBalance": {
     "description": "#2582 purchase analytics"
@@ -1728,6 +1732,15 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "biCashOutflowsConfirmed": "{amount} de ello confirmado por el banco",
+  "@biCashOutflowsConfirmed": {
+    "description": "#5294 purchase analytics; amount arrives formatted (AppFormat money)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
       }
     }
   },

@@ -4014,6 +4014,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get biCashConfirmedDefinition =>
+      'Confirmé par la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où le paiement a été déclaré, même si la banque l\'a comptabilisé plus tard. Un paiement revenu n\'est pas confirmé.';
+
+  @override
   String get biCashNotBankBalance =>
       'Des paiements enregistrés, pas un solde bancaire rapproché.';
 
@@ -4026,6 +4030,11 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$count paiement',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biCashOutflowsConfirmed(String amount) {
+    return 'dont $amount confirmés par la banque';
   }
 
   @override

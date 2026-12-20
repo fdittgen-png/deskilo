@@ -89,7 +89,7 @@ void main() {
           (ExpectedFit.differs, ExpectedNamedBy.name, null, 'Telephone', 111500));
     });
 
-    test('a server before 1226 proposes nothing', () {
+    test('a server before 1228 proposes nothing', () {
       final line = StoredBankLine.fromJson(row([])..remove('expected_candidates'))!;
       expect(line.expectedCandidates, isEmpty);
     });
