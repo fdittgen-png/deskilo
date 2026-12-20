@@ -47,7 +47,7 @@
   "featureAdminLevelAssign": "Los admins pueden asignar plantas",
   "featureAdminLevelAssignDesc": "Los admins asignan reservas de planta a los miembros. El propietario siempre puede.",
   "featureKioskMode": "Modo quiosco",
-  "featureKioskModeDesc": "Cuentas de tableta de pared bloqueadas en el plano en vivo; los miembros actúan con credencial.",
+  "featureKioskModeDesc": "Cuentas de tableta de pared: los miembros actúan con credencial en el plano en vivo o registran su llegada a la sesión en la entrada. Lista cuando las plazas o las sesiones están activas.",
   "featureMembersDirectory": "Directorio de miembros",
   "featureMembersDirectoryDesc": "La pestaña de comunidad: quién está, estados, presencia.",
   "featureWhatsappIntegration": "Integración con WhatsApp",

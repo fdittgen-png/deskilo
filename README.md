@@ -172,9 +172,9 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 | Audience | Guides |
 | --- | --- |
-| Business owners | [Product specification](docs/SPECIFICATION.md) · [Capabilities and evidence](docs/product/CAPABILITIES.md) |
+| Business owners | [Product specification](docs/SPECIFICATION.md) · [Capabilities and evidence](docs/product/CAPABILITIES.md) · [Country coverage](docs/domain/COUNTRY_COVERAGE.md) |
 | Operators | [Operations and recovery](docs/guides/OPERATIONS.md) · [Releasing](docs/guides/RELEASING.md) · [F-Droid](docs/guides/fdroid.md) |
-| Developers | [Implementation](docs/wiki/Implementation.md) · [Technical reference](docs/wiki/Technical-Reference.md) |
+| Developers | [Implementation](docs/wiki/Implementation.md) · [Technical reference](docs/wiki/Technical-Reference.md) · [Adding a country](docs/guides/ADDING_A_COUNTRY.md) |
 | Architects | [Architecture](docs/wiki/Architecture.md) · [Decision records](docs/decisions/) |
 
 [Browse the project wiki](https://github.com/fdittgen-png/deskilo/wiki)

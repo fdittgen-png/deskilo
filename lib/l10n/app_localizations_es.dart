@@ -10413,6 +10413,63 @@ class AppLocalizationsEs extends AppLocalizations {
   String get courtesyNone => 'Ninguno';
 
   @override
+  String coverageCatalogueOnly(String operation, String country) {
+    return '$operation: solo en el catálogo. $country figura en el catálogo, pero no hay ningún módulo suyo instalado. Compruebe cada obligación con su asesor fiscal.';
+  }
+
+  @override
+  String coverageNeedsSetup(String operation, String subject) {
+    return '$operation: requiere configuración. $subject está instalado y no configurado en este espacio. Introduzca sus datos en los ajustes de la plataforma de facturación electrónica.';
+  }
+
+  @override
+  String coverageNotApplicable(String operation, String country) {
+    return '$operation: no aplicable. La norma no se aplica en $country.';
+  }
+
+  @override
+  String get coverageOpCounterSale => 'Venta en caja';
+
+  @override
+  String get coverageOpEinvoiceGeneration => 'Fichero de factura electrónica';
+
+  @override
+  String get coverageOpEinvoiceTransmission =>
+      'Transmisión de la factura electrónica';
+
+  @override
+  String get coverageOpFiscalCounterSale => 'Venta en caja con registro fiscal';
+
+  @override
+  String coverageQualified(String operation, String subject) {
+    return '$operation: cualificado. Sigue $subject y su aceptación consta.';
+  }
+
+  @override
+  String coverageStale(String operation, String subject) {
+    return '$operation: desactualizado. La prueba registrada ya no corresponde a $subject. Revise el resultado antes de confiar en él.';
+  }
+
+  @override
+  String get coverageSubjectCounterRegistry =>
+      'el registro de cajas del servidor';
+
+  @override
+  String coverageTestOnly(String operation, String subject) {
+    return '$operation: solo en pruebas. Sigue $subject; está probado aquí y no consta ninguna aceptación. Revise el resultado antes de confiar en él.';
+  }
+
+  @override
+  String coverageUnavailable(String operation, String country) {
+    return '$operation: no disponible. $country lo exige y nada instalado aquí lo cubre. Use para ello el servicio de la administración o de un proveedor.';
+  }
+
+  @override
+  String coverageUnknown(String operation, String country) {
+    return '$operation: desconocido. Nada aquí indica si $country lo exige, lo que no lo hace opcional. Compruebe la obligación con su asesor fiscal.';
+  }
+
+  @override
   String coverageVatFilingCatalogueOnly(String country) {
     return 'Fichero de la declaración de IVA: solo en el catálogo. $country figura en el catálogo, pero no hay ningún módulo suyo instalado: no se escribe nada propio del país. Compruebe cada obligación con su asesor fiscal.';
   }
@@ -16411,7 +16468,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Cuentas de tableta de pared bloqueadas en el plano en vivo; los miembros actúan con credencial.';
+      'Cuentas de tableta de pared: los miembros actúan con credencial en el plano en vivo o registran su llegada a la sesión en la entrada. Lista cuando las plazas o las sesiones están activas.';
 
   @override
   String get featureLess => 'Menos';
@@ -24783,6 +24840,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kioskDone => 'Listo — todo en orden.';
 
   @override
+  String get kioskDoorBackToPlan => 'Volver al plano';
+
+  @override
+  String get kioskDoorButton => 'Registro de sesiones';
+
+  @override
+  String get kioskDoorCheckedIn => 'Su llegada está registrada';
+
+  @override
+  String get kioskDoorLost =>
+      'La respuesta no llegó. Presente de nuevo su credencial: su llegada no se registrará dos veces.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Presente su credencial para registrar su llegada a la sesión.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'Esta tableta ya no puede registrar llegadas. Diríjase al personal, por favor.';
+
+  @override
+  String get kioskDoorTitle => 'Registro de sesiones';
+
+  @override
   String get kioskEnrolAction => 'Registrar este dispositivo';
 
   @override
@@ -24854,6 +24935,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'No hay ningún registro activo — puede que el plano se acabe de actualizar.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Aún no hay nada que registrar: esta empresa no reserva plazas ni sesiones.';
 
   @override
   String get kioskPeriodCheckInHint =>
@@ -38789,6 +38874,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Ajustar al ancho';
+
+  @override
+  String reportPreviewGlyphGap(String characters) {
+    return 'No se imprime: la fuente del documento no tiene glifo para $characters. Estos caracteres faltan en el PDF.';
+  }
 
   @override
   String reportPreviewOfInvoice(String number, String period) {

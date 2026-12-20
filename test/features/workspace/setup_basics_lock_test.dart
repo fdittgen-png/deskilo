@@ -7,6 +7,7 @@
 // or currency first names what will become fixed: Cancel saves nothing,
 // Save stores it; the stored pair saves without asking.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/features/money/presentation/widgets/country_coverage_notice.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,5 +114,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('lock-confirm-save')));
     await tester.pumpAndSettle();
     expect(workspace.lastLocaleUpdate, ['ws-1', 'FR', 'EUR', 'Europe/Berlin']);
+  });
+
+  testWidgets('the country being chosen says what its filing and e-invoicing '
+      'can do here, before it is saved', (tester) async {
+    await _open(tester, moneyRecorded: false);
+    expect(find.byKey(const ValueKey('coverage-notices-FR')), findsOneWidget);
+    expect(
+      find.byType(CoverageNotice),
+      findsNWidgets(setupCoverageOperations.length),
+    );
   });
 }

@@ -39,6 +39,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 **Bon à savoir**
 
 - L’application liste de nombreux pays, mais l’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne. Ailleurs, vous gardez les relevés et émettez les factures en dehors de l’application.
+- Ce que chaque pays permet dans cette version, opération par opération (déclaration de TVA, factures électroniques, la caisse), figure dans le [tableau de couverture par pays](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Un site dans un autre pays avec la devise de l’espace reste un site de cet espace ; une autre devise en fait une maison, une entreprise à part entière avec les règles de son pays : utilisez **Ajouter une maison à l’étranger** (voir [Organisation](help:user.workspace.settings.organisation)).
 - La langue de l’espace n’est pas la langue de votre propre application, qui se trouve dans vos réglages personnels.
 
 **Voir aussi :** [Pays](help:user.workspace.settings.country) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone) · [Langue de l’espace](help:user.workspace.settings.language)

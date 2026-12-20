@@ -5375,6 +5375,7 @@ Vous voulez une tablette près de la porte où l'on pointe avec un badge.
 - Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.
 - Les badges ont leurs propres fonctionnalités, **Badges RFID / NFC** et badges QR, toutes deux sous **Mode borne**.
 - Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.
+- Avec **Cours et rendez-vous** activés, la tablette enregistre aussi l’arrivée aux séances. Une entreprise avec des places garde son plan et propose **Pointage des séances** dans le coin ; un studio sans places affiche le pointage seul. La personne présente son badge et son arrivée est enregistrée sur sa place dans la séance ouverte en ce moment. Un badge inconnu ou retiré, une personne sans séance ouverte et une tablette qui n’est plus une borne sont refusés, chacun avec sa raison. Si la réponse n’arrive pas, présenter à nouveau le badge est sans risque : personne n’est enregistré deux fois.
 
 **Voir aussi:** [Pointage par badge NFC](help:user.badges.nfc) · [Codes QR des espaces (PDF)](help:user.workspace.export.space-qr)
 
@@ -8840,6 +8841,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 **Bon à savoir**
 
 - L’application liste de nombreux pays, mais l’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne. Ailleurs, vous gardez les relevés et émettez les factures en dehors de l’application.
+- Ce que chaque pays permet dans cette version, opération par opération (déclaration de TVA, factures électroniques, la caisse), figure dans le [tableau de couverture par pays](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Un site dans un autre pays avec la devise de l’espace reste un site de cet espace ; une autre devise en fait une maison, une entreprise à part entière avec les règles de son pays : utilisez **Ajouter une maison à l’étranger** (voir [Organisation](help:user.workspace.settings.organisation)).
 - La langue de l’espace n’est pas la langue de votre propre application, qui se trouve dans vos réglages personnels.
 
 **Voir aussi :** [Pays](help:user.workspace.settings.country) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone) · [Langue de l’espace](help:user.workspace.settings.language)

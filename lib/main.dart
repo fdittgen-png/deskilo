@@ -11,6 +11,7 @@ import 'app/app_initializer.dart';
 import 'app/board_install_wiring.dart';
 import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
+import 'app/country_coverage_wiring.dart';
 import 'app/feature_sheets_wiring.dart';
 import 'app/finance_hosts_wiring.dart';
 import 'app/member_roles_wiring.dart';
@@ -149,7 +150,7 @@ Future<void> main() async {
         audienceMembersFromReservations, // #2575
         myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
         pendingAdmissionsFromMe, // #3696
-        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #2557, #4690, #4935
+        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, countryChoiceNoticeFromMoney, // #2557, #4690, #4935; the coverage beside a country choice
         financeHomeFromMe, // #3556
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165

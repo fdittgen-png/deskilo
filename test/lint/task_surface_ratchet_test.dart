@@ -23,7 +23,7 @@ import 'lint_sources.dart';
 /// sheets open as tasks (#4795 slice 5); 6 once the sign-in, workspace, messenger, assistant, template and space sheets
 /// open as tasks (#4795 slice 10); 1 once the questions, validation policy, stock variants and mappings and seat
 /// properties editors take the kit's choices and open as tasks (#4795 slice 10).
-const int _formSheetCeiling = 1;
+const int _formSheetCeiling = 0;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(

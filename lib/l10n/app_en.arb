@@ -13717,6 +13717,122 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
+  "coverageCatalogueOnly": "{operation}: catalogue only. {country} is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.",
+  "@coverageCatalogueOnly": {
+    "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNeedsSetup": "{operation}: needs setup. {subject} is installed and not configured in this space. Enter its details in the e-invoicing platform settings.",
+  "@coverageNeedsSetup": {
+    "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageNotApplicable": "{operation}: not applicable. The rule does not apply in {country}.",
+  "@coverageNotApplicable": {
+    "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageOpCounterSale": "Sale at the till",
+  "@coverageOpCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpEinvoiceGeneration": "E-invoice file",
+  "@coverageOpEinvoiceGeneration": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpEinvoiceTransmission": "E-invoice transmission",
+  "@coverageOpEinvoiceTransmission": {
+    "description": "#5305 the operation name in a country coverage notice"
+  },
+  "coverageOpFiscalCounterSale": "Sale at the till with a fiscal register",
+  "@coverageOpFiscalCounterSale": {
+    "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageQualified": "{operation}: qualified. It follows {subject}, and its acceptance is recorded.",
+  "@coverageQualified": {
+    "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStale": "{operation}: stale. The recorded proof no longer matches {subject}. Check the result before you rely on it.",
+  "@coverageStale": {
+    "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageSubjectCounterRegistry": "the server's till registry",
+  "@coverageSubjectCounterRegistry": {
+    "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
+  },
+  "coverageTestOnly": "{operation}: test only. It follows {subject}; it is tested here, and no acceptance is recorded. Check the result before you rely on it.",
+  "@coverageTestOnly": {
+    "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnavailable": "{operation}: unavailable. {country} asks for it, and nothing installed here carries it. Use the authority's or a provider's own service for it.",
+  "@coverageUnavailable": {
+    "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnknown": "{operation}: unknown. Nothing here says whether {country} requires it, which does not make it optional. Check the obligation with your tax adviser.",
+  "@coverageUnknown": {
+    "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "coverageVatFilingCatalogueOnly": "VAT return file: catalogue only. {country} is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
@@ -21695,7 +21811,7 @@
   "@featureKioskMode": {
     "description": "Feature toggle: the wall-tablet module (0043)"
   },
-  "featureKioskModeDesc": "Wall-tablet accounts locked to the live plan; members act through badges.",
+  "featureKioskModeDesc": "Wall-tablet accounts: members act through badges on the live plan, or check in to their session at the door. Ready when places or sessions are on.",
   "@featureKioskModeDesc": {
     "description": "Subtitle of the kiosk-mode feature toggle"
   },
@@ -32523,6 +32639,34 @@
   "@kioskDone": {
     "description": "Success snackbar after a kiosk operation; the member is signed out already"
   },
+  "kioskDoorBackToPlan": "Back to the plan",
+  "@kioskDoorBackToPlan": {
+    "description": "Button on the door screen returning to the wall tablet's floor plan."
+  },
+  "kioskDoorButton": "Session check-in",
+  "@kioskDoorButton": {
+    "description": "Button on the wall tablet's floor plan opening the door check-in for sessions (a business with places and sessions)."
+  },
+  "kioskDoorCheckedIn": "You are checked in",
+  "@kioskDoorCheckedIn": {
+    "description": "Title of the confirmation after a badge checked a person in to their session at the door."
+  },
+  "kioskDoorLost": "The answer did not arrive. Please present your badge again: you will not be checked in twice.",
+  "@kioskDoorLost": {
+    "description": "At the door, when the check-in's answer was lost on the way back."
+  },
+  "kioskDoorPrompt": "Present your badge to check in to your session.",
+  "@kioskDoorPrompt": {
+    "description": "Instruction on the door screen of the wall tablet, above the badge reader."
+  },
+  "kioskDoorTabletRefused": "This tablet may no longer check people in. Please ask the staff.",
+  "@kioskDoorTabletRefused": {
+    "description": "Refusal at the door when the tablet's account is no longer an active wall tablet of the business, or the sessions are off."
+  },
+  "kioskDoorTitle": "Session check-in",
+  "@kioskDoorTitle": {
+    "description": "Title of the wall tablet's door screen, where a person checks in to their session with a badge."
+  },
   "kioskEnrolAction": "Enrol this device",
   "@kioskEnrolAction": {
     "description": "#3675 — the kiosk devices screen."
@@ -32607,6 +32751,10 @@
   "kioskNotCheckedIn": "No active check-in found — the plan may have just updated.",
   "@kioskNotCheckedIn": {
     "description": "Kiosk error when a check-out finds no active check-in (#430)"
+  },
+  "kioskNothingToCheckIn": "Nothing to check in to yet: this business books neither places nor sessions.",
+  "@kioskNothingToCheckIn": {
+    "description": "Wall tablet with the terminal on while neither place booking nor sessions are on."
   },
   "kioskPeriodCheckInHint": "Until when will you stay? Checking in starts now.",
   "@kioskPeriodCheckInHint": {
@@ -50534,6 +50682,15 @@
   "reportPreviewFit": "Fit the width",
   "@reportPreviewFit": {
     "description": "#1217 the quick preview button that returns to the whole-width fit it opened at"
+  },
+  "reportPreviewGlyphGap": "Not printed: the document's font has no glyph for {characters}. These characters are left out of the PDF.",
+  "@reportPreviewGlyphGap": {
+    "description": "Warning above the quick preview of a document: characters the PDF's embedded fonts cannot draw. characters lists each one as the character and its code point, for example \"א (U+05D0)\", joined by commas; it is not a count.",
+    "placeholders": {
+      "characters": {
+        "type": "String"
+      }
+    }
   },
   "reportPreviewOfInvoice": "Quick preview — {number}, {period}",
   "@reportPreviewOfInvoice": {

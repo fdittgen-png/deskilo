@@ -105,11 +105,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> earlyFeatureManifest = {
     defaultOn: false,
     requires: WorkspaceFeature.levelBooking,
   ),
-  // The wall tablet module (0043): kiosk accounts, badge check-in.
+  // The wall tablet module (0043): kiosk accounts, badge check-in. A root:
+  // the terminal serves places, sessions or both, and a single parent cannot
+  // say "places or sessions". Which surface it shows is kioskTerminalOf's
+  // answer; a tablet with neither shows that nothing is set up.
   WorkspaceFeature.kioskMode:
       FeatureManifestEntry(
       feature: WorkspaceFeature.kioskMode,
-      requires: WorkspaceFeature.placeBooking,
       surface: FeatureSurface.kiosk,
       tier: FeatureTier.platform,
     ),

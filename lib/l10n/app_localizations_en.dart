@@ -10354,6 +10354,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courtesyNone => 'None';
 
   @override
+  String coverageCatalogueOnly(String operation, String country) {
+    return '$operation: catalogue only. $country is in the catalogue, but no module of it is installed. Check each obligation with your tax adviser.';
+  }
+
+  @override
+  String coverageNeedsSetup(String operation, String subject) {
+    return '$operation: needs setup. $subject is installed and not configured in this space. Enter its details in the e-invoicing platform settings.';
+  }
+
+  @override
+  String coverageNotApplicable(String operation, String country) {
+    return '$operation: not applicable. The rule does not apply in $country.';
+  }
+
+  @override
+  String get coverageOpCounterSale => 'Sale at the till';
+
+  @override
+  String get coverageOpEinvoiceGeneration => 'E-invoice file';
+
+  @override
+  String get coverageOpEinvoiceTransmission => 'E-invoice transmission';
+
+  @override
+  String get coverageOpFiscalCounterSale =>
+      'Sale at the till with a fiscal register';
+
+  @override
+  String coverageQualified(String operation, String subject) {
+    return '$operation: qualified. It follows $subject, and its acceptance is recorded.';
+  }
+
+  @override
+  String coverageStale(String operation, String subject) {
+    return '$operation: stale. The recorded proof no longer matches $subject. Check the result before you rely on it.';
+  }
+
+  @override
+  String get coverageSubjectCounterRegistry => 'the server\'s till registry';
+
+  @override
+  String coverageTestOnly(String operation, String subject) {
+    return '$operation: test only. It follows $subject; it is tested here, and no acceptance is recorded. Check the result before you rely on it.';
+  }
+
+  @override
+  String coverageUnavailable(String operation, String country) {
+    return '$operation: unavailable. $country asks for it, and nothing installed here carries it. Use the authority\'s or a provider\'s own service for it.';
+  }
+
+  @override
+  String coverageUnknown(String operation, String country) {
+    return '$operation: unknown. Nothing here says whether $country requires it, which does not make it optional. Check the obligation with your tax adviser.';
+  }
+
+  @override
   String coverageVatFilingCatalogueOnly(String country) {
     return 'VAT return file: catalogue only. $country is in the catalogue, but no module of it is installed: nothing country-specific is written. Check each obligation with your tax adviser.';
   }
@@ -16297,7 +16353,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Wall-tablet accounts locked to the live plan; members act through badges.';
+      'Wall-tablet accounts: members act through badges on the live plan, or check in to their session at the door. Ready when places or sessions are on.';
 
   @override
   String get featureLess => 'Less';
@@ -24612,6 +24668,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kioskDone => 'Done — you\'re all set.';
 
   @override
+  String get kioskDoorBackToPlan => 'Back to the plan';
+
+  @override
+  String get kioskDoorButton => 'Session check-in';
+
+  @override
+  String get kioskDoorCheckedIn => 'You are checked in';
+
+  @override
+  String get kioskDoorLost =>
+      'The answer did not arrive. Please present your badge again: you will not be checked in twice.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Present your badge to check in to your session.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'This tablet may no longer check people in. Please ask the staff.';
+
+  @override
+  String get kioskDoorTitle => 'Session check-in';
+
+  @override
   String get kioskEnrolAction => 'Enrol this device';
 
   @override
@@ -24682,6 +24762,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'No active check-in found — the plan may have just updated.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Nothing to check in to yet: this business books neither places nor sessions.';
 
   @override
   String get kioskPeriodCheckInHint =>
@@ -38515,6 +38599,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportPreviewFit => 'Fit the width';
+
+  @override
+  String reportPreviewGlyphGap(String characters) {
+    return 'Not printed: the document\'s font has no glyph for $characters. These characters are left out of the PDF.';
+  }
 
   @override
   String reportPreviewOfInvoice(String number, String period) {

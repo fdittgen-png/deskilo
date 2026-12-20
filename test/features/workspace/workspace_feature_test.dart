@@ -464,14 +464,13 @@ void main() {
 
   group('#800 — dependencies activate with the feature that needs them', () {
     test('the requirement chain reads upwards, nearest parent first', () {
-      // badgeSignIn needs nfcBadges, which needs kioskMode, which needs
-      // the places (#3550).
+      // badgeSignIn needs nfcBadges, which needs kioskMode; the terminal is a
+      // root since it serves places or sessions, so the chain ends there.
       expect(
         requirementChain(WorkspaceFeature.badgeSignIn),
         [
           WorkspaceFeature.nfcBadges,
           WorkspaceFeature.kioskMode,
-          WorkspaceFeature.placeBooking,
         ],
       );
       expect(requirementChain(WorkspaceFeature.moneyTab), isEmpty);
