@@ -72,6 +72,7 @@ DesKilo speaks five languages: **English (canonical), French, German, Spanish an
 - The key-parity test fails CI if any locale lacks a key that `app_en.arb` has.
 - The user guides exist in all five languages; a native proofreader is as welcome as a developer.
 - Adding a language follows [Adding a language](docs/guides/ADDING_A_LANGUAGE.md): the bundles are the one list, and `test/lint/locale_lists_test.dart` names every place that still lists the old ones.
+- Adding a country follows [Adding a country](docs/guides/ADDING_A_COUNTRY.md): reference data first, a module only where data cannot say it, and `test/lint/country_registration_test.dart` checks the registration.
 
 ## Documentation
 
