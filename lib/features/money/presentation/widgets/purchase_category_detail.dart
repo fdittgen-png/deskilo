@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The expense category of a purchase in its detail, only while the business keeps its expense categories. A draft
-// bill, for who may capture bills, changes it there through the bill's own save; any other document shows its name.
+// bill, for who may capture bills, changes it there (the category alone); any other document shows its name.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

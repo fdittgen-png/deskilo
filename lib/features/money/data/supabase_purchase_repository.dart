@@ -38,29 +38,18 @@ class SupabasePurchaseRepository implements PurchaseRepository {
     return [for (final r in rows) PurchaseSummary.fromRow(r)];
   }
 
+  /// The document in one call: `purchase_detail_v1` names its expense category id beside its label, so the detail
+  /// needs no second read of the purchase row.
   @override
   Future<PurchaseDetail> fetchDetail(
     String workspaceId,
     String purchaseId,
   ) async {
-    // The detail command does not name the document's expense category; the row the purchase list reads does,
-    // under the same reading rights. Read beside it, so the detail shows the category without another command.
-    final (json, row) = await (
-      _client.rpc<Object?>(
-        'purchase_detail_v1',
-        params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
-      ),
-      _client
-          .from(ServerTable.purchaseDocuments)
-          .select('category_id')
-          .eq('workspace_id', workspaceId)
-          .eq('id', purchaseId)
-          .maybeSingle(),
-    ).wait;
-    final categoryId = row?['category_id'];
-    return PurchaseDetail.fromJson(
-      json is Map<String, Object?> && categoryId != null ? {...json, 'category_id': categoryId} : json,
+    final json = await _client.rpc<Object?>(
+      'purchase_detail_v1',
+      params: {'p_workspace_id': workspaceId, 'p_purchase_id': purchaseId},
     );
+    return PurchaseDetail.fromJson(json);
   }
 
   @override
@@ -340,6 +329,28 @@ class SupabasePurchaseRepository implements PurchaseRepository {
       json,
       context: 'save_purchase_draft_v1',
     ).string('purchase_id');
+  }
+
+  /// The category alone, through `set_purchase_category_v1`: the draft save would rewrite every field from what it is
+  /// sent. The answer is the server's, read back as it stands.
+  @override
+  Future<PurchaseCategorySet> setBillCategory(
+    String workspaceId,
+    String requestId,
+    PurchaseBillCategoryChange change,
+  ) async {
+    final json = await _client.rpc<Object?>(
+      'set_purchase_category_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_document_id': change.purchaseId,
+        'p_category_id': change.categoryId,
+        'p_revision': change.expectedRevision,
+        'p_request_id': requestId,
+      },
+    );
+    final r = JsonReader.of(json, context: 'set_purchase_category_v1');
+    return (revision: r.integer('revision'), categoryId: r.stringOrNull('category_id'));
   }
 
   /// Read under the tables' own policies: a member sees the space's plan.

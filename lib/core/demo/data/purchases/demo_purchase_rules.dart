@@ -87,8 +87,8 @@ PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRest
 /// [d] in [state], everything else as it was.
 PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) => _restated(d, state: state);
 
-/// The draft [d] saved again under [categoryId] (null: none), as the server's save of a draft stores it: its next
-/// revision, everything else as it was.
+/// The draft [d] filed under [categoryId] (null: none), as `set_purchase_category_v1` stores it: its next revision,
+/// everything else as it was.
 PurchaseDetail demoRefiled(PurchaseDetail d, String? categoryId) =>
     _restated(d, category: (id: categoryId), revision: d.revision + 1);
 
