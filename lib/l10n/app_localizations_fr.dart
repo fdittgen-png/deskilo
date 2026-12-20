@@ -10401,6 +10401,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get courtesyNone => 'Aucune';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'Fichier de déclaration de TVA : catalogue seulement. $country figure au catalogue, mais aucun de ses modules n\'est installé : rien de propre au pays n\'est écrit. Vérifiez chaque obligation avec votre conseiller fiscal.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'Fichier de déclaration de TVA : à configurer. Complétez l\'identité légale que demande le fichier de déclaration de $country.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'Fichier de déclaration de TVA : sans objet. $country taxe les ventes, pas la valeur ajoutée : aucun fichier de déclaration de TVA ne s\'applique.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'Fichier de déclaration de TVA : qualifié. Il suit $module, et son acceptation est enregistrée.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus à $module. Vérifiez le fichier avant de le déposer.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'Fichier de déclaration de TVA : en test seulement. Il suit $module ; il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'Fichier de déclaration de TVA : indisponible. Aucun module installé n\'écrit le fichier de déclaration de $country, bien que ses taux de TVA soient connus. Préparez la déclaration ci-dessous et déposez-la sur le portail de l\'administration.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'Fichier de déclaration de TVA : inconnu. La référence fiscale ne pose aucune règle de TVA pour $country : on ne sait pas ici si une déclaration est due. Vérifiez l\'obligation avec votre conseiller fiscal.';
+  }
+
+  @override
   String get createHostAvailable => 'Accepte de nouvelles entreprises';
 
   @override

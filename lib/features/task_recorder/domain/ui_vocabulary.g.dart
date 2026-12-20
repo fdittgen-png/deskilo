@@ -6036,6 +6036,7 @@ const Set<String> uiKeys = {
   'vat-choice',
   'vat-decl',
   'vat-decl-basis',
+  'vat-decl-coverage',
   'vat-decl-filed-confirm',
   'vat-decl-generate',
   'vat-decl-open-vat-settings',

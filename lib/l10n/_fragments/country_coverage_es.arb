@@ -1,0 +1,75 @@
+{
+  "@@locale": "es",
+  "coverageVatFilingNotApplicable": "Fichero de la declaración de IVA: no aplicable. {country} grava las ventas, no el valor añadido: no se aplica ningún fichero de declaración de IVA.",
+  "@coverageVatFilingNotApplicable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnknown": "Fichero de la declaración de IVA: desconocido. La referencia fiscal no fija ninguna regla de IVA para {country}, así que aquí no se sabe si se debe una declaración. Compruebe la obligación con su asesor fiscal.",
+  "@coverageVatFilingUnknown": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingUnavailable": "Fichero de la declaración de IVA: no disponible. Ningún módulo instalado escribe el fichero de declaración de {country}, aunque se conocen sus tipos de IVA. Prepare la declaración abajo y preséntela en el portal de la administración.",
+  "@coverageVatFilingUnavailable": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingNeedsSetup": "Fichero de la declaración de IVA: requiere configuración. Complete la identidad legal que pide el fichero de declaración de {country}.",
+  "@coverageVatFilingNeedsSetup": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingTestOnly": "Fichero de la declaración de IVA: solo en pruebas. Sigue {module}; está probado aquí y no consta ninguna aceptación por la administración. Revise el fichero antes de presentarlo.",
+  "@coverageVatFilingTestOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingQualified": "Fichero de la declaración de IVA: cualificado. Sigue {module} y consta su aceptación.",
+  "@coverageVatFilingQualified": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingStale": "Fichero de la declaración de IVA: prueba caducada. La prueba registrada ya no corresponde a {module}. Revise el fichero antes de presentarlo.",
+  "@coverageVatFilingStale": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module. the placeholder is the module id and format version of the writer",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageVatFilingCatalogueOnly": "Fichero de la declaración de IVA: solo en el catálogo. {country} figura en el catálogo, pero no hay ningún módulo suyo instalado: no se escribe nada propio del país. Compruebe cada obligación con su asesor fiscal.",
+  "@coverageVatFilingCatalogueOnly": {
+    "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  }
+}

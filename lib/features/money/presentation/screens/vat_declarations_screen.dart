@@ -50,6 +50,7 @@ import '../vat_tax_point_labels.dart';
 import '../widgets/hmrc_submit_sheet.dart';
 import '../widgets/vat_declaration_card.dart';
 import '../widgets/vat_declaration_period_field.dart';
+import '../widgets/vat_filing_coverage_notice.dart';
 import '../widgets/vat_mark_filed_dialog.dart';
 import '../widgets/vat_regime_gate.dart';
 import '../widgets/vat_tax_point_notice.dart';
@@ -438,6 +439,8 @@ class _VatDeclarationsScreenState
                         invoiceLegal: workspace.invoiceLegal,
                       ),
                 ),
+                if (watchWorkspaceTaxReference(ref) case final reference? when workspace != null) // #5116
+                  VatFilingCoverageNotice(country: workspace.countryCode, reference: reference, day: now.toIso8601String().substring(0, 10)),
                 InlineBanner(
                   key: const ValueKey('vat-decl-period-note'),
                   icon: Icons.date_range_outlined,

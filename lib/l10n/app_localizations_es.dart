@@ -10353,6 +10353,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get courtesyNone => 'Ninguno';
 
   @override
+  String coverageVatFilingCatalogueOnly(String country) {
+    return 'Fichero de la declaración de IVA: solo en el catálogo. $country figura en el catálogo, pero no hay ningún módulo suyo instalado: no se escribe nada propio del país. Compruebe cada obligación con su asesor fiscal.';
+  }
+
+  @override
+  String coverageVatFilingNeedsSetup(String country) {
+    return 'Fichero de la declaración de IVA: requiere configuración. Complete la identidad legal que pide el fichero de declaración de $country.';
+  }
+
+  @override
+  String coverageVatFilingNotApplicable(String country) {
+    return 'Fichero de la declaración de IVA: no aplicable. $country grava las ventas, no el valor añadido: no se aplica ningún fichero de declaración de IVA.';
+  }
+
+  @override
+  String coverageVatFilingQualified(String module) {
+    return 'Fichero de la declaración de IVA: cualificado. Sigue $module y consta su aceptación.';
+  }
+
+  @override
+  String coverageVatFilingStale(String module) {
+    return 'Fichero de la declaración de IVA: prueba caducada. La prueba registrada ya no corresponde a $module. Revise el fichero antes de presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingTestOnly(String module) {
+    return 'Fichero de la declaración de IVA: solo en pruebas. Sigue $module; está probado aquí y no consta ninguna aceptación por la administración. Revise el fichero antes de presentarlo.';
+  }
+
+  @override
+  String coverageVatFilingUnavailable(String country) {
+    return 'Fichero de la declaración de IVA: no disponible. Ningún módulo instalado escribe el fichero de declaración de $country, aunque se conocen sus tipos de IVA. Prepare la declaración abajo y preséntela en el portal de la administración.';
+  }
+
+  @override
+  String coverageVatFilingUnknown(String country) {
+    return 'Fichero de la declaración de IVA: desconocido. La referencia fiscal no fija ninguna regla de IVA para $country, así que aquí no se sabe si se debe una declaración. Compruebe la obligación con su asesor fiscal.';
+  }
+
+  @override
   String get createHostAvailable => 'Acepta nuevos negocios';
 
   @override
