@@ -131,7 +131,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 do $s$ begin perform pg_temp.seed(); end $s$;
 
-select is(pg_temp.as_json('owner', format('select public.pay_bill_from_bank_line_v1(%L, %L, 0, %L)',
+select is(pg_temp.as_json('owner', format('select public.pay_bill_from_bank_line_v1(%L, %L, 1, %L)',
             pg_temp.v('d1'), pg_temp.v('ob'), '00000000-0000-4000-8000-0000086401a1')) ->> 'status',
           'reconciled', 'the debit of 300.00 pays the bill');
 
