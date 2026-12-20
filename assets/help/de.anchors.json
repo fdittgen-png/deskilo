@@ -122,6 +122,7 @@
   "user.money.guest-passes": "Einen Gästepass verkaufen und widerrufen",
   "user.money.purchases": "Die Seite Einkauf und Einkauf / Ausgabe hinzufügen",
   "user.money.purchases.bills": "Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung",
+  "user.money.purchases.category": "Die Kategorie einer Lieferantenrechnung",
   "user.money.purchases.to-pay": "Was der Raum schuldet: Zu zahlen",
   "user.money.purchases.lease": "Der Mietvertrag der Räume",
   "user.money.purchases.commitments": "Mietfälligkeiten und die Rechnungen, die sie decken",

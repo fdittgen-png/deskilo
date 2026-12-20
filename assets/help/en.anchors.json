@@ -122,6 +122,7 @@
   "user.money.guest-passes": "Sell and revoke a guest pass",
   "user.money.purchases": "The Purchases page and Add purchase / expense",
   "user.money.purchases.bills": "A supplier bill, from capture to approval",
+  "user.money.purchases.category": "The category of a supplier bill",
   "user.money.purchases.to-pay": "What the space owes: To pay",
   "user.money.purchases.lease": "The premises lease",
   "user.money.purchases.commitments": "Rent commitments and the bills that meet them",
