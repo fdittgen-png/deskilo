@@ -4,12 +4,14 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -26,6 +28,7 @@ import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
 import 'class_booked_dialog.dart';
+import 'class_buy_dialog.dart';
 import 'class_filter_rows.dart';
 
 class ClassDirectoryButton extends StatelessWidget {
@@ -91,12 +94,15 @@ class _DirectoryState extends ConsumerState<_Directory> {
     if (mounted) setState(() => feed = next);
   }
 
-  void reload([int delta = 0]) {
+  /// Reads the page [delta] rows on (0: the same page again), whatever was sent or bought before, and frees the
+  /// actions; done once the page has answered, so what follows reads the server's answer.
+  Future<void> reload([int delta = 0]) async {
     setState(() {
       offset += delta;
+      busy = false;
       feed = const AsyncLoading();
     });
-    unawaited(load());
+    await load();
   }
 
   /// Sends [command], then reads the page again; true when the command was done.
@@ -117,13 +123,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
       TraceLogger.instance.warn('sessions', 'a class directory command failed', error: error, stackTrace: st);
       if (mounted) AppSnack.error(context, knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed);
     } finally {
-      if (mounted) {
-        setState(() {
-          busy = false;
-          feed = const AsyncLoading();
-        });
-        await load();
-      }
+      if (mounted) await reload();
     }
     return done;
   }
@@ -131,8 +131,14 @@ class _DirectoryState extends ConsumerState<_Directory> {
   /// #3634 -- books [row]; once booked, the confirmation names the business, the time in its zone and the free
   /// cancellation, read back from the page (the server's answer, never the row tapped).
   Future<void> book(ClassListing row) async {
-    final l = context.l10n;
     if (!await send(() => directory.reserve(row.workspace, row.id, null)) || !mounted) return;
+    await confirmBooked(row);
+  }
+
+  /// Tells what the page now says of [row] once it was booked: the confirmation with its calendar file, or a word for
+  /// a place on the waiting list.
+  Future<void> confirmBooked(ClassListing row) async {
+    final l = context.l10n;
     final now = feed.value?.items.where((r) => r.id == row.id).firstOrNull;
     if (now == null || now.state != SessionBookingState.booked) {
       AppSnack.success(
@@ -145,6 +151,31 @@ class _DirectoryState extends ConsumerState<_Directory> {
       context: context,
       builder: (dialog) => ClassBookedDialog(row: now, format: format, onCalendar: () => unawaited(addToCalendar(now))),
     );
+  }
+
+  /// Opens the purchase of a place in [row]: its pass, or the purchase pending for it. The page is read again when the
+  /// dialog closes, since the place may now be held, booked or let go; a class booked from there is confirmed as one
+  /// booked here.
+  Future<void> buy(ClassListing row) async {
+    final router = GoRouter.maybeOf(context);
+    final outcome = await showAppDialog<ClassBuyOutcome>(
+      context: context,
+      builder: (dialog) => ClassBuyDialog(
+        directory: directory,
+        row: row,
+        format: format,
+        now: ref.read(clockProvider).now,
+        // the person's invoices of that business, where the payment path pays the purchase's invoice
+        onPay: (_) => router?.push('${Routes.accountActivity}?workspace=${row.workspace}'),
+      ),
+    );
+    if (!mounted) return;
+    ref
+      ..invalidate(upcomingSessionsProvider)
+      ..invalidate(memberSessionBookingsProvider)
+      ..invalidate(mySessionsComposerProvider);
+    await reload();
+    if (outcome != null && mounted) await confirmBooked(row);
   }
 
   /// #3634 -- the booked [row] as a calendar file, handed out the way this platform can.
@@ -307,19 +338,30 @@ class _DirectoryState extends ConsumerState<_Directory> {
         ]),
       ],
       SessionBookingState.waiting => [Text(l.sessionBookingJoinedUnnumbered)],
-      SessionBookingState.held => [Text(l.sessionBookingYouAreIn)],
+      // a place held while its pass is paid: the purchase is read again from the server and resumed or released there
+      SessionBookingState.held => [
+        Text(l.classBuyPending),
+        TextButton(key: ValueKey('class-buy-resume-${row.id}'), onPressed: () => unawaited(buy(row)),
+            child: named(l.classBuyResume)),
+      ],
       _ => [
-        FilledButton(
-          key: ValueKey('class-book-${row.id}'),
-          onPressed: row.bookable
-              ? () => unawaited(book(row))
-              : null,
-          child: named(switch (row.state) {
-            SessionBookingState.offered => l.sessionBookingTakePlace,
-            _ when row.left == 0 => l.sessionBookingFull(0),
-            _ => l.sessionBookingBook,
-          }),
-        ),
+        Wrap(spacing: AppSpacing.sm, children: [
+          FilledButton(
+            key: ValueKey('class-book-${row.id}'),
+            onPressed: row.bookable
+                ? () => unawaited(book(row))
+                : null,
+            child: named(switch (row.state) {
+              SessionBookingState.offered => l.sessionBookingTakePlace,
+              _ when row.left == 0 => l.sessionBookingFull(0),
+              _ => l.sessionBookingBook,
+            }),
+          ),
+          // a priced class: Book uses what the person holds, Buy sells a pass that pays for it and holds the place
+          if (row.price > 0 && row.left > 0 && row.state != SessionBookingState.offered)
+            OutlinedButton(key: ValueKey('class-buy-${row.id}'), onPressed: () => unawaited(buy(row)),
+                child: named(l.classBuyAction)),
+        ]),
       ],
     };
   }

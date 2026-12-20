@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Buying a place in a class from the class directory: the dialog reads the server's offer for the class and shows the
+// seller, the pass and its total, the free cancellation and how long the place is held while it is paid. Bought, the
+// place is held and the dialog shows the purchase to pay -- its invoice, its total and the time left -- with Pay and
+// Release. A purchase still pending is read again from the server whenever the dialog opens, so it survives a reload.
+// A class the person's pass already pays for is booked from here directly. Nothing here judges a rule: the server
+// answers, the dialog says what it answered.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../../core/i18n/app_format.dart';
+import '../../../core/ids/request_id.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../providers/class_directory_provider.dart';
+import 'class_booked_dialog.dart' show classBookedWords;
+
+/// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
+/// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)
+/// or releases it.
+class ClassBuyDialog extends StatefulWidget {
+  const ClassBuyDialog({
+    super.key,
+    required this.directory,
+    required this.row,
+    required this.format,
+    required this.now,
+    required this.onPay,
+  });
+
+  final ClassDirectory directory;
+  final ClassListing row;
+  final AppFormat format;
+
+  /// The clock the time left is read against.
+  final DateTime Function() now;
+
+  /// Takes the person to the invoice of [purchase], to pay it through the payment path.
+  final void Function(ClassPurchase purchase) onPay;
+
+  @override
+  State<ClassBuyDialog> createState() => _ClassBuyDialogState();
+}
+
+class _ClassBuyDialogState extends State<ClassBuyDialog> {
+  ClassBuyOffer? offer;
+  ClassPurchase? pending;
+  String? chosen;
+  String? problem;
+
+  /// True while the server is asked something; the offer is read when the dialog opens, so it starts asking.
+  bool busy = true;
+
+  /// One request per intent: a second tap of the same purchase is answered the same; a new one after a refusal is a
+  /// new request, since the server refuses one request id carrying another choice.
+  String request = newRequestId();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(ask('the class purchase offer could not be read', read, started: true));
+  }
+
+  /// Runs [task] against the server, the actions held while it runs; a failure is logged as [what] and said in the
+  /// dialog. [renew] takes a new request id after a failure, for a purchase the server refused. The task sets what
+  /// it read and the one rebuild after it shows it.
+  Future<void> ask(String what, Future<void> Function() task, {bool started = false, bool renew = false}) async {
+    if (!started) {
+      if (busy) return;
+      setState(() {
+        busy = true;
+        problem = null;
+      });
+    }
+    Object? failure;
+    try {
+      await task();
+    } on Object catch (error, st) {
+      TraceLogger.instance.warn('sessions', what, error: error, stackTrace: st);
+      failure = error;
+    }
+    if (!mounted) return;
+    setState(() {
+      busy = false;
+      if (failure != null) problem = refusal(failure);
+      if (failure != null && renew) request = newRequestId();
+    });
+  }
+
+  /// Reads the offer: the passes, the person's pending purchase and their late money, as the server has them now.
+  Future<void> read() async {
+    final next = await widget.directory.offer(widget.row.workspace, widget.row.id);
+    offer = next;
+    pending = next.pending;
+    chosen = next.products.firstOrNull?.id;
+  }
+
+  String refusal(Object error) => knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
+
+  /// Buys [product] (null books the class with what the person holds): a direct booking closes the dialog with its
+  /// outcome, a held place stays shown here to be paid.
+  Future<void> buy(String? product) => ask('a class purchase was refused', renew: true, () async {
+    final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product, requestId: request);
+    if (!mounted) return;
+    if (outcome.purchase == null) Navigator.of(context).pop(outcome);
+    pending = outcome.purchase;
+  });
+
+  /// Lets the held [purchase] go before it is paid; the dialog closes once the server has let it go.
+  Future<void> release(ClassPurchase purchase) => ask('a held class place could not be released', () async {
+    await widget.directory.release(widget.row.workspace, purchase.id);
+    if (!mounted) return;
+    AppSnack.success(context, context.l10n.classBuyReleased);
+    Navigator.of(context).pop();
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final material = MaterialLocalizations.of(context);
+    final offer = this.offer;
+    final pending = this.pending?.state == ClassPurchaseState.held ? this.pending : null;
+    final chosen = offer?.products.where((p) => p.id == this.chosen).firstOrNull;
+    return AlertDialog(
+      key: const ValueKey('class-buy'),
+      title: Text(l.classBuyTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.row.service, style: Theme.of(context).textTheme.titleMedium),
+            Text(classBookedWords(context, widget.format, widget.row).when),
+            if (busy && offer == null && problem == null) const Padding(padding: AppSpacing.smAll, child: LinearProgressIndicator()),
+            if (offer != null) ...details(offer, pending, chosen),
+            if (problem case final problem?)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(problem, key: const ValueKey('class-buy-problem'),
+                    style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(key: const ValueKey('class-buy-close'), onPressed: busy ? null : () => Navigator.of(context).pop(),
+            child: Text(material.closeButtonLabel)),
+        if (pending != null) ...[
+          TextButton(key: const ValueKey('class-buy-release'), onPressed: busy ? null : () => unawaited(release(pending)),
+              child: Text(l.classBuyRelease)),
+          FilledButton(key: const ValueKey('class-buy-pay'), onPressed: busy ? null : () => pay(pending),
+              child: Text(l.classBuyPay)),
+        ] else if (offer?.covered ?? false)
+          FilledButton(key: const ValueKey('class-buy-book'), onPressed: busy ? null : () => unawaited(buy(null)),
+              child: Text(l.sessionBookingBook))
+        else if (chosen != null)
+          FilledButton(key: const ValueKey('class-buy-confirm'), onPressed: busy ? null : () => unawaited(buy(chosen.id)),
+              child: Text(l.classBuyConfirm)),
+      ],
+    );
+  }
+
+  void pay(ClassPurchase purchase) {
+    Navigator.of(context).pop();
+    widget.onPay(purchase);
+  }
+
+  /// What the offer says: the seller always; then the held place to pay, or what pays for the class, or the passes to
+  /// choose from; and the person's late money last. The seller, the total and the time left are each one node a
+  /// screen reader stops on.
+  List<Widget> details(ClassBuyOffer offer, ClassPurchase? pending, ClassPassOption? chosen) {
+    final l = context.l10n;
+    final format = widget.format;
+    Widget spoken(String text, String key) => Semantics(container: true, child: Text(text, key: ValueKey(key)));
+    return [
+      const SizedBox(height: AppSpacing.sm),
+      spoken(l.classBuySeller(offer.seller), 'class-buy-seller'),
+      if (pending != null) ...[
+        Text(pending.product),
+        spoken(l.classBuyTotal(format.money(pending.totalMinor, currency: pending.currency)), 'class-buy-total'),
+        if (pending.number.isNotEmpty) Text(l.invoicePageTitle(pending.number)),
+        spoken(l.classBuyHeldUntil(pending.minutesLeft(widget.now()), format.time(pending.holdUntil)), 'class-buy-time-left'),
+        Text(l.classBuyCancelPolicy(offer.cancelHours)),
+      ] else if (offer.covered)
+        Text(l.classBuyCovered, key: const ValueKey('class-buy-covered'))
+      else if (offer.products.isEmpty)
+        Text(l.classBuyNoPass, key: const ValueKey('class-buy-no-pass'))
+      else ...[
+        const SizedBox(height: AppSpacing.sm),
+        Text(l.classBuyPass, style: Theme.of(context).textTheme.labelLarge),
+        Wrap(spacing: AppSpacing.sm, children: [
+          for (final p in offer.products)
+            ChoiceChip(
+              key: ValueKey('class-buy-pass-${p.id}'),
+              label: Text('${p.name} · ${format.money(p.priceMinor, currency: p.currency)}'),
+              selected: p.id == chosen?.id,
+              onSelected: busy ? null : (_) => setState(() => this.chosen = p.id),
+            ),
+        ]),
+        if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
+        Text(l.classBuyCancelPolicy(offer.cancelHours)),
+        Text(l.classBuyHoldFor(offer.holdMinutes)),
+      ],
+      for (final late in offer.late)
+        Text(l.classBuyLate(format.money(late.lateMinor, currency: late.currency), lateWord(late.lateState)),
+            key: ValueKey('class-buy-late-${late.id}')),
+    ];
+  }
+
+  /// What the business does with money that arrived after a hold ended; an outcome this app does not know reads as
+  /// not yet settled.
+  String lateWord(LateDepositState state) => switch (state) {
+    LateDepositState.refunded => context.l10n.classBuyLateRefunded,
+    LateDepositState.keptAsCredit => context.l10n.classBuyLateKept,
+    LateDepositState.open || LateDepositState.unknown => context.l10n.classBuyLateOpen,
+  };
+}

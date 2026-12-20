@@ -87,4 +87,20 @@ class InMemoryClassDirectory implements ClassDirectory {
       await book.cancel(workspace, requestId: newRequestId(), bookingId: cancel);
     }
   }
+
+  /// The Demo sells no pass: what its person holds pays for its classes, so the offer says so and books directly.
+  @override
+  Future<ClassBuyOffer> offer(String workspace, String session) async =>
+      ClassBuyOffer(seller: name(workspace), cancelHours: 0, holdMinutes: 0, covered: true);
+
+  @override
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) async {
+    final booked = await book.book(workspace, requestId: requestId, sessionId: session, memberId: member());
+    return ClassBuyOutcome(booking: booked.state);
+  }
+
+  /// No place is ever held for a purchase in the Demo, so there is none to release.
+  @override
+  Future<ClassPurchase> release(String workspace, String purchase) =>
+      throw StateError('the Demo holds no purchased place');
 }

@@ -25,7 +25,9 @@ begin
            valid_until = case when e.product ->> 'validity_days' is null then e.valid_until
                               else v_today + (e.product ->> 'validity_days')::int - 1 end,
            revision = e.revision + 1
-     where e.source_invoice_id = p_invoice_id and e.state = 'pending';
+     where e.source_invoice_id = p_invoice_id and e.state = 'pending'
+       -- a pass sold for a class place counts only once that place is paid: money after its hold ended activates nothing
+       and not exists (select 1 from public.session_place_purchases pp where pp.entitlement_id = e.id and pp.state <> 'paid');
   else
     update public.session_entitlements e
        set state = 'pending', revision = e.revision + 1

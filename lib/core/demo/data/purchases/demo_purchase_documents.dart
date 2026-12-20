@@ -36,9 +36,11 @@ class DemoPurchaseDocuments {
     );
   }
 
-  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. Its
-  /// category, a bill's by id and a member receipt's text read as a code, is one of the [offered] categories and
-  /// active, or the one the draft already holds (DKX01); a receipt keeps the id it resolved to and the server's text.
+  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
+  /// draft naming a document is first refused as the server refuses an edit (`demoRefuseDraftEdit`: an unknown
+  /// purchase, another member's receipt, a change of kind, a document no longer a draft, a stale revision). Its
+  /// category, a bill's by id and a member receipt's text read as a code, is then one of the [offered] categories and
+  /// active, or the one the draft already holds (DKX01); the draft keeps the id it resolved to and the server's text.
   ({String id, PurchaseDetail? saved, bool added}) save(
     String requestId,
     PurchaseDraft draft, {
@@ -49,6 +51,9 @@ class DemoPurchaseDocuments {
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
     final at = _b.doc(id);
+    if (draft.purchaseId != null) {
+      demoRefuseDraftEdit(_b.held, at, draft, submitter: _b.receiptSubmitter[id], actor: _b.actor());
+    }
     // a new draft holds nothing yet, so a retired category is refused on it: only a draft filed before keeps one
     final held = at < 0 ? null : _b.held[at].summary.categoryId;
     final resolved = switch (draft) {
@@ -56,13 +61,13 @@ class DemoPurchaseDocuments {
       PurchaseReceiptDraft(:final category) => demoResolveCategory(offered, text: category, held: held),
       _ => null,
     };
-    // a bill keeps the text it was saved with, as before: only a receipt takes the category's text from its record
-    final filedUnder =
-        draft is PurchaseReceiptDraft && resolved != null ? (id: resolved.id, filed: resolved.filed) : null;
+    // a bill and a receipt alike keep the text the server writes beside the id, which the vendor figures group by
+    final filedUnder = resolved == null ? null : (id: resolved.id, filed: resolved.filed);
     final detail = demoDraftDetail(id, draft, filedUnder: filedUnder);
     _refuseTakenReference(detail);
     if (at < 0) {
       _b.held.add(detail);
+      if (draft is PurchaseReceiptDraft) _b.receiptSubmitter[id] = _b.actor();
     } else {
       _b.held[at] = detail;
     }
@@ -74,8 +79,8 @@ class DemoPurchaseDocuments {
   /// request log does.
   final _categorySets = <String, PurchaseCategorySet>{};
 
-  /// Files the draft bill [change] names under its category and keeps everything else, as `set_purchase_category_v1`
-  /// does; returns its next revision and category. Refused as the server refuses it: an unknown document or one that
+  /// Files the draft bill [change] names under its category, with that category's text beside the id, and keeps
+  /// everything else, as `set_purchase_category_v1` does; returns its next revision and category. Refused as the server refuses it: an unknown document or one that
   /// is not a bill (DKN01), one no longer a draft (DKD01), one saved since [change] was read (DK409), or a category
   /// not among the [offered] ones and active, other than the one the draft already holds (DKX01).
   PurchaseCategorySet setCategory(
@@ -93,8 +98,8 @@ class DemoPurchaseDocuments {
     if (held.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
     if (held.revision != change.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
     // checked last, as the server does: a stale or posted bill answers its own refusal before its category is read
-    demoResolveCategory(offered, id: change.categoryId, held: held.summary.categoryId);
-    final refiled = demoRefiled(held, change.categoryId);
+    final resolved = demoResolveCategory(offered, id: change.categoryId, held: held.summary.categoryId);
+    final refiled = demoRefiled(held, change.categoryId, text: resolved?.filed ?? '');
     _b.held[i] = refiled;
     return _categorySets[requestId] = (revision: refiled.revision, categoryId: refiled.summary.categoryId);
   }

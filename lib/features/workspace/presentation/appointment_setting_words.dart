@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3637 -- the words of the appointments' settings (the step between free times, the time kept free before and after,
-// how long a time is held while its deposit is paid, the deposit's share of the price, and how a kept deposit is treated), read by
-// `settings_labels.dart`: a key that is not an appointment's goes on to [rest].
+// how long a time is held while its deposit is paid, the deposit's share of the price, and how a kept deposit is treated;
+// and of a class place bought: how many unpaid at once, the wait before a class is held again, whether people who
+// are no clients may buy), read by `settings_labels.dart`: a key that is not an appointment's goes on to [rest].
 import '../../../l10n/app_localizations.dart';
 
 /// The name of the appointment setting [key], else what [rest] says of it.
@@ -18,6 +19,8 @@ String appointmentSettingLabel(
   'sessions.appointment_deposit_percent' => l10n.settingLabelSessionsAppointmentDepositPercent,
   'sessions.appointment_max_unpaid_deposits' => l10n.settingLabelSessionsAppointmentMaxUnpaidDeposits,
   'sessions.kept_deposit_treatment' => l10n.settingLabelSessionsKeptDepositTreatment,
+  'sessions.class_max_unpaid_purchases' => l10n.settingLabelSessionsClassMaxUnpaidPurchases,
+  'sessions.class_rehold_cooldown_minutes' => l10n.settingLabelSessionsClassReholdCooldownMinutes,
   _ => rest(l10n, key),
 };
 
@@ -34,5 +37,7 @@ String? appointmentSettingHint(
   'sessions.appointment_deposit_percent' => l10n.settingHintSessionsAppointmentDepositPercent,
   'sessions.appointment_max_unpaid_deposits' => l10n.settingHintSessionsAppointmentMaxUnpaidDeposits,
   'sessions.kept_deposit_treatment' => l10n.settingHintSessionsKeptDepositTreatment,
+  'sessions.class_max_unpaid_purchases' => l10n.settingHintSessionsClassMaxUnpaidPurchases,
+  'sessions.class_rehold_cooldown_minutes' => l10n.settingHintSessionsClassReholdCooldownMinutes,
   _ => rest(l10n, key),
 };

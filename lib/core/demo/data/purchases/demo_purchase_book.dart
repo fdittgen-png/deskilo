@@ -59,6 +59,10 @@ abstract class DemoPurchaseBook {
   /// #5201 -- the bank debit each bill was recorded from, by purchase.
   final Map<String, String> sourceLines = {};
 
+  /// The member who saved each member receipt first, by purchase: the one member whose save may change it, as the
+  /// server's submitter column keeps it. A receipt a test or a scenario hands over directly has none and is not checked.
+  final Map<String, String> receiptSubmitter = {};
+
   /// The obligation each settlement request answered.
   final Map<String, PurchaseObligation> settled = {};
 

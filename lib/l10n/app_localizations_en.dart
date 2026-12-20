@@ -9164,6 +9164,100 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get classBuyAction => 'Buy for this class';
+
+  @override
+  String classBuyCancelPolicy(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Free cancellation until $hours hours before the class',
+      one: 'Free cancellation until $hours hour before the class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBuyConfirm => 'Buy and hold the place';
+
+  @override
+  String get classBuyCovered => 'A pass you hold already pays for this class.';
+
+  @override
+  String classBuyHeldUntil(int minutes, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Place held until $time ($minutes minutes left)',
+      one: 'Place held until $time ($minutes minute left)',
+      zero: 'Your hold has ended',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyHoldFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Your place is held for $minutes minutes while you pay.',
+      one: 'Your place is held for $minutes minute while you pay.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyLate(String amount, String outcome) {
+    return '$amount arrived after your hold ended: $outcome';
+  }
+
+  @override
+  String get classBuyLateKept => 'kept as your credit';
+
+  @override
+  String get classBuyLateOpen =>
+      'the business refunds it or keeps it as your credit';
+
+  @override
+  String get classBuyLateRefunded => 'refunded';
+
+  @override
+  String get classBuyNoPass =>
+      'No pass that pays for this class is on sale here.';
+
+  @override
+  String get classBuyPass => 'Pass';
+
+  @override
+  String get classBuyPay => 'Pay';
+
+  @override
+  String get classBuyPending => 'Awaiting payment';
+
+  @override
+  String get classBuyRelease => 'Release the place';
+
+  @override
+  String get classBuyReleased =>
+      'The place was released and its invoice credited.';
+
+  @override
+  String get classBuyResume => 'Resume purchase';
+
+  @override
+  String classBuySeller(String seller) {
+    return 'Seller: $seller';
+  }
+
+  @override
+  String get classBuyTitle => 'Buy a place in this class';
+
+  @override
+  String classBuyTotal(String amount) {
+    return 'Total: $amount';
+  }
+
+  @override
   String get classDirectoryEmpty => 'No upcoming classes here.';
 
   @override
@@ -36881,6 +36975,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This pass cannot be frozen for these dates.';
 
   @override
+  String get refusalSessionGuestPurchaseOff =>
+      'This business sells its passes to its clients only.';
+
+  @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
 
@@ -36915,6 +37013,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionPractitionerTaken =>
       'The practitioner is already busy at that time.';
+
+  @override
+  String refusalSessionPurchaseCooldown(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '$minutes minute',
+    );
+    return 'You let a held place go a moment ago. Please wait $_temp0 before holding a class again.';
+  }
+
+  @override
+  String get refusalSessionPurchasePending =>
+      'This class is already held for you while its pass is paid. Resume that purchase.';
 
   @override
   String get refusalSessionRequestReused =>
@@ -37044,6 +37157,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionSupplierElsewhere =>
       'This supplier belongs to another business';
+
+  @override
+  String refusalSessionTooManyUnpaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n class places',
+      one: '$n class place',
+    );
+    return 'You already hold $_temp0 with an unpaid pass. Pay one, or wait until its hold ends, to buy another.';
+  }
 
   @override
   String get refusalStockConfig =>
@@ -42455,6 +42579,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many minutes before a session staff and the door can check people in.';
 
   @override
+  String get settingHintSessionsClassMaxUnpaidPurchases =>
+      'How many class places with an unpaid pass one person may hold at a time. Another is refused until one is paid or its hold ends.';
+
+  @override
+  String get settingHintSessionsClassReholdCooldownMinutes =>
+      'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.';
 
@@ -43062,6 +43194,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Classes: check-in opens (minutes before)';
+
+  @override
+  String get settingLabelSessionsClassMaxUnpaidPurchases =>
+      'Classes: unpaid places a person may hold';
+
+  @override
+  String get settingLabelSessionsClassReholdCooldownMinutes =>
+      'Classes: wait before holding a class again';
 
   @override
   String get settingLabelSessionsKeptDepositTreatment =>

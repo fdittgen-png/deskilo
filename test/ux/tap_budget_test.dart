@@ -276,8 +276,9 @@ void main() {
   // as the other budgets' destinations are) over the Demo's reference studio, at a phone's two widths and at the desk.
   // With what the person already holds, booking is two taps: Classes, then Book; the confirmation that follows says what
   // was booked and is not a step of the booking. Cancelling is three: Classes, Cancel, and the confirmation that names the
-  // business and the class before anything changes. A first purchase is not counted: nothing in Me sells a pass yet (the
-  // payment is #3556/#4167's); the class that needs one is refused in words after the same two taps, and nothing is booked.
+  // business and the class before anything changes. A first purchase is not counted here: Book uses what the person holds
+  // and is refused in words after the same two taps when nothing pays for the class, nothing booked; buying the pass is its
+  // own act beside Book (class_directory_buy_test.dart).
   const classBookingBudget = 2;
   const classCancelBudget = 3;
   for (final size in const [Size(320, 640), Size(390, 844), Size(1440, 900)]) {
@@ -372,4 +373,14 @@ class _PaidClass implements ClassDirectory {
   @override
   Future<void> reserve(String workspace, String id, String? cancel) async =>
       throw const PostgrestException(message: 'refused', code: DkCode.dko08, details: '{"reason": "payment_needed"}');
+
+  @override
+  Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('this journey books, it does not buy');
+
+  @override
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+      throw UnimplementedError('this journey books, it does not buy');
+
+  @override
+  Future<ClassPurchase> release(String workspace, String purchase) => throw UnimplementedError('this journey books, it does not buy');
 }
