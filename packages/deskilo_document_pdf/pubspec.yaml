@@ -10,6 +10,8 @@ dependencies:
   deskilo_document_model:
     path: ../deskilo_document_model
   pdf: ^3.12.0
+  # Unicode NFC composition of every printed word (PdfText): small, pure Dart, MIT.
+  unorm_dart: ^0.3.4
 
 dev_dependencies:
   lints: ^6.0.0

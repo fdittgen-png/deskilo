@@ -2,6 +2,7 @@
 //
 // #2492 — the body of an invoice sheet without a report design: billed-to,
 // positions, totals and the annex, one method per section.
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -34,7 +35,7 @@ class InvoiceSheetBody {
   int get paymentsCents => sheet.paymentsCents;
   String ratePercent(double percent) => sheet.ratePercent(percent);
 
-    pw.Widget label(String text) => pw.Text(text,
+    pw.Widget label(String text) => PdfText(text,
         style: pw.TextStyle(
             fontSize: 8,
             color: pdfMuted,
@@ -43,7 +44,7 @@ class InvoiceSheetBody {
 
     pw.Widget amountCell(int cents, {bool bold = false}) => pw.Padding(
           padding: const pw.EdgeInsets.symmetric(vertical: 5, horizontal: 8),
-          child: pw.Text(money(cents),
+          child: PdfText(money(cents),
               textAlign: pw.TextAlign.right,
               style: pw.TextStyle(
                   fontSize: 10,
@@ -74,7 +75,7 @@ pw.Row(
                     children: [
                       label(strings.billedTo.toUpperCase()),
                       pw.SizedBox(height: 4),
-                      pw.Text(invoice.clientName,
+                      PdfText(invoice.clientName,
                           style: pw.TextStyle(
                               fontSize: 11,
                               fontWeight: pw.FontWeight.bold,
@@ -82,7 +83,7 @@ pw.Row(
                       if (invoice.memberAddress.isNotEmpty)
                         pw.Padding(
                           padding: const pw.EdgeInsets.only(top: 2),
-                          child: pw.Text(invoice.memberAddress,
+                          child: PdfText(invoice.memberAddress,
                               style: const pw.TextStyle(
                                   fontSize: 9, color: pdfMuted)),
                         ),
@@ -97,7 +98,7 @@ pw.Row(
                   border: pw.Border.all(color: pdfHairline),
                   borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4)),
                 ),
-                child: pw.Text(
+                child: PdfText(
                     periodLabel.isEmpty ? invoice.title : periodLabel,
                     style: pw.TextStyle(
                         fontSize: 12,
@@ -127,7 +128,7 @@ pw.Table(
                   pw.Padding(
                     padding: const pw.EdgeInsets.symmetric(
                         vertical: 5, horizontal: 8),
-                    child: pw.Text(strings.description,
+                    child: PdfText(strings.description,
                         style: pw.TextStyle(
                             fontSize: 9,
                             color: PdfColors.white,
@@ -137,7 +138,7 @@ pw.Table(
                     pw.Padding(
                       padding: const pw.EdgeInsets.symmetric(
                           vertical: 5, horizontal: 8),
-                      child: pw.Text(strings.vat,
+                      child: PdfText(strings.vat,
                           textAlign: pw.TextAlign.right,
                           style: pw.TextStyle(
                               fontSize: 9,
@@ -147,7 +148,7 @@ pw.Table(
                   pw.Padding(
                     padding: const pw.EdgeInsets.symmetric(
                         vertical: 5, horizontal: 8),
-                    child: pw.Text(strings.lineAmount,
+                    child: PdfText(strings.lineAmount,
                         textAlign: pw.TextAlign.right,
                         style: pw.TextStyle(
                             fontSize: 9,
@@ -168,7 +169,7 @@ pw.Table(
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(
                             vertical: 4, horizontal: 8),
-                        child: pw.Text(line.sourceNumber,
+                        child: PdfText(line.sourceNumber,
                             style: pw.TextStyle(
                                 fontSize: 9,
                                 color: pdfMuted,
@@ -185,7 +186,7 @@ pw.Table(
                     pw.Padding(
                       padding: const pw.EdgeInsets.symmetric(
                           vertical: 5, horizontal: 8),
-                      child: pw.Text(lineText(line),
+                      child: PdfText(lineText(line),
                           style:
                               const pw.TextStyle(fontSize: 10, color: pdfInk)),
                     ),
@@ -195,7 +196,7 @@ pw.Table(
                             vertical: 5, horizontal: 8),
                         // A credit line is money moving, not a supply: it
                         // carries no rate to print.
-                        child: pw.Text(
+                        child: PdfText(
                             line.amountCents > 0
                                 ? ratePercent(line.vatPercent)
                                 : '',
@@ -215,9 +216,9 @@ pw.Table(
   pw.Widget _summaryRow(String caption, String amount) => pw.Row(
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
-        pw.Text(caption,
+        PdfText(caption,
             style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-        pw.Text(amount,
+        PdfText(amount,
             style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
       ]);
 
@@ -261,8 +262,8 @@ pw.Table(
             pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
-                  pw.Text(strings.remaining, style: bold),
-                  pw.Text(
+                  PdfText(strings.remaining, style: bold),
+                  PdfText(
                       balance.remainingUnknown && strings.awaitingVerification.isNotEmpty
                           ? strings.awaitingVerification
                           : money(balance.remainingCents),
@@ -312,12 +313,12 @@ pw.Table(
                   pw.Row(
                       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                       children: [
-                        pw.Text(strings.totalCaption(_balance),
+                        PdfText(strings.totalCaption(_balance),
                             style: pw.TextStyle(
                                 fontSize: 12,
                                 fontWeight: pw.FontWeight.bold,
                                 color: pdfInk)),
-                        pw.Text(money(invoice.totalCents),
+                        PdfText(money(invoice.totalCents),
                             style: pw.TextStyle(
                                 fontSize: 12,
                                 fontWeight: pw.FontWeight.bold,
@@ -333,7 +334,7 @@ pw.Table(
     if (!invoice.detailed) return const <pw.Widget>[];
     return [
             pw.SizedBox(height: 22),
-            pw.Text(strings.annex,
+            PdfText(strings.annex,
                 style: pw.TextStyle(
                     fontSize: 12,
                     fontWeight: pw.FontWeight.bold,
@@ -361,13 +362,13 @@ pw.Table(
                     pw.TableRow(children: [
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(row.startsAt.split('T').first,
+                        child: PdfText(row.startsAt.split('T').first,
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfInk)),
                       ),
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(
+                        child: PdfText(
                             '${row.startsAt.split('T').last}–'
                             '${row.endsAt.split('T').last}',
                             style: const pw.TextStyle(
@@ -375,7 +376,7 @@ pw.Table(
                       ),
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(
+                        child: PdfText(
                             row.status == 'reserved'
                                 ? '${row.space} · ${strings.reserved}'
                                 : row.space,
@@ -405,19 +406,19 @@ pw.Table(
                     pw.TableRow(children: [
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(entry.on,
+                        child: PdfText(entry.on,
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfInk)),
                       ),
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(activityText(entry),
+                        child: PdfText(activityText(entry),
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfMuted)),
                       ),
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: pw.Text(money(entry.amountCents),
+                        child: PdfText(money(entry.amountCents),
                             textAlign: pw.TextAlign.right,
                             style: pw.TextStyle(
                                 fontSize: 9,
