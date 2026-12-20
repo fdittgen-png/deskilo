@@ -73,5 +73,16 @@
   "ordersToDeliver": "À livrer",
   "@ordersToDeliver": {
     "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
-  }
+  },
+  "orderStatusOpen": "Ouverte",
+  "orderStatusChangeOpen": "Confirmée · modification en cours",
+  "orderHistoryTitle": "Historique",
+  "orderEventCreated": "Créée",
+  "orderEventAmended": "Modification {revision} ouverte",
+  "orderEventConfirmed": "Révision {revision} confirmée",
+  "orderEventDelivered": "Marchandises livrées",
+  "orderEventInvoiced": "Facturée sous le n° {number}",
+  "orderEventCancelled": "Annulée",
+  "orderEventOther": "Modifiée",
+  "orderEventWhenWho": "{when} · {who}"
 }

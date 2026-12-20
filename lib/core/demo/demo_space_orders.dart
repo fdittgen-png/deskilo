@@ -62,7 +62,7 @@ Future<void> seedDemoOrderDelivery(
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
-  for (final order in await orders.orders(key.id)) {
+  for (final order in (await orders.orders(key.id)).orders) {
     // the telephone order: confirmed, taken without a quote, with goods
     if (order.status.name != 'confirmed' || order.originQuoteId != null) continue;
     if (!orders.linesInForce(key.id, order.id).any((l) => l.supply == 'goods')) continue;

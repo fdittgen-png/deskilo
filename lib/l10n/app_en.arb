@@ -40599,6 +40599,61 @@
   "@orderEditTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderEventAmended": "Change {revision} opened",
+  "@orderEventAmended": {
+    "description": "sales orders: history, an amendment opened a new revision",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCancelled": "Cancelled",
+  "@orderEventCancelled": {
+    "description": "sales orders: history, the order was cancelled"
+  },
+  "orderEventConfirmed": "Revision {revision} confirmed",
+  "@orderEventConfirmed": {
+    "description": "sales orders: history, a revision was confirmed",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCreated": "Created",
+  "@orderEventCreated": {
+    "description": "sales orders: history, the order was created"
+  },
+  "orderEventDelivered": "Goods delivered",
+  "@orderEventDelivered": {
+    "description": "sales orders: history, goods of the order were delivered"
+  },
+  "orderEventInvoiced": "Invoiced as {number}",
+  "@orderEventInvoiced": {
+    "description": "sales orders: history, the order became the invoice with this number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventOther": "Changed",
+  "@orderEventOther": {
+    "description": "sales orders: history, an event this version of the app does not know"
+  },
+  "orderEventWhenWho": "{when} · {who}",
+  "@orderEventWhenWho": {
+    "description": "sales orders: history, when an event happened and the person who acted",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "orderFeatureOff": "Sales orders are switched off in this business.",
   "@orderFeatureOff": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -40619,6 +40674,10 @@
         "type": "String"
       }
     }
+  },
+  "orderHistoryTitle": "History",
+  "@orderHistoryTitle": {
+    "description": "sales orders: the card of an order listing who moved it and when"
   },
   "orderIncomplete": "The order is not complete yet: {missing}.",
   "@orderIncomplete": {
@@ -40696,6 +40755,10 @@
   "@orderStatusCancelled": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderStatusChangeOpen": "Confirmed · change open",
+  "@orderStatusChangeOpen": {
+    "description": "sales orders: the state of a confirmed order whose amendment is not confirmed yet"
+  },
   "orderStatusConfirmed": "Confirmed",
   "@orderStatusConfirmed": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -40703,6 +40766,10 @@
   "orderStatusInvoiced": "Invoiced",
   "@orderStatusInvoiced": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStatusOpen": "Open",
+  "@orderStatusOpen": {
+    "description": "sales orders: the state of an order that was not confirmed yet (stored as draft)"
   },
   "orderUnreached": "The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.",
   "@orderUnreached": {

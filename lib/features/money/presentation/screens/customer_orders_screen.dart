@@ -123,7 +123,8 @@ class _Body extends ConsumerWidget {
               ),
             ),
             _ => _OrdersTable(
-              orders: orders.value ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
+              orders: orders.value?.orders ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
+              counts: orders.value?.counts,
               state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
               names: names,
               deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
@@ -136,9 +137,18 @@ class _Body extends ConsumerWidget {
 }
 
 class _OrdersTable extends StatelessWidget {
-  const _OrdersTable({required this.orders, required this.state, required this.names, required this.deliveriesOn});
+  const _OrdersTable({
+    required this.orders,
+    required this.counts,
+    required this.state,
+    required this.names,
+    required this.deliveriesOn,
+  });
 
   final List<CustomerOrder> orders;
+
+  /// How many orders each state holds, as the server counted them with the list; null: no number is said.
+  final OrderCounts? counts;
   final RecordsState state;
 
   /// The customers' names by subject.
@@ -167,9 +177,15 @@ class _OrdersTable extends StatelessWidget {
       searchText: (o) => '${o.reference ?? ''} ${customer(o)}',
       onOpen: (o) => openRecord(context, Routes.moneyOrders, o.id),
       empty: EmptyState(key: const ValueKey('orders-empty'), icon: Icons.shopping_bag_outlined, title: l10n.ordersEmpty),
+      // one chip per stored state with the count the server answered; the chip ids are the stored words an address names
       chips: [
-        RecordChip(id: 'draft', label: l10n.invoicingStatusDraft, keeps: (o) => o.status == OrderStatus.draft),
-        RecordChip(id: 'confirmed', label: l10n.orderStatusConfirmed, keeps: (o) => o.status == OrderStatus.confirmed),
+        for (final status in OrderStatus.values)
+          RecordChip(
+            id: status.name,
+            label: orderStatusLabel(l10n, status),
+            keeps: (o) => o.status == status,
+            total: counts?.of(status),
+          ),
         if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
       ],
       amountOf: (o) => switch (o.shown?.totals) {

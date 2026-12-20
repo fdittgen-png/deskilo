@@ -17327,6 +17327,14 @@
   "orderConfirm": "Confirmar el pedido",
   "orderDocName": "Pedido de cliente",
   "orderEditTitle": "Editar el pedido",
+  "orderEventAmended": "Cambio {revision} abierto",
+  "orderEventCancelled": "Cancelado",
+  "orderEventConfirmed": "Revisión {revision} confirmada",
+  "orderEventCreated": "Creado",
+  "orderEventDelivered": "Mercancía entregada",
+  "orderEventInvoiced": "Facturado con el n.º {number}",
+  "orderEventOther": "Modificado",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Los pedidos de clientes están desactivados en esta empresa.",
   "orderFieldOrderedOn": "Pedido el",
   "orderFieldRequestedOn": "Deseado para el",
@@ -17339,6 +17347,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Historial",
   "orderIncomplete": "El pedido aún no está completo: {missing}.",
   "orderInvoice": "Facturar este pedido",
   "@orderInvoice": {
@@ -17373,8 +17382,10 @@
   "orderStale": "Este borrador cambió desde que lo abrió. Ábralo de nuevo para ver el actual.",
   "orderStateRefused": "El pedido ya no está en un estado que lo permita. Ábralo de nuevo.",
   "orderStatusCancelled": "Cancelado",
+  "orderStatusChangeOpen": "Confirmado · cambio abierto",
   "orderStatusConfirmed": "Confirmado",
   "orderStatusInvoiced": "Facturado",
+  "orderStatusOpen": "Abierto",
   "orderUnreached": "La respuesta no llegó, así que no se sabe si se hizo. Abra el pedido para ver en qué punto está.",
   "orderWantedBy": "Deseado para el {date}",
   "ordersEmpty": "Aún no hay pedidos. Tome el primero de un cliente facturado.",

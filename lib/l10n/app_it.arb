@@ -17327,6 +17327,14 @@
   "orderConfirm": "Conferma l'ordine",
   "orderDocName": "Ordine cliente",
   "orderEditTitle": "Modifica l'ordine",
+  "orderEventAmended": "Modifica {revision} aperta",
+  "orderEventCancelled": "Annullato",
+  "orderEventConfirmed": "Revisione {revision} confermata",
+  "orderEventCreated": "Creato",
+  "orderEventDelivered": "Merce consegnata",
+  "orderEventInvoiced": "Fatturato con il n. {number}",
+  "orderEventOther": "Modificato",
+  "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
   "orderFieldOrderedOn": "Ordinato il",
   "orderFieldRequestedOn": "Desiderato entro il",
@@ -17339,6 +17347,7 @@
       }
     }
   },
+  "orderHistoryTitle": "Cronologia",
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
   "orderInvoice": "Fatturare questo ordine",
   "@orderInvoice": {
@@ -17373,8 +17382,10 @@
   "orderStale": "Questa bozza è cambiata da quando l'ha aperta. La apra di nuovo per vedere quella attuale.",
   "orderStateRefused": "L'ordine non è più in uno stato che lo consenta. Apritelo di nuovo.",
   "orderStatusCancelled": "Annullato",
+  "orderStatusChangeOpen": "Confermato · modifica aperta",
   "orderStatusConfirmed": "Confermato",
   "orderStatusInvoiced": "Fatturato",
+  "orderStatusOpen": "Aperto",
   "orderUnreached": "La risposta non è tornata, quindi non si sa se è stato fatto. Apra l'ordine per vedere a che punto è.",
   "orderWantedBy": "Desiderato entro il {date}",
   "ordersEmpty": "Ancora nessun ordine. Prenda il primo da un cliente fatturato.",

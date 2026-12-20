@@ -48543,6 +48543,54 @@ abstract class AppLocalizations {
   /// **'Edit the order'**
   String get orderEditTitle;
 
+  /// sales orders: history, an amendment opened a new revision
+  ///
+  /// In en, this message translates to:
+  /// **'Change {revision} opened'**
+  String orderEventAmended(String revision);
+
+  /// sales orders: history, the order was cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderEventCancelled;
+
+  /// sales orders: history, a revision was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {revision} confirmed'**
+  String orderEventConfirmed(String revision);
+
+  /// sales orders: history, the order was created
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get orderEventCreated;
+
+  /// sales orders: history, goods of the order were delivered
+  ///
+  /// In en, this message translates to:
+  /// **'Goods delivered'**
+  String get orderEventDelivered;
+
+  /// sales orders: history, the order became the invoice with this number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced as {number}'**
+  String orderEventInvoiced(String number);
+
+  /// sales orders: history, an event this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get orderEventOther;
+
+  /// sales orders: history, when an event happened and the person who acted
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {who}'**
+  String orderEventWhenWho(String when, String who);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -48566,6 +48614,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From quote {reference}'**
   String orderFromQuote(String reference);
+
+  /// sales orders: the card of an order listing who moved it and when
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get orderHistoryTitle;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -48651,6 +48705,12 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get orderStatusCancelled;
 
+  /// sales orders: the state of a confirmed order whose amendment is not confirmed yet
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed · change open'**
+  String get orderStatusChangeOpen;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -48662,6 +48722,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoiced'**
   String get orderStatusInvoiced;
+
+  /// sales orders: the state of an order that was not confirmed yet (stored as draft)
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get orderStatusOpen;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///

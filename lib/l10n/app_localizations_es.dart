@@ -30887,6 +30887,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEditTitle => 'Editar el pedido';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Cambio $revision abierto';
+  }
+
+  @override
+  String get orderEventCancelled => 'Cancelado';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revisión $revision confirmada';
+  }
+
+  @override
+  String get orderEventCreated => 'Creado';
+
+  @override
+  String get orderEventDelivered => 'Mercancía entregada';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'Facturado con el n.º $number';
+  }
+
+  @override
+  String get orderEventOther => 'Modificado';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Los pedidos de clientes están desactivados en esta empresa.';
 
@@ -30900,6 +30932,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'Del presupuesto $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'Historial';
 
   @override
   String orderIncomplete(String missing) {
@@ -30960,10 +30995,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderStatusCancelled => 'Cancelado';
 
   @override
+  String get orderStatusChangeOpen => 'Confirmado · cambio abierto';
+
+  @override
   String get orderStatusConfirmed => 'Confirmado';
 
   @override
   String get orderStatusInvoiced => 'Facturado';
+
+  @override
+  String get orderStatusOpen => 'Abierto';
 
   @override
   String get orderUnreached =>

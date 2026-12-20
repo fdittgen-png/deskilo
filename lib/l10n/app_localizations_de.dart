@@ -30987,6 +30987,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderEditTitle => 'Auftrag bearbeiten';
 
   @override
+  String orderEventAmended(String revision) {
+    return 'Änderung $revision begonnen';
+  }
+
+  @override
+  String get orderEventCancelled => 'Storniert';
+
+  @override
+  String orderEventConfirmed(String revision) {
+    return 'Revision $revision bestätigt';
+  }
+
+  @override
+  String get orderEventCreated => 'Angelegt';
+
+  @override
+  String get orderEventDelivered => 'Ware geliefert';
+
+  @override
+  String orderEventInvoiced(String number) {
+    return 'In Rechnung gestellt als $number';
+  }
+
+  @override
+  String get orderEventOther => 'Geändert';
+
+  @override
+  String orderEventWhenWho(String when, String who) {
+    return '$when · $who';
+  }
+
+  @override
   String get orderFeatureOff =>
       'Kundenaufträge sind in diesem Unternehmen ausgeschaltet.';
 
@@ -31000,6 +31032,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderFromQuote(String reference) {
     return 'Aus Angebot $reference';
   }
+
+  @override
+  String get orderHistoryTitle => 'Verlauf';
 
   @override
   String orderIncomplete(String missing) {
@@ -31060,10 +31095,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderStatusCancelled => 'Storniert';
 
   @override
+  String get orderStatusChangeOpen => 'Bestätigt · Änderung offen';
+
+  @override
   String get orderStatusConfirmed => 'Bestätigt';
 
   @override
   String get orderStatusInvoiced => 'In Rechnung gestellt';
+
+  @override
+  String get orderStatusOpen => 'Offen';
 
   @override
   String get orderUnreached =>
