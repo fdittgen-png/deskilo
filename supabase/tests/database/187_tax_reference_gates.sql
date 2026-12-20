@@ -81,7 +81,9 @@ update public.tax_reference set value = jsonb_set(value, '{national_channel_requ
 select is(pg_temp.issue(pg_temp.seller('back', 'CAD', '123456789 RT0001', '', 13, 11300)), '',
           'supported again, no channel: it issues');
 
-update public.tax_reference set valid_to = current_date, valid_from = current_date - 1
+-- the gate is read on the seller's day in Toronto, one day behind UTC for five hours a night: the row ends before
+-- that day at any hour
+update public.tax_reference set valid_to = current_date - 1, valid_from = current_date - 2
  where domain = 'issuing_gate' and country = 'CA' and key = 'gate';
 select ok(pg_temp.issue(pg_temp.seller('none', 'CAD', '123456789 RT0001', '', 13, 11300)) like '%seller_country_unsupported%',
           'a country whose row ended has no row: refused');

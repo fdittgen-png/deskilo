@@ -3101,6 +3101,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineOpen => 'Zuzuordnen';
 
   @override
+  String bankLinePaired(String account, String day) {
+    return 'Übertrag mit $account vom $day';
+  }
+
+  @override
   String bankLinePayout(String provider, String reference) {
     return '$provider-Auszahlung $reference eingegangen';
   }
@@ -3240,6 +3245,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Importierte Auszüge';
+
+  @override
+  String get bankPairBody =>
+      'Diese Bewegung ist vielleicht eine Seite eines Übertrags zwischen den eigenen Konten des Unternehmens. Gepaart werden beide Bewegungen als Übertrag beiseitegelegt und brauchen keinen Abgleich. In der Buchhaltung wird nichts erfasst. Wird eine wieder geöffnet, öffnen sich beide.';
+
+  @override
+  String get bankPairConfirm => 'Paaren';
+
+  @override
+  String get bankPairElse => 'Anders entscheiden';
+
+  @override
+  String bankPairLine(String account, String day) {
+    return '$account · $day';
+  }
+
+  @override
+  String get bankPairTitle => 'Ein Übertrag zwischen eigenen Konten?';
 
   @override
   String get bankPayerBody =>
@@ -36661,6 +36684,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalCounterUnsupported =>
       'Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.';
+
+  @override
+  String get refusalCurrencyWithdrawn =>
+      'Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.';
 
   @override
   String get refusalExpenseCategory =>

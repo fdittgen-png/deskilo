@@ -1,0 +1,45 @@
+{
+  "@@locale": "en",
+  "bankLinePaired": "Transfer with {account} of {day}",
+  "@bankLinePaired": {
+    "description": "#5285 Movement status: the movement is one side of a transfer between the business's own accounts, paired with a movement of another account. account is that account's name; day arrives formatted, the other movement's value day.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String",
+        "description": "the other movement's value day, arrives formatted"
+      }
+    }
+  },
+  "bankPairTitle": "A transfer between your own accounts?",
+  "@bankPairTitle": {
+    "description": "#5285 Dialog title: the movement may be one side of a transfer between the business's own accounts."
+  },
+  "bankPairBody": "This movement may be one side of a transfer between the business's own accounts. Paired, both movements are set aside as a transfer and need no match. Nothing is recorded in the books. Reopening either one reopens both.",
+  "@bankPairBody": {
+    "description": "#5285 Dialog text: what pairing two movements of two own accounts does, and what it does not."
+  },
+  "bankPairLine": "{account} · {day}",
+  "@bankPairLine": {
+    "description": "#5285 Dialog row: a movement of another own account that could be the other side; account is the account's name, day arrives formatted.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String",
+        "description": "the movement's value day, arrives formatted"
+      }
+    }
+  },
+  "bankPairConfirm": "Pair them",
+  "@bankPairConfirm": {
+    "description": "#5285 Dialog action: pair the movement with the chosen movement of another own account."
+  },
+  "bankPairElse": "Decide otherwise",
+  "@bankPairElse": {
+    "description": "#5285 Dialog action: the movement is not a transfer between own accounts; go on to the other decisions."
+  }
+}

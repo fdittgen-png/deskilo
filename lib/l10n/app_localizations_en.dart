@@ -3070,6 +3070,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineOpen => 'To match';
 
   @override
+  String bankLinePaired(String account, String day) {
+    return 'Transfer with $account of $day';
+  }
+
+  @override
   String bankLinePayout(String provider, String reference) {
     return '$provider payout $reference arrived';
   }
@@ -3207,6 +3212,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Imported statements';
+
+  @override
+  String get bankPairBody =>
+      'This movement may be one side of a transfer between the business\'s own accounts. Paired, both movements are set aside as a transfer and need no match. Nothing is recorded in the books. Reopening either one reopens both.';
+
+  @override
+  String get bankPairConfirm => 'Pair them';
+
+  @override
+  String get bankPairElse => 'Decide otherwise';
+
+  @override
+  String bankPairLine(String account, String day) {
+    return '$account · $day';
+  }
+
+  @override
+  String get bankPairTitle => 'A transfer between your own accounts?';
 
   @override
   String get bankPayerBody =>
@@ -36290,6 +36313,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalCounterUnsupported =>
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
+
+  @override
+  String get refusalCurrencyWithdrawn =>
+      'This currency was withdrawn and is no longer legal tender. Choose the currency in use today.';
 
   @override
   String get refusalExpenseCategory =>

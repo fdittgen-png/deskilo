@@ -3108,6 +3108,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineOpen => 'À rapprocher';
 
   @override
+  String bankLinePaired(String account, String day) {
+    return 'Virement avec $account du $day';
+  }
+
+  @override
   String bankLinePayout(String provider, String reference) {
     return 'Versement $provider $reference arrivé';
   }
@@ -3247,6 +3252,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPageStatements => 'Relevés importés';
+
+  @override
+  String get bankPairBody =>
+      'Ce mouvement est peut-être un côté d\'un virement entre les comptes de l\'entreprise. Appariés, les deux mouvements sont mis de côté comme virement et n\'attendent aucun rapprochement. Rien n\'est enregistré en comptabilité. Rouvrir l\'un rouvre les deux.';
+
+  @override
+  String get bankPairConfirm => 'Les apparier';
+
+  @override
+  String get bankPairElse => 'Décider autrement';
+
+  @override
+  String bankPairLine(String account, String day) {
+    return '$account · $day';
+  }
+
+  @override
+  String get bankPairTitle => 'Un virement entre vos propres comptes ?';
 
   @override
   String get bankPayerBody =>
@@ -36707,6 +36730,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalCounterUnsupported =>
       'Cette opération n\'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n\'a été numéroté et rien n\'a été encaissé.';
+
+  @override
+  String get refusalCurrencyWithdrawn =>
+      'Cette devise a été retirée et n\'a plus cours légal. Choisissez la devise en usage aujourd\'hui.';
 
   @override
   String get refusalExpenseCategory =>

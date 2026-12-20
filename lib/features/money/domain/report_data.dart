@@ -23,6 +23,7 @@ import '../../workspace/domain/payment_instructions.dart';
 import '../../workspace/domain/workspace.dart';
 import 'invoice_client_block.dart';
 import 'invoice_due_terms.dart';
+import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
 import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
@@ -163,9 +164,14 @@ Map<String, Object?> _invoiceLegalMentionData(
     for (final t in invoice.vatTotals)
       if (t.exemptionReason.isNotEmpty) t.exemptionReason,
   }.toList();
+  // #5291 -- the country the invoice was issued from, never the business's current one; a party that stored
+  // none prints as it always did.
+  final issuer = invoiceIssuerCountry(invoice, businessCountry: workspace?.countryCode ?? '');
+  final stored = storedIssuerCountry(invoice);
+  final seller = stored.isEmpty ? invoice.sellerParty : invoice.sellerParty?.copyWith(country: stored);
   final statutory = statutoryMentionData(reference: reference, (
     workspace: workspace,
-    seller: invoice.sellerParty,
+    seller: seller,
     buyer: invoice.buyerParty,
     reverseCharged: invoice.isReverseCharged,
     counterpartyCategory: invoice.counterpartyCategory,
@@ -179,9 +185,9 @@ Map<String, Object?> _invoiceLegalMentionData(
       strings,
       workspace,
       reference: reference,
-      seller: invoice.sellerParty,
+      seller: seller,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
+      clientAddress: clientAddressOf(invoice, issuer, strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,

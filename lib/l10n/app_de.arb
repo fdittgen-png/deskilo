@@ -1243,6 +1243,7 @@
   "bankLineMatched": "Begleicht {number}",
   "bankLineMoneyOut": "Ausgang, abzugleichen",
   "bankLineOpen": "Zuzuordnen",
+  "bankLinePaired": "Übertrag mit {account} vom {day}",
   "bankLinePayout": "{provider}-Auszahlung {reference} eingegangen",
   "bankLinePending": "{number}: wartet auf Freigabe",
   "bankLineReconciled": "Mit einer erfassten Zahlung abgeglichen",
@@ -1279,6 +1280,11 @@
   "bankPageMapHint": "Ein Geldeingang begleicht eine Rechnung. Ein Geldausgang wird mit einer als ausgeführt erfassten Zahlung abgeglichen. Nichts wird geschrieben, bevor Sie bestätigen.",
   "bankPageMapTitle": "2 · Bewegungen zuordnen",
   "bankPageStatements": "Importierte Auszüge",
+  "bankPairBody": "Diese Bewegung ist vielleicht eine Seite eines Übertrags zwischen den eigenen Konten des Unternehmens. Gepaart werden beide Bewegungen als Übertrag beiseitegelegt und brauchen keinen Abgleich. In der Buchhaltung wird nichts erfasst. Wird eine wieder geöffnet, öffnen sich beide.",
+  "bankPairConfirm": "Paaren",
+  "bankPairElse": "Anders entscheiden",
+  "bankPairLine": "{account} · {day}",
+  "bankPairTitle": "Ein Übertrag zwischen eigenen Konten?",
   "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
   "bankPayerConfirm": "Zahlung erfassen",
   "bankPayerRequired": "Wählen Sie den Kunden.",
@@ -20108,6 +20114,10 @@
   "refusalCounterTenders": "Die Zahlungen begleichen diesen Verkauf nicht genau, oder eine davon wird hier nicht angenommen.",
   "refusalCounterTill": "Die Kasse ist dafür nicht bereit: Öffnen Sie sie zuerst, oder sie ist schon offen oder geschlossen.",
   "refusalCounterUnsupported": "Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.",
+  "refusalCurrencyWithdrawn": "Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.",
+  "@refusalCurrencyWithdrawn": {
+    "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
+  },
   "refusalExpenseCategory": "Diese Ausgabenkategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"

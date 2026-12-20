@@ -42,6 +42,7 @@ String bankLineStatusLabel(
   StoredBankLine line, {
   Map<String, String> names = const {},
   String Function(int cents)? money,
+  String Function(DateTime day)? date,
 }) =>
     switch (line.status) {
       BankLineStatus.open => _openLabel(l10n, line, money),
@@ -66,6 +67,9 @@ String bankLineStatusLabel(
         bankPayoutProviderLabel(line.payout?.provider ?? ''),
         line.payout?.reference ?? '',
       ),
+      // #5285 -- one side of a transfer between own accounts: the other side's account and day.
+      BankLineStatus.setAside when line.pairedLine != null && date != null =>
+        l10n.bankLinePaired(line.pairedLine!.account, date(line.pairedLine!.valueDate)),
       BankLineStatus.setAside => l10n.bankLineSetAside(
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),

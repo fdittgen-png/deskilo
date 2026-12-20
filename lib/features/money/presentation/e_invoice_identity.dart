@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../workspace/domain/payment_instructions.dart';
 import '../../workspace/domain/workspace.dart';
+import '../domain/invoice_issuer_country.dart';
 
 /// Glue between the workspace's editable legal identity and the frozen
 /// party an e-invoice needs — the domain stays free of workspace types.
@@ -28,8 +29,14 @@ InvoiceParty workspaceParty(Workspace workspace) => InvoiceParty(
 /// permanently unexportable, they borrow the workspace's CURRENT identity:
 /// same legal entity, and the alternative is a file no validator accepts.
 /// Every invoice issued from now on answers for itself.
+///
+/// #5291 -- its country is the one the invoice was issued from
+/// ([invoiceIssuerCountry]), never the business's current one.
 InvoiceParty sellerOf(Invoice invoice, Workspace workspace) =>
-    invoice.sellerParty ?? workspaceParty(workspace);
+    (invoice.sellerParty ?? workspaceParty(workspace)).copyWith(
+      country: invoiceIssuerCountry(invoice,
+          businessCountry: workspace.countryCode),
+    );
 
 /// The customer of [invoice]. Legacy documents fall back to the flat
 /// snapshot, with the workspace's country standing in for the unknown one

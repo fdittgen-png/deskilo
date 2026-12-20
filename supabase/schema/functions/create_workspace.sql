@@ -31,6 +31,12 @@ begin
   values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
           auth.uid(), coalesce(p_environment, 'dev'), v_pair, v_flags)
   returning id into ws_id;
+  -- #5287: a currency withdrawn on or before the new workspace's own day is refused; the creation rolls back.
+  perform public.refuse('DKR04', jsonb_build_object('currency', c.code, 'withdrawn_on', c.withdrawn_on),
+      format('the currency %s was withdrawn on %s', c.code, c.withdrawn_on))
+     from public.currency_reference c
+    where c.code = upper(p_currency_code)
+      and c.withdrawn_on <= public.workspace_today(ws_id);
   insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
   values (ws_id, auth.uid(), true, true, 'founder');
   update public.members set member_number = public.next_document_number(ws_id, 'member')
