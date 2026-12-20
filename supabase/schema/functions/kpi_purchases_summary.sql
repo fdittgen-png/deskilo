@@ -9,7 +9,7 @@ AS $function$
 declare
   v_currency text; v_tz text; v_now_month text;
   v_start date; v_cut date;
-  v_ap bigint; v_member bigint; v_out bigint; v_outs int;
+  v_ap bigint; v_member bigint; v_out bigint; v_outs int; v_confirmed bigint;
   v_pending int; v_pending_minor bigint;
   v_mixed boolean;
   v_quality text[] := '{}'; v_reasons text[] := '{}';
@@ -80,6 +80,32 @@ begin
    where p.workspace_id = p_workspace_id and p.state in ('reported', 'reconciled')
      and p.reported_paid_on between v_start and v_cut;
 
+  -- What the bank confirmed of the same payments, over the legs that tie bank lines to payments: a line's first
+  -- payment for what the line holds beyond its further payments, each further payment for its own amount, never
+  -- more than the payment. In the month the payment was reported, whatever day the bank booked it.
+  with paid as (
+    select p.id, p.amount_cents
+      from public.outgoing_payments p
+     where p.workspace_id = p_workspace_id and p.state in ('reported', 'reconciled')
+       and p.reported_paid_on between v_start and v_cut
+  ), legs as (
+    select l.outgoing_payment_id as payment_id,
+           greatest(-l.amount_cents::bigint - coalesce((select sum(b.amount_cents) from public.bank_line_payments b
+                                                         where b.line_id = l.id), 0), 0)::bigint as cents
+      from public.bank_statement_lines l
+      join paid on paid.id = l.outgoing_payment_id
+     where l.workspace_id = p_workspace_id and l.amount_cents < 0
+    union all
+    select b.outgoing_payment_id, b.amount_cents::bigint
+      from public.bank_line_payments b
+      join paid on paid.id = b.outgoing_payment_id
+     where b.workspace_id = p_workspace_id
+  )
+  select coalesce(sum(least(paid.amount_cents::bigint, c.cents)), 0)::bigint
+    into v_confirmed
+    from paid
+    join (select payment_id, sum(cents)::bigint as cents from legs group by 1) c on c.payment_id = paid.id;
+
   select count(*), coalesce(sum(l.gross), 0)
     into v_pending, v_pending_minor
     from public.purchase_documents d
@@ -108,6 +134,7 @@ begin
     'pending_minor', v_pending_minor::text,
     'outflows_minor', v_out::text,
     'outflows', v_outs,
+    'outflows_confirmed_minor', v_confirmed::text,
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
     'computed_at', now());
