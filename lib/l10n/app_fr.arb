@@ -4942,6 +4942,24 @@
   "clientRecordsOpen": "Ouvrir les dossiers clients",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
   "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
+  "closureDayImportedFrom": "Importé de {source} ({year}, {region}), confirmé pour la dernière fois le {date}",
+  "@closureDayImportedFrom": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "coOwnerAction": "Copropriété",
   "coOwnerActivate": "Promouvoir propriétaire maintenant",
   "coOwnerActive": "Copropriétaire actif — permissions de propriétaire immédiates, succession automatique",
@@ -11135,17 +11153,72 @@
       }
     }
   },
+  "holidayImportConfirmRefresh": "Confirmer la liste (rien de nouveau à importer)",
+  "@holidayImportConfirmRefresh": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportCoverageUnknown": "La source ne donne aucun jour férié régional pour ce pays ou cette année. Les jours fériés régionaux sont inconnus ici, pas absents : vérifiez vous-même le calendrier de votre région.",
+  "@holidayImportCoverageUnknown": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportDuplicatesTitle": "Listés plusieurs fois à la même date ; le premier nom est retenu :",
+  "@holidayImportDuplicatesTitle": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportFailed": "Les jours fériés n'ont pas pu être vérifiés ni importés. Rien n'a été modifié.",
   "@holidayImportFailed": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportLastRefresh": "Déjà importé pour cette année et cette région, confirmé pour la dernière fois le {date}. Les nouveaux jours ne sont pas cochés : un jour férié où vous restez ouvert le reste.",
+  "@holidayImportLastRefresh": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "holidayImportNationwide": "Jours fériés nationaux uniquement",
   "@holidayImportNationwide": {
     "description": "#2051 open-data holiday import"
   },
+  "holidayImportOriginChanged": "Renommé par la source ; aujourd’hui « {previous} »",
+  "@holidayImportOriginChanged": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportOriginLocal": "Déjà l’un de vos propres jours de fermeture : conservé tel quel",
+  "@holidayImportOriginLocal": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginOther": "Déjà importé pour une autre région ou une autre année : conservé tel quel",
+  "@holidayImportOriginOther": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginSame": "Déjà importé",
+  "@holidayImportOriginSame": {
+    "description": "#5119 holiday re-import"
+  },
   "holidayImportRegion": "Région",
   "@holidayImportRegion": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportRemovedTitle": "Plus listés par la source. Ils restent dans votre calendrier ; retirez-en un à la main si l’espace ouvre ce jour-là.",
+  "@holidayImportRemovedTitle": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportRenamed": "{count, plural, one{{count} jour de fermeture renommé} other{{count} jours de fermeture renommés}}",
+  "@holidayImportRenamed": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "holidayImportRetry": "Réessayer",
   "@holidayImportRetry": {

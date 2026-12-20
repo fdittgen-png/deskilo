@@ -344,4 +344,4 @@ final class ClosureDaysProvider
   }
 }
 
-String _$closureDaysHash() => r'eb3809434b8026558ebb7030a49dff56d1a9d732';
+String _$closureDaysHash() => r'4b6fcaaa9636e3d1bbd03d6b7a2e0dabb62b2120';

@@ -96,12 +96,15 @@ abstract class BookingRulesRepository {
     bool apply = false,
   });
 
-  /// #2051 — the owner's chosen [days] (date + name, from the open-data
-  /// source), previewed when [apply] is false and written when it is
-  /// true. Same server rules as [generateClosureDays].
-  Future<HolidayGeneration> importClosureDays(
+  /// #2051 — the [days] the open-data source listed for [scope] (date +
+  /// name; `keep` = the owner's tick), previewed when [apply] is false and
+  /// written when it is true. Same server rules as [generateClosureDays];
+  /// #5119 — each written day keeps its scope, and the answer names the
+  /// renamed, dropped and repeated days of a re-import.
+  Future<HolidayReimport> importClosureDays(
     String workspaceId, {
-    required List<({DateTime day, String name})> days,
+    required HolidayImportScope scope,
+    required List<({DateTime day, String name, bool keep})> days,
     bool apply = false,
   });
 

@@ -13,6 +13,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/closure_day.dart';
 import '../widgets/availability_tiles.dart';
+import '../widgets/holiday_import_review.dart';
 import '../widgets/holiday_import_sheet.dart';
 import '../widgets/work_hours_provenance_row.dart';
 import 'availability_actions.dart';
@@ -336,7 +337,8 @@ class AvailabilityClosures extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.event_busy_outlined),
             title: Text(appFormatOf(context).dates(DateShape.longDate).format(closure.day)),
-            subtitle: closure.reason.isEmpty ? null : Text(closure.reason),
+            // #5119 — an imported day says where it came from.
+            subtitle: _closureSubtitle(context, closure),
             trailing: IconButton(
               key: ValueKey('availability-delete-${closure.id}'),
               tooltip: l10n.commonDelete,
@@ -347,4 +349,13 @@ class AvailabilityClosures extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The closure day's name and, for an imported day, its source (#5119).
+Widget? _closureSubtitle(BuildContext context, ClosureDay closure) {
+  final lines = [
+    if (closure.reason.isNotEmpty) closure.reason,
+    ?closureDayProvenance(context, closure),
+  ];
+  return lines.isEmpty ? null : Text(lines.join('\n'));
 }

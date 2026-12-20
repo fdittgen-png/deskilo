@@ -4301,6 +4301,7 @@ Sie möchten die Feiertage eines ganzen Jahres auf einmal als Schließtage eintr
 - Vor Ihrer Bestätigung wird nichts angelegt, und bereits vorhandene Tage sind markiert.
 - Bereits abgerechnete Monate werden übersprungen.
 - Diese Einträge erscheinen, wenn die Funktion **Feiertage** eingeschaltet ist. **Feiertage importieren (Open Data)** braucht außerdem die Funktion **Feiertage importieren**.
+- Ein erneuter Import desselben Jahres und derselben Region zeigt zuerst, was die Open-Data-Quelle geändert hat: umbenannte Tage, nicht mehr genannte Tage (sie bleiben, bis Sie sie entfernen) und doppelt genannte Daten. Ihre eigenen Schließtage werden nie überschrieben, und neue Tage sind nicht angehakt, damit ein Feiertag, an dem Sie geöffnet haben, offen bleibt. Jeder importierte Tag nennt Quelle, Jahr, Region und die letzte Bestätigung.
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days)
 

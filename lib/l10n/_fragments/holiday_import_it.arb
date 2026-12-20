@@ -48,5 +48,78 @@
   "holidayImportFailed": "Non è stato possibile verificare né importare i giorni festivi. Non è stato modificato nulla.",
   "@holidayImportFailed": {
     "description": "#2051 open-data holiday import"
+  },
+  "holidayImportCoverageUnknown": "La fonte non indica festività regionali per questo paese o quest’anno. Le festività regionali qui sono sconosciute, non assenti: verifichi Lei il calendario della Sua regione.",
+  "@holidayImportCoverageUnknown": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportLastRefresh": "Già importato per quest’anno e questa regione, confermato l’ultima volta il {date}. I giorni nuovi partono non selezionati, così una festività in cui resta aperto resta aperta.",
+  "@holidayImportLastRefresh": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportOriginLocal": "Già uno dei Suoi giorni di chiusura: resta com’è",
+  "@holidayImportOriginLocal": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginSame": "Già importato",
+  "@holidayImportOriginSame": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportOriginChanged": "Rinominato dalla fonte; oggi «{previous}»",
+  "@holidayImportOriginChanged": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportOriginOther": "Già importato per un’altra regione o un altro anno: resta com’è",
+  "@holidayImportOriginOther": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportRemovedTitle": "Non più indicati dalla fonte. Restano nel Suo calendario; ne rimuova uno a mano se lo spazio apre quel giorno.",
+  "@holidayImportRemovedTitle": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportDuplicatesTitle": "Indicati più volte nella stessa data; vale il primo nome:",
+  "@holidayImportDuplicatesTitle": {
+    "description": "#5119 holiday re-import"
+  },
+  "holidayImportRenamed": "{count, plural, one{1 giorno di chiusura rinominato} other{{count} giorni di chiusura rinominati}}",
+  "@holidayImportRenamed": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closureDayImportedFrom": "Importato da {source} ({year}, {region}), confermato l’ultima volta il {date}",
+  "@closureDayImportedFrom": {
+    "description": "#5119 holiday re-import",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "holidayImportConfirmRefresh": "Conferma l’elenco (niente di nuovo da importare)",
+  "@holidayImportConfirmRefresh": {
+    "description": "#5119 holiday re-import"
   }
 }
