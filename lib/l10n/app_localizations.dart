@@ -81680,6 +81680,12 @@ abstract class AppLocalizations {
   /// **'Position'**
   String get taxRefPosition;
 
+  /// #5117 tax reference: a second split of the same combined rate would be in force on a common day; {key} is the key of the value already in force
+  ///
+  /// In en, this message translates to:
+  /// **'Another split of this rate is in force on that day or later ({key}). End it first, or start this one the day it ends.'**
+  String taxRefRateComponentConflict(String key);
+
   /// #2539 rate components: taxRefRateComponents
   ///
   /// In en, this message translates to:

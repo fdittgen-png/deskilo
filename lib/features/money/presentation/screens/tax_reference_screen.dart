@@ -42,15 +42,18 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
   TaxDomain _domain = TaxDomain.rate;
   String _today() => ref.read(clockProvider).now().toIso8601String().substring(0, 10);
 
-  Future<bool> _openForm(TaxDomain domain, {TaxReferenceRow? from}) =>
-      showTaxReferenceVersionSheet(
-        context,
-        commands: ref.read(taxReferenceCommandsProvider),
-        today: _today(),
-        onSaved: () => ref.invalidate(taxReferenceSetProvider),
-        domain: domain,
-        from: from,
-      );
+  Future<bool> _openForm(TaxDomain domain, {TaxReferenceRow? from}) async {
+    final saved = await showTaxReferenceVersionSheet(
+      context,
+      commands: ref.read(taxReferenceCommandsProvider),
+      today: _today(),
+      domain: domain,
+      from: from,
+      set: ref.read(taxReferenceSetProvider).value,
+    );
+    if (saved && mounted) ref.invalidate(taxReferenceSetProvider);
+    return saved;
+  }
 
   @override
   Widget build(BuildContext context) {

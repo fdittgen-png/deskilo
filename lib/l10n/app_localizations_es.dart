@@ -51810,6 +51810,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxRefPosition => 'Posición';
 
   @override
+  String taxRefRateComponentConflict(String key) {
+    return 'Otro desglose de este tipo está en vigor ese día o después ($key). Finalícelo primero o haga que este empiece el día en que termina.';
+  }
+
+  @override
   String get taxRefRateComponents =>
       'Impuestos, uno por línea: régimen, autoridad, porcentaje (p. ej. GST, CA, 5). La suma debe ser la tasa combinada.';
 
