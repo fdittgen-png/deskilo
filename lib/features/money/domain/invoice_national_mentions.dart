@@ -10,6 +10,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../core/jurisdiction/installed_invoice_mentions.dart';
 import '../../../core/jurisdiction/jurisdiction_resolver.dart';
+import 'invoice_issuer_country.dart';
 
 /// The payment clauses of a document under its seller's country's rules.
 export 'clause_rules.dart' show qualifyWithRules;
@@ -28,7 +29,8 @@ List<String> nationalMentionsOf(
   String workspaceLegalId = '',
 }) {
   final country = euCountryCode(
-    invoice.sellerParty?.country ?? workspaceCountry,
+    // #5291 -- the country the invoice was issued from.
+    invoiceIssuerCountry(invoice, businessCountry: workspaceCountry),
     reference: reference,
   );
   final resolution = resolveInvoiceMentions(

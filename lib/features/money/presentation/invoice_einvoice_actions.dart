@@ -33,6 +33,7 @@ import '../domain/einvoice_gateway.dart';
 import '../domain/einvoice_mandates.dart';
 import '../domain/einvoice_sent_from_stored.dart';
 import '../domain/einvoice_validation.dart';
+import '../domain/invoice_issuer_country.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/money_providers.dart';
 import 'e_invoice_identity.dart';
@@ -182,7 +183,12 @@ Future<void> exportEInvoice(
       AppSnack.error(context, context.l10n.accountingExportContextNotReady);
       return;
     }
-    final route = eInvoiceRouteFor(countryCode, reference: reference);
+    // #5291 -- the route of the country the invoice was issued from;
+    // [countryCode] (the business's) only for one that stored none.
+    final route = eInvoiceRouteFor(
+      invoiceIssuerCountry(invoice, businessCountry: countryCode),
+      reference: reference,
+    );
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (route == null || workspace == null) return;
     // #4120 — the account the invoice stored, else today's, named below.

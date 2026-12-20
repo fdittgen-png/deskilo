@@ -17,6 +17,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../domain/einvoice_gateway.dart';
 import '../../domain/goods_delivery.dart';
+import '../../domain/invoice_issuer_country.dart';
 import '../../providers/money_providers.dart';
 import '../dunning_hold_actions.dart';
 import '../goods_delivery_section.dart';
@@ -154,11 +155,14 @@ class _InvoiceDetailBody extends ConsumerWidget {
   bool get canIssue => view.canIssue;
 
   /// The sheet answers from the live context alone (false while it is not
-  /// ready); the view's value is only what the opening surface knew.
+  /// ready); the view's value is only what the opening surface knew. #5291:
+  /// of the country the invoice was issued from, never the business's
+  /// current one.
   bool _liveIsEu(WidgetRef ref) =>
       watchWorkspaceIsEu(
         ref,
-        ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
+        invoiceIssuerCountry(invoice,
+            businessCountry: ref.watch(currentWorkspaceProvider).value?.countryCode ?? ''),
       );
   ({int count, DateTime last})? get reminder => view.reminder;
   String get replacedByNumber => view.replacedByNumber;
