@@ -36,8 +36,9 @@ class DemoPurchaseDocuments {
     );
   }
 
-  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
-  /// bill's category is one of the [offered] categories and active, or the one the draft already holds (DKX01).
+  /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. Its
+  /// category, a bill's by id and a member receipt's text read as a code, is one of the [offered] categories and
+  /// active, or the one the draft already holds (DKX01); a receipt keeps the id it resolved to and the server's text.
   ({String id, PurchaseDetail? saved, bool added}) save(
     String requestId,
     PurchaseDraft draft, {
@@ -47,20 +48,26 @@ class DemoPurchaseDocuments {
       return (id: replay, saved: null, added: false);
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
-    if (draft is PurchaseBillDraft) {
-      final at = _b.doc(id);
-      demoRefuseCategory(offered, draft.categoryId, held: at < 0 ? null : _b.held[at].summary.categoryId);
-    }
-    final detail = demoDraftDetail(id, draft);
+    final at = _b.doc(id);
+    // a new draft holds nothing yet, so a retired category is refused on it: only a draft filed before keeps one
+    final held = at < 0 ? null : _b.held[at].summary.categoryId;
+    final resolved = switch (draft) {
+      PurchaseBillDraft(:final categoryId) => demoResolveCategory(offered, id: categoryId, held: held),
+      PurchaseReceiptDraft(:final category) => demoResolveCategory(offered, text: category, held: held),
+      _ => null,
+    };
+    // a bill keeps the text it was saved with, as before: only a receipt takes the category's text from its record
+    final filedUnder =
+        draft is PurchaseReceiptDraft && resolved != null ? (id: resolved.id, filed: resolved.filed) : null;
+    final detail = demoDraftDetail(id, draft, filedUnder: filedUnder);
     _refuseTakenReference(detail);
-    final i = _b.doc(id);
-    if (i < 0) {
+    if (at < 0) {
       _b.held.add(detail);
     } else {
-      _b.held[i] = detail;
+      _b.held[at] = detail;
     }
     _b.requests[requestId] = id;
-    return (id: id, saved: detail, added: i < 0);
+    return (id: id, saved: detail, added: at < 0);
   }
 
   /// The answer each category change gave, by request id: a lost reply retried answers the same, as the server's
@@ -86,7 +93,7 @@ class DemoPurchaseDocuments {
     if (held.summary.state != PurchaseState.draft) throw demoRefused(DkCode.dkd01, 'only a draft can be edited');
     if (held.revision != change.expectedRevision) throw demoRefused(DkCode.dk409, 'stale revision');
     // checked last, as the server does: a stale or posted bill answers its own refusal before its category is read
-    demoRefuseCategory(offered, change.categoryId, held: held.summary.categoryId);
+    demoResolveCategory(offered, id: change.categoryId, held: held.summary.categoryId);
     final refiled = demoRefiled(held, change.categoryId);
     _b.held[i] = refiled;
     return _categorySets[requestId] = (revision: refiled.revision, categoryId: refiled.summary.categoryId);

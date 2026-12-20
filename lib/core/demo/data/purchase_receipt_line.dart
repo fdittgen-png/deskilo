@@ -35,19 +35,24 @@ PurchaseLine claimReceiptLine(PayableRow row, double? rate) {
 /// the next revision, a draft of its kind. A bill names its currency when it
 /// is not the space's; otherwise the demonstration names none. A bill keeps
 /// its supplier, whom it is owed to once approved, in the space's own
-/// currency when it names none (#4051).
-PurchaseDetail demoDraftDetail(String id, PurchaseDraft draft) => PurchaseDetail(
+/// currency when it names none (#4051). A draft [filedUnder] a resolved category keeps its id and the text the server
+/// keeps for it; without one, a bill keeps the id it names and a receipt its own text.
+PurchaseDetail demoDraftDetail(
+  String id,
+  PurchaseDraft draft, {
+  ({String id, String filed})? filedUnder,
+}) => PurchaseDetail(
   summary: PurchaseSummary(
     id: id,
     kind: draft.kind,
     state: PurchaseState.draft,
-    category: draft.category,
+    category: filedUnder?.filed ?? draft.category,
     reference: draft.reference,
     currency: draft is PurchaseBillDraft ? draft.currency ?? '' : '',
     grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
     receivedOn: draft.originalDate,
     supplierId: draft is PurchaseBillDraft ? draft.supplierId : null,
-    categoryId: draft is PurchaseBillDraft ? draft.categoryId : null,
+    categoryId: filedUnder?.id ?? (draft is PurchaseBillDraft ? draft.categoryId : null),
   ),
   revision: draft.expectedRevision + 1,
   lines: [
