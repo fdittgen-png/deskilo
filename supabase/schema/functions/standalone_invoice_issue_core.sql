@@ -65,7 +65,7 @@ begin
   end if;
   -- a seller that adds sales tax to net amounts is not supported by this producer
   v_seller_country := public.member_issuer_country(p_workspace_id, v_subject.id);
-  v_gate := public.issuing_gate_of(v_seller_country);
+  v_gate := public.issuing_gate_on(v_seller_country, public.workspace_today(p_workspace_id));
   if coalesce(v_gate ->> 'tax_system', 'vat') = 'sales_tax'
      and coalesce((v_gate ->> 'supported')::boolean, false)
      and public.feature_effective(p_workspace_id, 'salesTax') then
@@ -157,7 +157,7 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'percent', g.pct, 'category', g.cat,
            'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net)
-         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net)
+         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net, v_tp)
          || case when g.cat = 'E' and g.pct = 0 and v_regime = 'vat_registered'
                       and v_treatment in ('auto', 'domestic')
                       and public.vat_zero_exemption_reason(p_workspace_id, v_tp) <> ''
