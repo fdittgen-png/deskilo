@@ -162,7 +162,7 @@ void main() {
   test('#4623 SO5 the telephone order\'s six mugs left the store on the Thursday of its week, delivered from the order',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final telephone = (await container.read(customerOrdersProvider(id).future)).singleWhere(
+    final telephone = (await container.read(customerOrdersProvider(id).future)).orders.singleWhere(
       (o) => o.originQuoteId == null && o.status == OrderStatus.confirmed && o.reference == 'ORD-${o.current!.orderedOn.year}-0001',
     );
     final port = container.read(goodsDeliveryPortProvider);
