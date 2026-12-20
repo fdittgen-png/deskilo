@@ -25991,7 +25991,7 @@ abstract class AppLocalizations {
   /// Subtitle of the kiosk-mode feature toggle
   ///
   /// In en, this message translates to:
-  /// **'Wall-tablet accounts locked to the live plan; members act through badges.'**
+  /// **'Wall-tablet accounts: members act through badges on the live plan, or check in to their session at the door. Ready when places or sessions are on.'**
   String get featureKioskModeDesc;
 
   /// #1221 folds a feature description back to its lead sentence
@@ -38626,6 +38626,48 @@ abstract class AppLocalizations {
   /// **'Done — you\'re all set.'**
   String get kioskDone;
 
+  /// Button on the door screen returning to the wall tablet's floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the plan'**
+  String get kioskDoorBackToPlan;
+
+  /// Button on the wall tablet's floor plan opening the door check-in for sessions (a business with places and sessions).
+  ///
+  /// In en, this message translates to:
+  /// **'Session check-in'**
+  String get kioskDoorButton;
+
+  /// Title of the confirmation after a badge checked a person in to their session at the door.
+  ///
+  /// In en, this message translates to:
+  /// **'You are checked in'**
+  String get kioskDoorCheckedIn;
+
+  /// At the door, when the check-in's answer was lost on the way back.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Please present your badge again: you will not be checked in twice.'**
+  String get kioskDoorLost;
+
+  /// Instruction on the door screen of the wall tablet, above the badge reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Present your badge to check in to your session.'**
+  String get kioskDoorPrompt;
+
+  /// Refusal at the door when the tablet's account is no longer an active wall tablet of the business, or the sessions are off.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet may no longer check people in. Please ask the staff.'**
+  String get kioskDoorTabletRefused;
+
+  /// Title of the wall tablet's door screen, where a person checks in to their session with a badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Session check-in'**
+  String get kioskDoorTitle;
+
   /// #3675 — the kiosk devices screen.
   ///
   /// In en, this message translates to:
@@ -38745,6 +38787,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active check-in found — the plan may have just updated.'**
   String get kioskNotCheckedIn;
+
+  /// Wall tablet with the terminal on while neither place booking nor sessions are on.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check in to yet: this business books neither places nor sessions.'**
+  String get kioskNothingToCheckIn;
 
   /// Kiosk period step hint for a check-in (start pinned to now)
   ///

@@ -9365,7 +9365,7 @@
   "featureKioskMemberPhotosDesc": "Le reçu de la borne affiche la photo de profil du membre — le contrôle visuel du mauvais badge.",
   "featureKioskMemberPhotosTitle": "Photos des membres à la borne",
   "featureKioskMode": "Mode borne",
-  "featureKioskModeDesc": "Comptes tablette murale verrouillés sur le plan en direct ; les membres agissent par badge.",
+  "featureKioskModeDesc": "Comptes tablette murale : les membres agissent par badge sur le plan en direct, ou pointent à leur séance à l’entrée. Prêt dès que les places ou les séances sont activées.",
   "featureLess": "Moins",
   "featureLetterStandard": "Standard lettre pour chaque document",
   "@featureLetterStandard": {
@@ -14235,6 +14235,13 @@
   "kioskDevicesListTitle": "Appareils enregistrés",
   "kioskDevicesTitle": "Appareils kiosque",
   "kioskDone": "C'est fait — tout est en ordre.",
+  "kioskDoorBackToPlan": "Retour au plan",
+  "kioskDoorButton": "Pointage des séances",
+  "kioskDoorCheckedIn": "Votre arrivée est enregistrée",
+  "kioskDoorLost": "La réponse n’est pas arrivée. Veuillez présenter à nouveau votre badge : votre arrivée ne sera pas enregistrée deux fois.",
+  "kioskDoorPrompt": "Présentez votre badge pour pointer à votre séance.",
+  "kioskDoorTabletRefused": "Cette tablette ne peut plus enregistrer les arrivées. Veuillez vous adresser à l’accueil.",
+  "kioskDoorTitle": "Pointage des séances",
   "kioskEnrolAction": "Enregistrer cet appareil",
   "kioskEnrolDone": "Cet appareil est désormais un kiosque de l’entreprise.",
   "kioskEnrolFailed": "Cet appareil n’a pas pu être enregistré. Réessayez.",
@@ -14255,6 +14262,7 @@
   "kioskNfcOff": "Le NFC est désactivé dans les paramètres Android de cette tablette — activez-le pour lire les cartes RFID.",
   "kioskNfcUnsupported": "Cette tablette n'a pas de lecteur NFC — scannez le badge QR à la place.",
   "kioskNotCheckedIn": "Aucun pointage actif trouvé — le plan vient peut-être de se mettre à jour.",
+  "kioskNothingToCheckIn": "Rien à pointer pour l’instant : cette entreprise ne réserve ni places ni séances.",
   "kioskPeriodCheckInHint": "Jusqu'à quand restez-vous ? Le pointage commence maintenant.",
   "@kioskPeriodCheckInHint": {
     "description": "Kiosk period step hint for a check-in (start pinned to now)"

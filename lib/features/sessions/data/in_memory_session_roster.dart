@@ -15,11 +15,13 @@ import '../domain/session_roster.dart';
 import '../domain/session_roster_refusal.dart';
 
 class InMemorySessionRoster implements SessionRosterPort {
-  /// [sessions] with their places; [mine] the ids of those the caller's practitioner gives; [now] the clock.
+  /// [sessions] with their places; [mine] the ids of those the caller's practitioner gives; [now] the clock;
+  /// [badgeHolder] who holds a badge at the door (the Demo's), null where nobody checks in at a door.
   InMemorySessionRoster({
     required List<SessionRoster> sessions,
     required this._mine,
     required this._now,
+    this.badgeHolder,
   }) {
     for (final s in sessions) {
       _sessions[s.sessionId] = s;
@@ -27,6 +29,10 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   final Set<String> _mine;
+
+  /// The member a badge belongs to, for the door check-in beside these rosters (InMemorySessionDoor); null resolves no
+  /// badge, so every one is unknown.
+  final String? Function(String badgeToken)? badgeHolder;
   final DateTime Function() _now;
   final Map<String, SessionRoster> _sessions = {};
   final Map<String, RosterAnswer> _answers = {};
@@ -42,6 +48,9 @@ class InMemorySessionRoster implements SessionRosterPort {
 
   /// #5253 -- [sessionId] of any practitioner, else null.
   SessionRoster? sessionOf(String sessionId) => _sessions[sessionId];
+
+  /// Every session with its places as they stand; the door check-in looks for a person's place among them.
+  Iterable<SessionRoster> get sessions => _sessions.values;
 
   /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
   void close(String sessionId) {
@@ -100,11 +109,14 @@ class InMemorySessionRoster implements SessionRosterPort {
       _sessions[sessionId] ??
       (throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire));
 
+  /// Checks [bookingId] in; [via] is the path the place keeps (the roster, or the door when the door check-in calls
+  /// it), so the roster shows how the person arrived.
   @override
   Future<RosterAnswer> checkIn(
     String workspaceId, {
     required String requestId,
     required String bookingId,
+    String via = 'roster',
   }) async {
     if (_answers[requestId] case final a?) return _replay(a);
     final (session, place) = _find(bookingId);
@@ -127,7 +139,7 @@ class InMemorySessionRoster implements SessionRosterPort {
       place.withState(
         RosterPlaceState.attended,
         checkedInAt: at,
-        via: 'roster',
+        via: via,
       ),
     );
     return _answers[requestId] = RosterAnswer(

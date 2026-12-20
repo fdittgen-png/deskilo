@@ -16297,7 +16297,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Wall-tablet accounts locked to the live plan; members act through badges.';
+      'Wall-tablet accounts: members act through badges on the live plan, or check in to their session at the door. Ready when places or sessions are on.';
 
   @override
   String get featureLess => 'Less';
@@ -24612,6 +24612,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kioskDone => 'Done — you\'re all set.';
 
   @override
+  String get kioskDoorBackToPlan => 'Back to the plan';
+
+  @override
+  String get kioskDoorButton => 'Session check-in';
+
+  @override
+  String get kioskDoorCheckedIn => 'You are checked in';
+
+  @override
+  String get kioskDoorLost =>
+      'The answer did not arrive. Please present your badge again: you will not be checked in twice.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Present your badge to check in to your session.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'This tablet may no longer check people in. Please ask the staff.';
+
+  @override
+  String get kioskDoorTitle => 'Session check-in';
+
+  @override
   String get kioskEnrolAction => 'Enrol this device';
 
   @override
@@ -24682,6 +24706,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'No active check-in found — the plan may have just updated.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Nothing to check in to yet: this business books neither places nor sessions.';
 
   @override
   String get kioskPeriodCheckInHint =>

@@ -47,7 +47,7 @@
   "featureAdminLevelAssign": "Les admins peuvent attribuer des niveaux",
   "featureAdminLevelAssignDesc": "Les admins attribuent des réservations de niveau aux membres. Le propriétaire le peut toujours.",
   "featureKioskMode": "Mode borne",
-  "featureKioskModeDesc": "Comptes tablette murale verrouillés sur le plan en direct ; les membres agissent par badge.",
+  "featureKioskModeDesc": "Comptes tablette murale : les membres agissent par badge sur le plan en direct, ou pointent à leur séance à l’entrée. Prêt dès que les places ou les séances sont activées.",
   "featureMembersDirectory": "Annuaire des membres",
   "featureMembersDirectoryDesc": "L'onglet communauté : qui est là, statuts, présence.",
   "featureWhatsappIntegration": "Intégration WhatsApp",

@@ -1,0 +1,11 @@
+{
+  "@@locale": "fr",
+  "kioskDoorTitle": "Pointage des séances",
+  "kioskDoorPrompt": "Présentez votre badge pour pointer à votre séance.",
+  "kioskDoorCheckedIn": "Votre arrivée est enregistrée",
+  "kioskDoorButton": "Pointage des séances",
+  "kioskDoorBackToPlan": "Retour au plan",
+  "kioskDoorTabletRefused": "Cette tablette ne peut plus enregistrer les arrivées. Veuillez vous adresser à l’accueil.",
+  "kioskDoorLost": "La réponse n’est pas arrivée. Veuillez présenter à nouveau votre badge : votre arrivée ne sera pas enregistrée deux fois.",
+  "kioskNothingToCheckIn": "Rien à pointer pour l’instant : cette entreprise ne réserve ni places ni séances."
+}

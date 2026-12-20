@@ -16411,7 +16411,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureKioskModeDesc =>
-      'Cuentas de tableta de pared bloqueadas en el plano en vivo; los miembros actúan con credencial.';
+      'Cuentas de tableta de pared: los miembros actúan con credencial en el plano en vivo o registran su llegada a la sesión en la entrada. Lista cuando las plazas o las sesiones están activas.';
 
   @override
   String get featureLess => 'Menos';
@@ -24783,6 +24783,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kioskDone => 'Listo — todo en orden.';
 
   @override
+  String get kioskDoorBackToPlan => 'Volver al plano';
+
+  @override
+  String get kioskDoorButton => 'Registro de sesiones';
+
+  @override
+  String get kioskDoorCheckedIn => 'Su llegada está registrada';
+
+  @override
+  String get kioskDoorLost =>
+      'La respuesta no llegó. Presente de nuevo su credencial: su llegada no se registrará dos veces.';
+
+  @override
+  String get kioskDoorPrompt =>
+      'Presente su credencial para registrar su llegada a la sesión.';
+
+  @override
+  String get kioskDoorTabletRefused =>
+      'Esta tableta ya no puede registrar llegadas. Diríjase al personal, por favor.';
+
+  @override
+  String get kioskDoorTitle => 'Registro de sesiones';
+
+  @override
   String get kioskEnrolAction => 'Registrar este dispositivo';
 
   @override
@@ -24854,6 +24878,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get kioskNotCheckedIn =>
       'No hay ningún registro activo — puede que el plano se acabe de actualizar.';
+
+  @override
+  String get kioskNothingToCheckIn =>
+      'Aún no hay nada que registrar: esta empresa no reserva plazas ni sesiones.';
 
   @override
   String get kioskPeriodCheckInHint =>
