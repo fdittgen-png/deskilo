@@ -5016,10 +5016,11 @@ routine public.invoice_issuing_site(p_workspace_id uuid, p_parties jsonb) -> uui
 routine public.invoice_issuing_site_stamp() -> trigger | function | definer | volatile | exec:service_role | body:dcede61f9c59
 routine public.invoice_keeps_original_stamp() -> trigger | function | invoker | volatile | exec:service_role | body:082fadb3bfc3
 routine public.invoice_legacy_line_labels(p_lines jsonb, p_format_locale text) -> jsonb | function | invoker | stable | exec:service_role | body:f1f1846b0907
-routine public.invoice_legal_freeze() -> trigger | function | definer | volatile | exec:service_role | body:52daa15cf036
+routine public.invoice_legal_freeze() -> trigger | function | definer | volatile | exec:service_role | body:50527da3090d
 routine public.invoice_legal_language_freeze() -> trigger | function | definer | volatile | exec:service_role | body:976f3fd583ac
 routine public.invoice_legal_paper_freeze() -> trigger | function | definer | volatile | exec:service_role | body:c90f7f5e0358
 routine public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb) -> jsonb | function | definer | stable | exec:service_role | body:433d7376c820
+routine public.invoice_legal_snapshot_ruled(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:15d849abca77
 routine public.invoice_line_description(p_line jsonb) -> text | function | invoker | immutable | exec:service_role | body:d7cbcac20db2
 routine public.invoice_line_net_cents(p_line jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:12bbb2e70db4
 routine public.invoice_line_tracks_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:080930b693d8
@@ -5060,6 +5061,7 @@ routine public.invoice_sale_place_value(p_workspace_id uuid, p_value jsonb) -> j
 routine public.invoice_send_basis(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d2c32b0e706
 routine public.invoice_sent_document(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:be6647353314
 routine public.invoice_still_due_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:47d12f7b1ff8
+routine public.invoice_tax_rules(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:743f3fb84d80
 routine public.invoice_transmission_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:16088981585a
 routine public.invoice_transmissions_sync_phase() -> trigger | function | invoker | volatile | exec:service_role | body:3f7ae01ba028
 routine public.invoices_immutable() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:4b6279a96d18
