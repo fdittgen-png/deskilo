@@ -6,18 +6,18 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart'
     show PaymentSlipContribution;
 
 import '../../../core/jurisdiction/installed_payment_slips.dart';
-/// #3429 -- the payment slip of the country [invoice]'s seller sells from (the
-/// seller party's, else [workspaceCountry]), from the installed add-on; null
-/// where that country has none.
+import 'invoice_issuer_country.dart';
+
+/// #3429 -- the payment slip of the country [invoice] was issued from
+/// ([invoiceIssuerCountry], #5291; [workspaceCountry] only when it stored
+/// none), from the installed add-on; null where that country has none.
 PaymentSlipContribution? paymentSlipFor(
   Invoice invoice,
   String workspaceCountry,
-) {
-  final seller = invoice.sellerParty;
-  return paymentSlipOf(
-    (seller?.country.isNotEmpty ?? false) ? seller!.country : workspaceCountry,
-  );
-}
+) =>
+    paymentSlipOf(
+      invoiceIssuerCountry(invoice, businessCountry: workspaceCountry),
+    );
 
 /// The QR-bill of [invoice], or null where none applies: the seller is not
 /// Swiss, the document is a proforma, a credit note or voided, the

@@ -18,6 +18,7 @@ import '../../events/domain/workspace_event.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
+import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
 import 'report_data.dart';
 import 'report_data_balance.dart';
@@ -398,7 +399,9 @@ Map<String, Object?> reminderReportData(
       reference: reference,
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
-      clientAddress: clientAddressOf(invoice, workspace?.countryCode ?? '', strings),
+      // #5291 -- abroad as seen from the country the invoice was issued from.
+      clientAddress: clientAddressOf(
+          invoice, invoiceIssuerCountry(invoice, businessCountry: workspace?.countryCode ?? ''), strings),
       clientName: clientNameOf(invoice),
       reverseCharged: invoice.isReverseCharged,
       counterpartyCategory: invoice.counterpartyCategory,
