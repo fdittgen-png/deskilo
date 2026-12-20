@@ -12,7 +12,18 @@ declare
   v_tax_point date;
 begin
   if p_invoice.credit_of_invoice_id is not null then
-    return null;
+    -- the day the credit paths read the split on: the corrected invoice's first line's tax point, else its service
+    -- date. Taking the credit note's own day instead would name rows the credit never read.
+    select coalesce((c.lines #>> '{0,commercial,tax_facts,tax_point}')::date, c.service_date)
+      into v_tax_point
+      from public.invoices c
+     where c.id = p_invoice.credit_of_invoice_id and c.workspace_id = p_invoice.workspace_id;
+    if v_tax_point is null then
+      return null;
+    end if;
+    -- a credit note passes no issuing gate: with no day the gate below names no day and no row, rather than a row
+    -- the credit note never read
+    v_issue_day := null;
   elsif p_invoice.source = 'standalone' and p_invoice.service_date is not null then
     v_tax_point := least(p_invoice.service_date, v_issue_day);
   elsif coalesce(p_invoice.period, '') ~ '^[0-9]{4}-(0[1-9]|1[0-2])$' then
