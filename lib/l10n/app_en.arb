@@ -4166,6 +4166,80 @@
   "@bankOutBillsHeading": {
     "description": "#5136 4a Money-out dialog heading: the open bills it may pay."
   },
+  "bankOutExpectedDue": "due {day}",
+  "@bankOutExpectedDue": {
+    "description": "#5203 The day an expected occurrence is due, formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedFitExact": "the debit's amount",
+  "@bankOutExpectedFitExact": {
+    "description": "#5203 Why an expected occurrence is proposed: its amount is the debit's."
+  },
+  "bankOutExpectedFitLess": "{difference} less than expected",
+  "@bankOutExpectedFitLess": {
+    "description": "#5203 An expected occurrence whose amount differs: the debit is smaller by difference (formatted amount).",
+    "placeholders": {
+      "difference": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedFitMore": "{difference} more than expected",
+  "@bankOutExpectedFitMore": {
+    "description": "#5203 An expected occurrence whose amount differs: the debit is larger by difference (formatted amount).",
+    "placeholders": {
+      "difference": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedFitSum": "with {other}, the debit's amount",
+  "@bankOutExpectedFitSum": {
+    "description": "#5203 Why an expected occurrence is proposed: with another of the same supplier (other, e.g. 'Service charge advance of January') it makes the debit's amount.",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedHeading": "Expected by a contract",
+  "@bankOutExpectedHeading": {
+    "description": "#5203 Money-out dialog heading, under the bills: the occurrences a contract of the business (a lease, a rented room, a telephone) expects, which the debit could be."
+  },
+  "bankOutExpectedNamedIban": "Paid to {supplier}'s IBAN",
+  "@bankOutExpectedNamedIban": {
+    "description": "#5203 Why an expected occurrence is proposed: the debit went to the contract supplier's IBAN on file.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedNamedName": "Paid to {supplier}, by name",
+  "@bankOutExpectedNamedName": {
+    "description": "#5203 Why an expected occurrence is proposed: the debit names the contract's supplier.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutExpectedPeriod": "{what} of {month}",
+  "@bankOutExpectedPeriod": {
+    "description": "#5203 What a contract expects for a month, and the title proposed for the bill recorded from the debit, e.g. 'Rent of January'. what: the term or contract name; month: the month's name, formatted.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutNone": "No payment of this amount is recorded as made.",
   "@bankOutNone": {
     "description": "#2380 Reconcile dialog: no recorded payment of this amount."

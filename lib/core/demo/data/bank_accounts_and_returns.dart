@@ -7,14 +7,22 @@
 // a reason, each payment it carries is unlinked, a bill's payment reversed
 // with it (the bill is due again), and both lines are set aside as a payment
 // that came back and name each other. Reopening either frees both. Every
-// refusal is the server's.
+// refusal is the server's. #5203 -- what the Demo's lease expects a debit to be, by the server's rule
+// (bank_statement_lines_v1, 'expected_candidates'): for a debit still open that carries nothing, the occurrences
+// matched to no bill, of a supplier the line names by its IBAN or its name (folded), due within the matching window;
+// the debit's amount alone first, then summed with another of the same supplier, then the others with their
+// difference.
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
+import '../demo_space_stores.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs, demoBankIban, demoSavingsIban;
 import 'bank_statement_repository.dart' show FakeBankStatementRepository;
+import 'lease_commitment_repository.dart';
+import 'premises_lease_repository.dart';
 
 Never _refuseReturn(String code, String message) => throw PostgrestException(message: message, code: code);
 
@@ -212,4 +220,109 @@ class FakeBankAccountRepository implements BankAccountRepository {
     return [for (final e in counts.entries) UnattachedBankName(name: e.key.$1, currency: e.key.$2, statements: e.value)]
       ..sort((a, b) => compareNames(a.name, b.name));
   }
+}
+
+/// One occurrence the lease still expects, and the IBAN of its supplier on file ('' when none).
+typedef DemoExpected = ({ExpectedOccurrence occurrence, String iban});
+
+/// The proposals of what the lease expects over the Demo's bank repository.
+mixin DemoBankLineExpected on DemoBankLinePairs {
+  /// The occurrences the space's lease expects and no bill is matched to; null where the space has none.
+  List<DemoExpected> Function()? openExpected;
+
+  /// [l] with what the lease expects it could be, when it is a debit still open that carries nothing.
+  StoredBankLine withExpectedCandidates(StoredBankLine l) {
+    final open = openExpected;
+    final carries = l.payments.isNotEmpty || l.invoiceId != null || l.lineBill != null;
+    if (open == null || l.isMoneyIn || l.status != BankLineStatus.open || carries) return l;
+    return l.copyWith(expectedCandidates: demoExpectedFor(l, open(), windowDays: pairWindowDays));
+  }
+}
+
+/// What of [open] the debit [line] could be, in the server's order.
+@visibleForTesting
+List<ExpectedOccurrence> demoExpectedFor(StoredBankLine line, List<DemoExpected> open, {required int windowDays}) {
+  final named = [
+    for (final e in open)
+      if (e.occurrence.dueOn.difference(line.valueDate).inDays.abs() <= windowDays)
+        if (_namedBy(line, e) case final by?) _occurrenceNamed(e.occurrence, by),
+  ];
+  return [for (final o in named) _fitted(o, named, debit: -line.amountCents)]
+    ..sort((a, b) => _expectedOrder(a, b, line.valueDate));
+}
+
+/// How [line] names the supplier of [e]: its IBAN on file, else its name, folded; null when it does not.
+ExpectedNamedBy? _namedBy(StoredBankLine line, DemoExpected e) {
+  if (e.iban.isNotEmpty && e.iban == line.counterpartyIban) return ExpectedNamedBy.iban;
+  final name = foldForSearch(line.counterpartyName.trim());
+  return name.isNotEmpty && foldForSearch(e.occurrence.supplier.trim()) == name ? ExpectedNamedBy.name : null;
+}
+
+ExpectedOccurrence _occurrenceNamed(ExpectedOccurrence o, ExpectedNamedBy by, {ExpectedFit? fit, int? debit}) =>
+    ExpectedOccurrence(
+      id: o.id,
+      dueOn: o.dueOn,
+      amountCents: o.amountCents,
+      supplierId: o.supplierId,
+      supplier: o.supplier,
+      termKind: o.termKind,
+      label: o.label,
+      namedBy: by,
+      fit: fit ?? o.fit,
+      differenceCents: debit == null ? o.differenceCents : debit - o.amountCents,
+    );
+
+int _daysApart(DateTime a, DateTime b) => a.difference(b).inDays.abs();
+
+/// [o] with how its amount fits [debit], alone or with the nearest other of [named] of its supplier.
+ExpectedOccurrence _fitted(ExpectedOccurrence o, List<ExpectedOccurrence> named, {required int debit}) {
+  if (o.amountCents == debit) return _occurrenceNamed(o, o.namedBy, fit: ExpectedFit.exact, debit: debit);
+  final partners = [
+    for (final p in named)
+      if (p.id != o.id && p.supplierId == o.supplierId && o.amountCents + p.amountCents == debit) p,
+  ]..sort((a, b) => _byDayThenId(a, b, o.dueOn));
+  final fit = partners.isEmpty ? ExpectedFit.differs : ExpectedFit.sum;
+  final fitted = _occurrenceNamed(o, o.namedBy, fit: fit, debit: debit);
+  return partners.isEmpty ? fitted : fitted.withPartner(partners.first);
+}
+
+int _byDayThenId(ExpectedOccurrence a, ExpectedOccurrence b, DateTime day) {
+  final d = _daysApart(a.dueOn, day).compareTo(_daysApart(b.dueOn, day));
+  return d != 0 ? d : a.id.compareTo(b.id);
+}
+
+/// Exact first, then sums, then the others; each by the smallest difference, then the nearest due day.
+int _expectedOrder(ExpectedOccurrence a, ExpectedOccurrence b, DateTime day) {
+  final byFit = a.fit.index.compareTo(b.fit.index);
+  if (byFit != 0) return byFit;
+  final byDifference = a.differenceCents.abs().compareTo(b.differenceCents.abs());
+  return byDifference != 0 ? byDifference : _byDayThenId(a, b, day);
+}
+
+/// The Demo space's leases as what they expect: each occurrence matched to no bill, of the lease's lessor, named by
+/// the lease's term.
+@visibleForTesting
+List<DemoExpected> demoLeaseExpected(FakePremisesLeaseRepository leases, FakeLeaseCommitmentRepository commitments) => [
+  for (final lease in leases.leases)
+    for (final o in [...?commitments.occurrencesByLease[lease.id]])
+      if (o.matchedCents == 0 && !commitments.rejected.contains(o.id))
+        (
+          occurrence: ExpectedOccurrence(
+            id: o.id,
+            dueOn: DateTime.utc(o.dueOn.year, o.dueOn.month, o.dueOn.day),
+            amountCents: o.expectedCents,
+            supplierId: lease.supplierId,
+            supplier: lease.supplierName,
+            termKind: lease.terms.where((t) => t.id == o.termId).firstOrNull?.kind,
+            namedBy: ExpectedNamedBy.name,
+            fit: ExpectedFit.differs,
+          ),
+          iban: '',
+        ),
+];
+
+/// #5203 -- the space's bank reads what its lease expects.
+extension DemoExpectedWiring on DemoSpaceStores {
+  void wireDemoExpected() =>
+      bank.openExpected = () => demoLeaseExpected(figures.contracts.lease, figures.commitments);
 }

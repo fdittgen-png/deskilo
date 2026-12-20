@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/text/collation.dart';
+import 'bank_expected.dart';
 
 /// One payment out a movement out carries, first one first.
 @immutable
@@ -92,7 +93,8 @@ class BankLineBill {
 /// #5201 -- what the bill dialog proposes from a debit with nothing to match:
 /// its amount, its booking day, its text, the name the supplier is found by,
 /// and the line the bill will name. The bank's text never fills the bill's
-/// reference or its tax.
+/// reference or its tax. #5203 -- from what a contract expects: its supplier,
+/// a title for the period, and what follows the save ([onSaved]).
 @immutable
 class BankBillProposal {
   const BankBillProposal({
@@ -101,7 +103,26 @@ class BankBillProposal {
     required this.day,
     this.description = '',
     this.counterpartyName = '',
+    this.supplierId,
+    this.onSaved,
   });
+
+  /// #5203 -- the bill of [expected]'s supplier for the whole debit, titled
+  /// [title]; [onSaved] matches it once saved.
+  factory BankBillProposal.expected(
+    StoredBankLineFacts line,
+    ExpectedOccurrence expected, {
+    required String title,
+    Future<void> Function(String purchaseId)? onSaved,
+  }) => BankBillProposal(
+    lineId: line.id,
+    grossCents: line.leftCents,
+    day: line.bookingDate,
+    description: title,
+    counterpartyName: expected.supplier,
+    supplierId: expected.supplierId,
+    onSaved: onSaved,
+  );
 
   /// What [line], money out, proposes: what is left of it, its booking day,
   /// its text and the name it went to.
@@ -119,9 +140,16 @@ class BankBillProposal {
   final String description;
   final String counterpartyName;
 
+  /// #5203 -- the contract's supplier, chosen for the person.
+  final String? supplierId;
+
+  /// #5203 -- what follows once the bill is saved, given its id.
+  final Future<void> Function(String purchaseId)? onSaved;
+
   /// The one supplier of [suppliers] (id, name) whose name is the line's,
-  /// folded; null when none or several.
+  /// folded; null when none or several. #5203 -- [supplierId] when among them.
   String? supplierAmong(Iterable<({String id, String name})> suppliers) {
+    if (supplierId case final id?) return suppliers.any((s) => s.id == id) ? id : null;
     final name = foldForSearch(counterpartyName.trim());
     if (name.isEmpty) return null;
     final same = [for (final s in suppliers) if (foldForSearch(s.name.trim()) == name) s.id];

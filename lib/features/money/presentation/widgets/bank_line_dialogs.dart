@@ -16,6 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
 import '../bank_labels.dart';
+import 'bank_out_expected.dart';
 
 /// Whether a movement that resembles another statement's is a duplicate
 /// (true), a second genuine movement (false), or undecided (null).
@@ -49,13 +50,14 @@ enum BankOutNext { recordBill, openBill, undo }
 
 /// What a movement out becomes: a payment reported as made it reconciles
 /// ([paymentId]), or #5136 L5 an open bill it pays ([bill]), or L8 set aside,
-/// or BK1 (#5204) the refund paid on a credit note ([refund]), or [next].
+/// or BK1 (#5204) the refund paid on a credit note ([refund]), or [next]; #5203 what a contract expects ([expected]).
 typedef BankOutChoice = ({
   String? paymentId,
   BillCandidate? bill,
   bool setAside,
   RefundCandidate? refund,
   BankOutNext? next,
+  ExpectedOccurrence? expected,
 });
 
 /// What a movement out reconciles or pays; null when nothing is chosen.
@@ -67,7 +69,7 @@ Future<BankOutChoice?> showBankOutDialog(BuildContext context, StoredBankLine li
     );
 
 BankOutChoice _next(BankOutNext next) =>
-    (paymentId: null, bill: null, setAside: false, refund: null, next: next);
+    (paymentId: null, bill: null, setAside: false, refund: null, next: next, expected: null);
 
 class _BankOutDialog extends StatefulWidget {
   const _BankOutDialog({required this.line, this.canRecordBill = false});
@@ -100,17 +102,23 @@ class _BankOutDialogState extends State<_BankOutDialog> {
     _ => null,
   };
 
+  /// #5203 -- what a contract expects, for who records the bill it becomes.
+  List<ExpectedOccurrence> get _expected =>
+      widget.canRecordBill && widget.line.lineBill == null ? widget.line.expectedCandidates : const [];
+
   BankOutChoice? get _choice {
     final id = _id;
     if (id == null) return null;
     final bill = widget.line.billCandidates.where((b) => 'b:${b.obligationId}' == id).firstOrNull;
     final refund = widget.line.refundCandidates.where((r) => 'r:${r.invoiceId}' == id).firstOrNull;
+    final expected = _expected.where((e) => 'e:${e.id}' == id).firstOrNull;
     return (
-      paymentId: bill == null && refund == null ? id.substring(2) : null,
+      paymentId: bill == null && refund == null && expected == null ? id.substring(2) : null,
       bill: bill,
       setAside: false,
       refund: refund,
       next: null,
+      expected: expected,
     );
   }
 
@@ -143,7 +151,7 @@ class _BankOutDialogState extends State<_BankOutDialog> {
         TextButton(
           key: const ValueKey('bank-out-set-aside'),
           onPressed: () => Navigator.of(context).pop<BankOutChoice>(
-            (paymentId: null, bill: null, setAside: true, refund: null, next: null),
+            (paymentId: null, bill: null, setAside: true, refund: null, next: null, expected: null),
           ),
           child: Text(l10n.bankSetAsideAction),
         ),
@@ -154,7 +162,8 @@ class _BankOutDialogState extends State<_BankOutDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final line = widget.line;
-    final none = line.outgoingCandidates.isEmpty && line.billCandidates.isEmpty && line.refundCandidates.isEmpty;
+    final none = line.outgoingCandidates.isEmpty && line.billCandidates.isEmpty && line.refundCandidates.isEmpty &&
+        _expected.isEmpty;
     return AlertDialog(
       title: Text(l10n.bankOutTitle),
       content: SingleChildScrollView(
@@ -164,7 +173,14 @@ class _BankOutDialogState extends State<_BankOutDialog> {
                 key: const ValueKey('bank-out-group'),
                 groupValue: _id,
                 onChanged: (v) => setState(() => _id = v),
-                child: _BankOutOptions(line: line, suggested: _suggested?.bill, basis: _suggested?.basis),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _BankOutOptions(line: line, suggested: _suggested?.bill, basis: _suggested?.basis),
+                    if (_expected.isNotEmpty) BankOutExpectedOptions(line: line), // #5203 -- under the bills
+                  ],
+                ),
               ),
       ),
       actions: [
