@@ -195,20 +195,24 @@ List<SettlementAllocation> demoReversed(
 /// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
 PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);
 
-/// Refuses [categoryId] unless a bill may be filed under it, by the server's one rule at every door
-/// (`expense_category_resolve`): one of the business's own [offered] categories and active, or the retired one the
-/// draft already [held]. Anything else is DKX01, with the reason the app reads. No category (null) is always allowed:
-/// a draft not yet filed. [offered] null means the space wired no categories (a test), and nothing is checked.
-void demoRefuseCategory(List<DemoCategory>? offered, String? categoryId, {required String? held}) {
-  if (offered == null || categoryId == null) return;
-  final named = offered.where((c) => c.id == categoryId).firstOrNull;
+/// The category a purchase is filed under, by the server's one rule at every door (`expense_category_resolve`): named
+/// by its [id] when one is given, otherwise by the [text] read as a code (trimmed, case-folded), as a member receipt
+/// names it. It is one of the business's own [offered] categories and active, or the retired one the draft already
+/// [held]; anything else is refused with DKX01 and the reason the app reads. Returns null when nothing is named (a
+/// draft not yet filed) or when [offered] is null (the space wired no categories: a test), so nothing is checked.
+DemoCategory? demoResolveCategory(List<DemoCategory>? offered, {String? id, String text = '', required String? held}) {
+  final code = text.trim().toLowerCase();
+  if (offered == null || (id == null && code.isEmpty)) return null;
+  // an id wins over the text, as on the server: a bill names its category by id and sends no text
+  final named = offered.where((c) => id != null ? c.id == id : c.code == code).firstOrNull;
   // the held one stays allowed once retired, so a draft saved again keeps what it was filed under; any other
   // retired pick is refused, or a retired category would come back through the draft save
-  if (named == null || (named.retired && categoryId != held)) {
+  if (named == null || (named.retired && named.id != held)) {
     throw const PostgrestException(
       message: 'expense_category_unknown',
       code: DkCode.dkx01,
       details: 'expense_category_unknown',
     );
   }
+  return named;
 }

@@ -5,8 +5,10 @@
 // units read and write it; the repository extends it, so the tests' fields stay where they were.
 import 'demo_purchases_domain.dart';
 
-/// An expense category as the Demo's purchases check it: its id and whether it is retired.
-typedef DemoCategory = ({String id, bool retired});
+/// An expense category as the Demo's purchases check it, read by `demoResolveCategory`: its id, its code (what a
+/// member receipt's text names), the text a purchase filed under it keeps (its label, or its code for a built-in one
+/// never renamed) and whether it is retired.
+typedef DemoCategory = ({String id, String code, String filed, bool retired});
 
 /// The state of the Demo's purchases, shared by the units that read and write it; `FakePurchaseRepository` extends
 /// it, and the Demo's overrides wire into it what the space's other stores know.
@@ -28,8 +30,9 @@ abstract class DemoPurchaseBook {
   /// Whether the documents answer for [asked].
   bool holds(String asked) => workspaceId == null || workspaceId == asked;
 
-  /// The expense categories [workspaceId] holds, active and retired, as the Demo keeps them: a bill is filed only
-  /// under one it offers. Wired by the Demo's purchase overrides; null (a test that wires none) checks no category.
+  /// The expense categories [workspaceId] holds, active and retired, as the Demo keeps them: a bill or a member
+  /// receipt is filed only under one it offers. Wired by the Demo's purchase overrides; null (a test that wires none)
+  /// checks no category.
   /// Plain records rather than the money feature's category type, so the Demo's units take no more of that feature.
   Future<List<DemoCategory>> Function(String workspaceId)? expenseCategories;
 
