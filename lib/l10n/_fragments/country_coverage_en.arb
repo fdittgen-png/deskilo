@@ -88,6 +88,30 @@
   "@coverageOpFiscalCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
   },
+  "coverageOpBanking": "Bank reconciliation",
+  "@coverageOpBanking": {
+    "description": "The operation name in a country coverage notice: bank reconciliation"
+  },
+  "coverageOpDocumentFormat": "Invoice document format",
+  "@coverageOpDocumentFormat": {
+    "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
+  },
+  "coverageOpAccountingExport": "Accounting export",
+  "@coverageOpAccountingExport": {
+    "description": "The operation name in a country coverage notice: the export to the accountant"
+  },
+  "coverageOpArchive": "Invoice archive",
+  "@coverageOpArchive": {
+    "description": "The operation name in a country coverage notice: keeping invoices for the legal period"
+  },
+  "coverageOpHolidays": "Public holidays",
+  "@coverageOpHolidays": {
+    "description": "The operation name in a country coverage notice: importing the public holidays"
+  },
+  "coverageOpPayments": "Payment means",
+  "@coverageOpPayments": {
+    "description": "The operation name in a country coverage notice: the payment means the country uses"
+  },
   "coverageSubjectCounterRegistry": "the server's till registry",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"

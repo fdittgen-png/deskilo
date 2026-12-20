@@ -22,3 +22,10 @@ const List<AccountingFormatContribution> installedAccountingFormats = [
 AccountingFormatContribution accountingFormatOf(String formatId) =>
     resolveAccountingFormat(formatId, installedAccountingFormats) ??
     (throw StateError('no installed declaration for the $formatId format'));
+
+/// The installed export format whose chart of accounts is [country]'s, or null
+/// where none is. The country coverage reads it to name a country's export.
+AccountingFormatContribution? accountingFormatOfCountry(String country) =>
+    installedAccountingFormats
+        .where((f) => f.chartCountry == country.toUpperCase())
+        .firstOrNull;

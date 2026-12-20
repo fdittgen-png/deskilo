@@ -57,6 +57,12 @@ String _operationName(AppLocalizations l10n, CoverageOperation op) =>
         l10n.coverageOpEinvoiceTransmission,
       CoverageOperation.counterSale => l10n.coverageOpCounterSale,
       CoverageOperation.fiscalCounterSale => l10n.coverageOpFiscalCounterSale,
+      CoverageOperation.banking => l10n.coverageOpBanking,
+      CoverageOperation.documentFormat => l10n.coverageOpDocumentFormat,
+      CoverageOperation.accountingExport => l10n.coverageOpAccountingExport,
+      CoverageOperation.archive => l10n.coverageOpArchive,
+      CoverageOperation.holidays => l10n.coverageOpHolidays,
+      CoverageOperation.payments => l10n.coverageOpPayments,
     };
 
 /// What a cell rests on, in words: the connector by its name (the cell's detail starts with its stored name), the
@@ -159,7 +165,10 @@ class CountryCoverageNotices extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // The workspace's own reference, watched so the notices appear once its context is ready.
-    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
+    final reference = ref
+        .watch(readyWorkspaceContextProvider)
+        ?.taxReference
+        .set;
     if (reference == null || country.trim().isEmpty || operations.isEmpty) {
       return const SizedBox.shrink();
     }

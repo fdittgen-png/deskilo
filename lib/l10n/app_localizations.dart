@@ -16256,11 +16256,35 @@ abstract class AppLocalizations {
   /// **'{operation}: not applicable. The rule does not apply in {country}.'**
   String coverageNotApplicable(String operation, String country);
 
+  /// The operation name in a country coverage notice: the export to the accountant
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting export'**
+  String get coverageOpAccountingExport;
+
+  /// The operation name in a country coverage notice: keeping invoices for the legal period
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice archive'**
+  String get coverageOpArchive;
+
+  /// The operation name in a country coverage notice: bank reconciliation
+  ///
+  /// In en, this message translates to:
+  /// **'Bank reconciliation'**
+  String get coverageOpBanking;
+
   /// #5305 the operation name in a country coverage notice: a sale at the till with no fiscal register
   ///
   /// In en, this message translates to:
   /// **'Sale at the till'**
   String get coverageOpCounterSale;
+
+  /// The operation name in a country coverage notice: the printed invoice format the country requires
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice document format'**
+  String get coverageOpDocumentFormat;
 
   /// #5305 the operation name in a country coverage notice
   ///
@@ -16279,6 +16303,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale at the till with a fiscal register'**
   String get coverageOpFiscalCounterSale;
+
+  /// The operation name in a country coverage notice: importing the public holidays
+  ///
+  /// In en, this message translates to:
+  /// **'Public holidays'**
+  String get coverageOpHolidays;
+
+  /// The operation name in a country coverage notice: the payment means the country uses
+  ///
+  /// In en, this message translates to:
+  /// **'Payment means'**
+  String get coverageOpPayments;
 
   /// #5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on
   ///

@@ -73,6 +73,11 @@ const holidaySourceCoverage = <String, bool>{
   'CA': true,
 };
 
+/// Whether the source lists regional days for [country], as measured; null where it was not measured. The country
+/// coverage reads it without a list of days; the import reads [holidayRegionCoverage] against the days it was given.
+bool? holidaySourceListsRegions(String country) =>
+    holidaySourceCoverage[country.toUpperCase()];
+
 /// What the import knows about a country's regional holidays (#5119).
 enum HolidayRegionCoverage {
   /// The source lists regional days: a region picker is offered.
