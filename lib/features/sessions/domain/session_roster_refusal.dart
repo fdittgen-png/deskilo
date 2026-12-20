@@ -28,6 +28,8 @@ enum SessionRosterRefusal {
   started('started'),
   asked('asked'),
   note('note'),
+  // #5253 (1230) -- a session note of another practitioner's session, without the booking rights
+  notAssigned('not_assigned'),
   refused('');
 
   const SessionRosterRefusal(this.wire);

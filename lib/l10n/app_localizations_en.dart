@@ -11122,6 +11122,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameSalesFloor => 'Sales floor';
 
   @override
+  String get demoNameSessionNote =>
+      'Studio Lumière is heated from 9:00. Please bring a towel; the mats are in the cupboard by the door.';
+
+  @override
   String get demoNameShelfA => 'Shelf A';
 
   @override
@@ -36791,6 +36795,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person is not an employee of this business';
 
   @override
+  String get refusalSessionNoteNotAssigned =>
+      'This session is another practitioner\'s.';
+
+  @override
   String get refusalSessionNothingToTake =>
       'Nothing this person holds pays for this session.';
 
@@ -40775,6 +40783,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Give it a name.';
+
+  @override
+  String get sessionNoteEdit => 'Edit the note';
+
+  @override
+  String get sessionNoteField => 'Note';
+
+  @override
+  String get sessionNoteHelper =>
+      'Logistics only: the room, the equipment, what to know for this session. A client\'s health or case details belong in the client records. Leave it empty to remove the note.';
+
+  @override
+  String get sessionNoteLost =>
+      'The answer did not arrive. Saving again is safe: the session keeps one note.';
+
+  @override
+  String get sessionNoteNone => 'No note for this session.';
+
+  @override
+  String get sessionNoteSave => 'Save the note';
+
+  @override
+  String get sessionNoteSaved => 'The note was saved.';
+
+  @override
+  String get sessionNoteTitle => 'Session note';
+
+  @override
+  String get sessionNoteWrite => 'Write a note';
+
+  @override
+  String sessionNoteWrittenAt(String when) {
+    return 'Written $when';
+  }
+
+  @override
+  String sessionNoteWrittenBy(String name, String when) {
+    return 'Written by $name, $when';
+  }
 
   @override
   String get sessionNoticeBooked => 'When a booking is confirmed';

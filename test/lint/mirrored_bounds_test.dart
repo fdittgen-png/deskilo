@@ -214,6 +214,9 @@ const _mirrors = <Mirror>[
   // #5255 -- the note a practitioner sends with a request for a substitute
   Mirror('substituteNoteMaxLength (1221)', 'lib/features/sessions/domain/session_substitute.dart',
       'substituteNoteMaxLength', r'char_length\(v_note\) > (\d+)', migration: '1221'),
+  // #5253 -- the logistical note a session keeps
+  Mirror('sessionNoteMaxLength (1230)', 'lib/features/sessions/domain/session_note.dart',
+      'sessionNoteMaxLength', r'char_length\(body\) between 1 and (\d+)', migration: '1230'),
 ];
 
 const _order = 'lib/features/money/domain/purchase_order.dart';
