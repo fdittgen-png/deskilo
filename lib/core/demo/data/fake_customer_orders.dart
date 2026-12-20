@@ -215,7 +215,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<List<OrderEvent>> history(String workspaceId, String orderId) async {
     _check('history');
-    return _story.of(_find(workspaceId, orderId).id);
+    return [for (final e in _story.of(_find(workspaceId, orderId).id)) OrderEvent.fromJson(e)];
   }
 
   @override

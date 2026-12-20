@@ -40631,7 +40631,7 @@
   },
   "orderEventInvoiced": "Invoiced as {number}",
   "@orderEventInvoiced": {
-    "description": "sales orders: history, the order became the invoice with this number",
+    "description": "sales orders: history, the order became the invoice with this number (number: the invoice's reference as issued, e.g. INV-2026-0042, not a quantity)",
     "placeholders": {
       "number": {
         "type": "String"

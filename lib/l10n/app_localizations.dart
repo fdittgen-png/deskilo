@@ -48573,7 +48573,7 @@ abstract class AppLocalizations {
   /// **'Goods delivered'**
   String get orderEventDelivered;
 
-  /// sales orders: history, the order became the invoice with this number
+  /// sales orders: history, the order became the invoice with this number (number: the invoice's reference as issued, e.g. INV-2026-0042, not a quantity)
   ///
   /// In en, this message translates to:
   /// **'Invoiced as {number}'**

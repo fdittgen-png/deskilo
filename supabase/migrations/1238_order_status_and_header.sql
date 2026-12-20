@@ -202,10 +202,10 @@ $patch$;
 
 -- ── the list: a status filter and the count per state ────────────────────────────────────────────────────────────────
 drop function if exists public.customer_orders_v1(uuid);
--- restates 1115
 -- The orders of [p_workspace_id], newest first, those in [p_status] only when it is given. Without [p_counts] the
 -- answer is the array an app of the last release reads; with it, {orders, counts}: one count per stored state over
 -- every order of the business, so the filter chips say how many each holds whichever one is chosen.
+-- restates 1115
 create or replace function public.customer_orders_v1(p_workspace_id uuid, p_status text default null,
   p_counts boolean default false)
 returns jsonb

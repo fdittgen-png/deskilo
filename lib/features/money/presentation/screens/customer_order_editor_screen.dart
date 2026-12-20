@@ -330,6 +330,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         ),
         // the fields of the header store, drawn from one list: a new header field is an entry there, not a layout
         OrderHeaderFields(
+          key: const ValueKey('order-header-fields'),
           header: _form.header,
           locked: _form.busy,
           onChanged: (header) => _form

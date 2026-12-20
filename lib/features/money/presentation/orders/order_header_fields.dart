@@ -10,7 +10,7 @@ import '../../domain/customer_order.dart';
 
 /// One field of the order's header store, as the editor draws it. A field reads
 /// its key from the header and hands back the header with its new value.
-abstract interface class OrderHeaderField {
+abstract interface class _OrderHeaderField {
   /// The field for [header]: [onChanged] takes the header with this field's
   /// new value; while [locked] (a save is running) it takes no input.
   Widget build(
@@ -21,8 +21,9 @@ abstract interface class OrderHeaderField {
   });
 }
 
-/// The header fields the editor offers, in the order it draws them.
-const List<OrderHeaderField> orderHeaderFields = [];
+/// The header fields the editor offers, in the order it draws them; a field is
+/// a class of this file implementing [_OrderHeaderField].
+const List<_OrderHeaderField> _fields = [];
 
 /// The header store's fields of the draft being edited, one under the other;
 /// nothing at all while the list holds none.
@@ -35,10 +36,10 @@ class OrderHeaderFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    key: const ValueKey('order-header-fields'),
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final field in orderHeaderFields)
+      for (final field in _fields)
+        // recorder-key-exempt: each field draws its own control, keyed by the field
         field.build(context, header: header, onChanged: onChanged, locked: locked),
     ],
   );
