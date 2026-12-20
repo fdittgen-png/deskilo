@@ -14,7 +14,6 @@ import 'dart:typed_data';
 import 'package:deskilo_document_model/report_blocks.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import 'pdf_text.dart';
 import 'report_style.dart';
 
 List<pw.Widget> reportBlockWidgets(
@@ -44,7 +43,7 @@ pw.Widget _reportBlockWidget(
     switch (block) {
       ReportHeading(:final text) => pw.Padding(
           padding: const pw.EdgeInsets.only(bottom: 4),
-          child: PdfText(text,
+          child: pw.Text(text,
               style: pw.TextStyle(
                   fontSize: reportHeadingSize,
                   fontWeight: pw.FontWeight.bold,
@@ -52,16 +51,16 @@ pw.Widget _reportBlockWidget(
         ),
       ReportSubheading(:final text) => pw.Padding(
           padding: const pw.EdgeInsets.only(top: 6, bottom: 3),
-          child: PdfText(text.toUpperCase(),
+          child: pw.Text(text.toUpperCase(),
               style: pw.TextStyle(
                   fontSize: reportSubheadingSize,
                   color: reportMuted,
                   fontWeight: pw.FontWeight.bold,
                   letterSpacing: reportSubheadingTracking)),
         ),
-      ReportText(:final text) => PdfText(text,
+      ReportText(:final text) => pw.Text(text,
           style: const pw.TextStyle(fontSize: reportBodySize, color: reportInk)),
-      ReportMuted(:final text) => PdfText(text,
+      ReportMuted(:final text) => pw.Text(text,
           style:
               const pw.TextStyle(fontSize: reportSmallSize, color: reportMuted)),
       ReportDivider() => pw.Container(
@@ -76,7 +75,7 @@ pw.Widget _reportBlockWidget(
             children: [
               for (var i = 0; i < cells.length; i++)
                 if (i == 0) pw.Expanded(
-                        child: PdfText(cells[i],
+                        child: pw.Text(cells[i],
                             style: pw.TextStyle(
                                 fontSize: reportBodySize,
                                 color: reportInk,
@@ -85,7 +84,7 @@ pw.Widget _reportBlockWidget(
                                     : pw.FontWeight.normal)),
                       ) else pw.Padding(
                         padding: const pw.EdgeInsets.only(left: 12),
-                        child: PdfText(cells[i],
+                        child: pw.Text(cells[i],
                             textAlign: pw.TextAlign.right,
                             style: pw.TextStyle(
                                 fontSize: reportBodySize,

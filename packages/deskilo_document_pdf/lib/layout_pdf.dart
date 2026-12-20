@@ -14,7 +14,6 @@ import 'package:pdf/widgets.dart' as pw;
 import 'address_window.dart';
 import 'layout_recipient_placement.dart';
 import 'paper_format.dart';
-import 'pdf_text.dart';
 import 'report_page_footer.dart';
 import 'report_style.dart';
 
@@ -108,10 +107,10 @@ Future<Uint8List> buildLayoutPdf({
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                PdfText(signatureLabel,
+                pw.Text(signatureLabel,
                     style: const pw.TextStyle(
                         fontSize: 7, color: reportMuted)),
-                PdfText(signature,
+                pw.Text(signature,
                     style: const pw.TextStyle(
                         fontSize: 7, color: reportMuted)),
               ],
@@ -187,7 +186,7 @@ pw.BuildCallback? _watermarkOf(String watermark, double markSize) => watermark.i
             child: pw.Center(
               child: pw.Transform.rotate(
                 angle: math.pi / 4,
-                child: PdfText(watermark,
+                child: pw.Text(watermark,
                     style: pw.TextStyle(fontSize: markSize, color: PdfColors.grey400, fontWeight: pw.FontWeight.bold)),
               ),
             ),
@@ -301,7 +300,7 @@ class _Box {
   pw.Widget element(LayoutElement el, {bool sized = false}) {
     final widget = switch (el) {
       LayoutText(:final text, :final style, :final align, :final bold) =>
-        PdfText(text, textAlign: _align(align), style: _style(style, bold)),
+        pw.Text(text, textAlign: _align(align), style: _style(style, bold)),
       LayoutImage(:final name, :final fit, :final align) =>
         images[name] == null
             ? pw.SizedBox()
@@ -389,7 +388,7 @@ class _Box {
               pw.Padding(
                 padding: const pw.EdgeInsets.symmetric(vertical: 3),
                 child: i < row.cells.length
-                    ? PdfText(
+                    ? pw.Text(
                         row.cells[i].text,
                         textAlign: _align(row.cells[i].align ??
                             (i < columns.length

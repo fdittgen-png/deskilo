@@ -435,7 +435,6 @@
   "invoiceTemplateDocReminder": "Sollecito {level}",
   "reportPreviewZoomIn": "Ingrandisci",
   "reportPreviewZoomOut": "Riduci",
-  "reportPreviewGlyphGap": "Non stampato: il carattere del documento non ha un glifo per {characters}. Questi caratteri mancano nel PDF.",
   "reportPreviewFit": "Adatta alla larghezza",
   "reportPreviewTitle": "Anteprima rapida — la sua fattura più recente",
   "reportPreviewSimulated": "Anteprima rapida — dati di esempio",

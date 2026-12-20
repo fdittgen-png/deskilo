@@ -4,8 +4,6 @@ import 'package:deskilo_document_model/address_window_kind.dart';
 import 'package:deskilo_document_model/paper.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import 'pdf_text.dart';
-
 export 'package:deskilo_document_model/address_window_kind.dart';
 
 
@@ -63,11 +61,11 @@ pw.Widget addressWindowRecipient({
     pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        PdfText(name, style: pw.TextStyle(fontSize: fontSize)),
+        pw.Text(name, style: pw.TextStyle(fontSize: fontSize)),
         if (address.isNotEmpty)
           pw.Padding(
             padding: const pw.EdgeInsets.only(top: 2),
-            child: PdfText(address, style: pw.TextStyle(fontSize: fontSize)),
+            child: pw.Text(address, style: pw.TextStyle(fontSize: fontSize)),
           ),
       ],
     );
