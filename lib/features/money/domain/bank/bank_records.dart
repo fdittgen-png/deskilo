@@ -314,7 +314,7 @@ class StoredBankLine implements StoredBankLineFacts {
   final List<BankPairLine> returnCandidates;
 
   /// #5203 -- for money out still open, what a contract expects it could be (for a person who may match a bill to
-  /// it); empty from a server before 1228.
+  /// it); empty from a server before 1227.
   final List<ExpectedOccurrence> expectedCandidates;
 
   bool get isMoneyIn => amountCents > 0;
