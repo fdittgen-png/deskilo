@@ -21831,6 +21831,7 @@
     "description": "Legal invoice mentions (#480)"
   },
   "reportPreviewFit": "Ajustar al ancho",
+  "reportPreviewGlyphGap": "No se imprime: la fuente del documento no tiene glifo para {characters}. Estos caracteres faltan en el PDF.",
   "reportPreviewOfInvoice": "Vista rápida — {number}, {period}",
   "reportPreviewOfPeriod": "Vista rápida — {period}",
   "reportPreviewSimulated": "Vista rápida — datos de ejemplo",

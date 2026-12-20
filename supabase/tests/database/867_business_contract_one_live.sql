@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1231: a supplier has one live contract of the business per amount and rhythm. The owner saves a telephone
+-- 1232: a supplier has one live contract of the business per amount and rhythm. The owner saves a telephone
 -- contract of 35.00 a month. A buyer who holds managePurchases but neither viewFinances nor approveExpenses reads no
 -- schedule of the owner's, so the offer "this comes back every month" stays open for them: saving the same supplier,
 -- amount and rhythm is refused (DKX14) and the readback finds one contract. The owner's request id still replays its

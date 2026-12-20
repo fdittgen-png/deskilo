@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:typed_data';
 
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_flow_page.dart';
 import 'package:meta/meta.dart';
 import 'package:pdf/pdf.dart';
@@ -81,7 +82,7 @@ Future<Uint8List> buildBadgePdf({
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 mainAxisAlignment: pw.MainAxisAlignment.center,
                 children: [
-                  pw.Text(
+                  PdfText(
                     memberName,
                     maxLines: 2,
                     overflow: pw.TextOverflow.clip,
@@ -91,7 +92,7 @@ Future<Uint8List> buildBadgePdf({
                     ),
                   ),
                   pw.SizedBox(height: 3),
-                  pw.Text(
+                  PdfText(
                     workspaceName,
                     maxLines: 1,
                     overflow: pw.TextOverflow.clip,
@@ -101,7 +102,7 @@ Future<Uint8List> buildBadgePdf({
                     ),
                   ),
                   pw.SizedBox(height: 6),
-                  pw.Text(
+                  PdfText(
                     hint,
                     maxLines: 3,
                     overflow: pw.TextOverflow.clip,

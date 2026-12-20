@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:pdf/widgets.dart' as pw;
 
+import 'pdf_text.dart';
 import 'report_page_footer.dart';
 
 /// Shared pagination for letters and editable report covers. Header and
@@ -23,7 +24,7 @@ pw.MultiPage reportFlowPage({
         ? firstHeader(context)
         : continuation?.call(context) ??
               [
-                pw.Text(documentTitle, style: const pw.TextStyle(fontSize: 9)),
+                PdfText(documentTitle, style: const pw.TextStyle(fontSize: 9)),
                 pw.Divider(),
               ],
   ),

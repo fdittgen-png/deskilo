@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:deskilo_document_model/report_blocks.dart';
+import 'package:deskilo_document_pdf/pdf_text.dart';
 import 'package:deskilo_document_pdf/report_block_widgets.dart';
 import 'package:deskilo_document_pdf/report_flow_page.dart';
 import 'package:deskilo_document_pdf/report_style.dart';
@@ -65,7 +66,7 @@ Future<Uint8List> buildBiReportPdf({
 List<pw.Widget> biReportBodyWidgets(List<BiDashboardContent> sections, String estimateNote) => [
   for (final section in sections) ..._section(section),
   pw.SizedBox(height: 8),
-  pw.Text(estimateNote, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+  PdfText(estimateNote, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
 ];
 
 const _accent = PdfColors.deepOrange800;
@@ -77,53 +78,53 @@ List<pw.Widget> _section(BiDashboardContent c) => [
     decoration: const pw.BoxDecoration(
       border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey400)),
     ),
-    child: pw.Text(
+    child: PdfText(
       c.title,
       style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
     ),
   ),
   pw.SizedBox(height: 6),
-  pw.Text(c.period, style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
-  pw.Text(c.figure, style: pw.TextStyle(fontSize: 26, fontWeight: pw.FontWeight.bold)),
-  if (c.basis.isNotEmpty) pw.Text(c.basis, style: const pw.TextStyle(fontSize: 9)),
+  PdfText(c.period, style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
+  PdfText(c.figure, style: pw.TextStyle(fontSize: 26, fontWeight: pw.FontWeight.bold)),
+  if (c.basis.isNotEmpty) PdfText(c.basis, style: const pw.TextStyle(fontSize: 9)),
   pw.SizedBox(height: 4),
   if (c.chips.isEmpty)
-    pw.Text(c.noComparisonLabel, style: const pw.TextStyle(fontSize: 9))
+    PdfText(c.noComparisonLabel, style: const pw.TextStyle(fontSize: 9))
   else
     pw.Wrap(
       spacing: 10,
       children: [
         for (final chip in c.chips)
-          pw.Text(
+          PdfText(
             chip.label,
             style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
           ),
       ],
     ),
-  if (c.narrative != null) pw.Text(c.narrative!, style: const pw.TextStyle(fontSize: 10)),
+  if (c.narrative != null) PdfText(c.narrative!, style: const pw.TextStyle(fontSize: 10)),
   if (c.provisionalNote != null)
-    pw.Text(
+    PdfText(
       c.provisionalNote!,
       style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700),
     ),
-  if (c.runRate != null) pw.Text(c.runRate!, style: const pw.TextStyle(fontSize: 10)),
+  if (c.runRate != null) PdfText(c.runRate!, style: const pw.TextStyle(fontSize: 10)),
   pw.SizedBox(height: 8),
-  pw.Text(c.evolutionTitle, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+  PdfText(c.evolutionTitle, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
   pw.SizedBox(height: 4),
   _evolution(c),
   pw.SizedBox(height: 3),
-  pw.Text(c.projectionBasis, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+  PdfText(c.projectionBasis, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
   if (c.projectionNext != null)
-    pw.Text(c.projectionNext!, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+    PdfText(c.projectionNext!, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
   pw.SizedBox(height: 8),
-  pw.Text(c.compareTitle, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+  PdfText(c.compareTitle, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
   pw.SizedBox(height: 4),
   ..._bars(c),
   for (final comp in c.compositions) ..._composition(comp),
   for (final note in c.notes)
     pw.Padding(
       padding: const pw.EdgeInsets.only(top: 3),
-      child: pw.Text(note, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+      child: PdfText(note, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
     ),
   pw.SizedBox(height: 18),
 ];
@@ -137,7 +138,7 @@ pw.Widget _evolution(BiDashboardContent c) {
     for (final f in fc) ...[f.low, f.high],
   ];
   if (values.isEmpty) {
-    return pw.Text(c.noDataLabel, style: const pw.TextStyle(fontSize: 9));
+    return PdfText(c.noDataLabel, style: const pw.TextStyle(fontSize: 9));
   }
   final lo = math.min(0.0, values.reduce(math.min));
   var hi = values.reduce(math.max);
@@ -162,8 +163,8 @@ pw.Widget _evolution(BiDashboardContent c) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.end,
               children: [
-                pw.Text(c.format(hi), style: const pw.TextStyle(fontSize: 7)),
-                pw.Text(c.format(lo), style: const pw.TextStyle(fontSize: 7)),
+                PdfText(c.format(hi), style: const pw.TextStyle(fontSize: 7)),
+                PdfText(c.format(lo), style: const pw.TextStyle(fontSize: 7)),
               ],
             ),
           ),
@@ -251,7 +252,7 @@ pw.Widget _evolution(BiDashboardContent c) {
           children: [
             for (var i = 0; i < labels.length; i++)
               if (i % every == 0 || i == points.length - 1)
-                pw.Text(labels[i], style: const pw.TextStyle(fontSize: 7)),
+                PdfText(labels[i], style: const pw.TextStyle(fontSize: 7)),
           ],
         ),
       ),
@@ -270,7 +271,7 @@ List<pw.Widget> _bars(BiDashboardContent c) {
         child: pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
-            pw.Text(
+            PdfText(
               '${c.kindLabel(b.bar.kind)} · ${c.periodLabel(b.bar.period)} — '
               '${b.bar.value == null ? c.noDataLabel : c.format(b.bar.value!)}'
               '${b.bar.partial ? ' · ${c.partialLabel}' : ''}'
@@ -303,11 +304,11 @@ List<pw.Widget> _bars(BiDashboardContent c) {
 List<pw.Widget> _composition(BiCompositionContent comp) {
   final widgets = <pw.Widget>[
     pw.SizedBox(height: 6),
-    pw.Text(comp.title, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+    PdfText(comp.title, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
     pw.SizedBox(height: 4),
   ];
   if (comp.none != null) {
-    return [...widgets, pw.Text(comp.none!, style: const pw.TextStyle(fontSize: 9))];
+    return [...widgets, PdfText(comp.none!, style: const pw.TextStyle(fontSize: 9))];
   }
   const palette = [
     PdfColors.deepOrange700,
@@ -322,7 +323,7 @@ List<pw.Widget> _composition(BiCompositionContent comp) {
       comp.shares[i].isOther ? PdfColors.grey500 : palette[i % palette.length];
   return [
     ...widgets,
-    pw.Text(
+    PdfText(
       '${comp.centreValue} ${comp.centreLabel}',
       style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
     ),
@@ -346,14 +347,14 @@ List<pw.Widget> _composition(BiCompositionContent comp) {
             pw.Container(width: 8, height: 8, color: colorOf(i)),
             pw.SizedBox(width: 6),
             pw.Expanded(
-              child: pw.Text(comp.shares[i].label, style: const pw.TextStyle(fontSize: 9)),
+              child: PdfText(comp.shares[i].label, style: const pw.TextStyle(fontSize: 9)),
             ),
-            pw.Text(
+            PdfText(
               comp.formatShare!(comp.shares[i].share),
               style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(width: 8),
-            pw.Text(
+            PdfText(
               comp.formatValue!(comp.shares[i].value),
               style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
             ),
@@ -431,10 +432,10 @@ List<pw.Widget> biPrintBodyWidgets(BiPrintDocument doc, {bool title = false}) =>
 ];
 
 pw.Widget _printSmall(String text) =>
-    pw.Text(text, style: const pw.TextStyle(fontSize: reportSmallSize, color: reportMuted));
+    PdfText(text, style: const pw.TextStyle(fontSize: reportSmallSize, color: reportMuted));
 
 pw.Widget _printHeading(String text, double size) =>
-    pw.Text(text, style: pw.TextStyle(fontSize: size, fontWeight: pw.FontWeight.bold));
+    PdfText(text, style: pw.TextStyle(fontSize: size, fontWeight: pw.FontWeight.bold));
 
 List<pw.Widget> _printProvenance(BiPrintDocument doc, pw.Widget Function(String) small) => [
   pw.Table(
@@ -445,16 +446,16 @@ List<pw.Widget> _printProvenance(BiPrintDocument doc, pw.Widget Function(String)
           children: [
             pw.Padding(
               padding: const pw.EdgeInsets.only(right: 8, bottom: 2),
-              child: pw.Text(line.label, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+              child: PdfText(line.label, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
             ),
-            pw.Text(line.value, style: const pw.TextStyle(fontSize: 9)),
+            PdfText(line.value, style: const pw.TextStyle(fontSize: 9)),
           ],
         ),
     ],
   ),
   pw.SizedBox(height: 4),
-  pw.Text(doc.qualification, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
-  if (doc.management != null) pw.Text(doc.management!, style: const pw.TextStyle(fontSize: 9)),
+  PdfText(doc.qualification, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+  if (doc.management != null) PdfText(doc.management!, style: const pw.TextStyle(fontSize: 9)),
   for (final line in doc.sources) small(line),
   pw.SizedBox(height: 10),
 ];
@@ -469,19 +470,20 @@ List<pw.Widget> _printSection(
   pw.SizedBox(height: 4),
   for (final block in section.blocks) ...switch (block) {
     BiPrintFigure() => [
-      pw.Text(block.title, style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
-      pw.Text(block.value, style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+      PdfText(block.title, style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
+      PdfText(block.value, style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
       if (block.note.isNotEmpty) small(block.note),
       pw.SizedBox(height: 8),
     ],
     BiPrintTable() => [
-      pw.Text(block.title, style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
+      PdfText(block.title, style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
       pw.SizedBox(height: 2),
-      pw.TableHelper.fromTextArray(
-        headers: block.headings,
+      pw.TableHelper.fromTextArray( // cells as PdfText, styled and aligned as the helper's own Text
+        headers: [for (final h in block.headings) PdfText(h, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold))],
         data: block.rows,
-        headerStyle: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
-        cellStyle: const pw.TextStyle(fontSize: 9),
+        cellBuilder: (column, cell, _) => PdfText('$cell',
+            style: const pw.TextStyle(fontSize: 9),
+            textAlign: column == 1 || column == 2 ? pw.TextAlign.right : pw.TextAlign.left),
         headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
         cellAlignments: const {1: pw.Alignment.centerRight, 2: pw.Alignment.centerRight},
         border: pw.TableBorder.all(color: reportHairline, width: 0.5),
@@ -489,7 +491,7 @@ List<pw.Widget> _printSection(
       pw.SizedBox(height: 8),
     ],
     BiPrintText() => [
-      pw.Text(block.text, style: const pw.TextStyle(fontSize: 10)),
+      PdfText(block.text, style: const pw.TextStyle(fontSize: 10)),
       pw.SizedBox(height: 8),
     ],
   },
