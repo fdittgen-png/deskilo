@@ -45,7 +45,7 @@ begin
   insert into public.suppliers (id, workspace_id, supplier_number, name) values (su, ws, '1', 'Imprimerie Nord');
   insert into public.purchase_documents (id, workspace_id, kind, state, currency, supplier_id, submitter_member_id,
                                          payer_kind, decided_by_member_id, original_reference)
-  values ('00000000-0000-4000-8000-0000086400c1', ws, 'bill', 'approved', 'EUR', su, m_o, 'unpaid', m_o, 'IN-300');
+  values ('00000000-0000-4000-8000-0000086400c1', ws, 'bill', 'approved', 'EUR', su, m_o, 'unpaid', m_o, 'IN300');
   insert into public.purchase_obligations (id, workspace_id, purchase_id, creditor_kind, creditor_supplier_id,
                                            amount_cents, currency, state)
   values ('00000000-0000-4000-8000-0000086400d1', ws, '00000000-0000-4000-8000-0000086400c1', 'supplier', su, 30000,
@@ -64,8 +64,8 @@ begin
   -- d2 -45.00 on 10 Nov reconciles nothing; r3 +45.00 on 12 Nov is its return. x1 and x2 of the other space.
   insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date,
                                            amount_cents, currency, transaction_id, reference, line_hash, kind)
-  values (st, ws, 'Current', 1, '2026-11-20'::date, '2026-11-20'::date, -30000, 'EUR', 'TD1', 'IN-300', repeat('1', 64), 'transfer'),
-         (st, ws, 'Current', 2, '2026-11-25'::date, '2026-11-25'::date, 30000, 'EUR', 'TR1', 'IN-300', repeat('2', 64), 'returnedDirectDebit'),
+  values (st, ws, 'Current', 1, '2026-11-20'::date, '2026-11-20'::date, -30000, 'EUR', 'TD1', 'IN300', repeat('1', 64), 'transfer'),
+         (st, ws, 'Current', 2, '2026-11-25'::date, '2026-11-25'::date, 30000, 'EUR', 'TR1', 'IN300', repeat('2', 64), 'returnedDirectDebit'),
          (st, ws, 'Current', 3, '2026-11-25'::date, '2026-11-25'::date, 29900, 'EUR', 'TR2', '', repeat('3', 64), null),
          (st, ws, 'Current', 4, '2026-11-10'::date, '2026-11-10'::date, -4500, 'EUR', 'TD2', '', repeat('4', 64), null),
          (st, ws, 'Current', 5, '2026-11-12'::date, '2026-11-12'::date, 4500, 'EUR', 'TR3', '', repeat('5', 64), null),
