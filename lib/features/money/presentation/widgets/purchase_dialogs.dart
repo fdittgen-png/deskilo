@@ -209,8 +209,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       return;
     }
     setState(() => _invalid = false);
-    // Same entries: same id (a lost answer is replayed, not doubled).
-    // Changed entries: a new request.
+    // Same entries: same id (a lost answer is replayed, not doubled); changed entries: a new request.
     if (_attempted == null || !_same(_attempted!, draft)) {
       _requestId = newRequestId();
     }
@@ -230,6 +229,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               .read(purchaseOrderCommandsProvider)
               .linkBill(widget.workspaceId, id, _orderId);
         }
+        if (id != null) await widget.proposal?.onSaved?.call(id); // #5203 -- sent and matched to what was expected
       },
     );
     if (ok && mounted) navigator.pop(true);

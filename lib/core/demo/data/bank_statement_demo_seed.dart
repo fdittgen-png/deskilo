@@ -20,6 +20,8 @@ import 'demo_money.dart';
 
 // #5136 4a -- the bills a movement out pays, for the spaces that seed a statement.
 export 'bank_line_ends.dart' show DemoPurchaseBankBills;
+// #5203 -- the bank of the reference organisation reads what its lease expects.
+export 'bank_line_expected.dart' show DemoExpectedWiring;
 
 /// The demo's account at its bank (a valid Swiss IBAN of the demo).
 const demoBankIban = 'CH9300762011623852957';
@@ -34,6 +36,9 @@ const _demoBankFeeCents = 950;
 
 /// #5201 -- the internet of the month, debited with no bill behind it.
 const _demoInternetCents = 4990;
+
+/// #5203 -- the lessor's debit of the month: the lease's rent and service charge advance (demo_lease_seed.dart).
+const _demoRentAndChargesCents = 222000 + 15000;
 
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
@@ -118,6 +123,9 @@ FakeBankStatementRepository seedDemoBankStatements(
     line(8, _demoDeclaredCents, text: 'Invoices March to May', payer: 'Atelier Nord'),
     // #5201 -- the internet of the month, debited with no bill behind it: the bill is recorded from the line.
     line(10, -_demoInternetCents, text: 'Fibre subscription', payer: 'Fibre Nord'),
+    // #5203 -- the rent and the advance of the month in one debit: both are proposed, the bill recorded from the
+    // line is matched to the two.
+    line(14, -_demoRentAndChargesCents, text: 'Loyer et charges', payer: 'SCI LES REMPARTS'),
     // #5202 -- one transfer for two bills of the space: each is paid from it in turn.
     if (pair.length == 2)
       line(11, -(pair[0].remainingCents + pair[1].remainingCents), text: 'Two invoices', payer: pair[0].supplier),

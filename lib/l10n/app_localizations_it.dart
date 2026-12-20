@@ -3199,6 +3199,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutBillsHeading => 'Fatture aperte che paga';
 
   @override
+  String bankOutExpectedDue(String day) {
+    return 'scadenza il $day';
+  }
+
+  @override
+  String get bankOutExpectedFitExact => 'l\'importo dell\'addebito';
+
+  @override
+  String bankOutExpectedFitLess(String difference) {
+    return '$difference in meno del previsto';
+  }
+
+  @override
+  String bankOutExpectedFitMore(String difference) {
+    return '$difference in più del previsto';
+  }
+
+  @override
+  String bankOutExpectedFitSum(String other) {
+    return 'con $other, l\'importo dell\'addebito';
+  }
+
+  @override
+  String get bankOutExpectedHeading => 'Previsto da un contratto';
+
+  @override
+  String bankOutExpectedNamedIban(String supplier) {
+    return 'Pagato all\'IBAN di $supplier';
+  }
+
+  @override
+  String bankOutExpectedNamedName(String supplier) {
+    return 'Pagato a $supplier, per nome';
+  }
+
+  @override
+  String bankOutExpectedPeriod(String what, String month) {
+    return '$what di $month';
+  }
+
+  @override
   String get bankOutNone =>
       'Nessun pagamento di questo importo risulta registrato come effettuato.';
 

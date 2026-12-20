@@ -3206,6 +3206,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankOutBillsHeading => 'Offene Rechnungen, die sie bezahlt';
 
   @override
+  String bankOutExpectedDue(String day) {
+    return 'fällig am $day';
+  }
+
+  @override
+  String get bankOutExpectedFitExact => 'der Betrag der Abbuchung';
+
+  @override
+  String bankOutExpectedFitLess(String difference) {
+    return '$difference weniger als erwartet';
+  }
+
+  @override
+  String bankOutExpectedFitMore(String difference) {
+    return '$difference mehr als erwartet';
+  }
+
+  @override
+  String bankOutExpectedFitSum(String other) {
+    return 'mit $other, der Betrag der Abbuchung';
+  }
+
+  @override
+  String get bankOutExpectedHeading => 'Von einem Vertrag erwartet';
+
+  @override
+  String bankOutExpectedNamedIban(String supplier) {
+    return 'An die IBAN von $supplier gezahlt';
+  }
+
+  @override
+  String bankOutExpectedNamedName(String supplier) {
+    return 'An $supplier gezahlt, nach Namen';
+  }
+
+  @override
+  String bankOutExpectedPeriod(String what, String month) {
+    return '$what für $month';
+  }
+
+  @override
   String get bankOutNone =>
       'Keine Zahlung dieses Betrags ist als geleistet erfasst.';
 

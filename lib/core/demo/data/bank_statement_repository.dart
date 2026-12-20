@@ -10,6 +10,7 @@ import '../../../features/money/domain/bank/bank_records.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
 import 'bank_accounts_and_returns.dart';
 import 'bank_line_ends.dart';
+import 'bank_line_expected.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_unmatch_in.dart';
 import 'demo_money.dart';
@@ -27,7 +28,7 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 /// once, with a reason, giving the payment back to the candidates.
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
-        DemoBankLineReturns
+        DemoBankLineReturns, DemoBankLineExpected
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today});
 
@@ -89,11 +90,12 @@ class FakeBankStatementRepository
 
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
-    // #5201, #5285, #5286
+    // #5201, #5285, #5286, #5203
     for (final l in (_lines[statementId] ?? const <StoredBankLine>[])
         .map(withLineBill)
         .map(withPairCandidates)
-        .map(withReturnCandidates))
+        .map(withReturnCandidates)
+        .map(withExpectedCandidates))
       if (l.status != BankLineStatus.open)
         l
       else if (l.isMoneyIn)

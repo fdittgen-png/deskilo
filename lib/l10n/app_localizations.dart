@@ -5119,6 +5119,60 @@ abstract class AppLocalizations {
   /// **'Open bills it pays'**
   String get bankOutBillsHeading;
 
+  /// #5203 The day an expected occurrence is due, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'due {day}'**
+  String bankOutExpectedDue(String day);
+
+  /// #5203 Why an expected occurrence is proposed: its amount is the debit's.
+  ///
+  /// In en, this message translates to:
+  /// **'the debit\'s amount'**
+  String get bankOutExpectedFitExact;
+
+  /// #5203 An expected occurrence whose amount differs: the debit is smaller by difference (formatted amount).
+  ///
+  /// In en, this message translates to:
+  /// **'{difference} less than expected'**
+  String bankOutExpectedFitLess(String difference);
+
+  /// #5203 An expected occurrence whose amount differs: the debit is larger by difference (formatted amount).
+  ///
+  /// In en, this message translates to:
+  /// **'{difference} more than expected'**
+  String bankOutExpectedFitMore(String difference);
+
+  /// #5203 Why an expected occurrence is proposed: with another of the same supplier (other, e.g. 'Service charge advance of January') it makes the debit's amount.
+  ///
+  /// In en, this message translates to:
+  /// **'with {other}, the debit\'s amount'**
+  String bankOutExpectedFitSum(String other);
+
+  /// #5203 Money-out dialog heading, under the bills: the occurrences a contract of the business (a lease, a rented room, a telephone) expects, which the debit could be.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected by a contract'**
+  String get bankOutExpectedHeading;
+
+  /// #5203 Why an expected occurrence is proposed: the debit went to the contract supplier's IBAN on file.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {supplier}\'s IBAN'**
+  String bankOutExpectedNamedIban(String supplier);
+
+  /// #5203 Why an expected occurrence is proposed: the debit names the contract's supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {supplier}, by name'**
+  String bankOutExpectedNamedName(String supplier);
+
+  /// #5203 What a contract expects for a month, and the title proposed for the bill recorded from the debit, e.g. 'Rent of January'. what: the term or contract name; month: the month's name, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} of {month}'**
+  String bankOutExpectedPeriod(String what, String month);
+
   /// #2380 Reconcile dialog: no recorded payment of this amount.
   ///
   /// In en, this message translates to:
