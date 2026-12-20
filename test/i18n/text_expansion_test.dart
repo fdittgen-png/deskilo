@@ -17,6 +17,7 @@
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,11 +31,11 @@ import '../helpers/navigation.dart';
 /// (which triggers whenever W > H) stays out of the way.
 const _phone = Size(360, 740);
 
-const _launchLocales = [
-  Locale('de'),
-  Locale('fr'),
-  Locale('es'),
-  Locale('it'),
+/// Every shipped language but the canonical English, read from the bundles
+/// so a new language is walked without editing this file.
+final _launchLocales = [
+  for (final locale in AppLocalizations.supportedLocales)
+    if (locale.languageCode != 'en') locale,
 ];
 
 Future<void> _pumpApp(WidgetTester tester, Locale locale) async {

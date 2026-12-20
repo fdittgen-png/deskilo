@@ -28,9 +28,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../a11y/matrix.dart';
 
-/// German first: the longest of the five, and the one a developer
-/// reading English is least likely to eyeball correctly.
-const _locales = [Locale('de'), Locale('fr'), Locale('es'), Locale('it')];
+/// Every shipped language but the canonical English, read from the bundles
+/// so a new language is walked without editing this file. German comes
+/// first (the bundles follow English in alphabetical order): the longest of
+/// them, and the one a developer reading English is least likely to eyeball
+/// correctly.
+final _locales = [
+  for (final locale in AppLocalizations.supportedLocales)
+    if (locale.languageCode != 'en') locale,
+];
 
 /// A Pixel-class width, portrait. Narrower than anything mainstream and
 /// wide enough to be a real target rather than a synthetic worst case.
