@@ -45,6 +45,8 @@ begin
             or (v_category is not null and e.product -> 'category_ids' ? v_category::text))
        and not exists (select 1 from public.session_entitlement_freezes f
                         where f.entitlement_id = e.id and v_day between f.from_date and f.to_date)
+       -- a pass sold for a class place is used only once that place is paid
+       and not exists (select 1 from public.session_place_purchases pp where pp.entitlement_id = e.id and pp.state <> 'paid')
      order by e.valid_until nulls last, e.created_datetime, e.id
   loop
     select * into v_e from public.session_entitlements e where e.id = v_id and e.state = 'active' for update;

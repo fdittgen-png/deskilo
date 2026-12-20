@@ -28,6 +28,13 @@ enum SessionBookingRefusal {
   // without a name
   ownOnly('own_only'),
   clientName('client_name'),
+  // a class place bought: the person holds as many unpaid places as the business allows (the detail names how many),
+  // already holds this class unpaid, let a held place go too recently (the detail names the wait), or is no member of
+  // the business: an account that is no member buys no pass
+  tooManyUnpaid('too_many_unpaid'),
+  purchasePending('purchase_pending'),
+  purchaseCooldown('purchase_cooldown'),
+  guestPurchaseOff('guest_purchase_off'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);

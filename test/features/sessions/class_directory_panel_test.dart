@@ -47,6 +47,16 @@ class _Directory implements ClassDirectory {
 
   @override
   Future<void> reserve(String workspace, String id, String? cancel) async => calls.add('reserve $workspace $id $cancel');
+
+  @override
+  Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('buying is read in class_directory_buy_test.dart');
+
+  @override
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+      throw UnimplementedError('buying is read in class_directory_buy_test.dart');
+
+  @override
+  Future<ClassPurchase> release(String workspace, String purchase) => throw UnimplementedError('buying is read in class_directory_buy_test.dart');
 }
 
 ClassListing _yoga({

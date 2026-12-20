@@ -9249,6 +9249,103 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get classBuyAction => 'Für diesen Kurs kaufen';
+
+  @override
+  String classBuyCancelPolicy(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Kostenlose Stornierung bis $hours Stunden vor dem Kurs',
+      one: 'Kostenlose Stornierung bis $hours Stunde vor dem Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBuyConfirm => 'Kaufen und Platz halten';
+
+  @override
+  String get classBuyCovered =>
+      'Eine Karte, die Sie besitzen, bezahlt diesen Kurs bereits.';
+
+  @override
+  String classBuyHeldUntil(int minutes, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Platz gehalten bis $time (noch $minutes Minuten)',
+      one: 'Platz gehalten bis $time (noch $minutes Minute)',
+      zero: 'Ihre Reservierung ist abgelaufen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyHoldFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other:
+          'Ihr Platz wird $minutes Minuten für Sie gehalten, während Sie bezahlen.',
+      one:
+          'Ihr Platz wird $minutes Minute für Sie gehalten, während Sie bezahlen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classBuyLate(String amount, String outcome) {
+    return '$amount sind nach Ablauf Ihrer Reservierung eingegangen: $outcome';
+  }
+
+  @override
+  String get classBuyLateKept => 'als Ihr Guthaben behalten';
+
+  @override
+  String get classBuyLateOpen =>
+      'das Unternehmen erstattet ihn oder behält ihn als Ihr Guthaben';
+
+  @override
+  String get classBuyLateRefunded => 'erstattet';
+
+  @override
+  String get classBuyNoPass =>
+      'Hier ist keine Karte im Verkauf, die diesen Kurs bezahlt.';
+
+  @override
+  String get classBuyPass => 'Karte';
+
+  @override
+  String get classBuyPay => 'Bezahlen';
+
+  @override
+  String get classBuyPending => 'Zahlung ausstehend';
+
+  @override
+  String get classBuyRelease => 'Platz freigeben';
+
+  @override
+  String get classBuyReleased =>
+      'Der Platz wurde freigegeben und seine Rechnung gutgeschrieben.';
+
+  @override
+  String get classBuyResume => 'Kauf fortsetzen';
+
+  @override
+  String classBuySeller(String seller) {
+    return 'Verkäufer: $seller';
+  }
+
+  @override
+  String get classBuyTitle => 'Einen Platz in diesem Kurs kaufen';
+
+  @override
+  String classBuyTotal(String amount) {
+    return 'Gesamt: $amount';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Keine bevorstehenden Kurse.';
 
   @override
@@ -37256,6 +37353,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Karte kann für diese Daten nicht pausiert werden.';
 
   @override
+  String get refusalSessionGuestPurchaseOff =>
+      'Dieses Unternehmen verkauft seine Karten nur an seine Kunden.';
+
+  @override
   String get refusalSessionMemberLink =>
       'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
 
@@ -37290,6 +37391,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionPractitionerTaken =>
       'Die Fachkraft ist zu dieser Zeit schon belegt.';
+
+  @override
+  String refusalSessionPurchaseCooldown(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes Minuten',
+      one: '$minutes Minute',
+    );
+    return 'Sie haben gerade einen gehaltenen Platz freigegeben. Bitte warten Sie $_temp0, bevor Sie erneut einen Kurs halten.';
+  }
+
+  @override
+  String get refusalSessionPurchasePending =>
+      'Dieser Kurs wird bereits für Sie gehalten, während seine Karte bezahlt wird. Setzen Sie diesen Kauf fort.';
 
   @override
   String get refusalSessionRequestReused =>
@@ -37421,6 +37537,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionSupplierElsewhere =>
       'Dieser Lieferant gehört zu einem anderen Betrieb';
+
+  @override
+  String refusalSessionTooManyUnpaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kursplätze',
+      one: '$n Kursplatz',
+    );
+    return 'Sie halten bereits $_temp0 mit unbezahlter Karte. Bezahlen Sie einen oder warten Sie, bis seine Reservierung abläuft, um einen weiteren zu kaufen.';
+  }
 
   @override
   String get refusalStockConfig =>
@@ -42885,6 +43012,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.';
 
   @override
+  String get settingHintSessionsClassMaxUnpaidPurchases =>
+      'Wie viele Kursplätze mit unbezahlter Karte eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung abläuft.';
+
+  @override
+  String get settingHintSessionsClassReholdCooldownMinutes =>
+      'Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.';
 
@@ -43509,6 +43644,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsCheckInOpensMinutes =>
       'Kurse: Erfassung öffnet (Minuten vorher)';
+
+  @override
+  String get settingLabelSessionsClassMaxUnpaidPurchases =>
+      'Kurse: unbezahlte Plätze, die eine Person halten darf';
+
+  @override
+  String get settingLabelSessionsClassReholdCooldownMinutes =>
+      'Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird';
 
   @override
   String get settingLabelSessionsKeptDepositTreatment =>
