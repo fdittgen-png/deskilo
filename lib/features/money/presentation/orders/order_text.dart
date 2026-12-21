@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4623 (SO1b) -- the words of the order screens that more than one of them
-// says: a status and a server refusal. Dates, amounts and the customers' names
+// says: a status, a kind, an order's title and a server refusal. Dates, amounts and the customers' names
 // are said as the quotes say them (quote_text.dart).
 import 'package:flutter/material.dart';
 
@@ -55,13 +55,58 @@ String orderEventText(AppLocalizations l10n, OrderEvent e) => switch (e.kind) {
   OrderEventKind.unknown => l10n.orderEventOther,
 };
 
+/// How a kind of order is said.
+String orderTypeLabel(AppLocalizations l10n, OrderType type) => switch (type) {
+  OrderType.sales => l10n.orderTypeSales,
+  OrderType.returnOrder => l10n.orderTypeReturn,
+  OrderType.project => l10n.orderTypeProject,
+  OrderType.retail => l10n.orderTypeRetail,
+};
+
+/// The name of [order]'s page: a sales order is "Order" and its number as
+/// before; another kind is named by its kind ("Return order" and the number).
+/// An order without a number (a server before numbering at creation) is the
+/// word for an order, or its kind.
+String orderPageTitle(AppLocalizations l10n, CustomerOrder order) => switch ((order.type, order.reference)) {
+  (OrderType.sales, final reference?) => l10n.orderPageTitle(reference),
+  (OrderType.sales, null) => l10n.orderDocName,
+  (final type, final reference?) => l10n.orderTypedTitle(orderTypeLabel(l10n, type), reference),
+  (final type, null) => orderTypeLabel(l10n, type),
+};
+
+/// The title of [order]'s printed document: a sales order is an order
+/// confirmation as before; another kind is named by its kind and its number.
+String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch (order.type) {
+  OrderType.sales => l10n.reportDocOrderTitle(order.reference ?? ''),
+  final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
+};
+
+/// What the server names as missing about an order's kind, worded; null for any other fact.
+String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
+  OrderTypeKeys.type => l10n.orderTypeFactType,
+  OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,
+  OrderTypeKeys.project => l10n.orderTypeFactProject,
+  _ => null,
+};
+
+/// What an incomplete order lacks, worded: the facts of its kind by their own
+/// words, every other fact as any sales document says it.
+String _missingText(AppLocalizations l10n, List<String> missing) {
+  final others = [for (final key in missing) if (_typeFact(l10n, key) == null) key];
+  return [
+    for (final key in missing) ?_typeFact(l10n, key),
+    if (others.isNotEmpty) salesDocumentMissingList(l10n, others),
+  ].join('; ');
+}
+
 /// What to say for a refusal of the server; nothing was written.
 String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (refusal.kind) {
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
-  OrderRefusalKind.incomplete =>
-    l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : salesDocumentMissingList(l10n, refusal.missing)),
+  OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : _missingText(l10n, refusal.missing)),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
+  OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,
+  OrderRefusalKind.returnExceeds => l10n.orderReturnExceeds,
 };

@@ -25,6 +25,10 @@ begin
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
   if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  -- a return order is a document only: it is never invoiced
+  if v_o.order_type = 'return' then
+    raise exception 'a return order is not invoiced' using errcode = 'DKQ11';
+  end if;
   select * into v_done from public.customer_order_invoicings i where i.order_id = v_o.id;
   if v_done.order_id is not null then
     select * into v_inv from public.invoices where id = v_done.invoice_id;

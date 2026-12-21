@@ -48819,6 +48819,48 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
+  /// on a project order's page: the project it is for
+  ///
+  /// In en, this message translates to:
+  /// **'Project: {title}'**
+  String orderProjectLine(String title);
+
+  /// under the project picker when the business has no project yet
+  ///
+  /// In en, this message translates to:
+  /// **'The project book holds no project yet.'**
+  String get orderProjectNone;
+
+  /// said when a return order takes back a line that is not on the order returned, or more than was delivered and not returned yet
+  ///
+  /// In en, this message translates to:
+  /// **'A return takes back only lines of the order returned, and no more than was delivered and not returned yet.'**
+  String get orderReturnExceeds;
+
+  /// said when goods are delivered from a return order or it is invoiced: the server refused it
+  ///
+  /// In en, this message translates to:
+  /// **'A return order is a document only: no goods are delivered on it and it is not invoiced.'**
+  String get orderReturnNotMoved;
+
+  /// the label of the picker of the order a return order takes goods back from
+  ///
+  /// In en, this message translates to:
+  /// **'Order returned'**
+  String get orderReturnsField;
+
+  /// on a return order's page: the number of the order it takes goods back from, one tap away
+  ///
+  /// In en, this message translates to:
+  /// **'Returns {reference}'**
+  String orderReturnsLine(String reference);
+
+  /// under the picker of the order returned when the customer has no confirmed or invoiced order
+  ///
+  /// In en, this message translates to:
+  /// **'This customer has no confirmed order to take goods back from.'**
+  String get orderReturnsNone;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -48860,6 +48902,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get orderStatusOpen;
+
+  /// the choice of the order list's kind filter that shows every kind
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get orderTypeAll;
+
+  /// what an incomplete order lacks: the project of a project order
+  ///
+  /// In en, this message translates to:
+  /// **'the project'**
+  String get orderTypeFactProject;
+
+  /// what an incomplete order lacks: the order a return order takes goods back from
+  ///
+  /// In en, this message translates to:
+  /// **'the order returned'**
+  String get orderTypeFactReturns;
+
+  /// what an incomplete order lacks: its kind
+  ///
+  /// In en, this message translates to:
+  /// **'the order type'**
+  String get orderTypeFactType;
+
+  /// the label of the picker of an order's kind, and of the list's filter by kind
+  ///
+  /// In en, this message translates to:
+  /// **'Order type'**
+  String get orderTypeField;
+
+  /// under the order kind picker once the order was confirmed: the kind can no longer change
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed once the order was confirmed'**
+  String get orderTypeFixedHelper;
+
+  /// the kind of an order made for one of the business's projects
+  ///
+  /// In en, this message translates to:
+  /// **'Project order'**
+  String get orderTypeProject;
+
+  /// the kind of an order taken at the counter, to be handed over later
+  ///
+  /// In en, this message translates to:
+  /// **'Retail order'**
+  String get orderTypeRetail;
+
+  /// the kind of an order that takes goods back from an order the customer already had
+  ///
+  /// In en, this message translates to:
+  /// **'Return order'**
+  String get orderTypeReturn;
+
+  /// the kind of an ordinary order: goods or work sold to a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Sales order'**
+  String get orderTypeSales;
+
+  /// the title of an order of a kind other than a sales order, on its page and on its print: the kind and the order's number, such as Return order ORD-2026-0002
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} {reference}'**
+  String orderTypedTitle(String kind, String reference);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///

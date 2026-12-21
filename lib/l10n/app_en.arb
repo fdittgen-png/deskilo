@@ -40852,6 +40852,44 @@
       }
     }
   },
+  "orderProjectLine": "Project: {title}",
+  "@orderProjectLine": {
+    "description": "on a project order's page: the project it is for",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderProjectNone": "The project book holds no project yet.",
+  "@orderProjectNone": {
+    "description": "under the project picker when the business has no project yet"
+  },
+  "orderReturnExceeds": "A return takes back only lines of the order returned, and no more than was delivered and not returned yet.",
+  "@orderReturnExceeds": {
+    "description": "said when a return order takes back a line that is not on the order returned, or more than was delivered and not returned yet"
+  },
+  "orderReturnNotMoved": "A return order is a document only: no goods are delivered on it and it is not invoiced.",
+  "@orderReturnNotMoved": {
+    "description": "said when goods are delivered from a return order or it is invoiced: the server refused it"
+  },
+  "orderReturnsField": "Order returned",
+  "@orderReturnsField": {
+    "description": "the label of the picker of the order a return order takes goods back from"
+  },
+  "orderReturnsLine": "Returns {reference}",
+  "@orderReturnsLine": {
+    "description": "on a return order's page: the number of the order it takes goods back from, one tap away",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReturnsNone": "This customer has no confirmed order to take goods back from.",
+  "@orderReturnsNone": {
+    "description": "under the picker of the order returned when the customer has no confirmed or invoiced order"
+  },
   "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
   "@orderStale": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -40879,6 +40917,58 @@
   "orderStatusOpen": "Open",
   "@orderStatusOpen": {
     "description": "sales orders: the state of an order that was not confirmed yet (stored as draft)"
+  },
+  "orderTypeAll": "All types",
+  "@orderTypeAll": {
+    "description": "the choice of the order list's kind filter that shows every kind"
+  },
+  "orderTypeFactProject": "the project",
+  "@orderTypeFactProject": {
+    "description": "what an incomplete order lacks: the project of a project order"
+  },
+  "orderTypeFactReturns": "the order returned",
+  "@orderTypeFactReturns": {
+    "description": "what an incomplete order lacks: the order a return order takes goods back from"
+  },
+  "orderTypeFactType": "the order type",
+  "@orderTypeFactType": {
+    "description": "what an incomplete order lacks: its kind"
+  },
+  "orderTypeField": "Order type",
+  "@orderTypeField": {
+    "description": "the label of the picker of an order's kind, and of the list's filter by kind"
+  },
+  "orderTypeFixedHelper": "Fixed once the order was confirmed",
+  "@orderTypeFixedHelper": {
+    "description": "under the order kind picker once the order was confirmed: the kind can no longer change"
+  },
+  "orderTypeProject": "Project order",
+  "@orderTypeProject": {
+    "description": "the kind of an order made for one of the business's projects"
+  },
+  "orderTypeRetail": "Retail order",
+  "@orderTypeRetail": {
+    "description": "the kind of an order taken at the counter, to be handed over later"
+  },
+  "orderTypeReturn": "Return order",
+  "@orderTypeReturn": {
+    "description": "the kind of an order that takes goods back from an order the customer already had"
+  },
+  "orderTypeSales": "Sales order",
+  "@orderTypeSales": {
+    "description": "the kind of an ordinary order: goods or work sold to a customer"
+  },
+  "orderTypedTitle": "{kind} {reference}",
+  "@orderTypedTitle": {
+    "description": "the title of an order of a kind other than a sales order, on its page and on its print: the kind and the order's number, such as Return order ORD-2026-0002",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "orderUnreached": "The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.",
   "@orderUnreached": {

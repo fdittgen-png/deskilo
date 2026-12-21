@@ -31165,6 +31165,34 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String orderProjectLine(String title) {
+    return 'Projekt: $title';
+  }
+
+  @override
+  String get orderProjectNone => 'Das Projektbuch enthält noch kein Projekt.';
+
+  @override
+  String get orderReturnExceeds =>
+      'Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.';
+
+  @override
+  String get orderReturnNotMoved =>
+      'Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.';
+
+  @override
+  String get orderReturnsField => 'Zurückgegebener Auftrag';
+
+  @override
+  String orderReturnsLine(String reference) {
+    return 'Rücksendung zu $reference';
+  }
+
+  @override
+  String get orderReturnsNone =>
+      'Dieser Kunde hat keinen bestätigten Auftrag, aus dem Ware zurückgenommen werden kann.';
+
+  @override
   String get orderStale =>
       'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
 
@@ -31186,6 +31214,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderStatusOpen => 'Offen';
+
+  @override
+  String get orderTypeAll => 'Alle Arten';
+
+  @override
+  String get orderTypeFactProject => 'das Projekt';
+
+  @override
+  String get orderTypeFactReturns => 'der zurückgegebene Auftrag';
+
+  @override
+  String get orderTypeFactType => 'die Auftragsart';
+
+  @override
+  String get orderTypeField => 'Auftragsart';
+
+  @override
+  String get orderTypeFixedHelper =>
+      'Seit der Bestätigung des Auftrags festgelegt';
+
+  @override
+  String get orderTypeProject => 'Projektauftrag';
+
+  @override
+  String get orderTypeRetail => 'Thekenauftrag';
+
+  @override
+  String get orderTypeReturn => 'Rücksendeauftrag';
+
+  @override
+  String get orderTypeSales => 'Kundenauftrag';
+
+  @override
+  String orderTypedTitle(String kind, String reference) {
+    return '$kind $reference';
+  }
 
   @override
   String get orderUnreached =>

@@ -78,13 +78,25 @@ class OrderSummaryCard extends StatelessWidget {
                 child: Text(l10n.orderFromQuote(reference)),
               ),
             ),
+          // a return order names the order it takes goods back from, one tap away; a project order its project
+          if ((order.returnsOrderId, order.returnsOrderReference) case (final returnedId?, final reference?))
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const ValueKey('order-returns'),
+                onPressed: () => context.go(Routes.moneyOrder(returnedId)),
+                child: Text(l10n.orderReturnsLine(reference)),
+              ),
+            ),
+          if (order.projectTitle case final title?)
+            Text(l10n.orderProjectLine(title), key: const ValueKey('order-project'), style: quiet),
           if (order.status == OrderStatus.cancelled && order.cancelReason.isNotEmpty)
             Text(
               l10n.orderCancelledBecause(order.cancelReason),
               key: const ValueKey('order-cancel-reason'),
               style: quiet,
             ),
-          if (order.status == OrderStatus.confirmed)
+          if (order.status == OrderStatus.confirmed && order.movesGoods)
             Text(l10n.orderNoInvoiceYet, key: const ValueKey('order-no-invoice-yet'), style: quiet),
         ],
       ),

@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "orderTypeField": "Type de commande",
+  "orderTypeSales": "Commande de vente",
+  "orderTypeReturn": "Commande de retour",
+  "orderTypeProject": "Commande de projet",
+  "orderTypeRetail": "Commande comptoir",
+  "orderTypeAll": "Tous les types",
+  "orderTypeFixedHelper": "Fixé depuis la confirmation de la commande",
+  "orderTypedTitle": "{kind} {reference}",
+  "orderReturnsField": "Commande retournée",
+  "orderReturnsNone": "Ce client n'a aucune commande confirmée dont reprendre des marchandises.",
+  "orderReturnsLine": "Retour de {reference}",
+  "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
+  "orderProjectLine": "Projet : {title}",
+  "orderReturnNotMoved": "Une commande de retour n'est qu'un document : aucune marchandise n'est livrée sur elle et elle n'est pas facturée.",
+  "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",
+  "orderTypeFactType": "le type de commande",
+  "orderTypeFactReturns": "la commande retournée",
+  "orderTypeFactProject": "le projet"
+}

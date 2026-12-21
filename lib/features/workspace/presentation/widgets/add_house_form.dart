@@ -18,6 +18,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/master_data_field.dart';
@@ -93,9 +94,13 @@ abstract final class AddHouseForm {
         submitLabel: l10n.houseAddSubmit,
         submitKey: const ValueKey('house-add-submit'),
         onDispose: fields.dispose,
+        // The house is made in the country last picked; a text the field
+        // holds that names no country is refused rather than ignored.
         validate: () => {
           if (fields['name'].text.trim().isEmpty)
             'name': l10n.organisationRefusedNoName,
+          if (fields.text('country') != country.code)
+            'country': l10n.masterDataUnlisted,
         },
         onSubmit: () async {
           final answer = await commands.createHouse((
@@ -114,19 +119,13 @@ abstract final class AddHouseForm {
           return null;
         },
         builder: (context, refresh) => [
-          MasterDataField(
+          // A house is a business of its own: its country is one a business may be based in.
+          CountryField(
             controller: fields['country'],
             label: l10n.workspaceCountryLabel,
             fieldKey: 'country',
             textKey: const ValueKey('house-add-country'),
-            options: [
-              for (final c in CountryCatalog.countries)
-                MasterDataOption(
-                  code: c.code,
-                  name: localizedCountryName(l10n, c.code),
-                ),
-            ],
-            onChanged: (code) {
+            onPicked: (code) {
               final next = CountryCatalog.lookup(code);
               if (next == null) return;
               final proposal = houseProposalAfter(

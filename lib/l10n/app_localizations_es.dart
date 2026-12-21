@@ -31065,6 +31065,35 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String orderProjectLine(String title) {
+    return 'Proyecto: $title';
+  }
+
+  @override
+  String get orderProjectNone =>
+      'El libro de proyectos aún no tiene ningún proyecto.';
+
+  @override
+  String get orderReturnExceeds =>
+      'Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.';
+
+  @override
+  String get orderReturnNotMoved =>
+      'Un pedido de devolución es solo un documento: no se entrega mercancía con él y no se factura.';
+
+  @override
+  String get orderReturnsField => 'Pedido devuelto';
+
+  @override
+  String orderReturnsLine(String reference) {
+    return 'Devolución de $reference';
+  }
+
+  @override
+  String get orderReturnsNone =>
+      'Este cliente no tiene ningún pedido confirmado del que recoger mercancía.';
+
+  @override
   String get orderStale =>
       'Este borrador cambió desde que lo abrió. Ábralo de nuevo para ver el actual.';
 
@@ -31086,6 +31115,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderStatusOpen => 'Abierto';
+
+  @override
+  String get orderTypeAll => 'Todos los tipos';
+
+  @override
+  String get orderTypeFactProject => 'el proyecto';
+
+  @override
+  String get orderTypeFactReturns => 'el pedido devuelto';
+
+  @override
+  String get orderTypeFactType => 'el tipo de pedido';
+
+  @override
+  String get orderTypeField => 'Tipo de pedido';
+
+  @override
+  String get orderTypeFixedHelper => 'Fijado desde que se confirmó el pedido';
+
+  @override
+  String get orderTypeProject => 'Pedido de proyecto';
+
+  @override
+  String get orderTypeRetail => 'Pedido de mostrador';
+
+  @override
+  String get orderTypeReturn => 'Pedido de devolución';
+
+  @override
+  String get orderTypeSales => 'Pedido de venta';
+
+  @override
+  String orderTypedTitle(String kind, String reference) {
+    return '$kind $reference';
+  }
 
   @override
   String get orderUnreached =>

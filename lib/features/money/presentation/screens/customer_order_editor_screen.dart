@@ -60,8 +60,12 @@ class _OrderForm extends ChangeNotifier {
   int? version;
   int? revision;
 
-  /// The draft's header store, as read and as its fields changed it; saved whole, so no key it held is lost.
+  /// The draft's header store, as read and as its fields changed it; saved whole, so no key it held is lost. It
+  /// carries the order's kind too, which the server keeps on the order.
   CustomerOrderHeader header = const CustomerOrderHeader();
+
+  /// Whether the order's kind is fixed: it is once the order was confirmed.
+  bool typeFixed = false;
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -78,7 +82,8 @@ class _OrderForm extends ChangeNotifier {
       ..startDate = draft.orderedOn
       ..endDate = draft.requestedOn
       ..termsProfileId = draft.paymentTermProfileId;
-    header = draft.header;
+    header = order.draftHeader;
+    typeFixed = order.typeFixed;
     doc.reference.text = draft.buyerReference;
     doc.notes.text = draft.notes;
     version = draft.draftVersion;
@@ -333,6 +338,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           key: const ValueKey('order-header-fields'),
           header: _form.header,
           locked: _form.busy,
+          scope: (
+            workspaceId: workspaceId,
+            subjectId: doc.subject,
+            orderId: _form.orderId,
+            typeFixed: _form.typeFixed,
+          ),
           onChanged: (header) => _form
             ..header = header
             ..changed(),
