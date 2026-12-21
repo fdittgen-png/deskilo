@@ -204,7 +204,7 @@ const Map<String, _Proof> _shapeChanges = {
   '1157_session_resource_revisions.sql': _NoOwnerRows(
     '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',
   ),
-  '1245_order_payment_method.sql': _NoOwnerRows(
+  '1246_order_payment_method.sql': _NoOwnerRows(
     'a new column on the customers, empty; its one write is set_customer_payment_method_v1, a method the owner chooses',
   ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(

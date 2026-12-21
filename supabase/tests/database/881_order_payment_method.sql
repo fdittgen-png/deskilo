@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order says how it will be paid (1245): the header key `payment_method`. A new order takes its customer's usual
+-- An order says how it will be paid (1246): the header key `payment_method`. A new order takes its customer's usual
 -- method unless the issuer names one (or names none); an order made from a quote takes it too. A save that sends no
 -- header keeps it, a method sent replaces it and a method sent as null takes it away. The confirmation freezes it with
 -- the header: the customer's usual method changed afterwards moves no order, and an amendment carries it. The invoice

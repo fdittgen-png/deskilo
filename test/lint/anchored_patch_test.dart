@@ -29,11 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1245 restates save_customer_order_draft_v1 (1240, patched by 1242 and 1243) from its snapshot
+  // 1246 restates save_customer_order_draft_v1 (1240, patched by 1242 and 1243) from its snapshot
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries both patches; against it the
   // change is the first save of an order taking the header keys its customer gives (its usual method) for the keys the
   // save does not name (5 lines). pgTAP 881 runs it; 872 to 879 keep their answers.
-  'save_customer_order_draft_v1@1245',
+  'save_customer_order_draft_v1@1246',
   // 1243 restates confirm_customer_order_v1 (1115, patched by 1240 and 1242) and customer_order_json (1161,
   // patched by 1240 and 1242) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed
   // schema), which carry every one of those patches; against them the change is the order's currency: the confirmation
