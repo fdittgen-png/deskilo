@@ -23599,6 +23599,18 @@ abstract class AppLocalizations {
   /// **'what paid for it comes back to you'**
   String get eventSessionPaidBack;
 
+  /// the account entry of a person whose pass ends soon; it opens what they hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your {pass} ends on {day}: renew it in what you hold'**
+  String eventSessionPassEnding(String pass, String day);
+
+  /// the account entry of a person whose pass ends soon, when the entry names no last day
+  ///
+  /// In en, this message translates to:
+  /// **'Your {pass} ends soon: renew it in what you hold'**
+  String eventSessionPassEndingSoon(String pass);
+
   /// #3639 the account entry: a place from the waiting list, held until they book it
   ///
   /// In en, this message translates to:
@@ -23934,6 +23946,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session moved'**
   String get eventTypeSessionMoved;
+
+  /// the type of an account entry: a pass, a trial or a membership the person holds ends soon
+  ///
+  /// In en, this message translates to:
+  /// **'Pass ends soon'**
+  String get eventTypeSessionPassEnding;
 
   /// #3639 the type of an account entry
   ///
@@ -66183,6 +66201,12 @@ abstract class AppLocalizations {
   /// **'Someone cancels a place in one of my sessions at short notice'**
   String get sessionNoticeCancelledLate;
 
+  /// a switch: told when a pass, a trial or a membership one holds ends soon
+  ///
+  /// In en, this message translates to:
+  /// **'My pass ends soon'**
+  String get sessionNoticePassEnding;
+
   /// #3639 a switch: a reminder before a session starts
   ///
   /// In en, this message translates to:
@@ -68432,6 +68456,12 @@ abstract class AppLocalizations {
   /// **'How long a place offered to a waiting person who must pay first is held for them.'**
   String get settingHintSessionsOfferHoldMinutes;
 
+  /// hint of the setting sessions.pass_ending_lead_days
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a pass, a trial or a membership sold for a time ends its holder is told, in their account and by push, unless they renewed it. 0 tells nobody.'**
+  String get settingHintSessionsPassEndingLeadDays;
+
   /// #3639 the setting's hint
   ///
   /// In en, this message translates to:
@@ -69445,6 +69475,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: a place offered is held for'**
   String get settingLabelSessionsOfferHoldMinutes;
+
+  /// label of the setting sessions.pass_ending_lead_days
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: tell a holder their pass ends soon'**
+  String get settingLabelSessionsPassEndingLeadDays;
 
   /// #3639 the setting: how long before a session its reminder is sent
   ///

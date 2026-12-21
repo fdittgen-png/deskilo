@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The origin of an order line is kept (1255), as the real roles. A save that changes a line's origin, or names a quote
+-- The origin of an order line is kept (1256), as the real roles. A save that changes a line's origin, or names a quote
 -- on a line that had none (in a draft, or in a new order), is refused; a line that came from the quote may be removed,
 -- its link with it. An amendment carries every origin, and the confirmation freezes them. The quote an order was made
 -- from never changes. Rolled back.

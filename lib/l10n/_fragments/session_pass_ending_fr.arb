@@ -1,0 +1,8 @@
+{
+  "eventTypeSessionPassEnding": "Carte bientôt échue",
+  "eventSessionPassEnding": "Votre {pass} prend fin le {day} : renouvelez-la dans vos cartes et abonnements",
+  "eventSessionPassEndingSoon": "Votre {pass} prend bientôt fin : renouvelez-la dans vos cartes et abonnements",
+  "sessionNoticePassEnding": "Ma carte arrive à échéance",
+  "settingLabelSessionsPassEndingLeadDays": "Cours : prévenir qu’une carte arrive à échéance",
+  "settingHintSessionsPassEndingLeadDays": "Combien de jours avant la fin d’une carte, d’un essai ou d’un abonnement vendu pour une durée son titulaire est prévenu, dans son compte et par notification, sauf s’il l’a renouvelé. 0 ne prévient personne."
+}

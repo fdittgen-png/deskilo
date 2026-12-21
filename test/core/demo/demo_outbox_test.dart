@@ -3,12 +3,23 @@
 // #3960 — the Demo's outbox: e-mail of invoices and reminders is recorded in
 // memory and answered as the server answers; the refusals are the server's;
 // nothing leaves the device and nothing is shared between sessions.
+// #3639 -- and what the server's session outbox told the Demo person, in their account: a place held for them from the
+// waiting list, a class called off, a pass ending soon, each as the Demo's classes and holdings stand.
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/money/demo_outbox.dart';
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/seed/demo_flags.dart';
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/settings/setting_defaults.g.dart';
+import 'package:deskilo/features/events/domain/session_notice_from_json.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/money/domain/invoice_mail.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -172,6 +183,46 @@ void main() {
       });
     },
   );
+
+  test('the person is told of a place from the waiting list, a class called off and a pass ending soon', () async {
+    await withDemoSession((f, outbox, c) async {
+      final mine = [
+        for (final e in f.events.events)
+          if (e.workspaceId == 'ws-1' && e.subjectMemberId == 'member-1') e,
+      ];
+      expect({for (final e in mine) e.id}, hasLength(mine.length), reason: 'each notice is one entry');
+      final offered = mine.singleWhere((e) => e.type == EventType.sessionPlaceOffered);
+      final calledOff = mine.singleWhere((e) => e.type == EventType.sessionCalledOff);
+      final ending = mine.singleWhere((e) => e.type == EventType.sessionPassEnding);
+
+      // the place held from the waiting list is the one they took, told booked after it was offered
+      final classes = DemoSessionBooking(f.money.clock);
+      final bookings = await classes.bookingsOf('ws-1', 'member-1');
+      final taken = bookings.singleWhere((b) => b.sessionId == noticeSessionIdOf(offered));
+      expect(taken.state, SessionBookingState.booked);
+      final booked = mine.singleWhere(
+        (e) => e.type == EventType.sessionBooked && noticeSessionIdOf(e) == noticeSessionIdOf(offered),
+      );
+      expect(offered.createdAt.isBefore(booked.createdAt), isTrue);
+
+      // the class called off is no longer offered, their booking of it stands cancelled, and what paid came back
+      final off = noticeSessionIdOf(calledOff)!;
+      expect(bookings.singleWhere((b) => b.sessionId == off).state, SessionBookingState.cancelled);
+      final now = f.money.clock();
+      final offeredNow = await classes.upcoming('ws-1', from: now, to: now.add(const Duration(days: 15)));
+      expect([for (final s in offeredNow) s.id], isNot(contains(off)));
+      expect(noticePaidBackOf(calledOff), isTrue);
+
+      // the pass is the one the server's rule picks among what they hold, by its name and last day
+      final today = demoDateOf(now);
+      final soon = demoSessionHoldings(today).endingSoonOn(today, SettingDefaults.sessionsPassEndingLeadDays);
+      expect([for (final e in soon) e.id], [ending.payload['entitlement_id']]);
+      expect(noticePassNameOf(ending), soon.single.name);
+      expect(noticePassEndOf(ending), soon.single.validUntil);
+      expect(eventDestination(ending), Routes.sessionHoldings);
+      expect(ending.createdAt.isAfter(now), isFalse);
+    });
+  });
 
   test('two sessions never share an outbox', () async {
     await withDemoSession((f, outbox, c) async {

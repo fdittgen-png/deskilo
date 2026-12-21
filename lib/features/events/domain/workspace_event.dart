@@ -188,6 +188,11 @@ enum EventType {
   sessionCancelledLate('session_cancelled_late'),
   sessionBelowMinimum('session_below_minimum'),
 
+  /// What a person who holds a pass (a trial, a membership sold for a time) is told when it ends soon and they have not
+  /// renewed it, in their own account only: the payload names the holding, its name and its last day. The entry leads to
+  /// what they hold. Nobody decides it.
+  sessionPassEnding('session_pass_ending'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

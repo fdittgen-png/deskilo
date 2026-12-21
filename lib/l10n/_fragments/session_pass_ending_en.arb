@@ -1,0 +1,33 @@
+{
+  "eventTypeSessionPassEnding": "Pass ends soon",
+  "@eventTypeSessionPassEnding": {
+    "description": "the type of an account entry: a pass, a trial or a membership the person holds ends soon"
+  },
+  "eventSessionPassEnding": "Your {pass} ends on {day}: renew it in what you hold",
+  "@eventSessionPassEnding": {
+    "description": "the account entry of a person whose pass ends soon; it opens what they hold",
+    "placeholders": {
+      "pass": {"type": "String", "example": "Ten-class card"},
+      "day": {"type": "String", "example": "Dec 28, 2026"}
+    }
+  },
+  "eventSessionPassEndingSoon": "Your {pass} ends soon: renew it in what you hold",
+  "@eventSessionPassEndingSoon": {
+    "description": "the account entry of a person whose pass ends soon, when the entry names no last day",
+    "placeholders": {
+      "pass": {"type": "String", "example": "Ten-class card"}
+    }
+  },
+  "sessionNoticePassEnding": "My pass ends soon",
+  "@sessionNoticePassEnding": {
+    "description": "a switch: told when a pass, a trial or a membership one holds ends soon"
+  },
+  "settingLabelSessionsPassEndingLeadDays": "Classes: tell a holder their pass ends soon",
+  "@settingLabelSessionsPassEndingLeadDays": {
+    "description": "label of the setting sessions.pass_ending_lead_days"
+  },
+  "settingHintSessionsPassEndingLeadDays": "How many days before a pass, a trial or a membership sold for a time ends its holder is told, in their account and by push, unless they renewed it. 0 tells nobody.",
+  "@settingHintSessionsPassEndingLeadDays": {
+    "description": "hint of the setting sessions.pass_ending_lead_days"
+  }
+}

@@ -21,3 +21,16 @@ String lateCheckInServiceOf(WorkspaceEvent event) => switch (event.payload['serv
   final String name => name,
   _ => '',
 };
+
+/// The name of the pass a pass-ending [event] speaks about, as it was sold ('' when the payload names none).
+String noticePassNameOf(WorkspaceEvent event) => switch (event.payload['pass']) {
+  final String name => name,
+  _ => '',
+};
+
+/// The last day of the pass a pass-ending [event] speaks about, a calendar date of the business; null when the payload
+/// names none or not as a date.
+DateTime? noticePassEndOf(WorkspaceEvent event) => switch (event.payload['valid_until']) {
+  final String day => DateTime.tryParse(day),
+  _ => null,
+};

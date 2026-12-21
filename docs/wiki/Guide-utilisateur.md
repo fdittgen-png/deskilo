@@ -5062,6 +5062,7 @@ Quand le commerce envoie les avis de séance, vous êtes averti dans votre compt
 - Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
 - Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
 - Si vous animez des cours, trois interrupteurs de plus apparaissent : quelqu’un réserve un de vos cours après sa limite d’annulation, quelqu’un annule sa place après elle, et un de vos cours annulé faute d’inscrits. Chaque entrée ouvre les participants du cours. Vous n’êtes pas averti de ce que vous avez fait vous-même, et quand un autre animateur reprend un cours, ses avis ne sont plus pour vous.
+- Si le commerce vend des cartes, un interrupteur de plus apparaît : **Ma carte arrive à échéance**. Une carte, un essai ou un abonnement vendu pour une durée est signalé une fois dans votre compte et par notification quand son dernier jour approche, avec son nom et ce jour ; l’entrée ouvre vos cartes et abonnements, où vous la renouvelez. Rien n’est signalé si vous l’avez renouvelée, si elle a été prolongée ou épuisée, ou si un abonnement en cours la renouvelle. Le commerce fixe combien de jours avant dans ses réglages (Cours : prévenir qu’une carte arrive à échéance) ; 0 ne prévient personne.
 
 <!-- anchor: user.sessions.appointments -->
 ### Prendre rendez-vous

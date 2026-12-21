@@ -15349,6 +15349,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventSessionPaidBack => 'lo que la pagó se le devuelve';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Su $pass caduca el $day: renuévelo en sus bonos y abonos';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Su $pass caduca pronto: renuévelo en sus bonos y abonos';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'Le guardamos una plaza de la lista de espera: resérvela para conservarla';
 
@@ -15541,6 +15551,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Sesión cambiada';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Bono a punto de caducar';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Plaza desde la lista de espera';
@@ -42306,6 +42319,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Alguien cancela una plaza en una de mis sesiones con poca antelación';
 
   @override
+  String get sessionNoticePassEnding => 'Mi bono caduca pronto';
+
+  @override
   String get sessionNoticeReminder =>
       'Un recordatorio antes de que empiece la sesión';
 
@@ -43869,6 +43885,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'Cuántos días antes del fin de un bono, una prueba o un abono vendido por un tiempo se avisa a su titular, en su cuenta y por notificación, salvo que lo haya renovado. 0 no avisa a nadie.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Cuántos minutos antes de una sesión se recuerda a quien la reservó, en su cuenta y por notificación. 0 no envía ningún recordatorio.';
 
@@ -44517,6 +44537,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Clases: una plaza ofrecida se reserva durante';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Clases: avisar de que un bono caduca pronto';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>

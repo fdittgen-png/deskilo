@@ -179,6 +179,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.sessionBookedLate: _notice,
   EventType.sessionCancelledLate: _notice,
   EventType.sessionBelowMinimum: _notice,
+  EventType.sessionPassEnding: _notice,
   EventType.sessionLateCheckIn: _decision,
   EventType.sessionSubstitute: _decision,
   EventType.unknown: _Notice('a type this build does not know'),

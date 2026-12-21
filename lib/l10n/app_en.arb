@@ -20281,6 +20281,30 @@
   "@eventSessionPaidBack": {
     "description": "#3639 after a called-off session: what paid for it comes back"
   },
+  "eventSessionPassEnding": "Your {pass} ends on {day}: renew it in what you hold",
+  "@eventSessionPassEnding": {
+    "description": "the account entry of a person whose pass ends soon; it opens what they hold",
+    "placeholders": {
+      "pass": {
+        "type": "String",
+        "example": "Ten-class card"
+      },
+      "day": {
+        "type": "String",
+        "example": "Dec 28, 2026"
+      }
+    }
+  },
+  "eventSessionPassEndingSoon": "Your {pass} ends soon: renew it in what you hold",
+  "@eventSessionPassEndingSoon": {
+    "description": "the account entry of a person whose pass ends soon, when the entry names no last day",
+    "placeholders": {
+      "pass": {
+        "type": "String",
+        "example": "Ten-class card"
+      }
+    }
+  },
   "eventSessionPlaceOffered": "A place from the waiting list is held for you: book it to keep it",
   "@eventSessionPlaceOffered": {
     "description": "#3639 the account entry: a place from the waiting list, held until they book it"
@@ -20553,6 +20577,10 @@
   "eventTypeSessionMoved": "Session moved",
   "@eventTypeSessionMoved": {
     "description": "#3636 the type of an account entry: a booked session moved"
+  },
+  "eventTypeSessionPassEnding": "Pass ends soon",
+  "@eventTypeSessionPassEnding": {
+    "description": "the type of an account entry: a pass, a trial or a membership the person holds ends soon"
   },
   "eventTypeSessionPlaceOffered": "Place from the waiting list",
   "@eventTypeSessionPlaceOffered": {
@@ -54983,6 +55011,10 @@
   "@sessionNoticeCancelledLate": {
     "description": "a switch offered to whoever teaches: told of a place cancelled at short notice"
   },
+  "sessionNoticePassEnding": "My pass ends soon",
+  "@sessionNoticePassEnding": {
+    "description": "a switch: told when a pass, a trial or a membership one holds ends soon"
+  },
   "sessionNoticeReminder": "A reminder before the session starts",
   "@sessionNoticeReminder": {
     "description": "#3639 a switch: a reminder before a session starts"
@@ -56855,6 +56887,10 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsPassEndingLeadDays": "How many days before a pass, a trial or a membership sold for a time ends its holder is told, in their account and by push, unless they renewed it. 0 tells nobody.",
+  "@settingHintSessionsPassEndingLeadDays": {
+    "description": "hint of the setting sessions.pass_ending_lead_days"
+  },
   "settingHintSessionsReminderLeadMinutes": "How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.",
   "@settingHintSessionsReminderLeadMinutes": {
     "description": "#3639 the setting's hint"
@@ -57535,6 +57571,10 @@
   "settingLabelSessionsOfferHoldMinutes": "Classes: a place offered is held for",
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsPassEndingLeadDays": "Classes: tell a holder their pass ends soon",
+  "@settingLabelSessionsPassEndingLeadDays": {
+    "description": "label of the setting sessions.pass_ending_lead_days"
   },
   "settingLabelSessionsReminderLeadMinutes": "Classes: remind a person who booked",
   "@settingLabelSessionsReminderLeadMinutes": {

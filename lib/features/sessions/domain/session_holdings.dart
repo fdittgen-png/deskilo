@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, yearMonth;
 import 'package:meta/meta.dart';
 
+import '../../../core/time/calendar_days.dart' show calendarDaysBetween;
 import 'session_products.dart';
 
 /// A calendar date of the business (`date` columns), as a date-only value.
@@ -286,6 +287,24 @@ class SessionHoldings {
     for (final e in entitlements)
       if (!e.heldOn(today)) e,
   ]..sort((a, b) => _byEnd(b, a));
+
+  /// #3639 -- what its holder is told on [today] ends soon, as the server's job judges it with a lead time of
+  /// [leadDays] (0 tells of nothing): current, its last day within [leadDays] days, and not going on after it. A later
+  /// holding of the same product (its name and kind here), held or waiting for its payment and not used up, that ends
+  /// after it or never renews it; so does a subscription of that name still running past its end.
+  List<HeldEntitlement> endingSoonOn(DateTime today, int leadDays) => [
+    for (final e in entitlements)
+      if (leadDays > 0 && e.currentOn(today) && e.validUntil != null &&
+          calendarDaysBetween(today, e.validUntil!) <= leadDays && !_renews(e))
+        e,
+  ]..sort(_byEnd);
+
+  bool _renews(HeldEntitlement e) =>
+      entitlements.any((o) => o.id != e.id && o.name == e.name && o.kind == e.kind &&
+          (o.state == HeldState.active || o.state == HeldState.pending) && !o.usedUp &&
+          (o.validUntil == null || o.validUntil!.isAfter(e.validUntil!))) ||
+      subscriptions.any((s) => s.name == e.name && s.state == HeldSubscriptionState.active &&
+          (s.endDate == null || s.endDate!.isAfter(e.validUntil!)));
 
   static int _byEnd(HeldEntitlement a, HeldEntitlement b) {
     final (x, y) = (a.validUntil, b.validUntil);
