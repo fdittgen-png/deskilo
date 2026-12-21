@@ -8,10 +8,10 @@
 // whose filing this build installs.
 import 'package:flutter/material.dart';
 
-import '../../features/money/application/jurisdiction/installed_vat_filings.dart';
 import '../country/country_catalog.dart';
 import '../country/postal_geography.dart';
 import '../i18n/country_names.dart';
+import '../jurisdiction/installed_vat_filings.dart';
 import '../l10n/context_l10n.dart';
 import '../text/collation.dart';
 import 'master_data_field.dart';
