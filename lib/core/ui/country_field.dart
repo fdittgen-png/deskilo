@@ -4,9 +4,11 @@
 // each option "France · FR" in the reader's language; the controller keeps
 // the ISO code. #4536: an address of a party (a supplier, a customer) names
 // any country of the postal reference; the business's own country and its
-// sites keep the operating catalogue.
+// sites keep the operating catalogue. A VAT filing profile names a country
+// whose filing this build installs.
 import 'package:flutter/material.dart';
 
+import '../../features/money/application/jurisdiction/installed_vat_filings.dart';
 import '../country/country_catalog.dart';
 import '../country/postal_geography.dart';
 import '../i18n/country_names.dart';
@@ -14,7 +16,7 @@ import '../l10n/context_l10n.dart';
 import '../text/collation.dart';
 import 'master_data_field.dart';
 
-/// #4536 -- which countries a field offers.
+/// Which countries a field offers.
 enum CountryList {
   /// The countries a workspace can be created in ([CountryCatalog]): the
   /// business's own country and its sites.
@@ -23,11 +25,19 @@ enum CountryList {
   /// Any country an address may name ([PostalGeography]): a supplier, a
   /// customer, the country a charge was paid in.
   postal,
+
+  /// The countries whose VAT filing this build installs
+  /// ([installedVatFilings]): the country of a VAT filing profile. A country
+  /// without a filing is not offered, so it cannot be picked and refused
+  /// afterwards.
+  filing,
 }
 
+/// The codes [list] holds, in the order its source lists them.
 Iterable<String> _codes(CountryList list) => switch (list) {
   CountryList.operating => CountryCatalog.countries.map((c) => c.code),
   CountryList.postal => PostalGeography.countries.map((c) => c.code),
+  CountryList.filing => installedVatFilings.map((f) => f.descriptor.country),
 };
 
 /// Every country of [list], named in the reader's language.
