@@ -7,6 +7,7 @@
 import '../../../core/realtime/invalidation_registry.dart';
 import 'attention_providers.dart';
 import 'conversation_providers.dart';
+import 'local_setup_providers.dart';
 import 'overview_kpi_providers.dart';
 import 'workspace_providers.dart';
 
@@ -62,6 +63,15 @@ final workspaceInvalidations = [
   InvalidationContribution(
     const ['events', 'ledger_entries', 'invoices'],
     [attentionProvider, overviewFigureProvider],
+  ),
+  // What needs you also follows a payment the provider reversed, and the
+  // setup still owed: the setup status and the readiness sections are read
+  // again when the workspace row, its places or its services change, and the
+  // list, which watches them, with them.
+  InvalidationContribution(const ['payment_intents'], [attentionProvider]),
+  InvalidationContribution(
+    const ['workspaces', 'levels', 'services'],
+    [workspaceSetupStatusProvider, workspaceReadinessProvider],
   ),
   InvalidationContribution(const ['member_notes'], [myNotesProvider]),
   // #702 — a MESSAGE lands live or not at all. The family, so whichever

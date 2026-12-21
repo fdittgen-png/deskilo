@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "orderCurrencyField": "Devise",
+  "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
+  "orderCurrencyLine": "Devise : {currency}",
+  "orderCurrencyFact": "la devise, qui est celle de l'entreprise et reste celle dans laquelle la commande a été confirmée"
+}

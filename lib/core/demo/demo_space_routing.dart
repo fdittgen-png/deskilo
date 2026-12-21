@@ -14,6 +14,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/attention_wiring.dart';
 import '../../app/business_day_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
@@ -152,6 +153,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // are the personal home's own, answered by its own read.
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
+    ...attentionFromFeatures, // what needs you, from the features that own the work
     countryChoiceNoticeFromMoney, // the coverage beside a country choice
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,

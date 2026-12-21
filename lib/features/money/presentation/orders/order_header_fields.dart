@@ -8,9 +8,12 @@
 // project order is for. The server keeps the kind on the order and decides its
 // rules; the field offers what the server would accept and says nothing of
 // what a return may take back, which the server answers when the draft is saved.
+// The second is the order's currency: shown, not chosen, since an order is in
+// the business's currency and keeps the one it was confirmed in.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -40,7 +43,7 @@ abstract interface class _OrderHeaderField {
 
 /// The header fields the editor offers, in the order it draws them; a field is
 /// a class of this file implementing [_OrderHeaderField].
-const List<_OrderHeaderField> _fields = [_OrderTypeField()];
+const List<_OrderHeaderField> _fields = [_OrderTypeField(), _OrderCurrencyField()];
 
 /// The header store's fields of the draft being edited, one under the other.
 class OrderHeaderFields extends StatelessWidget {
@@ -134,6 +137,39 @@ class _OrderTypeInputs extends ConsumerWidget {
             // recorder-key-exempt: hands the callback on to its keyed field
             _ProjectPicker(header: header, onChanged: open ? onChanged : null, scope: scope),
         ],
+      ),
+    );
+  }
+}
+
+/// The currency every price of the order is in: the one the header states
+/// (the server writes it on every save), else the business's, which the server
+/// states for a new order. It is shown and never chosen: no order is in
+/// another currency than the business's, and the server keeps the one an order
+/// was confirmed in.
+class _OrderCurrencyField implements _OrderHeaderField {
+  const _OrderCurrencyField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) {
+    final currency = header.currency ?? appFormatOf(context).currencyCode;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      // a picker holding the one currency the order may be in, never open: the same field the kind uses when fixed
+      child: AppDropdownField<String>(
+        key: const ValueKey('order-currency'),
+        label: context.l10n.orderCurrencyField,
+        value: currency,
+        items: [(currency, currency)],
+        itemKey: (code) => ValueKey('order-currency-$code'),
+        helper: context.l10n.orderCurrencyHelper,
+        onChanged: null,
       ),
     );
   }

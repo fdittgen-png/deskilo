@@ -2408,6 +2408,15 @@
       }
     }
   },
+  "attentionUnread": "{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month's invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}",
+  "@attentionUnread": {
+    "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "attentionWaitingSince": "Waiting since {date}",
   "@attentionWaitingSince": {
     "description": "#2326: attentionWaitingSince",
@@ -40699,6 +40708,27 @@
   "orderConfirm": "Confirm the order",
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderCurrencyFact": "the currency, which is the business's and stays the one the order was confirmed in",
+  "@orderCurrencyFact": {
+    "description": "what an order refused for its currency lacks, inside the sentence that says the order is not complete"
+  },
+  "orderCurrencyField": "Currency",
+  "@orderCurrencyField": {
+    "description": "the label of the order editor's field that shows the currency every price of the order is in"
+  },
+  "orderCurrencyHelper": "Every price of the order is in this currency. It is fixed once the order is confirmed.",
+  "@orderCurrencyHelper": {
+    "description": "under the order's currency field in the editor: what the currency means for the prices, and that it no longer changes after the first confirmation"
+  },
+  "orderCurrencyLine": "Currency: {currency}",
+  "@orderCurrencyLine": {
+    "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
   },
   "orderDocName": "Sales order",
   "@orderDocName": {

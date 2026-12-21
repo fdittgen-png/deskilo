@@ -343,9 +343,9 @@ class DemoAppointments implements AppointmentPort {
   final DemoSessionBooking _book;
   final List<_Held> _held = [];
   final Map<String, AppointmentAnswer> _answers = {};
-  late final deposits = DemoAppointmentDeposits(_money, held: (b) => _book.restate(b, SessionBookingState.held),
-      paid: (b) => _book.restate(b, SessionBookingState.booked),
-      lapsed: (b, s) => [_book.restate(b, SessionBookingState.cancelled), _held.removeWhere((h) => h.sessionId == s)]);
+  /// The appointments' deposits, from the hold to their outcome; a cancelled appointment's time is given back here.
+  late final deposits = DemoAppointmentDeposits(_money, _book, freed: (s) => _held.removeWhere((h) => h.sessionId == s),
+      restate: (b, wire) => _book.restate(b, SessionBookingState.of(wire)));
 
   Future<List<DemoAppt>> _services(String ws) => deposits.follow().then((_) => demoAppointmentServices(_money, ws));
 

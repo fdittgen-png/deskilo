@@ -10,26 +10,20 @@ part of 'attention_providers.dart';
 // ignore_for_file: type=lint, type=warning
 /// Everything waiting on this person, in the order they should meet it.
 ///
-/// Three of the inventory's eight signals so far — the events awaiting
-/// my decision (split by what the delay costs), the join requests, and
-/// the month's members with billable data and no invoice. The rest —
-/// reminders due, a schema behind the app, doctor findings, a
-/// capability held back by a prerequisite — have providers of their own
-/// and are the next checkpoint; each is one more entry in this list,
-/// not a change to the ranking.
+/// Read by the attention screen and the Overview. Every source the person
+/// may see is asked at once; a source that fails gives one row naming it
+/// instead of its lines, so the list is never blanked by one part and an
+/// empty answer means every part answered "nothing".
 
 @ProviderFor(attention)
 final attentionProvider = AttentionProvider._();
 
 /// Everything waiting on this person, in the order they should meet it.
 ///
-/// Three of the inventory's eight signals so far — the events awaiting
-/// my decision (split by what the delay costs), the join requests, and
-/// the month's members with billable data and no invoice. The rest —
-/// reminders due, a schema behind the app, doctor findings, a
-/// capability held back by a prerequisite — have providers of their own
-/// and are the next checkpoint; each is one more entry in this list,
-/// not a change to the ranking.
+/// Read by the attention screen and the Overview. Every source the person
+/// may see is asked at once; a source that fails gives one row naming it
+/// instead of its lines, so the list is never blanked by one part and an
+/// empty answer means every part answered "nothing".
 
 final class AttentionProvider
     extends
@@ -41,13 +35,10 @@ final class AttentionProvider
     with $FutureModifier<List<Attention>>, $FutureProvider<List<Attention>> {
   /// Everything waiting on this person, in the order they should meet it.
   ///
-  /// Three of the inventory's eight signals so far — the events awaiting
-  /// my decision (split by what the delay costs), the join requests, and
-  /// the month's members with billable data and no invoice. The rest —
-  /// reminders due, a schema behind the app, doctor findings, a
-  /// capability held back by a prerequisite — have providers of their own
-  /// and are the next checkpoint; each is one more entry in this list,
-  /// not a change to the ranking.
+  /// Read by the attention screen and the Overview. Every source the person
+  /// may see is asked at once; a source that fails gives one row naming it
+  /// instead of its lines, so the list is never blanked by one part and an
+  /// empty answer means every part answered "nothing".
   AttentionProvider._()
     : super(
         from: null,
@@ -74,4 +65,4 @@ final class AttentionProvider
   }
 }
 
-String _$attentionHash() => r'3f34dfd0b5e3ee6d683385f270a8cb2c8feea5ac';
+String _$attentionHash() => r'bf053ee8280adcece5e678f0ce369c52c0202d9e';

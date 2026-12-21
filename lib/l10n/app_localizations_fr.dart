@@ -1855,6 +1855,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionUnread(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'events': 'Vos décisions n’ont pas pu être lues',
+      'members': 'Les demandes d’adhésion n’ont pas pu être lues',
+      'invoicing': 'La facturation du mois n’a pas pu être lue',
+      'reversals': 'Les paiements annulés n’ont pas pu être lus',
+      'features': 'Les fonctions en attente n’ont pas pu être lues',
+      'setup': 'La configuration restante n’a pas pu être lue',
+      'language': 'La langue des documents n’a pas pu être lue',
+      'other': 'Une partie de cette liste n’a pas pu être lue',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String attentionWaitingSince(String date) {
     return 'En attente depuis le $date';
   }
@@ -31110,6 +31125,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderConfirm => 'Confirmer la commande';
+
+  @override
+  String get orderCurrencyFact =>
+      'la devise, qui est celle de l\'entreprise et reste celle dans laquelle la commande a été confirmée';
+
+  @override
+  String get orderCurrencyField => 'Devise';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Devise : $currency';
+  }
 
   @override
   String get orderDocName => 'Commande client';

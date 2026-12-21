@@ -80,8 +80,11 @@ Future<List<Attention>> _lines({
       enabledFeaturesSyncProvider.overrideWithValue({
         if (guide) WorkspaceFeature.setupGuide,
       }),
+      // A configurer who may also open the settings, where the document
+      // language is confirmed.
       myPermissionsProvider.overrideWithValue(const {
         WorkspacePermission.manageConfiguration,
+        WorkspacePermission.workspaceSettings,
       }),
       testReadyWorkspaceContext(),
     ],

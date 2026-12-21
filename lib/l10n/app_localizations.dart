@@ -2978,6 +2978,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 switched-on feature waits for “{feature}”} other{{count} switched-on features wait for “{feature}”}}'**
   String attentionUnblock(int count, String feature);
 
+  /// What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month\'s invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}'**
+  String attentionUnread(String part);
+
   /// #2326: attentionWaitingSince
   ///
   /// In en, this message translates to:
@@ -48662,6 +48668,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm the order'**
   String get orderConfirm;
+
+  /// what an order refused for its currency lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the currency, which is the business\'s and stays the one the order was confirmed in'**
+  String get orderCurrencyFact;
+
+  /// the label of the order editor's field that shows the currency every price of the order is in
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get orderCurrencyField;
+
+  /// under the order's currency field in the editor: what the currency means for the prices, and that it no longer changes after the first confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Every price of the order is in this currency. It is fixed once the order is confirmed.'**
+  String get orderCurrencyHelper;
+
+  /// on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR
+  ///
+  /// In en, this message translates to:
+  /// **'Currency: {currency}'**
+  String orderCurrencyLine(String currency);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///

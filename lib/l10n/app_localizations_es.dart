@@ -1848,6 +1848,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionUnread(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'events': 'No se han podido leer sus decisiones',
+      'members': 'No se han podido leer las solicitudes de adhesión',
+      'invoicing': 'No se ha podido leer la facturación del mes',
+      'reversals': 'No se han podido leer los pagos revertidos',
+      'features': 'No se han podido leer las funciones en espera',
+      'setup': 'No se ha podido leer la configuración pendiente',
+      'language': 'No se ha podido leer el idioma de los documentos',
+      'other': 'No se ha podido leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String attentionWaitingSince(String date) {
     return 'En espera desde el $date';
   }
@@ -30960,6 +30975,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderConfirm => 'Confirmar el pedido';
+
+  @override
+  String get orderCurrencyFact =>
+      'la moneda, que es la de la empresa y sigue siendo aquella en la que se confirmó el pedido';
+
+  @override
+  String get orderCurrencyField => 'Moneda';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Todos los precios del pedido están en esta moneda. Queda fijada en cuanto se confirma el pedido.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Moneda: $currency';
+  }
 
   @override
   String get orderDocName => 'Pedido de cliente';

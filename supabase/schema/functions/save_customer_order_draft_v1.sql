@@ -19,6 +19,13 @@ begin
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
   v_header := public.customer_order_header_clean(p_workspace_id, p_header);
+  -- the order has one currency: a line naming its own is refused, even when it names the order's; the lines were
+  -- cleaned above, so they are an array
+  v_chk := array(select 'line_' || x.pos || '_currency' from jsonb_array_elements(p_lines) with ordinality x(e, pos)
+                  where jsonb_typeof(x.e) = 'object' and x.e ? 'currency' order by x.pos);
+  if cardinality(v_chk) > 0 then
+    raise exception 'an order line has no currency of its own' using errcode = 'DKQ06', detail = array_to_string(v_chk, ',');
+  end if;
   v_on := coalesce(p_ordered_on, public.workspace_today(p_workspace_id));
   if p_requested_on is not null and (p_requested_on < v_on or p_requested_on > v_on + 366) then
     raise exception 'the delivery date is out of range' using errcode = 'DKQ06', detail = 'requested_on';
@@ -73,6 +80,8 @@ begin
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;
+  -- every save states the draft's currency, so a draft never leaves it to be guessed
+  v_rev := public.customer_order_currency_set(p_workspace_id, v_o, v_rev);
   -- the kind is the order's own: its keys are written on the order, never kept in the revision's header
   v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);
   return jsonb_build_object('order_id', v_o.id, 'revision', v_rev.revision, 'version', v_rev.draft_version);

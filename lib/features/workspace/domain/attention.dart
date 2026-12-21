@@ -79,29 +79,59 @@ enum AttentionAction {
   /// #3925 — look at the payments a provider reversed and correct the
   /// books; [Attention.count] how many wait.
   reviewReversals,
+
+  /// A part of the list could not be read: the row names the part
+  /// ([Attention.subject] is the source's id) and a tap reads it again. It
+  /// is not work, and it stands in the list so that a failed read is never
+  /// taken for "nothing needs you".
+  retryRead,
 }
+
+/// Who a line is, whatever builds it: the source that gave it, the kind of
+/// work and the record it is about. The row key, and what two copies of the
+/// same line share.
+typedef AttentionId = ({String source, String kind, String record});
 
 /// One line: who or what, the decision, and since when.
 ///
 /// [subject] and [action] are keys the screen localizes — a verb for the
 /// decision, never a noun-phrase status, because the line IS the button.
 /// [waitingSince] is what the reader can check the ranking against; it
-/// is also the tie-break.
+/// is also the tie-break. Built by the attention sources of the features
+/// and read by the attention screen and the Overview.
 class Attention {
   const Attention({
     required this.kind,
     required this.subject,
     required this.action,
-    required this.waitingSince,
+    this.waitingSince,
     this.count = 1,
     this.route,
     this.about,
+    this.source = '',
+    this.record,
+    this.dueOn,
+    this.waits = const {},
   });
+
+  /// A row saying that the source [sourceId] could not be read, with a
+  /// retry: the list shows what the other sources gave beside it.
+  const Attention.unread(String sourceId)
+    : this(
+        kind: AttentionKind.instance,
+        subject: sourceId,
+        action: AttentionAction.retryRead,
+        source: sourceId,
+      );
 
   final AttentionKind kind;
   final String subject;
   final AttentionAction action;
-  final DateTime waitingSince;
+
+  /// Since when the oldest thing behind the line has waited; null when
+  /// that is not known, and then the line says nothing about its age
+  /// rather than pretending it started today.
+  final DateTime? waitingSince;
 
   /// How many things this one line stands for — *issue for 7 members*.
   /// One line per decision, never one per row of data.
@@ -112,6 +142,91 @@ class Attention {
 
   /// #4825 -- what the decision is about, so its line names who, how much and when.
   final AttentionSubject? about;
+
+  /// The id of the source that gave the line (empty for a line built by
+  /// hand, as a test does).
+  final String source;
+
+  /// The record a line about one thing is about; null for a line that
+  /// stands for a whole kind of work, whose [subject] then names it.
+  final String? record;
+
+  /// The day by which the work is due, when it has one: a line past it
+  /// comes first in its rank.
+  final DateTime? dueOn;
+
+  /// The things the line stands for, by identity (`member:<id>`), each with
+  /// since when it waits. Two lines that name the same thing are one piece
+  /// of work said twice; [withoutDoubles] keeps one of them. Empty for a
+  /// line whose things have no identity another line could share.
+  final Map<String, DateTime?> waits;
+
+  /// The stable identity of this line: its row key, and what tells two
+  /// copies of it apart from two different lines.
+  AttentionId get id =>
+      (source: source, kind: action.name, record: record ?? subject);
+
+  /// This line without the things in [shown], which another line already
+  /// says: null when nothing is left, else the line counting only what is
+  /// left, its age the oldest of those.
+  Attention? without(Set<String> shown) {
+    final left = {
+      for (final e in waits.entries)
+        if (!shown.contains(e.key)) e.key: e.value,
+    };
+    if (left.length == waits.length) return this;
+    if (left.isEmpty) return null;
+    return Attention(
+      kind: kind,
+      subject: subject,
+      action: action,
+      waitingSince: oldestOf(left.values),
+      count: left.length,
+      route: route,
+      about: about,
+      source: source,
+      record: record,
+      dueOn: dueOn,
+      waits: left,
+    );
+  }
+}
+
+/// The earliest of [times] that is known, or null when none is: the age of
+/// a line that stands for several things.
+DateTime? oldestOf(Iterable<DateTime?> times) {
+  DateTime? oldest;
+  for (final t in times) {
+    if (t != null && (oldest == null || t.isBefore(oldest))) oldest = t;
+  }
+  return oldest;
+}
+
+/// [lines] with each thing said once. A line about fewer things is the more
+/// precise one and keeps them (a join request's own decision, before the
+/// count of people asking to join); a line that stands for several loses
+/// the ones already said, counting only the rest, and goes when none is
+/// left. Lines keep their order.
+List<Attention> withoutDoubles(List<Attention> lines) {
+  final order =
+      [
+        for (final (i, l) in lines.indexed)
+          if (l.waits.isNotEmpty) i,
+      ]..sort((a, b) {
+        final bySize = lines[a].waits.length.compareTo(lines[b].waits.length);
+        return bySize != 0 ? bySize : a.compareTo(b);
+      });
+  final shown = <String>{};
+  final kept = <int, Attention?>{};
+  for (final i in order) {
+    final line = lines[i].without(shown);
+    kept[i] = line;
+    if (line != null) shown.addAll(line.waits.keys);
+  }
+  return [
+    for (final (i, l) in lines.indexed)
+      if (!kept.containsKey(i)) l else ?kept[i],
+  ];
 }
 
 /// #4825 -- who a decision is about, its amount (minor units) and its day, read off its event.
@@ -119,16 +234,34 @@ typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
 
 /// The lines in the order a person should meet them.
 ///
-/// By what the delay costs, never by recency — and within a rank oldest
-/// first, so a request that has waited three days outranks one that
-/// arrived this morning. Ties after that keep their input order, which
-/// makes the result stable rather than arbitrary.
+/// By what the delay costs, never by recency — and within a rank a line
+/// past its due day first, then by due day, then oldest first, so a request
+/// that has waited three days outranks one that arrived this morning. A line
+/// whose age is not known comes after those whose age is. A part that could
+/// not be read heads the list, so nobody takes the rest for everything. Ties
+/// keep their input order, which makes the result stable rather than
+/// arbitrary.
 List<Attention> rankAttention(Iterable<Attention> items) {
   final ranked = [...items]
     ..sort((a, b) {
-    final byCost = a.kind.index.compareTo(b.kind.index);
-    if (byCost != 0) return byCost;
-    return a.waitingSince.compareTo(b.waitingSince);
-  });
+      final byRead = _unreadFirst(a).compareTo(_unreadFirst(b));
+      if (byRead != 0) return byRead;
+      final byCost = a.kind.index.compareTo(b.kind.index);
+      if (byCost != 0) return byCost;
+      final byDue = _knownFirst(a.dueOn, b.dueOn);
+      if (byDue != 0) return byDue;
+      return _knownFirst(a.waitingSince, b.waitingSince);
+    });
   return ranked;
 }
+
+int _unreadFirst(Attention a) => a.action == AttentionAction.retryRead ? 0 : 1;
+
+/// Earlier first, and a known time before an unknown one; two unknown
+/// times are a tie.
+int _knownFirst(DateTime? a, DateTime? b) => switch ((a, b)) {
+  (final a?, final b?) => a.compareTo(b),
+  (_?, null) => -1,
+  (null, _?) => 1,
+  (null, null) => 0,
+};

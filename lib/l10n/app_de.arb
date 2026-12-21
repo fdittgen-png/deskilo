@@ -779,6 +779,15 @@
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
   },
+  "attentionUnread": "{part, select, events{Ihre Entscheidungen konnten nicht gelesen werden} members{Die Beitrittsanfragen konnten nicht gelesen werden} invoicing{Die Abrechnung des Monats konnte nicht gelesen werden} reversals{Die rückgängig gemachten Zahlungen konnten nicht gelesen werden} features{Die zurückgehaltenen Funktionen konnten nicht gelesen werden} setup{Die offene Einrichtung konnte nicht gelesen werden} language{Die Dokumentsprache konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "@attentionUnread": {
+    "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "attentionWaitingSince": "Wartet seit {date}",
   "@attentionWaitingSince": {
     "description": "#2326: attentionWaitingSince"
@@ -17365,6 +17374,10 @@
   "orderCancelReason": "Warum wird er storniert? (optional)",
   "orderCancelledBecause": "Storniert: {reason}",
   "orderConfirm": "Auftrag bestätigen",
+  "orderCurrencyFact": "die Währung, die die des Unternehmens ist und die bleibt, in der der Auftrag bestätigt wurde",
+  "orderCurrencyField": "Währung",
+  "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
+  "orderCurrencyLine": "Währung: {currency}",
   "orderDocName": "Kundenauftrag",
   "orderEditTitle": "Auftrag bearbeiten",
   "orderEventAmended": "Änderung {revision} begonnen",

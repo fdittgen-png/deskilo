@@ -26,7 +26,8 @@ begin
   insert into public.customer_order_revisions
     (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, payment_term_profile_id, header)
   values (v_o.id, v_o.workspace_id, v_last.revision + 1, v_last.ordered_on, v_last.requested_on,
-          v_last.buyer_reference, v_last.notes, v_last.frozen -> 'lines_input', v_last.payment_term_profile_id, v_last.header)
+          v_last.buyer_reference, v_last.notes, v_last.frozen -> 'lines_input', v_last.payment_term_profile_id,
+          v_last.header || jsonb_build_object('currency', public.customer_order_revision_currency(v_last)))
   returning * into v_new;
   return jsonb_build_object('order_id', v_o.id, 'revision', v_new.revision, 'version', v_new.draft_version);
 end
