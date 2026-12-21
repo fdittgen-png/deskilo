@@ -2893,6 +2893,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'session_pass_ending',
+    row: (
+      key: 'sessions.pass_ending_lead_days',
+      type: 'int',
+      defaultValue: 7,
+      min: 0,
+      max: 90,
+      unit: 'days',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'session notices (#3639)',
+      note: 'How many days before a pass, a trial or a membership sold for a time ends its holder is told it ends soon, in their account and by push, unless they renewed it. 0 tells nobody.',
+    ),
+  ),
+  (
     since: 'session_appointments',
     row: (
       key: 'sessions.appointment_step_minutes',

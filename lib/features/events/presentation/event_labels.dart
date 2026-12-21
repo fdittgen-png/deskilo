@@ -30,6 +30,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.sessionBookedLate: l10n.eventTypeSessionBookedLate,
     EventType.sessionCancelledLate: l10n.eventTypeSessionCancelledLate,
     EventType.sessionBelowMinimum: l10n.eventTypeSessionBelowMinimum,
+    EventType.sessionPassEnding: l10n.eventTypeSessionPassEnding,
     EventType.partyLinkRequested: l10n.eventTypePartyLinkRequested,
     EventType.paymentInstructionsChange:
         l10n.eventTypePaymentInstructionsChange,

@@ -15,6 +15,7 @@ import '../domain/session_notice_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_labels.dart';
+import 'event_pass_ending_line.dart';
 import 'event_stock_low_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
@@ -168,6 +169,7 @@ String eventLine(
             EventType.commitmentVariance,
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
+    (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
     _ => _otherLine(l10n, event, actor, names, currency, target),
   };
   // Service charges name no actor in the title, so always say whose bill

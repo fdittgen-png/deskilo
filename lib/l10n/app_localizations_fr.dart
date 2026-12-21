@@ -15427,6 +15427,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventSessionPaidBack => 'ce qui l’a payée vous est rendu';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Votre $pass prend fin le $day : renouvelez-la dans vos cartes et abonnements';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Votre $pass prend bientôt fin : renouvelez-la dans vos cartes et abonnements';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'Une place de la liste d’attente vous est gardée : réservez-la pour la garder';
 
@@ -15625,6 +15635,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Séance déplacée';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Carte bientôt échue';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place depuis la liste d’attente';
@@ -42485,6 +42498,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un annule sa place dans une de mes séances au dernier moment';
 
   @override
+  String get sessionNoticePassEnding => 'Ma carte arrive à échéance';
+
+  @override
   String get sessionNoticeReminder => 'Un rappel avant le début de la séance';
 
   @override
@@ -44055,6 +44071,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de temps une place proposée à une personne en attente qui doit d\'abord payer lui est réservée.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'Combien de jours avant la fin d’une carte, d’un essai ou d’un abonnement vendu pour une durée son titulaire est prévenu, dans son compte et par notification, sauf s’il l’a renouvelé. 0 ne prévient personne.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.';
 
@@ -44698,6 +44718,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Cours : une place proposée est réservée pendant';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Cours : prévenir qu’une carte arrive à échéance';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>

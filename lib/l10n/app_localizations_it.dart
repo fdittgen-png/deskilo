@@ -15374,6 +15374,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventSessionPaidBack => 'ciò che l’ha pagata le viene restituito';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Il suo $pass scade il $day: lo rinnovi nei suoi carnet e abbonamenti';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Il suo $pass scade a breve: lo rinnovi nei suoi carnet e abbonamenti';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo';
 
@@ -15571,6 +15581,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Sessione spostata';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Carnet in scadenza';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Posto dalla lista d’attesa';
@@ -42369,6 +42382,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualcuno annulla un posto in una delle mie sessioni all’ultimo momento';
 
   @override
+  String get sessionNoticePassEnding => 'Il mio carnet sta per scadere';
+
+  @override
   String get sessionNoticeReminder =>
       'Un promemoria prima che inizi la sessione';
 
@@ -43933,6 +43949,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per quanto un posto è tenuto per una persona in attesa che deve prima pagare.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'Quanti giorni prima della fine di un carnet, di una prova o di un abbonamento venduto per un periodo il titolare viene avvisato, nel suo account e con una notifica, a meno che non l\'abbia rinnovato. 0 non avvisa nessuno.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.';
 
@@ -44580,6 +44600,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Lezioni: un posto offerto è tenuto per';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Corsi: avvisare che un carnet sta per scadere';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>

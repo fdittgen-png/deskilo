@@ -1,0 +1,8 @@
+{
+  "eventTypeSessionPassEnding": "Bono a punto de caducar",
+  "eventSessionPassEnding": "Su {pass} caduca el {day}: renuévelo en sus bonos y abonos",
+  "eventSessionPassEndingSoon": "Su {pass} caduca pronto: renuévelo en sus bonos y abonos",
+  "sessionNoticePassEnding": "Mi bono caduca pronto",
+  "settingLabelSessionsPassEndingLeadDays": "Clases: avisar de que un bono caduca pronto",
+  "settingHintSessionsPassEndingLeadDays": "Cuántos días antes del fin de un bono, una prueba o un abono vendido por un tiempo se avisa a su titular, en su cuenta y por notificación, salvo que lo haya renovado. 0 no avisa a nadie."
+}

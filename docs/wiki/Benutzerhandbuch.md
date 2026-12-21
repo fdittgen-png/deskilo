@@ -5062,6 +5062,7 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 - Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
 - Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
 - Wenn Sie Kurse leiten, erscheinen drei weitere Schalter: Jemand bucht einen Ihrer Kurse nach der Stornofrist, jemand storniert seinen Platz danach, und einer Ihrer Kurse wird mangels Buchungen abgesagt. Jeder Eintrag öffnet die Teilnehmenden des Kurses. Was Sie selbst getan haben, wird Ihnen nicht mitgeteilt, und übernimmt eine andere Lehrkraft einen Kurs, gehen dessen Mitteilungen nicht mehr an Sie.
+- Verkauft der Betrieb Karten, erscheint ein weiterer Schalter: **Meine Karte läuft bald ab**. Eine Karte, ein Probekurs oder eine befristet verkaufte Mitgliedschaft wird einmal im Konto und per Push gemeldet, wenn ihr letzter Tag näher rückt, mit ihrem Namen und diesem Tag; der Eintrag öffnet Ihre Karten und Mitgliedschaften, wo Sie verlängern. Nichts wird gemeldet, wenn Sie verlängert haben, sie verlängert oder aufgebraucht wurde oder ein laufendes Abo sie erneuert. Wie viele Tage vorher, legt der Betrieb in seinen Einstellungen fest (Kurse: auf das baldige Ende einer Karte hinweisen); 0 benachrichtigt niemanden.
 
 <!-- anchor: user.sessions.appointments -->
 ### Termin buchen

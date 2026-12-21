@@ -5062,6 +5062,7 @@ When the business sends session notices, you are told in your account and by pus
 - The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
 - If you teach classes, three more switches appear: someone books one of your classes after its cancellation deadline, someone cancels their place after it, and a class of yours called off because too few people booked. Each entry opens the class's people. You are not told what you did yourself, and once another teacher takes a class, its notices are no longer yours.
+- If the business sells passes, one more switch appears: **My pass ends soon**. A pass, a trial or a membership sold for a time is told once in your account and by push when its last day comes near, with its name and that day; the entry opens what you hold, where you renew it. Nothing is told if you renewed it, if it was extended or used up, or if a running subscription renews it. The business sets how many days ahead in its settings (Classes: tell a holder their pass ends soon); 0 tells nobody.
 
 <!-- anchor: user.sessions.appointments -->
 ### Book an appointment

@@ -6,11 +6,14 @@
 // once, a failed save says so and leaves the switch as the server has it, a failed read says so and is tried again. The
 // choice is offered only while the business sends session notices, and fits a phone. Whoever teaches is told of a place
 // taken or cancelled at short notice and of a session called off for too few people: each an entry of its own that
-// opens the session's people, and three more switches offered only to them.
+// opens the session's people, and three more switches offered only to them. A person whose pass ends soon is told by an
+// entry naming the pass and its last day that opens what they hold, and finds its switch while the business sells
+// passes.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/event_visibility.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
@@ -308,5 +311,56 @@ void main() {
     await tester.pump();
     expect(port.writes, [(SessionNoticeKind.cancelledLate, false)]);
     expect(_switchOn(tester, 'session_cancelled_late'), isFalse);
+  });
+
+  for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
+    test('$language: a pass ending soon names the pass and its last day', () {
+      final l10n = lookupAppLocalizations(Locale(language));
+      final event = _event(EventType.sessionPassEnding, const {
+        'entitlement_id': 'h-1',
+        'pass': 'Carte 5 cours',
+        'valid_until': '2026-12-28',
+      });
+      String line(AppFormat? format) =>
+          eventLine(l10n, event, const {}, const {}, MoneyFormat('EUR', locale: null), format: format);
+      final dated = line(AppFormat(locale: language, currencyCode: 'EUR'));
+      expect(dated, contains('Carte 5 cours'));
+      expect(dated, contains('28'), reason: 'its last day');
+      expect(dated, isNot(contains('2026-12-28')), reason: 'written as the page writes dates');
+      expect(line(null), contains('Carte 5 cours'));
+      expect(line(null), isNot(dated));
+      expect(eventTypeLabel(l10n, EventType.sessionPassEnding), isNotEmpty);
+    });
+  }
+
+  test('a pass ending soon opens what the person holds, and nobody else reads it', () {
+    expect(eventDestination(_event(EventType.sessionPassEnding, const {'entitlement_id': 'h-1'})), '/sessions/held');
+    expect(eventTypeViewPermissions('session_pass_ending'), isEmpty);
+    final choices = sessionNoticeChoicesFromJson([
+      {'kind': 'session_pass_ending', 'enabled': false},
+    ]);
+    expect(choices.map((c) => '${c.kind.name}:${c.enabled}:${c.kind.passes}:${c.kind.teaching}'), [
+      'passEnding:false:true:false',
+    ]);
+  });
+
+  testWidgets('the end of a pass has its switch while the business sells passes', (tester) async {
+    final port = InMemorySessionNoticeChoices(passes: true);
+    await _pump(tester, port: port);
+    await tester.tap(_key('session-notices-open'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_switchOn(tester, 'session_pass_ending'), isTrue);
+    expect(_key('session-notice-session_booked_late'), findsNothing);
+    await tester.tap(_key('session-notice-session_pass_ending'));
+    await tester.pump();
+    await tester.pump();
+    expect(port.writes, [(SessionNoticeKind.passEnding, false)]);
+    expect(_switchOn(tester, 'session_pass_ending'), isFalse);
+    expect(
+      (await InMemorySessionNoticeChoices().choices('ws-1')).map((c) => c.kind),
+      isNot(contains(SessionNoticeKind.passEnding)),
+      reason: 'not offered where the business sells no passes',
+    );
   });
 }

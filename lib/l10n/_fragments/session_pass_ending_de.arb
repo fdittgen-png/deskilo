@@ -1,0 +1,8 @@
+{
+  "eventTypeSessionPassEnding": "Karte läuft bald ab",
+  "eventSessionPassEnding": "Ihre {pass} läuft am {day} ab: verlängern Sie sie unter Ihren Karten und Mitgliedschaften",
+  "eventSessionPassEndingSoon": "Ihre {pass} läuft bald ab: verlängern Sie sie unter Ihren Karten und Mitgliedschaften",
+  "sessionNoticePassEnding": "Meine Karte läuft bald ab",
+  "settingLabelSessionsPassEndingLeadDays": "Kurse: auf das baldige Ende einer Karte hinweisen",
+  "settingHintSessionsPassEndingLeadDays": "Wie viele Tage vor dem Ende einer Karte, eines Probekurses oder einer befristet verkauften Mitgliedschaft die Person, der sie gehört, im Konto und per Push benachrichtigt wird, außer sie hat verlängert. 0 benachrichtigt niemanden."
+}

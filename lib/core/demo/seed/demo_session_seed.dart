@@ -278,12 +278,25 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
 
 /// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
 /// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
-/// and a trial class used and over.
+/// and a trial class used and over. #3639 -- and a five-class card the business no longer sells, bought before it
+/// stopped: two classes left and its last day in four days, so its holder is told it ends soon.
 SessionHoldings demoSessionHoldings(DateTime today) {
   DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
   final month = DateTime(today.year, today.month);
   return SessionHoldings(
     entitlements: [
+      HeldEntitlement(
+        id: 'demo-held-five',
+        kind: SessionProductKind.sessionPass,
+        name: 'Carte 5 cours',
+        state: HeldState.active,
+        // valid 90 days, its first one 85 days ago
+        validFrom: day(-85),
+        validUntil: day(4),
+        sessions: 5,
+        sessionsLeft: 2,
+        usedOn: [day(-63), day(-49), day(-35)],
+      ),
       HeldEntitlement(
         id: 'demo-held-ten',
         kind: SessionProductKind.sessionPass,

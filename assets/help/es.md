@@ -4815,6 +4815,7 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
 - Si imparte clases, aparecen tres interruptores más: alguien reserva una de sus clases después del plazo de cancelación, alguien cancela su plaza después de él, y una de sus clases se cancela por falta de reservas. Cada entrada abre los participantes de la clase. No se le avisa de lo que hizo usted mismo, y cuando otro profesor asume una clase, sus avisos dejan de ser para usted.
+- Si el negocio vende bonos, aparece un interruptor más: **Mi bono caduca pronto**. Un bono, una prueba o un abono vendido por un tiempo se avisa una vez en su cuenta y por notificación cuando se acerca su último día, con su nombre y ese día; la entrada abre sus bonos y abonos, donde lo renueva. No se avisa nada si lo renovó, si se prolongó o se agotó, o si una suscripción en curso lo renueva. El negocio fija cuántos días antes en sus ajustes (Clases: avisar de que un bono caduca pronto); 0 no avisa a nadie.
 
 ### Reservar una cita
 
