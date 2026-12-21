@@ -6,8 +6,8 @@
 // dark, to build/sheets/<module>/ (docs/testing/desk-guards.md). The walk
 // itself is test/ux/desk_walk_kit.dart; the first list of
 // test/ux/walked_routes.dart runs in parts (desk_guard_parts.dart): this file
-// walks the first slice of the modules the money and settings parts leave,
-// the desk_guard_more_pages_* files walk the second list, and the checks that
+// walks the first slice of the modules the money and settings slices leave,
+// the desk_guard_more_pages* files walk the second list, and the checks that
 // hold for every list are here.
 import 'package:deskilo/app/route_classes.dart';
 import 'package:flutter/material.dart';
@@ -40,23 +40,26 @@ void main() {
     }
   });
 
-  test('the parts of each list walk each of its pages once', () {
-    final walked = [for (final part in DeskGuardPart.values) ...part.pages];
-    expect(walked, unorderedEquals(deskWalkPages));
-    for (final part in DeskGuardPart.values) {
-      expect(part.pages, isNotEmpty, reason: part.name);
-    }
-    final more = [
-      for (var slice = 0; slice < deskWalkMoreParts; slice++)
-        deskWalkSlice(deskWalkMorePages, slice, deskWalkMoreParts),
+  test('the slices of each list walk each of its pages once', () {
+    final first = [
+      for (final list in DeskGuardList.values)
+        if (list.pictured) ...list.pages,
     ];
-    expect([for (final part in more) ...part], deskWalkMorePages);
-    for (final part in more) {
-      expect(part, isNotEmpty);
+    expect(first, unorderedEquals(deskWalkPages));
+    expect(DeskGuardList.more.pages, deskWalkMorePages);
+    for (final list in DeskGuardList.values) {
+      final slices = [
+        for (var slice = 0; slice < list.slices; slice++)
+          list.slicePages(slice),
+      ];
+      expect([for (final s in slices) ...s], list.pages, reason: list.name);
+      for (final s in slices) {
+        expect(s, isNotEmpty, reason: list.name);
+      }
     }
   });
 
-  runDeskGuardPart(DeskGuardPart.rest1);
+  runDeskGuardSlice(DeskGuardList.rest, 0);
 
   // #4076 -- the same pages, seen by an administrator and by a plain member:
   // every page the router opens for that persona is rendered as that persona
