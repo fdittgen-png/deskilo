@@ -81,7 +81,7 @@ create temp table before_upgrade as
   select pg_temp.frozen() as digest,
          (select legal_snapshot::text from public.invoices where id = pg_temp.u(401)) as snapshot;
 
--- BEGIN UPGRADE 1247_country_values.sql
+-- BEGIN UPGRADE 1246_country_values.sql
 -- The code [p_value] stands for, or null when it stands for none: trimmed, an empty value stays empty; a code of the
 -- postal list in either case is that code; a postal country's name in one of the five languages, read without case, is
 -- its code when exactly one country carries that name.
