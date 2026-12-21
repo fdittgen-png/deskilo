@@ -9614,6 +9614,7 @@ const Set<String> uiLabelKeys = {
   'attentionKindMonth',
   'attentionKindPerson',
   'attentionKindWork',
+  'attentionKindYours',
   'attentionRenewAssistantAccess',
   'authAlreadyRegistered',
   'authConnectServer',

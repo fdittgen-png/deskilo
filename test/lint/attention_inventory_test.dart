@@ -89,11 +89,11 @@ final Map<String, _Row> _inventory = {
     'and knowing it costs every person a server read',
   ),
   'I3': _in('assistantAccess'),
-  // The member's own work, a section of its own still to come.
-  'Y1': _out('the "Yours" section is not built yet'),
-  'Y2': _out('the "Yours" section is not built yet'),
-  'Y3': _out('the "Yours" section is not built yet'),
-  'Y4': _out('the "Yours" section is not built yet'),
+  // The member's own work in this business: the "Yours" section, last.
+  'Y1': _in('placeOffers'),
+  'Y2': _in('lostBookings'),
+  'Y3': _in('myDocuments'),
+  'Y4': _in('messageRequests'),
 };
 
 /// How an event type reaches What needs you.
@@ -173,7 +173,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.memberRolesLeft: _notice,
   EventType.sessionBooked: _notice,
   EventType.sessionReminder: _notice,
-  EventType.sessionPlaceOffered: _notice,
+  EventType.sessionPlaceOffered: _Condition('placeOffers'),
   EventType.sessionCalledOff: _notice,
   EventType.sessionMoved: _notice,
   EventType.sessionBookedLate: _notice,

@@ -125,28 +125,30 @@ class OwedDocument {
   final bool overdue;
 }
 
-/// What one item of Needs attention is about.
-enum AttentionKind { document, application, conversation }
+/// What one item of Me's Needs attention is about. Named apart from the
+/// business's `AttentionKind` (What needs you ranks by it), so that the two
+/// lists, which group different things, never read as one enum.
+enum PersonalAttentionKind { document, application, conversation }
 
 /// One thing that waits for me, keyed by its qualified source, kind and
 /// record: the same record read twice is one item.
 class AttentionItem {
   const AttentionItem.document(OwedDocument this.document)
-    : kind = AttentionKind.document,
+    : kind = PersonalAttentionKind.document,
       conversation = null,
       application = null;
 
   const AttentionItem.application(PersonalWorkspaceRef this.application)
-    : kind = AttentionKind.application,
+    : kind = PersonalAttentionKind.application,
       document = null,
       conversation = null;
 
   const AttentionItem.conversation(InboxEntry this.conversation)
-    : kind = AttentionKind.conversation,
+    : kind = PersonalAttentionKind.conversation,
       document = null,
       application = null;
 
-  final AttentionKind kind;
+  final PersonalAttentionKind kind;
   final OwedDocument? document;
   final PersonalWorkspaceRef? application;
   final InboxEntry? conversation;
@@ -155,10 +157,10 @@ class AttentionItem {
   bool get overdue => document?.overdue ?? false;
 
   String get key => switch (kind) {
-    AttentionKind.document =>
+    PersonalAttentionKind.document =>
       'document|${document!.workspaceId}|${document!.id}',
-    AttentionKind.application => 'application|${application!.networkId}',
-    AttentionKind.conversation =>
+    PersonalAttentionKind.application => 'application|${application!.networkId}',
+    PersonalAttentionKind.conversation =>
       'conversation|${conversation!.source}'
           '|${conversation!.kind.name}|${conversation!.contextId}',
   };

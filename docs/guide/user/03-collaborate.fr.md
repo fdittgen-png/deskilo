@@ -135,14 +135,14 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 <!-- anchor: user.collaborate.attention -->
 ### Ce qui vous attend
 
-**Public:** Administrateur·rice · Propriétaire
+**Public:** Membre · Administrateur·rice · Propriétaire
 
 Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi aujourd'hui ?
 
 **Étapes**
 
 1. Ouvrez [Ce qui vous attend](app:/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes, et « Tout (n) » ouvre la liste entière.
-2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt** et **Une configuration qui ne fait pas ce qu’elle dit**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
+2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
@@ -150,6 +150,7 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 - Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans « Tout (n) ».
 - Une ligne représente un type de travail : « Admettre 2 personnes qui demandent à rejoindre » est une ligne pour deux personnes, tandis que chaque demande à confirmer est une ligne à part. Quand rien n'attend, l'écran indique **Rien ne vous attend**.
 - Vous ne voyez que le travail que vous pouvez faire : une ligne demande que sa fonctionnalité soit activée et la permission de l'écran qu'elle ouvre. Outre les demandes à confirmer et les personnes qui demandent à rejoindre, la liste rassemble l'argent (documents d'achat à décider, mouvements bancaires à rapprocher, déclarations de TVA à déposer, rapports de règlement et factures électroniques fournisseur à examiner, le « À faire » de la facturation), le stock (articles à leur seuil de commande, inventaires à approuver ou à faire, transferts à recevoir) et les personnes (demandes sur les données personnelles, liaisons demandées par d'autres entreprises).
+- **Pour vous** rassemble votre propre travail dans cette entreprise, après tout ce que l'entreprise attend : une place de cours qui vous est proposée, à prendre avant la fin de l'offre (elle ouvre les cours) ; une de vos réservations restée sans réponse (elle ouvre la page de réservation, qui interroge à nouveau le serveur) ; vos documents de cette entreprise encore à payer, celui qui est dû le premier décidant de la place de la ligne (elle ouvre vos finances pour cette entreprise) ; les demandes de message à accepter ou ignorer (elles ouvrent vos messages) ; et votre accès aux assistants qui prend bientôt fin. Un membre sans aucune autre permission ne voit que cette section.
 - Quand une partie de la liste n'a pas pu être lue, une ligne au-dessus des titres le dit (« 1 partie n’a pas pu être lue : il peut manquer quelque chose ») ; touchez la ligne de cette partie pour la relire. Le reste de la liste s'affiche quand même.
 - Il liste aussi la configuration inachevée : « À configurer : … » pour chaque domaine obligatoire de la liste de mise en place qui n'est pas prêt (seulement pour qui configure l'espace), et « … fonctionnalités activées attendent « … » » quand une fonctionnalité désactivée en retient d'autres. Un appui ouvre l'écran où cela se règle, ou **Fonctionnalités**.
 

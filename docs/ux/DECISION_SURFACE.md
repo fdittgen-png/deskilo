@@ -73,8 +73,13 @@ By **what the delay costs**, never by recency. The order of the enum
    it today (see I1 below).
 6. **Setup not doing what it says** — a required setup step, a feature
    held back by a prerequisite, the document language to confirm, an
-   accounting connection to sign in to again, an assistant access that
-   ends soon.
+   accounting connection to sign in to again.
+7. **Yours** — the person's own work in this business: a class place
+   offered to them, a booking of theirs whose answer was lost, their
+   documents of this business still to pay, message requests to answer,
+   their assistant access ending soon. Last, because the business waits
+   on none of it. A plain member, who owes the business's work nothing,
+   sees only this section; an administrator sees it after the rest.
 
 Inside a kind: a line past its due day first, then by due day, then the
 oldest wait. A line whose age is not known prints no "waiting since" and
@@ -106,7 +111,19 @@ read stands above everything.
 | S4 | `stockTransfers` | Receive n transfers on their way | work | `stockManagement` | `manageStock` | `/stock/transfers` |
 | P1 | `rightsRequests` | Answer n personal data requests | person | `memberDataExport` | `managePrivacy`, `manageMembers` | `/members/privacy` |
 | P3 | `linkRequests` | Confirm or refuse n links other businesses asked for | person | — | `manageMembers` | `/settings/customer-links` |
-| I3 | `assistantAccess` | Your assistant access ends soon | setup | `mcpAccess` | — | `/assistants/connect` |
+| I3 | `assistantAccess` | Your assistant access ends soon | yours | `mcpAccess` | — | `/assistants/connect` |
+| Y1 | `placeOffers` | Take n class places offered to you (due when the first offer ends; the classes page's own bookings, offers still open) | yours | `sessions` | `makeReservations` | `/sessions/book` |
+| Y2 | `lostBookings` | Check n bookings of yours still without an answer (this device's) | yours | `placeBooking` | `makeReservations` | `/reserve`, whose banner opens the recovery sheet |
+| Y3 | `myDocuments` | Pay n documents of yours (Me's documents to pay, this business only; due on the first due day) | yours | — | — | My finances for this business |
+| Y4 | `messageRequests` | Accept or ignore n message requests | yours | — | — | Me › Messages |
+
+The person's own pages (Y3, Y4) are named at the address the personal
+shell keeps them at while it is on, and at their former address while it is
+off, so their tap never passes through a redirect either. Y3 and Y4 ask no
+permission: every member keeps their own documents and answers their own
+message requests, as Me shows them whatever the role. The recovery of a
+lost booking (Y2) is a sheet with no address, so its line opens the booking
+page whose banner offers it.
 
 ### Out, with the reason
 
@@ -119,7 +136,6 @@ read stands above everything.
 | P2 inquiries without an answer | The inquiries page needs its business as an argument (its address alone lands on Me), it is shown by role and no permission, and it counts unread messages, not inquiries without an answer. |
 | I1 the server's schema behind the app | While the schema is behind, the schema gate sends every route but the Server screen to the update page, so What needs you never shows. |
 | I2 assistant access requests | The review belongs to the database administrator, a role of the installation: no workspace permission or route guard stands for it, and knowing it would cost every person a server read. |
-| Y1 to Y4 the member's own work | The "Yours" section is not built yet. |
 | Unread messages | Reading is not deciding, and Messages has its badge. |
 | What I asked for and wait on | Nobody owes me an act I can take. |
 | Reminders in automatic mode, figures, occupancy | Nobody owes an act; the sweep sends the reminders. |

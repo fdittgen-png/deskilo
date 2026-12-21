@@ -9,5 +9,11 @@
   "attentionKindConfiguration": "Une configuration qui ne fait pas ce qu’elle dit",
   "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
   "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
-  "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}"
+  "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
+  "attentionKindYours": "Pour vous",
+  "attentionTakeOfferedPlaces": "{count, plural, one{Prendre {count} place de cours qui vous est proposée avant la fin de l’offre} other{Prendre {count} places de cours qui vous sont proposées avant la fin des offres}}",
+  "attentionCheckLostBookings": "{count, plural, one{Vérifier {count} de vos réservations restée sans réponse} other{Vérifier {count} de vos réservations restées sans réponse}}",
+  "attentionPayMyDocuments": "{count, plural, one{Payer {count} de vos documents} other{Payer {count} de vos documents}}",
+  "attentionAnswerMessageRequests": "{count, plural, one{Accepter ou ignorer {count} demande de message} other{Accepter ou ignorer {count} demandes de message}}",
+  "attentionUnreadYours": "{part, select, placeOffers{Les places de cours qui vous sont proposées n’ont pas pu être lues} lostBookings{Vos réservations sans réponse n’ont pas pu être lues} myDocuments{Vos documents à payer n’ont pas pu être lus} messageRequests{Vos demandes de message n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}"
 }

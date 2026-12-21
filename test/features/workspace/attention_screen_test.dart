@@ -35,6 +35,7 @@ const _subjectOf = {
   AttentionKind.month: 'expense',
   AttentionKind.instance: 'payment',
   AttentionKind.configuration: 'reservation',
+  AttentionKind.yours: 'refund',
 };
 
 Attention _item(AttentionKind kind, {int days = 0, int count = 1}) => Attention(
@@ -127,10 +128,19 @@ void main() {
     // assertion that says so out loud.
     expect(
       AttentionKind.values.map((k) => k.name),
-      ['money', 'person', 'work', 'month', 'instance', 'configuration'],
-      reason: 'six kinds, each of them something somebody must decide '
-          'or act on. A seventh for "information" is the change this test '
-          'exists to make somebody argue for',
+      [
+        'money',
+        'person',
+        'work',
+        'month',
+        'instance',
+        'configuration',
+        'yours',
+      ],
+      reason: 'seven kinds, each of them something somebody must decide '
+          'or act on, the last the person\'s own. An eighth for '
+          '"information" is the change this test exists to make somebody '
+          'argue for',
     );
   });
 
@@ -196,7 +206,7 @@ void main() {
       line(AttentionKind.work, AttentionAction.receiveTransfers, 2),
       line(AttentionKind.person, AttentionAction.answerRightsRequests, 1),
       line(AttentionKind.person, AttentionAction.answerLinkRequests, 2),
-      line(AttentionKind.configuration, AttentionAction.renewAssistantAccess, 1),
+      line(AttentionKind.yours, AttentionAction.renewAssistantAccess, 1),
       const Attention.unread('stockTransfers'),
     ]);
     final texts = tester
@@ -218,6 +228,51 @@ void main() {
         'The transfers on their way could not be read',
       ]),
     );
+  });
+
+  testWidgets('the person\'s own lines read as sentences under "Yours", the '
+      'last heading, and so does a part of them not read', (tester) async {
+    Attention mine(AttentionAction action, int count) => Attention(
+          kind: AttentionKind.yours,
+          subject: action.name,
+          action: action,
+          count: count,
+        );
+    await _pump(tester, [
+      mine(AttentionAction.takeOfferedPlaces, 1),
+      mine(AttentionAction.checkLostBookings, 2),
+      mine(AttentionAction.payMyDocuments, 3),
+      mine(AttentionAction.answerMessageRequests, 1),
+      _item(AttentionKind.configuration),
+      _item(AttentionKind.money),
+      const Attention.unread('myDocuments'),
+    ]);
+    final texts = tester
+        .widgetList<Text>(
+          find.descendant(of: find.byType(ListTile), matching: find.byType(Text)),
+        )
+        .map((t) => t.data!)
+        .toList();
+    expect(
+      texts,
+      containsAll([
+        'Take 1 class place offered to you before the offer ends',
+        'Check 2 bookings of yours still without an answer',
+        'Pay 3 documents of yours',
+        'Accept or ignore 1 message request',
+        'Your documents to pay could not be read',
+      ]),
+    );
+    final yours = find.byKey(AttentionSections.headingKeyFor(AttentionKind.yours));
+    expect(tester.widget<Text>(yours).data, 'Yours · 4');
+    double top(Finder f) => tester.getTopLeft(f).dy;
+    for (final kind in [AttentionKind.money, AttentionKind.configuration]) {
+      expect(
+        top(find.byKey(AttentionSections.headingKeyFor(kind))),
+        lessThan(top(yours)),
+        reason: 'the person\'s own work comes after ${kind.name}',
+      );
+    }
   });
 
   test('every event type has a label of its own', () {
@@ -380,6 +435,10 @@ void main() {
       AttentionAction.answerRightsRequests: '/members/privacy',
       AttentionAction.answerLinkRequests: '/settings/customer-links',
       AttentionAction.renewAssistantAccess: '/assistants/connect',
+      AttentionAction.takeOfferedPlaces: '/sessions/book',
+      AttentionAction.checkLostBookings: '/reserve',
+      AttentionAction.payMyDocuments: '/account-activity',
+      AttentionAction.answerMessageRequests: '/me?tab=messages',
     };
     expect(
       {...opens.keys, AttentionAction.retryRead},
@@ -394,11 +453,13 @@ void main() {
           path: '/attention',
           builder: (context, state) => const AttentionScreen(),
         ),
-        for (final path in opens.values.toSet())
+        // A screen opened on one of its tabs is a path and a query: the
+        // route is the path, and what was opened the whole address.
+        for (final path in {for (final o in opens.values) Uri.parse(o).path})
           GoRoute(
             path: path,
             builder: (context, state) {
-              opened.add(path);
+              opened.add(state.uri.toString());
               return const Scaffold();
             },
           ),

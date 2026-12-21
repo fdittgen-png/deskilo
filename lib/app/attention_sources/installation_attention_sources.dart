@@ -22,7 +22,9 @@ final installationAttentionSources = [_assistantAccessAttention];
 /// My assistant access, approved and ending soon: one line, due on the day
 /// it ends, opening the connect checklist where it is asked for again. Every
 /// member may connect an assistant where the business offers them, so no
-/// permission is asked; the business's switch is.
+/// permission is asked; the business's switch is. The access is the
+/// person's own, so the line stands among their own work ("Yours"), where a
+/// plain member who connected an assistant meets it too.
 final _assistantAccessAttention = AttentionSource(
   id: 'assistantAccess',
   feature: WorkspaceFeature.mcpAccess,
@@ -48,7 +50,7 @@ final _assistantAccessAttention = AttentionSource(
     if (!checklist.accessExpiresSoon) return const [];
     return [
       Attention(
-        kind: AttentionKind.configuration,
+        kind: AttentionKind.yours,
         subject: 'assistantAccess',
         action: AttentionAction.renewAssistantAccess,
         route: connectAssistantRoute,
