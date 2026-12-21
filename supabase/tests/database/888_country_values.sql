@@ -41,20 +41,21 @@ insert into public.members (id, workspace_id, status) values
 
 create temp table audit_before as select * from pg_temp.audit_rows();
 
--- rows as they were stored before the rule: its check set aside and no trigger run, then the check put back as the
+-- rows as they were stored before the rule: its check set aside and no trigger run (so the business the system
+-- columns' stamp would name is given), then the check put back as the
 -- rule added it
 alter table public.sites drop constraint sites_country_code_check;
 alter table public.billing_parties drop constraint billing_parties_country_code_check;
 set local session_replication_role = replica;
-insert into public.sites (id, workspace_id, name, country_code) values
-  (pg_temp.u(601), pg_temp.u(101), 'Lower', 'fr'),
-  (pg_temp.u(602), pg_temp.u(101), 'Spaced', ' DE '),
-  (pg_temp.u(603), pg_temp.u(101), 'Named', 'France'),
-  (pg_temp.u(604), pg_temp.u(101), 'Named in French', 'Allemagne'),
-  (pg_temp.u(605), pg_temp.u(101), 'Nowhere', 'Atlantis');
-insert into public.billing_parties (member_id, workspace_id, company, country_code) values
-  (pg_temp.u(203), pg_temp.u(101), 'Lower SA', 'fr'),
-  (pg_temp.u(204), pg_temp.u(101), 'Unknown SA', 'zz');
+insert into public.sites (id, workspace_id, company_id, name, country_code) values
+  (pg_temp.u(601), pg_temp.u(101), pg_temp.u(101), 'Lower', 'fr'),
+  (pg_temp.u(602), pg_temp.u(101), pg_temp.u(101), 'Spaced', ' DE '),
+  (pg_temp.u(603), pg_temp.u(101), pg_temp.u(101), 'Named', 'France'),
+  (pg_temp.u(604), pg_temp.u(101), pg_temp.u(101), 'Named in French', 'Allemagne'),
+  (pg_temp.u(605), pg_temp.u(101), pg_temp.u(101), 'Nowhere', 'Atlantis');
+insert into public.billing_parties (member_id, workspace_id, company_id, company, country_code) values
+  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(101), 'Lower SA', 'fr'),
+  (pg_temp.u(204), pg_temp.u(101), pg_temp.u(101), 'Unknown SA', 'zz');
 set local session_replication_role = origin;
 alter table public.sites add constraint sites_country_code_check
   check (public.country_code_ok(country_code, true)) not valid;

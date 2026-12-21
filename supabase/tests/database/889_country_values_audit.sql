@@ -53,7 +53,7 @@ create temp table audit_before as select * from pg_temp.audit_rows();
 -- check put back as the rule added it
 alter table public.sites drop constraint sites_country_code_check;
 set local session_replication_role = replica;
-insert into public.sites (id, workspace_id, name, country_code) values (pg_temp.u(601), pg_temp.u(101), 'Nowhere', 'Atlantis');
+insert into public.sites (id, workspace_id, company_id, name, country_code) values (pg_temp.u(601), pg_temp.u(101), pg_temp.u(101), 'Nowhere', 'Atlantis');
 set local session_replication_role = origin;
 alter table public.sites add constraint sites_country_code_check
   check (public.country_code_ok(country_code, true)) not valid;
