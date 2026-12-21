@@ -74,7 +74,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 -- ── a declared payment answers its declaration, an online one its payment ──
 select pg_temp.act('a2');
 set local role authenticated;
-select lives_ok(format($$select public.record_payment(%L, %L, 4000, '', 'transfer', null, '2026-10', array[%L]::uuid[])$$,
+select lives_ok(format($$select public.record_payment(%L, %L, 4000, '', 'bank_transfer', null, '2026-10', array[%L]::uuid[])$$,
   current_setting('t.ws'), current_setting('t.m_a'), current_setting('t.a1')),
   'Ada declares A1 paid');
 select set_config('t.e1', (select id::text from public.events where type = 'payment' and status = 'pending'
@@ -90,7 +90,7 @@ reset role;
 -- ── another member's declaration is never named ──────────────────────────
 select pg_temp.act('a3');
 set local role authenticated;
-select lives_ok(format($$select public.record_payment(%L, %L, 3000, '', 'transfer', null, '2026-10', array[%L]::uuid[])$$,
+select lives_ok(format($$select public.record_payment(%L, %L, 3000, '', 'bank_transfer', null, '2026-10', array[%L]::uuid[])$$,
   current_setting('t.ws'), current_setting('t.m_b'), current_setting('t.b1')),
   'Ben declares his own invoice paid');
 reset role;
@@ -123,7 +123,7 @@ select lives_ok($$select public.settle_online_payment('stripe', (select order_id
 -- (b) a declared payment approved while no match can be booked
 select pg_temp.act('a2');
 set local role authenticated;
-select lives_ok(format($$select public.record_payment(%L, %L, 1100, '', 'transfer', null, '2026-07', array[%L]::uuid[])$$,
+select lives_ok(format($$select public.record_payment(%L, %L, 1100, '', 'bank_transfer', null, '2026-07', array[%L]::uuid[])$$,
   current_setting('t.ws'), current_setting('t.m_a'), current_setting('t.a4')),
   'Ada declares A4 paid');
 reset role;
