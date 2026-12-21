@@ -47,6 +47,32 @@ comment on column public.members.one_time is
   'A billing customer made by an order for someone met once: left out of the customer list and refused by a second '
   'order until the seller keeps it (keep_one_time_customer_v1). False for every other member.';
 
+-- A member who returns to the business has joined it, so is no one-time customer: the mark is reset with the rights,
+-- the plan and the terms of the membership before.
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.house_member_return_columns()'::regprocedure),
+    $o$"vat_treatment", "vat_exemption_reason", "payment_term_profile_id"]$o$,
+    $n$"vat_treatment", "vat_exemption_reason", "payment_term_profile_id", "one_time"]$n$);
+  if v_def is null then
+    raise exception '1252: house_member_return_columns anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
 -- ── the customer list ───────────────────────────────────────────────────────────────────────────────────────────────
 -- The billing customers of [p_workspace], each with its status, capacity, usual payment method, whether it is archived
 -- and whether it is a one-time customer. A one-time customer is left out unless [p_include_one_time] asks for it, so a
@@ -150,7 +176,7 @@ revoke execute on function public.one_time_customer_release(uuid, uuid) from pub
 -- one-time customer named by a new order or a party the order may no longer change (DKQ03), a stale draft (DKQ02), an
 -- invalid field or header key, a line naming a currency, a party that is no object or sent beside a customer (DKQ06),
 -- one-time customers switched off (DKQ10). Restated whole: its signature gains the two parameters.
--- restates 1248: 56 of 147 lines change
+-- restates 1248: 59 of 150 lines change
 drop function if exists public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb);
 create or replace function public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid,
   p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text,
@@ -273,12 +299,15 @@ begin
         raise exception 'this order may no longer change its customer''s party' using errcode = 'DKQ03',
           detail = 'one_time_customer';
       end if;
-      perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
-      -- a billing customer has a name or a company, edited as when it was made
-      if exists (select 1 from public.billing_parties b
-                  where b.member_id = p_subject and b.company = '' and b.first_name = '' and b.last_name = '') then
+      -- a billing customer has a name or a company, checked on the cleaned party before it is written, as when it was
+      -- made: the table's own check would answer first, and in words no screen reads
+      perform public.billing_manage_guard(p_workspace_id);
+      v_made := public.billing_party_clean(v_party);
+      if coalesce(v_made ->> 'company', '') = '' and coalesce(v_made ->> 'first_name', '') = ''
+         and coalesce(v_made ->> 'last_name', '') = '' then
         raise exception 'a billing customer needs a name or a company' using errcode = 'DKU03';
       end if;
+      perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
     end if;
     update public.customer_order_revisions set
       ordered_on = v_on, requested_on = p_requested_on,

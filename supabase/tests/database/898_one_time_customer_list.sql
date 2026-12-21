@@ -35,13 +35,15 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
 values (pg_temp.u(101), 'One-time list 5078', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "oneTimeCustomers": true}',
+        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "oneTimeCustomers": true,
+         "customRoles": true}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
        (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
        (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01');
+-- the seller's right comes from a custom role, which reads only while custom roles are on (has_permission_raw)
 insert into public.workspace_roles (id, workspace_id, key, permissions)
 values (pg_temp.u(401), pg_temp.u(101), 'onetime_seller', array['issueInvoices', 'viewFinances']);
 insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), pg_temp.u(401), pg_temp.u(203));

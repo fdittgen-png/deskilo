@@ -121,12 +121,15 @@ begin
         raise exception 'this order may no longer change its customer''s party' using errcode = 'DKQ03',
           detail = 'one_time_customer';
       end if;
-      perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
-      -- a billing customer has a name or a company, edited as when it was made
-      if exists (select 1 from public.billing_parties b
-                  where b.member_id = p_subject and b.company = '' and b.first_name = '' and b.last_name = '') then
+      -- a billing customer has a name or a company, checked on the cleaned party before it is written, as when it was
+      -- made: the table's own check would answer first, and in words no screen reads
+      perform public.billing_manage_guard(p_workspace_id);
+      v_made := public.billing_party_clean(v_party);
+      if coalesce(v_made ->> 'company', '') = '' and coalesce(v_made ->> 'first_name', '') = ''
+         and coalesce(v_made ->> 'last_name', '') = '' then
         raise exception 'a billing customer needs a name or a company' using errcode = 'DKU03';
       end if;
+      perform public.billing_party_save_v1(p_workspace_id, p_subject, v_party);
     end if;
     update public.customer_order_revisions set
       ordered_on = v_on, requested_on = p_requested_on,
