@@ -9,6 +9,13 @@ AS $function$
   select jsonb_build_object(
     'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
     'origin_quote_id', o.origin_quote_id,
+    -- what kind the order is, and the order or the project it names
+    'order_type', o.order_type,
+    'returns_order_id', o.returns_order_id,
+    'returns_order_reference', (select r.reference from public.customer_orders r where r.id = o.returns_order_id),
+    'project_id', o.project_id,
+    'project_title', (select p.title from public.freelance_projects p
+                       where p.workspace_id = o.workspace_id and p.id = o.project_id),
     'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
     'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
     -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
@@ -30,7 +37,7 @@ AS $function$
       from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
     'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
       from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
-    'goods_to_deliver', o.status in ('confirmed', 'invoiced') and exists (
+    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.customer_order_revisions r
        cross join lateral jsonb_array_elements(r.lines) e
        where r.order_id = o.id and r.status = 'confirmed' and r.superseded_at is null

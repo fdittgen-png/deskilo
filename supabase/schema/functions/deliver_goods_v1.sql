@@ -73,6 +73,11 @@ begin
        where d.quote_id = p_source_id;
     end if;
   elsif p_source_kind = 'order' then
+    -- a return order is a document only: no goods leave on it
+    if exists (select 1 from public.customer_orders o
+                where o.id = p_source_id and o.workspace_id = p_workspace_id and o.order_type = 'return') then
+      raise exception 'a return order delivers no goods' using errcode = 'DKQ11';
+    end if;
     -- #4623 SO4: a confirmed or invoiced order delivers the lines of its revision in force
     perform 1 from public.customer_orders o
      where o.id = p_source_id and o.workspace_id = p_workspace_id and o.status in ('confirmed', 'invoiced')
