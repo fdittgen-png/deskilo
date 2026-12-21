@@ -5900,7 +5900,7 @@ routine public.release_hmrc_submission(p_declaration_id uuid, p_holder text, p_s
 routine public.release_invoice_payment(p_event_id uuid) -> void | function | definer | volatile | exec:service_role | body:31f5acde6a81
 routine public.release_purchase_hold_v1(p_workspace_id uuid, p_obligation_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7d47ec370fc3
 routine public.release_retention_hold(p_hold_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:453a81248395
-routine public.remainder_line_label(p_service text, p_number text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:a0babba0a7f1
+routine public.remainder_line_label(p_service text, p_number text, p_lang text, p_arrhes boolean) -> text | function | invoker | immutable | exec:service_role | body:204ae7fdb717
 routine public.reminder_attempts_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:aef59fb23b5d
 routine public.reminder_email_record(p_send uuid, p_evidence text) -> void | function | definer | volatile | exec:service_role | body:b1b8e6b11e65
 routine public.reminder_email_send_json(p_send uuid) -> jsonb | function | definer | stable | exec:service_role | body:57a3bdcd7f8f
@@ -6159,7 +6159,7 @@ routine public.session_deposit_late(p_deposit uuid, p_kind text, p_ref uuid, p_a
 routine public.session_deposit_reconcile_v1(p_workspace_id uuid, p_deposit_id uuid, p_outcome text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6fd21304ba2b
 routine public.session_deposit_reconciliations_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f8ea41ebbda4
 routine public.session_deposit_release(p_deposit uuid) -> void | function | definer | volatile | exec:service_role | body:88ef14753930
-routine public.session_deposit_remainder(p_deposit uuid) -> uuid | function | definer | volatile | exec:service_role | body:23e94faf40c0
+routine public.session_deposit_remainder(p_deposit uuid) -> uuid | function | definer | volatile | exec:service_role | body:8545c49f34eb
 routine public.session_deposits_follow_settlement(p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:739aab27f3bb
 routine public.session_deposits_on_capture() -> trigger | function | definer | volatile | exec:service_role | body:87471caafe89
 routine public.session_deposits_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:a1bb73039f0f
