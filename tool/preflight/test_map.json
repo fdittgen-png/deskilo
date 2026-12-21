@@ -21,7 +21,11 @@
         "test/lint/recorder_vocabulary_drift_test.dart",
         "test/ux/desk_guard_pages_test.dart",
         "test/ux/desk_guard_money_pages_test.dart",
-        "test/ux/desk_guard_settings_pages_test.dart"
+        "test/ux/desk_guard_money_pages_2_test.dart",
+        "test/ux/desk_guard_money_pages_3_test.dart",
+        "test/ux/desk_guard_rest_pages_2_test.dart",
+        "test/ux/desk_guard_settings_pages_test.dart",
+        "test/ux/desk_guard_settings_pages_2_test.dart"
       ]
     },
     {
