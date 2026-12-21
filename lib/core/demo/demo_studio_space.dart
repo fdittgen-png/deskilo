@@ -56,10 +56,11 @@ class DemoStudioData with DemoOwnStores {
       ..invoiceCommands.currency = 'GBP'
       ..standaloneInvoiceCommands.currency = 'GBP'
       ..paymentGateway.standIn = true;
-    // its own classes only: a fresh money starts with the reference business's catalogue
+    // its own classes and appointments only: a fresh money starts with the reference business's catalogue
     money.services
       ..clear()
-      ..addAll(demoBrightonClasses);
+      ..addAll(demoBrightonClasses)
+      ..addAll(demoBrightonAppointments);
     seedStudioClosure(space, now);
     money.accountQueries.statementSource = demoStatementSource(
       space,

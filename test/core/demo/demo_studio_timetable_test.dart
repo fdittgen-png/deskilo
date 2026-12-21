@@ -3,7 +3,8 @@
 // #3631 (studio S2) -- the Demo's timetable: Yoga is a class of the reference business, Inès gives it, and the timetable
 // places it twice a week in the studio, within her hours; the in-memory timetable starts from it. #3636 -- and once more on
 // the Tuesday of the week, for that date only.
-import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId, demoStudioPilatesMatId, demoStudioYogaFlowId;
+import 'package:deskilo/core/demo/data/demo_money.dart'
+    show demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoStudioClassId, demoStudioPilatesMatId, demoStudioYogaFlowId;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -100,17 +101,18 @@ void main() {
       expect(row.featureFlags[WorkspaceFeature.placeBooking.dbKey], isFalse);
     });
 
-    test('its classes are Yoga Flow and Pilates Mat, offered as classes in its own money', () async {
+    test('its classes are Yoga Flow and Pilates Mat, offered as classes in its own money, beside its two appointments',
+        () async {
       final services = await fixture.space(DemoSpaceKey.studio).money.commercialTerms.fetchServices(demoStudioSpaceId);
-      expect({for (final s in services) s.id}, {demoStudioYogaFlowId, demoStudioPilatesMatId});
-      for (final s in services) {
-        expect(s.session.offeredAs, ServiceOffer.klass);
-      }
+      final classes = {for (final s in services) if (s.session.offeredAs == ServiceOffer.klass) s.id};
+      expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId});
+      // #5348 -- the massage and the private lesson the desk hands from one practitioner to another
+      expect({for (final s in services) s.id}.difference(classes), {demoBrightonDeepTissueId, demoBrightonPrivateLessonId});
     });
 
     test('its week is five classes with Dalia in Studio A, within her hours: 52 places', () {
       final dalia = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia');
-      final room = demoSessionRooms[demoStudioSpaceId]!.single;
+      final room = demoSessionRooms[demoStudioSpaceId]!.singleWhere((r) => r.kind == 'Studio');
       expect(studio, hasLength(5));
       expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 52);
       expect(studio.map((e) => e.weekday).toSet(), {1, 2, 3, 4, 5});

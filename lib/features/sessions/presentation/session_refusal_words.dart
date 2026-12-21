@@ -3,7 +3,7 @@
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
 // the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why, and the
-// desk's give-back of a session refused (1250). (1075):
+// desk's give-back of a session refused (1250). DKO08 also the desk's reassignment of an appointment refused. (1075):
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
@@ -68,8 +68,17 @@ String _bookedWords(AppLocalizations l10n, String? details) => switch (details) 
 /// A booking refused (1078): the reason the detail names.
 String _bookingWords(AppLocalizations l10n, String? details) {
   final reason = SessionRefusal.of(DkCode.dko08, details).reason;
-  return _purchaseWords(l10n, reason, details) ?? _placeWords(l10n, reason, details);
+  return _purchaseWords(l10n, reason, details) ?? _reassignWords(l10n, reason) ?? _placeWords(l10n, reason, details);
 }
+
+/// The desk's reassignment of an appointment refused: the practitioner does not give the service, is not free then, or
+/// no room is free then; null for any other reason. The desk's form names the practitioner and the time itself.
+String? _reassignWords(AppLocalizations l10n, SessionBookingRefusal reason) => switch (reason) {
+  SessionBookingRefusal.notDelivered => l10n.refusalSessionNotDelivered,
+  SessionBookingRefusal.practitionerBusy => l10n.refusalSessionPractitionerBusy,
+  SessionBookingRefusal.noRoom => l10n.refusalSessionNoRoom,
+  _ => null,
+};
 
 /// A class place bought refused: the person's unpaid places, this class held already, a held place let go a moment ago,
 /// or a business selling to its clients only; null for any other reason.

@@ -2431,6 +2431,72 @@ abstract class AppLocalizations {
   /// **'With whom'**
   String get appointmentPractitioner;
 
+  /// the desk's appointments: hand the appointment opened to another practitioner (button and form title)
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign'**
+  String get appointmentReassignAction;
+
+  /// the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not free at {time}'**
+  String appointmentReassignBusy(String name, String time);
+
+  /// the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not free at {time} — next free: {next}'**
+  String appointmentReassignBusyNext(String name, String time, String next);
+
+  /// the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's
+  ///
+  /// In en, this message translates to:
+  /// **'{service} is now with {name}.'**
+  String appointmentReassignDone(String service, String name);
+
+  /// the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {room}'**
+  String appointmentReassignKeepRoom(String room);
+
+  /// the desk's reassignment refused: no room is free at the appointment's time; time its start
+  ///
+  /// In en, this message translates to:
+  /// **'No room is free at {time}'**
+  String appointmentReassignNoRoom(String time);
+
+  /// the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} room is free at {time}'**
+  String appointmentReassignNoRoomOfKind(String kind, String time);
+
+  /// the desk's appointments: nobody else gives the service of the appointment opened
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else gives this service.'**
+  String get appointmentReassignNobody;
+
+  /// the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not give {service}'**
+  String appointmentReassignNotDelivered(String name, String service);
+
+  /// the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.'**
+  String appointmentReassignNote(String service, String day, String time);
+
+  /// the desk's reassignment form: no practitioner chosen yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the practitioner.'**
+  String get appointmentReassignPractitionerMissing;
+
   /// #3637 the service picked
   ///
   /// In en, this message translates to:
@@ -59417,6 +59483,12 @@ abstract class AppLocalizations {
   /// **'A practitioner is linked to a member from the member\'s own record.'**
   String get refusalSessionMemberLink;
 
+  /// a session refusal: no room of the kind needed is free at that time
+  ///
+  /// In en, this message translates to:
+  /// **'No room is free at that time.'**
+  String get refusalSessionNoRoom;
+
   /// #3631 a refusal of the timetable: refusalSessionNotARecurrence
   ///
   /// In en, this message translates to:
@@ -59428,6 +59500,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This person is not an employee of this business'**
   String get refusalSessionNotAnEmployee;
+
+  /// a session refusal: the practitioner chosen does not give the service
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not give this service.'**
+  String get refusalSessionNotDelivered;
 
   /// #5253 refusal DKO14 not_assigned: the note of a session the caller does not give, without the booking rights
   ///
@@ -59452,6 +59530,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// a session refusal: the practitioner chosen is not free at that time
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner is not free at that time.'**
+  String get refusalSessionPractitionerBusy;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///

@@ -39,6 +39,8 @@ const demoSessionRooms = <String, List<SessionRoom>>{
   ],
   demoStudioSpaceId: [
     SessionRoom(id: 'demo-studio-room-a', name: 'Studio A', kind: 'Studio', capacity: 12),
+    // #5348 -- where Emil gives his massages
+    SessionRoom(id: 'demo-studio-room-treatment', name: 'Treatment room', kind: 'Treatment'),
   ],
 };
 
@@ -74,14 +76,16 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     ),
   ],
   // Dalia gives both classes: in the evening on Monday, Wednesday and Friday, at noon on Tuesday and Thursday, and on
-  // Saturday morning (where the moved Friday class goes)
+  // Saturday morning (where the moved Friday class goes); #5348 -- and private lessons on Wednesday mornings
   demoStudioSpaceId: [
     SessionPractitioner(
       id: 'demo-studio-dalia',
       displayName: 'Dalia Okafor',
-      serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId},
+      publicConsent: true, // #5348: named on the desk's appointments, a column of her own
+      serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId},
       hours: [
         (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.wednesday, startMinute: 9 * 60, endMinute: 12 * 60),
         (weekday: DateTime.tuesday, startMinute: 12 * 60, endMinute: 14 * 60),
         (weekday: DateTime.wednesday, startMinute: 17 * 60, endMinute: 20 * 60),
         (weekday: DateTime.thursday, startMinute: 12 * 60, endMinute: 14 * 60),
@@ -89,12 +93,17 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
         (weekday: DateTime.saturday, startMinute: 10 * 60, endMinute: 13 * 60),
       ],
     ),
-    // #4352 -- Emil teaches the mat class on Thursday evenings as an independent contractor
+    // #4352 -- Emil teaches the mat class on Thursday evenings as an independent contractor; #5348 -- and gives
+    // massages and private lessons on Wednesday mornings
     SessionPractitioner(
       id: 'demo-studio-emil',
       displayName: 'Emil Brandt',
-      serviceIds: {demoStudioPilatesMatId},
-      hours: [(weekday: DateTime.thursday, startMinute: 18 * 60, endMinute: 21 * 60)],
+      publicConsent: true,
+      serviceIds: {demoStudioPilatesMatId, demoBrightonDeepTissueId, demoBrightonPrivateLessonId},
+      hours: [
+        (weekday: DateTime.wednesday, startMinute: 9 * 60, endMinute: 13 * 60),
+        (weekday: DateTime.thursday, startMinute: 18 * 60, endMinute: 21 * 60),
+      ],
     ),
   ],
 };
@@ -335,8 +344,9 @@ typedef _Held = ({String sessionId, String practitionerId, String? room, DateTim
 /// #3637 -- the Demo's appointments, as 1176 and 1186 keep them: a service's free times are the hours of each practitioner
 /// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
 /// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
-/// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times.
-class DemoAppointments implements AppointmentPort {
+/// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times. #5348 --
+/// the desk hands one to another practitioner at the same time, as 1252 does; Studio Brighton starts with three of them.
+class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
   DemoAppointments(this._money, this._book);
 
   final DemoMoney _money;
@@ -347,7 +357,33 @@ class DemoAppointments implements AppointmentPort {
   late final deposits = DemoAppointmentDeposits(_money, _book, freed: (s) => _held.removeWhere((h) => h.sessionId == s),
       restate: (b, wire) => _book.restate(b, SessionBookingState.of(wire)));
 
-  Future<List<DemoAppt>> _services(String ws) => deposits.follow().then((_) => demoAppointmentServices(_money, ws));
+  final Map<String, ReassignedAppointment> _reassigned = {};
+
+  /// Studio Brighton's appointments, booked once, the first time its services are read.
+  Future<void>? _brighton;
+
+  Future<List<DemoAppt>> _services(String ws) async {
+    await deposits.follow();
+    final all = await demoAppointmentServices(_money, ws);
+    if (ws == demoStudioSpaceId) await (_brighton ??= _seedBrighton(all));
+    return all;
+  }
+
+  /// #5348 -- Studio Brighton's next Wednesday ([demoBrightonAppointmentsBooked]), all for Ellie Hughes: the desk is
+  /// refused handing Emil's massage to Dalia (she does not give it), and hands her his lesson at 10:00, between her two.
+  Future<void> _seedBrighton(List<DemoAppt> services) async {
+    final today = demoDateOf(_money.clock());
+    final wednesday = DateTime(today.year, today.month, today.day + 1 + (DateTime.wednesday - today.weekday - 1) % 7);
+    for (final (id, serviceId, practitionerId, hour) in demoBrightonAppointmentsBooked) {
+      final s = services.where((x) => x.id == serviceId).firstOrNull;
+      if (s == null) continue;
+      await _place(demoStudioSpaceId, id, s, (
+        practitionerId: practitionerId,
+        startsAt: demoAt(wednesday.year, wednesday.month, wednesday.day, hour),
+        memberId: demoBrightonCustomerId,
+      ));
+    }
+  }
 
   Future<DemoAppt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
 
@@ -458,6 +494,50 @@ class DemoAppointments implements AppointmentPort {
     return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: p.session,
         practitionerId: p.time.practitionerId, startsAt: p.time.startsAt, endsAt: p.time.endsAt);
   }
+
+  /// #5348 -- [sessionId] handed to [practitionerId] at the same time, in [roomId] or its own room, as 1252 does: the
+  /// practitioner gives the service, works then and is free then, the room is of the service's kind and free then;
+  /// refused, nothing changes. The booking stays the same.
+  @override
+  Future<ReassignedAppointment> reassign(String workspaceId, {required String requestId, required String sessionId,
+      required String practitionerId, String? roomId}) async {
+    if (_reassigned[requestId] case final a?) {
+      return ReassignedAppointment(practitionerId: a.practitionerId, roomId: a.roomId, replayed: true);
+    }
+    final h = _held.where((x) => x.sessionId == sessionId).firstOrNull;
+    final s = h == null ? null : await _service(workspaceId, h.serviceId);
+    final drawn = _book.sessionOf(sessionId);
+    if (h == null || s == null || drawn == null || !drawn.startsAt.isAfter(_money.clock())) {
+      throw _refused({'reason': SessionBookingRefusal.notMovable.wire});
+    }
+    final giver = _givers(workspaceId, s.id, practitionerId).firstOrNull;
+    if (giver == null) throw _refused({'reason': SessionBookingRefusal.notDelivered.wire});
+    final works = _starts(giver, s, demoDateOf(drawn.startsAt)).contains(drawn.startsAt);
+    if (!works || !_clear((x) => x.practitionerId == giver.id && x.sessionId != sessionId, h.from, h.to)) {
+      throw _refused({'reason': SessionBookingRefusal.practitionerBusy.wire,
+          'next': _next(workspaceId, s, giver.id, drawn.startsAt).take(1).toList()});
+    }
+    final room = roomId == null ? h.room : _roomNamed(workspaceId, s, roomId);
+    if (room != h.room && (room == null || !_clear((x) => x.room == room && x.sessionId != sessionId, h.from, h.to))) {
+      throw _refused({'reason': SessionBookingRefusal.noRoom.wire});
+    }
+    _held
+      ..remove(h)
+      ..add((sessionId: h.sessionId, practitionerId: giver.id, room: room, from: h.from, to: h.to,
+          bookingId: h.bookingId, serviceId: h.serviceId, memberId: h.memberId));
+    _book.put(BookableSession(id: drawn.id, serviceName: drawn.serviceName, startsAt: drawn.startsAt,
+        endsAt: drawn.endsAt, capacity: drawn.capacity, taken: drawn.taken, waiting: drawn.waiting,
+        priced: drawn.priced, roomName: room ?? '', practitionerId: giver.id, serviceId: drawn.serviceId,
+        appointment: true));
+    return _reassigned[requestId] = ReassignedAppointment(practitionerId: giver.id,
+        roomId: (demoSessionRooms[workspaceId] ?? const <SessionRoom>[]).where((r) => r.name == room).firstOrNull?.id);
+  }
+
+  /// The name of the room [roomId] when it takes [s] (of its kind, still in use); null when it does not.
+  String? _roomNamed(String ws, DemoAppt s, String roomId) => _rooms(ws, s).contains(
+          (demoSessionRooms[ws] ?? const <SessionRoom>[]).where((r) => r.id == roomId).firstOrNull?.name)
+      ? (demoSessionRooms[ws] ?? const <SessionRoom>[]).where((r) => r.id == roomId).first.name
+      : null;
 
   /// The session of one for [s] at [at]'s start and its member's booking in it; refused with the next free times, after
   /// [giveBack].

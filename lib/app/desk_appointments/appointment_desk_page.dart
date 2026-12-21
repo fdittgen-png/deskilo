@@ -24,11 +24,13 @@ import '../../core/ui/adaptive/window_class.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/page_bar.dart';
 import '../../core/ui/loading_view.dart';
+import '../../features/sessions/domain/appointment_reassign.dart';
 import '../../features/sessions/domain/appointments.dart';
 import '../../features/sessions/domain/session_booking.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
 import '../../features/sessions/presentation/appointment_picker.dart' show AppointmentDeskStart;
+import '../../features/sessions/presentation/appointment_reassign_sheet.dart';
 import '../../features/sessions/providers/session_booking_providers.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -79,6 +81,18 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
   );
 
   void _close() => _panel();
+
+  /// Hands [session] to another practitioner; once it is done the panel closes, the grid drawing it anew.
+  Future<void> _reassign(String workspaceId, BookableSession session, List<AppointmentService> services) async {
+    final done = await AppointmentReassignSheet.open(
+      context,
+      ref,
+      workspaceId: workspaceId,
+      session: session,
+      services: services,
+    );
+    if (done && mounted) _close();
+  }
 
   /// Shows the period of [day] and in [view]; what is not given stays.
   void _show({DateTime? day, DeskView? view}) => setState(() {
@@ -140,6 +154,12 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
           session: session,
           practitioner: practitioners[session.practitionerId] ?? '',
           rosterShown: ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewRoster),
+          // an appointment still to come, by whoever books for any practitioner
+          onReassign:
+              mayReassignAppointments(ref.watch(myPermissionsProvider)) &&
+                  session.startsAt.isAfter(ref.watch(clockProvider).now())
+              ? () => _reassign(workspaceId, session, services)
+              : null,
         ),
       ),
       _ => null,

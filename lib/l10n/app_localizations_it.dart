@@ -1464,6 +1464,56 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentPractitioner => 'Con chi';
 
   @override
+  String get appointmentReassignAction => 'Riassegna';
+
+  @override
+  String appointmentReassignBusy(String name, String time) {
+    return '$name non è libero alle $time';
+  }
+
+  @override
+  String appointmentReassignBusyNext(String name, String time, String next) {
+    return '$name non è libero alle $time — prossimo orario libero: $next';
+  }
+
+  @override
+  String appointmentReassignDone(String service, String name) {
+    return '$service è ora con $name.';
+  }
+
+  @override
+  String appointmentReassignKeepRoom(String room) {
+    return 'Mantieni $room';
+  }
+
+  @override
+  String appointmentReassignNoRoom(String time) {
+    return 'Nessuna sala è libera alle $time';
+  }
+
+  @override
+  String appointmentReassignNoRoomOfKind(String kind, String time) {
+    return 'Nessuna sala «$kind» è libera alle $time';
+  }
+
+  @override
+  String get appointmentReassignNobody => 'Nessun altro offre questo servizio.';
+
+  @override
+  String appointmentReassignNotDelivered(String name, String service) {
+    return '$name non offre $service';
+  }
+
+  @override
+  String appointmentReassignNote(String service, String day, String time) {
+    return '$service del $day alle $time passa a un altro professionista, alla stessa ora. Il cliente mantiene la sua prenotazione.';
+  }
+
+  @override
+  String get appointmentReassignPractitionerMissing =>
+      'Scelga il professionista.';
+
+  @override
   String get appointmentService => 'Cosa';
 
   @override
@@ -37973,12 +38023,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un professionista si collega a un membro dalla scheda del membro.';
 
   @override
+  String get refusalSessionNoRoom => 'Nessuna sala è libera a quell’ora.';
+
+  @override
   String get refusalSessionNotARecurrence =>
       'Questa voce non ha sessioni quel giorno.';
 
   @override
   String get refusalSessionNotAnEmployee =>
       'Questa persona non è dipendente di questa attività';
+
+  @override
+  String get refusalSessionNotDelivered =>
+      'Questo professionista non offre questo servizio.';
 
   @override
   String get refusalSessionNoteNotAssigned =>
@@ -37995,6 +38052,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'Lei può prenotare solo i propri appuntamenti.';
+
+  @override
+  String get refusalSessionPractitionerBusy =>
+      'Questo professionista non è libero a quell’ora.';
 
   @override
   String get refusalSessionPractitionerService =>
