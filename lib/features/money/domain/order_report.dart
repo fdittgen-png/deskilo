@@ -70,3 +70,11 @@ const _termsKey = 'payment_terms';
 @visibleForTesting
 String orderTermsWithMethod(String? terms, String? method) =>
     [?terms?.trim(), ?method?.trim()].where((part) => part.isNotEmpty).join(' ');
+
+/// The address an order confirmation is proposed to when it is shared: the e-mail of the contact the revision's
+/// [header] names, else the customer's own [customerEmail]; null when neither holds one. The contact comes first: it is
+/// the person the order says to talk to.
+String? orderShareAddress(CustomerOrderHeader header, {required String customerEmail}) => [
+  ?header.contact?.email,
+  customerEmail,
+].map((address) => address.trim()).where((address) => address.isNotEmpty).firstOrNull;

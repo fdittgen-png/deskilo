@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'customer_contact.dart';
 import 'customer_order_type.dart';
 import 'payment_method.dart';
 
@@ -59,6 +60,17 @@ class CustomerOrderHeader {
   /// method taken away (and, on a new order, as no customer's method either). The other keys stay.
   CustomerOrderHeader withPaymentMethod(PaymentMethod? method) =>
       CustomerOrderHeader({..._values, paymentMethodKey: method?.wireName});
+
+  /// The header key of the person to talk to at the customer, as the server names it (also in what it refuses).
+  static const contactKey = 'contact';
+
+  /// The person the order names as its contact, as the copy the header holds; none: the order names nobody.
+  OrderContact? get contact => OrderContact.fromJson(_values[contactKey]);
+
+  /// This header naming [contact] as the order's contact; null names nobody, which the server reads as the contact
+  /// taken away. The other keys stay.
+  CustomerOrderHeader withContact(OrderContact? contact) =>
+      CustomerOrderHeader({..._values, contactKey: contact?.toWire()});
 
   /// The project a project order is for, as this header names it.
   String? get projectId => switch (_values[OrderTypeKeys.project]) {

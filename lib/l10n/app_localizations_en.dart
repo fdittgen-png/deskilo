@@ -10896,6 +10896,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer capacity was not saved.';
 
   @override
+  String get customerContactEditTitle => 'Edit the contact';
+
+  @override
+  String get customerContactEmailInvalid =>
+      'Enter an e-mail address, or leave it empty.';
+
+  @override
+  String customerContactEraseAsk(String name) {
+    return 'Erase $name? Their name, e-mail and phone are removed from this customer. An order that named them keeps its own copy.';
+  }
+
+  @override
+  String get customerContactFunction => 'Function';
+
+  @override
+  String get customerContactNameRequired => 'Give the contact a name.';
+
+  @override
+  String get customerContactPreferred => 'Preferred contact';
+
+  @override
+  String get customerContactPreferredMark => 'Preferred';
+
+  @override
+  String get customerContactRetire => 'Retire';
+
+  @override
+  String get customerContactSaveFailed =>
+      'The contact was not saved. Try again.';
+
+  @override
+  String get customerContactStale =>
+      'Someone changed this contact meanwhile. It was read again: try again.';
+
+  @override
+  String get customerContactTooLong =>
+      'The function, the phone or the note is too long.';
+
+  @override
+  String get customerContactsNone => 'No contact yet.';
+
+  @override
   String get customerLinksColumnAsked => 'Asked on';
 
   @override
@@ -30994,6 +31036,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderConfirm => 'Confirm the order';
 
   @override
+  String get orderContactEmail => 'Contact\'s e-mail';
+
+  @override
+  String get orderContactFact =>
+      'the contact, which has a name and is one of this customer\'s contacts or a person typed';
+
+  @override
+  String get orderContactField => 'Contact';
+
+  @override
+  String orderContactFromCard(String name) {
+    return '$name · published card';
+  }
+
+  @override
+  String get orderContactHelper =>
+      'Suggested: the customer\'s contacts, then the persons on the published card of the business the customer is.';
+
+  @override
+  String orderContactLine(String contact) {
+    return 'Contact: $contact';
+  }
+
+  @override
+  String get orderContactName => 'Contact\'s name';
+
+  @override
+  String get orderContactPhone => 'Contact\'s phone';
+
+  @override
+  String get orderContactSaveAs => 'Save as contact';
+
+  @override
+  String orderContactSavedAs(String name) {
+    return '$name is now a contact of this customer.';
+  }
+
+  @override
+  String get orderContactTyped => 'Another person';
+
+  @override
   String get orderCurrencyFact =>
       'the currency, which is the business\'s and stays the one the order was confirmed in';
 
@@ -39229,6 +39312,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportSectionPrices => 'Prices';
+
+  @override
+  String reportShareTo(String address) {
+    return 'For $address';
+  }
 
   @override
   String get reportSpaceCodesFooter =>

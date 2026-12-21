@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The record of one billing customer, read by everyone the page admits: who
-// it is, where, its tax numbers, how to reach it and the business it is linked
-// to. Who manages the customers also has the doors to edit it, to its link and
+// it is, where, its tax numbers, how to reach it, the persons known there and
+// the business it is linked to. Who manages the customers also has the doors to edit it, to its link and
 // to its account access. Beside the table it carries its own way to close; as
 // a page of its own, the bar above it leads back.
 import 'package:flutter/material.dart';
@@ -21,9 +21,11 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
+import 'customer_contacts_section.dart';
 import 'held_classes_card.dart';
 
 /// A line of a section: what it is and its value.
@@ -175,6 +177,9 @@ class BillingCustomerRecord extends ConsumerWidget {
             (l10n.billingCustomerPhone, d.phone),
           ],
         ),
+        // the persons known at the customer: only an order names one, so they are kept while sales orders are on
+        if (MoneyViewData.gates(ref).salesOrdersOn)
+          CustomerContactsSection(workspaceId: workspaceId, subjectId: id, canManage: canManage),
         // #4168 — the link to the business the customer is.
         _Section(
           title: l10n.billingCustomerLinkSection,

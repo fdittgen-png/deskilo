@@ -123,6 +123,7 @@ import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
+import 'package:deskilo/features/money/domain/customer_contact.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
@@ -301,6 +302,8 @@ List<Override> standardTestOverrides({
   // #4718 -- the one catalogue; empty unless a test gives one
   UseCatalogueRepository? useCatalogue,
   SupplierContactRepository? supplierContacts,
+  // the persons known at the customers; none unless a test gives some
+  CustomerContactRepository? customerContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
   SessionTimetableRepository? sessionTimetable,
@@ -465,6 +468,7 @@ List<Override> standardTestOverrides({
       (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),
     ),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
+    customerContactRepositoryProvider.overrideWith((ref) => customerContacts ?? InMemoryCustomerContacts()),
     // #3853 — the stored originals of the invoices, in memory.
     invoiceOriginalRepositoryProvider.overrideWithValue(
       invoiceOriginals ??

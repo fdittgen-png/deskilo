@@ -3,9 +3,10 @@
 // #4623 — an order confirmation printed through the workspace's report system:
 // the `order` kind, its letter layout (the customer in the window) when the
 // letter standard is on, else its bands; quick view, save or share like every
-// document. It is the order as it stands — the revision in force, its amounts
-// as the issuer froze them at the confirmation — and it carries the order's
-// reference, never an invoice number.
+// document, its share proposed to the order's contact first. It is the order
+// as it stands — the revision in force, its amounts as the issuer froze them at
+// the confirmation — and it carries the order's reference, never an invoice
+// number.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart'
     show TaxReferenceSet;
 import 'package:flutter/material.dart';
@@ -58,9 +59,8 @@ class OrderPrint {
     final locale = businessDocumentLocale(ref);
     final l10n = l10nForLanguage(locale.language);
     final letterhead = quoteLetterheadOf(ref);
-    final customer = documentCustomerBlock(
-      customers.where((c) => c.subjectId == order.subjectId).firstOrNull,
-    );
+    final party = customers.where((c) => c.subjectId == order.subjectId).firstOrNull;
+    final customer = documentCustomerBlock(party);
     // the clauses of the terms the revision names, else the customer's, as an invoice words them
     final mentions = legalMentionData(
       reportStringsOf(l10n, formatLocale: locale.formatLocale),
@@ -110,6 +110,8 @@ class OrderPrint {
       ref,
       keyPrefix: 'order-print',
       logMessage: 'order pdf failed',
+      // the order's contact first: the person the order says to talk to, else the customer's own address
+      shareTo: orderShareAddress(revision.header, customerEmail: party?.draft.email ?? ''),
       render: () => rendered,
       buildPdf: () async {
         final pdf = await letterPdfOf(
