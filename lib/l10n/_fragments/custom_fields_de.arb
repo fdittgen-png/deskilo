@@ -53,7 +53,7 @@
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"
   },
-  "attentionUnread": "{part, select, events{Ihre Entscheidungen konnten nicht gelesen werden} members{Die Beitrittsanfragen konnten nicht gelesen werden} invoicing{Die Abrechnung des Monats konnte nicht gelesen werden} reversals{Die rückgängig gemachten Zahlungen konnten nicht gelesen werden} features{Die zurückgehaltenen Funktionen konnten nicht gelesen werden} setup{Die offene Einrichtung konnte nicht gelesen werden} language{Die Dokumentsprache konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnread": "{part, select, events{Ihre Entscheidungen konnten nicht gelesen werden} members{Die Beitrittsanfragen konnten nicht gelesen werden} invoicing{Die offenen Rechnungsaufgaben konnten nicht gelesen werden} reversals{Die rückgängig gemachten Zahlungen konnten nicht gelesen werden} features{Die zurückgehaltenen Funktionen konnten nicht gelesen werden} setup{Die offene Einrichtung konnte nicht gelesen werden} language{Die Dokumentsprache konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnread": {
     "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
@@ -61,5 +61,65 @@
         "type": "String"
       }
     }
+  },
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "@attentionUnreadMoney": {
+    "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
+  },
+  "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
+  "@attentionShareReminders": {
+    "description": "What needs you: the line for reminders to share by hand"
+  },
+  "attentionConfirmPayments": "{count, plural, one{1 gemeldete Zahlung bestätigen} other{{count} gemeldete Zahlungen bestätigen}}",
+  "@attentionConfirmPayments": {
+    "description": "What needs you: the line for payments customers declared, to confirm"
+  },
+  "attentionMatchPayments": "{count, plural, one{1 Rechnung ihrer Zahlung zuordnen} other{{count} Rechnungen ihren Zahlungen zuordnen}}",
+  "@attentionMatchPayments": {
+    "description": "What needs you: the line for invoices to match to their payments"
+  },
+  "attentionPayOutRefunds": "{count, plural, one{1 Erstattung auszahlen} other{{count} Erstattungen auszahlen}}",
+  "@attentionPayOutRefunds": {
+    "description": "What needs you: the line for refunds to pay out"
+  },
+  "attentionRejectedEInvoices": "{count, plural, one{1 abgelehnte E-Rechnung korrigieren} other{{count} abgelehnte E-Rechnungen korrigieren}}",
+  "@attentionRejectedEInvoices": {
+    "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionIssueDrafts": "{count, plural, one{1 Rechnungsentwurf ausstellen} other{{count} Rechnungsentwürfe ausstellen}}",
+  "@attentionIssueDrafts": {
+    "description": "What needs you: the line for draft invoices to issue"
+  },
+  "attentionKeepOriginals": "{count, plural, one{Das Original von 1 Rechnung aufbewahren} other{Die Originale von {count} Rechnungen aufbewahren}}",
+  "@attentionKeepOriginals": {
+    "description": "What needs you: the line for invoices whose original waits to be kept"
+  },
+  "attentionIssueCreditNotes": "{count, plural, one{1 Gutschrift für den Monat ausstellen} other{{count} Gutschriften für den Monat ausstellen}}",
+  "@attentionIssueCreditNotes": {
+    "description": "What needs you: the line for the month's credit notes (a member whose month nets negative), counted apart from its invoices"
+  },
+  "attentionApprovePurchases": "{count, plural, one{Über 1 Einkaufsbeleg entscheiden} other{Über {count} Einkaufsbelege entscheiden}}",
+  "@attentionApprovePurchases": {
+    "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
+  "attentionReviewSettlements": "{count, plural, one{1 zur Prüfung zurückgehaltene Abrechnung ansehen} other{{count} zur Prüfung zurückgehaltene Abrechnungen ansehen}}",
+  "@attentionReviewSettlements": {
+    "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
+  "attentionReviewEInvoices": "{count, plural, one{1 Lieferanten-E-Rechnung zuordnen oder ablehnen} other{{count} Lieferanten-E-Rechnungen zuordnen oder ablehnen}}",
+  "@attentionReviewEInvoices": {
+    "description": "What needs you: the line for supplier e-invoices received, to match or reject"
+  },
+  "attentionMatchBankLines": "{count, plural, one{1 Kontobewegung zuordnen} other{{count} Kontobewegungen zuordnen}}",
+  "@attentionMatchBankLines": {
+    "description": "What needs you: the line for bank statement movements still waiting for a person"
+  },
+  "attentionFileVatReturns": "{count, plural, one{1 Umsatzsteuererklärung einreichen} other{{count} Umsatzsteuererklärungen einreichen}}",
+  "@attentionFileVatReturns": {
+    "description": "What needs you: the line for VAT returns saved and not filed"
+  },
+  "attentionReconnectAccounting": "{count, plural, one{Bei 1 Buchhaltungsverbindung neu anmelden} other{Bei {count} Buchhaltungsverbindungen neu anmelden}}",
+  "@attentionReconnectAccounting": {
+    "description": "What needs you: the line for accounting connections that need signing in again"
   }
 }

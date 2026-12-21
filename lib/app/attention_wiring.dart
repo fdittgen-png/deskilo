@@ -11,6 +11,7 @@ import '../features/workspace/providers/attention_sources.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/money_attention_sources.dart';
+import 'attention_sources/money_review_attention_sources.dart';
 
 /// Puts the sources of What needs you in a scope's overrides (main.dart, the
 /// demo container, the test helpers). A decision on one event comes first,
@@ -20,5 +21,6 @@ final List<Override> attentionFromFeatures = [
     pendingDecisionsAttention,
     ...workspaceAttentionSources,
     ...moneyAttentionSources,
+    ...moneyReviewAttentionSources,
   ]),
 ];

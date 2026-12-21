@@ -1798,6 +1798,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionApprovePurchases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Decidir sobre $count documentos de compra',
+      one: 'Decidir sobre 1 documento de compra',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get attentionColumnAbout => 'Asunto';
 
   @override
@@ -1805,8 +1816,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Confirmar el idioma de los documentos';
 
   @override
+  String attentionConfirmPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmar $count pagos declarados',
+      one: 'Confirmar 1 pago declarado',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionDecide(String subject) {
     return 'Decidir: $subject';
+  }
+
+  @override
+  String attentionFileVatReturns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Presentar $count declaraciones de IVA',
+      one: 'Presentar 1 declaración de IVA',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1816,6 +1849,105 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Facturar el mes a $count miembros',
       one: 'Facturar el mes a 1 miembro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionIssueCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Emitir $count notas de crédito del mes',
+      one: 'Emitir 1 nota de crédito del mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionIssueDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Emitir $count borradores de factura',
+      one: 'Emitir 1 borrador de factura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionKeepOriginals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Conservar los originales de $count facturas',
+      one: 'Conservar el original de 1 factura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionMatchBankLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Conciliar $count movimientos bancarios',
+      one: 'Conciliar 1 movimiento bancario',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionMatchPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Conciliar $count facturas con sus pagos',
+      one: 'Conciliar 1 factura con su pago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionPayOutRefunds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pagar $count reembolsos',
+      one: 'Pagar 1 reembolso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionReconnectAccounting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Volver a iniciar sesión en $count conexiones contables',
+      one: 'Volver a iniciar sesión en 1 conexión contable',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRejectedEInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Corregir $count facturas electrónicas rechazadas',
+      one: 'Corregir 1 factura electrónica rechazada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionReviewEInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Conciliar o rechazar $count facturas electrónicas de proveedor',
+      one: 'Conciliar o rechazar 1 factura electrónica de proveedor',
     );
     return '$_temp0';
   }
@@ -1832,8 +1964,30 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionReviewSettlements(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Revisar $count informes de liquidación retenidos',
+      one: 'Revisar 1 informe de liquidación retenido',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSetUp(String area) {
     return 'Por configurar: $area';
+  }
+
+  @override
+  String attentionShareReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enviar $count recordatorios a mano',
+      one: 'Enviar 1 recordatorio a mano',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1852,11 +2006,28 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(part, {
       'events': 'No se han podido leer sus decisiones',
       'members': 'No se han podido leer las solicitudes de adhesión',
-      'invoicing': 'No se ha podido leer la facturación del mes',
+      'invoicing': 'No se han podido leer las tareas de facturación',
       'reversals': 'No se han podido leer los pagos revertidos',
       'features': 'No se han podido leer las funciones en espera',
       'setup': 'No se ha podido leer la configuración pendiente',
       'language': 'No se ha podido leer el idioma de los documentos',
+      'other': 'No se ha podido leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadMoney(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'purchaseApprovals':
+          'No se han podido leer los documentos de compra por decidir',
+      'settlementReviews':
+          'No se han podido leer los informes de liquidación retenidos',
+      'eInvoiceInbox': 'No se han podido leer las facturas electrónicas de proveedor recibidas',
+      'bankLines':
+          'No se han podido leer los movimientos bancarios por conciliar',
+      'vatReturns': 'No se han podido leer las declaraciones de IVA',
+      'accountingConnections': 'No se han podido leer las conexiones contables',
       'other': 'No se ha podido leer una parte de esta lista',
     });
     return '$_temp0';

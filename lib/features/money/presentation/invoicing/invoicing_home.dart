@@ -379,19 +379,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
   }
 
   /// The to-dos waiting, as the To do card and the summary count them.
-  List<Todo> _todos() {
-    final data = widget.data;
-    return todoOf(
-      data.receivables,
-      // #4946 -- the customers read stay usable beside the named gap; a failed read of the whole list offers none.
-      toInvoice: data.failed.contains(InvoicingSource.toInvoice) && !data.toInvoicePartial
-          ? const []
-          : data.toInvoice,
-      mode: data.mode,
-      holdsUnassigned: data.holdsUnassigned,
-      originalsToKeep: data.originalsToKeep,
-    );
-  }
+  List<Todo> _todos() => widget.data.todos;
 
   Widget _todoCard(BuildContext context) {
     final l = context.l10n;

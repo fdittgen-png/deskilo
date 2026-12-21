@@ -27,7 +27,8 @@ bool _isMoneyEvent(EventType type) => const {
 /// applies the validation policy and the caller's own permissions, so the
 /// source asks for no permission of its own and trims nothing twice. A join
 /// request names the person asking, so the members' count of people asking
-/// to join does not say them a second time.
+/// to join does not say them a second time; a payment a customer declared
+/// names its event, so the invoicing "Confirm payments" count leaves it out.
 final pendingDecisionsAttention = AttentionSource(
   id: 'events',
   reads: [
@@ -54,6 +55,8 @@ final pendingDecisionsAttention = AttentionSource(
         waits: {
           if (event.type == EventType.memberJoin)
             'member:${event.subjectMemberId}': event.createdAt,
+          if (event.type == EventType.payment)
+            'event:${event.id}': event.createdAt,
         },
       ),
   ],
