@@ -474,7 +474,7 @@ enum WorkspaceFeature {
 }
 
 /// The declarative feature registry, in DISPLAY order: children follow their parent.
-const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest, ...shellFeatureManifest, ...recordsFeatureManifest};
+const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest, ...shellFeatureManifest, ...recordsFeatureManifest, ...sessionsFeatureManifest};
 
 /// #2566 — a flag nobody has chosen is what a NEW workspace stores for it: a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) => entry.tier == FeatureTier.core && entry.defaultOn;
@@ -485,9 +485,8 @@ Map<String, bool> get platformFeaturesOnByDefault => {
         if (e.tier == FeatureTier.platform && e.defaultOn) e.feature.dbKey: true,
     };
 
-/// Resolves the stored [featureFlags] against the registry: unchosen flags
-/// ([_unchosenFeatureIsOn]), boolean overrides, unknown keys and
-/// non-boolean values ignored so old clients survive new flags.
+/// Resolves the stored [featureFlags] against the registry: unchosen flags ([_unchosenFeatureIsOn]), boolean overrides,
+/// unknown keys and non-boolean values ignored so old clients survive new flags.
 Set<WorkspaceFeature> resolveEnabledFeatures(
   Map<String, dynamic> featureFlags,
 ) {

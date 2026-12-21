@@ -10,27 +10,20 @@ import '../domain/workspace_event.dart';
 /// The line of a `session_request_accepted`, `session_request_declined` or `session_join_request` [event]; [actor] is
 /// who decided, for the audit entry.
 String sessionRequestLine(AppLocalizations l10n, WorkspaceEvent event, String actor) {
-  // the notice carries the decision under `request`; the audit entry carries it at the top of its payload
-  final request = switch (event.payload['request']) {
-    final Map<String, dynamic> facts => facts,
-    _ => event.payload,
-  };
-  final reason = switch (request['reason']) {
-    final String text when text.trim().isNotEmpty => text.trim(),
-    _ => null,
-  };
+  final (:answer, :reason) = sessionRequestAnswerOf(event);
   final service = lateCheckInServiceOf(event);
-  return switch (event.type) {
-    EventType.sessionRequestAccepted => request['outcome'] == 'waiting'
-        ? l10n.eventSessionRequestAcceptedWaiting
-        : l10n.eventSessionRequestAccepted,
-    EventType.sessionRequestDeclined => reason == null
-        ? l10n.eventSessionRequestDeclined
-        : l10n.eventSessionRequestDeclinedReason(reason),
-    _ => switch (request['state']) {
-      'accepted' => l10n.eventSessionJoinRequestAccepted(actor, service),
-      'declined' => l10n.eventSessionJoinRequestDeclined(actor, service),
-      _ => l10n.eventSessionJoinRequestLapsed(service),
-    },
+  // the person's own notice speaks to them; the audit entry names who decided
+  if (event.type != EventType.sessionJoinRequest) {
+    return switch (answer) {
+      SessionRequestAnswer.waiting => l10n.eventSessionRequestAcceptedWaiting,
+      SessionRequestAnswer.booked => l10n.eventSessionRequestAccepted,
+      _ when reason != null => l10n.eventSessionRequestDeclinedReason(reason),
+      _ => l10n.eventSessionRequestDeclined,
+    };
+  }
+  return switch (answer) {
+    SessionRequestAnswer.booked || SessionRequestAnswer.waiting => l10n.eventSessionJoinRequestAccepted(actor, service),
+    SessionRequestAnswer.declined => l10n.eventSessionJoinRequestDeclined(actor, service),
+    _ => l10n.eventSessionJoinRequestLapsed(service),
   };
 }

@@ -49961,7 +49961,7 @@
   "@refusalSessionRequestFull": {
     "description": "an acceptance refused: the class is full"
   },
-  "refusalSessionRequestMessageLong": "The message may hold at most {max} characters.",
+  "refusalSessionRequestMessageLong": "{max, plural, one{The message may hold at most {max} character.} other{The message may hold at most {max} characters.}}",
   "@refusalSessionRequestMessageLong": {
     "description": "a request refused: the message is too long",
     "placeholders": {
@@ -49987,7 +49987,7 @@
   "@refusalSessionRequestWaiting": {
     "description": "a request refused: one is already waiting"
   },
-  "refusalSessionRequestsClosed": "Requests close {hours} hours before the start",
+  "refusalSessionRequestsClosed": "{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}",
   "@refusalSessionRequestsClosed": {
     "description": "a request refused: requests close some hours before the start",
     "placeholders": {

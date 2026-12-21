@@ -11,6 +11,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/rate_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/service_session_facts.dart';
@@ -227,25 +228,19 @@ class _JoinModeField extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final join = draft.join;
-    return Row(
-      children: [
-        Expanded(
-          child: DropdownButtonFormField<ServiceJoin?>(
-            key: const ValueKey('services-join-mode'),
-            initialValue: join,
-            decoration: InputDecoration(labelText: l10n.servicesJoinMode),
-            items: [
-              DropdownMenuItem(child: Text(l10n.servicesJoinModeBusiness)),
-              DropdownMenuItem(value: ServiceJoin.direct, child: Text(l10n.settingChoiceSessionsJoinModeDirect)),
-              DropdownMenuItem(value: ServiceJoin.request, child: Text(l10n.settingChoiceSessionsJoinModeRequest)),
-              if (join == ServiceJoin.unknown)
-                DropdownMenuItem(value: ServiceJoin.unknown, child: Text(l10n.servicesOfferedUnknown)),
-            ],
-            onChanged: join == ServiceJoin.unknown ? null : (j) => draft.join = j,
-          ),
-        ),
-        HelpDot(l10n.servicesJoinMode, anchor: HelpAnchor.serviceSession),
+    return AppDropdownField<ServiceJoin?>(
+      key: const ValueKey('services-join-mode'),
+      value: join,
+      label: l10n.servicesJoinMode,
+      help: HelpDot(l10n.servicesJoinMode, anchor: HelpAnchor.serviceSession),
+      items: [
+        (null, l10n.servicesJoinModeBusiness),
+        (ServiceJoin.direct, l10n.settingChoiceSessionsJoinModeDirect),
+        (ServiceJoin.request, l10n.settingChoiceSessionsJoinModeRequest),
+        if (join == ServiceJoin.unknown) (ServiceJoin.unknown, l10n.servicesOfferedUnknown),
       ],
+      // a way this app does not know is kept as the server has it
+      onChanged: join == ServiceJoin.unknown ? null : (j) => draft.join = j,
     );
   }
 }

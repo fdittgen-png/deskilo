@@ -252,16 +252,16 @@ revoke execute on function public.session_join_request_lock(public.session_join_
 -- ── 4. telling the person ───────────────────────────────────────────────────────────────────────────────────────────
 -- audience: the person told, and whoever manages the services (as session_notices since 1078)
 alter table public.session_notices drop constraint if exists session_notices_kind_check;
+alter table public.session_notices drop constraint if exists session_notices_booking_named;
 alter table public.session_notices
   add constraint session_notices_kind_check
     check (kind in ('session_place_offered', 'session_called_off', 'session_booked', 'session_reminder', 'session_moved',
                     'session_booked_late', 'session_cancelled_late', 'session_below_minimum', 'session_pass_ending',
-                    'session_request_accepted', 'session_request_declined'));
--- a declined request gave no place: its notice names none
-alter table public.session_notices drop constraint if exists session_notices_booking_named;
-alter table public.session_notices add constraint session_notices_booking_named
-  check (booking_id is not null
-         or kind in ('session_below_minimum', 'session_pass_ending', 'session_request_declined'));
+                    'session_request_accepted', 'session_request_declined')),
+  -- a declined request gave no place: its notice names none
+  add constraint session_notices_booking_named
+    check (booking_id is not null
+           or kind in ('session_below_minimum', 'session_pass_ending', 'session_request_declined'));
 
 alter table public.session_notice_deliveries drop constraint if exists session_notice_deliveries_kind_check;
 alter table public.session_notice_deliveries
@@ -516,6 +516,7 @@ begin
                             'sent', v_sent, 'dropped', v_dropped);
 end;
 $fn$;
+revoke execute on function public.session_notices_dispatch(integer) from public, anon, authenticated;
 
 -- ── 6. sending ──────────────────────────────────────────────────────────────────────────────────────────────────────
 -- A request of [p_member_id] (the caller's own member when null) to join session [p_session_id] or course
@@ -845,10 +846,11 @@ $fn$;
 revoke execute on function public.session_request_outcome(uuid, uuid) from public, anon;
 grant execute on function public.session_request_outcome(uuid, uuid) to authenticated;
 
--- ── 11. the export writes the requests whole, to whoever books for anyone; a person's own export reads theirs ────────
+-- ── 11. the export writes the requests whole under the services' right, as it writes the bookings ──────────────────
+-- a person's own export reads theirs
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
-('session_join_requests', 'manageReservations');
+('session_join_requests', 'manageServices');
 -- END EXPORT TABLE ROWS
 
 -- BEGIN PERSONAL EXPORT ROWS (one row per table the personal export reads whole; a new table is appended)

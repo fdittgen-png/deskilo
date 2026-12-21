@@ -59810,7 +59810,7 @@ abstract class AppLocalizations {
   /// a request refused: the message is too long
   ///
   /// In en, this message translates to:
-  /// **'The message may hold at most {max} characters.'**
+  /// **'{max, plural, one{The message may hold at most {max} character.} other{The message may hold at most {max} characters.}}'**
   String refusalSessionRequestMessageLong(int max);
 
   /// a booking refused: the class takes requests
@@ -59840,7 +59840,7 @@ abstract class AppLocalizations {
   /// a request refused: requests close some hours before the start
   ///
   /// In en, this message translates to:
-  /// **'Requests close {hours} hours before the start'**
+  /// **'{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}'**
   String refusalSessionRequestsClosed(int hours);
 
   /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then

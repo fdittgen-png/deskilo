@@ -37966,7 +37966,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String refusalSessionRequestMessageLong(int max) {
-    return 'The message may hold at most $max characters.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The message may hold at most $max characters.',
+      one: 'The message may hold at most $max character.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -37986,7 +37992,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String refusalSessionRequestsClosed(int hours) {
-    return 'Requests close $hours hours before the start';
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Requests close $hours hours before the start',
+      one: 'Requests close $hours hour before the start',
+    );
+    return '$_temp0';
   }
 
   @override
