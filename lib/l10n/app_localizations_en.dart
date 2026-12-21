@@ -11894,6 +11894,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deploymentToProd => 'Deploy to PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Cancelled';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Cancelled late';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Session';
+
+  @override
+  String get deskCustomerBookingsNone => 'No session bookings yet.';
+
+  @override
+  String get deskCustomerTabHolds => 'What they hold';
+
+  @override
   String get deskCustomersChipHolding => 'Holding something';
 
   @override
@@ -11967,6 +11982,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Desk reservations';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Please give both dates, the last one not before the first.';
+
+  @override
+  String get deskTaskDatesPast => 'A freeze starts today or later.';
+
+  @override
+  String get deskTaskFreeze => 'Freeze';
+
+  @override
+  String get deskTaskFrom => 'From';
+
+  @override
+  String get deskTaskFrozen =>
+      'The pass is frozen; its end has moved by the frozen days.';
+
+  @override
+  String get deskTaskGiveBack => 'Give a session back';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.';
+
+  @override
+  String get deskTaskGrant => 'Grant for free';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Pass granted to $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Pass';
+
+  @override
+  String get deskTaskProduct => 'Product';
+
+  @override
+  String get deskTaskProductMissing => 'Please choose a product.';
+
+  @override
+  String get deskTaskReason => 'Reason';
+
+  @override
+  String get deskTaskReasonMissing => 'Please give a reason.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The reason may have at most $max characters.',
+      one: 'The reason may have at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Entitlement restored: the session is back on the pass. No money was refunded.';
+
+  @override
+  String get deskTaskSell => 'Sell a pass';
+
+  @override
+  String get deskTaskSellNote =>
+      'An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.';
+
+  @override
+  String get deskTaskSession => 'Session to give back';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Pass sold to $name. The invoice has been issued.';
+  }
+
+  @override
+  String get deskTaskTo => 'Until';
+
+  @override
+  String get deskTaskUseMissing => 'Please choose the session to give back.';
 
   @override
   String get developerClear => 'Clear trace';
@@ -37523,6 +37621,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionFreezeRefused =>
       'This pass cannot be frozen for these dates.';
+
+  @override
+  String get refusalSessionGiveBackDone =>
+      'This session has already been given back.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'The session could not be given back.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'This pass has been revoked: no session can be given back on it.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'This booking is still to come: please cancel it instead, which gives its session back.';
 
   @override
   String get refusalSessionGuestPurchaseOff =>

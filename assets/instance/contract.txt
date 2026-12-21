@@ -3156,6 +3156,8 @@ constraint session_entitlement_products.session_entitlement_products_workspace_i
 constraint session_entitlement_products.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_entitlement_products.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_entitlement_uses.session_entitlement_uses_check CHECK (((state = 'given_back'::text) = (given_back_at IS NOT NULL)))
+constraint session_entitlement_uses.session_entitlement_uses_given_back_by_fk FOREIGN KEY (workspace_id, given_back_by_member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlement_uses.session_entitlement_uses_given_back_reason_check CHECK ((char_length(given_back_reason) <= 200))
 constraint session_entitlement_uses.session_entitlement_uses_legacy_check CHECK (((legacy IS NULL) OR (jsonb_typeof(legacy) = 'object'::text)))
 constraint session_entitlement_uses.session_entitlement_uses_one_booking CHECK (((booking_id IS NULL) <> (reservation_id IS NULL)))
 constraint session_entitlement_uses.session_entitlement_uses_pkey PRIMARY KEY (id)
@@ -3312,7 +3314,7 @@ constraint session_practitioners.session_practitioners_workspace_id_id_key UNIQU
 constraint session_practitioners.session_practitioners_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (member_id)
 constraint session_practitioners.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioners.system_company_present CHECK ((company_id IS NOT NULL))
-constraint session_requests.session_requests_operation_check CHECK ((operation = ANY (ARRAY['book'::text, 'cancel'::text, 'check_in'::text, 'attendance'::text, 'late_check_in'::text, 'walk_in'::text, 'book_for_client'::text, 'substitute'::text])))
+constraint session_requests.session_requests_operation_check CHECK ((operation = ANY (ARRAY['book'::text, 'cancel'::text, 'check_in'::text, 'attendance'::text, 'late_check_in'::text, 'walk_in'::text, 'book_for_client'::text, 'substitute'::text, 'give_back'::text])))
 constraint session_requests.session_requests_pkey PRIMARY KEY (workspace_id, request_id)
 constraint session_requests.session_requests_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_requests.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -6193,6 +6195,7 @@ routine public.session_desk_customers_v1(p_workspace_id uuid) -> jsonb | functio
 routine public.session_entitlement_covers(p_workspace_id uuid, p_member_id uuid, p_session_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a93f443ad745
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:9fa3504abc54
+routine public.session_entitlement_give_back_v1(p_workspace_id uuid, p_request_id uuid, p_use_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6d50252c794b
 routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aa3ff22cb98d
 routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:02931ae6f124
 routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:d628b9f8ff03

@@ -92,6 +92,22 @@ void main() {
     expect(selected(ShellBranch.directory, '/directory'), 'directory');
   });
 
+  test('with sessions on, Clients opens the studio\'s customers table for whoever may read it', () {
+    final studio = {..._without(WorkspaceFeature.placeBooking), WorkspaceFeature.sessions};
+    ShellNav clients(Set<WorkspacePermission> p) => shellNavFor(studio, p).singleWhere((n) => n.id == 'directory');
+    final desk = clients({..._owner, WorkspacePermission.manageServices});
+    expect(desk.location, '/sessions/customers');
+    expect(desk.selectedAt(branch: ShellBranch.messages, path: '/sessions/customers'), isTrue);
+    expect(clients(_owner).location, isNull, reason: 'no right to the customers table: the members\' directory');
+    expect(
+      shellNavFor({..._all, WorkspaceFeature.sessions}, {..._owner, WorkspacePermission.manageServices})
+          .singleWhere((n) => n.id == 'directory')
+          .location,
+      isNull,
+      reason: 'a business with places keeps its directory',
+    );
+  });
+
   test('the landing follows the places, then the overview', () {
     expect(landingRouteFor(_all), '/reserve');
     expect(
