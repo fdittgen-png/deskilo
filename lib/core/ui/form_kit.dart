@@ -150,6 +150,10 @@ class FormSection extends StatelessWidget {
 /// is up), and a footer that stays in view with the cancel and the
 /// primary action.
 ///
+/// The sheet's fields sit in a `Form` that is saved before anything is
+/// checked, so a field that takes its value on leaving (the master-data
+/// lookup) takes it too when the submit is pressed while it has the focus.
+///
 /// [validate], when given, runs first: the [FieldErrors] it returns are
 /// shown under their fields (the first one announced), and nothing is
 /// submitted until it returns none. [onSubmit] then does the job and
@@ -211,6 +215,9 @@ class _AppFormSheetState extends State<AppFormSheet> {
   FieldErrors _fieldErrors = const {};
   final Map<String, FocusNode> _focus = {};
 
+  /// The form the fields register with; saved, never validated, at submit.
+  final _form = GlobalKey<FormState>();
+
   FocusNode _nodeFor(String key) => _focus.putIfAbsent(key, FocusNode.new);
 
   /// #3286: the focus goes to the first field with a problem.
@@ -235,6 +242,8 @@ class _AppFormSheetState extends State<AppFormSheet> {
 
   Future<void> _submit() async {
     if (_saving) return;
+    // A value still being typed is taken before the rules read the fields.
+    _form.currentState?.save();
     final errors = widget.validate?.call() ?? const <String, String>{};
     if (errors.isNotEmpty) {
       _showFieldErrors(errors);
@@ -289,7 +298,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
 
   @override
   Widget build(BuildContext context) =>
-      FormSubmitKeys(onSubmit: _submit, child: _body(context));
+      FormSubmitKeys(onSubmit: _submit, child: Form(key: _form, child: _body(context)));
 
   Widget _body(BuildContext context) {
     final media = MediaQuery.of(context);

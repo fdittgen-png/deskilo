@@ -138,7 +138,8 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
   /// feature that is on asks first; the currency and the zone re-default
   /// from the catalogue, and the owner can still change them.
   /// A declined change puts the accepted country back in the lookup.
-  Future<void> _pickCountry(String code) async {
+  /// True when the country was taken.
+  Future<bool> _pickCountry(String code) async {
     _countryError.value = null;
     final lost = featuresLostInCountry(
       ref.read(enabledFeaturesSyncProvider),
@@ -146,7 +147,7 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     );
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
       _showCountry();
-      return;
+      return false;
     }
     _country.value = code;
     // #5115 -- only a listed country re-defaults them; nothing is read from another
@@ -154,7 +155,12 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
       _currency.text = country.currencyCode;
       _timezone.text = country.defaultTimezone;
     }
+    return true;
   }
+
+  /// The country the lookup settled during this Save's validation (typed,
+  /// the focus still in the field), while its question may be unanswered.
+  Future<bool>? _countryPick;
 
   /// Before money is recorded, a new country or currency first names what
   /// will become fixed; true when the save may go ahead.
@@ -173,23 +179,22 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     );
   }
 
-  /// Whether the lookup holds the accepted country, once a country typed
-  /// but not yet settled (Save pressed while the field still has the
-  /// focus) has gone through [_pickCountry]. A text that names no country
-  /// is refused in the field; a stored country the catalogue does not list
-  /// is the accepted one and saves unchanged.
+  /// Whether the lookup holds the accepted country: a country it settled
+  /// during validation (Save pressed while the field still had the focus)
+  /// is answered first, and a declined one saves nothing. A text that names
+  /// no country is refused in the field; a stored country the catalogue
+  /// does not list is the accepted one and saves unchanged.
   Future<bool> _countryAccepted() async {
-    final typed = _countryText.text.trim();
-    if (typed == _country.value) return true;
-    if (!CountryCatalog.isKnown(typed)) {
-      _countryError.value = context.l10n.masterDataUnlisted;
-      return false;
-    }
-    await _pickCountry(typed.toUpperCase());
-    return _country.value == typed.toUpperCase();
+    final pick = _countryPick;
+    if (pick != null && !await pick) return false;
+    if (!mounted) return false;
+    if (_countryText.text.trim() == _country.value) return true;
+    _countryError.value = context.l10n.masterDataUnlisted;
+    return false;
   }
 
   Future<void> _save() async {
+    _countryPick = null;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (!await _countryAccepted() || !mounted) return;
     final l10n = context.l10n;
@@ -247,7 +252,7 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
               lockReason: widget.moneyLocaleLocked
                   ? context.l10n.setupLockMoneyLocaleFixed
                   : null,
-              onCountry: widget.moneyLocaleLocked ? null : _pickCountry,
+              onCountry: widget.moneyLocaleLocked ? null : (code) => _countryPick = _pickCountry(code),
               onSave: _save,
             ),
           ),
