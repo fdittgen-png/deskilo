@@ -307,6 +307,7 @@ void main() {
     setup.orders.quoteOf = (_, quoteId) => (
       subjectId: 'c-1',
       reference: 'QUO-0009',
+      revision: 1,
       lines: const [_aprons],
       customerReference: 'PO-77',
       notes: '',

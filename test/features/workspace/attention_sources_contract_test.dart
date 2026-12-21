@@ -12,9 +12,12 @@ import 'package:deskilo/app/closed_page_notice.dart';
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
+import 'package:deskilo/features/directory/domain/messenger.dart';
+import 'package:deskilo/features/directory/providers/blocks_providers.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/mcp/domain/mcp_access_status.dart';
@@ -26,6 +29,7 @@ import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
+import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
@@ -35,11 +39,16 @@ import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
+import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/profile/application/privacy_admin.dart';
+import 'package:deskilo/features/reservations/domain/booking_intent.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
@@ -609,7 +618,153 @@ final _fixtures = <String, _Fixture>{
       ),
     ];
   }),
+  // The person's own work: a class place offered, held until a time to come.
+  'placeOffers': _Fixture(_Shape.count, aged: false, (n) {
+    final now = kTestNow;
+    return [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      myMemberProvider.overrideWith((ref) async => _me),
+      memberSessionBookingsProvider.overrideWith(
+        (ref, key) async => [
+          for (var i = 0; i < n; i++)
+            MySessionBooking(
+              id: 'offer-$i',
+              sessionId: 'session-$i',
+              state: SessionBookingState.offered,
+              offeredUntil: now.add(Duration(hours: i + 1)),
+            ),
+          // An offer that lapsed and a place held are nothing to take.
+          MySessionBooking(
+            id: 'lapsed',
+            sessionId: 'session-lapsed',
+            state: SessionBookingState.offered,
+            offeredUntil: now.subtract(const Duration(hours: 1)),
+          ),
+          const MySessionBooking(
+            id: 'held',
+            sessionId: 'session-held',
+            state: SessionBookingState.booked,
+          ),
+        ],
+      ),
+    ];
+  }),
+  'lostBookings': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      unresolvedBookingIntentsProvider.overrideWith(
+        (ref) async => [
+          for (var i = 0; i < n; i++)
+            BookingIntent(
+              requestId: 'request-$i',
+              scope: const BookingIntentScope(
+                account: 'user-1',
+                origin: 'https://test.local',
+              ),
+              workspaceId: 'ws-1',
+              seatId: 'seat-$i',
+              startsAt: _now.add(const Duration(days: 1)),
+              endsAt: _now.add(const Duration(days: 1, hours: 2)),
+              checkIn: false,
+              schemaVersion: 1,
+              createdAt: _since(i),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'myDocuments': _Fixture(
+    _Shape.count,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      financeCurrentTargetProvider.overrideWithValue(_here),
+      financeDevelopmentWorkspaceIdsProvider.overrideWithValue(const {}),
+      financeOverviewProvider.overrideWith(
+        () => _Finances(
+          FinanceOverview(
+            invoices: [
+              for (var i = 0; i < n; i++) _document('doc-$i', issued: _since(i)),
+              // Paid, a credit note, and another business's: none to pay here.
+              _document('paid', issued: _since(30), state: FinanceState.paid),
+              _document('credit', issued: _since(30), totalCents: -500),
+              _document('elsewhere', issued: _since(30), workspaceId: 'ws-2'),
+            ],
+          ),
+        ),
+      ),
+    ],
+  ),
+  'messageRequests': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      messageRequestsProvider.overrideWith(
+        (ref) async => [
+          for (var i = 0; i < n; i++)
+            MessageRequest(conversationId: 'conversation-$i', userId: 'u-$i'),
+        ],
+      ),
+    ],
+  ),
 };
+
+/// The member the tests' person is in the business.
+const _me = Member(
+  id: 'member-me',
+  workspaceId: 'ws-1',
+  userId: 'user-1',
+  isAdmin: false,
+  isOwner: false,
+  status: MemberStatus.active,
+);
+
+/// The business the tests' documents of "here" belong to.
+final _here = WorkspaceTarget.local(
+  installationId: 'inst-test',
+  workspaceId: 'ws-1',
+);
+
+/// A document of mine issued on [issued], to pay unless [state] says
+/// otherwise; of this business unless [workspaceId] names another.
+FinanceInvoice _document(
+  String id, {
+  required DateTime issued,
+  FinanceState state = FinanceState.open,
+  int totalCents = 1000,
+  String workspaceId = 'ws-1',
+}) => FinanceInvoice(
+  id: id,
+  installationId: 'inst-test',
+  workspaceId: workspaceId,
+  workspaceName: 'Space',
+  number: id,
+  issuedAt: issued,
+  totalCents: totalCents,
+  paidCents: state == FinanceState.paid ? totalCents : 0,
+  currency: 'EUR',
+  state: state,
+  dueOn: issued.add(const Duration(days: 30)),
+);
+
+/// My finances as a fixed answer.
+class _Finances extends FinanceOverviewComposer {
+  _Finances(this.overview);
+
+  final FinanceOverview overview;
+
+  @override
+  Future<FinanceOverview> build() async => overview;
+}
 
 /// An open cycle count task due [daysAgo] days before today (a negative
 /// number: due later), on the day of the tests' clock.
@@ -894,6 +1049,90 @@ void main() {
       lines.single.dueOn,
       DateTime(today.year, today.month, today.day - 2),
     );
+  });
+
+  // The person's own work, and who meets it. Each source is asked with its
+  // work waiting, as a plain member (the everyday permissions only) and as an
+  // administrator. The events' source is left aside: its read applies the
+  // validation policy itself, which its own tests pin, so a fixture that
+  // overrides the read says nothing about who it is for.
+  const yours = {
+    'placeOffers',
+    'lostBookings',
+    'myDocuments',
+    'messageRequests',
+    'assistantAccess',
+  };
+
+  test('a plain member meets only their own work, every part of it', () async {
+    for (final source in _registered()) {
+      if (source.id == 'events') continue;
+      final fixture = _fixtures[source.id]!;
+      final lines = await _linesOf(
+        source,
+        fixture.scope(fixture.n),
+        features: _everything,
+        held: _everyday,
+      );
+      expect(
+        lines.map((l) => l.kind),
+        everyElement(AttentionKind.yours),
+        reason: '${source.id} shows a plain member work that is not theirs',
+      );
+      expect(
+        lines,
+        yours.contains(source.id) ? isNotEmpty : isEmpty,
+        reason: source.id,
+      );
+    }
+  });
+
+  test('an administrator meets their own work too', () async {
+    final admin = {
+      ...defaultPermissionsFor(PermissionRole.admin),
+      ..._everyday,
+    };
+    for (final source in _registered()) {
+      if (!yours.contains(source.id)) continue;
+      final fixture = _fixtures[source.id]!;
+      final lines = await _linesOf(
+        source,
+        fixture.scope(fixture.n),
+        features: _everything,
+        held: admin,
+      );
+      expect(lines, isNotEmpty, reason: source.id);
+      expect(lines.map((l) => l.kind), everyElement(AttentionKind.yours));
+    }
+  });
+
+  test('my documents are due on the earliest due day, so an overdue one '
+      'puts the line first among my own', () async {
+    final documents = _registered().firstWhere((s) => s.id == 'myDocuments');
+    final lines = await _linesOf(
+      documents,
+      _fixtures['myDocuments']!.scope(3),
+      features: _everything,
+      held: _everyday,
+    );
+    // Document 2 was issued first, so its due day is the earliest.
+    expect(lines.single.dueOn, _since(2).add(const Duration(days: 30)));
+    // My finances, narrowed to this business.
+    expect(
+      Uri.parse(lines.single.route!).queryParameters['workspace'],
+      'inst-test:ws-1',
+    );
+  });
+
+  test('the class places offered are due when the first offer ends', () async {
+    final offers = _registered().firstWhere((s) => s.id == 'placeOffers');
+    final lines = await _linesOf(
+      offers,
+      _fixtures['placeOffers']!.scope(3),
+      features: _everything,
+      held: _everyday,
+    );
+    expect(lines.single.dueOn, kTestNow.add(const Duration(hours: 1)));
   });
 
   test('the personal data requests are due on the earliest answer owed', () async {

@@ -280,7 +280,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
-      ..lines = _withIds(input.lines);
+      ..lines = _withIds(input.lines)
+      // as the server: a line keeps the quote line it came from by its identity
+      ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
     if (input.header case final header?) {
@@ -359,7 +361,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..buyerReference = last.buyerReference
       ..notes = last.notes
       ..termsProfileId = last.termsProfileId
-      ..header = {...last.header};
+      ..header = {...last.header}
+      ..origins = {...last.origins};
     o.revisions.add(next);
     _story.note(o.id, OrderEventKind.amended, revision: next.revision);
     return OrderSaved(orderId: o.id, revision: next.revision, version: next.version);
@@ -437,7 +440,22 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   DemoOrderRow _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
     final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
-    final rev = DemoOrderRevision(1, on, _withIds(quote.lines))
+    final lines = _withIds(quote.lines);
+    // as the server: each line names its quote line, and the quote line's own number where it has one (the Demo's
+    // seeded quotes number no lines, so their orders name the quote alone)
+    final rev = DemoOrderRevision(1, on, lines)
+      ..origins = {
+        for (final (i, l) in lines.indexed)
+          l.lineId!: {
+            'kind': 'quote',
+            'id': quoteId,
+            'revision': quote.revision,
+            'line_id': quote.lines[i].lineId ?? l.lineId,
+            'inferred': false,
+            'quote_reference': quote.reference,
+            'quote_line_no': quote.lines[i].lineNo,
+          },
+      }
       ..buyerReference = quote.customerReference
       ..notes = quote.notes
       ..termsProfileId = quote.termsProfileId

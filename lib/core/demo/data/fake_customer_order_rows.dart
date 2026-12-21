@@ -72,6 +72,13 @@ class DemoOrderRevision {
   /// The header fields, as the server's header store keeps them.
   Map<String, Object?> header = {};
 
+  /// The quote line each line came from, by line identity, in the shape of the server's `line_origins`: written when
+  /// the order is made from a quote, kept by every save for the lines that stay, copied by an amendment.
+  Map<String, Map<String, Object?>> origins = {};
+
+  /// As the server keeps them on a save: each line its origin by its identity; a removed line takes its link with it.
+  void keepOrigins() => origins = {for (final l in lines) l.lineId!: ?origins[l.lineId]};
+
   /// A new order's first revision takes [usual], its customer's usual method, as the server writes it: unless its
   /// first save [named] the method, as a method or as none.
   void takeUsualMethod(String? usual, {required bool named}) {
@@ -201,6 +208,7 @@ CustomerOrder demoOrderView(
         'superseded': r.superseded,
         'payment_term_profile_id': r.termsProfileId,
         'header': r.header,
+        'line_origins': r.origins,
       },
   ],
 });

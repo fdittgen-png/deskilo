@@ -47,6 +47,7 @@ class DemoQuoteDecisions {
     return (
       subjectId: q.subjectId,
       reference: q.reference,
+      revision: accepted.revision,
       lines: accepted.lines,
       customerReference: accepted.purchaseOrder.isNotEmpty
           ? accepted.purchaseOrder

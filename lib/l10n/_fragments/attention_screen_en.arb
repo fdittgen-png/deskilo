@@ -73,5 +73,54 @@
         "type": "int"
       }
     }
+  },
+  "attentionKindYours": "Yours",
+  "@attentionKindYours": {
+    "description": "What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)"
+  },
+  "attentionTakeOfferedPlaces": "{count, plural, one{Take 1 class place offered to you before the offer ends} other{Take {count} class places offered to you before the offers end}}",
+  "@attentionTakeOfferedPlaces": {
+    "description": "What needs you: the line for class places this business offers the person from a waiting list, to take before each offer ends",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionCheckLostBookings": "{count, plural, one{Check 1 booking of yours still without an answer} other{Check {count} bookings of yours still without an answer}}",
+  "@attentionCheckLostBookings": {
+    "description": "What needs you: the line for bookings this device sent whose answer it never read; the tap opens the booking hub, which asks the server",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionPayMyDocuments": "{count, plural, one{Pay 1 document of yours} other{Pay {count} documents of yours}}",
+  "@attentionPayMyDocuments": {
+    "description": "What needs you: the line for the person's own documents of this business still to pay",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionAnswerMessageRequests": "{count, plural, one{Accept or ignore 1 message request} other{Accept or ignore {count} message requests}}",
+  "@attentionAnswerMessageRequests": {
+    "description": "What needs you: the line for first messages from people outside the person's reach, to accept or ignore",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionUnreadYours": "{part, select, placeOffers{The class places offered to you could not be read} lostBookings{Your bookings without an answer could not be read} myDocuments{Your documents to pay could not be read} messageRequests{Your message requests could not be read} other{A part of this list could not be read}}",
+  "@attentionUnreadYours": {
+    "description": "What needs you: a row saying which part of the person's own work could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
   }
 }

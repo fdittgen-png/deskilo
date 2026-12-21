@@ -229,7 +229,7 @@ class _AttentionRow extends ConsumerWidget {
     final l10n = context.l10n;
     final d = item.document;
     final (icon, title, detail, chip, onTap, verb) = switch (item.kind) {
-      AttentionKind.document => (
+      PersonalAttentionKind.document => (
         Icons.receipt_long_outlined,
         l10n.meOverviewAttentionDocumentTitle(d!.number, d.workspaceName),
         d.dueOn == null
@@ -246,7 +246,7 @@ class _AttentionRow extends ConsumerWidget {
         () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),
         l10n.meNeedsVerbPay,
       ),
-      AttentionKind.application => (
+      PersonalAttentionKind.application => (
         Icons.hourglass_top_outlined,
         item.application!.label ?? l10n.meRefUnnamed,
         l10n.meOverviewAttentionApplication(
@@ -256,7 +256,7 @@ class _AttentionRow extends ConsumerWidget {
         () => context.push(Routes.applications),
         l10n.meNeedsVerbView,
       ),
-      AttentionKind.conversation => (
+      PersonalAttentionKind.conversation => (
         Icons.forum_outlined,
         item.conversation!.title.isNotEmpty
             ? item.conversation!.title

@@ -1891,6 +1891,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerMessageRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Nachrichtenanfragen annehmen oder ignorieren',
+      one: '$count Nachrichtenanfrage annehmen oder ignorieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionAnswerRightsRequests(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1919,6 +1930,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Bestandszählungen genehmigen oder ablehnen',
       one: '$count Bestandszählung genehmigen oder ablehnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionCheckLostBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ihrer Buchungen ohne Antwort prüfen',
+      one: '$count Ihrer Buchungen ohne Antwort prüfen',
     );
     return '$_temp0';
   }
@@ -2043,6 +2065,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attentionKindWork => 'Arbeit, die wartet';
 
   @override
+  String get attentionKindYours => 'Für Sie';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2071,6 +2096,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Rechnungen ihren Zahlungen zuordnen',
       one: '1 Rechnung ihrer Zahlung zuordnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionPayMyDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ihrer Belege bezahlen',
+      one: '$count Ihrer Belege bezahlen',
     );
     return '$_temp0';
   }
@@ -2207,6 +2243,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionTakeOfferedPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count angebotene Kursplätze annehmen, bevor die Angebote enden',
+      one: '$count angebotenen Kursplatz annehmen, bevor das Angebot endet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionUnblock(int count, String feature) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2264,6 +2311,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'rightsRequests': 'Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden',
       'linkRequests': 'Die Verknüpfungsanfragen konnten nicht gelesen werden',
       'assistantAccess': 'Ihr Assistentenzugang konnte nicht gelesen werden',
+      'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadYours(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'placeOffers':
+          'Die Ihnen angebotenen Kursplätze konnten nicht gelesen werden',
+      'lostBookings':
+          'Ihre Buchungen ohne Antwort konnten nicht gelesen werden',
+      'myDocuments': 'Ihre zu zahlenden Belege konnten nicht gelesen werden',
+      'messageRequests':
+          'Ihre Nachrichtenanfragen konnten nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
     });
     return '$_temp0';
@@ -26906,6 +26968,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String lineFromQuote(String quote, String line) {
+    return 'Aus Angebot $quote, Position $line';
+  }
+
+  @override
+  String lineFromQuoteOnly(String quote) {
+    return 'Aus Angebot $quote';
+  }
+
+  @override
   String get lineNumberFix => 'Zuerst die Positionsnummern korrigieren';
 
   @override
@@ -26939,6 +27011,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lineNumberTaken =>
       'Eine andere Position dieses Dokuments hat diese Nummer';
+
+  @override
+  String get lineOriginKept =>
+      'die Angebotsposition, aus der sie stammt und die sich nicht ändern kann';
 
   @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';

@@ -30,6 +30,7 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.lineNoDigits => l.lineNumberNotDigits,
   StandaloneLineFact.lineNoRange => l.lineNumberOutOfRange,
   StandaloneLineFact.lineNoTaken => l.lineNumberTaken,
+  StandaloneLineFact.origin => l.lineOriginKept,
   _ => null,
 };
 

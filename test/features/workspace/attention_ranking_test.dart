@@ -116,9 +116,30 @@ void main() {
     // The enum IS the ranking, so a signal added to the design without
     // a place in the order fails here rather than landing at the end by
     // accident.
-    expect(AttentionKind.values, hasLength(6));
+    expect(AttentionKind.values, hasLength(7));
     expect(AttentionKind.values.first, AttentionKind.money);
-    expect(AttentionKind.values.last, AttentionKind.configuration);
+    expect(AttentionKind.values.last, AttentionKind.yours);
+  });
+
+  test('the person\'s own work comes last, after everything the business '
+      'waits on, however long it has waited and whenever it is due', () {
+    final mine = Attention(
+      kind: AttentionKind.yours,
+      subject: 'myDocuments',
+      action: AttentionAction.payMyDocuments,
+      waitingSince: _now.subtract(const Duration(days: 60)),
+      dueOn: _now.subtract(const Duration(days: 30)),
+    );
+    final ranked = rankAttention([
+      mine,
+      _item(AttentionKind.configuration),
+      _item(AttentionKind.money),
+    ]);
+    expect(ranked.map((a) => a.kind), [
+      AttentionKind.money,
+      AttentionKind.configuration,
+      AttentionKind.yours,
+    ]);
   });
 
   test('within a rank a line past its due day comes first, then by due day, '

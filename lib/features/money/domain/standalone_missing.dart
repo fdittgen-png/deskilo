@@ -26,6 +26,9 @@ enum StandaloneLineFact {
   lineNoRange('line_no_range'),
   lineNoTaken('line_no_taken'),
 
+  /// An order line naming another quote line than the one it came from, or a quote line it never came from.
+  origin('origin'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),

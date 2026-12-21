@@ -50,6 +50,14 @@ enum AttentionKind {
   /// **Configuration that is not doing what it says.** A capability
   /// switched on and held back by a missing prerequisite.
   configuration,
+
+  /// **Yours.** The person's own work in this business: a class place
+  /// offered to them, a booking whose answer was lost, their documents to
+  /// pay, message requests to answer, their assistant access ending. Last,
+  /// because the business waits on none of it: what the person owes the
+  /// business's work comes first, and a plain member, who owes it nothing,
+  /// sees only this section.
+  yours,
 }
 
 /// The verb a line asks for. The screen turns it into a sentence in the
@@ -130,6 +138,18 @@ enum AttentionAction {
 
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
+
+  /// Take the class places offered to me before their offer lapses.
+  takeOfferedPlaces,
+
+  /// Look again at my bookings whose answer this device never read.
+  checkLostBookings,
+
+  /// Pay my documents of this business that are still to pay.
+  payMyDocuments,
+
+  /// Accept or ignore the first messages of people outside my reach.
+  answerMessageRequests,
 
   /// A part of the list could not be read: the row names the part
   /// ([Attention.subject] is the source's id) and a tap reads it again. It
