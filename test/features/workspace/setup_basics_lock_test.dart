@@ -64,13 +64,22 @@ DropdownButton<String> _picker(WidgetTester tester, Finder field) =>
       find.descendant(of: field, matching: find.byType(DropdownButton<String>)),
     );
 
+/// Whether the country lookup keyed [key] can be edited.
+bool _countryEnabled(WidgetTester tester, Key key) =>
+    tester
+        .widget<TextField>(
+          find.descendant(of: find.byKey(key), matching: find.byType(TextField)),
+        )
+        .enabled ??
+    true;
+
 void main() {
   testWidgets('fixed after money: the stored country and currency show, '
       'cannot be picked, say why, and Save keeps them', (tester) async {
     final workspace = await _open(tester, moneyRecorded: true);
-    final country = find.byKey(const ValueKey('setup-basics-country-DE'));
-    expect(country, findsOneWidget, reason: 'the draft\'s France gives way');
-    expect(_picker(tester, country).onChanged, isNull);
+    const country = ValueKey('setup-basics-country-DE');
+    expect(find.byKey(country), findsOneWidget, reason: 'the draft\'s France gives way');
+    expect(_countryEnabled(tester, country), isFalse);
     expect(
       _picker(
         tester,
@@ -94,9 +103,9 @@ void main() {
   testWidgets('before money: a new country is confirmed before it is saved, '
       'and Cancel saves nothing', (tester) async {
     final workspace = await _open(tester, moneyRecorded: false);
-    final country = find.byKey(const ValueKey('setup-basics-country-FR'));
-    expect(country, findsOneWidget, reason: 'the draft is back');
-    expect(_picker(tester, country).onChanged, isNotNull);
+    const country = ValueKey('setup-basics-country-FR');
+    expect(find.byKey(country), findsOneWidget, reason: 'the draft is back');
+    expect(_countryEnabled(tester, country), isTrue);
 
     await _save(tester);
     expect(

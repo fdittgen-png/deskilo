@@ -63,4 +63,12 @@ void main() {
     expect(depositLineLabel('Massage', language: '', arrhes: false), 'Deposit: Massage');
     expect(depositLineLabel('Massage', language: 'en', arrhes: true), 'Deposit (arrhes): Massage');
   });
+
+  test('the remainder line names the deposit invoice in the business\'s language, as the server writes it', () {
+    expect(remainderLineLabel('Massage', 'F-0042', language: 'fr_FR'), 'Solde : Massage (acompte facturé n° F-0042)');
+    expect(remainderLineLabel(' Massage ', 'R-7', language: 'de'), 'Restbetrag: Massage (Anzahlungsrechnung Nr. R-7)');
+    expect(remainderLineLabel('Massage', 'F-1', language: 'es'), 'Saldo: Massage (factura de anticipo n.º F-1)');
+    expect(remainderLineLabel('Massage', 'F-1', language: 'it'), 'Saldo: Massage (fattura di acconto n. F-1)');
+    expect(remainderLineLabel('Massage', 'F-1', language: ''), 'Balance: Massage (deposit invoice no. F-1)');
+  });
 }

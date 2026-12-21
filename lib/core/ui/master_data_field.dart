@@ -75,6 +75,7 @@ class MasterDataField extends StatefulWidget {
     this.error,
     this.enabled = true,
     this.onChanged,
+    this.onPicked,
   });
 
   /// The key of the text field inside (the one tests and the recorder drive).
@@ -91,7 +92,20 @@ class MasterDataField extends StatefulWidget {
   final String? helper;
   final String? error;
   final bool enabled;
+
+  /// Called on every edit with the code the field now holds: an option's
+  /// code, or the trimmed text when it names none.
   final ValueChanged<String>? onChanged;
+
+  /// Called once the person has settled on an option: picked from the list,
+  /// or the field left holding a code or name that names one. Never called
+  /// for a partial or unknown text, and not again for the code already
+  /// settled. A form that acts on a choice (re-defaults other fields, asks
+  /// for a confirmation) listens here rather than to [onChanged], so typing
+  /// "de" on the way to "Denmark" does not choose Germany. A form that
+  /// declines the choice writes the previous code back into [controller];
+  /// the field then shows it again.
+  final ValueChanged<String>? onPicked;
 
   @override
   State<MasterDataField> createState() => _MasterDataFieldState();
@@ -103,18 +117,51 @@ class _MasterDataFieldState extends State<MasterDataField> {
   );
   late final FocusNode _focus = widget.focusNode ?? FocusNode();
 
+  /// The code last reported to [MasterDataField.onPicked], or written into
+  /// the controller by the form; a pick of the same code is not reported.
+  // Assigned in initState, not lazily: a lazy first read inside [_settle]
+  // would see the code just written and report nothing.
+  late String _settled;
+
+  /// True while this field writes the controller itself, so [_codeChanged]
+  /// can tell the person's edit from the form's.
+  bool _writing = false;
+
   String _shown(String code) =>
       optionNamed(widget.options, code)?.label ?? code;
 
   @override
   void initState() {
     super.initState();
+    _settled = widget.controller.text;
     widget.controller.addListener(_codeChanged);
     _focus.addListener(_focusChanged);
   }
 
+  /// Leaving the field settles a typed code or name that names an option.
   void _focusChanged() {
+    final option = optionNamed(widget.options, widget.controller.text);
+    if (!_focus.hasFocus && option != null) _settle(option.code);
     if (mounted) setState(() {});
+  }
+
+  /// Reports [code] to [MasterDataField.onPicked] unless it is the code
+  /// already settled.
+  void _settle(String code) {
+    if (code == _settled) return;
+    _settled = code;
+    widget.onPicked?.call(code);
+  }
+
+  /// Writes [code] into the form's controller as this field's own edit.
+  void _write(String code) {
+    if (widget.controller.text == code) return;
+    _writing = true;
+    try {
+      widget.controller.text = code;
+    } finally {
+      _writing = false;
+    }
   }
 
   @override
@@ -126,11 +173,20 @@ class _MasterDataFieldState extends State<MasterDataField> {
     super.dispose();
   }
 
-  /// The form wrote a code (a lookup result, a reset): show its label.
+  /// The form wrote a code (a lookup result, a reset, a declined pick):
+  /// show its label. While the person types, the text stays theirs, unless
+  /// it names an option other than the code the form now holds: the form
+  /// has overruled that option (a declined pick), and the field shows the
+  /// form's code instead.
   void _codeChanged() {
+    if (_writing) return;
+    _settled = widget.controller.text;
     final option = optionNamed(widget.options, widget.controller.text);
     final shown = option?.label ?? widget.controller.text;
-    if (!_focus.hasFocus && _text.text != shown) {
+    final typedOption = optionNamed(widget.options, _text.text);
+    final overruled =
+        typedOption != null && typedOption.code != widget.controller.text;
+    if ((!_focus.hasFocus || overruled) && _text.text != shown) {
       _text.text = shown;
       if (mounted) setState(() {});
     }
@@ -140,7 +196,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
   void _typed(String text) {
     final option = optionNamed(widget.options, text);
     final code = option?.code ?? text.trim();
-    if (widget.controller.text != code) widget.controller.text = code;
+    _write(code);
     widget.onChanged?.call(code);
     setState(() {});
   }
@@ -164,8 +220,14 @@ class _MasterDataFieldState extends State<MasterDataField> {
       optionsBuilder: (value) => optionsMatching(widget.options, value.text),
       onSelected: (o) {
         TaskSession.maybeOf(context)?.markChanged();
-        widget.controller.text = o.code;
+        _write(o.code);
         widget.onChanged?.call(o.code);
+        // A form that listens for a settled pick may answer it with a
+        // dialog; focus coming back from it would open the list of the
+        // option just picked again, over the fields below. The pick is
+        // done, so the field lets the focus go first.
+        if (widget.onPicked != null) _focus.unfocus();
+        _settle(o.code);
         setState(() {});
       },
       fieldViewBuilder: (context, textController, focusNode, onSubmit) =>

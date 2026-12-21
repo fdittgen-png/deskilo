@@ -21,6 +21,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/lock_confirm.dart';
 import '../../../../core/ui/setup_draft_form.dart';
@@ -56,6 +57,13 @@ class SetupBasicsStep extends ConsumerStatefulWidget {
 class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
   final _formKey = GlobalKey<FormState>();
   late final _country = ValueNotifier<String>(widget.workspace.countryCode);
+
+  /// What the country lookup holds: the accepted [_country], or what the
+  /// owner is typing or has just picked and the step has not yet accepted.
+  late final _countryText = TextEditingController(text: _country.value);
+
+  /// Why the country cannot be saved as the lookup holds it; null when it can.
+  final _countryError = ValueNotifier<String?>(null);
   late final _currency = TextEditingController(
     text: widget.workspace.currencyCode,
   );
@@ -94,6 +102,18 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _country.addListener(_showCountry);
+  }
+
+  /// Shows the accepted country in the lookup: after a draft is put back,
+  /// after the lock restores the stored one, and after a declined pick.
+  void _showCountry() {
+    if (_countryText.text != _country.value) _countryText.text = _country.value;
+  }
+
+  @override
   void didUpdateWidget(SetupBasicsStep oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Known to be fixed only now: whatever a draft put back gives way.
@@ -105,6 +125,8 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
   @override
   void dispose() {
     _country.dispose();
+    _countryText.dispose();
+    _countryError.dispose();
     _currency.dispose();
     _timezone.dispose();
     _language.dispose();
@@ -115,13 +137,15 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
   /// As on the settings screen (#2454): a country that does not offer a
   /// feature that is on asks first; the currency and the zone re-default
   /// from the catalogue, and the owner can still change them.
-  Future<void> _pickCountry(String? code) async {
-    if (code == null) return;
+  /// A declined change puts the accepted country back in the lookup.
+  Future<void> _pickCountry(String code) async {
+    _countryError.value = null;
     final lost = featuresLostInCountry(
       ref.read(enabledFeaturesSyncProvider),
       code,
     );
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
+      _showCountry();
       return;
     }
     _country.value = code;
@@ -149,8 +173,25 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
     );
   }
 
+  /// Whether the lookup holds the accepted country, once a country typed
+  /// but not yet settled (Save pressed while the field still has the
+  /// focus) has gone through [_pickCountry]. A text that names no country
+  /// is refused in the field; a stored country the catalogue does not list
+  /// is the accepted one and saves unchanged.
+  Future<bool> _countryAccepted() async {
+    final typed = _countryText.text.trim();
+    if (typed == _country.value) return true;
+    if (!CountryCatalog.isKnown(typed)) {
+      _countryError.value = context.l10n.masterDataUnlisted;
+      return false;
+    }
+    await _pickCountry(typed.toUpperCase());
+    return _country.value == typed.toUpperCase();
+  }
+
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (!await _countryAccepted() || !mounted) return;
     final l10n = context.l10n;
     final answers = _answers;
     if (!await _confirmLocale(answers) || !mounted) return;
@@ -192,15 +233,17 @@ class _SetupBasicsStepState extends ConsumerState<SetupBasicsStep> {
           workspaceId: widget.workspace.id,
           step: 'basics',
           form: _draft,
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _busy,
-            builder: (context, busy, _) => _BasicsForm(
+          child: ListenableBuilder(
+            listenable: Listenable.merge([_busy, _countryError]),
+            builder: (context, _) => _BasicsForm(
               name: widget.workspace.name,
               country: _country,
+              countryText: _countryText,
+              countryError: _countryError.value,
               currency: _currency,
               timezone: _timezone,
               language: _language,
-              busy: busy,
+              busy: _busy.value,
               lockReason: widget.moneyLocaleLocked
                   ? context.l10n.setupLockMoneyLocaleFixed
                   : null,
@@ -219,6 +262,8 @@ class _BasicsForm extends StatelessWidget {
   const _BasicsForm({
     required this.name,
     required this.country,
+    required this.countryText,
+    required this.countryError,
     required this.currency,
     required this.timezone,
     required this.language,
@@ -229,7 +274,14 @@ class _BasicsForm extends StatelessWidget {
   });
 
   final String name;
+  /// The accepted country, which keys the lookup and the coverage notice.
   final ValueNotifier<String> country;
+
+  /// What the country lookup holds.
+  final TextEditingController countryText;
+
+  /// Why the country cannot be saved as the lookup holds it.
+  final String? countryError;
   final TextEditingController currency;
   final TextEditingController timezone;
   final ValueNotifier<String> language;
@@ -239,7 +291,7 @@ class _BasicsForm extends StatelessWidget {
   final String? lockReason;
 
   /// Null while the country is fixed.
-  final ValueChanged<String?>? onCountry;
+  final ValueChanged<String>? onCountry;
   final VoidCallback onSave;
 
   @override
@@ -258,17 +310,18 @@ class _BasicsForm extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: AppSpacing.md),
-        // Re-keyed on the code: a form field reads its initial value once,
-        // and a declined change must show the stored country again.
+        // The text field is keyed on the accepted code, so a test or the
+        // recorder finds the field by the country the step holds.
         ValueListenableBuilder<String>(
           valueListenable: country,
-          builder: (context, code, _) => AppDropdownField<String>(
-            key: ValueKey('setup-basics-country-$code'),
+          builder: (context, code, _) => CountryField(
+            controller: countryText,
+            textKey: ValueKey('setup-basics-country-$code'),
             label: l10n.workspaceCountryLabel,
             helper: lockReason,
-            value: CountryCatalog.countries.any((c) => c.code == code) ? code : null,
-            items: [for (final c in CountryCatalog.countries) (c.code, localizedCountryName(l10n, c.code))],
-            onChanged: busy ? null : onCountry,
+            error: countryError,
+            enabled: !busy && onCountry != null,
+            onPicked: onCountry,
           ),
         ),
         // What the chosen country's filing and e-invoicing can do in this build, before the owner saves it: the

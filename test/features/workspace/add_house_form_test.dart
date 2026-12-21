@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_workspace_context.dart';
 
@@ -39,7 +40,11 @@ Organisation _organisation(HouseRole role) => Organisation(
 );
 
 Future<(FakeOrganisationRepository, List<HouseRequest>, ValueGetter<String?>)>
-_open(WidgetTester tester, {HouseRole role = HouseRole.owner}) async {
+_open(
+  WidgetTester tester, {
+  HouseRole role = HouseRole.owner,
+  Locale? locale,
+}) async {
   final requests = <HouseRequest>[];
   final repository = FakeOrganisationRepository(
     organisations: [_organisation(role)],
@@ -76,6 +81,7 @@ _open(WidgetTester tester, {HouseRole role = HouseRole.owner}) async {
       ),
     ),
     size: const Size(420, 1400),
+    locale: locale,
     overrides: [
       organisationRepositoryProvider.overrideWithValue(repository),
       testReadyWorkspaceContext(),
@@ -153,6 +159,39 @@ void main() {
     expect(created(), 'house-${requests.single.requestId}');
     final o = (await repository.myOrganisations()).single;
     expect(o.houseOf(created()!)?.name, 'Atelier Wien');
+  });
+
+  testWidgets('the country is picked in the lookup, named in the reader\'s '
+      'language, and the house is made with its code', (tester) async {
+    final (_, requests, _) = await _open(tester, locale: const Locale('de'));
+    const country = ValueKey('house-add-country');
+
+    final label = await pickInCountryLookup(tester, country, 'Ital', 'IT');
+
+    expect(label, 'Italien · IT');
+    expect(countryLookupShown(tester, country), 'Italien · IT');
+    await tester.enterText(
+      find.byKey(const ValueKey('house-add-name')),
+      'Atelier Milano',
+    );
+    await tester.tap(find.byKey(const ValueKey('house-add-submit')));
+    await tester.pumpAndSettle();
+    expect(requests.single.country, 'IT');
+    expect(requests.single.currency, CountryCatalog.lookup('IT')!.currencyCode);
+  });
+
+  testWidgets('a typed text that names no country is refused, and no house '
+      'is made', (tester) async {
+    final (_, requests, _) = await _open(tester);
+    const country = ValueKey('house-add-country');
+    await tester.enterText(countryLookupText(country), 'Atlantis');
+    await tester.enterText(
+      find.byKey(const ValueKey('house-add-name')),
+      'Atelier Atlantis',
+    );
+    await tester.tap(find.byKey(const ValueKey('house-add-submit')));
+    await tester.pumpAndSettle();
+    expect(requests, isEmpty);
   });
 
   testWidgets('only the head\'s owner makes a house, and the refusal is said', (

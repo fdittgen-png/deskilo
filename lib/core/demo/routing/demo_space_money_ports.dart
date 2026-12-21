@@ -12,6 +12,7 @@ import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
 import '../data/money/demo_settlement_reviews.dart';
 import '../demo_fixture.dart';
+import '../seed/demo_deposit_outcomes.dart' show demoKeptDepositKey;
 import 'demo_late_deposits.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
@@ -59,6 +60,8 @@ List<Override> demoMoneyPortOverrides(
   ...demoSessionOverrides(
     money,
     (ref) => ref.read(currentWorkspaceProvider).value?.timezone,
+    // #3637 -- a kept deposit is treated as the business's settings say, a choice on the services page applying at once
+    (ref, ws) async => '${(await ref.read(settingsSourceProvider).load(ws)).effective[demoKeptDepositKey] ?? ''}',
   ),
   // #3637 -- the deposits paid after their hold ended
   lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),

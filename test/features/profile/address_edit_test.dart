@@ -8,13 +8,13 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/ui/app_text_field.dart';
-import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
@@ -157,12 +157,8 @@ void main() {
     expect(text('last-name'), 'Dupont');
     expect(text('street'), '5 Place du Marché');
     expect(
-      tester
-          .widget<AppDropdownField<String>>(
-            find.byKey(const ValueKey('personal-info-country')),
-          )
-          .value,
-      'DE',
+      countryLookupShown(tester, const ValueKey('personal-info-country')),
+      'Germany · DE',
     );
   });
   testWidgets('a stored country the catalogue does not offer is shown and saved as it was read', (tester) async {
@@ -185,10 +181,9 @@ void main() {
     await pumpSettings(tester, profile);
     await openForm(tester);
     expect(
-      tester
-          .widget<AppDropdownField<String>>(find.byKey(const ValueKey('personal-info-country')))
-          .value,
-      'BR',
+      countryLookupShown(tester, const ValueKey('personal-info-country')),
+      'Brazil · BR',
+      reason: 'an address names any country of the postal list',
     );
 
     await type(tester, 'company', 'Souza Lda');
