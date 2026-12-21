@@ -12,6 +12,7 @@ declare
   v_rev public.customer_order_revisions;
   v_dry jsonb;
   v_frozen jsonb;
+  v_currency text;
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
@@ -44,6 +45,18 @@ begin
        set reference = public.next_document_number(p_workspace_id, 'order')
      where id = v_o.id returning * into v_o;
   end if;
+  -- the totals are priced in the business's currency: an order stated in another one is not confirmed, so the
+  -- frozen totals are always in the order's currency. A draft saved before the currency was stated is in the one the
+  -- order was confirmed in, else the business's.
+  v_currency := coalesce(v_rev.header ->> 'currency',
+    (select public.customer_order_revision_currency(r) from public.customer_order_revisions r
+      where r.order_id = v_o.id and r.status = 'confirmed' order by r.revision desc limit 1),
+    (select w.currency_code from public.workspaces w where w.id = p_workspace_id));
+  if v_currency is distinct from (v_dry #>> '{result,currency}') then
+    raise exception 'the order is in another currency than the business prices in' using errcode = 'DKQ06',
+      detail = 'currency';
+  end if;
+  v_rev.header := v_rev.header || jsonb_build_object('currency', v_currency);
   v_frozen := jsonb_build_object(
     'reference', v_o.reference, 'revision', v_rev.revision, 'subject_id', v_o.subject_member_id,
     'ordered_on', v_rev.ordered_on, 'requested_on', v_rev.requested_on,
@@ -58,11 +71,12 @@ begin
      set superseded_at = now()
    where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
   update public.customer_order_revisions set
-    status = 'confirmed', frozen = v_frozen, confirmed_at = now(), confirmed_by_member_id = v_actor.id,
+    status = 'confirmed', frozen = v_frozen, header = v_rev.header,
+    confirmed_at = now(), confirmed_by_member_id = v_actor.id,
     content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
    where id = v_rev.id returning * into v_rev;
   update public.customer_orders set status = 'confirmed' where id = v_o.id;
   return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
                             'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
-end
+end;
 $function$

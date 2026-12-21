@@ -67,6 +67,9 @@ class OrderSummaryCard extends StatelessWidget {
             if (shown.requestedOn case final day?)
               Text(l10n.orderWantedBy(quoteDate(context, day)), key: const ValueKey('order-wanted-by'), style: quiet),
             if (shown.buyerReference.isNotEmpty) Text(l10n.quoteReferenceLine(shown.buyerReference), style: quiet),
+            // the currency every price of the order is in, as the server states it
+            if (shown.currency case final currency?)
+              Text(l10n.orderCurrencyLine(currency), key: const ValueKey('order-currency'), style: quiet),
           ],
           // #4623 SO2 -- the quote it was made from, one tap away
           if ((order.originQuoteId, order.originQuoteReference) case (final quoteId?, final reference?))
@@ -129,7 +132,7 @@ class OrderLinesCard extends StatelessWidget {
                 Text(numberedLineText(line)),
                 // #5002 -- as a quote words its line: the quantity with its unit, the price as money
                 Text(
-                  quoteLineText(l10n, appFormatOf(context), line, shown.totals?.currency ?? appFormatOf(context).currencyCode),
+                  quoteLineText(l10n, appFormatOf(context), line, shown.currency ?? appFormatOf(context).currencyCode),
                   style: quiet,
                 ),
               ],

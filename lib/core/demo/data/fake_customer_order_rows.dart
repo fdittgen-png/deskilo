@@ -54,6 +54,13 @@ class DemoOrderRevision {
 
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];
+
+  /// The currency the revision is in: the one its header states, else the business's [business], as the server reads
+  /// a revision that states none.
+  String currencyOr(String business) => switch (header['currency']) {
+    final String code => code,
+    _ => business,
+  };
 }
 
 /// What kind a Demo order is, with the order it returns or the project it is for.

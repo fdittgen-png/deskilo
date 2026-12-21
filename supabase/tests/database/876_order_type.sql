@@ -126,8 +126,8 @@ select is(pg_temp.read(current_setting('o.plain')::uuid) -> 'returns_order_id', 
 -- ── T5: the kind changes before the first confirmation, never after ──
 select set_config('o.a', pg_temp.order_of(pg_temp.save(null, null, '{"order_type": "retail"}'))::text, false);
 select is(pg_temp.kind(current_setting('o.a')::uuid), 'retail', 'a new order saved as retail is a retail order');
-select is(pg_temp.read(current_setting('o.a')::uuid) #> '{revisions,0,header}', '{}'::jsonb,
-  'the kind is the order''s column: the revision''s header keeps none of its keys');
+select is(pg_temp.read(current_setting('o.a')::uuid) #> '{revisions,0,header}', '{"currency": "EUR"}'::jsonb,
+  'the kind is the order''s column: the revision''s header keeps none of its keys, only the currency');
 select is(pg_temp.code(pg_temp.save(current_setting('o.a')::uuid, 1, '{"order_type": "sales"}')), 'ok',
   'the kind changed in the first draft: accepted');
 select is(pg_temp.kind(current_setting('o.a')::uuid), 'sales', 'the order is a sales order now');

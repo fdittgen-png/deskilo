@@ -16,6 +16,7 @@
 | Revision | One version of the order's content: the working draft, or a confirmed one frozen with its totals | `(order_id, revision)` |
 | Header | The header fields of a revision that are keys of one object, not columns | `customer_order_revisions.header` |
 | Kind | What kind the order is: `sales`, `return`, `project` or `retail`, with the order a return order takes goods back from and the project a project order is for | `customer_orders.order_type`, `returns_order_id`, `project_id` |
+| Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -68,6 +69,14 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | A return order names a confirmed or invoiced order of the same customer that is no return order | `customer_order_return_check` (DKQ06 `returns_order_id`) |
 | A return line names a line of that order's revision in force and takes back no more than was delivered less what the other return orders not cancelled hold | `customer_order_return_check` at save and at confirmation (DKQ12) |
 | All kinds share the `order` number series | `save_customer_order_draft_v1` |
+| Every save states the draft's currency in its header: the one sent, else the one the draft states, else the one the order was confirmed in, else the business's; an amendment copies it and an order made from a quote states the business's | `customer_order_currency_set`, `amend_customer_order_v1`, `create_order_from_quote_v1` |
+| A currency is a code of the currency reference, written as the reference writes it | `customer_order_header_clean` (DKQ06 `currency`) |
+| An order is in the business's currency; a currency other than that is refused unless the order was confirmed in it before the business's currency changed | `customer_order_currency_set` (DKQ06 `currency`) |
+| The currency is fixed from the first confirmation on, also in an amended draft | `customer_order_currency_set` (DKQ03 `currency`) |
+| A line has no currency of its own, not even the order's | `save_customer_order_draft_v1` (DKQ06 `line_<n>_currency`) |
+| The frozen totals are in the order's currency: a revision the issuer would price in another one is not confirmed; the confirmed header states it | `confirm_customer_order_v1` (DKQ06 `currency`) |
+| A revision written before the currency was stated is never rewritten: it reads the currency its frozen totals name, else the business's | `customer_order_revision_currency`, read by `customer_order_json` |
+| The list adds up amounts of one currency only | the records table's totals per currency |
 
 ## Processing
 
@@ -88,6 +97,10 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   filter by kind.
 - `supabase/tests/database/877_order_return.sql`: what a return order names and takes back, and that it is never
   delivered or invoiced.
+- `supabase/tests/database/878_order_currency.sql`: the currency stated, refused and fixed.
+- `supabase/tests/database/879_order_currency_readers.sql`: revisions written before, the list and the order of a quote.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
+- `test/features/money/customer_order_currency_test.dart`: the currency read, shown on the list, the order and the
+  editor, and the list's totals per currency.
