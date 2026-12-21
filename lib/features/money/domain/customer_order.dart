@@ -20,6 +20,8 @@ import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
+// an order's one-time customer is written with the customer form's party and checked by its rules
+export 'billing_customer.dart' show BillingPartyDraft, validateBillingParty;
 // the header store of a revision, and how the order is paid
 export 'customer_order_header.dart';
 export 'customer_order_payment.dart';

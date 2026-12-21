@@ -245,9 +245,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _check('saveDraft', write: true);
     final on = input.orderedOn ?? _today;
     final wanted = input.requestedOn;
-    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(addCalendarDays(on, orderLongestWaitDays)))) {
-      throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
-    }
+    _checkRequestedOn(on, wanted);
     final party = input.oneTimeParty;
     final made = await _oneTimeSubject(workspaceId, input, orderId);
     // as the server: the request that already made its order answers that order
@@ -265,14 +263,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final rev = o.revisions.last;
     if (rev.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     if (orderId != null && expectedVersion != rev.version) throw const OrderRefusal(OrderRefusalKind.stale);
-    // as the server: a draft never confirmed edits its one-time customer's party; from the first confirmation it may not
-    if (orderId != null && party != null) {
-      final port = oneTimeCustomers!;
-      if (o.status != OrderStatus.draft || !port.isOneTime(workspaceId, subject)) {
-        throw const OrderRefusal(OrderRefusalKind.state, missing: ['one_time_customer']);
-      }
-      await port.editOneTime(workspaceId, subject, party);
-    }
+    if (orderId != null && party != null) await _editOneTime(workspaceId, o, party);
     // as the server: a new order takes its customer's usual method unless its first save names one, or none
     if (orderId == null) {
       rev.takeUsualMethod(usualMethodOf(workspaceId, o.subjectId), named: input.header?.statesPaymentMethod ?? false);
@@ -304,6 +295,23 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       rev.version++;
     }
     return OrderSaved(orderId: o.id, revision: rev.revision, version: rev.version);
+  }
+
+  /// Refuses a requested date before the order's day or past the longest wait after it, as the server does.
+  static void _checkRequestedOn(DateTime on, DateTime? wanted) {
+    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(addCalendarDays(on, orderLongestWaitDays)))) {
+      throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
+    }
+  }
+
+  /// Edits the party of [o]'s one-time customer, as the server does for a draft never confirmed; from the first
+  /// confirmation, or for a customer of the list, the edit is refused.
+  Future<void> _editOneTime(String workspaceId, DemoOrderRow o, BillingPartyDraft party) async {
+    final port = oneTimeCustomers!;
+    if (o.status != OrderStatus.draft || !port.isOneTime(workspaceId, o.subjectId)) {
+      throw const OrderRefusal(OrderRefusalKind.state, missing: ['one_time_customer']);
+    }
+    await port.editOneTime(workspaceId, o.subjectId, party);
   }
 
   @override
@@ -387,10 +395,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     }
   }
 
-  /// The customer a save names, as the server reads it: [input]'s customer, or the one-time customer its party makes
-  /// (a new order) or names (the draft of [orderId]); with the order a request already made, when it made one. A party
-  /// with the one-time customers unset is refused as switched off, a party without a name as incomplete, and a new order
-  /// naming a one-time customer as a state that does not allow it.
+  /// The customer a save names, as the server reads it: [input]'s customer, or the one-time customer its party
+  /// makes (a new order) or names (the draft of [orderId]); with the order a request already made, when it made
+  /// one. A party with the one-time customers unset is refused as switched off, a party without a name as
+  /// incomplete, and a new order naming a one-time customer as a state that does not allow it.
   Future<({String? subject, DemoOrderRow? order})> _oneTimeSubject(
     String workspaceId,
     OrderDraftInput input,
@@ -411,7 +419,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     }
     if (orderId != null) return (subject: named ?? _find(workspaceId, orderId).subjectId, order: null);
     if (named != null) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: [oneTimePartyFact]);
-    final requestId = input.requestId ?? (throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['request_id']));
+    final requestId =
+        input.requestId ?? (throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['request_id']));
     final id = await port.makeOneTime(workspaceId, party, requestId: requestId);
     final table = _of(workspaceId);
     final had = [for (var i = 0; i < table.length; i++) table[i]].where((o) => o.subjectId == id).firstOrNull;

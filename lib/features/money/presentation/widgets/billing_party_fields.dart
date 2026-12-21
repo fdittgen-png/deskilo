@@ -14,7 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 
 /// The field key under which the region's problem is shown.
-const billingPartyRegionKey = 'billing-customer-region';
+const _regionKey = 'billing-customer-region';
 
 /// The fields of one billing party being entered: their controllers, the region chosen and the region's problem.
 class BillingPartyFields {
@@ -77,8 +77,8 @@ class BillingPartyFields {
     final region = regionProblem();
     regionError = region == null ? null : regionRefusalText(l10n, region);
     return {
-      for (final e in validateBillingParty(read()).entries) e.key: billingPartyProblemText(l10n, e.value),
-      billingPartyRegionKey: ?regionError,
+      for (final e in validateBillingParty(read()).entries) e.key: _problemText(l10n, e.value),
+      _regionKey: ?regionError,
     };
   }
 
@@ -178,7 +178,7 @@ class BillingPartyFields {
     if (fields.text('country').trim().isNotEmpty)
       AddressRegionField(
         key: ValueKey('billing-customer-region-${fields.text('country').trim().toUpperCase()}'),
-        fieldKey: billingPartyRegionKey,
+        fieldKey: _regionKey,
         country: fields.text('country').trim().toUpperCase(),
         value: _subdivision,
         error: regionError,
@@ -233,7 +233,7 @@ class BillingPartyFields {
 }
 
 /// How a problem of a party is said under its field.
-String billingPartyProblemText(AppLocalizations l10n, BillingPartyProblem problem) => switch (problem) {
+String _problemText(AppLocalizations l10n, BillingPartyProblem problem) => switch (problem) {
   BillingPartyProblem.nameMissing => l10n.billingCustomerNameNeeded,
   BillingPartyProblem.countryInvalid => l10n.billingCustomerCountryInvalid,
   BillingPartyProblem.vatIdInvalid => l10n.billingCustomerVatInvalid,

@@ -357,6 +357,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ],
           customerLead: offersOneTime && _form.orderId == null
               ? OrderOneTimeCustomerSwitch(
+                  key: const ValueKey('order-one-time-customer'),
                   value: oneTime.on,
                   onChanged: _form.busy
                       ? null
@@ -367,7 +368,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
                 )
               : null,
           customerOverride: offersOneTime && oneTime.on
-              ? OrderOneTimeCustomerFields(state: oneTime, locked: _form.busy, onChanged: _form.changed)
+              ? OrderOneTimeCustomerFields(
+                  key: const ValueKey('order-one-time-form'),
+                  state: oneTime,
+                  locked: _form.busy,
+                  onChanged: _form.changed,
+                )
               : null,
           startShown: doc.startOn(today),
           endShown: doc.endDate,

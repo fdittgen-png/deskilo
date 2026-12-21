@@ -69,7 +69,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     final id = await create(workspaceId, draft, requestId: requestId);
     if (!again) {
       final rows = of(workspaceId);
-      final at = rows.indexWhere((p) => p.subjectId == id);
+      final at = _at(rows, id, null);
       rows[at] = _copy(rows[at], oneTime: true);
     }
     return id;
