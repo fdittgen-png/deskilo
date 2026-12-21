@@ -173,6 +173,21 @@ abstract class ReservationRepository {
     required DateTime endsAt,
   });
 
+  /// Moves MY booking still to come to the seat [seatId] in one step
+  /// (`move_reservation`) and, when given, to the new window
+  /// [startsAt]–[endsAt] (else the booking keeps its times). The server also
+  /// moves onto a whole desk, office or level; the app's plan picker offers
+  /// seats, so this asks for a seat. The booking keeps its id, so nothing is
+  /// cancelled and the place cannot be lost between two writes. Refuses with a
+  /// `ReservationRefused` a place taken or blocked in the window, a booking
+  /// that has started (DKK43) or one a decision is pending on (DKK44).
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  });
+
   /// Books a recurring series; the backend expands instances and reports
   /// conflicts as skipped.
   /// Exactly one of [seatId], [deskId], [officeId], [levelId] (0065):

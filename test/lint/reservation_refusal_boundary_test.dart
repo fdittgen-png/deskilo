@@ -79,6 +79,7 @@ void main() {
       'check_out_reservation',
       'cancel_reservation',
       'update_reservation',
+      'move_reservation',
       'kiosk_identify',
       'kiosk_act',
       'create_series',

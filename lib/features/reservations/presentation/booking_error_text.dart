@@ -110,6 +110,10 @@ final Map<String, _Words> _words = {
   DkCode.dkk39: (l, _, _, _) => l.spaceRentalCustomerGone, // #4690
   DkCode.dkk40: (l, _, _, _) => l.spaceRentalOff, // #4690
   DkCode.dkk41: (l, _, _, _) => l.spaceRentalBadPlace, // #4690
+  DkCode.dkk43: (l, _, _, _) => l.bookingStartedKeepsPlace,
+  DkCode.dkk44: (l, _, _, _) => l.bookingAwaitingDecisionKeepsPlace,
+  DkCode.dkk45: (l, _, _, _) => l.bookingSpaceNeedsApprovalNotMoved,
+  DkCode.dkk46: (l, _, _, _) => l.bookingRentedKeepsPlace,
 };
 
 /// #814 — the SAME sentences, for a refusal the client foresaw. A

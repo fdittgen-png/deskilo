@@ -11,11 +11,13 @@ import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart' show PlanCanvasMetrics;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/domain/reservation_repository.dart';
 import 'package:deskilo/features/reservations/domain/series_preview.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/reservation_place_picker.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -42,9 +44,21 @@ class _Counting extends FakeReservationRepository {
   int updateCalls = 0;
   int seriesCalls = 0;
   int convertCalls = 0;
+  int moveCalls = 0;
 
   /// Every write this installation received.
-  int get writes => createCalls + updateCalls + seriesCalls + convertCalls;
+  int get writes => createCalls + updateCalls + seriesCalls + convertCalls + moveCalls;
+
+  @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) {
+    moveCalls++;
+    return super.movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
+  }
 
   @override
   Future<void> updateTimes(
@@ -125,6 +139,14 @@ class _SwitchingReservations extends FakeReservationRepository {
 
   @override
   Future<void> cancel(String reservationId) => _pick().cancel(reservationId);
+
+  @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) => _pick().movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
 
   @override
   Future<void> updateTimes(
@@ -233,6 +255,9 @@ class _Two {
   final a = _Counting();
   final b = _Counting();
   final eventsA = FakeEventRepository();
+
+  /// The plan both installations show: the seeded seat, and a free one beside it the move cases pick.
+  late final plan = FakeFloorPlanRepository()..seedSmallPlan();
   final eventsB = FakeEventRepository();
   String selected = 'inst-a';
 
@@ -247,7 +272,7 @@ class _Two {
 
   List<Override> get overrides => [
     ...standardTestOverrides(
-      floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
+      floorPlan: plan,
       reservations: shown,
       events: shownEvents,
       workspace: granularity == null
@@ -653,6 +678,79 @@ void main() {
       expect(two.a.updateCalls, 1);
       expect(two.a.reservations.single.endsAt, _Two.berlin(12));
       expect(two.b.writes, 0);
+    });
+  });
+
+  group('the booking detail sheet: change place', () {
+    /// A second seat on the small plan's desk, footprint (10,2)..(16,6): free tomorrow.
+    _Two withFreeSeat() {
+      final two = _Two();
+      final seeded = two.plan.seats.single;
+      two.plan.seats.add(seeded.copyWith(id: 'seat-free', name: 'A2', x: 10));
+      return two;
+    }
+
+    /// Opens the plan picker from the detail sheet of the booking.
+    Future<void> openPicker(WidgetTester tester, _Two two) async {
+      await _pumpSheet(tester, two, two.a.reservations.single);
+      await tester.tap(find.byKey(const ValueKey('reservation-change-place')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReservationPlacePicker), findsOneWidget);
+    }
+
+    /// The centre of the free seat on the picker's plan, transform-aware like the hub's seatCenter.
+    Offset freeSeat(WidgetTester tester) {
+      const canvas = ValueKey('reservation-move-plan-canvas');
+      final topLeft = tester.getTopLeft(find.byKey(canvas));
+      final scale = (tester.getTopRight(find.byKey(canvas)).dx - topLeft.dx) /
+          (PlanCanvasMetrics.cells * PlanCanvasMetrics.cellSize);
+      return topLeft + const Offset(13 * PlanCanvasMetrics.cellSize, 4 * PlanCanvasMetrics.cellSize) * scale;
+    }
+
+    testWidgets('ReservationDetailActions.changePlace, picked after the '
+        'switch, writes to neither installation', (tester) async {
+      final two = withFreeSeat();
+      await openPicker(tester, two);
+      two.switchToB(tester);
+      await tester.pump();
+      await tester.tapAt(freeSeat(tester));
+      await tester.pumpAndSettle();
+
+      expect(two.a.writes, 0);
+      expect(two.b.writes, 0);
+      expect(two.a.reservations.single.seatId, 'seat-4');
+      expect(find.text(_en.reservationContextChanged), findsOneWidget);
+      expect(find.text(_en.reservationMovedSnack), findsNothing);
+    });
+
+    testWidgets('in an unchanged context the move takes A\'s booking to the '
+        'picked seat, the same booking', (tester) async {
+      final two = withFreeSeat();
+      await openPicker(tester, two);
+      await tester.tapAt(freeSeat(tester));
+      await tester.pumpAndSettle();
+
+      expect(two.a.moveCalls, 1);
+      expect(two.b.writes, 0);
+      final moved = two.a.reservations.single;
+      expect((moved.id, moved.seatId, moved.status), ('r-mine', 'seat-free', ReservationStatus.reserved));
+    });
+
+    testWidgets('the booking\'s own seat is refused in the picker, which stays open, and nothing is sent', (
+      tester,
+    ) async {
+      final two = withFreeSeat();
+      await openPicker(tester, two);
+      // the seeded seat, footprint (2,2)..(8,6), eight cells left of the free one
+      final scale = (freeSeat(tester) - tester.getTopLeft(find.byKey(const ValueKey('reservation-move-plan-canvas'))))
+              .dx /
+          (13 * PlanCanvasMetrics.cellSize);
+      await tester.tapAt(freeSeat(tester) - const Offset(8 * PlanCanvasMetrics.cellSize, 0) * scale);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('reservation-move-seat-taken')), findsOneWidget);
+      expect(find.byType(ReservationPlacePicker), findsOneWidget);
+      expect(two.a.writes, 0);
     });
   });
 
