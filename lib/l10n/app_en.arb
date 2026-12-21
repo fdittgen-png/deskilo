@@ -40700,6 +40700,27 @@
   "@orderConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderCurrencyFact": "the currency, which is the business's and stays the one the order was confirmed in",
+  "@orderCurrencyFact": {
+    "description": "what an order refused for its currency lacks, inside the sentence that says the order is not complete"
+  },
+  "orderCurrencyField": "Currency",
+  "@orderCurrencyField": {
+    "description": "the label of the order editor's field that shows the currency every price of the order is in"
+  },
+  "orderCurrencyHelper": "Every price of the order is in this currency. It is fixed once the order is confirmed.",
+  "@orderCurrencyHelper": {
+    "description": "under the order's currency field in the editor: what the currency means for the prices, and that it no longer changes after the first confirmation"
+  },
+  "orderCurrencyLine": "Currency: {currency}",
+  "@orderCurrencyLine": {
+    "description": "on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Sales order",
   "@orderDocName": {
     "description": "sales orders: the orders list, editor and page (#4623)"

@@ -30962,6 +30962,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderConfirm => 'Confirmar el pedido';
 
   @override
+  String get orderCurrencyFact =>
+      'la moneda, que es la de la empresa y sigue siendo aquella en la que se confirmó el pedido';
+
+  @override
+  String get orderCurrencyField => 'Moneda';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Todos los precios del pedido están en esta moneda. Queda fijada en cuanto se confirma el pedido.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Moneda: $currency';
+  }
+
+  @override
   String get orderDocName => 'Pedido de cliente';
 
   @override

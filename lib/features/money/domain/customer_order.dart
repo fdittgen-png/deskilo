@@ -72,6 +72,12 @@ class CustomerOrderHeader {
     _ => null,
   };
 
+  /// The header key of the order's currency, as the server names it (also in what it refuses).
+  static const currencyKey = 'currency';
+
+  /// The currency the header states, by its code; none: the server states the order's when the draft is saved.
+  String? get currency => switch (_values[currencyKey]) { final String code => code, _ => null };
+
   /// The project a project order is for, as this header names it.
   String? get projectId => switch (_values[OrderTypeKeys.project]) {
     final String id => id,
@@ -108,6 +114,7 @@ class OrderRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const CustomerOrderHeader(),
+    this.currency,
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -138,6 +145,8 @@ class OrderRevision {
       frozen: frozen,
       paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
       header: CustomerOrderHeader.fromJson(r.raw('header')),
+      currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
+          r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
     );
   }
 
@@ -173,6 +182,10 @@ class OrderRevision {
 
   /// The revision's header fields; a confirmed revision's are frozen with it.
   final CustomerOrderHeader header;
+
+  /// The currency every price of the revision is in, as the server states it (a server before that: its totals'
+  /// currency); null: none is said, and the reader takes the business's.
+  final String? currency;
 }
 
 /// An order with its revisions.
