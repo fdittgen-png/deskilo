@@ -32,6 +32,7 @@ export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
+export '../domain/appointment_reassign.dart' show AppointmentReassignPort, ReassignedAppointment; // #5348: the Demo's
 export '../domain/appointments.dart'; // #3637: the Demo's appointments answer the same port
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
@@ -50,7 +51,8 @@ export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #36
 export '../domain/session_timetable.dart' show TimetableEntry;
 export 'class_directory_provider.dart';
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
-export 'session_booking_providers.dart' show appointmentPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
+export 'session_booking_providers.dart'
+    show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
 export 'session_desk_customer_providers.dart' show deskCustomersPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253

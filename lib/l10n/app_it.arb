@@ -708,6 +708,114 @@
   "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
   "appointmentPayDeposit": "Paga",
   "appointmentPractitioner": "Con chi",
+  "appointmentReassignAction": "Riassegna",
+  "@appointmentReassignAction": {
+    "description": "the desk's appointments: hand the appointment opened to another practitioner (button and form title)"
+  },
+  "appointmentReassignBusy": "{name} non è libero alle {time}",
+  "@appointmentReassignBusy": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignBusyNext": "{name} non è libero alle {time} — prossimo orario libero: {next}",
+  "@appointmentReassignBusyNext": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignDone": "{service} è ora con {name}.",
+  "@appointmentReassignDone": {
+    "description": "the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignKeepRoom": "Mantieni {room}",
+  "@appointmentReassignKeepRoom": {
+    "description": "the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoom": "Nessuna sala è libera alle {time}",
+  "@appointmentReassignNoRoom": {
+    "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoomOfKind": "Nessuna sala «{kind}» è libera alle {time}",
+  "@appointmentReassignNoRoomOfKind": {
+    "description": "the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNobody": "Nessun altro offre questo servizio.",
+  "@appointmentReassignNobody": {
+    "description": "the desk's appointments: nobody else gives the service of the appointment opened"
+  },
+  "appointmentReassignNotDelivered": "{name} non offre {service}",
+  "@appointmentReassignNotDelivered": {
+    "description": "the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNote": "{service} del {day} alle {time} passa a un altro professionista, alla stessa ora. Il cliente mantiene la sua prenotazione.",
+  "@appointmentReassignNote": {
+    "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignPractitionerMissing": "Scelga il professionista.",
+  "@appointmentReassignPractitionerMissing": {
+    "description": "the desk's reassignment form: no practitioner chosen yet"
+  },
   "appointmentService": "Cosa",
   "appointmentTime": "Orari liberi",
   "appointmentTitle": "Prenota un appuntamento",
@@ -20876,8 +20984,16 @@
   "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
   "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti.",
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
+  "refusalSessionNoRoom": "Nessuna sala è libera a quell’ora.",
+  "@refusalSessionNoRoom": {
+    "description": "a session refusal: no room of the kind needed is free at that time"
+  },
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionNotAnEmployee": "Questa persona non è dipendente di questa attività",
+  "refusalSessionNotDelivered": "Questo professionista non offre questo servizio.",
+  "@refusalSessionNotDelivered": {
+    "description": "a session refusal: the practitioner chosen does not give the service"
+  },
   "refusalSessionNoteNotAssigned": "Questa sessione è di un altro professionista.",
   "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
   "refusalSessionOfferExpired": "Il posto tenuto per lei è passato alla persona successiva.",
@@ -20885,6 +21001,10 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Lei può prenotare solo i propri appuntamenti.",
+  "refusalSessionPractitionerBusy": "Questo professionista non è libero a quell’ora.",
+  "@refusalSessionPractitionerBusy": {
+    "description": "a session refusal: the practitioner chosen is not free at that time"
+  },
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
   "refusalSessionPurchaseCooldown": "Ha liberato un posto tenuto poco fa. Attenda {minutes, plural, one{{minutes} minuto} other{{minutes} minuti}} prima di tenere di nuovo una lezione.",

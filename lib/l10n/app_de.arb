@@ -708,6 +708,114 @@
   "appointmentNoTimes": "An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.",
   "appointmentPayDeposit": "Bezahlen",
   "appointmentPractitioner": "Mit wem",
+  "appointmentReassignAction": "Neu zuweisen",
+  "@appointmentReassignAction": {
+    "description": "the desk's appointments: hand the appointment opened to another practitioner (button and form title)"
+  },
+  "appointmentReassignBusy": "{name} ist um {time} nicht frei",
+  "@appointmentReassignBusy": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignBusyNext": "{name} ist um {time} nicht frei — nächste freie Zeit: {next}",
+  "@appointmentReassignBusyNext": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignDone": "{service} ist jetzt bei {name}.",
+  "@appointmentReassignDone": {
+    "description": "the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignKeepRoom": "{room} behalten",
+  "@appointmentReassignKeepRoom": {
+    "description": "the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoom": "Um {time} ist kein Raum frei",
+  "@appointmentReassignNoRoom": {
+    "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoomOfKind": "Um {time} ist kein Raum „{kind}“ frei",
+  "@appointmentReassignNoRoomOfKind": {
+    "description": "the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNobody": "Niemand sonst bietet diesen Service an.",
+  "@appointmentReassignNobody": {
+    "description": "the desk's appointments: nobody else gives the service of the appointment opened"
+  },
+  "appointmentReassignNotDelivered": "{name} bietet {service} nicht an",
+  "@appointmentReassignNotDelivered": {
+    "description": "the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNote": "{service} am {day} um {time} geht an einen anderen Behandler, zur selben Zeit. Der Kunde behält seine Buchung.",
+  "@appointmentReassignNote": {
+    "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignPractitionerMissing": "Wählen Sie den Behandler.",
+  "@appointmentReassignPractitionerMissing": {
+    "description": "the desk's reassignment form: no practitioner chosen yet"
+  },
   "appointmentService": "Was",
   "appointmentTime": "Freie Zeiten",
   "appointmentTitle": "Termin buchen",
@@ -20876,8 +20984,16 @@
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
+  "refusalSessionNoRoom": "Zu dieser Zeit ist kein Raum frei.",
+  "@refusalSessionNoRoom": {
+    "description": "a session refusal: no room of the kind needed is free at that time"
+  },
   "refusalSessionNotARecurrence": "Dieser Eintrag hat an diesem Tag keine Sitzung.",
   "refusalSessionNotAnEmployee": "Diese Person ist nicht bei diesem Betrieb angestellt",
+  "refusalSessionNotDelivered": "Dieser Behandler bietet diesen Service nicht an.",
+  "@refusalSessionNotDelivered": {
+    "description": "a session refusal: the practitioner chosen does not give the service"
+  },
   "refusalSessionNoteNotAssigned": "Diese Einheit gehört einer anderen leitenden Person.",
   "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
   "refusalSessionOfferExpired": "Der für Sie gehaltene Platz ist an die nächste Person gegangen.",
@@ -20885,6 +21001,10 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
+  "refusalSessionPractitionerBusy": "Dieser Behandler ist zu dieser Zeit nicht frei.",
+  "@refusalSessionPractitionerBusy": {
+    "description": "a session refusal: the practitioner chosen is not free at that time"
+  },
   "refusalSessionPractitionerService": "Diese Fachkraft bietet diese Leistung nicht an.",
   "refusalSessionPractitionerTaken": "Die Fachkraft ist zu dieser Zeit schon belegt.",
   "refusalSessionPurchaseCooldown": "Sie haben gerade einen gehaltenen Platz freigegeben. Bitte warten Sie {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}}, bevor Sie erneut einen Kurs halten.",

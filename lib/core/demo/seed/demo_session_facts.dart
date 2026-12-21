@@ -44,6 +44,18 @@ const demoStudioEmilSupplier = Supplier(
   city: 'Hove',
 );
 
+/// #5348 -- the customer Studio Brighton's appointments are booked for: its regular, Ellie Hughes.
+const demoBrightonCustomerId = 'brighton-customer-hughes';
+
+/// #5348 -- Studio Brighton's appointments of next Wednesday, one after the other, as (request id, service,
+/// practitioner, hour): Dalia's two lessons with Emil's lesson between them, then Emil's massage.
+const demoBrightonAppointmentsBooked = [
+  ('brighton-dalia-lesson-early', 'demo-studio-private-lesson', 'demo-studio-dalia', 9),
+  ('brighton-emil-lesson', 'demo-studio-private-lesson', 'demo-studio-emil', 10),
+  ('brighton-dalia-lesson-late', 'demo-studio-private-lesson', 'demo-studio-dalia', 11),
+  ('brighton-emil-massage', 'demo-studio-deep-tissue', 'demo-studio-emil', 12),
+];
+
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const demoRosterUnderWay = Duration(minutes: 30);
 const demoRosterArrivedEarly = Duration(minutes: 5);

@@ -113,6 +113,44 @@ const demoBrightonClasses = [
   ),
 ];
 
+/// Studio Brighton's two appointments, in pence, each an hour on the hour: a deep-tissue massage in the treatment room,
+/// which Emil gives, and a private lesson in a studio room, which Dalia and Emil give. The desk hands one from Emil to
+/// Dalia: the lesson she gives, never the massage she does not.
+const demoBrightonDeepTissueId = 'demo-studio-deep-tissue';
+const demoBrightonPrivateLessonId = 'demo-studio-private-lesson';
+const demoBrightonAppointments = [
+  ServiceItem(
+    id: demoBrightonDeepTissueId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Deep-tissue massage',
+    priceCents: 5500,
+    active: true,
+    durationMinutes: 60,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.appointment,
+      usualCapacity: 1,
+      roomKind: 'Treatment',
+      delivery: ServiceDelivery.onSite,
+      appointment: AppointmentTimes(step: 60),
+    ),
+  ),
+  ServiceItem(
+    id: demoBrightonPrivateLessonId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Private lesson',
+    priceCents: 4000,
+    active: true,
+    durationMinutes: 60,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.appointment,
+      usualCapacity: 1,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+      appointment: AppointmentTimes(step: 60),
+    ),
+  ),
+];
+
 /// #4578 -- the studio's passes as the till sells them: a catalogue item each, priced as the pass (demo_session_seed.dart
 /// names them as the products' till items), added with the class.
 const demoStudioPassTenId = 'demo-service-pass-ten';
