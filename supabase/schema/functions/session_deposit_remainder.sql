@@ -34,8 +34,11 @@ begin
              public.workspace_today(v_s.workspace_id),
              jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
                'line_id', md5('session_deposit_remainder:' || v_d.id::text)::uuid,
+               -- the country's word for the deposit as it stands when the remainder is issued, as the deposit line
+               -- took it when the deposit was issued
                'description', public.remainder_line_label(v_svc.name,
-                                (select i.number from public.invoices i where i.id = v_d.invoice_id), v_lang),
+                                (select i.number from public.invoices i where i.id = v_d.invoice_id), v_lang,
+                                public.deposit_is_arrhes(v_s.workspace_id)),
                'quantity', '1',
                'unit_price', trim_scale(v_left::numeric / power(10::numeric, public.currency_minor_digits(v_d.currency)))::text,
                'basis', 'gross', 'supply', 'general', 'base_quantity', '1',

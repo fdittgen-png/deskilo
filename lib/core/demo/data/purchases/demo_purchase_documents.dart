@@ -38,13 +38,16 @@ class DemoPurchaseDocuments {
 
   /// The draft [draft] saved under [requestId]: its id, the detail saved (null: a replay) and whether it is new. A
   /// draft naming a document is first refused as the server refuses an edit (`demoRefuseDraftEdit`: an unknown
-  /// purchase, another member's receipt, a change of kind, a document no longer a draft, a stale revision). Its
-  /// category, a bill's by id and a member receipt's text read as a code, is then one of the [offered] categories and
-  /// active, or the one the draft already holds (DKX01); the draft keeps the id it resolved to and the server's text.
+  /// purchase, another member's receipt, a supplier bill when the actor [mayCapture] none, a change of kind, a
+  /// document no longer a draft, a stale revision); a new draft sent with a revision is refused as stale
+  /// (`demoRefuseNewDraft`). Its category, a bill's by id and a member receipt's text read as a code, is then one of
+  /// the [offered] categories and active, or the one the draft already holds (DKX01); the draft keeps the id it
+  /// resolved to and the server's text.
   ({String id, PurchaseDetail? saved, bool added}) save(
     String requestId,
     PurchaseDraft draft, {
     List<DemoCategory>? offered,
+    bool mayCapture = true,
   }) {
     if (_b.requests[requestId] case final replay?) {
       return (id: replay, saved: null, added: false);
@@ -52,7 +55,16 @@ class DemoPurchaseDocuments {
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
     final at = _b.doc(id);
     if (draft.purchaseId != null) {
-      demoRefuseDraftEdit(_b.held, at, draft, submitter: _b.receiptSubmitter[id], actor: _b.actor());
+      demoRefuseDraftEdit(
+        _b.held,
+        at,
+        draft,
+        submitter: _b.receiptSubmitter[id],
+        actor: _b.actor(),
+        mayCapture: mayCapture,
+      );
+    } else {
+      demoRefuseNewDraft(draft);
     }
     // a new draft holds nothing yet, so a retired category is refused on it: only a draft filed before keeps one
     final held = at < 0 ? null : _b.held[at].summary.categoryId;

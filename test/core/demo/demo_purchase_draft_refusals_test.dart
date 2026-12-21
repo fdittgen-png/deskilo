@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's draft save refuses what the server's save_purchase_draft_v1 refuses before it reads the category, in the
-// server's order and with its words: an unknown purchase, another member's receipt, a change of kind, a document no
-// longer a draft and a stale revision, each a bare raise (P0001). Each case also names a category the business does not
+// server's order and with its words: an unknown purchase, another member's receipt, a supplier bill the caller may not
+// capture, a change of kind, a document no longer a draft and a stale revision, each a bare raise (P0001); a new draft
+// sent with a revision other than 0 is a stale revision too. Each case also names a category the business does not
 // offer, so the refusal proves it comes before the category check (DKX01). A refusal changes nothing. A bill saved or
 // refiled under a category keeps the text the server keeps (its label, or its code for a built-in one never renamed),
 // and the Demo's vendor figures group the bill's cost under that text.
@@ -113,6 +114,50 @@ void main() {
     );
     final after = await purchases.fetchDetail(_ws, held.summary.id);
     expect((after.revision, after.summary.grossCents), (held.revision, 4200));
+  });
+
+  test('a bill edited without the right to capture bills is refused before its kind, state, revision and category',
+      () async {
+    final held = await saved('r-1', bill(categoryId: _supplies));
+    await purchases.submitBill(_ws, held.summary.id, held.revision, 'submit-1');
+    purchases.mayCaptureBills = (_) => false;
+    // a receipt sent over a bill no longer a draft, at a stale revision and an unknown category: the right is read
+    // before all of them, as on the server
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-2', receipt(purchaseId: held.summary.id, expectedRevision: 7, category: 'nothing')),
+      _refused('not allowed to capture supplier bills'),
+    );
+    final after = await purchases.fetchDetail(_ws, held.summary.id);
+    expect((after.summary.kind, after.summary.state, after.revision), (PurchaseKind.bill, PurchaseState.pending, 1));
+  });
+
+  test('another member\'s receipt is refused as not theirs, whatever their right to capture bills', () async {
+    final mine = await saved('r-1', receipt());
+    me = 'member-2';
+    purchases.mayCaptureBills = (_) => false;
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-2', receipt(purchaseId: mine.summary.id, expectedRevision: 1)),
+      _refused('not your purchase'),
+    );
+  });
+
+  test('a member edits their own receipt without the right to capture bills', () async {
+    purchases.mayCaptureBills = (_) => false;
+    final mine = await saved('r-1', receipt());
+    final again = await saved('r-2', receipt(purchaseId: mine.summary.id, expectedRevision: 1, category: 'snacks'));
+    expect((again.revision, again.summary.category), (2, 'Snacks & drinks'));
+  });
+
+  test('a new draft sent with a revision is refused as stale before its category, and nothing is added', () async {
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-1', bill(expectedRevision: 1, categoryId: _nothing)),
+      _refused('stale revision'),
+    );
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-2', receipt(expectedRevision: 3, category: 'nothing')),
+      _refused('stale revision'),
+    );
+    expect(purchases.documents, isEmpty);
   });
 
   test('a bill keeps its category\'s text: the code of a built-in one, the label of a named one', () async {
