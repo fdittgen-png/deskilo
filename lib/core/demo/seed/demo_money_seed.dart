@@ -309,8 +309,9 @@ String _firstCreditNote(DemoMoney money, DateTime at) {
   return series.format(1, at);
 }
 
-/// France's rates (the cast lives in Pézenas): standard, two reduced, and the exempt line; #4833 every French
-/// Demo business registered for VAT charges them.
+/// France's rates (the cast lives in Pézenas): standard, two reduced, the exempt line, and the one outside the scope
+/// of VAT that a cancellation indemnity is issued at (an indemnity for a service not performed pays for no supply);
+/// #4833 every French Demo business registered for VAT charges them.
 const demoFrenchVatRates = [
   VatRate(id: 'demo-vat-20', label: 'Standard', percent: 20, isDefault: true),
   VatRate(
@@ -332,6 +333,14 @@ const demoFrenchVatRates = [
     category: 'E',
     groupKey: 'exempt',
     exemptionReason: 'Article 261 CGI',
+  ),
+  VatRate(
+    id: 'demo-vat-out',
+    label: 'Outside the scope',
+    percent: 0,
+    category: 'O',
+    groupKey: 'not_subject',
+    exemptionReason: "Hors champ d'application de la TVA",
   ),
 ];
 

@@ -71,4 +71,13 @@ void main() {
     expect(remainderLineLabel('Massage', 'F-1', language: 'it'), 'Saldo: Massage (fattura di acconto n. F-1)');
     expect(remainderLineLabel('Massage', 'F-1', language: ''), 'Balance: Massage (deposit invoice no. F-1)');
   });
+
+  test('the cancellation indemnity is worded and exempted in the business\'s language, as the server writes it', () {
+    expect(indemnityLineLabel('Massage', language: 'fr_FR'), "Indemnité d'annulation : Massage");
+    expect(indemnityLineLabel(' Massage ', language: 'de'), 'Stornoentschädigung: Massage');
+    expect(indemnityLineLabel('Massage', language: ''), 'Cancellation indemnity: Massage');
+    expect(indemnityVatReason(language: 'fr'), "Hors champ d'application de la TVA");
+    expect(indemnityVatReason(language: 'it'), 'Fuori campo IVA');
+    expect(indemnityVatReason(language: 'xx'), 'Outside the scope of VAT');
+  });
 }
