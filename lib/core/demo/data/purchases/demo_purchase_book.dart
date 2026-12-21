@@ -40,6 +40,10 @@ abstract class DemoPurchaseBook {
   /// request is answered before any category is checked; null when none are wired.
   Future<List<DemoCategory>?> offeredCategories(String workspaceId) async => expenseCategories?.call(workspaceId);
 
+  /// Whether the one acting in [workspaceId] holds the bills right (`managePurchases`), which the server asks before a
+  /// supplier bill or credit note is edited; null (a test that wires none) lets everyone, so no save is refused for it.
+  bool Function(String workspaceId)? mayCaptureBills;
+
   /// Told when an offset settles an invoice: the demo's then stands paid.
   void Function(String invoiceId, int cents)? onOffset;
 

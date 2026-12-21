@@ -5,7 +5,7 @@
 // and in New York resolve by the entry's policy -- the same instants pgTAP 674 pins for session_wall_instant.
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 TimetableEntryDraft _entry({

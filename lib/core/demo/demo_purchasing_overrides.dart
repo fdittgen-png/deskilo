@@ -69,6 +69,9 @@ List<Override> demoPurchasingOverrides(
         // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
         // until the viewer is known; the repository is built again once they are)
         ..ownOnlyFor = (() => seesAll || me == null ? null : me)
+        // read at the save, so a bill is edited only by who holds the bills right then, as the server asks it; the
+        // right is named by its wire name, so the Demo takes no more of the workspace feature than it already does
+        ..mayCaptureBills = ((_) => ref.read(myPermissionsProvider).any((p) => p.wireName == 'managePurchases'))
         // the categories the pickers offer are the ones a bill and a receipt are checked against, so a retired or
         // foreign pick is refused here as the server refuses it; a receipt keeps the text the server would keep
         ..expenseCategories = ((workspaceId) async => [
