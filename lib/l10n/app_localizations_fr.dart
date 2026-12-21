@@ -11738,6 +11738,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deploymentToProd => 'Déployer en PROD…';
 
   @override
+  String get deskCustomersChipHolding => 'Détient quelque chose';
+
+  @override
+  String get deskCustomersColHolds => 'Détient';
+
+  @override
+  String get deskCustomersColLate => 'Annulations tardives';
+
+  @override
+  String get deskCustomersColName => 'Nom';
+
+  @override
+  String get deskCustomersColNoShows => 'Absences';
+
+  @override
+  String get deskCustomersColUntil => 'Jusqu\'au';
+
+  @override
+  String get deskCustomersColVisit => 'Dernière visite';
+
+  @override
+  String get deskCustomersEmpty =>
+      'Aucun client pour l\'instant. Une personne apparaît ici dès qu\'elle est inscrite à une séance ou détient une carte.';
+
+  @override
+  String deskCustomersFrozenUntil(String name, String date) {
+    return '$name : suspendu jusqu\'au $date';
+  }
+
+  @override
+  String get deskCustomersIntro =>
+      'Les personnes qui viennent à vos séances : ce qu\'elles détiennent et jusqu\'à quand, leur dernière visite, leurs annulations tardives et leurs absences.';
+
+  @override
+  String get deskCustomersNeverCame => 'Pas encore';
+
+  @override
+  String get deskCustomersNothingHeld => 'Rien en cours';
+
+  @override
+  String get deskCustomersOwnIntro =>
+      'Vos propres clients : les personnes venues à vos séances ou que vous avez réservées, avec leur dernière visite avec vous.';
+
+  @override
+  String deskCustomersPending(String name) {
+    return '$name : paiement en attente';
+  }
+
+  @override
+  String deskCustomersSessionsLeft(String name, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left séances restantes',
+      one: '$left séance restante',
+    );
+    return '$name : $_temp0';
+  }
+
+  @override
+  String get deskCustomersTitle => 'Clientèle';
+
+  @override
   String get deskDetail => 'Table entière';
 
   @override

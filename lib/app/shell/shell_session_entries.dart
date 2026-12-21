@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../desk_planner/desk_planner.dart';
@@ -22,6 +23,9 @@ extension SessionEntries on DrawerEntries {
       // #3635 -- the roster of the day, for whoever may read rosters (the instructors, not only the planners)
       if (may(WorkspacePermission.viewRoster))
         page('drawer-session-roster', Icons.fact_check_outlined, l10n.sessionRosterTitle, Routes.sessionRoster),
+      // the studio's customers, for the desk and for a practitioner: the server scopes whom and what each reads
+      if (mayReadDeskCustomers(permissions))
+        page('drawer-session-customers', Icons.people_alt_outlined, l10n.deskCustomersTitle, Routes.sessionCustomers),
       if (staff) ...[
         // #3636 -- the week planner, at the calendar's address
         if (features.contains(WorkspaceFeature.calendarTab))

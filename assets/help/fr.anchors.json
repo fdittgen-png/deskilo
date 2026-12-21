@@ -243,6 +243,7 @@
   "user.members.client-records": "Tenir le dossier client d’un client",
   "user.sessions.roster": "Liste d'appel",
   "user.sessions.book-for-client": "Réserver pour un client",
+  "user.sessions.customers": "Clientèle",
   "user.workspace.settings.privacy-records": "Registres de confidentialité",
   "user.workspace.settings.units": "Unités de mesure",
   "user.workspace.settings.devices": "Appareils",

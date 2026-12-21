@@ -114,6 +114,8 @@ abstract final class Routes {
   /// #3635 -- the roster of the day, and one session's people with their check-in.
   static const sessionRoster = '/sessions/roster';
   static const sessionRosterOne = '/sessions/roster/:sessionId';
+  /// The studio's customers at the desk: what each holds, their visits, their late cancellations and no-shows.
+  static const sessionCustomers = '/sessions/customers';
   // #1247 — one place that answers "does anything need me?"
   static const attention = '/attention';
   /// #4518 -- the roles of a supplier's contacts.

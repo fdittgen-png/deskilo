@@ -18210,6 +18210,102 @@ abstract class AppLocalizations {
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
 
+  /// the studio's customers table: the chip that keeps the customers holding a pass or a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Holding something'**
+  String get deskCustomersChipHolding;
+
+  /// the studio's customers table: the column of what the customer holds now (passes, memberships)
+  ///
+  /// In en, this message translates to:
+  /// **'Holds'**
+  String get deskCustomersColHolds;
+
+  /// the studio's customers table: how often the customer cancelled after the deadline
+  ///
+  /// In en, this message translates to:
+  /// **'Late cancellations'**
+  String get deskCustomersColLate;
+
+  /// the studio's customers table: the name column
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get deskCustomersColName;
+
+  /// the studio's customers table: how often the customer did not come
+  ///
+  /// In en, this message translates to:
+  /// **'No-shows'**
+  String get deskCustomersColNoShows;
+
+  /// the studio's customers table: the last valid day of what the customer holds that ends first
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get deskCustomersColUntil;
+
+  /// the studio's customers table: the last session the customer came to
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit'**
+  String get deskCustomersColVisit;
+
+  /// the studio's customers table: the empty table
+  ///
+  /// In en, this message translates to:
+  /// **'No clients yet. A person appears here once booked into a session or holding a pass.'**
+  String get deskCustomersEmpty;
+
+  /// the studio's customers table: a pass frozen today and the last day of its freeze
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: frozen until {date}'**
+  String deskCustomersFrozenUntil(String name, String date);
+
+  /// the studio's customers table: the sentence above the table for the desk
+  ///
+  /// In en, this message translates to:
+  /// **'The people who come to your sessions: what they hold and until when, their last visit, their late cancellations and their no-shows.'**
+  String get deskCustomersIntro;
+
+  /// the studio's customers table: the customer never came to a session
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get deskCustomersNeverCame;
+
+  /// the studio's customers table: the customer holds no pass or membership now
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing held'**
+  String get deskCustomersNothingHeld;
+
+  /// the studio's customers table: the sentence above the table for a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Your own clients: the people who came to your sessions or whom you booked, with their last visit with you.'**
+  String get deskCustomersOwnIntro;
+
+  /// the studio's customers table: a pass sold, waiting for its payment to settle
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: awaiting payment'**
+  String deskCustomersPending(String name);
+
+  /// the studio's customers table: a pass and the sessions left on it
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {left, plural, one{1 session left} other{{left} sessions left}}'**
+  String deskCustomersSessionsLeft(String name, int left);
+
+  /// the studio's customers table: the page title and its menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get deskCustomersTitle;
+
   /// Detail-sheet line naming a whole-desk reservation
   ///
   /// In en, this message translates to:
