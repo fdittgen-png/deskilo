@@ -420,6 +420,7 @@ $patch$;
 -- The session notices job, whole: as the live function stands (1167 patched since), and for the two decision kinds an account entry that says what the
 -- decision was (`request`), kept once per notice like the others.
 -- restates 1167: 8 of 96 lines change
+-- restates 1167: 7 of 96 lines change
 create or replace function public.session_notices_dispatch(p_limit integer default 200)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
