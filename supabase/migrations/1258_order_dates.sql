@@ -279,6 +279,7 @@ declare
   v_line jsonb;
   v_idx bigint;
   v_day date;
+  v_stray boolean;
 begin
   perform public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
@@ -305,11 +306,11 @@ begin
     v_bad := v_bad || 'ship_confirmed_on'::text;
   end if;
   for v_line, v_idx in select e, i from jsonb_array_elements(v_sent) with ordinality t(e, i) loop
-    -- a line of the order, named once
-    if case when jsonb_typeof(v_line) = 'object'
-            then not coalesce((v_line ->> 'line_id') = any (v_known), false)
-                 or coalesce((v_line ->> 'line_id') = any (v_seen), false)
-            else true end then
+    -- a line of the order, named once (worked out before the IF: a CASE inside its condition does not parse)
+    v_stray := jsonb_typeof(v_line) is distinct from 'object'
+               or not coalesce((v_line ->> 'line_id') = any (v_known), false)
+               or coalesce((v_line ->> 'line_id') = any (v_seen), false);
+    if v_stray then
       v_bad := v_bad || ('line_' || v_idx || '_line_id');
       continue;
     end if;
@@ -401,6 +402,68 @@ returns boolean language sql stable set search_path = public as $fn$
              public.document_day(e ->> 'requested_on')) < public.workspace_today(o.workspace_id));
 $fn$;
 revoke execute on function public.customer_order_late(public.customer_orders) from public, anon, authenticated;
+
+-- The order [o] as its readers answer it, now with each revision's line days (`line_dates`), the order's ship day and
+-- the version a change of it names, and whether it is late. Restated whole: a third patch of its body since 1243 would
+-- be one too many to read.
+-- restates 1243
+create or replace function public.customer_order_json(o public.customer_orders)
+returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object(
+    'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
+    'origin_quote_id', o.origin_quote_id,
+    -- what kind the order is, and the order or the project it names
+    'order_type', o.order_type,
+    'returns_order_id', o.returns_order_id,
+    'returns_order_reference', (select r.reference from public.customer_orders r where r.id = o.returns_order_id),
+    'project_id', o.project_id,
+    'project_title', (select p.title from public.freelance_projects p
+                       where p.workspace_id = o.workspace_id and p.id = o.project_id),
+    'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
+    'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    -- a confirmed order whose amendment is open: the confirmed revision still holds, the change waits
+    'has_open_change', o.status = 'confirmed' and exists (
+      select 1 from public.customer_order_revisions d where d.order_id = o.id and d.status = 'draft'),
+    'created_at', o.created_datetime,
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'ordered_on', r.ordered_on, 'requested_on', r.requested_on,
+        'buyer_reference', r.buyer_reference, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
+        'currency', public.customer_order_revision_currency(r),
+        'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
+        -- each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)
+        'line_numbers', public.document_line_numbers(r.lines),
+        -- where each line came from: its quote and the quote's own line, whatever the order's number
+        'line_origins', public.customer_order_line_origins(o, r.lines),
+        -- each line's day wanted and ship day, and where each comes from
+        'line_dates', public.customer_order_line_dates(o, r),
+        'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
+    'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
+      from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
+    -- the payment of the order's invoice, read from it: none while there is no invoice
+    'payment', public.customer_order_payment(o),
+    -- the seller's ship day, moved without a revision, at the version a change names
+    'ship_confirmed_on', (select s.ship_confirmed_on from public.customer_order_ship_dates s
+                           where s.order_id = o.id and s.line_id = ''),
+    'ship_dates_version', o.ship_dates_version,
+    'late', public.customer_order_late(o),
+    'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
+      select 1 from public.customer_order_revisions r
+       cross join lateral jsonb_array_elements(r.lines) e
+       where r.order_id = o.id and r.status = 'confirmed' and r.superseded_at is null
+         and e ->> 'supply' = 'goods'
+         and (e ->> 'quantity')::numeric > coalesce((
+               select g.delivered from public.goods_delivered(o.workspace_id, 'order', o.id) g
+                where g.line_id::text = e ->> 'line_id'), 0)));
+$fn$;
+
+revoke execute on function public.customer_order_json(public.customer_orders) from public, anon, authenticated;
 
 -- The list takes the late filter. Dropped first, as the save above.
 drop function if exists public.customer_orders_v1(uuid, text, boolean, text);
@@ -511,28 +574,6 @@ $o$,
      and not exists (select 1 from jsonb_array_elements(v_rev.lines) e where e ->> 'line_id' = s.line_id);
 $n$);
   if v_def is null then raise exception '1258: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
-
-  -- the order's JSON: each revision's line days, the order's ship day and version, and whether it is late
-  v_def := pg_get_functiondef('public.customer_order_json(public.customer_orders)'::regprocedure);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$        'line_origins', public.customer_order_line_origins(o, r.lines),
-$o$,
-    $n$        'line_origins', public.customer_order_line_origins(o, r.lines),
-        -- each line's day wanted and ship day, and where each comes from
-        'line_dates', public.customer_order_line_dates(o, r),
-$n$);
-  v_def := pg_temp.anchor_replace(v_def,
-    $o$    'payment', public.customer_order_payment(o),
-$o$,
-    $n$    'payment', public.customer_order_payment(o),
-    -- the seller's ship day, moved without a revision, at the version a change names
-    'ship_confirmed_on', (select s.ship_confirmed_on from public.customer_order_ship_dates s
-                           where s.order_id = o.id and s.line_id = ''),
-    'ship_dates_version', o.ship_dates_version,
-    'late', public.customer_order_late(o),
-$n$);
-  if v_def is null then raise exception '1258: customer_order_json anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the order made from a quote: the quote's day wanted and its lines' days, those not already past

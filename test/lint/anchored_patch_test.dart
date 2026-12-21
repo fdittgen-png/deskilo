@@ -572,7 +572,6 @@ const _foundWhenWidened = {
   'upsert_site@0789',
   // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
   // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
-  'customer_quote_line_clean@0996',
   'mcp_execute_v1@0739',
   'mcp_execute_v1@0742',
   'mcp_execute_v1@0745',

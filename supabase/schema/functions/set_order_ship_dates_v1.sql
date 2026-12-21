@@ -16,6 +16,7 @@ declare
   v_line jsonb;
   v_idx bigint;
   v_day date;
+  v_stray boolean;
 begin
   perform public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
@@ -42,11 +43,11 @@ begin
     v_bad := v_bad || 'ship_confirmed_on'::text;
   end if;
   for v_line, v_idx in select e, i from jsonb_array_elements(v_sent) with ordinality t(e, i) loop
-    -- a line of the order, named once
-    if case when jsonb_typeof(v_line) = 'object'
-            then not coalesce((v_line ->> 'line_id') = any (v_known), false)
-                 or coalesce((v_line ->> 'line_id') = any (v_seen), false)
-            else true end then
+    -- a line of the order, named once (worked out before the IF: a CASE inside its condition does not parse)
+    v_stray := jsonb_typeof(v_line) is distinct from 'object'
+               or not coalesce((v_line ->> 'line_id') = any (v_known), false)
+               or coalesce((v_line ->> 'line_id') = any (v_seen), false);
+    if v_stray then
       v_bad := v_bad || ('line_' || v_idx || '_line_id');
       continue;
     end if;
