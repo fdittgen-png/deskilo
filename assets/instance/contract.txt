@@ -403,7 +403,7 @@ constraint billing_access_grants.system_company_present CHECK ((company_id IS NO
 constraint billing_parties.billing_parties_check CHECK (((company <> ''::text) OR (first_name <> ''::text) OR (last_name <> ''::text)))
 constraint billing_parties.billing_parties_city_check CHECK ((char_length(city) <= 120))
 constraint billing_parties.billing_parties_company_check CHECK ((char_length(company) <= 200))
-constraint billing_parties.billing_parties_country_code_check CHECK (((country_code = ''::text) OR (country_code ~ '^[A-Za-z]{2}$'::text)))
+constraint billing_parties.billing_parties_country_code_check CHECK (country_code_ok(country_code, true)) NOT VALID
 constraint billing_parties.billing_parties_courtesy_check CHECK ((char_length(courtesy) <= 40))
 constraint billing_parties.billing_parties_email_check CHECK ((char_length(email) <= 254))
 constraint billing_parties.billing_parties_first_name_check CHECK ((char_length(first_name) <= 120))
@@ -676,7 +676,7 @@ constraint counter_cash_reasons.system_columns_order CHECK ((modified_datetime >
 constraint counter_cash_reasons.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_country_operations.counter_country_operations_check CHECK (((outcome = 'unavailable'::text) OR (adapter IS NOT NULL)))
 constraint counter_country_operations.counter_country_operations_check1 CHECK (((outcome = 'supported'::text) OR (reason <> ''::text)))
-constraint counter_country_operations.counter_country_operations_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint counter_country_operations.counter_country_operations_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint counter_country_operations.counter_country_operations_country_code_operation_regime_key UNIQUE (country_code, operation, regime)
 constraint counter_country_operations.counter_country_operations_evidence_check CHECK ((btrim(evidence) <> ''::text))
 constraint counter_country_operations.counter_country_operations_operation_check CHECK ((operation = ANY (ARRAY['issue_receipt'::text, 'correct_receipt'::text, 'reconcile_tender'::text, 'sign_fiscal'::text, 'export_fiscal'::text, 'settle_invoice'::text])))
@@ -706,7 +706,7 @@ constraint counter_discount_approvals.counter_discount_approvals_workspace_id_fk
 constraint counter_discount_approvals.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_discount_approvals.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_evidence.counter_evidence_binding_check CHECK (((binding IS NULL) OR ((char_length(binding) >= 1) AND (char_length(binding) <= 100))))
-constraint counter_evidence.counter_evidence_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint counter_evidence.counter_evidence_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint counter_evidence.counter_evidence_kind_check CHECK ((kind ~ '^[a-z][a-z0-9_]{1,39}$'::text))
 constraint counter_evidence.counter_evidence_pkey PRIMARY KEY (id)
 constraint counter_evidence.counter_evidence_reference_check CHECK (((char_length(btrim(reference)) >= 1) AND (char_length(btrim(reference)) <= 200)))
@@ -716,7 +716,7 @@ constraint counter_evidence.counter_evidence_workspace_id_till_id_fkey FOREIGN K
 constraint counter_evidence.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_evidence.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_evidence_kinds.counter_evidence_kinds_binds_check CHECK ((binds = ANY (ARRAY['none'::text, 'release'::text, 'tse'::text])))
-constraint counter_evidence_kinds.counter_evidence_kinds_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint counter_evidence_kinds.counter_evidence_kinds_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint counter_evidence_kinds.counter_evidence_kinds_kind_check CHECK ((kind ~ '^[a-z][a-z0-9_]{1,39}$'::text))
 constraint counter_evidence_kinds.counter_evidence_kinds_pkey PRIMARY KEY (country_code, regime, kind)
 constraint counter_evidence_kinds.counter_evidence_kinds_regime_check CHECK ((regime = ANY (ARRAY['none'::text, 'register_required'::text])))
@@ -724,7 +724,7 @@ constraint counter_evidence_kinds.counter_evidence_kinds_scope_check CHECK ((sco
 constraint counter_evidence_kinds.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_exemptions.counter_exemptions_basis_check CHECK (((char_length(btrim(basis)) >= 1) AND (char_length(btrim(basis)) <= 1000)))
 constraint counter_exemptions.counter_exemptions_check CHECK ((expires_at > granted_at))
-constraint counter_exemptions.counter_exemptions_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint counter_exemptions.counter_exemptions_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint counter_exemptions.counter_exemptions_pkey PRIMARY KEY (id)
 constraint counter_exemptions.counter_exemptions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint counter_exemptions.counter_exemptions_workspace_id_granted_by_member_id_fkey FOREIGN KEY (workspace_id, granted_by_member_id) REFERENCES members(workspace_id, id)
@@ -1234,7 +1234,7 @@ constraint export_tables.export_tables_required_permission_check CHECK (((requir
 constraint export_tables.export_tables_table_name_check CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))
 constraint export_tables.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint feature_registry_entries.feature_registry_entries_check CHECK (((parent IS NULL) OR (parent <> feature_key)))
-constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR (cardinality(countries) > 0)))
+constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR ((cardinality(countries) > 0) AND country_codes_ok(countries)))) NOT VALID
 constraint feature_registry_entries.feature_registry_entries_feature_key_check CHECK ((feature_key ~ '^[A-Za-z][A-Za-z0-9]*$'::text))
 constraint feature_registry_entries.feature_registry_entries_pkey PRIMARY KEY (feature_key)
 constraint feature_registry_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -2039,7 +2039,7 @@ constraint message_stars.message_stars_pkey PRIMARY KEY (id)
 constraint message_stars.message_stars_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint message_stars.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint national_channel_acceptances.national_channel_acceptances_channel_check CHECK ((channel = ANY (ARRAY['it_sdi'::text, 'es_verifactu'::text, 'pl_ksef'::text, 'ro_efactura'::text])))
-constraint national_channel_acceptances.national_channel_acceptances_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint national_channel_acceptances.national_channel_acceptances_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint national_channel_acceptances.national_channel_acceptances_environment_check CHECK ((environment = ANY (ARRAY['sandbox'::text, 'production'::text])))
 constraint national_channel_acceptances.national_channel_acceptances_pkey PRIMARY KEY (id)
 constraint national_channel_acceptances.national_channel_acceptances_receipt_check CHECK (((jsonb_typeof(receipt) = 'object'::text) AND (receipt <> '{}'::jsonb)))
@@ -2337,7 +2337,7 @@ constraint profiles.profiles_address_check CHECK ((char_length(address) <= 400))
 constraint profiles.profiles_city_check CHECK ((char_length(city) <= 120))
 constraint profiles.profiles_clock_check CHECK ((clock = ANY (ARRAY['auto'::text, '24h'::text, '12h'::text])))
 constraint profiles.profiles_company_check CHECK ((char_length(company) <= 160))
-constraint profiles.profiles_country_code_check CHECK (((country_code = ''::text) OR (country_code ~ '^[A-Z]{2}$'::text)))
+constraint profiles.profiles_country_code_check CHECK (country_code_ok(country_code, true)) NOT VALID
 constraint profiles.profiles_courtesy_check CHECK ((courtesy = ANY (ARRAY[''::text, 'mr'::text, 'mrs'::text])))
 constraint profiles.profiles_default_workspace_id_fkey FOREIGN KEY (default_workspace_id) REFERENCES workspaces(id) ON DELETE SET NULL
 constraint profiles.profiles_default_workspace_ref_shape CHECK (((default_workspace_network_id IS NULL) OR (default_workspace_network_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text)))
@@ -3451,7 +3451,7 @@ constraint setup_step_timings.setup_step_timings_workspace_id_fkey FOREIGN KEY (
 constraint setup_step_timings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint setup_step_timings.system_company_present CHECK ((company_id IS NOT NULL))
 constraint sites.sites_city_check CHECK ((char_length(city) <= 120))
-constraint sites.sites_country_code_check CHECK ((char_length(country_code) <= 2))
+constraint sites.sites_country_code_check CHECK (country_code_ok(country_code, true)) NOT VALID
 constraint sites.sites_legal_id_check CHECK ((char_length(legal_id) <= 40))
 constraint sites.sites_name_check CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))
 constraint sites.sites_pkey PRIMARY KEY (id)
@@ -3848,7 +3848,7 @@ constraint supplier_review_candidates.system_company_present CHECK ((company_id 
 constraint suppliers.suppliers_bank_revision_check CHECK ((bank_revision >= 0))
 constraint suppliers.suppliers_city_check CHECK ((char_length(city) <= 100))
 constraint suppliers.suppliers_contact_check CHECK ((char_length(contact) <= 300))
-constraint suppliers.suppliers_country_code_check CHECK (((country_code = ''::text) OR (country_code ~ '^[A-Z]{2}$'::text)))
+constraint suppliers.suppliers_country_code_check CHECK (country_code_ok(country_code, true)) NOT VALID
 constraint suppliers.suppliers_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id)
 constraint suppliers.suppliers_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 300)))
 constraint suppliers.suppliers_order_currency_check CHECK (((order_currency IS NULL) OR (order_currency ~ '^[A-Z]{3}$'::text)))
@@ -4015,7 +4015,7 @@ constraint vat_declarations.vat_declarations_workspace_id_fkey FOREIGN KEY (work
 constraint vat_declarations.vat_declarations_workspace_id_period_start_period_end_key UNIQUE (workspace_id, period_start, period_end)
 constraint vat_filing_profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint vat_filing_profiles.system_company_present CHECK ((company_id IS NOT NULL))
-constraint vat_filing_profiles.vat_filing_profiles_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint vat_filing_profiles.vat_filing_profiles_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint vat_filing_profiles.vat_filing_profiles_facts_check CHECK ((jsonb_typeof(facts) = 'object'::text))
 constraint vat_filing_profiles.vat_filing_profiles_period_check CHECK ((period = ANY (ARRAY[''::text, 'month'::text, 'quarter'::text, 'annual'::text])))
 constraint vat_filing_profiles.vat_filing_profiles_pkey PRIMARY KEY (id)
@@ -4277,7 +4277,7 @@ constraint workspaces.system_company_present CHECK ((company_id IS NOT NULL))
 constraint workspaces.workspaces_accounting_journals_whole CHECK ((accounting_journals_problem(accounting_journals) IS NULL))
 constraint workspaces.workspaces_address_check CHECK ((char_length(address) <= 400))
 constraint workspaces.workspaces_city_check CHECK ((char_length(city) <= 60))
-constraint workspaces.workspaces_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
+constraint workspaces.workspaces_country_code_check CHECK (country_code_ok(country_code, false)) NOT VALID
 constraint workspaces.workspaces_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id)
 constraint workspaces.workspaces_currency_code_check CHECK ((currency_code ~ '^[A-Z]{3}$'::text))
 constraint workspaces.workspaces_default_locale_check CHECK ((char_length(default_locale) <= 5))
@@ -4762,6 +4762,10 @@ routine public.counter_tse_tx_brief(p_tx counter_tse_transactions) -> jsonb | fu
 routine public.counter_tse_units(p_workspace_id uuid, p_before timestamp with time zone) -> jsonb | function | invoker | stable | exec:service_role | body:c4a81f4e68ac
 routine public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:57369b56f4fe
 routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invoker | immutable | exec:service_role | body:0308d449eb90
+routine public.country_code_normalised() -> trigger | function | invoker | volatile | exec:service_role | body:10bfd5bc91e2
+routine public.country_code_ok(p_code text, p_allow_empty boolean) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:79a78296b7cd
+routine public.country_codes_ok(p_codes text[]) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0350c732d705
+routine public.country_known(p_code text, p_list text) -> boolean | function | invoker | stable | exec:service_role | body:21f1c4a4fb55
 routine public.country_papers(p_country text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:e88ec4f4583e
 routine public.courtesy_word(p_code text, p_lang text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:6ee8d303b265
 routine public.create_account_group(p_title text, p_users uuid[], p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8824f7fdaaa1
@@ -5239,7 +5243,7 @@ routine public.mark_payment_reversed(p_provider text, p_order_id text, p_reason 
 routine public.mark_purchase_order_sent_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ebd56218d67
 routine public.mark_settlement_review_handled_v1(p_review_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c126f2bf0a11
 routine public.mark_vat_declaration_submitted(p_declaration_id uuid, p_channel text, p_receipt text) -> void | function | definer | volatile | exec:authenticated,service_role | body:97151b4a926c
-routine public.master_reference_known(p_kind text, p_value text) -> boolean | function | invoker | stable | exec:service_role | body:a04a78924b98
+routine public.master_reference_known(p_kind text, p_value text) -> boolean | function | invoker | stable | exec:service_role | body:d9773975387c
 routine public.master_references_known() -> trigger | function | definer | volatile | exec:service_role | body:003c1087f8f3
 routine public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:68fcb5ce76ef
 routine public.match_einvoice(p_inbox_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:6ac76b36f56c
@@ -6888,6 +6892,7 @@ trigger bi_export_evidence.bi_export_evidence_append_only CREATE TRIGGER bi_expo
 trigger bi_export_evidence.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bi_export_evidence FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger bi_views.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.bi_views FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_access_grants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_access_grants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger billing_parties.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger billing_parties.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger billing_parties.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_parties FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger billing_party_link_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.billing_party_link_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -7343,6 +7348,8 @@ trigger privacy_data_stores.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger privacy_notice_acknowledgments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_notice_acknowledgments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger privacy_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_notices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger profile_birthdays.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.profile_birthdays FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger profiles.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
+trigger profiles.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.profiles FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger profiles.profiles_auth_locale CREATE TRIGGER profiles_auth_locale AFTER INSERT OR UPDATE OF preferred_locale, person_id ON public.profiles FOR EACH ROW EXECUTE FUNCTION profiles_auth_locale()
 trigger profiles.profiles_default_workspace_ref CREATE TRIGGER profiles_default_workspace_ref BEFORE INSERT OR UPDATE OF default_workspace_id, default_workspace_network_id ON public.profiles FOR EACH ROW EXECUTE FUNCTION profiles_default_workspace_ref()
 trigger profiles.profiles_directory_person CREATE TRIGGER profiles_directory_person BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION profile_directory_person()
@@ -7549,6 +7556,7 @@ trigger setup_step_drafts.setup_step_drafts_step_known CREATE TRIGGER setup_step
 trigger setup_step_drafts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setup_step_drafts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setup_step_timings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setup_step_timings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setup_step_timings.zzz_setup_step_timings_no_person CREATE TRIGGER zzz_setup_step_timings_no_person BEFORE INSERT OR UPDATE ON public.setup_step_timings FOR EACH ROW EXECUTE FUNCTION setup_step_timings_no_person()
+trigger sites.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.sites FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger sites.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.sites FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger sites.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sites FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger space_inquiries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.space_inquiries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -7616,6 +7624,7 @@ trigger supplier_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_colum
 trigger supplier_item_mappings.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF price_currency ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION master_references_known('price_currency', 'currency')
 trigger supplier_item_mappings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_review_candidates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_review_candidates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger suppliers.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger suppliers.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, order_currency ON public.suppliers FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?', 'order_currency', 'currency')
 trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers_payment_term_profile_follow BEFORE INSERT OR UPDATE OF payment_term_days, payment_term_profile_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_payment_term_profile_follow()
 trigger suppliers.suppliers_person_by_command CREATE TRIGGER suppliers_person_by_command BEFORE INSERT OR UPDATE OF person_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_person_by_command()
@@ -7640,6 +7649,7 @@ trigger validation_policies.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger vat_declarations.book_period_vat_close CREATE TRIGGER book_period_vat_close AFTER UPDATE OF status ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION book_period_vat_close()
 trigger vat_declarations.vat_declarations_guard CREATE TRIGGER vat_declarations_guard BEFORE INSERT OR UPDATE ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION vat_declarations_guard()
 trigger vat_declarations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_declarations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger vat_filing_profiles.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.vat_filing_profiles FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'country')
 trigger vat_filing_profiles.vat_filing_profiles_rules CREATE TRIGGER vat_filing_profiles_rules BEFORE DELETE OR UPDATE ON public.vat_filing_profiles FOR EACH ROW EXECUTE FUNCTION vat_filing_profiles_guard()
 trigger vat_filing_profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_filing_profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger vat_rates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.vat_rates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -7687,6 +7697,7 @@ trigger workspace_units.workspace_units_rules CREATE TRIGGER workspace_units_rul
 trigger workspace_units.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.workspace_units FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger workspaces.analytics_opening_hours CREATE TRIGGER analytics_opening_hours AFTER INSERT OR UPDATE OF booking_rules ON public.workspaces FOR EACH ROW EXECUTE FUNCTION analytics_workspace_changed()
 trigger workspaces.counter_journal_on_switch CREATE TRIGGER counter_journal_on_switch AFTER UPDATE OF feature_flags, country_code ON public.workspaces FOR EACH ROW EXECUTE FUNCTION counter_journal_on_switch()
+trigger workspaces.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.workspaces FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger workspaces.dunning_rules_sync_setting CREATE TRIGGER dunning_rules_sync_setting AFTER INSERT OR UPDATE OF dunning_rules ON public.workspaces FOR EACH ROW EXECUTE FUNCTION dunning_rules_sync_setting()
 trigger workspaces.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, currency_code, default_locale ON public.workspaces FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'country', 'currency_code', 'currency', 'default_locale', 'language?')
 trigger workspaces.membership_fact_directory_changed CREATE TRIGGER membership_fact_directory_changed AFTER UPDATE OF feature_flags ON public.workspaces FOR EACH ROW WHEN ((old.feature_flags IS DISTINCT FROM new.feature_flags)) EXECUTE FUNCTION membership_fact_directory_changed()
