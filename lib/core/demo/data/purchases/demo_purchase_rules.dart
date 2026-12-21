@@ -203,14 +203,15 @@ PostgrestException demoRefused(String code, String message) => PostgrestExceptio
 
 /// Refuses the save of [draft] over the document [heldAt] in [held] (-1: none) as `save_purchase_draft_v1` refuses an
 /// edit, in its order and with its bare raises (P0001, no detail): an unknown purchase, a member receipt [submitter]
-/// did not save when [actor] is someone else, a change of kind, a document no longer a draft, a stale revision.
-/// Returns normally when the save may go on to its category.
+/// did not save when [actor] is someone else, a supplier bill or credit note when the actor [mayCapture] none, a change
+/// of kind, a document no longer a draft, a stale revision. Returns normally when the save may go on to its category.
 void demoRefuseDraftEdit(
   List<PurchaseDetail> held,
   int heldAt,
   PurchaseDraft draft, {
   required String? submitter,
   required String actor,
+  required bool mayCapture,
 }) {
   PostgrestException refused(String message) => demoRefused(PgCode.raiseException, message);
   if (heldAt < 0) throw refused('unknown purchase');
@@ -219,9 +220,20 @@ void demoRefuseDraftEdit(
   if (d.summary.kind == PurchaseKind.memberReceipt && submitter != null && submitter != actor) {
     throw refused('not your purchase');
   }
+  // the held document's kind is asked, not the draft's: a receipt sent over a bill still edits a bill
+  if (d.summary.kind != PurchaseKind.memberReceipt && !mayCapture) {
+    throw refused('not allowed to capture supplier bills');
+  }
   if (d.summary.kind != draft.kind) throw refused('the kind of a purchase does not change');
   if (d.summary.state != PurchaseState.draft) throw refused('only a draft can be edited');
   if (d.revision != draft.expectedRevision) throw refused('stale revision');
+}
+
+/// Refuses a new [draft] (one naming no document) sent with a revision other than 0, as `save_purchase_draft_v1`
+/// does with its bare raise (P0001): a draft not yet saved holds no revision, so any other one was read elsewhere.
+/// Checked before its category, as on the server.
+void demoRefuseNewDraft(PurchaseDraft draft) {
+  if (draft.expectedRevision != 0) throw demoRefused(PgCode.raiseException, 'stale revision');
 }
 
 /// The category a purchase is filed under, by the server's one rule at every door (`expense_category_resolve`): named

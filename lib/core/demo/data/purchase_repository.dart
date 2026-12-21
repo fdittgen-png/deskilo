@@ -336,7 +336,12 @@ class FakePurchaseRepository extends DemoPurchaseBook
             d.summary.state != PurchaseState.rejected && d.summary.state != PurchaseState.cancelled))) {
       throw const PostgrestException(message: 'this bank movement already has a bill', code: DkCode.dkb01);
     }
-    final (:id, :saved, :added) = _documents.save(requestId, draft, offered: await offeredCategories(workspaceId));
+    final (:id, :saved, :added) = _documents.save(
+      requestId,
+      draft,
+      offered: await offeredCategories(workspaceId),
+      mayCapture: mayCaptureBills?.call(workspaceId) ?? true,
+    );
     if (added && line != null) sourceLines[id] = line;
     if (saved == null) return id;
     if (added && saved.summary.kind == PurchaseKind.bill) {
