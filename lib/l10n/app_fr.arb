@@ -757,29 +757,85 @@
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
   },
+  "attentionApprovePurchases": "{count, plural, one{Décider de {count} document d’achat} other{Décider de {count} documents d’achat}}",
+  "@attentionApprovePurchases": {
+    "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
   "attentionColumnAbout": "Objet",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confirmer la langue des documents",
+  "attentionConfirmPayments": "{count, plural, one{Confirmer {count} paiement déclaré} other{Confirmer {count} paiements déclarés}}",
+  "@attentionConfirmPayments": {
+    "description": "What needs you: the line for payments customers declared, to confirm"
+  },
   "attentionDecide": "À décider : {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
+  },
+  "attentionFileVatReturns": "{count, plural, one{Déposer {count} déclaration de TVA} other{Déposer {count} déclarations de TVA}}",
+  "@attentionFileVatReturns": {
+    "description": "What needs you: the line for VAT returns saved and not filed"
   },
   "attentionIssue": "{count, plural, one{Facturer le mois à {count} membre} other{Facturer le mois à {count} membres}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
   },
+  "attentionIssueCreditNotes": "{count, plural, one{Émettre {count} avoir pour le mois} other{Émettre {count} avoirs pour le mois}}",
+  "@attentionIssueCreditNotes": {
+    "description": "What needs you: the line for the month's credit notes (a member whose month nets negative), counted apart from its invoices"
+  },
+  "attentionIssueDrafts": "{count, plural, one{Émettre {count} brouillon de facture} other{Émettre {count} brouillons de facture}}",
+  "@attentionIssueDrafts": {
+    "description": "What needs you: the line for draft invoices to issue"
+  },
+  "attentionKeepOriginals": "{count, plural, one{Conserver l’original de {count} facture} other{Conserver les originaux de {count} factures}}",
+  "@attentionKeepOriginals": {
+    "description": "What needs you: the line for invoices whose original waits to be kept"
+  },
+  "attentionMatchBankLines": "{count, plural, one{Rapprocher {count} mouvement bancaire} other{Rapprocher {count} mouvements bancaires}}",
+  "@attentionMatchBankLines": {
+    "description": "What needs you: the line for bank statement movements still waiting for a person"
+  },
+  "attentionMatchPayments": "{count, plural, one{Rapprocher {count} facture de son paiement} other{Rapprocher {count} factures de leurs paiements}}",
+  "@attentionMatchPayments": {
+    "description": "What needs you: the line for invoices to match to their payments"
+  },
+  "attentionPayOutRefunds": "{count, plural, one{Verser {count} remboursement} other{Verser {count} remboursements}}",
+  "@attentionPayOutRefunds": {
+    "description": "What needs you: the line for refunds to pay out"
+  },
+  "attentionReconnectAccounting": "{count, plural, one{Se reconnecter à {count} liaison comptable} other{Se reconnecter à {count} liaisons comptables}}",
+  "@attentionReconnectAccounting": {
+    "description": "What needs you: the line for accounting connections that need signing in again"
+  },
+  "attentionRejectedEInvoices": "{count, plural, one{Corriger {count} facture électronique rejetée} other{Corriger {count} factures électroniques rejetées}}",
+  "@attentionRejectedEInvoices": {
+    "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionReviewEInvoices": "{count, plural, one{Rapprocher ou rejeter {count} facture électronique fournisseur} other{Rapprocher ou rejeter {count} factures électroniques fournisseur}}",
+  "@attentionReviewEInvoices": {
+    "description": "What needs you: the line for supplier e-invoices received, to match or reject"
+  },
   "attentionReviewReversals": "{count, plural, one{Examiner {count} paiement annulé par le prestataire} other{Examiner {count} paiements annulés par le prestataire}}",
+  "attentionReviewSettlements": "{count, plural, one{Examiner {count} relevé de règlement mis en attente} other{Examiner {count} relevés de règlement mis en attente}}",
+  "@attentionReviewSettlements": {
+    "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
   "attentionSetUp": "À configurer : {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
+  },
+  "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
+  "@attentionShareReminders": {
+    "description": "What needs you: the line for reminders to share by hand"
   },
   "attentionUnblock": "{count, plural, one{{count} fonctionnalité activée attend « {feature} »} other{{count} fonctionnalités activées attendent « {feature} »}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
   },
-  "attentionUnread": "{part, select, events{Vos décisions n’ont pas pu être lues} members{Les demandes d’adhésion n’ont pas pu être lues} invoicing{La facturation du mois n’a pas pu être lue} reversals{Les paiements annulés n’ont pas pu être lus} features{Les fonctions en attente n’ont pas pu être lues} setup{La configuration restante n’a pas pu être lue} language{La langue des documents n’a pas pu être lue} other{Une partie de cette liste n’a pas pu être lue}}",
+  "attentionUnread": "{part, select, events{Vos décisions n’ont pas pu être lues} members{Les demandes d’adhésion n’ont pas pu être lues} invoicing{Les tâches de facturation n’ont pas pu être lues} reversals{Les paiements annulés n’ont pas pu être lus} features{Les fonctions en attente n’ont pas pu être lues} setup{La configuration restante n’a pas pu être lue} language{La langue des documents n’a pas pu être lue} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnread": {
     "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
@@ -787,6 +843,10 @@
         "type": "String"
       }
     }
+  },
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Les documents d’achat à décider n’ont pas pu être lus} settlementReviews{Les relevés de règlement mis en attente n’ont pas pu être lus} eInvoiceInbox{Les factures électroniques fournisseur reçues n’ont pas pu être lues} bankLines{Les mouvements bancaires à rapprocher n’ont pas pu être lus} vatReturns{Les déclarations de TVA n’ont pas pu être lues} accountingConnections{Les liaisons comptables n’ont pas pu être lues} other{Une partie de cette liste n’a pas pu être lue}}",
+  "@attentionUnreadMoney": {
+    "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
   "attentionWaitingSince": "En attente depuis le {date}",
   "@attentionWaitingSince": {

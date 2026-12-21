@@ -80,6 +80,30 @@ enum AttentionAction {
   /// books; [Attention.count] how many wait.
   reviewReversals,
 
+  /// An entry of the invoicing "To do" other than the month's invoices;
+  /// [Attention.subject] is the entry's kind (`TodoKind`'s name, or
+  /// `creditNotes` for the month's credit notes), [Attention.count] how many.
+  invoicingTodo,
+
+  /// Decide on purchase documents waiting for my approval.
+  approvePurchases,
+
+  /// Look at the settlement reports a provider sent that were kept for
+  /// review.
+  reviewSettlements,
+
+  /// Match or reject the supplier e-invoices received.
+  reviewEInvoices,
+
+  /// Match the bank movements still waiting for a person.
+  matchBankLines,
+
+  /// File the VAT returns saved and not filed.
+  fileVatReturns,
+
+  /// Sign in again to the accounting connections that stopped delivering.
+  reconnectAccounting,
+
   /// A part of the list could not be read: the row names the part
   /// ([Attention.subject] is the source's id) and a tap reads it again. It
   /// is not work, and it stands in the list so that a failed read is never
