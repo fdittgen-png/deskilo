@@ -93,6 +93,15 @@ class BillingCustomerCommands {
     return saved.subjectId;
   });
 
+  /// Sets how [subjectId] usually pays to [method] (null: none): done, refused with its [BillingCustomerRefusal], or
+  /// not reached. Sent on its own after the customer's identity was saved, since the identity and the method are two
+  /// commands of the server.
+  Future<CommandOutcome<void>> setPaymentMethod(String workspaceId, String subjectId, PaymentMethod? method) =>
+      runCommand(
+        () => _repository.setPaymentMethod(workspaceId, subjectId, method),
+        what: 'billing customer payment method not saved',
+      );
+
   /// Checks [draft] first (nothing is sent for one that breaks a rule), then
   /// runs [send]: done with the customer's subject, refused with its
   /// [BillingCustomerRefusal] or [BillingDraftInvalid] as the cause, or not

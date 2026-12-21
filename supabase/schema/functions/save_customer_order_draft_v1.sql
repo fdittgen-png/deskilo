@@ -37,12 +37,16 @@ begin
     end if;
     insert into public.customer_orders (workspace_id, subject_member_id)
     values (p_workspace_id, p_subject) returning * into v_o;
+    -- what the customer gives fills only the keys the save does not name: a key named as null says "none" and keeps
+    -- the customer's out; the nulls are then dropped, as every save drops them
     insert into public.customer_order_revisions
       (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, header)
     values (v_o.id, p_workspace_id, 1, v_on, p_requested_on, coalesce(btrim(p_buyer_reference), ''),
             coalesce(btrim(p_notes), ''), v_lines,
             (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
-               from jsonb_each(v_header) e where e.value <> 'null'::jsonb))
+               from jsonb_each((public.customer_order_header_defaults(p_workspace_id, p_subject)
+                                - array(select jsonb_object_keys(v_header))) || v_header) e
+              where e.value <> 'null'::jsonb))
     returning * into v_rev;
     -- the series exists before the first number, so the owner may set it first
     insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)

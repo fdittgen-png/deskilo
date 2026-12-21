@@ -10,6 +10,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
+import 'payment_method.dart';
+
+// a customer's usual method is part of what a billing party answers, so its readers need no second import for it
+export 'payment_method.dart' show PaymentMethod;
 
 /// What a customer is billed under, and how to reach them.
 class BillingPartyDraft {
@@ -70,6 +74,7 @@ class BillingParty {
     this.status = customerOnly,
     this.capacity,
     this.archived = false,
+    this.paymentMethod,
   });
 
   /// The status of a subject that is billed and nothing else: no login, no
@@ -101,8 +106,12 @@ class BillingParty {
         phone: r.stringOr('phone'),
       ),
       archived: r.isTrue('archived'),
+      paymentMethod: PaymentMethod.fromWire(r.stringOrNull('payment_method')),
     );
   }
+
+  /// How the customer usually pays; a new order of the customer takes it. Null: none is said (or a server before it).
+  final PaymentMethod? paymentMethod;
 
   /// #4642 -- archived: offered for nothing new; its documents keep naming it (1102).
   final bool archived;
@@ -244,4 +253,8 @@ abstract class BillingCustomerRepository {
     required int expectedRevision,
     String? capacity,
   });
+
+  /// Sets how [subjectId] usually pays to [method], or to none (null); a new order of the customer takes it. Needs
+  /// sales orders on and the right to manage the billing customers.
+  Future<void> setPaymentMethod(String workspaceId, String subjectId, PaymentMethod? method);
 }

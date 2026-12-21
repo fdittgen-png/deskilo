@@ -10241,6 +10241,24 @@ abstract class AppLocalizations {
   /// **'You may not manage billing customers here. Nothing was saved.'**
   String get billingCustomerNotAllowed;
 
+  /// the label of the customer editor's field that says how the customer usually pays
+  ///
+  /// In en, this message translates to:
+  /// **'Usual payment method'**
+  String get billingCustomerPaymentMethod;
+
+  /// under the customer's usual payment method: what it is used for
+  ///
+  /// In en, this message translates to:
+  /// **'A new order of this customer takes this method.'**
+  String get billingCustomerPaymentMethodHelper;
+
+  /// said in the customer editor when the identity was saved and the usual payment method then could not be
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is saved, but not the usual payment method. Try again.'**
+  String get billingCustomerPaymentMethodNotSaved;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -48962,6 +48980,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order {number}'**
   String orderPageTitle(String number);
+
+  /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the payment method, which is one of the methods of the list'**
+  String get orderPaymentMethodFact;
+
+  /// the label of the order editor's field that says how the order will be paid (bank transfer, cash, card...)
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get orderPaymentMethodField;
+
+  /// under the payment method of a new order: the method shown is the customer's usual one, which the order takes unless another one, or None, is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s usual method. A new order takes it unless you choose another one.'**
+  String get orderPaymentMethodFromCustomer;
+
+  /// on an order's page and on the printed order confirmation, beside the payment terms: how the order will be paid, such as Payment method: Bank transfer
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method: {method}'**
+  String orderPaymentMethodLine(String method);
+
+  /// the choice of the payment method fields (order and customer) that says no method is named
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get orderPaymentMethodNone;
+
+  /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid · {amount} open'**
+  String orderPaymentUnpaid(String amount);
 
   /// on a project order's page: the project it is for
   ///

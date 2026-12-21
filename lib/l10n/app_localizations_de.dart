@@ -6731,6 +6731,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerPaymentMethod => 'Übliche Zahlungsart';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen.';
+
+  @override
   String get billingCustomerPhone => 'Telefon';
 
   @override
@@ -31382,6 +31393,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Auftrag $number';
+  }
+
+  @override
+  String get orderPaymentMethodFact =>
+      'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
+
+  @override
+  String get orderPaymentMethodField => 'Zahlungsart';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Zahlungsart: $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'Keine';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Unbezahlt · $amount offen';
   }
 
   @override

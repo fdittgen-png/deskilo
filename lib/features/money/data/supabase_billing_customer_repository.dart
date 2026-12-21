@@ -89,6 +89,14 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
     return BillingParty.fromJson(row);
   }
 
+  @override
+  Future<void> setPaymentMethod(String workspaceId, String subjectId, PaymentMethod? method) => _asRefusal(
+    () => _client.rpc<Object?>(
+      'set_customer_payment_method_v1',
+      params: {'p_workspace': workspaceId, 'p_subject': subjectId, 'p_method': method?.wireName},
+    ),
+  );
+
   /// The server's refusals of 0821, by code: the permission refusal DKN01, the
   /// assistant's DKU02, the name DKU03, the unknown subject DKU04 and the stale
   /// revision DKU05. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
@@ -106,6 +114,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
         // a request id that holds another create (1099)
         DkCode.dkg30 => BillingCustomerRefusalKind.other,
+        // a method off the list, or sales orders switched off, for a customer's usual method (1247)
+        DkCode.dkq06 || DkCode.dkq10 => BillingCustomerRefusalKind.other,
         _ => null,
       };
       if (kind == null) rethrow;

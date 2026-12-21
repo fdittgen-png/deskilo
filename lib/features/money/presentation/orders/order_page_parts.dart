@@ -19,6 +19,7 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
 import '../order_print.dart';
+import '../payment_method_labels.dart';
 import '../quotes/quote_text.dart';
 import 'order_text.dart';
 
@@ -60,6 +61,8 @@ class OrderSummaryCard extends StatelessWidget {
                   ),
                 ),
               orderStatusChip(l10n, order, key: const ValueKey('order-status')),
+              // whether its invoice was paid, read from the invoice; nothing before there is one
+              ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
             ],
           ),
           if (shown != null) ...[
@@ -70,6 +73,13 @@ class OrderSummaryCard extends StatelessWidget {
             // the currency every price of the order is in, as the server states it
             if (shown.currency case final currency?)
               Text(l10n.orderCurrencyLine(currency), key: const ValueKey('order-currency'), style: quiet),
+            // how the order will be paid, as the revision shown says it
+            if (shown.header.paymentMethod case final method?)
+              Text(
+                l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
+                key: const ValueKey('order-payment-method'),
+                style: quiet,
+              ),
           ],
           // #4623 SO2 -- the quote it was made from, one tap away
           if ((order.originQuoteId, order.originQuoteReference) case (final quoteId?, final reference?))

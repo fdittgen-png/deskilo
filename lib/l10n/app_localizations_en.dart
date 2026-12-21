@@ -6671,6 +6671,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'You may not manage billing customers here. Nothing was saved.';
 
   @override
+  String get billingCustomerPaymentMethod => 'Usual payment method';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'A new order of this customer takes this method.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'The customer is saved, but not the usual payment method. Try again.';
+
+  @override
   String get billingCustomerPhone => 'Phone';
 
   @override
@@ -31072,6 +31083,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Order $number';
+  }
+
+  @override
+  String get orderPaymentMethodFact =>
+      'the payment method, which is one of the methods of the list';
+
+  @override
+  String get orderPaymentMethodField => 'Payment method';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'The customer\'s usual method. A new order takes it unless you choose another one.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Payment method: $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'None';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Unpaid · $amount open';
   }
 
   @override
