@@ -176,7 +176,7 @@ revoke execute on function public.one_time_customer_release(uuid, uuid) from pub
 -- one-time customer named by a new order or a party the order may no longer change (DKQ03), a stale draft (DKQ02), an
 -- invalid field or header key, a line naming a currency, a party that is no object or sent beside a customer (DKQ06),
 -- one-time customers switched off (DKQ10). Restated whole: its signature gains the two parameters.
--- restates 1248: 59 of 150 lines change
+-- restates 1248: 57 of 150 lines change
 drop function if exists public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb);
 create or replace function public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid,
   p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text,
