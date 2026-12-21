@@ -1387,11 +1387,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentDay => 'Día';
 
   @override
+  String get appointmentDeskEmpty =>
+      'No hay citas en este periodo. Toque una hora libre de un profesional para reservar una para un cliente.';
+
+  @override
+  String get appointmentDeskPeople =>
+      'Las personas reservadas están en su lista de asistencia.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'Con $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Sala: $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Reservar para un cliente';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'La cita de $name está reservada.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'La cita de $name está reservada hasta las $time: el cliente paga el anticipo de $amount (factura $number) para confirmarla.';
   }
 
   @override

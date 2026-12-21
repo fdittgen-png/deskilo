@@ -39,9 +39,12 @@ final appointmentServicesProvider = FutureProvider.autoDispose.family<List<Appoi
   (ref, workspaceId) => ref.watch(appointmentPortProvider).services(workspaceId),
 );
 
+/// What free times are read by: the business, the service, the practitioner or anyone (null) and the business day.
+typedef FreeTimesKey = ({String workspaceId, String serviceId, String? practitionerId, DateTime day});
+
 /// #3637 -- the free times of a service on a day, for a practitioner or anyone (null).
 final freeTimesProvider = FutureProvider.autoDispose
-    .family<List<FreeTime>, ({String workspaceId, String serviceId, String? practitionerId, DateTime day})>(
+    .family<List<FreeTime>, FreeTimesKey>(
       (ref, key) => ref
           .watch(appointmentPortProvider)
           .freeTimes(key.workspaceId, serviceId: key.serviceId, practitionerId: key.practitionerId, day: key.day),
@@ -84,3 +87,11 @@ final memberSessionBookingsProvider =
 final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
   (ref, workspaceId) => ref.watch(sessionBookingPortProvider).teachers(workspaceId),
 );
+
+/// The appointments of [workspaceId] starting in a period the desk shows (the instants it spans, half-open): the sessions
+/// made for one person's appointment, read with the classes and kept apart from them, by start.
+final appointmentSessionsProvider = FutureProvider.autoDispose
+    .family<List<BookableSession>, ({String workspaceId, DateTime from, DateTime to})>((ref, key) async => [
+      for (final s in await ref.watch(sessionBookingPortProvider).upcoming(key.workspaceId, from: key.from, to: key.to))
+        if (s.appointment) s,
+    ]);

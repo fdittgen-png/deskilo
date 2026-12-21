@@ -12,24 +12,23 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_typography.dart';
 import '../../core/time/day_axis.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_plan.dart';
-
-/// The key of a session's block.
-Key _sessionKey(String id) => ValueKey('planner-session-$id');
+import 'desk_planner_block.dart';
 
 /// The key of a day's header.
 Key _dayKey(DateTime day) => ValueKey('planner-day-${day.year}-${day.month}-${day.day}');
 
-/// What the page does with a click, a tap and a drop; the instants are where on the day's axis they fell.
+/// What the page does with a click, a tap and a drop; the instants are where on the day's axis they fell. The planner
+/// edits the timetable with all three; the appointments at the desk only open: without [onDrop] nothing is dragged, and
+/// every session still running opens, not only one the timetable made.
 class PlannerActions {
-  const PlannerActions({required this.onFreeTap, required this.onSessionTap, required this.onDrop});
+  const PlannerActions({required this.onFreeTap, required this.onSessionTap, this.onDrop});
 
   final void Function(DateTime day, PlanColumn column, DateTime at) onFreeTap;
   final void Function(PlannedSession session) onSessionTap;
-  final void Function(PlannedSession session, DateTime day, PlanColumn column, DateTime at) onDrop;
+  final void Function(PlannedSession session, DateTime day, PlanColumn column, DateTime at)? onDrop;
 }
 
 /// The grid's measures: fits of content, never postures of the window.
@@ -302,13 +301,12 @@ class _Day extends StatelessWidget {
     final actions = this.actions;
     final grid = _grid(context);
     if (actions == null) return grid;
+    final onDrop = actions.onDrop;
     return DragTarget<PlannedSession>(
       onAcceptWithDetails: (details) {
         final box = context.findRenderObject() as RenderBox?;
-        if (box == null) return;
-        if (_at(box.globalToLocal(details.offset)) case (final c, final at)) {
-          actions.onDrop(details.data, day, c, at);
-        }
+        if (box == null || onDrop == null) return;
+        if (_at(box.globalToLocal(details.offset)) case (final c, final at)) onDrop(details.data, day, c, at);
       },
       builder: (context, candidates, _) => GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -356,12 +354,13 @@ class _Day extends StatelessWidget {
                 width: column - AppSpacing.xs,
                 height: ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
                     .clamp(AppSpacing.lg, height),
-                child: _Movable(
+                child: PlannerMovable(
                   session: s,
-                  actions: actions,
+                  onOpen: actions?.onSessionTap,
+                  dropped: actions?.onDrop != null,
                   size: Size(column - AppSpacing.xs, ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
                       .clamp(AppSpacing.lg, height)),
-                  child: _Block(session: s, other: otherName(s), format: format),
+                  child: PlannerBlock(session: s, other: otherName(s), format: format),
                 ),
               ),
         ],
@@ -404,95 +403,5 @@ extension on _Day {
         ),
       );
     }
-  }
-}
-
-class _Block extends StatelessWidget {
-  const _Block({required this.session, required this.other, required this.format});
-
-  final PlannedSession session;
-  final String other;
-  final AppFormat format;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = context.l10n;
-    final off = session.state.isOff;
-    final hours = '${format.time(session.startsAt)} – ${format.time(session.endsAt)}';
-    final style = theme.textTheme.labelSmall?.copyWith(
-      color: off ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.onPrimaryContainer,
-      decoration: off ? TextDecoration.lineThrough : null,
-    );
-    final label = [
-      session.serviceName,
-      hours,
-      if (other.isNotEmpty) other,
-      if (off) l10n.sessionPlannerCancelled,
-    ].join(', ');
-    return Semantics(
-      key: _sessionKey(session.id),
-      label: label,
-      excludeSemantics: true,
-      child: Tooltip(
-        message: label,
-        excludeFromSemantics: true,
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          decoration: BoxDecoration(
-            color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
-            borderRadius: AppRadius.mdAll,
-            border: BorderDirectional(
-              start: BorderSide(
-                color: off ? theme.colorScheme.outline : theme.colorScheme.primary,
-                width: AppSpacing.xs,
-              ),
-            ),
-          ),
-          child: ClipRect(
-            child: OverflowBox(
-              alignment: AlignmentDirectional.topStart,
-              maxHeight: double.infinity,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
-                  Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-                  if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A session that can be opened (a tap, or Enter once reached with Tab) and dragged: only one the timetable made, still
-/// running; any other is shown as it is.
-class _Movable extends StatelessWidget {
-  const _Movable({required this.session, required this.actions, required this.size, required this.child});
-
-  final PlannedSession session;
-  final PlannerActions? actions;
-  final Size size;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final actions = this.actions;
-    if (actions == null || session.entryId == null || session.state.isOff) return child;
-    final open = InkWell(onTap: () => actions.onSessionTap(session), child: child);
-    return Draggable<PlannedSession>(
-      data: session,
-      feedback: Material(
-        color: Colors.transparent,
-        child: SizedBox.fromSize(size: size, child: Opacity(opacity: 0.8, child: child)),
-      ),
-      childWhenDragging: Opacity(opacity: 0.3, child: child),
-      child: open,
-    );
   }
 }

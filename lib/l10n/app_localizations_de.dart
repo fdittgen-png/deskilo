@@ -1388,11 +1388,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentDay => 'Tag';
 
   @override
+  String get appointmentDeskEmpty =>
+      'Kein Termin in diesem Zeitraum. Tippen Sie auf eine freie Zeit einer Fachkraft, um einen Termin für einen Kunden zu buchen.';
+
+  @override
+  String get appointmentDeskPeople =>
+      'Die gebuchten Personen stehen auf seiner Teilnehmerliste.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'Bei $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Raum: $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Für einen Kunden buchen';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'Der Termin von $name ist gebucht.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'Der Termin von $name ist bis $time reserviert: Der Kunde bezahlt die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
 
   @override
