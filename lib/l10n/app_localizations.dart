@@ -2318,6 +2318,30 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// the desk's appointments: none in the day or week shown
+  ///
+  /// In en, this message translates to:
+  /// **'No appointment in this period. Tap a practitioner\'s free time to book one for a client.'**
+  String get appointmentDeskEmpty;
+
+  /// the desk's appointments: where the person booked into the appointment opened is seen
+  ///
+  /// In en, this message translates to:
+  /// **'The people booked are on its roster.'**
+  String get appointmentDeskPeople;
+
+  /// the desk's appointments: who gives the appointment opened
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String appointmentDeskPractitioner(String name);
+
+  /// the desk's appointments: where the appointment opened is held
+  ///
+  /// In en, this message translates to:
+  /// **'Room: {name}'**
+  String appointmentDeskRoom(String name);
+
   /// #4356 my day: book an appointment for a client
   ///
   /// In en, this message translates to:
@@ -2329,6 +2353,17 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The appointment of {name} is booked.'**
   String appointmentForClientBooked(String name);
+
+  /// the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment of {name} is held until {time}: the client pays the deposit of {amount} (invoice {number}) to confirm it.'**
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  );
 
   /// #4356 no service the caller may book for a client
   ///

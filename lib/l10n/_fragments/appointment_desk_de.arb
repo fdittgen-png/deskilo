@@ -1,0 +1,47 @@
+{
+  "@@locale": "de",
+  "appointmentForClientHeld": "Der Termin von {name} ist bis {time} reserviert: Der Kunde bezahlt die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
+  "@appointmentForClientHeld": {
+    "description": "the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskEmpty": "Kein Termin in diesem Zeitraum. Tippen Sie auf eine freie Zeit einer Fachkraft, um einen Termin für einen Kunden zu buchen.",
+  "@appointmentDeskEmpty": {
+    "description": "the desk's appointments: none in the day or week shown"
+  },
+  "appointmentDeskPractitioner": "Bei {name}",
+  "@appointmentDeskPractitioner": {
+    "description": "the desk's appointments: who gives the appointment opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskRoom": "Raum: {name}",
+  "@appointmentDeskRoom": {
+    "description": "the desk's appointments: where the appointment opened is held",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskPeople": "Die gebuchten Personen stehen auf seiner Teilnehmerliste.",
+  "@appointmentDeskPeople": {
+    "description": "the desk's appointments: where the person booked into the appointment opened is seen"
+  }
+}

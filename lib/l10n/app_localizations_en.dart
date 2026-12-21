@@ -1378,11 +1378,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentDay => 'Day';
 
   @override
+  String get appointmentDeskEmpty =>
+      'No appointment in this period. Tap a practitioner\'s free time to book one for a client.';
+
+  @override
+  String get appointmentDeskPeople => 'The people booked are on its roster.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Room: $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Book for a client';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'The appointment of $name is booked.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'The appointment of $name is held until $time: the client pays the deposit of $amount (invoice $number) to confirm it.';
   }
 
   @override

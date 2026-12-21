@@ -20,6 +20,7 @@ import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../catalogue_editors.dart';
+import '../desk_appointments/appointment_desk_page.dart';
 import '../desk_planner/desk_planner.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
@@ -86,7 +87,8 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       serviceId: state.uri.queryParameters[AppointmentBookingScreen.serviceQuery],
     ),
   ),
-  // #4356 -- an appointment booked for a client: whoever books for their own clients or for any practitioner
+  // an appointment booked for a client: whoever books for their own clients or for any practitioner; at the desk
+  // the appointments by practitioner, booked in the panel beside them
   GoRoute(
     path: Routes.sessionAppointmentForClient,
     redirect: env.guard(
@@ -95,7 +97,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
         when: (c) => mayBookForClient(c.permissions),
       ),
     ),
-    builder: (context, state) => const AppointmentBookingScreen(forClient: true),
+    builder: (context, state) => const AppointmentForClientPage(),
   ),
   // #3635 -- the roster of the day and one session's people: whoever may see the rosters
   GoRoute(
