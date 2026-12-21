@@ -1784,6 +1784,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionApprovePurchases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Decide on $count purchase documents',
+      one: 'Decide on 1 purchase document',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get attentionColumnAbout => 'About';
 
   @override
@@ -1791,8 +1802,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Confirm the language of the documents';
 
   @override
+  String attentionConfirmPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirm $count declared payments',
+      one: 'Confirm 1 declared payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionDecide(String subject) {
     return 'Decide: $subject';
+  }
+
+  @override
+  String attentionFileVatReturns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'File $count VAT returns',
+      one: 'File 1 VAT return',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1802,6 +1835,105 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Invoice $count members for the month',
       one: 'Invoice 1 member for the month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionIssueCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Issue $count credit notes for the month',
+      one: 'Issue 1 credit note for the month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionIssueDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Issue $count draft invoices',
+      one: 'Issue 1 draft invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionKeepOriginals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep the originals of $count invoices',
+      one: 'Keep the original of 1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionMatchBankLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Match $count bank movements',
+      one: 'Match 1 bank movement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionMatchPayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Match $count invoices to their payments',
+      one: 'Match 1 invoice to its payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionPayOutRefunds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pay out $count refunds',
+      one: 'Pay out 1 refund',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionReconnectAccounting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sign in again to $count accounting connections',
+      one: 'Sign in again to 1 accounting connection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRejectedEInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Correct $count rejected e-invoices',
+      one: 'Correct 1 rejected e-invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionReviewEInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Match or reject $count supplier e-invoices',
+      one: 'Match or reject 1 supplier e-invoice',
     );
     return '$_temp0';
   }
@@ -1818,8 +1950,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionReviewSettlements(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Look at $count settlement reports kept for review',
+      one: 'Look at 1 settlement report kept for review',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSetUp(String area) {
     return 'Set up: $area';
+  }
+
+  @override
+  String attentionShareReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share $count reminders by hand',
+      one: 'Share 1 reminder by hand',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1838,11 +1992,26 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(part, {
       'events': 'Your decisions could not be read',
       'members': 'The people asking to join could not be read',
-      'invoicing': 'The month\'s invoicing could not be read',
+      'invoicing': 'The invoices to do could not be read',
       'reversals': 'The reversed payments could not be read',
       'features': 'The features held back could not be read',
       'setup': 'The setup still to do could not be read',
       'language': 'The document language could not be read',
+      'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadMoney(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'purchaseApprovals': 'The purchase documents to decide could not be read',
+      'settlementReviews':
+          'The settlement reports kept for review could not be read',
+      'eInvoiceInbox': 'The supplier e-invoices received could not be read',
+      'bankLines': 'The bank movements to match could not be read',
+      'vatReturns': 'The VAT returns could not be read',
+      'accountingConnections': 'The accounting connections could not be read',
       'other': 'A part of this list could not be read',
     });
     return '$_temp0';
@@ -7648,6 +7817,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'An admin cannot assign a whole level here.';
 
   @override
+  String get bookingAwaitingDecisionKeepsPlace =>
+      'This booking is waiting for a decision, so its place can\'t be changed yet.';
+
+  @override
   String bookingCheckedInAtUntil(String space, String until) {
     return 'Checked in at $space until $until.';
   }
@@ -7838,6 +8011,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedKeepsPlace =>
+      'This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.';
+
+  @override
   String bookingReservedSpaceWhen(String space, String when) {
     return 'Reserved $space: $when.';
   }
@@ -7881,6 +8058,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookingSpaceChainTaken =>
       'This space, or a space it belongs to, is already reserved in that period.';
+
+  @override
+  String get bookingSpaceNeedsApprovalNotMoved =>
+      'This space needs an approval: book it instead of moving a booking onto it.';
+
+  @override
+  String get bookingStartedKeepsPlace =>
+      'A booking that has started keeps its place.';
 
   @override
   String bookingTooLongError(int minutes) {
@@ -39231,6 +39416,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reservationCancelledSnack => 'Reservation cancelled.';
 
   @override
+  String get reservationChangePlace => 'Change place';
+
+  @override
   String get reservationContextChanged =>
       'The workspace or account changed while this was open. Nothing was sent: open it again.';
 
@@ -39272,6 +39460,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reservation limit reached — you already hold the maximum number of open reservations.';
 
   @override
+  String get reservationMovePickHint =>
+      'Tap a free seat. The booking keeps its times.';
+
+  @override
+  String get reservationMovePickTitle => 'Pick the new place';
+
+  @override
+  String get reservationMoveSeatTaken => 'This seat is not free at that time.';
+
+  @override
+  String get reservationMovedSnack => 'Booking moved.';
+
+  @override
   String get reservationNotUsedRequestButton =>
       'Not used? Ask to take it off the bill';
 
@@ -39287,10 +39488,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reservationNoteRecordedAfterEnd =>
       'Recorded after this period had ended, so it is kept as a past visit.';
-
-  @override
-  String get reservationPlaceChangeNote =>
-      'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.';
 
   @override
   String get reservationRecurring => 'Recurring booking';

@@ -2352,6 +2352,15 @@
       }
     }
   },
+  "attentionApprovePurchases": "{count, plural, one{Decide on 1 purchase document} other{Decide on {count} purchase documents}}",
+  "@attentionApprovePurchases": {
+    "description": "What needs you: the line for purchase documents waiting for my approval",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionColumnAbout": "About",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"
@@ -2359,6 +2368,15 @@
   "attentionConfirmDocumentLanguage": "Confirm the language of the documents",
   "@attentionConfirmDocumentLanguage": {
     "description": "#3850 the to-do of a business whose document language waits for confirmation"
+  },
+  "attentionConfirmPayments": "{count, plural, one{Confirm 1 declared payment} other{Confirm {count} declared payments}}",
+  "@attentionConfirmPayments": {
+    "description": "What needs you: the line for payments customers declared, to confirm",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "attentionDecide": "Decide: {subject}",
   "@attentionDecide": {
@@ -2369,9 +2387,99 @@
       }
     }
   },
+  "attentionFileVatReturns": "{count, plural, one{File 1 VAT return} other{File {count} VAT returns}}",
+  "@attentionFileVatReturns": {
+    "description": "What needs you: the line for VAT returns saved and not filed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionIssue": "{count, plural, one{Invoice 1 member for the month} other{Invoice {count} members for the month}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionIssueCreditNotes": "{count, plural, one{Issue 1 credit note for the month} other{Issue {count} credit notes for the month}}",
+  "@attentionIssueCreditNotes": {
+    "description": "What needs you: the line for the month's credit notes (a member whose month nets negative), counted apart from its invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionIssueDrafts": "{count, plural, one{Issue 1 draft invoice} other{Issue {count} draft invoices}}",
+  "@attentionIssueDrafts": {
+    "description": "What needs you: the line for draft invoices to issue",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionKeepOriginals": "{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}",
+  "@attentionKeepOriginals": {
+    "description": "What needs you: the line for invoices whose original waits to be kept",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionMatchBankLines": "{count, plural, one{Match 1 bank movement} other{Match {count} bank movements}}",
+  "@attentionMatchBankLines": {
+    "description": "What needs you: the line for bank statement movements still waiting for a person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionMatchPayments": "{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}",
+  "@attentionMatchPayments": {
+    "description": "What needs you: the line for invoices to match to their payments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionPayOutRefunds": "{count, plural, one{Pay out 1 refund} other{Pay out {count} refunds}}",
+  "@attentionPayOutRefunds": {
+    "description": "What needs you: the line for refunds to pay out",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionReconnectAccounting": "{count, plural, one{Sign in again to 1 accounting connection} other{Sign in again to {count} accounting connections}}",
+  "@attentionReconnectAccounting": {
+    "description": "What needs you: the line for accounting connections that need signing in again",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionRejectedEInvoices": "{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}",
+  "@attentionRejectedEInvoices": {
+    "description": "What needs you: the line for e-invoices the platform rejected",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionReviewEInvoices": "{count, plural, one{Match or reject 1 supplier e-invoice} other{Match or reject {count} supplier e-invoices}}",
+  "@attentionReviewEInvoices": {
+    "description": "What needs you: the line for supplier e-invoices received, to match or reject",
     "placeholders": {
       "count": {
         "type": "int"
@@ -2387,12 +2495,30 @@
       }
     }
   },
+  "attentionReviewSettlements": "{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}",
+  "@attentionReviewSettlements": {
+    "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionSetUp": "Set up: {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp",
     "placeholders": {
       "area": {
         "type": "String"
+      }
+    }
+  },
+  "attentionShareReminders": "{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}",
+  "@attentionShareReminders": {
+    "description": "What needs you: the line for reminders to share by hand",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -2408,9 +2534,18 @@
       }
     }
   },
-  "attentionUnread": "{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month's invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}",
+  "attentionUnread": "{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The invoices to do could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}",
   "@attentionUnread": {
     "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
+  "@attentionUnreadMoney": {
+    "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
       "part": {
         "type": "String"
@@ -10141,6 +10276,10 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
+  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place can't be changed yet.",
+  "@bookingAwaitingDecisionKeepsPlace": {
+    "description": "Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then"
+  },
   "bookingCheckedInAtUntil": "Checked in at {space} until {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -10389,6 +10528,10 @@
       }
     }
   },
+  "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
+  "@bookingRentedKeepsPlace": {
+    "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
+  },
   "bookingReservedSpaceWhen": "Reserved {space}: {when}.",
   "@bookingReservedSpaceWhen": {
     "description": "#663 - reservation confirmation naming the space",
@@ -10439,6 +10582,14 @@
   "bookingSpaceChainTaken": "This space, or a space it belongs to, is already reserved in that period.",
   "@bookingSpaceChainTaken": {
     "description": "#1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period"
+  },
+  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: book it instead of moving a booking onto it.",
+  "@bookingSpaceNeedsApprovalNotMoved": {
+    "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
+  },
+  "bookingStartedKeepsPlace": "A booking that has started keeps its place.",
+  "@bookingStartedKeepsPlace": {
+    "description": "Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place"
   },
   "bookingTooLongError": "{minutes, plural, one{Too long — a booking lasts at most {minutes} minute.} other{Too long — a booking lasts at most {minutes} minutes.}}",
   "@bookingTooLongError": {
@@ -51513,6 +51664,10 @@
   "@reservationCancelledSnack": {
     "description": "Snackbar after an own reservation was cancelled from the detail sheet"
   },
+  "reservationChangePlace": "Change place",
+  "@reservationChangePlace": {
+    "description": "Detail-sheet action on an upcoming booking: picks another place on the plan and moves the booking there in one step, its times kept"
+  },
   "reservationContextChanged": "The workspace or account changed while this was open. Nothing was sent: open it again.",
   "@reservationContextChanged": {
     "description": "#4157: shown when a confirmation (a booking, a check-in, a cancellation, a time change, a deletion request) is dropped because the installation, workspace or account changed while it was open; nothing was sent."
@@ -51561,6 +51716,22 @@
   "@reservationLimitError": {
     "description": "Booking error when the enforce_reservation_limit trigger (0044) rejects a reservation beyond the member's cap"
   },
+  "reservationMovePickHint": "Tap a free seat. The booking keeps its times.",
+  "@reservationMovePickHint": {
+    "description": "Line under the plan picker's title: what to tap, and that the times do not change"
+  },
+  "reservationMovePickTitle": "Pick the new place",
+  "@reservationMovePickTitle": {
+    "description": "Title of the plan picker that moves an upcoming booking to another seat"
+  },
+  "reservationMoveSeatTaken": "This seat is not free at that time.",
+  "@reservationMoveSeatTaken": {
+    "description": "Said when a seat that is taken, blocked or the booking's own is tapped in the plan picker"
+  },
+  "reservationMovedSnack": "Booking moved.",
+  "@reservationMovedSnack": {
+    "description": "Snackbar after an own booking was moved to another place"
+  },
   "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
   "@reservationNotUsedRequestButton": {
     "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
@@ -51581,10 +51752,6 @@
   "reservationNoteRecordedAfterEnd": "Recorded after this period had ended, so it is kept as a past visit.",
   "@reservationNoteRecordedAfterEnd": {
     "description": "Reservation details: the booking was made after its period ended"
-  },
-  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
-  "@reservationPlaceChangeNote": {
-    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
   },
   "reservationRecurring": "Recurring booking",
   "@reservationRecurring": {

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Whom an order of a customer may name as its contact (1249): order_contact_suggestions_v1 answers the customer's
+-- Whom an order of a customer may name as its contact (1250): order_contact_suggestions_v1 answers the customer's
 -- contacts that are not retired, the preferred one first; then, only when the customer is linked to another business
 -- by a confirmed link, the persons that business's published card shows, with nothing but the name the card publishes.
 -- The card is what anyone already reads (public_workspace_cards); the business's member list is never read. Asked by

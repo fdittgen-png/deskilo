@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order names the person to talk to at its customer (1249): the header key `contact`, a copy {contact_id, name,
+-- An order names the person to talk to at its customer (1250): the header key `contact`, a copy {contact_id, name,
 -- email, phone}. Naming one of the customer's contacts copies that contact as it is at the save; a contact of another
 -- customer is refused; a person typed without an id is kept as typed. The confirmation freezes the copy with the header,
 -- so the contact edited, retired or erased later moves no confirmed order. Rolled back.

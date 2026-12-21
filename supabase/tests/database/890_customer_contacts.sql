@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The persons a business knows at one of its billing customers (1249): customer_contacts, written only by its commands.
+-- The persons a business knows at one of its billing customers (1250): customer_contacts, written only by its commands.
 -- A contact is saved, one of a customer's contacts is its preferred one, a contact is retired (kept, no longer offered)
 -- or erased (its data gone). Who may: the manager of the billing customers, in the app, while sales orders are on; who
 -- reads: whoever reads the billing customers. Another business reads and writes nothing of them. Rolled back.

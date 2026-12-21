@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4718 -- a reservation's life after its creation: the check-in, the check-out, the cancel and the move of its times,
-// as the server's RPCs allow them.
+// #4718 -- a reservation's life after its creation: the check-in, the check-out, the cancel, the move of its times and
+// the move of its place, as the server's RPCs allow them.
 import '../../../codes/dk_code.dart';
 import '../demo_booking_refusal.dart';
 import 'demo_reservation_book.dart';
@@ -112,5 +112,66 @@ class DemoReservationPresence {
       throw StateError('seat already reserved in that window');
     }
     _b.reservations[i] = r.copyWith(startsAt: startsAt, endsAt: endsAt);
+  }
+
+  /// Moves the member's booking still to come to [seatId] (and, when given, to the window [startsAt]–[endsAt]) as
+  /// `move_reservation` does: the same booking, its id kept. Refuses a started booking (DKK43), one no longer reserved
+  /// (DKK33), a window the booking rules refuse, a seat another booking holds then (DKK26) and a window the member is
+  /// already booked in (DKK19), leaving the booking as it was.
+  void movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) {
+    final r = _b.byId(reservationId);
+    if (r.status == ReservationStatus.checkedIn ||
+        (r.status == ReservationStatus.reserved &&
+            !r.startsAt.isAfter(_b.now()))) {
+      throw demoBookingRefusal(
+        message: 'a booking that has started keeps its place',
+        code: DkCode.dkk43,
+      );
+    }
+    if (r.status != ReservationStatus.reserved) {
+      throw demoBookingRefusal(
+        message: 'only upcoming reservations can be edited',
+        code: DkCode.dkk33,
+      );
+    }
+    final start = startsAt ?? r.startsAt;
+    final end = endsAt ?? r.endsAt;
+    _b.enforceBookingRules(start, end, walkUp: false);
+    if (_b.overlapsActive(seatId, null, start, end, ignoreId: reservationId)) {
+      throw demoBookingRefusal(
+        message: 'the place is already reserved in that period',
+        code: DkCode.dkk26,
+        details: {'taken': 'place'},
+      );
+    }
+    // The booking itself is not counted against the member: it is the one that moves.
+    final others = _b.reservations.where((o) => o.id != reservationId);
+    final allowance = _b.allowanceFor(r.memberId);
+    if (!_b.resourceSeatIds.contains(seatId) &&
+        demoMemberBusy(
+              others,
+              r.memberId,
+              start,
+              end,
+              resources: _b.resourceSeatIds,
+            ) >=
+            allowance) {
+      throw demoOnePlaceRefusal(allowance);
+    }
+    _b.replace(
+      r.copyWith(
+        seatId: seatId,
+        deskId: null,
+        officeId: null,
+        levelId: null,
+        startsAt: start,
+        endsAt: end,
+      ),
+    );
   }
 }

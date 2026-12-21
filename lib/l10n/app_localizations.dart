@@ -2936,6 +2936,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Admit 1 person asking to join} other{Admit {count} people asking to join}}'**
   String attentionAdmit(int count);
 
+  /// What needs you: the line for purchase documents waiting for my approval
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Decide on 1 purchase document} other{Decide on {count} purchase documents}}'**
+  String attentionApprovePurchases(int count);
+
   /// Column of what a pending decision is about and since when (#4795)
   ///
   /// In en, this message translates to:
@@ -2948,11 +2954,23 @@ abstract class AppLocalizations {
   /// **'Confirm the language of the documents'**
   String get attentionConfirmDocumentLanguage;
 
+  /// What needs you: the line for payments customers declared, to confirm
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm 1 declared payment} other{Confirm {count} declared payments}}'**
+  String attentionConfirmPayments(int count);
+
   /// #2326: attentionDecide
   ///
   /// In en, this message translates to:
   /// **'Decide: {subject}'**
   String attentionDecide(String subject);
+
+  /// What needs you: the line for VAT returns saved and not filed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{File 1 VAT return} other{File {count} VAT returns}}'**
+  String attentionFileVatReturns(int count);
 
   /// #2326: attentionIssue
   ///
@@ -2960,17 +2978,83 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Invoice 1 member for the month} other{Invoice {count} members for the month}}'**
   String attentionIssue(int count);
 
+  /// What needs you: the line for the month's credit notes (a member whose month nets negative), counted apart from its invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Issue 1 credit note for the month} other{Issue {count} credit notes for the month}}'**
+  String attentionIssueCreditNotes(int count);
+
+  /// What needs you: the line for draft invoices to issue
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Issue 1 draft invoice} other{Issue {count} draft invoices}}'**
+  String attentionIssueDrafts(int count);
+
+  /// What needs you: the line for invoices whose original waits to be kept
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}'**
+  String attentionKeepOriginals(int count);
+
+  /// What needs you: the line for bank statement movements still waiting for a person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Match 1 bank movement} other{Match {count} bank movements}}'**
+  String attentionMatchBankLines(int count);
+
+  /// What needs you: the line for invoices to match to their payments
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}'**
+  String attentionMatchPayments(int count);
+
+  /// What needs you: the line for refunds to pay out
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pay out 1 refund} other{Pay out {count} refunds}}'**
+  String attentionPayOutRefunds(int count);
+
+  /// What needs you: the line for accounting connections that need signing in again
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Sign in again to 1 accounting connection} other{Sign in again to {count} accounting connections}}'**
+  String attentionReconnectAccounting(int count);
+
+  /// What needs you: the line for e-invoices the platform rejected
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}'**
+  String attentionRejectedEInvoices(int count);
+
+  /// What needs you: the line for supplier e-invoices received, to match or reject
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Match or reject 1 supplier e-invoice} other{Match or reject {count} supplier e-invoices}}'**
+  String attentionReviewEInvoices(int count);
+
   /// #3925 a payment the provider reversed: the decision surface's line
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Look at 1 payment the provider reversed} other{Look at {count} payments the provider reversed}}'**
   String attentionReviewReversals(int count);
 
+  /// What needs you: the line for settlement reports a payment provider sent that were kept for review
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
+  String attentionReviewSettlements(int count);
+
   /// #2332: attentionSetUp
   ///
   /// In en, this message translates to:
   /// **'Set up: {area}'**
   String attentionSetUp(String area);
+
+  /// What needs you: the line for reminders to share by hand
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}'**
+  String attentionShareReminders(int count);
 
   /// #2332: attentionUnblock
   ///
@@ -2981,8 +3065,14 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month\'s invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The invoices to do could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}'**
   String attentionUnread(String part);
+
+  /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  String attentionUnreadMoney(String part);
 
   /// #2326: attentionWaitingSince
   ///
@@ -11957,6 +12047,12 @@ abstract class AppLocalizations {
   /// **'An admin cannot assign a whole level here.'**
   String get bookingAdminNoLevel;
 
+  /// Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is waiting for a decision, so its place can\'t be changed yet.'**
+  String get bookingAwaitingDecisionKeepsPlace;
+
   /// #663 - check-in confirmation naming the space
   ///
   /// In en, this message translates to:
@@ -12257,6 +12353,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.'**
+  String get bookingRentedKeepsPlace;
+
   /// #663 - reservation confirmation naming the space
   ///
   /// In en, this message translates to:
@@ -12298,6 +12400,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This space, or a space it belongs to, is already reserved in that period.'**
   String get bookingSpaceChainTaken;
+
+  /// Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto
+  ///
+  /// In en, this message translates to:
+  /// **'This space needs an approval: book it instead of moving a booking onto it.'**
+  String get bookingSpaceNeedsApprovalNotMoved;
+
+  /// Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place
+  ///
+  /// In en, this message translates to:
+  /// **'A booking that has started keeps its place.'**
+  String get bookingStartedKeepsPlace;
 
   /// Shown as the text in booking error text (reservations), and 1 other place. Placeholders: {minutes} (int).
   ///
@@ -62226,6 +62340,12 @@ abstract class AppLocalizations {
   /// **'Reservation cancelled.'**
   String get reservationCancelledSnack;
 
+  /// Detail-sheet action on an upcoming booking: picks another place on the plan and moves the booking there in one step, its times kept
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get reservationChangePlace;
+
   /// #4157: shown when a confirmation (a booking, a check-in, a cancellation, a time change, a deletion request) is dropped because the installation, workspace or account changed while it was open; nothing was sent.
   ///
   /// In en, this message translates to:
@@ -62298,6 +62418,30 @@ abstract class AppLocalizations {
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
 
+  /// Line under the plan picker's title: what to tap, and that the times do not change
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a free seat. The booking keeps its times.'**
+  String get reservationMovePickHint;
+
+  /// Title of the plan picker that moves an upcoming booking to another seat
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the new place'**
+  String get reservationMovePickTitle;
+
+  /// Said when a seat that is taken, blocked or the booking's own is tapped in the plan picker
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is not free at that time.'**
+  String get reservationMoveSeatTaken;
+
+  /// Snackbar after an own booking was moved to another place
+  ///
+  /// In en, this message translates to:
+  /// **'Booking moved.'**
+  String get reservationMovedSnack;
+
   /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
   ///
   /// In en, this message translates to:
@@ -62321,12 +62465,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recorded after this period had ended, so it is kept as a past visit.'**
   String get reservationNoteRecordedAfterEnd;
-
-  /// Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)
-  ///
-  /// In en, this message translates to:
-  /// **'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.'**
-  String get reservationPlaceChangeNote;
 
   /// Generic repetition label for series bookings whose pattern predates 0034
   ///

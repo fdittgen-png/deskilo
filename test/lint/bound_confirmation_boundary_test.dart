@@ -38,6 +38,7 @@ const _confirmations = {
   'requestDeletion',
   'cancel',
   'editTimes',
+  'changePlace',
   'extendEnd',
   'endEarly',
 };
@@ -93,6 +94,7 @@ void main() {
         'kioskIdentify',
         'kioskAct',
         'updateTimes',
+        'movePlace',
         'createSeries',
         'convertToSeries',
         'cancelSeries',

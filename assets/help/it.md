@@ -974,6 +974,7 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 
 1. Apra la prenotazione: la tocchi nella vista **Giorno** o **Settimana**, nel Calendario, oppure tocchi **Dettagli** nel messaggio che segue una prenotazione.
 2. Per una prenotazione non ancora iniziata, tocchi **Modifica orario** per scegliere un altro periodo, oppure **Annulla prenotazione** per eliminarla.
+   Una prenotazione di un posto offre anche **Cambia posto**: tocchi un posto libero sulla pianta e la prenotazione vi viene spostata in un solo passaggio, con il suo orario. Non si annulla nulla, quindi il posto che aveva non va perso lungo la strada.
 3. Per una prenotazione ripetuta, scelga **Annulla questa occorrenza** o **Annulla questa e le successive**.
 4. Per una prenotazione in cui ha fatto il check-in, **Restare più a lungo** e **Terminare prima** compaiono quando le regole dello spazio consentono una fine più tarda o più precoce. L'inizio non si sposta.
 5. Per una prenotazione già iniziata, con check-in o conclusa, e se il suo spazio consente le richieste di eliminazione, tocchi **Richiedi eliminazione**, indichi un motivo se lo desidera e tocchi **Invia richiesta**.

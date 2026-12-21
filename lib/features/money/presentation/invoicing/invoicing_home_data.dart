@@ -59,4 +59,18 @@ class InvoicingHomeData {
   /// #3853 — how many issued invoices wait for their original to be kept,
   /// for someone who may keep them.
   final int originalsToKeep;
+
+  /// The "To do" entries of the home, as its To do card counts them: the
+  /// month's members read so far beside a named gap, none of them when the
+  /// whole month could not be read. What needs you reads the same rule, so
+  /// the two never count differently.
+  List<Todo> get todos => todoOf(
+    receivables,
+    toInvoice: failed.contains(InvoicingSource.toInvoice) && !toInvoicePartial
+        ? const []
+        : toInvoice,
+    mode: mode,
+    holdsUnassigned: holdsUnassigned,
+    originalsToKeep: originalsToKeep,
+  );
 }

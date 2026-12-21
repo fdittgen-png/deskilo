@@ -1015,6 +1015,7 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 
 1. Open the booking: tap it in the **Day** or **Week** view, in the Calendar, or tap **Details** in the message that follows a booking.
 2. For a booking that has not started, tap **Edit times** to choose another period, or **Cancel reservation** to remove it.
+   A seat booking also offers **Change place**: tap a free seat on the plan and the booking moves there in one step, with its times. Nothing is cancelled, so the place you had is never lost on the way.
 3. For a repeating booking, choose **Cancel this occurrence** or **Cancel this and following**.
 4. For a booking you are checked in to, **Stay longer** and **End earlier** appear when the space's rules allow a later or earlier end. The start does not move.
 5. For a booking that has started, been checked in or been completed, and where your space allows deletion requests, tap **Request deletion**, give a reason if you wish, and tap **Send request**.

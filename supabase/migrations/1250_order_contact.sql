@@ -448,11 +448,11 @@ $o$,
   -- the order's contact is one of its customer's, copied as it stands, or a person typed
   v_header := public.customer_order_contact_set(p_workspace_id, p_subject, v_header);
 $n$);
-  if v_def is null then raise exception '1249: save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1250: save_customer_order_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1249);
+select public.set_deskilo_schema_version(1250);

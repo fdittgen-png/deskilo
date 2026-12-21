@@ -36,6 +36,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('einvoice_match_candidates(uuid)',
    'expense rows only, to holders of approveExpenses, the expense''s reading right'),
+  ('move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)',
+   'writes or checks: returns nothing, or a refusal about the caller''s own booking (a pending decision on it refuses the move)'),
   ('financial_command_outcome_v1(uuid,uuid)',
    'returns only the caller''s own events, none of a restricted type'),
   ('invoice_payment_received(uuid)',
@@ -154,7 +156,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 44, 'the list holds 44 reasoned exceptions');
+select ok((select count(*) from listed) = 45, 'the list holds 45 reasoned exceptions');
 
 select * from finish();
 rollback;

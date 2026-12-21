@@ -757,29 +757,85 @@
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
   },
+  "attentionApprovePurchases": "{count, plural, one{Decidere su 1 documento d’acquisto} other{Decidere su {count} documenti d’acquisto}}",
+  "@attentionApprovePurchases": {
+    "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
   "attentionColumnAbout": "Oggetto",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"
   },
   "attentionConfirmDocumentLanguage": "Confermare la lingua dei documenti",
+  "attentionConfirmPayments": "{count, plural, one{Confermare 1 pagamento dichiarato} other{Confermare {count} pagamenti dichiarati}}",
+  "@attentionConfirmPayments": {
+    "description": "What needs you: the line for payments customers declared, to confirm"
+  },
   "attentionDecide": "Da decidere: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
+  },
+  "attentionFileVatReturns": "{count, plural, one{Presentare 1 dichiarazione IVA} other{Presentare {count} dichiarazioni IVA}}",
+  "@attentionFileVatReturns": {
+    "description": "What needs you: the line for VAT returns saved and not filed"
   },
   "attentionIssue": "{count, plural, one{Fatturare il mese a 1 membro} other{Fatturare il mese a {count} membri}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
   },
+  "attentionIssueCreditNotes": "{count, plural, one{Emettere 1 nota di credito del mese} other{Emettere {count} note di credito del mese}}",
+  "@attentionIssueCreditNotes": {
+    "description": "What needs you: the line for the month's credit notes (a member whose month nets negative), counted apart from its invoices"
+  },
+  "attentionIssueDrafts": "{count, plural, one{Emettere 1 bozza di fattura} other{Emettere {count} bozze di fattura}}",
+  "@attentionIssueDrafts": {
+    "description": "What needs you: the line for draft invoices to issue"
+  },
+  "attentionKeepOriginals": "{count, plural, one{Conservare l’originale di 1 fattura} other{Conservare gli originali di {count} fatture}}",
+  "@attentionKeepOriginals": {
+    "description": "What needs you: the line for invoices whose original waits to be kept"
+  },
+  "attentionMatchBankLines": "{count, plural, one{Abbinare 1 movimento bancario} other{Abbinare {count} movimenti bancari}}",
+  "@attentionMatchBankLines": {
+    "description": "What needs you: the line for bank statement movements still waiting for a person"
+  },
+  "attentionMatchPayments": "{count, plural, one{Abbinare 1 fattura al suo pagamento} other{Abbinare {count} fatture ai loro pagamenti}}",
+  "@attentionMatchPayments": {
+    "description": "What needs you: the line for invoices to match to their payments"
+  },
+  "attentionPayOutRefunds": "{count, plural, one{Pagare 1 rimborso} other{Pagare {count} rimborsi}}",
+  "@attentionPayOutRefunds": {
+    "description": "What needs you: the line for refunds to pay out"
+  },
+  "attentionReconnectAccounting": "{count, plural, one{Accedere di nuovo a 1 collegamento contabile} other{Accedere di nuovo a {count} collegamenti contabili}}",
+  "@attentionReconnectAccounting": {
+    "description": "What needs you: the line for accounting connections that need signing in again"
+  },
+  "attentionRejectedEInvoices": "{count, plural, one{Correggere 1 fattura elettronica respinta} other{Correggere {count} fatture elettroniche respinte}}",
+  "@attentionRejectedEInvoices": {
+    "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionReviewEInvoices": "{count, plural, one{Abbinare o respingere 1 fattura elettronica del fornitore} other{Abbinare o respingere {count} fatture elettroniche del fornitore}}",
+  "@attentionReviewEInvoices": {
+    "description": "What needs you: the line for supplier e-invoices received, to match or reject"
+  },
   "attentionReviewReversals": "{count, plural, one{Esaminare 1 pagamento stornato dal fornitore} other{Esaminare {count} pagamenti stornati dal fornitore}}",
+  "attentionReviewSettlements": "{count, plural, one{Esaminare 1 rendiconto di regolamento trattenuto} other{Esaminare {count} rendiconti di regolamento trattenuti}}",
+  "@attentionReviewSettlements": {
+    "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
   "attentionSetUp": "Da configurare: {area}",
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
+  },
+  "attentionShareReminders": "{count, plural, one{Inviare 1 sollecito a mano} other{Inviare {count} solleciti a mano}}",
+  "@attentionShareReminders": {
+    "description": "What needs you: the line for reminders to share by hand"
   },
   "attentionUnblock": "{count, plural, one{1 funzione attivata attende «{feature}»} other{{count} funzioni attivate attendono «{feature}»}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
   },
-  "attentionUnread": "{part, select, events{Non è stato possibile leggere le Sue decisioni} members{Non è stato possibile leggere le richieste di adesione} invoicing{Non è stato possibile leggere la fatturazione del mese} reversals{Non è stato possibile leggere i pagamenti stornati} features{Non è stato possibile leggere le funzioni in attesa} setup{Non è stato possibile leggere la configurazione da completare} language{Non è stato possibile leggere la lingua dei documenti} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "attentionUnread": "{part, select, events{Non è stato possibile leggere le Sue decisioni} members{Non è stato possibile leggere le richieste di adesione} invoicing{Non è stato possibile leggere le attività di fatturazione} reversals{Non è stato possibile leggere i pagamenti stornati} features{Non è stato possibile leggere le funzioni in attesa} setup{Non è stato possibile leggere la configurazione da completare} language{Non è stato possibile leggere la lingua dei documenti} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnread": {
     "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
@@ -787,6 +843,10 @@
         "type": "String"
       }
     }
+  },
+  "attentionUnreadMoney": "{part, select, purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "@attentionUnreadMoney": {
+    "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
   "attentionWaitingSince": "In attesa dal {date}",
   "@attentionWaitingSince": {
@@ -3967,6 +4027,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
+  "bookingAwaitingDecisionKeepsPlace": "Questa prenotazione attende una decisione, quindi il suo posto non si può ancora cambiare.",
   "bookingCheckedInAtUntil": "Check-in su {space} fino alle {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4143,6 +4204,7 @@
       }
     }
   },
+  "bookingRentedKeepsPlace": "Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l'azienda che lo affitta.",
   "bookingReservedSpaceWhen": "{space} prenotato: {when}.",
   "@bookingReservedSpaceWhen": {
     "description": "#663 - reservation confirmation naming the space",
@@ -4180,6 +4242,8 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Ha già una prenotazione in quel periodo — un posto alla volta.} other{Può avere {count} prenotazioni contemporaneamente, e in quel periodo ne ha già {count}.}}",
   "bookingSpaceChainTaken": "Questo spazio, o uno spazio che lo contiene, è già prenotato in quel periodo.",
+  "bookingSpaceNeedsApprovalNotMoved": "Questo spazio richiede un'approvazione: prenotalo invece di spostarvi una prenotazione.",
+  "bookingStartedKeepsPlace": "Una prenotazione già iniziata mantiene il suo posto.",
   "bookingTooLongError": "{minutes, plural, one{Troppo lunga — una prenotazione dura al massimo {minutes} minuto.} other{Troppo lunga — una prenotazione dura al massimo {minutes} minuti.}}",
   "@bookingTooLongError": {
     "placeholders": {
@@ -22234,6 +22298,7 @@
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
   "reservationCancelledSnack": "Prenotazione annullata.",
+  "reservationChangePlace": "Cambia posto",
   "reservationContextChanged": "Lo spazio di lavoro o l’account è cambiato mentre questo era aperto. Non è stato inviato nulla: lo riapra.",
   "reservationDeleteReasonLabel": "Motivo (facoltativo)",
   "@reservationDeleteReasonLabel": {
@@ -22267,6 +22332,10 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.",
+  "reservationMovePickHint": "Tocca un posto libero. La prenotazione mantiene il suo orario.",
+  "reservationMovePickTitle": "Scegli il nuovo posto",
+  "reservationMoveSeatTaken": "Questo posto non è libero in quell'orario.",
+  "reservationMovedSnack": "Prenotazione spostata.",
   "reservationNotUsedRequestButton": "Non utilizzata? Chiedi di toglierla dalla fattura",
   "reservationNoteCheckedOutAt": "Completata: uscita registrata alle {time}.",
   "@reservationNoteCheckedOutAt": {
@@ -22278,7 +22347,6 @@
   },
   "reservationNoteOverNotCheckedIn": "Questo periodo è finito senza check-in.",
   "reservationNoteRecordedAfterEnd": "Registrata dopo la fine di questo periodo, quindi resta come visita passata.",
-  "reservationPlaceChangeNote": "Il posto di una prenotazione non si può cambiare. Per usare un altro posto, prenotalo, poi annulla questa prenotazione.",
   "reservationRecurring": "Prenotazione ricorrente",
   "reservationUnreadable": "Questa prenotazione esiste, ma questa versione dell'app non può mostrarla. Aggiorna l'app per vederla.",
   "reservationUpdatedSnack": "Prenotazione aggiornata.",
