@@ -205,7 +205,7 @@ const Map<String, _Proof> _shapeChanges = {
     '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',
   ),
   // the sites' stored countries brought to the code they stand for
-  '1246_country_values.sql': _Fixture(
+  '1247_country_values.sql': _Fixture(
     'supabase/tests/database/888_country_values.sql',
   ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(

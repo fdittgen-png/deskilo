@@ -119,4 +119,4 @@ alter table public.counter_evidence_kinds validate constraint counter_evidence_k
 alter table public.counter_evidence validate constraint counter_evidence_country_code_check;
 alter table public.counter_exemptions validate constraint counter_exemptions_country_code_check;
 
-select public.set_deskilo_schema_version(1246);
+select public.set_deskilo_schema_version(1247);
