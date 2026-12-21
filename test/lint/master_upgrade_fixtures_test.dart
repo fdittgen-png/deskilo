@@ -204,6 +204,10 @@ const Map<String, _Proof> _shapeChanges = {
   '1157_session_resource_revisions.sql': _NoOwnerRows(
     '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',
   ),
+  // the sites' stored countries brought to the code they stand for
+  '1246_country_values.sql': _Fixture(
+    'supabase/tests/database/888_country_values.sql',
+  ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(
     '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',
   ),
