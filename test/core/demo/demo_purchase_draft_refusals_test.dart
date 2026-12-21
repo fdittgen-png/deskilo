@@ -3,8 +3,10 @@
 // The Demo's draft save refuses what the server's save_purchase_draft_v1 refuses before it reads the category, in the
 // server's order and with its words: an unknown purchase, another member's receipt, a supplier bill the caller may not
 // capture, a change of kind, a document no longer a draft and a stale revision, each a bare raise (P0001); a new draft
-// sent with a revision other than 0 is a stale revision too. Each case also names a category the business does not
-// offer, so the refusal proves it comes before the category check (DKX01). A refusal changes nothing. A bill saved or
+// sent with a revision other than 0 is a stale revision too. A bill sent by someone without the right to capture
+// bills is refused for that right first, before an unknown purchase, a stale revision or a debit another bill names.
+// Each case also names a category the business does not offer, so the refusal proves it comes before the category
+// check (DKX01). A refusal changes nothing. A bill saved or
 // refiled under a category keeps the text the server keeps (its label, or its code for a built-in one never renamed),
 // and the Demo's vendor figures group the bill's cost under that text.
 import 'package:deskilo/core/codes/pg_code.dart';
@@ -41,7 +43,13 @@ void main() {
       ]);
   });
 
-  PurchaseBillDraft bill({String? purchaseId, int expectedRevision = 0, String? categoryId, int gross = 4200}) =>
+  PurchaseBillDraft bill({
+    String? purchaseId,
+    int expectedRevision = 0,
+    String? categoryId,
+    int gross = 4200,
+    String? sourceBankLineId,
+  }) =>
       PurchaseBillDraft(
         purchaseId: purchaseId,
         expectedRevision: expectedRevision,
@@ -50,6 +58,7 @@ void main() {
         supplierId: 's-1',
         originalDate: DateTime(2026, 11, 2),
         categoryId: categoryId,
+        sourceBankLineId: sourceBankLineId,
       );
 
   PurchaseReceiptDraft receipt({String? purchaseId, int expectedRevision = 0, String category = 'supplies'}) =>
@@ -129,6 +138,50 @@ void main() {
     );
     final after = await purchases.fetchDetail(_ws, held.summary.id);
     expect((after.summary.kind, after.summary.state, after.revision), (PurchaseKind.bill, PurchaseState.pending, 1));
+  });
+
+  test('a new bill without the right to capture bills is refused before its revision and category, adding nothing',
+      () async {
+    purchases.mayCaptureBills = (_) => false;
+    // a revision and a category the server would refuse too: the right is read first, from the draft's own kind
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-1', bill(expectedRevision: 1, categoryId: _nothing)),
+      _refused('not allowed to capture supplier bills'),
+    );
+    expect(purchases.documents, isEmpty);
+  });
+
+  test('a bill naming an unknown purchase without the right to capture bills is refused for the right first', () async {
+    purchases.mayCaptureBills = (_) => false;
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-1', bill(purchaseId: 'demo-purchase-9', categoryId: _nothing)),
+      _refused('not allowed to capture supplier bills'),
+    );
+    expect(purchases.documents, isEmpty);
+  });
+
+  test('a new bill from a debit another bill names is refused for the right first when the caller holds none',
+      () async {
+    await saved('r-1', bill(categoryId: _supplies, sourceBankLineId: 'line-1'));
+    purchases.mayCaptureBills = (_) => false;
+    await expectLater(
+      purchases.saveDraft(_ws, 'r-2', bill(categoryId: _supplies, sourceBankLineId: 'line-1')),
+      _refused('not allowed to capture supplier bills'),
+    );
+    expect(purchases.documents, hasLength(1));
+  });
+
+  test('a bill saved before the right was withdrawn is replayed under its request id', () async {
+    final first = await purchases.saveDraft(_ws, 'r-1', bill(categoryId: _supplies));
+    purchases.mayCaptureBills = (_) => false;
+    // the request log answers a lost reply before any check, as on the server
+    expect(await purchases.saveDraft(_ws, 'r-1', bill(categoryId: _supplies)), first);
+  });
+
+  test('a member saves a new receipt without the right to capture bills', () async {
+    purchases.mayCaptureBills = (_) => false;
+    final mine = await saved('r-1', receipt());
+    expect((mine.summary.kind, mine.revision), (PurchaseKind.memberReceipt, 1));
   });
 
   test('another member\'s receipt is refused as not theirs, whatever their right to capture bills', () async {
