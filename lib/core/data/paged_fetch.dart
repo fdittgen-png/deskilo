@@ -241,18 +241,13 @@ List<List<String>> chunked(List<String> ids, [int size = _kInChunk]) => [
 
 /// #2011 — every row [build] selects for [ids]: the ids in bounded chunks,
 /// each chunk paged to the end ([fetchAllPages]). [build] filters by its
-/// chunk and orders totally; [countFirstPage] as [fetchAllPages].
+/// chunk and orders totally.
 Future<List<Map<String, dynamic>>> fetchAllIn({
   required String table,
   required List<String> ids,
   required PostgrestTransformBuilder<PostgrestList> Function(List<String> chunk)
       build,
-  bool countFirstPage = false,
 }) async => [
   for (final chunk in chunked(ids))
-    ...await fetchAllPages(
-      table: table,
-      build: () => build(chunk),
-      countFirstPage: countFirstPage,
-    ),
+    ...await fetchAllPages(table: table, build: () => build(chunk)),
 ];

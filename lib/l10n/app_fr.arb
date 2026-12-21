@@ -651,8 +651,52 @@
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
+  "appointmentDeskEmpty": "Aucun rendez-vous sur cette période. Touchez un horaire libre d’un praticien pour en réserver un pour un client.",
+  "@appointmentDeskEmpty": {
+    "description": "the desk's appointments: none in the day or week shown"
+  },
+  "appointmentDeskPeople": "Les personnes réservées figurent sur sa liste de présence.",
+  "@appointmentDeskPeople": {
+    "description": "the desk's appointments: where the person booked into the appointment opened is seen"
+  },
+  "appointmentDeskPractitioner": "Avec {name}",
+  "@appointmentDeskPractitioner": {
+    "description": "the desk's appointments: who gives the appointment opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskRoom": "Salle : {name}",
+  "@appointmentDeskRoom": {
+    "description": "the desk's appointments: where the appointment opened is held",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentForClientAction": "Réserver pour un client",
   "appointmentForClientBooked": "Le rendez-vous de {name} est réservé.",
+  "appointmentForClientHeld": "Le rendez-vous de {name} est réservé jusqu’à {time} : le client paie l’acompte de {amount} (facture {number}) pour le confirmer.",
+  "@appointmentForClientHeld": {
+    "description": "the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentForClientNoServices": "Aucune prestation ne peut être réservée par vous pour un client.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",
@@ -3579,6 +3623,9 @@
   "billingCustomerNameNeeded": "Saisissez une société ou un nom.",
   "billingCustomerNewTitle": "Nouveau client facturé",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
+  "billingCustomerPaymentMethod": "Moyen de paiement habituel",
+  "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
+  "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez.",
   "billingCustomerPhone": "Téléphone",
   "billingCustomerSaveFailed": "Le client n'a pas pu être enregistré. Réessayez.",
   "billingCustomerStale": "Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n'a été enregistré.",
@@ -17496,6 +17543,12 @@
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
   "orderOrderedOnLine": "Commandée le {date}",
   "orderPageTitle": "Commande {number}",
+  "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",
+  "orderPaymentMethodField": "Moyen de paiement",
+  "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
+  "orderPaymentMethodLine": "Moyen de paiement : {method}",
+  "orderPaymentMethodNone": "Aucun",
+  "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",

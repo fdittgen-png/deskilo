@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The header store of an order revision: the fields of an order's header that
+// are keys of one object on the server rather than columns. A later field is
+// one more key here and one more key the server's cleaner knows.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+import 'customer_order_type.dart';
+import 'payment_method.dart';
+
+/// The header store of an order revision: the fields of the order's header
+/// that are keys of one object on the server rather than columns of their own.
+/// It keeps every key it read, also one this app does not know yet, so an edit
+/// sends back what it did not touch. A confirmed revision's header is frozen
+/// with it; a key a revision does not carry reads as that field's default.
+@immutable
+class CustomerOrderHeader {
+  const CustomerOrderHeader([this._values = const {}]);
+
+  /// Reads the `header` of a revision; none (a server before the header store) is the empty header.
+  factory CustomerOrderHeader.fromJson(Object? raw) =>
+      CustomerOrderHeader({...JsonReader.orEmpty(raw, context: 'order header').json});
+
+  final Map<String, Object?> _values;
+
+  /// The header as `save_customer_order_draft_v1` takes it as `p_header`: every key held.
+  Map<String, Object?> toWire() => {..._values};
+
+  /// The kind of order this header names; none names a sales order.
+  OrderType get type => OrderType.of(_values[OrderTypeKeys.type]);
+
+  /// The order a return order takes goods back from, as this header names it.
+  String? get returnsOrderId => switch (_values[OrderTypeKeys.returnsOrder]) {
+    final String id => id,
+    _ => null,
+  };
+
+  /// The header key of the order's currency, as the server names it (also in what it refuses).
+  static const currencyKey = 'currency';
+
+  /// The currency the header states, by its code; none: the server states the order's when the draft is saved.
+  String? get currency => switch (_values[currencyKey]) { final String code => code, _ => null };
+
+  /// The header key of how the order will be paid, as the server names it (also in what it refuses).
+  static const paymentMethodKey = 'payment_method';
+
+  /// How the order will be paid, as this header names it; none: no method is said (or one this app does not know).
+  PaymentMethod? get paymentMethod => switch (_values[paymentMethodKey]) {
+    final String wire => PaymentMethod.fromWire(wire),
+    _ => null,
+  };
+
+  /// Whether this header names the method at all, a method or none: a new order whose first save names none takes
+  /// its customer's usual method on the server.
+  bool get statesPaymentMethod => _values.containsKey(paymentMethodKey);
+
+  /// This header with [method] as how the order will be paid; null names "none", which the server reads as the
+  /// method taken away (and, on a new order, as no customer's method either). The other keys stay.
+  CustomerOrderHeader withPaymentMethod(PaymentMethod? method) =>
+      CustomerOrderHeader({..._values, paymentMethodKey: method?.wireName});
+
+  /// The project a project order is for, as this header names it.
+  String? get projectId => switch (_values[OrderTypeKeys.project]) {
+    final String id => id,
+    _ => null,
+  };
+
+  /// This header naming the order's kind whole: [type] with the order returned
+  /// (a return order) or the project (a project order), and the other one
+  /// named as none, so the server reads exactly this kind. The other keys stay.
+  CustomerOrderHeader withKind(OrderType type, {String? returnsOrderId, String? projectId}) => CustomerOrderHeader({
+    ..._values,
+    OrderTypeKeys.type: type.wire,
+    OrderTypeKeys.returnsOrder: type == OrderType.returnOrder ? returnsOrderId : null,
+    OrderTypeKeys.project: type == OrderType.project ? projectId : null,
+  });
+}

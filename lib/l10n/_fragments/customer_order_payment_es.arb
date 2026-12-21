@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "orderPaymentMethodField": "Forma de pago",
+  "orderPaymentMethodNone": "Ninguna",
+  "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
+  "orderPaymentMethodLine": "Forma de pago: {method}",
+  "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
+  "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
+  "billingCustomerPaymentMethod": "Forma de pago habitual",
+  "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",
+  "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo."
+}

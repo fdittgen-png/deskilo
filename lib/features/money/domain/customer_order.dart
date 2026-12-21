@@ -10,6 +10,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
+import 'customer_order_header.dart';
+import 'customer_order_payment.dart';
 import 'customer_order_status.dart';
 import 'customer_order_type.dart';
 import 'customer_quote.dart' show QuoteTotals;
@@ -17,6 +19,9 @@ import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
+// the header store of a revision, and how the order is paid
+export 'customer_order_header.dart';
+export 'customer_order_payment.dart';
 // where orders stand: the counts of the list and the story of one order
 export 'customer_order_status.dart';
 // what kind an order is
@@ -43,56 +48,6 @@ enum OrderStatus {
     }
     return null;
   }
-}
-
-/// The header store of an order revision: the fields of the order's header
-/// that are keys of one object on the server rather than columns of their own.
-/// It keeps every key it read, also one this app does not know yet, so an edit
-/// sends back what it did not touch. A confirmed revision's header is frozen
-/// with it; a key a revision does not carry reads as that field's default.
-@immutable
-class CustomerOrderHeader {
-  const CustomerOrderHeader([this._values = const {}]);
-
-  /// Reads the `header` of a revision; none (a server before the header store) is the empty header.
-  factory CustomerOrderHeader.fromJson(Object? raw) =>
-      raw is Map ? CustomerOrderHeader({for (final e in raw.entries) '${e.key}': e.value}) : const CustomerOrderHeader();
-
-  final Map<String, Object?> _values;
-
-  /// The header as `save_customer_order_draft_v1` takes it as `p_header`: every key held.
-  Map<String, Object?> toWire() => {..._values};
-
-  /// The kind of order this header names; none names a sales order.
-  OrderType get type => OrderType.of(_values[OrderTypeKeys.type]);
-
-  /// The order a return order takes goods back from, as this header names it.
-  String? get returnsOrderId => switch (_values[OrderTypeKeys.returnsOrder]) {
-    final String id => id,
-    _ => null,
-  };
-
-  /// The header key of the order's currency, as the server names it (also in what it refuses).
-  static const currencyKey = 'currency';
-
-  /// The currency the header states, by its code; none: the server states the order's when the draft is saved.
-  String? get currency => switch (_values[currencyKey]) { final String code => code, _ => null };
-
-  /// The project a project order is for, as this header names it.
-  String? get projectId => switch (_values[OrderTypeKeys.project]) {
-    final String id => id,
-    _ => null,
-  };
-
-  /// This header naming the order's kind whole: [type] with the order returned
-  /// (a return order) or the project (a project order), and the other one
-  /// named as none, so the server reads exactly this kind. The other keys stay.
-  CustomerOrderHeader withKind(OrderType type, {String? returnsOrderId, String? projectId}) => CustomerOrderHeader({
-    ..._values,
-    OrderTypeKeys.type: type.wire,
-    OrderTypeKeys.returnsOrder: type == OrderType.returnOrder ? returnsOrderId : null,
-    OrderTypeKeys.project: type == OrderType.project ? projectId : null,
-  });
 }
 
 /// One revision of an order: the working draft (editable at its version) or a
@@ -208,6 +163,7 @@ class CustomerOrder {
     this.returnsOrderReference,
     this.projectId,
     this.projectTitle,
+    this.payment = OrderPayment.none,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -232,6 +188,7 @@ class CustomerOrder {
       returnsOrderReference: r.stringOrNull('returns_order_reference'),
       projectId: r.stringOrNull(OrderTypeKeys.project),
       projectTitle: r.stringOrNull('project_title'),
+      payment: OrderPayment.fromJson(r.objectOrNull('payment')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -278,6 +235,10 @@ class CustomerOrder {
   /// A project order: the project it is for, and the project's title.
   final String? projectId;
   final String? projectTitle;
+
+  /// Whether the order's invoice was paid, as the server reads it from the invoice; none while there is no invoice
+  /// (and from a server before the payment state).
+  final OrderPayment payment;
 
   /// The header of the working draft with the order's kind in it, so a save
   /// sends the kind the order has unless the issuer changes it.

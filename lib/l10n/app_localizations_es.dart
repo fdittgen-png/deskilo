@@ -1387,11 +1387,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentDay => 'Día';
 
   @override
+  String get appointmentDeskEmpty =>
+      'No hay citas en este periodo. Toque una hora libre de un profesional para reservar una para un cliente.';
+
+  @override
+  String get appointmentDeskPeople =>
+      'Las personas reservadas están en su lista de asistencia.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'Con $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Sala: $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Reservar para un cliente';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'La cita de $name está reservada.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'La cita de $name está reservada hasta las $time: el cliente paga el anticipo de $amount (factura $number) para confirmarla.';
   }
 
   @override
@@ -6712,6 +6740,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'No puede gestionar clientes facturados aquí. No se guardó nada.';
+
+  @override
+  String get billingCustomerPaymentMethod => 'Forma de pago habitual';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'Un pedido nuevo de este cliente toma esta forma.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo.';
 
   @override
   String get billingCustomerPhone => 'Teléfono';
@@ -31280,6 +31319,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Pedido $number';
+  }
+
+  @override
+  String get orderPaymentMethodFact =>
+      'la forma de pago, que es una de las formas de la lista';
+
+  @override
+  String get orderPaymentMethodField => 'Forma de pago';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Forma de pago: $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'Ninguna';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Sin pagar · $amount pendiente';
   }
 
   @override

@@ -651,8 +651,52 @@
   "appointmentConfirm": "Reservar",
   "appointmentConfirmAt": "Reservar {service} el {when}",
   "appointmentDay": "Día",
+  "appointmentDeskEmpty": "No hay citas en este periodo. Toque una hora libre de un profesional para reservar una para un cliente.",
+  "@appointmentDeskEmpty": {
+    "description": "the desk's appointments: none in the day or week shown"
+  },
+  "appointmentDeskPeople": "Las personas reservadas están en su lista de asistencia.",
+  "@appointmentDeskPeople": {
+    "description": "the desk's appointments: where the person booked into the appointment opened is seen"
+  },
+  "appointmentDeskPractitioner": "Con {name}",
+  "@appointmentDeskPractitioner": {
+    "description": "the desk's appointments: who gives the appointment opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskRoom": "Sala: {name}",
+  "@appointmentDeskRoom": {
+    "description": "the desk's appointments: where the appointment opened is held",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentForClientAction": "Reservar para un cliente",
   "appointmentForClientBooked": "La cita de {name} está reservada.",
+  "appointmentForClientHeld": "La cita de {name} está reservada hasta las {time}: el cliente paga el anticipo de {amount} (factura {number}) para confirmarla.",
+  "@appointmentForClientHeld": {
+    "description": "the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentForClientNoServices": "No hay ningún servicio que pueda reservar para un cliente.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",
@@ -3579,6 +3623,9 @@
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
+  "billingCustomerPaymentMethod": "Forma de pago habitual",
+  "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",
+  "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo.",
   "billingCustomerPhone": "Teléfono",
   "billingCustomerSaveFailed": "No se pudo guardar el cliente. Inténtelo de nuevo.",
   "billingCustomerStale": "Este cliente cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
@@ -17496,6 +17543,12 @@
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
   "orderOrderedOnLine": "Pedido el {date}",
   "orderPageTitle": "Pedido {number}",
+  "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
+  "orderPaymentMethodField": "Forma de pago",
+  "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
+  "orderPaymentMethodLine": "Forma de pago: {method}",
+  "orderPaymentMethodNone": "Ninguna",
+  "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
   "orderProjectLine": "Proyecto: {title}",
   "orderProjectNone": "El libro de proyectos aún no tiene ningún proyecto.",
   "orderReturnExceeds": "Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.",

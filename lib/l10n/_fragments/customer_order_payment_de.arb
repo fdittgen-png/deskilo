@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "orderPaymentMethodField": "Zahlungsart",
+  "orderPaymentMethodNone": "Keine",
+  "orderPaymentMethodFromCustomer": "Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.",
+  "orderPaymentMethodLine": "Zahlungsart: {method}",
+  "orderPaymentMethodFact": "die Zahlungsart, die eine der Zahlungsarten der Liste ist",
+  "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
+  "billingCustomerPaymentMethod": "Übliche Zahlungsart",
+  "billingCustomerPaymentMethodHelper": "Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.",
+  "billingCustomerPaymentMethodNotSaved": "Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen."
+}

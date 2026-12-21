@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "orderPaymentMethodField": "Moyen de paiement",
+  "orderPaymentMethodNone": "Aucun",
+  "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
+  "orderPaymentMethodLine": "Moyen de paiement : {method}",
+  "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",
+  "orderPaymentUnpaid": "Non payée · {amount} restant",
+  "billingCustomerPaymentMethod": "Moyen de paiement habituel",
+  "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",
+  "billingCustomerPaymentMethodNotSaved": "Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez."
+}

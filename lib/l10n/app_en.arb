@@ -1826,6 +1826,32 @@
   "@appointmentDay": {
     "description": "#3637 the day picked"
   },
+  "appointmentDeskEmpty": "No appointment in this period. Tap a practitioner's free time to book one for a client.",
+  "@appointmentDeskEmpty": {
+    "description": "the desk's appointments: none in the day or week shown"
+  },
+  "appointmentDeskPeople": "The people booked are on its roster.",
+  "@appointmentDeskPeople": {
+    "description": "the desk's appointments: where the person booked into the appointment opened is seen"
+  },
+  "appointmentDeskPractitioner": "With {name}",
+  "@appointmentDeskPractitioner": {
+    "description": "the desk's appointments: who gives the appointment opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDeskRoom": "Room: {name}",
+  "@appointmentDeskRoom": {
+    "description": "the desk's appointments: where the appointment opened is held",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentForClientAction": "Book for a client",
   "@appointmentForClientAction": {
     "description": "#4356 my day: book an appointment for a client"
@@ -1835,6 +1861,24 @@
     "description": "#4356 an appointment booked for a client",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentForClientHeld": "The appointment of {name} is held until {time}: the client pays the deposit of {amount} (invoice {number}) to confirm it.",
+  "@appointmentForClientHeld": {
+    "description": "the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
         "type": "String"
       }
     }
@@ -8787,6 +8831,18 @@
   "billingCustomerNotAllowed": "You may not manage billing customers here. Nothing was saved.",
   "@billingCustomerNotAllowed": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomerPaymentMethod": "Usual payment method",
+  "@billingCustomerPaymentMethod": {
+    "description": "the label of the customer editor's field that says how the customer usually pays"
+  },
+  "billingCustomerPaymentMethodHelper": "A new order of this customer takes this method.",
+  "@billingCustomerPaymentMethodHelper": {
+    "description": "under the customer's usual payment method: what it is used for"
+  },
+  "billingCustomerPaymentMethodNotSaved": "The customer is saved, but not the usual payment method. Try again.",
+  "@billingCustomerPaymentMethodNotSaved": {
+    "description": "said in the customer editor when the identity was saved and the usual payment method then could not be"
   },
   "billingCustomerPhone": "Phone",
   "@billingCustomerPhone": {
@@ -41029,6 +41085,40 @@
     "description": "the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
+  "@orderPaymentMethodFact": {
+    "description": "what an order refused for its payment method lacks, inside the sentence that says the order is not complete"
+  },
+  "orderPaymentMethodField": "Payment method",
+  "@orderPaymentMethodField": {
+    "description": "the label of the order editor's field that says how the order will be paid (bank transfer, cash, card...)"
+  },
+  "orderPaymentMethodFromCustomer": "The customer's usual method. A new order takes it unless you choose another one.",
+  "@orderPaymentMethodFromCustomer": {
+    "description": "under the payment method of a new order: the method shown is the customer's usual one, which the order takes unless another one, or None, is chosen"
+  },
+  "orderPaymentMethodLine": "Payment method: {method}",
+  "@orderPaymentMethodLine": {
+    "description": "on an order's page and on the printed order confirmation, beside the payment terms: how the order will be paid, such as Payment method: Bank transfer",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentMethodNone": "None",
+  "@orderPaymentMethodNone": {
+    "description": "the choice of the payment method fields (order and customer) that says no method is named"
+  },
+  "orderPaymentUnpaid": "Unpaid · {amount} open",
+  "@orderPaymentUnpaid": {
+    "description": "the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency",
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }

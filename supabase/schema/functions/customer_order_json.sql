@@ -38,6 +38,8 @@ AS $function$
       from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
     'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
       from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
+    -- the payment of the order's invoice, read from it: none while there is no invoice
+    'payment', public.customer_order_payment(o),
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
       select 1 from public.customer_order_revisions r
        cross join lateral jsonb_array_elements(r.lines) e

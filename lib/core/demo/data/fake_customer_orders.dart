@@ -68,6 +68,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// accepted).
   DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = (_, _) => null;
 
+  /// How a customer usually pays, by its word, as the space's customers read it (null: none): a new order takes it.
+  String? Function(String workspaceId, String subjectId) usualMethodOf = (_, _) => null;
+
   /// #4623 SO3 -- told when the order of [quoteId] is invoiced: the quote is converted with the same invoice.
   void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced =
       (_, _, _) {};
@@ -172,6 +175,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _freeze(rev..header = {...rev.header, 'currency': currency});
   }
 
+  /// The last order of [workspaceId], seeded confirmed and then invoiced as [number], with [paidMinor] of its invoice
+  /// paid: what the order's payment reads, as the server reads it from the invoice.
+  void seedInvoicedLast(String workspaceId, String number, {int paidMinor = 0}) {
+    _of(workspaceId).last
+      ..invoice = (id: 'invoice-$number', number: number)
+      ..status = OrderStatus.invoiced
+      ..paidMinor = paidMinor;
+  }
+
   /// The last order of [workspaceId], seeded and then cancelled with [reason].
   void seedCancelLast(String workspaceId, String reason) => _cancel(_of(workspaceId).last, reason);
 
@@ -187,48 +199,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
-  static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
-
-  /// The order as `customer_order_v1` answers it, read back through the same
-  /// reader the real repository uses: the Demo cannot drift from the shape.
-  CustomerOrder _view(DemoOrderRow o) => CustomerOrder.fromJson({
-    'order_id': o.id,
-    'subject_id': o.subjectId,
-    'reference': o.reference,
-    'status': o.status.name,
-    'origin_quote_id': o.quoteId,
-    'origin_quote_reference': o.quoteReference,
-    'cancel_reason': o.cancelReason,
-    ...o.kind.toJson(_referenceOf),
-    'has_open_change': o.status == OrderStatus.confirmed && o.revisions.any((r) => !r.confirmed),
-    // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only); a
-    // return order delivers nothing
-    'goods_to_deliver': o.kind.type != OrderType.returnOrder && o.status != OrderStatus.cancelled &&
-        !_delivered.contains(o.id) &&
-        o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
-    'invoicing': switch (o.invoice) {
-      final i? => {'invoice_id': i.id, 'number': i.number},
-      null => null,
-    },
-    'revisions': [
-      for (final r in o.revisions)
-        {
-          'revision': r.revision,
-          'status': r.confirmed ? 'confirmed' : 'draft',
-          'draft_version': r.version,
-          'ordered_on': _day(r.orderedOn),
-          'requested_on': r.requestedOn == null ? null : _day(r.requestedOn!),
-          'buyer_reference': r.buyerReference,
-          'notes': r.notes,
-          'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toWire()],
-          'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': r.currencyOr(currency)} : null,
-          'currency': r.currencyOr(currency),
-          'superseded': r.superseded,
-          'payment_term_profile_id': r.termsProfileId,
-          'header': r.header,
-        },
-    ],
-  });
+  /// The order as `customer_order_v1` answers it (demoOrderView), with what this repository knows of it.
+  CustomerOrder _view(DemoOrderRow o) =>
+      demoOrderView(o, currency: currency, delivered: _delivered.contains(o.id), referenceOf: _referenceOf);
 
   @override
   Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type}) async {
@@ -280,6 +253,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final rev = o.revisions.last;
     if (rev.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     if (orderId != null && expectedVersion != rev.version) throw const OrderRefusal(OrderRefusalKind.stale);
+    // as the server: a new order takes its customer's usual method unless its first save names one, or none
+    if (orderId == null) {
+      rev.takeUsualMethod(usualMethodOf(workspaceId, o.subjectId), named: input.header?.statesPaymentMethod ?? false);
+    }
     // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
     o.kind = o.kind.after(input.header, fixed: o.revisions.any((r) => r.confirmed), returnable: (id) => switch (
         _of(workspaceId).byId(id)) {
@@ -399,7 +376,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final rev = DemoOrderRevision(1, on, _withIds(quote.lines))
       ..buyerReference = quote.customerReference
       ..notes = quote.notes
-      ..termsProfileId = quote.termsProfileId;
+      ..termsProfileId = quote.termsProfileId
+      ..takeUsualMethod(usualMethodOf(workspaceId, quote.subjectId), named: false);
     final o = DemoOrderRow('order-${_next++}', quote.subjectId)
       ..quoteId = quoteId
       ..quoteReference = quote.reference

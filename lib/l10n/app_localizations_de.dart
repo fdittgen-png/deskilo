@@ -1388,11 +1388,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentDay => 'Tag';
 
   @override
+  String get appointmentDeskEmpty =>
+      'Kein Termin in diesem Zeitraum. Tippen Sie auf eine freie Zeit einer Fachkraft, um einen Termin für einen Kunden zu buchen.';
+
+  @override
+  String get appointmentDeskPeople =>
+      'Die gebuchten Personen stehen auf seiner Teilnehmerliste.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'Bei $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Raum: $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Für einen Kunden buchen';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'Der Termin von $name ist gebucht.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'Der Termin von $name ist bis $time reserviert: Der Kunde bezahlt die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
 
   @override
@@ -6729,6 +6757,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.';
+
+  @override
+  String get billingCustomerPaymentMethod => 'Übliche Zahlungsart';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'Ein neuer Auftrag dieses Kunden übernimmt diese Zahlungsart.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'Der Kunde ist gespeichert, aber nicht seine übliche Zahlungsart. Bitte erneut versuchen.';
 
   @override
   String get billingCustomerPhone => 'Telefon';
@@ -31382,6 +31421,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Auftrag $number';
+  }
+
+  @override
+  String get orderPaymentMethodFact =>
+      'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
+
+  @override
+  String get orderPaymentMethodField => 'Zahlungsart';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Zahlungsart: $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'Keine';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Unbezahlt · $amount offen';
   }
 
   @override

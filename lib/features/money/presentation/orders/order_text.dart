@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4623 (SO1b) -- the words of the order screens that more than one of them
-// says: a status, a kind, an order's title and a server refusal. Dates, amounts and the customers' names
-// are said as the quotes say them (quote_text.dart).
+// says: a status, a kind, an order's title, the state of its payment and a server refusal. Dates, amounts and the
+// customers' names are said as the quotes say them (quote_text.dart).
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
@@ -39,6 +41,24 @@ StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) =
   label: o.hasOpenChange && o.status == OrderStatus.confirmed ? l10n.orderStatusChangeOpen : orderStatusLabel(l10n, o.status),
   tone: _statusTone(o.status),
 );
+
+/// The state of the payment of [o]'s invoice as a chip, in the words and tones
+/// the invoices use for the same meaning; null while the order has no invoice:
+/// an order is never shown as paid, or as owing, before it is invoiced.
+StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) {
+  final l10n = context.l10n;
+  // what is open is in the order's currency, which is its invoice's
+  String open() => personalFormatOf(context)
+      .moneyNamed(o.shown?.currency ?? appFormatOf(context).currencyCode)
+      .formatMinor(o.payment.openMinor);
+  final (label, kind) = switch (o.payment.state) {
+    OrderPaymentState.none => (null, InvoiceStatusKind.draft),
+    OrderPaymentState.unpaid => (l10n.orderPaymentUnpaid(open()), InvoiceStatusKind.dueIn),
+    OrderPaymentState.partly => (l10n.invoicingStatusPartlyPaid(open()), InvoiceStatusKind.partlyPaid),
+    OrderPaymentState.paid => (l10n.invoicingStatusPaidUndated, InvoiceStatusKind.paid),
+  };
+  return label == null ? null : StatusChip(key: key, label: label, tone: statusToneOf(kind));
+}
 
 /// What one event of an order's history says happened; an event this app does
 /// not know is said generically.
@@ -81,12 +101,13 @@ String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch 
   final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
 };
 
-/// What the server names as missing about an order's kind or its currency, worded; null for any other fact.
+/// What the server names as missing about an order's kind, its currency or its method, worded; null for any other fact.
 String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   OrderTypeKeys.type => l10n.orderTypeFactType,
   OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,
   OrderTypeKeys.project => l10n.orderTypeFactProject,
   CustomerOrderHeader.currencyKey => l10n.orderCurrencyFact,
+  CustomerOrderHeader.paymentMethodKey => l10n.orderPaymentMethodFact,
   _ => null,
 };
 

@@ -78,7 +78,7 @@ select is(pg_temp.row_of(current_setting('t.a1')) ->> 'claim_payment_id', curren
   'an invoice an open online payment names answers that payment');
 select is((pg_temp.row_of(current_setting('t.a1')) ->> 'in_payment')::boolean, true,
   'and is in payment');
-select lives_ok(format($$select public.record_payment(%L, %L, 2500, '', 'transfer', null, '2026-09', array[%L]::uuid[])$$,
+select lives_ok(format($$select public.record_payment(%L, %L, 2500, '', 'bank_transfer', null, '2026-09', array[%L]::uuid[])$$,
   current_setting('t.ws'), current_setting('t.m_a'), current_setting('t.a2')),
   'a declared payment names A2');
 select is(pg_temp.row_of(current_setting('t.a2')) ->> 'in_payment' || ':'

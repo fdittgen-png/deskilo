@@ -1392,11 +1392,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentDay => 'Jour';
 
   @override
+  String get appointmentDeskEmpty =>
+      'Aucun rendez-vous sur cette période. Touchez un horaire libre d’un praticien pour en réserver un pour un client.';
+
+  @override
+  String get appointmentDeskPeople =>
+      'Les personnes réservées figurent sur sa liste de présence.';
+
+  @override
+  String appointmentDeskPractitioner(String name) {
+    return 'Avec $name';
+  }
+
+  @override
+  String appointmentDeskRoom(String name) {
+    return 'Salle : $name';
+  }
+
+  @override
   String get appointmentForClientAction => 'Réserver pour un client';
 
   @override
   String appointmentForClientBooked(String name) {
     return 'Le rendez-vous de $name est réservé.';
+  }
+
+  @override
+  String appointmentForClientHeld(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'Le rendez-vous de $name est réservé jusqu’à $time : le client paie l’acompte de $amount (facture $number) pour le confirmer.';
   }
 
   @override
@@ -6740,6 +6768,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get billingCustomerNotAllowed =>
       'Vous ne pouvez pas gérer les clients facturés ici. Rien n\'a été enregistré.';
+
+  @override
+  String get billingCustomerPaymentMethod => 'Moyen de paiement habituel';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'Une nouvelle commande de ce client prend ce moyen.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'Le client est enregistré, mais pas son moyen de paiement habituel. Réessayez.';
 
   @override
   String get billingCustomerPhone => 'Téléphone';
@@ -31430,6 +31469,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Commande $number';
+  }
+
+  @override
+  String get orderPaymentMethodFact =>
+      'le moyen de paiement, qui est l\'un des moyens de la liste';
+
+  @override
+  String get orderPaymentMethodField => 'Moyen de paiement';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Moyen de paiement : $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'Aucun';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Non payée · $amount restant';
   }
 
   @override
