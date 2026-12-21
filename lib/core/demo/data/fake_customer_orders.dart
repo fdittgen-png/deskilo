@@ -441,9 +441,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   DemoOrderRow _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
     final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
     final lines = _withIds(quote.lines);
-    // as the server: each line names its quote line; a Demo quote line without a number has the one the server gives,
-    // the series of the business's step (the registry's, which no Demo space changes)
-    final numbers = defaultLineNumbers(quote.lines.length, lineNumberStep(null));
+    // as the server: each line names its quote line, and the quote line's own number where it has one (the Demo's
+    // seeded quotes number no lines, so their orders name the quote alone)
     final rev = DemoOrderRevision(1, on, lines)
       ..origins = {
         for (final (i, l) in lines.indexed)
@@ -454,7 +453,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
             'line_id': quote.lines[i].lineId ?? l.lineId,
             'inferred': false,
             'quote_reference': quote.reference,
-            'quote_line_no': quote.lines[i].lineNo ?? numbers[i],
+            'quote_line_no': quote.lines[i].lineNo,
           },
       }
       ..buyerReference = quote.customerReference
