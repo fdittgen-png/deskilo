@@ -52,12 +52,16 @@ class OrderLineWantedField extends StatelessWidget {
   const OrderLineWantedField({
     super.key,
     required this.line,
+    required this.fieldKey,
     required this.orderDay,
     required this.locked,
     required this.onChanged,
   });
 
   final StandaloneLineForm line;
+
+  /// The key of the date field itself, which a test or a task recording drives.
+  final String fieldKey;
   final DateTime? orderDay;
   final bool locked;
   final VoidCallback onChanged;
@@ -67,6 +71,7 @@ class OrderLineWantedField extends StatelessWidget {
     final l10n = context.l10n;
     final fromOrder = orderDay != null;
     return AppDateField(
+      key: ValueKey(fieldKey),
       label: l10n.orderFieldRequestedOn,
       value: orderDay ?? line.requestedOn,
       enabled: !locked && !fromOrder,

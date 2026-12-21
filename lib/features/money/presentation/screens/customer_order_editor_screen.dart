@@ -406,6 +406,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           lineFields: (i, line) => OrderLineWantedField(
             key: ValueKey('order-line-$i-wanted-by'),
             line: line,
+            fieldKey: 'order-line-$i-wanted-by-field',
             orderDay: doc.endDate,
             locked: _form.busy,
             onChanged: _form.changed,

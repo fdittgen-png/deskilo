@@ -251,6 +251,15 @@ void main() {
     expect(find.byKey(const ValueKey('order-ship-days')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-line-0-ships-on')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-line-0-wanted-by')), findsOneWidget);
+    // the ship days sheet (OrderShipDatesSheet.show) opens on the order's day, each line locked under it with the reason
+    await tester.ensureVisible(find.byKey(const ValueKey('order-ship-days-open')));
+    await tester.tap(find.byKey(const ValueKey('order-ship-days-open')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('order-ship-day-order')), findsOneWidget);
+    expect(tester.widget<AppDateField>(find.byKey(const ValueKey('order-ship-day-line-0'))).enabled, isFalse);
+    await tester.tap(find.byKey(const ValueKey('order-ship-days-save')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('order-ship-day-order')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('order-print')));
     await tester.pumpAndSettle();

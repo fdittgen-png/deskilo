@@ -221,7 +221,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   );
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false}) async {
+  Future<CustomerOrderList> orders(
+    String workspaceId, {
+    OrderStatus? status,
+    OrderType? type,
+    bool late = false,
+  }) async {
     _check('orders');
     typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);

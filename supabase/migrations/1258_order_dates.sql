@@ -71,7 +71,7 @@ begin
     return null;
   end if;
   return btrim(p_text)::date;
-exception when others then
+exception when datetime_field_overflow or invalid_datetime_format then
   -- shaped as a day, and no day (the 30th of February)
   return null;
 end
