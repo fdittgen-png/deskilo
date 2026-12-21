@@ -38,6 +38,11 @@ begin
     if v_s.starts_at <= now() then return 'lapsed'; end if;
   elsif p_n.kind = 'session_place_offered' then
     if v_b.state <> 'offered' or v_b.offered_until <= now() or v_s.state <> 'scheduled' then return 'superseded'; end if;
+  elsif p_n.kind = 'session_booked'
+        and exists (select 1 from public.session_join_requests r
+                     where r.workspace_id = p_n.workspace_id and r.state = 'accepted'
+                       and (r.booking_id = v_b.id or (r.enrolment_id is not null and r.enrolment_id = v_b.enrolment_id))) then
+    return 'superseded';
   elsif p_n.kind in ('session_booked', 'session_booked_late') then
     if v_b.state <> 'booked' or v_s.state <> 'scheduled' then return 'superseded'; end if;
     if v_s.starts_at <= now() then return 'lapsed'; end if;
