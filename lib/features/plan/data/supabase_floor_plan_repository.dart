@@ -230,8 +230,8 @@ class SupabaseFloorPlanRepository
   /// [rows] without the [embedded] resource that only served the level
   /// filter, so the cached bundle holds the table's own columns exactly as a
   /// plain select returns them.
-  List<Map<String, dynamic>> _withoutEmbedded(
-    List<Map<String, dynamic>> rows,
+  List<R> _withoutEmbedded<R extends Map<String, dynamic>>(
+    List<R> rows,
     String embedded,
   ) {
     for (final row in rows) {
