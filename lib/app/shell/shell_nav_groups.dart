@@ -119,7 +119,13 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       'studio',
       labels.featureSessionsTitle,
       Icons.self_improvement_outlined,
-      operations: [_bookClass, 'drawer-session-roster', 'drawer-session-planner', 'drawer-session-timetable'],
+      operations: [
+        _bookClass,
+        'drawer-session-roster',
+        'drawer-session-customers',
+        'drawer-session-planner',
+        'drawer-session-timetable',
+      ],
       setup: ['drawer-session-rooms', 'drawer-session-practitioners', 'drawer-session-products'],
     ),
     group(

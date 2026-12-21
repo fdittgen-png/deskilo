@@ -136,7 +136,7 @@ class _MembersTable extends ConsumerWidget {
           ref.watch(currentWorkspaceProvider).value?.currencyCode ??
           format.currencyCode,
       open: rights.seesOpen
-          ? _openByMember(ref.watch(invoicingReceivablesProvider))
+          ? openByCustomer(ref.watch(invoicingReceivablesProvider))
           : const <String, Map<String, int>>{},
       now: ref.watch(clockProvider).now(),
       visits: visits,
@@ -190,22 +190,6 @@ class _MembersTable extends ConsumerWidget {
     return Column(
       children: [const UnreadableRowsNotice(areas: [reservationsArea]), Expanded(child: table)],
     );
-  }
-
-  /// What each member still owes, per currency, from the invoices as
-  /// receivables; empty while they are not read.
-  static Map<String, Map<String, int>> _openByMember(List<Receivable>? rows) {
-    final open = <String, Map<String, int>>{};
-    for (final r in rows ?? const <Receivable>[]) {
-      if (r.openMinor <= 0) continue;
-      if (r.stage != ReceivableStage.open &&
-          r.stage != ReceivableStage.partlyPaid) {
-        continue;
-      }
-      final byCurrency = open[r.customerId] ??= {};
-      byCurrency[r.currency] = (byCurrency[r.currency] ?? 0) + r.openMinor;
-    }
-    return open;
   }
 }
 

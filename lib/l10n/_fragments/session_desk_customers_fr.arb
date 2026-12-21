@@ -1,0 +1,19 @@
+{
+  "@@locale": "fr",
+  "deskCustomersTitle": "Clientèle",
+  "deskCustomersIntro": "Les personnes qui viennent à vos séances : ce qu'elles détiennent et jusqu'à quand, leur dernière visite, leurs annulations tardives et leurs absences.",
+  "deskCustomersOwnIntro": "Vos propres clients : les personnes venues à vos séances ou que vous avez réservées, avec leur dernière visite avec vous.",
+  "deskCustomersColName": "Nom",
+  "deskCustomersColHolds": "Détient",
+  "deskCustomersColUntil": "Jusqu'au",
+  "deskCustomersColVisit": "Dernière visite",
+  "deskCustomersColLate": "Annulations tardives",
+  "deskCustomersColNoShows": "Absences",
+  "deskCustomersNothingHeld": "Rien en cours",
+  "deskCustomersSessionsLeft": "{name} : {left, plural, one{{left} séance restante} other{{left} séances restantes}}",
+  "deskCustomersFrozenUntil": "{name} : suspendu jusqu'au {date}",
+  "deskCustomersPending": "{name} : paiement en attente",
+  "deskCustomersNeverCame": "Pas encore",
+  "deskCustomersChipHolding": "Détient quelque chose",
+  "deskCustomersEmpty": "Aucun client pour l'instant. Une personne apparaît ici dès qu'elle est inscrite à une séance ou détient une carte."
+}

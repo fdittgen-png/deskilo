@@ -148,6 +148,7 @@ signed-out on  /services -> /auth
 signed-out on  /sessions/appointment -> /auth
 signed-out on  /sessions/appointment/client -> /auth
 signed-out on  /sessions/book -> /auth
+signed-out on  /sessions/customers -> /auth
 signed-out on  /sessions/held -> /auth
 signed-out on  /sessions/practitioners -> /auth
 signed-out on  /sessions/products -> /auth
@@ -370,6 +371,7 @@ signed-out off /services -> /auth
 signed-out off /sessions/appointment -> /auth
 signed-out off /sessions/appointment/client -> /auth
 signed-out off /sessions/book -> /auth
+signed-out off /sessions/customers -> /auth
 signed-out off /sessions/held -> /auth
 signed-out off /sessions/practitioners -> /auth
 signed-out off /sessions/products -> /auth
@@ -592,6 +594,7 @@ no-space on  /services -> /me
 no-space on  /sessions/appointment -> /me
 no-space on  /sessions/appointment/client -> /me
 no-space on  /sessions/book -> /me
+no-space on  /sessions/customers -> /me
 no-space on  /sessions/held -> /me
 no-space on  /sessions/practitioners -> /me
 no-space on  /sessions/products -> /me
@@ -814,6 +817,7 @@ no-space off /services -> /me
 no-space off /sessions/appointment -> /me
 no-space off /sessions/appointment/client -> /me
 no-space off /sessions/book -> /me
+no-space off /sessions/customers -> /me
 no-space off /sessions/held -> /me
 no-space off /sessions/practitioners -> /me
 no-space off /sessions/products -> /me
@@ -1036,6 +1040,7 @@ member on  /services -> /reserve
 member on  /sessions/appointment -> /reserve
 member on  /sessions/appointment/client -> /reserve
 member on  /sessions/book -> /reserve
+member on  /sessions/customers -> /reserve
 member on  /sessions/held -> /reserve
 member on  /sessions/practitioners -> /reserve
 member on  /sessions/products -> /reserve
@@ -1258,6 +1263,7 @@ member off /services -> /messages
 member off /sessions/appointment -> /messages
 member off /sessions/appointment/client -> /messages
 member off /sessions/book -> /messages
+member off /sessions/customers -> /messages
 member off /sessions/held -> /messages
 member off /sessions/practitioners -> /messages
 member off /sessions/products -> /messages
@@ -1480,6 +1486,7 @@ admin on  /services -> (open)
 admin on  /sessions/appointment -> /calendar
 admin on  /sessions/appointment/client -> /calendar
 admin on  /sessions/book -> /calendar
+admin on  /sessions/customers -> /calendar
 admin on  /sessions/held -> /calendar
 admin on  /sessions/practitioners -> /calendar
 admin on  /sessions/products -> /calendar
@@ -1703,6 +1710,7 @@ admin off /services -> /messages
 admin off /sessions/appointment -> /messages
 admin off /sessions/appointment/client -> /messages
 admin off /sessions/book -> /messages
+admin off /sessions/customers -> /messages
 admin off /sessions/held -> /messages
 admin off /sessions/practitioners -> /messages
 admin off /sessions/products -> /messages
@@ -1925,6 +1933,7 @@ owner on  /services -> (open)
 owner on  /sessions/appointment -> /calendar
 owner on  /sessions/appointment/client -> /calendar
 owner on  /sessions/book -> /calendar
+owner on  /sessions/customers -> /calendar
 owner on  /sessions/held -> /calendar
 owner on  /sessions/practitioners -> /calendar
 owner on  /sessions/products -> /calendar
@@ -2148,6 +2157,7 @@ owner off /services -> /messages
 owner off /sessions/appointment -> /messages
 owner off /sessions/appointment/client -> /messages
 owner off /sessions/book -> /messages
+owner off /sessions/customers -> /messages
 owner off /sessions/held -> /messages
 owner off /sessions/practitioners -> /messages
 owner off /sessions/products -> /messages

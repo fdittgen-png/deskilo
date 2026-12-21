@@ -4905,6 +4905,25 @@ Un professionista prenota dal telefono un appuntamento per un cliente nei propri
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
 
+### Clienti
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna possiede e fino a quando, la sua ultima visita, le sue cancellazioni tardive e le assenze.
+
+**Passaggi**
+
+1. Apra **Clienti** dal menu, nel gruppo dello studio.
+2. Scriva parte di un nome nel filtro per trovare qualcuno, oppure tocchi **Possiede qualcosa** per tenere chi possiede ora un carnet o un abbonamento.
+3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
+
+**Da sapere**
+
+- Il personale con **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** vede tutti i clienti: una persona compare appena è prenotata a una sessione o possiede qualcosa. In **Possiede**, un carnet mostra le sessioni rimaste, uno sospeso il giorno in cui finisce la sospensione, e uno venduto e non ancora pagato lo dice.
+- Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
+- La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
+- La tabella non cambia nulla: un carnet si vende, si regala o si sospende dove lo si fa oggi.
+
 ### Registri della privacy
 
 **Destinatari:** Proprietario · Amministratore con il permesso

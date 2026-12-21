@@ -4905,6 +4905,25 @@ A practitioner books an appointment for a client from the phone, in their own fr
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
 
+### Clients
+
+**Audience:** Member · Administrator · Owner
+
+The people who come to your sessions, as a table: what each holds and until when, their last visit, their late cancellations and their no-shows.
+
+**Steps**
+
+1. Open **Clients** from the menu, in the studio's group.
+2. Type part of a name in the filter to find someone, or tap **Holding something** to keep those who hold a pass or a membership now.
+3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
+
+**Good to know**
+
+- Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
+- A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
+- The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
+- The table changes nothing: a pass is sold, granted or frozen where it is today.
+
 ### Privacy records
 
 **Audience:** Owner · Administrator with the permission

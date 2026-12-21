@@ -1,0 +1,19 @@
+{
+  "@@locale": "it",
+  "deskCustomersTitle": "Clienti",
+  "deskCustomersIntro": "Le persone che vengono alle Sue sessioni: ciò che possiedono e fino a quando, la loro ultima visita, le loro cancellazioni tardive e le assenze.",
+  "deskCustomersOwnIntro": "I Suoi clienti: le persone venute alle Sue sessioni o che ha prenotato, con la loro ultima visita con Lei.",
+  "deskCustomersColName": "Nome",
+  "deskCustomersColHolds": "Possiede",
+  "deskCustomersColUntil": "Fino al",
+  "deskCustomersColVisit": "Ultima visita",
+  "deskCustomersColLate": "Cancellazioni tardive",
+  "deskCustomersColNoShows": "Assenze",
+  "deskCustomersNothingHeld": "Nulla in corso",
+  "deskCustomersSessionsLeft": "{name}: {left, plural, one{1 sessione rimasta} other{{left} sessioni rimaste}}",
+  "deskCustomersFrozenUntil": "{name}: sospeso fino al {date}",
+  "deskCustomersPending": "{name}: pagamento in attesa",
+  "deskCustomersNeverCame": "Non ancora",
+  "deskCustomersChipHolding": "Possiede qualcosa",
+  "deskCustomersEmpty": "Ancora nessun cliente. Una persona compare qui appena è prenotata a una sessione o possiede un carnet."
+}

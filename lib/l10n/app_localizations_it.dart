@@ -11690,6 +11690,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deploymentToProd => 'Distribuisci in PROD…';
 
   @override
+  String get deskCustomersChipHolding => 'Possiede qualcosa';
+
+  @override
+  String get deskCustomersColHolds => 'Possiede';
+
+  @override
+  String get deskCustomersColLate => 'Cancellazioni tardive';
+
+  @override
+  String get deskCustomersColName => 'Nome';
+
+  @override
+  String get deskCustomersColNoShows => 'Assenze';
+
+  @override
+  String get deskCustomersColUntil => 'Fino al';
+
+  @override
+  String get deskCustomersColVisit => 'Ultima visita';
+
+  @override
+  String get deskCustomersEmpty =>
+      'Ancora nessun cliente. Una persona compare qui appena è prenotata a una sessione o possiede un carnet.';
+
+  @override
+  String deskCustomersFrozenUntil(String name, String date) {
+    return '$name: sospeso fino al $date';
+  }
+
+  @override
+  String get deskCustomersIntro =>
+      'Le persone che vengono alle Sue sessioni: ciò che possiedono e fino a quando, la loro ultima visita, le loro cancellazioni tardive e le assenze.';
+
+  @override
+  String get deskCustomersNeverCame => 'Non ancora';
+
+  @override
+  String get deskCustomersNothingHeld => 'Nulla in corso';
+
+  @override
+  String get deskCustomersOwnIntro =>
+      'I Suoi clienti: le persone venute alle Sue sessioni o che ha prenotato, con la loro ultima visita con Lei.';
+
+  @override
+  String deskCustomersPending(String name) {
+    return '$name: pagamento in attesa';
+  }
+
+  @override
+  String deskCustomersSessionsLeft(String name, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left sessioni rimaste',
+      one: '1 sessione rimasta',
+    );
+    return '$name: $_temp0';
+  }
+
+  @override
+  String get deskCustomersTitle => 'Clienti';
+
+  @override
   String get deskDetail => 'Tavolo intero';
 
   @override

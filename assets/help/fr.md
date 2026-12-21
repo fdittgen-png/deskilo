@@ -4905,6 +4905,25 @@ Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
 
+### Clientèle
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Les personnes qui viennent à vos séances, en tableau : ce que chacune détient et jusqu'à quand, sa dernière visite, ses annulations tardives et ses absences.
+
+**Étapes**
+
+1. Ouvrez **Clientèle** depuis le menu, dans le groupe du studio.
+2. Saisissez une partie d'un nom dans le filtre pour trouver quelqu'un, ou touchez **Détient quelque chose** pour garder ceux qui détiennent une carte ou un abonnement en ce moment.
+3. Touchez l'en-tête d'une colonne pour trier : **Jusqu'au** met en haut ce qui finit en premier.
+
+**Bon à savoir**
+
+- L'équipe qui a **Gérer les réservations des autres** ou **Gérer les services et forfaits** voit tous les clients : une personne apparaît dès qu'elle est inscrite à une séance ou détient quelque chose. Sous **Détient**, une carte montre les séances restantes, une carte suspendue le jour où sa suspension finit, et une carte vendue et pas encore payée le dit.
+- Un praticien avec **Voir les listes de présence des cours**, **Pointer les présences aux cours** ou **Réserver des rendez-vous pour mes clients** ne voit que ses propres clients, avec leur dernière visite avec lui. Il ne voit rien de ce qu'un client détient, ni annulation tardive ni absence.
+- La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
+- Le tableau ne change rien : une carte se vend, s'offre ou se suspend là où elle l'est aujourd'hui.
+
 ### Registres de confidentialité
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
