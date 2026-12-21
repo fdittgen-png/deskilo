@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The inventory of What needs you, kept complete. Every kind of open work the
+// design lists is a row here: in, naming the source the app registers for it,
+// or out, with the reason it is not on the list. Every event type is
+// classified: a decision (its pending events are lines), a condition read by
+// a source (the condition stays on the list after its notice is read), or a
+// notice only. A source registered without a row, a row naming no source, or
+// a new event type nobody classified fails here, so the list cannot quietly
+// fall behind the features that make work.
+import 'dart:io';
+
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/application/receivables_answers.dart';
+import 'package:deskilo/features/workspace/providers/attention_sources.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/mock_providers.dart';
+
+/// A row of the inventory: on the list through [source], or left out for
+/// [reason].
+typedef _Row = ({String? source, String? reason});
+
+/// On the list, through the registered source [id].
+_Row _in(String id) => (source: id, reason: null);
+
+/// Left out, and why.
+_Row _out(String reason) => (source: null, reason: reason);
+
+/// The inventory, by the ids of the design (the issue that rebuilds What
+/// needs you), and the lines that were there before it under their own names.
+final Map<String, _Row> _inventory = {
+  // The lines that were there before the inventory.
+  'decisions': _in('events'),
+  'admit': _in('members'),
+  'heldBack': _in('features'),
+  'setup': _in('setup'),
+  'language': _in('language'),
+  'reversals': _in('reversals'),
+  // Money.
+  'M1': _in('invoicing'),
+  'M2': _in('purchaseApprovals'),
+  'M3': _out(
+    'the To pay sheet is not a registered route, and paying and releasing '
+    'a held bill need two permissions that pair with different guards',
+  ),
+  'M4': _in('settlementReviews'),
+  'M5': _in('eInvoiceInbox'),
+  'M6': _in('bankLines'),
+  'M7': _in('vatReturns'),
+  'M7-unconfirmed': _out(
+    'a submission left unconfirmed is read only by the submit sheet of one '
+    'return; no route shows that count',
+  ),
+  'M8': _out(
+    'late deposits show only inside the Payments to match dialog: no route, '
+    'and settling one depends on the billing-manager check, not a permission',
+  ),
+  'M9': _in('accountingConnections'),
+  'M10': _out(
+    'the till offline review is read per till session on this device: no '
+    'read for the whole business and no route',
+  ),
+  // Stock.
+  'S1': _in('stockLow'),
+  'S2': _in('stockCounts'),
+  'S3': _in('stockCountTasks'),
+  'S4': _in('stockTransfers'),
+  // People, privacy, classes.
+  'P1': _in('rightsRequests'),
+  'P2': _out(
+    'the inquiries page is opened with its business as an argument: its '
+    'address alone lands on /me, it is shown by role (owner or '
+    'administrator) and no permission, and it counts unread messages, '
+    'not inquiries without an answer',
+  ),
+  'P3': _in('linkRequests'),
+  // A pending late check-in is a decision on its event.
+  'P4': _in('events'),
+  // Installation and assistant.
+  'I1': _out(
+    'while the schema is behind, the schema gate sends every route but the '
+    'Server screen to the update page, so What needs you never shows',
+  ),
+  'I2': _out(
+    'the eligibility review is for the database administrator, a role of '
+    'the installation: no workspace permission or route guard stands for it, '
+    'and knowing it costs every person a server read',
+  ),
+  'I3': _in('assistantAccess'),
+  // The member's own work, a section of its own still to come.
+  'Y1': _out('the "Yours" section is not built yet'),
+  'Y2': _out('the "Yours" section is not built yet'),
+  'Y3': _out('the "Yours" section is not built yet'),
+  'Y4': _out('the "Yours" section is not built yet'),
+};
+
+/// How an event type reaches What needs you.
+sealed class _Event {
+  const _Event();
+}
+
+/// Its pending events wait for a person's decision: one line each.
+class _Decision extends _Event {
+  const _Decision();
+}
+
+/// It tells of a condition that a source reads for as long as it lasts.
+class _Condition extends _Event {
+  const _Condition(this.source);
+  final String source;
+}
+
+/// It only tells; nothing is decided on it, or no read of the client
+/// keeps its condition ([why]).
+class _Notice extends _Event {
+  const _Notice([this.why = '']);
+  final String why;
+}
+
+const _decision = _Decision();
+const _notice = _Notice();
+
+/// Every event type, classified.
+const Map<EventType, _Event> _eventTypes = {
+  EventType.reservation: _decision,
+  EventType.payment: _decision,
+  EventType.expense: _decision,
+  EventType.adjustment: _Notice('nothing emits it'),
+  EventType.serviceCharge: _decision,
+  EventType.quota: _decision,
+  EventType.roleChange: _decision,
+  EventType.memberJoin: _decision,
+  EventType.spaceReservation: _decision,
+  EventType.invoicePayment: _decision,
+  EventType.invoicePaymentReversed: _notice,
+  EventType.reservationDelete: _decision,
+  EventType.invoiceReminder: _notice,
+  EventType.priceNegotiation: _decision,
+  EventType.expenseSchedule: _decision,
+  EventType.expenseRepartition: _decision,
+  EventType.invoiceWriteoff: _decision,
+  EventType.usageCorrection: _decision,
+  EventType.usageRecordDelete: _decision,
+  EventType.paymentTermsChange: _decision,
+  EventType.invoiceIssue: _decision,
+  EventType.invoiceVoid: _decision,
+  EventType.refund: _decision,
+  EventType.memberStatusChange: _decision,
+  EventType.subscriptionChange: _decision,
+  EventType.matrixChange: _decision,
+  EventType.leaseChange: _decision,
+  EventType.commitmentVariance: _decision,
+  EventType.badgeSecurityAlert: _notice,
+  EventType.paymentInstructionsChange: _notice,
+  EventType.privacyIncident: _notice,
+  EventType.settlementReview: _Condition('settlementReviews'),
+  EventType.invoiceIssued: _notice,
+  EventType.kioskDevice: _notice,
+  EventType.credentialChange: _notice,
+  EventType.paymentAttemptUnreadable: _Notice(
+    'no client read lists the attempts that could not be read',
+  ),
+  EventType.stockCountOverdue: _Condition('stockCountTasks'),
+  EventType.stockLow: _Condition('stockLow'),
+  EventType.einvoiceOutcomeUnknown: _Notice(
+    'no list of e-invoices that failed or whose outcome is unknown',
+  ),
+  EventType.billingPartyLinkRequested: _Condition('linkRequests'),
+  EventType.supplierPartyLink: _notice,
+  EventType.partyLinkRequested: _Condition('linkRequests'),
+  EventType.memberRolesLeft: _notice,
+  EventType.sessionBooked: _notice,
+  EventType.sessionReminder: _notice,
+  EventType.sessionPlaceOffered: _notice,
+  EventType.sessionCalledOff: _notice,
+  EventType.sessionMoved: _notice,
+  EventType.sessionLateCheckIn: _decision,
+  EventType.sessionSubstitute: _decision,
+  EventType.unknown: _Notice('a type this build does not know'),
+};
+
+/// The ids of every source the app registers, as the test helpers wire them.
+Set<String> _registered() {
+  final container = ProviderContainer(overrides: standardTestOverrides());
+  try {
+    return {for (final s in container.read(attentionSourcesProvider)) s.id};
+  } finally {
+    container.dispose();
+  }
+}
+
+void main() {
+  test('every registered source is a row of the inventory, and every row '
+      'marked in has a registered source', () {
+    final registered = _registered();
+    final named = {for (final row in _inventory.values) ?row.source};
+    expect(
+      registered.difference(named),
+      isEmpty,
+      reason: 'a source on the list with no row in the inventory',
+    );
+    expect(
+      named.difference(registered),
+      isEmpty,
+      reason: 'a row marked in whose source is not registered',
+    );
+  });
+
+  test('every row left out says why', () {
+    for (final MapEntry(:key, :value) in _inventory.entries) {
+      if (value.source != null) continue;
+      expect(value.reason, isNotNull, reason: key);
+      expect(value.reason!.trim(), isNotEmpty, reason: key);
+    }
+  });
+
+  test('every event type is classified, and a condition names a registered '
+      'source', () {
+    expect(
+      EventType.values.toSet().difference(_eventTypes.keys.toSet()),
+      isEmpty,
+      reason:
+          'a new event type: say whether it is a decision, a condition '
+          'a source reads, or a notice only',
+    );
+    final registered = _registered();
+    for (final MapEntry(:key, :value) in _eventTypes.entries) {
+      if (value case _Condition(:final source)) {
+        expect(registered, contains(source), reason: key.name);
+      }
+    }
+  });
+
+  test('every entry of the invoicing "To do" has a sentence on the list', () {
+    // The month's invoices are the "Invoice n members" line; every other
+    // entry is worded by its kind's name in the screen's own switch.
+    final screen = File(
+      'lib/features/workspace/presentation/screens/attention_screen.dart',
+    ).readAsStringSync();
+    for (final kind in TodoKind.values) {
+      if (kind == TodoKind.invoiceTheMonth) continue;
+      expect(screen, contains("'${kind.name}' =>"), reason: kind.name);
+    }
+  });
+}

@@ -4,7 +4,8 @@
 // every customer with what they hold and until when, their last visit, their late cancellations and their no-shows; a
 // practitioner reads their own clients with the last visit with them. The server decides which (the answer's scope),
 // and a column a reader is not given is absent, never empty. The open amount per currency is the finance readers' own:
-// it comes from the invoices as receivables, the read the members' table shows, never from the customers' read.
+// it comes from the invoices as receivables, the read the members' table shows, never from the customers' read. A row of
+// the desk's scope opens the customer's pane, and offers the desk's tasks the reader may run.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +14,9 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/list_detail_route.dart';
+import '../../../core/storage/pane_width_store.dart';
+import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
@@ -22,49 +26,118 @@ import '../../money/presentation/invoicing/invoicing_reads.dart' show invoicingR
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../domain/session_desk_customers.dart';
+import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
+import 'session_customer_pane.dart';
+import 'session_desk_task_sheets.dart';
 
 /// Whether a person with [permissions] sees the open amount: the finance readers, as on the members' table.
 bool _seesOpenAmount(Set<WorkspacePermission> permissions) =>
     permissions.contains(WorkspacePermission.viewFinances) || permissions.contains(WorkspacePermission.issueInvoices);
 
-/// The studio's customers page: its title, the sentence for the reader's scope, and the table.
-class SessionCustomersScreen extends ConsumerWidget {
-  const SessionCustomersScreen({super.key});
+/// The studio's customers page: its title, the sentence for the reader's scope, the table, and the customer opened from
+/// it -- beside the table on a large window, as the page below one. The customer is kept by the page, not by an address,
+/// so a window dragged narrow and wide again keeps it open. Only the desk's scope opens a customer: a practitioner's
+/// own clients are a list to read.
+class SessionCustomersScreen extends ConsumerStatefulWidget {
+  /// [invoicesOf] draws a customer's invoices in their pane; null leaves the invoices tab out.
+  const SessionCustomersScreen({this.invoicesOf, super.key});
+
+  final Widget Function(String memberId)? invoicesOf;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SessionCustomersScreen> createState() => _SessionCustomersScreenState();
+}
+
+class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen> {
+  /// The customer whose pane is open, by member id; null when none is.
+  String? _open;
+
+  void _close() => setState(() => _open = null);
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final read = workspaceId == null ? null : ref.watch(deskCustomersProvider(workspaceId));
     final scope = read?.value?.scope;
-    return MasterListPage(
+    final open = scope == DeskCustomerScope.all
+        ? read?.value?.customers.where((c) => c.memberId == _open).firstOrNull
+        : null; // empty-ok: a customer no longer in the answer closes their pane
+    // below a large window the open customer is the page; the platform's Back closes it before leaving the page
+    final asPage = open != null && !recordBesideList(context);
+    Widget pane(DeskCustomer c) => DeskCustomerPane(
+      workspaceId: workspaceId!,
+      customer: c,
+      onClose: _close,
+      invoicesOf: widget.invoicesOf,
+    );
+    final page = MasterListPage(
       title: l10n.deskCustomersTitle,
       // the sentence follows what the server gave: a practitioner is told the table holds their own clients
       intro: scope == DeskCustomerScope.own ? l10n.deskCustomersOwnIntro : l10n.deskCustomersIntro,
       actions: [HelpDot(l10n.deskCustomersTitle, anchor: HelpAnchor.sessionCustomers)],
       table: workspaceId == null || read == null
           ? const LoadingView()
-          : DeskCustomersTable(
-              read: read,
-              open: _seesOpenAmount(ref.watch(myPermissionsProvider))
-                  ? openByCustomer(ref.watch(invoicingReceivablesProvider))
-                  : null,
-              onRetry: () => ref.invalidate(deskCustomersProvider(workspaceId)),
+          : ListDetailScaffold(
+              id: 'session-customers',
+              paneStore: ref.watch(paneWidthStoreProvider),
+              list: DeskCustomersTable(
+                read: read,
+                open: _seesOpenAmount(ref.watch(myPermissionsProvider))
+                    ? openByCustomer(ref.watch(invoicingReceivablesProvider))
+                    : null,
+                onRetry: () => ref.invalidate(deskCustomersProvider(workspaceId)),
+                onOpen: scope == DeskCustomerScope.all ? (c) => setState(() => _open = c.memberId) : null,
+                tasks: deskTasksOf(ref),
+                workspaceId: workspaceId,
+              ),
+              selected: asPage ? null : open?.memberId,
+              onClose: _close,
+              // the pane may outlive its customer by the frames of its closing
+              detail: (context, id) => open == null || open.memberId != id ? const SizedBox.shrink() : pane(open),
             ),
+    );
+    return PopScope(
+      canPop: !asPage,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // the table stays built under a customer shown as the page: its filter and scroll are there on the way back
+          Offstage(offstage: asPage, child: ExcludeFocus(excluding: asPage, child: page)),
+          if (asPage) Positioned.fill(child: pane(open)),
+        ],
+      ),
     );
   }
 }
 
 /// The customers as a records table, cards on a phone. Used by [SessionCustomersScreen]; a widget of its own so the
 /// columns can be checked for each scope and each right without the page around it.
+@visibleForTesting
 class DeskCustomersTable extends ConsumerWidget {
   /// [open] is what each customer owes per currency, or null when the reader may not see it: the column is then absent.
-  const DeskCustomersTable({required this.read, required this.open, required this.onRetry, super.key});
+  /// [onOpen] opens a customer's pane, null when the reader opens none; [tasks] are the desk's tasks the reader may run
+  /// from a row, on the customers of [workspaceId].
+  const DeskCustomersTable({
+    required this.read,
+    required this.open,
+    required this.onRetry,
+    this.onOpen,
+    this.tasks = const {},
+    this.workspaceId,
+    super.key,
+  });
 
   final AsyncValue<DeskCustomers> read;
   final Map<String, Map<String, int>>? open;
   final VoidCallback onRetry;
+  final ValueChanged<DeskCustomer>? onOpen;
+  final Set<DeskTask> tasks;
+  final String? workspaceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -83,8 +156,27 @@ class DeskCustomersTable extends ConsumerWidget {
       complete: read.value?.complete ?? true,
       keyOf: (c) => c.memberId,
       searchText: (c) => c.name,
-      // the customer opens beside the table with its own pane; until then a row is read where it stands
-      onOpen: (_) {},
+      // a practitioner's row opens nothing: their own clients are a list to read
+      onOpen: onOpen ?? (_) {},
+      rowActions: switch (workspaceId) {
+        final ws? when desk && tasks.isNotEmpty => (c) => [
+          // a pass held is frozen, or given a session back, from the row too: the task asks which pass
+          for (final task in DeskTask.values)
+            if (tasks.contains(task))
+              RecordAction<DeskCustomer>(
+                id: 'desk-${task.name}',
+                label: deskTaskLabel(context.l10n, task),
+                icon: switch (task) {
+                  DeskTask.sell => Icons.point_of_sale_outlined,
+                  DeskTask.grant => Icons.card_giftcard_outlined,
+                  DeskTask.freeze => Icons.ac_unit_outlined,
+                  DeskTask.giveBack => Icons.undo_outlined,
+                },
+                onRun: (c) => DeskTaskSheet.open(context, ref, task: task, workspaceId: ws, customer: c),
+              ),
+        ],
+        _ => null,
+      },
       empty: Center(child: Text(context.l10n.deskCustomersEmpty, key: const ValueKey('session-customers-empty'))),
       initialQuery: const RecordsQuery(sortColumn: 'name'),
       chips: view.chips(desk: desk),

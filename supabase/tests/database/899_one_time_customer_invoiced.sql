@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order for a one-time customer goes the whole way as any order (1252): it is confirmed, its invoice is prepared
+-- An order for a one-time customer goes the whole way as any order (1253): it is confirmed, its invoice is prepared
 -- and issued once, made out to the customer the order made, and the order is invoiced. Asked again after a lost answer,
 -- the invoice is the same one. The customer stays one-time, out of the list, and its invoice keeps it: a later discard
 -- of anything cannot remove a customer an invoice names. Rolled back.

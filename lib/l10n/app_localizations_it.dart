@@ -1826,12 +1826,47 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Confermare o rifiutare $count collegamenti chiesti da altre aziende',
+      one:
+          'Confermare o rifiutare $count collegamento chiesto da un\'altra azienda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rispondere a $count richieste sui dati personali',
+      one: 'Rispondere a $count richiesta sui dati personali',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Decidere su $count documenti d’acquisto',
       one: 'Decidere su 1 documento d’acquisto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approvare o respingere $count conteggi di magazzino',
+      one: 'Approvare o respingere $count conteggio di magazzino',
     );
     return '$_temp0';
   }
@@ -1915,6 +1950,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fare $count conteggi ciclici in scadenza',
+      one: 'Fare $count conteggio ciclico in scadenza',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1948,6 +1994,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ricevere $count trasferimenti in arrivo',
+      one: 'Ricevere $count trasferimento in arrivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1965,6 +2022,21 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Correggere $count fatture elettroniche respinte',
       one: 'Correggere 1 fattura elettronica respinta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Il Suo accesso agli assistenti termina presto: lo richieda di nuovo';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ordinare $count articoli al punto di riordino',
+      one: 'Ordinare $count articolo al punto di riordino',
     );
     return '$_temp0';
   }
@@ -2056,6 +2128,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'vatReturns': 'Non è stato possibile leggere le dichiarazioni IVA',
       'accountingConnections':
           'Non è stato possibile leggere i collegamenti contabili',
+      'other': 'Non è stato possibile leggere una parte di questo elenco',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'Non è stato possibile leggere gli articoli da riordinare',
+      'stockCounts': 'Non è stato possibile leggere i conteggi da approvare',
+      'stockCountTasks':
+          'Non è stato possibile leggere i conteggi ciclici in scadenza',
+      'stockTransfers':
+          'Non è stato possibile leggere i trasferimenti in arrivo',
+      'rightsRequests':
+          'Non è stato possibile leggere le richieste sui dati personali',
+      'linkRequests':
+          'Non è stato possibile leggere le richieste di collegamento',
+      'assistantAccess':
+          'Non è stato possibile leggere il Suo accesso agli assistenti',
       'other': 'Non è stato possibile leggere una parte di questo elenco',
     });
     return '$_temp0';
@@ -11973,6 +12065,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deploymentToProd => 'Distribuisci in PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Annullata';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Annullata in ritardo';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Sessione';
+
+  @override
+  String get deskCustomerBookingsNone =>
+      'Nessuna prenotazione di sessioni per ora.';
+
+  @override
+  String get deskCustomerTabHolds => 'Cosa possiede';
+
+  @override
   String get deskCustomersChipHolding => 'Possiede qualcosa';
 
   @override
@@ -12046,6 +12154,89 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Prenotazioni di tavolo';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Indichi entrambe le date, la seconda non prima della prima.';
+
+  @override
+  String get deskTaskDatesPast => 'Una sospensione inizia oggi o più tardi.';
+
+  @override
+  String get deskTaskFreeze => 'Sospendere';
+
+  @override
+  String get deskTaskFrom => 'Dal';
+
+  @override
+  String get deskTaskFrozen =>
+      'La tessera è sospesa; la sua scadenza è spostata dei giorni sospesi.';
+
+  @override
+  String get deskTaskGiveBack => 'Restituire una sessione';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'La sessione viene ripristinata sulla tessera. Non viene rimborsato denaro: un rimborso si fa con una nota di credito sulla fattura.';
+
+  @override
+  String get deskTaskGrant => 'Concedere gratuitamente';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Tessera concessa a $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Tessera';
+
+  @override
+  String get deskTaskProduct => 'Prodotto';
+
+  @override
+  String get deskTaskProductMissing => 'Scelga un prodotto.';
+
+  @override
+  String get deskTaskReason => 'Motivo';
+
+  @override
+  String get deskTaskReasonMissing => 'Indichi un motivo.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Il motivo può avere al massimo $max caratteri.',
+      one: 'Il motivo può avere al massimo $max carattere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Diritto ripristinato: la sessione è di nuovo sulla tessera. Non è stato rimborsato denaro.';
+
+  @override
+  String get deskTaskSell => 'Vendere una tessera';
+
+  @override
+  String get deskTaskSellNote =>
+      'Viene emessa una fattura per il prodotto scelto. La tessera diventa attiva una volta pagata la fattura.';
+
+  @override
+  String get deskTaskSession => 'Sessione da restituire';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Tessera venduta a $name. La fattura è stata emessa.';
+  }
+
+  @override
+  String get deskTaskTo => 'Al';
+
+  @override
+  String get deskTaskUseMissing => 'Scelga la sessione da restituire.';
 
   @override
   String get developerClear => 'Svuota registro';
@@ -37876,6 +38067,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionFreezeRefused =>
       'Questo carnet non può essere sospeso per queste date.';
+
+  @override
+  String get refusalSessionGiveBackDone =>
+      'Questa sessione è già stata restituita.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'Non è stato possibile restituire la sessione.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'Questa tessera è stata revocata: non vi si può restituire alcuna sessione.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.';
 
   @override
   String get refusalSessionGuestPurchaseOff =>

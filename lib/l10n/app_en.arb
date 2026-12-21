@@ -2396,9 +2396,36 @@
       }
     }
   },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confirm or refuse 1 link another business asked for} other{Confirm or refuse {count} links other businesses asked for}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Answer 1 personal data request} other{Answer {count} personal data requests}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionApprovePurchases": "{count, plural, one{Decide on 1 purchase document} other{Decide on {count} purchase documents}}",
   "@attentionApprovePurchases": {
     "description": "What needs you: the line for purchase documents waiting for my approval",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval",
     "placeholders": {
       "count": {
         "type": "int"
@@ -2476,6 +2503,15 @@
       }
     }
   },
+  "attentionMakeStockCounts": "{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionMatchBankLines": "{count, plural, one{Match 1 bank movement} other{Match {count} bank movements}}",
   "@attentionMatchBankLines": {
     "description": "What needs you: the line for bank statement movements still waiting for a person",
@@ -2503,6 +2539,15 @@
       }
     }
   },
+  "attentionReceiveTransfers": "{count, plural, one{Receive 1 transfer on its way} other{Receive {count} transfers on their way}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionReconnectAccounting": "{count, plural, one{Sign in again to 1 accounting connection} other{Sign in again to {count} accounting connections}}",
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again",
@@ -2515,6 +2560,19 @@
   "attentionRejectedEInvoices": "{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionRenewAssistantAccess": "Your assistant access ends soon: ask for it again",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionReorderStock": "{count, plural, one{Order 1 item at its reorder point} other{Order {count} items at their reorder point}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order",
     "placeholders": {
       "count": {
         "type": "int"
@@ -2590,6 +2648,15 @@
   "attentionUnreadMoney": "{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionUnreadWork": "{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id",
     "placeholders": {
       "part": {
         "type": "String"
@@ -15766,6 +15833,26 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomerBookingCancelled": "Cancelled",
+  "@deskCustomerBookingCancelled": {
+    "description": "the customer's pane: a booking that was cancelled in time"
+  },
+  "deskCustomerBookingCancelledLate": "Cancelled late",
+  "@deskCustomerBookingCancelledLate": {
+    "description": "the customer's pane: a booking cancelled after the deadline"
+  },
+  "deskCustomerBookingUnnamed": "Session",
+  "@deskCustomerBookingUnnamed": {
+    "description": "the customer's pane: a booking whose service name could not be read"
+  },
+  "deskCustomerBookingsNone": "No session bookings yet.",
+  "@deskCustomerBookingsNone": {
+    "description": "the customer's pane: the bookings tab when the customer has no session booking"
+  },
+  "deskCustomerTabHolds": "What they hold",
+  "@deskCustomerTabHolds": {
+    "description": "the customer's pane: the tab of what the customer holds (passes, memberships)"
+  },
   "deskCustomersChipHolding": "Holding something",
   "@deskCustomersChipHolding": {
     "description": "the studio's customers table: the chip that keeps the customers holding a pass or a membership"
@@ -15866,6 +15953,109 @@
   "deskSupplementLabel": "Desk reservations",
   "@deskSupplementLabel": {
     "description": "Bill line: sum of whole-desk reservation prices this period (0059)"
+  },
+  "deskTaskDatesMissing": "Please give both dates, the last one not before the first.",
+  "@deskTaskDatesMissing": {
+    "description": "the desk's task: a freeze without both dates, or ending before it starts"
+  },
+  "deskTaskDatesPast": "A freeze starts today or later.",
+  "@deskTaskDatesPast": {
+    "description": "the desk's task: a freeze that starts before today"
+  },
+  "deskTaskFreeze": "Freeze",
+  "@deskTaskFreeze": {
+    "description": "the desk's task: freeze a pass the customer holds for some dates"
+  },
+  "deskTaskFrom": "From",
+  "@deskTaskFrom": {
+    "description": "the desk's task: the first day of a freeze"
+  },
+  "deskTaskFrozen": "The pass is frozen; its end has moved by the frozen days.",
+  "@deskTaskFrozen": {
+    "description": "the desk's task: a pass was frozen"
+  },
+  "deskTaskGiveBack": "Give a session back",
+  "@deskTaskGiveBack": {
+    "description": "the desk's task: give back a session a pass paid for"
+  },
+  "deskTaskGiveBackNote": "The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.",
+  "@deskTaskGiveBackNote": {
+    "description": "the desk's task: what giving a session back does, and that no money moves"
+  },
+  "deskTaskGrant": "Grant for free",
+  "@deskTaskGrant": {
+    "description": "the desk's task: grant a session pass to the customer for free"
+  },
+  "deskTaskGranted": "Pass granted to {name}.",
+  "@deskTaskGranted": {
+    "description": "the desk's task: a pass was granted to the customer named for free",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deskTaskHeld": "Pass",
+  "@deskTaskHeld": {
+    "description": "the desk's task: the field choosing the pass to freeze"
+  },
+  "deskTaskProduct": "Product",
+  "@deskTaskProduct": {
+    "description": "the desk's task: the field choosing the product sold or granted"
+  },
+  "deskTaskProductMissing": "Please choose a product.",
+  "@deskTaskProductMissing": {
+    "description": "the desk's task: no product chosen"
+  },
+  "deskTaskReason": "Reason",
+  "@deskTaskReason": {
+    "description": "the desk's task: why a pass is granted or a session given back"
+  },
+  "deskTaskReasonMissing": "Please give a reason.",
+  "@deskTaskReasonMissing": {
+    "description": "the desk's task: no reason given"
+  },
+  "deskTaskReasonTooLong": "{max, plural, one{The reason may have at most {max} character.} other{The reason may have at most {max} characters.}}",
+  "@deskTaskReasonTooLong": {
+    "description": "the desk's task: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deskTaskRestored": "Entitlement restored: the session is back on the pass. No money was refunded.",
+  "@deskTaskRestored": {
+    "description": "the desk's task: a session was given back; the entitlement is restored and no money moved"
+  },
+  "deskTaskSell": "Sell a pass",
+  "@deskTaskSell": {
+    "description": "the desk's task: sell a session pass to the customer (menu entry, title and button)"
+  },
+  "deskTaskSellNote": "An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.",
+  "@deskTaskSellNote": {
+    "description": "the desk's task: what selling a pass does"
+  },
+  "deskTaskSession": "Session to give back",
+  "@deskTaskSession": {
+    "description": "the desk's task: the field choosing the session to give back (the pass and the day)"
+  },
+  "deskTaskSold": "Pass sold to {name}. The invoice has been issued.",
+  "@deskTaskSold": {
+    "description": "the desk's task: a pass was sold to the customer named",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deskTaskTo": "Until",
+  "@deskTaskTo": {
+    "description": "the desk's task: the last day of a freeze"
+  },
+  "deskTaskUseMissing": "Please choose the session to give back.",
+  "@deskTaskUseMissing": {
+    "description": "the desk's task: no session chosen to give back"
   },
   "developerClear": "Clear trace",
   "@developerClear": {
@@ -49432,6 +49622,22 @@
   "refusalSessionFreezeRefused": "This pass cannot be frozen for these dates.",
   "@refusalSessionFreezeRefused": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
+  },
+  "refusalSessionGiveBackDone": "This session has already been given back.",
+  "@refusalSessionGiveBackDone": {
+    "description": "a give-back refused: the session was already given back"
+  },
+  "refusalSessionGiveBackRefused": "The session could not be given back.",
+  "@refusalSessionGiveBackRefused": {
+    "description": "a give-back refused for another reason"
+  },
+  "refusalSessionGiveBackRevoked": "This pass has been revoked: no session can be given back on it.",
+  "@refusalSessionGiveBackRevoked": {
+    "description": "a give-back refused: the pass was revoked"
+  },
+  "refusalSessionGiveBackUpcoming": "This booking is still to come: please cancel it instead, which gives its session back.",
+  "@refusalSessionGiveBackUpcoming": {
+    "description": "a give-back refused: the booking is still to come and is cancelled instead"
   },
   "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
   "@refusalSessionGuestPurchaseOff": {

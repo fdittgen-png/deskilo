@@ -601,7 +601,7 @@ void main() {
   // A customer met once is a customer: a mark on its member row and the same billing party, no table of its own, so
   // the export and the erasure that carry every customer carry it too.
   test('a one-time customer is exported as any customer', () {
-    final sql = File('supabase/migrations/1252_one_time_customer.sql').readAsStringSync().toLowerCase();
+    final sql = File('supabase/migrations/1253_one_time_customer.sql').readAsStringSync().toLowerCase();
     expect(RegExp(r'\bcreate table\b').hasMatch(sql), isFalse, reason: 'a one-time customer has no table of its own');
     expect(sql, contains('alter table public.members add column if not exists one_time boolean'));
     final tables = {for (final s in workspaceExportSources) s.table};

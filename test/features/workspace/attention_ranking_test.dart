@@ -33,6 +33,7 @@ void main() {
       _item(AttentionKind.configuration),
       _item(AttentionKind.instance),
       _item(AttentionKind.month),
+      _item(AttentionKind.work),
       _item(AttentionKind.person),
       _item(AttentionKind.money),
     ]);
@@ -42,13 +43,15 @@ void main() {
       [
         AttentionKind.money,
         AttentionKind.person,
+        AttentionKind.work,
         AttentionKind.month,
         AttentionKind.instance,
         AttentionKind.configuration,
       ],
       reason:
           'by what the delay costs: cash, then somebody blocked on '
-          'an answer, then a month that closes, then the instance, then '
+          'an answer, then work that waits, then a month that closes, then '
+          'the instance, then '
           'configuration that is not doing what it says',
     );
   });
@@ -113,7 +116,7 @@ void main() {
     // The enum IS the ranking, so a signal added to the design without
     // a place in the order fails here rather than landing at the end by
     // accident.
-    expect(AttentionKind.values, hasLength(5));
+    expect(AttentionKind.values, hasLength(6));
     expect(AttentionKind.values.first, AttentionKind.money);
     expect(AttentionKind.values.last, AttentionKind.configuration);
   });
@@ -139,6 +142,44 @@ void main() {
       'due tomorrow',
       'due in a week',
       'no due day, waited long',
+    ]);
+  });
+
+  test('work that waits comes after a person waiting and before a month '
+      'that closes, however long each has waited', () {
+    final ranked = rankAttention([
+      _item(AttentionKind.month, daysWaiting: 30),
+      _item(AttentionKind.work, daysWaiting: 1),
+      _item(AttentionKind.person),
+    ]);
+    expect(ranked.map((a) => a.kind), [
+      AttentionKind.person,
+      AttentionKind.work,
+      AttentionKind.month,
+    ]);
+  });
+
+  test('inside work that waits: a count past its due day first, then by due '
+      'day, then the oldest wait, and a line with no due day last', () {
+    Attention work(String subject, {int? dueIn, int daysWaiting = 0}) =>
+        Attention(
+          kind: AttentionKind.work,
+          subject: subject,
+          action: AttentionAction.reorderStock,
+          waitingSince: _now.subtract(Duration(days: daysWaiting)),
+          dueOn: dueIn == null ? null : _now.add(Duration(days: dueIn)),
+        );
+    final ranked = rankAttention([
+      work('goods low for a month', daysWaiting: 30),
+      work('transfer loaded yesterday', daysWaiting: 1),
+      work('count due in three days', dueIn: 3),
+      work('count overdue', dueIn: -1),
+    ]);
+    expect(ranked.map((a) => a.subject), [
+      'count overdue',
+      'count due in three days',
+      'goods low for a month',
+      'transfer loaded yesterday',
     ]);
   });
 

@@ -26,7 +26,7 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
     return [for (final row in rows) BillingParty.fromJson(row)];
   }
 
-  /// Keeps the one-time customer [subjectId] as a regular one (1252).
+  /// Keeps the one-time customer [subjectId] as a regular one (1253).
   @override
   Future<void> keepOneTime(String workspaceId, String subjectId) => _asRefusal(
     () => _client.rpc<Object?>(

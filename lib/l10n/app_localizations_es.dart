@@ -1826,12 +1826,45 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmar o rechazar $count vínculos que pidieron otras empresas',
+      one: 'Confirmar o rechazar $count vínculo que pidió otra empresa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Responder a $count solicitudes sobre datos personales',
+      one: 'Responder a $count solicitud sobre datos personales',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Decidir sobre $count documentos de compra',
       one: 'Decidir sobre 1 documento de compra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aprobar o rechazar $count recuentos de existencias',
+      one: 'Aprobar o rechazar $count recuento de existencias',
     );
     return '$_temp0';
   }
@@ -1915,6 +1948,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hacer $count recuentos cíclicos pendientes',
+      one: 'Hacer $count recuento cíclico pendiente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1948,6 +1992,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recibir $count traspasos en camino',
+      one: 'Recibir $count traspaso en camino',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1965,6 +2020,21 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Corregir $count facturas electrónicas rechazadas',
       one: 'Corregir 1 factura electrónica rechazada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Su acceso a los asistentes termina pronto: vuelva a solicitarlo';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pedir $count artículos en su punto de pedido',
+      one: 'Pedir $count artículo en su punto de pedido',
     );
     return '$_temp0';
   }
@@ -2057,6 +2127,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'vatReturns': 'No se han podido leer las declaraciones de IVA',
       'accountingConnections': 'No se han podido leer las conexiones contables',
       'other': 'No se ha podido leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'No se pudieron leer los artículos que pedir',
+      'stockCounts': 'No se pudieron leer los recuentos que aprobar',
+      'stockCountTasks':
+          'No se pudieron leer los recuentos cíclicos pendientes',
+      'stockTransfers': 'No se pudieron leer los traspasos en camino',
+      'rightsRequests':
+          'No se pudieron leer las solicitudes sobre datos personales',
+      'linkRequests': 'No se pudieron leer las solicitudes de vínculo',
+      'assistantAccess': 'No se pudo leer su acceso a los asistentes',
+      'other': 'No se pudo leer una parte de esta lista',
     });
     return '$_temp0';
   }
@@ -11960,6 +12047,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deploymentToProd => 'Desplegar en PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Cancelada';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Cancelada tarde';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Sesión';
+
+  @override
+  String get deskCustomerBookingsNone => 'Todavía no hay reservas de sesiones.';
+
+  @override
+  String get deskCustomerTabHolds => 'Lo que tiene';
+
+  @override
   String get deskCustomersChipHolding => 'Tiene algo';
 
   @override
@@ -12033,6 +12135,89 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Reservas de mesa';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Indique ambas fechas, la segunda no anterior a la primera.';
+
+  @override
+  String get deskTaskDatesPast => 'Una congelación empieza hoy o más tarde.';
+
+  @override
+  String get deskTaskFreeze => 'Congelar';
+
+  @override
+  String get deskTaskFrom => 'Desde';
+
+  @override
+  String get deskTaskFrozen =>
+      'El bono está congelado; su fin se aplaza los días congelados.';
+
+  @override
+  String get deskTaskGiveBack => 'Devolver una sesión';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'La sesión se repone en el bono. No se reembolsa dinero: un reembolso se hace con una factura rectificativa.';
+
+  @override
+  String get deskTaskGrant => 'Conceder gratis';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Bono concedido a $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Bono';
+
+  @override
+  String get deskTaskProduct => 'Producto';
+
+  @override
+  String get deskTaskProductMissing => 'Elija un producto.';
+
+  @override
+  String get deskTaskReason => 'Motivo';
+
+  @override
+  String get deskTaskReasonMissing => 'Indique un motivo.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'El motivo admite como máximo $max caracteres.',
+      one: 'El motivo admite como máximo $max carácter.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Derecho restablecido: la sesión vuelve a estar en el bono. No se ha reembolsado dinero.';
+
+  @override
+  String get deskTaskSell => 'Vender un bono';
+
+  @override
+  String get deskTaskSellNote =>
+      'Se emite una factura por el producto elegido. El bono se activa una vez pagada la factura.';
+
+  @override
+  String get deskTaskSession => 'Sesión que devolver';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Bono vendido a $name. Se ha emitido la factura.';
+  }
+
+  @override
+  String get deskTaskTo => 'Hasta';
+
+  @override
+  String get deskTaskUseMissing => 'Elija la sesión que devolver.';
 
   @override
   String get developerClear => 'Vaciar registro';
@@ -37818,6 +38003,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionFreezeRefused =>
       'Este bono no se puede congelar para estas fechas.';
+
+  @override
+  String get refusalSessionGiveBackDone => 'Esta sesión ya se ha devuelto.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'No se ha podido devolver la sesión.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'Este bono se ha retirado: no se puede devolver ninguna sesión en él.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.';
 
   @override
   String get refusalSessionGuestPurchaseOff =>

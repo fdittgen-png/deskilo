@@ -801,9 +801,21 @@
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
   },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confirmar o rechazar {count} vínculo que pidió otra empresa} other{Confirmar o rechazar {count} vínculos que pidieron otras empresas}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse"
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Responder a {count} solicitud sobre datos personales} other{Responder a {count} solicitudes sobre datos personales}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer"
+  },
   "attentionApprovePurchases": "{count, plural, one{Decidir sobre 1 documento de compra} other{Decidir sobre {count} documentos de compra}}",
   "@attentionApprovePurchases": {
     "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Aprobar o rechazar {count} recuento de existencias} other{Aprobar o rechazar {count} recuentos de existencias}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval"
   },
   "attentionColumnAbout": "Asunto",
   "@attentionColumnAbout": {
@@ -838,6 +850,10 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionMakeStockCounts": "{count, plural, one{Hacer {count} recuento cíclico pendiente} other{Hacer {count} recuentos cíclicos pendientes}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come"
+  },
   "attentionMatchBankLines": "{count, plural, one{Conciliar 1 movimiento bancario} other{Conciliar {count} movimientos bancarios}}",
   "@attentionMatchBankLines": {
     "description": "What needs you: the line for bank statement movements still waiting for a person"
@@ -850,6 +866,10 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionReceiveTransfers": "{count, plural, one{Recibir {count} traspaso en camino} other{Recibir {count} traspasos en camino}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive"
+  },
   "attentionReconnectAccounting": "{count, plural, one{Volver a iniciar sesión en 1 conexión contable} other{Volver a iniciar sesión en {count} conexiones contables}}",
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
@@ -857,6 +877,14 @@
   "attentionRejectedEInvoices": "{count, plural, one{Corregir 1 factura electrónica rechazada} other{Corregir {count} facturas electrónicas rechazadas}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionRenewAssistantAccess": "Su acceso a los asistentes termina pronto: vuelva a solicitarlo",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionReorderStock": "{count, plural, one{Pedir {count} artículo en su punto de pedido} other{Pedir {count} artículos en su punto de pedido}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order"
   },
   "attentionReviewEInvoices": "{count, plural, one{Conciliar o rechazar 1 factura electrónica de proveedor} other{Conciliar o rechazar {count} facturas electrónicas de proveedor}}",
   "@attentionReviewEInvoices": {
@@ -891,6 +919,10 @@
   "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
+  },
+  "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
   "attentionWaitingSince": "En espera desde el {date}",
   "@attentionWaitingSince": {
@@ -6796,6 +6828,11 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomerBookingCancelled": "Cancelada",
+  "deskCustomerBookingCancelledLate": "Cancelada tarde",
+  "deskCustomerBookingUnnamed": "Sesión",
+  "deskCustomerBookingsNone": "Todavía no hay reservas de sesiones.",
+  "deskCustomerTabHolds": "Lo que tiene",
   "deskCustomersChipHolding": "Tiene algo",
   "deskCustomersColHolds": "Tiene",
   "deskCustomersColLate": "Cancelaciones tardías",
@@ -6816,6 +6853,28 @@
   "deskNavCollapse": "Estrechar el menú",
   "deskNavExpand": "Ensanchar el menú",
   "deskSupplementLabel": "Reservas de mesa",
+  "deskTaskDatesMissing": "Indique ambas fechas, la segunda no anterior a la primera.",
+  "deskTaskDatesPast": "Una congelación empieza hoy o más tarde.",
+  "deskTaskFreeze": "Congelar",
+  "deskTaskFrom": "Desde",
+  "deskTaskFrozen": "El bono está congelado; su fin se aplaza los días congelados.",
+  "deskTaskGiveBack": "Devolver una sesión",
+  "deskTaskGiveBackNote": "La sesión se repone en el bono. No se reembolsa dinero: un reembolso se hace con una factura rectificativa.",
+  "deskTaskGrant": "Conceder gratis",
+  "deskTaskGranted": "Bono concedido a {name}.",
+  "deskTaskHeld": "Bono",
+  "deskTaskProduct": "Producto",
+  "deskTaskProductMissing": "Elija un producto.",
+  "deskTaskReason": "Motivo",
+  "deskTaskReasonMissing": "Indique un motivo.",
+  "deskTaskReasonTooLong": "{max, plural, one{El motivo admite como máximo {max} carácter.} other{El motivo admite como máximo {max} caracteres.}}",
+  "deskTaskRestored": "Derecho restablecido: la sesión vuelve a estar en el bono. No se ha reembolsado dinero.",
+  "deskTaskSell": "Vender un bono",
+  "deskTaskSellNote": "Se emite una factura por el producto elegido. El bono se activa una vez pagada la factura.",
+  "deskTaskSession": "Sesión que devolver",
+  "deskTaskSold": "Bono vendido a {name}. Se ha emitido la factura.",
+  "deskTaskTo": "Hasta",
+  "deskTaskUseMissing": "Elija la sesión que devolver.",
   "developerClear": "Vaciar registro",
   "developerColumnArea": "Ámbito",
   "developerColumnMessage": "Entrada",
@@ -20819,6 +20878,10 @@
   "refusalSessionFreezeOverlap": "Estas fechas se solapan con una congelación del mismo bono.",
   "refusalSessionFreezePast": "Una congelación empieza hoy o más tarde.",
   "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas.",
+  "refusalSessionGiveBackDone": "Esta sesión ya se ha devuelto.",
+  "refusalSessionGiveBackRefused": "No se ha podido devolver la sesión.",
+  "refusalSessionGiveBackRevoked": "Este bono se ha retirado: no se puede devolver ninguna sesión en él.",
+  "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
   "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
   "refusalSessionNotARecurrence": "Esta entrada no tiene sesión ese día.",

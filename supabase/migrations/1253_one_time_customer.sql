@@ -67,7 +67,7 @@ begin
     $o$"vat_treatment", "vat_exemption_reason", "payment_term_profile_id"]$o$,
     $n$"vat_treatment", "vat_exemption_reason", "payment_term_profile_id", "one_time"]$n$);
   if v_def is null then
-    raise exception '1252: house_member_return_columns anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1253: house_member_return_columns anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -413,4 +413,4 @@ revoke execute on function public.setup_level_catalogue() from public, anon, aut
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1252);
+select public.set_deskilo_schema_version(1253);

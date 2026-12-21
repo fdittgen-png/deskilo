@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
@@ -121,8 +122,15 @@ List<ShellNav> _destinationsFor(
         ShellBranch.messages,
         location: Routes.workspaceOverview,
       ),
+    // with sessions on, Clients opens the studio's customers table for whoever may read it, not the members' directory
     if (branches.contains(ShellBranch.directory))
-      const ShellNav('directory', ShellBranch.directory),
+      ShellNav(
+        'directory',
+        ShellBranch.directory,
+        location: features.contains(WorkspaceFeature.sessions) && mayReadDeskCustomers(permissions)
+            ? Routes.sessionCustomers
+            : null,
+      ),
     if (branches.contains(ShellBranch.money))
       const ShellNav('money', ShellBranch.money),
     if (branches.contains(ShellBranch.messages))

@@ -53,6 +53,17 @@ class HeldFreeze {
   bool covers(DateTime day) => !day.isBefore(from) && !day.isAfter(to);
 }
 
+/// One session a held thing paid for and still counts: the use the desk can give back.
+@immutable
+class HeldUse {
+  const HeldUse({required this.id, required this.day});
+
+  final String id;
+
+  /// The business day of the session it paid for.
+  final DateTime day;
+}
+
 /// One thing a person holds: a pass, a trial, a single session or a membership's month.
 @immutable
 class HeldEntitlement {
@@ -69,6 +80,7 @@ class HeldEntitlement {
     this.quota,
     this.freezes = const [],
     this.usedOn = const [],
+    this.uses = const [],
   });
 
   /// A row of `session_entitlements` with its freezes and the days of its uses still counted; null when its kind or
@@ -77,6 +89,7 @@ class HeldEntitlement {
     Map<String, Object?> row, {
     List<HeldFreeze> freezes = const [],
     List<DateTime> usedOn = const [],
+    List<HeldUse> uses = const [],
   }) {
     final r = JsonReader.of(row, context: 'session_entitlements');
     final product = JsonReader.of(r.objectOrEmpty('product'), context: 'session_entitlements.product');
@@ -96,6 +109,7 @@ class HeldEntitlement {
       quota: product.intOrNull('quota'),
       freezes: freezes,
       usedOn: usedOn,
+      uses: uses,
     );
   }
 
@@ -123,6 +137,9 @@ class HeldEntitlement {
 
   /// The business days of the sessions it paid for and still counts (a session given back is not one of them).
   final List<DateTime> usedOn;
+
+  /// The same sessions with the use that paid for each, latest first, where the reader was given them (the desk).
+  final List<HeldUse> uses;
 
   bool endedOn(DateTime today) => validUntil != null && validUntil!.isBefore(today);
 

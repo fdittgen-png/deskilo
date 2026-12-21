@@ -29,13 +29,13 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1252 restates save_customer_order_draft_v1 (1248, patched by 1250) and billing_customers_v1 (1102, patched by 1248)
+  // 1253 restates save_customer_order_draft_v1 (1248, patched by 1250) and billing_customers_v1 (1102, patched by 1248)
   // from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those
   // patches (the order's contact, the customer's usual method); against them the change is a new signature: the save
   // takes a one-time customer's party and its request, and the list leaves the one-time customers out unless asked.
   // pgTAP 897 to 899 run both; 881, 890 to 892 keep their answers.
-  'save_customer_order_draft_v1@1252',
-  'billing_customers_v1@1252',
+  'save_customer_order_draft_v1@1253',
+  'billing_customers_v1@1253',
   // 1248 restates save_customer_order_draft_v1 (1240, patched by 1242 and 1243) from its snapshot
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries both patches; against it the
   // change is the first save of an order taking the header keys its customer gives (its usual method) for the keys the

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Where a one-time customer stands (1252). The customer list leaves it out unless asked, and then says it is one-time.
+-- Where a one-time customer stands (1253). The customer list leaves it out unless asked, and then says it is one-time.
 -- Kept by the seller, it is listed and a new order may name it, as any customer. Discarding the draft of the order that
 -- made it removes it with its party; an order that was confirmed keeps it, and so does anything else that refers to it.
 -- A regular customer is never removed by a discard. A seller without the right to manage the customers makes no
