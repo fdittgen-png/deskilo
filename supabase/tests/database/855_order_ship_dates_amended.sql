@@ -61,11 +61,11 @@ create function pg_temp.ship(p_order text, p_head int, p_lines jsonb) returns te
                 from jsonb_object_keys(p_lines) k), '[]')::text))
 $$;
 create function pg_temp.rows(p_order text) returns text language sql as $$
-  select string_agg(case when s.line_id = '' then '*'
+  select string_agg(x, ',' order by x collate "C") from (select case when s.line_id = '' then '*'
                          else coalesce((select e ->> 'description' from public.customer_order_revisions r, jsonb_array_elements(r.lines) e
                                          where r.order_id = s.order_id and e ->> 'line_id' = s.line_id limit 1), '?') end
-                    || '=' || (s.ship_confirmed_on - pg_temp.today()), ',' order by 1)
-    from public.customer_order_ship_dates s where s.order_id = p_order::uuid
+                    || '=' || (s.ship_confirmed_on - pg_temp.today()) as x
+    from public.customer_order_ship_dates s where s.order_id = p_order::uuid) q
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
