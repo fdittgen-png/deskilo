@@ -913,6 +913,7 @@
   "@attentionAnswerLinkRequests": {
     "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse"
   },
+  "attentionAnswerMessageRequests": "{count, plural, one{Accettare o ignorare {count} richiesta di messaggio} other{Accettare o ignorare {count} richieste di messaggio}}",
   "attentionAnswerRightsRequests": "{count, plural, one{Rispondere a {count} richiesta sui dati personali} other{Rispondere a {count} richieste sui dati personali}}",
   "@attentionAnswerRightsRequests": {
     "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer"
@@ -925,6 +926,7 @@
   "@attentionApproveStockCounts": {
     "description": "What needs you: the line for stock counts recorded and waiting for approval"
   },
+  "attentionCheckLostBookings": "{count, plural, one{Verificare {count} sua prenotazione ancora senza risposta} other{Verificare {count} sue prenotazioni ancora senza risposta}}",
   "attentionColumnAbout": "Oggetto",
   "@attentionColumnAbout": {
     "description": "Column of what a pending decision is about and since when (#4795)"
@@ -966,6 +968,7 @@
   "attentionKindPerson": "Una persona che aspetta",
   "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
   "attentionKindWork": "Lavoro che aspetta",
+  "attentionKindYours": "Per lei",
   "attentionMakeStockCounts": "{count, plural, one{Fare {count} conteggio ciclico in scadenza} other{Fare {count} conteggi ciclici in scadenza}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -978,6 +981,7 @@
   "@attentionMatchPayments": {
     "description": "What needs you: the line for invoices to match to their payments"
   },
+  "attentionPayMyDocuments": "{count, plural, one{Pagare {count} suo documento} other{Pagare {count} suoi documenti}}",
   "attentionPayOutRefunds": "{count, plural, one{Pagare 1 rimborso} other{Pagare {count} rimborsi}}",
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
@@ -1021,6 +1025,7 @@
   },
   "attentionSummary": "{count, plural, one{1 cosa la aspetta} other{{count} cose la aspettano}}",
   "attentionSummaryUnread": "{count, plural, one{Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa} other{Non è stato possibile leggere {count} parti: potrebbe mancare qualcosa}}",
+  "attentionTakeOfferedPlaces": "{count, plural, one{Prendere {count} posto a lezione offerto a lei prima che l’offerta scada} other{Prendere {count} posti a lezione offerti a lei prima che le offerte scadano}}",
   "attentionUnblock": "{count, plural, one{1 funzione attivata attende «{feature}»} other{{count} funzioni attivate attendono «{feature}»}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -1042,6 +1047,7 @@
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
+  "attentionUnreadYours": "{part, select, placeOffers{Non è stato possibile leggere i posti a lezione offerti a lei} lostBookings{Non è stato possibile leggere le sue prenotazioni senza risposta} myDocuments{Non è stato possibile leggere i suoi documenti da pagare} messageRequests{Non è stato possibile leggere le sue richieste di messaggio} other{Non è stato possibile leggere una parte di questo elenco}}",
   "attentionWaitingSince": "In attesa dal {date}",
   "@attentionWaitingSince": {
     "description": "#2326: attentionWaitingSince"

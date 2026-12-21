@@ -41,6 +41,7 @@ String _kindLabel(AppLocalizations l10n, AttentionKind kind) =>
       AttentionKind.month => l10n.attentionKindMonth,
       AttentionKind.instance => l10n.attentionKindInstance,
       AttentionKind.configuration => l10n.attentionKindConfiguration,
+      AttentionKind.yours => l10n.attentionKindYours,
     };
 
 /// The list of What needs you: a summary of how much waits, the parts that
@@ -221,6 +222,7 @@ class AttentionRow extends ConsumerWidget {
         AttentionKind.month => Icons.receipt_long_outlined,
         AttentionKind.instance => Icons.dns_outlined,
         AttentionKind.configuration => Icons.tune_outlined,
+        AttentionKind.yours => Icons.account_circle_outlined,
       };
 }
 
@@ -302,6 +304,13 @@ String _attentionTitle(AppLocalizations l10n, Attention item) =>
         l10n.attentionAnswerLinkRequests(item.count),
       AttentionAction.renewAssistantAccess =>
         l10n.attentionRenewAssistantAccess,
+      AttentionAction.takeOfferedPlaces =>
+        l10n.attentionTakeOfferedPlaces(item.count),
+      AttentionAction.checkLostBookings =>
+        l10n.attentionCheckLostBookings(item.count),
+      AttentionAction.payMyDocuments => l10n.attentionPayMyDocuments(item.count),
+      AttentionAction.answerMessageRequests =>
+        l10n.attentionAnswerMessageRequests(item.count),
       AttentionAction.retryRead => _unreadTitle(l10n, item.subject),
     };
 
@@ -341,12 +350,23 @@ const _workParts = {
   'assistantAccess',
 };
 
+/// The parts of the person's own work, which name what could not be read in
+/// a sentence of their own.
+const _yourParts = {
+  'placeOffers',
+  'lostBookings',
+  'myDocuments',
+  'messageRequests',
+};
+
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
     _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
         : _workParts.contains(part)
         ? l10n.attentionUnreadWork(part)
+        : _yourParts.contains(part)
+        ? l10n.attentionUnreadYours(part)
         : l10n.attentionUnread(part);
 
 /// The sentence of an entry of the invoicing "To do": [Attention.subject]
@@ -395,6 +415,12 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',
       AttentionAction.renewAssistantAccess => '/assistants/connect',
+      AttentionAction.takeOfferedPlaces => Routes.sessionBooking,
+      AttentionAction.checkLostBookings => Routes.reserve,
+      // The person's own pages: their sources name the address the personal
+      // shell keeps them at, so these are only the legacy addresses.
+      AttentionAction.payMyDocuments => Routes.accountActivity,
+      AttentionAction.answerMessageRequests => '${Routes.me}?tab=messages',
       // Never opened: a tap on this row reads the part again (AttentionRow.open).
       AttentionAction.retryRead => '/attention',
     };
