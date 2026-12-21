@@ -23,9 +23,9 @@ bool _needsPlaces(SetupStep step) {
   return feature != null &&
       (feature == places ||
           feature == WorkspaceFeature.bookingPolicies ||
-          // the terminal is no longer under places (it also serves sessions), but its setup step belongs to the
-          // door tablet addition, which needs bookings at "simple": a business without places turns it on from
-          // Features instead
+          // the terminal is no longer under places (it also serves sessions), but its setup step is the place
+          // kiosk's: a business without places turns the terminal on from Features or with the setup assistant's
+          // door tablet, which sessions make available
           feature == WorkspaceFeature.kioskMode ||
           requirementChain(feature).contains(places) ||
           requirementChain(feature).contains(WorkspaceFeature.kioskMode));

@@ -100,7 +100,12 @@ begin
     end if;
     v_want := (p_args->>(a->>'addition'))::boolean;
     if v_want and public.setup_level_rank(a->>'process', v_chosen->>(a->>'process'))
-                  < public.setup_level_rank(a->>'process', a->>'needs') then
+                  < public.setup_level_rank(a->>'process', a->>'needs')
+       -- the feature standing in for that level (the door tablet: sessions) keeps the addition offered while it is on
+       -- after the change: stored on or switched on by a level, and not switched off by one (off wins, as in the app)
+       and not (a ? 'or_feature'
+                and (public.feature_raw(v_flags, a->>'or_feature') or (a->>'or_feature') = any (v_on))
+                and not (a->>'or_feature') = any (v_off)) then
       v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition',
         'needs', jsonb_build_object('process', a->>'process', 'level', a->>'needs')));
       continue;

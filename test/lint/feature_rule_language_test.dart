@@ -21,6 +21,7 @@ List<Map<String, Object?>> _liveFeatures() => [
 Map<String, Object?> _catalogue({
   List<Object?> needs = const [],
   Object? additionNeeds = 'invoices',
+  Object? additionOrFeature,
   Map<String, Object?> extraLevel = const {},
   List<Object?> taxNeeds = const [
     {'process': 'money', 'level': 'invoices'},
@@ -59,6 +60,7 @@ Map<String, Object?> _catalogue({
       'addition': 'payment_reminders',
       'process': 'money',
       'needs': additionNeeds,
+      'or_feature': ?additionOrFeature,
       'features': ['b'],
     },
   ],
@@ -118,6 +120,10 @@ void main() {
         ),
         isEmpty,
       );
+    });
+
+    test('an addition naming one known feature that stands in for its level', () {
+      expect(_problems(catalogue: _catalogue(additionOrFeature: 'c')), isEmpty);
     });
 
     test('an identifier that reads like a choice is a name, not grammar', () {
@@ -241,6 +247,20 @@ void main() {
           ),
         ),
         [contains('level tax.vat.needs[0]: unknown target "money.platinum"')],
+      );
+    });
+
+    test('a stand-in feature that is not one known feature, or on a level', () {
+      expect(_problems(catalogue: _catalogue(additionOrFeature: 'nowhere')), [
+        contains('addition payment_reminders.or_feature: unknown target "nowhere"'),
+      ]);
+      expect(
+        _problems(catalogue: _catalogue(additionOrFeature: const ['a', 'c'])),
+        [contains('addition payment_reminders.or_feature: one feature stands in for the level, no more')],
+      );
+      expect(
+        _problems(catalogue: _catalogue(extraLevel: const {'or_feature': 'a'})),
+        [contains('level tax.vat.or_feature: unknown dependency operator')],
       );
     });
 
