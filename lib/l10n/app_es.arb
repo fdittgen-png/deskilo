@@ -708,6 +708,114 @@
   "appointmentNoTimes": "Ninguna hora libre ese día. Pruebe otro día o cualquiera.",
   "appointmentPayDeposit": "Pagar",
   "appointmentPractitioner": "Con quién",
+  "appointmentReassignAction": "Reasignar",
+  "@appointmentReassignAction": {
+    "description": "the desk's appointments: hand the appointment opened to another practitioner (button and form title)"
+  },
+  "appointmentReassignBusy": "{name} no está libre a las {time}",
+  "@appointmentReassignBusy": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignBusyNext": "{name} no está libre a las {time} — siguiente hora libre: {next}",
+  "@appointmentReassignBusyNext": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignDone": "{service} es ahora con {name}.",
+  "@appointmentReassignDone": {
+    "description": "the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignKeepRoom": "Mantener {room}",
+  "@appointmentReassignKeepRoom": {
+    "description": "the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoom": "No hay ninguna sala libre a las {time}",
+  "@appointmentReassignNoRoom": {
+    "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoomOfKind": "No hay ninguna sala «{kind}» libre a las {time}",
+  "@appointmentReassignNoRoomOfKind": {
+    "description": "the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNobody": "Nadie más ofrece este servicio.",
+  "@appointmentReassignNobody": {
+    "description": "the desk's appointments: nobody else gives the service of the appointment opened"
+  },
+  "appointmentReassignNotDelivered": "{name} no ofrece {service}",
+  "@appointmentReassignNotDelivered": {
+    "description": "the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNote": "{service} del {day} a las {time} pasa a otro profesional, a la misma hora. El cliente conserva su reserva.",
+  "@appointmentReassignNote": {
+    "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignPractitionerMissing": "Elija el profesional.",
+  "@appointmentReassignPractitionerMissing": {
+    "description": "the desk's reassignment form: no practitioner chosen yet"
+  },
   "appointmentService": "Qué",
   "appointmentTime": "Horas libres",
   "appointmentTitle": "Reservar una cita",
@@ -20884,8 +20992,16 @@
   "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
   "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
+  "refusalSessionNoRoom": "No hay ninguna sala libre a esa hora.",
+  "@refusalSessionNoRoom": {
+    "description": "a session refusal: no room of the kind needed is free at that time"
+  },
   "refusalSessionNotARecurrence": "Esta entrada no tiene sesión ese día.",
   "refusalSessionNotAnEmployee": "Esta persona no es empleada de este negocio",
+  "refusalSessionNotDelivered": "Este profesional no ofrece este servicio.",
+  "@refusalSessionNotDelivered": {
+    "description": "a session refusal: the practitioner chosen does not give the service"
+  },
   "refusalSessionNoteNotAssigned": "Esta sesión es de otro profesional.",
   "refusalSessionNothingToTake": "Nada de lo que tiene esta persona paga esta sesión.",
   "refusalSessionOfferExpired": "La plaza que se le reservaba ha pasado a la siguiente persona.",
@@ -20893,6 +21009,10 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
+  "refusalSessionPractitionerBusy": "Este profesional no está libre a esa hora.",
+  "@refusalSessionPractitionerBusy": {
+    "description": "a session refusal: the practitioner chosen is not free at that time"
+  },
   "refusalSessionPractitionerService": "Este profesional no ofrece este servicio.",
   "refusalSessionPractitionerTaken": "El profesional ya está ocupado a esa hora.",
   "refusalSessionPurchaseCooldown": "Liberó una plaza reservada hace un momento. Espere {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} antes de reservar de nuevo una clase.",

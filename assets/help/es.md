@@ -4913,6 +4913,8 @@ Un profesional reserva una cita para un cliente desde el teléfono, en sus propi
 - Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
+- En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva.
+- Reasignar requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**. El servidor rechaza un profesional que no ofrece el servicio, que no trabaja o no está libre a esa hora (indica su siguiente hora libre), y una sala que no está libre; nada cambia cuando lo rechaza.
 
 ### Clientes
 

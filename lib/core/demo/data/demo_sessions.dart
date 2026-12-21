@@ -55,6 +55,11 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   // #3637 -- the appointments, booked into the same book as the classes
   appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref),
       money(ref).clock))..deposits.outcomes.keptTreatment = (ws) => keptTreatment(ref, ws)),
+  // #5348 -- the desk's reassignment, on the same appointments
+  appointmentReassignPortProvider.overrideWith((ref) => switch (ref.watch(appointmentPortProvider)) {
+    final DemoAppointments a => a,
+    _ => throw StateError('the Demo keeps its appointments in memory'),
+  }),
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
       returning: demoReturningClients(money(ref).clock(), SessionClient.new))),
@@ -198,6 +203,9 @@ class DemoSessionBooking implements SessionBookingPort {
 
   /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
   void put(BookableSession s) => _sessions.upsert(s);
+
+  /// The session [id], as it is drawn now; null when there is none.
+  BookableSession? sessionOf(String id) => _sessions.byId(id);
 
   /// #3637 -- an appointment's booking held for its deposit, then booked once it is paid or cancelled once its hold ends.
   void restate(String bookingId, SessionBookingState state) {

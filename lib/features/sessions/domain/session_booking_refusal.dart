@@ -37,6 +37,11 @@ enum SessionBookingRefusal {
   guestPurchaseOff('guest_purchase_off'),
   // a compensation on arrhes refused: not arrhes, no paid deposit, more than the deposit, or no right to issue it
   compensation('compensation'),
+  // the desk's reassignment of an appointment refused: the practitioner does not give the service, is not free then
+  // (the detail names their next free time), or the room is not free then
+  notDelivered('not_delivered'),
+  practitionerBusy('practitioner_busy'),
+  noRoom('no_room'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);

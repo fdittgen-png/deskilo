@@ -125,7 +125,7 @@ class _WorkspaceSettingsScreenState
                   ...setupReadinessCards(workspace.id), // #1636 #1656
                   ...WorkspaceParameterTiles(this, _form, _update,
                       helpTopic: helpTopic,
-                      onCountryPicked: _confirmCountryPick,
+                      onCountryPicked: (code) => _countryPick = _confirmCountryPick(code),
                       onTemplateLang: _switchTemplateLang).tiles(workspace),
                   WorkspaceFormGroup(id: 'tools', title: labels.uxWorkspaceTools, icon: Icons.import_export,
                     children: _toolsTiles(context, l10n: l10n, workspace: workspace, helpTopic: helpTopic)),
@@ -341,8 +341,9 @@ class _WorkspaceSettingsScreenState
 
   /// #2454 — a country that does not offer a feature that is on names what
   /// would switch off, and asks first (the stored switches are kept).
-  Future<void> _confirmCountryPick(String? code) async {
-    if (code == null) return;
+  /// True when the country was taken.
+  Future<bool> _confirmCountryPick(String? code) async {
+    if (code == null) return false;
     final lost = featuresLostInCountry(
       ref.read(enabledFeaturesSyncProvider),
       code,
@@ -350,26 +351,30 @@ class _WorkspaceSettingsScreenState
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
       // The lookup follows its controller: no rebuild of the screen needed.
       _form.showAcceptedCountry();
-      return;
-    }
-    _update(() => _form.pickCountry(code));
-  }
-
-  /// Whether the country lookup holds the accepted country, once a country
-  /// typed but not yet settled has been through [_confirmCountryPick]; a
-  /// text that names no country is refused in the field.
-  Future<bool> _countrySettled() async {
-    final pending = _form.unsettledCountry;
-    if (pending == null) return true;
-    if (pending.isEmpty) {
-      _form.countryError.value = context.l10n.masterDataUnlisted;
       return false;
     }
-    await _confirmCountryPick(pending);
-    return mounted && _form.countryCode == pending;
+    _update(() => _form.pickCountry(code));
+    return true;
+  }
+
+  /// The country the lookup settled during this Save's validation (typed,
+  /// the focus still in the field), while its question may be unanswered.
+  Future<bool>? _countryPick;
+
+  /// Whether the lookup holds the accepted country: a country it settled
+  /// during validation is answered first, and a declined one saves nothing;
+  /// a text that names no country is refused in the field.
+  Future<bool> _countrySettled() async {
+    final pick = _countryPick;
+    if (pick != null && !await pick) return false;
+    if (!mounted) return false;
+    if (_form.holdsAcceptedCountry) return true;
+    _form.countryError.value = context.l10n.masterDataUnlisted;
+    return false;
   }
 
   Future<void> _save(String workspaceId) async {
+    _countryPick = null;
     if (!WorkspaceFormGroup.validate(_formKey.currentState)) return;
     if (!await _countrySettled() || !mounted) return;
     final code = _form.countryCode;

@@ -126,6 +126,16 @@ void main() {
       expect(workspace.lastLocaleUpdate?[1], 'FR');
     });
 
+    testWidgets('a country typed and not yet left is saved when Save is '
+        'pressed', (tester) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace();
+      await _pumpSetup(tester, workspace);
+
+      await tester.enterText(countryLookupText(_setup('DE')), 'fr');
+      await _saveSetup(tester);
+      expect(workspace.lastLocaleUpdate?[1], 'FR');
+    });
+
     testWidgets('a stored country the lookup does not list stays shown and is '
         'saved unchanged', (tester) async {
       final workspace = _storedUnknown();
@@ -149,6 +159,32 @@ void main() {
       expect(label, 'France · FR');
       await _saveSettings(tester);
       expect(workspace.lastLocaleUpdate?[1], 'FR');
+    });
+
+    testWidgets('a country typed and not yet left is saved when Save is '
+        'pressed', (tester) async {
+      final workspace = await pumpWorkspaceSettings(tester);
+
+      await tester.enterText(countryLookupText(_settings), 'fr');
+      await _saveSettings(tester);
+      await _confirmAll(tester);
+      expect(workspace.lastLocaleUpdate?[1], 'FR');
+    });
+
+    testWidgets('a typed country whose change is declined at Save saves '
+        'nothing and shows the stored country again', (tester) async {
+      final workspace = await pumpWorkspaceSettings(tester);
+
+      await tester.enterText(countryLookupText(_settings), 'ch');
+      await _saveSettings(tester);
+      final decline = find.byKey(const ValueKey('country-change-cancel'));
+      expect(decline, findsOneWidget, reason: 'Switzerland does not offer a feature that is on');
+      await tester.tap(decline);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('country-change-cancel')), findsNothing, reason: 'asked once');
+      expect(workspace.lastLocaleUpdate, isNull);
+      expect(countryLookupShown(tester, _settings), 'Germany · DE');
     });
 
     testWidgets('a declined change shows the stored country again and saves '

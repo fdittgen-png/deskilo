@@ -4913,6 +4913,8 @@ A practitioner books an appointment for a client from the phone, in their own fr
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
 - A new client is kept with a name only: no sign-in, no subscription, no membership.
+- At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. The client keeps the same booking.
+- Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
 ### Clients
 

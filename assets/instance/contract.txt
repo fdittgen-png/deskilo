@@ -3314,7 +3314,7 @@ constraint session_practitioners.session_practitioners_workspace_id_id_key UNIQU
 constraint session_practitioners.session_practitioners_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (member_id)
 constraint session_practitioners.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_practitioners.system_company_present CHECK ((company_id IS NOT NULL))
-constraint session_requests.session_requests_operation_check CHECK ((operation = ANY (ARRAY['book'::text, 'cancel'::text, 'check_in'::text, 'attendance'::text, 'late_check_in'::text, 'walk_in'::text, 'book_for_client'::text, 'substitute'::text, 'give_back'::text])))
+constraint session_requests.session_requests_operation_check CHECK ((operation = ANY (ARRAY['book'::text, 'cancel'::text, 'check_in'::text, 'attendance'::text, 'late_check_in'::text, 'walk_in'::text, 'book_for_client'::text, 'substitute'::text, 'give_back'::text, 'reassign'::text])))
 constraint session_requests.session_requests_pkey PRIMARY KEY (workspace_id, request_id)
 constraint session_requests.session_requests_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_requests.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -4417,6 +4417,7 @@ routine public.appointment_book_core(p_workspace_id uuid, p_request_id uuid, p_s
 routine public.appointment_book_for_client_core(p_workspace_id uuid, p_request_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_whom jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:f55b41c600c7
 routine public.appointment_book_for_client_v1(p_workspace_id uuid, p_request_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone, p_member_id uuid, p_client jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:af42dfdcc891
 routine public.appointment_booking_cancelled() -> trigger | function | definer | volatile | exec:service_role | body:c4750fe9e2f0
+routine public.appointment_reassign_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_practitioner_id uuid, p_room_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0449d57bcede
 routine public.appointment_session_completed() -> trigger | function | definer | volatile | exec:service_role | body:ff5e7fa25a3e
 routine public.appointment_session_place(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone) -> sessions | function | definer | volatile | exec:service_role | body:cd1e22a44014
 routine public.archive_bank_account_v1(p_workspace_id uuid, p_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:2738e76aa8b0
@@ -6255,6 +6256,7 @@ routine public.session_practitioner_engagements_rule() -> trigger | function | i
 routine public.session_practitioner_engagements_v1(p_workspace_id uuid, p_practitioner_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c85e1de9a092
 routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer, p_engagements jsonb) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:b98363737a00
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
+routine public.session_practitioner_works(p_workspace_id uuid, p_practitioner_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:8cf3dbf63e74
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a9aeab4a4e68
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
 routine public.session_publish_list(p_ids uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:fa7b7c12dda3

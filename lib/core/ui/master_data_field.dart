@@ -11,6 +11,10 @@
 // is stored as typed and is NOT valid -- the field shows its error and the
 // form's own validation refuses it on submit. A value that arrives already
 // stored and outside the catalogue is shown with its error, never cleared.
+//
+// A typed value is taken when the field is left, and also when the form
+// saves or validates while the field still has the focus: tapping Save does
+// not move the focus on a phone, so the form's own save path settles it.
 import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
@@ -127,6 +131,11 @@ class _MasterDataFieldState extends State<MasterDataField> {
   /// can tell the person's edit from the form's.
   bool _writing = false;
 
+  /// True once the form has checked the field ([_settleTyped]) and the
+  /// person has not typed since: a text that names no option shows its
+  /// error even while the field keeps the focus.
+  bool _checked = false;
+
   String _shown(String code) =>
       optionNamed(widget.options, code)?.label ?? code;
 
@@ -143,6 +152,18 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final option = optionNamed(widget.options, widget.controller.text);
     if (!_focus.hasFocus && option != null) _settle(option.code);
     if (mounted) setState(() {});
+  }
+
+  /// The form saves or validates (see [AppTextField.validator] and
+  /// [AppTextField.onSaved]): what the person typed is taken as if they had
+  /// left the field, so a value typed and not yet left is not lost when Save
+  /// is tapped without moving the focus. Never refuses: the form's own rules
+  /// decide what is saved, and the field shows its own error.
+  String? _settleTyped() {
+    final option = optionNamed(widget.options, widget.controller.text);
+    if (option != null) _settle(option.code);
+    if (mounted && !_checked) setState(() => _checked = true);
+    return null;
   }
 
   /// Reports [code] to [MasterDataField.onPicked] unless it is the code
@@ -198,7 +219,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final code = option?.code ?? text.trim();
     _write(code);
     widget.onChanged?.call(code);
-    setState(() {});
+    setState(() => _checked = false);
   }
 
   @override
@@ -206,12 +227,14 @@ class _MasterDataFieldState extends State<MasterDataField> {
     final l10n = context.l10n;
     final code = widget.controller.text.trim();
     // While the person is still typing, a partial text that some option
-    // contains is not yet an error; once the field is left, or when nothing
-    // contains it, a value that names no option is.
+    // contains is not yet an error; once the field is left or the form has
+    // checked it, or when nothing contains it, a value that names no option
+    // is.
     final unknown =
         code.isNotEmpty &&
         optionNamed(widget.options, code) == null &&
         (!_focus.hasFocus ||
+            _checked ||
             optionsMatching(widget.options, _text.text).isEmpty);
     return RawAutocomplete<MasterDataOption>(
       textEditingController: _text,
@@ -241,6 +264,10 @@ class _MasterDataFieldState extends State<MasterDataField> {
             error: widget.error ?? (unknown ? l10n.masterDataUnknownCode : null),
             enabled: widget.enabled,
             onChanged: _typed,
+            // The enclosing form's validation (a screen's Form) and its save
+            // (a form sheet) both settle the text, whichever the form runs.
+            validator: (_) => _settleTyped(),
+            onSaved: (_) => _settleTyped(),
           ),
       optionsViewBuilder: (context, onSelected, options) => Align(
         alignment: AlignmentDirectional.topStart,

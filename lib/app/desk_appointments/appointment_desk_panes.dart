@@ -72,12 +72,13 @@ class AppointmentDeskBooking extends StatelessWidget {
 }
 
 /// One appointment opened beside the grid: its service, its day and hours, who gives it and where; whoever may see the
-/// rosters reaches the person booked on its roster.
+/// rosters reaches the person booked on its roster, and whoever books for any practitioner hands it to another.
 class AppointmentDeskDetail extends StatelessWidget {
   const AppointmentDeskDetail({
     required this.session,
     required this.practitioner,
     required this.rosterShown,
+    this.onReassign,
     super.key,
   });
 
@@ -88,6 +89,10 @@ class AppointmentDeskDetail extends StatelessWidget {
 
   /// Whether the caller may see the rosters (the server checks the read).
   final bool rosterShown;
+
+  /// Hands the appointment to another practitioner; null when the caller may not (the server checks it again), or the
+  /// appointment is over.
+  final VoidCallback? onReassign;
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +112,18 @@ class AppointmentDeskDetail extends StatelessWidget {
         const FormGap.small(),
         // an appointment given online names no room
         Text(session.roomName.isEmpty ? l10n.sessionPlannerOnline : l10n.appointmentDeskRoom(session.roomName)),
+        if (onReassign case final reassign?) ...[
+          const FormGap(),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              key: const ValueKey('appointment-desk-reassign'),
+              icon: const Icon(Icons.swap_horiz),
+              label: Text(l10n.appointmentReassignAction),
+              onPressed: reassign,
+            ),
+          ),
+        ],
         if (rosterShown) ...[
           const FormGap(),
           Text(l10n.appointmentDeskPeople, style: theme.textTheme.bodySmall),

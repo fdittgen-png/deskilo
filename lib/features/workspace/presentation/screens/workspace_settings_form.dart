@@ -152,17 +152,12 @@ class WorkspaceSettingsForm {
   /// Shows the accepted country in the lookup again, after a declined pick.
   void showAcceptedCountry() => country.text = countryCode ?? '';
 
-  /// What Save must settle before it sends: null when the lookup holds the
-  /// accepted country (a stored one the catalogue does not list included,
-  /// which saves unchanged); the code of a listed country the owner typed
-  /// but has not yet settled (Save pressed while the field has the focus),
-  /// which Save picks first; '' for a text that names no country, which is
-  /// refused.
-  String? get unsettledCountry {
-    final typed = country.text.trim();
-    if (typed == (countryCode ?? '')) return null;
-    return CountryCatalog.isKnown(typed) ? typed.toUpperCase() : '';
-  }
+  /// Whether the lookup holds the accepted country, a stored one the
+  /// catalogue does not list included (it saves unchanged). A listed country
+  /// typed and not yet left is settled by the lookup when the form is
+  /// validated, so what is left here is a text that names no country, which
+  /// Save refuses.
+  bool get holdsAcceptedCountry => country.text.trim() == (countryCode ?? '');
 
   /// #1451 — the one save command, against the version the form was
   /// opened on. The visible template is stashed first; empty drafts mean
