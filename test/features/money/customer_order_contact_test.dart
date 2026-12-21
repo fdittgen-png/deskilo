@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/presentation/orders/order_header_fields.dart';
 import 'package:deskilo/features/money/presentation/report_actions.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/customer_contacts_section.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_contact_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -192,6 +193,57 @@ void main() {
     await _settle(tester);
     expect([for (final c in await contacts.contacts(ws, 'c-1')) c.name], containsAll(['Ines Garnier', 'Paul Roux']));
     expect(find.text('Paul Roux'), findsOneWidget);
+  });
+
+  testWidgets('a contact is erased from the record only once the person confirms', (tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final contacts = InMemoryCustomerContacts();
+    final customers = FakeBillingCustomerRepository();
+    await pumpApp(tester, const BillingCustomersScreen(), overrides: _overrides(contacts, customers));
+    await _settle(tester);
+    final ws = _workspaceOf(tester);
+    customers.seed(ws, _lumi);
+    final saved = await CustomerContactCommands(contacts)
+        .save(ws, const CustomerContactDraft(subjectId: 'c-1', name: 'Ines Garnier'));
+    final id = saved.saved!.id;
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(billingCustomersProvider(ws));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
+    await _settle(tester);
+    final erase = find.byKey(ValueKey('customer-contact-erase-$id'));
+    await tester.ensureVisible(erase);
+    await tester.tap(erase);
+    await _settle(tester);
+    expect(find.text(_en.customerContactEraseAsk('Ines Garnier')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('customer-contact-erase-keep')));
+    await _settle(tester);
+    expect(await contacts.contacts(ws, 'c-1'), hasLength(1));
+    await tester.tap(erase);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('customer-contact-erase-confirm')));
+    await _settle(tester);
+    expect(await contacts.contacts(ws, 'c-1'), isEmpty);
+    expect(find.byKey(const ValueKey('customer-contacts-none')), findsOneWidget);
+  });
+
+  testWidgets('the erase question answers false when the person keeps the contact', (tester) async {
+    bool? answer;
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () async => answer = await askCustomerContactErase(context, 'Paul Roux'),
+          child: const Text('ask'),
+        ),
+      ),
+    );
+    await tester.tap(find.text('ask'));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('customer-contact-erase-keep')));
+    await _settle(tester);
+    expect(answer, isFalse);
   });
 
   testWidgets('with sales orders off the record keeps no contacts', (tester) async {

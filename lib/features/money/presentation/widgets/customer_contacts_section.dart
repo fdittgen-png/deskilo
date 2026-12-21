@@ -30,6 +30,31 @@ String customerContactProblemText(AppLocalizations l10n, CustomerContactProblem 
   CustomerContactProblem.failed => l10n.customerContactSaveFailed,
 };
 
+/// Asks whether the contact [name] is to be erased; true only when the person confirms.
+Future<bool> askCustomerContactErase(BuildContext context, String name) async {
+  final l10n = context.l10n;
+  final sure = await showAppDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.customerContactErase),
+      content: Text(l10n.customerContactEraseAsk(name)),
+      actions: [
+        TextButton(
+          key: const ValueKey('customer-contact-erase-keep'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('customer-contact-erase-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.customerContactErase),
+        ),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
+
 /// The contacts of the customer [subjectId] of [workspaceId]; with [canManage] the doors to add, change, retire and
 /// erase them.
 class CustomerContactsSection extends ConsumerWidget {
@@ -154,27 +179,8 @@ class CustomerContactsSection extends ConsumerWidget {
 
   /// Asks before [contact] is erased, then erases it.
   Future<void> _erase(BuildContext context, WidgetRef ref, CustomerContact contact) async {
-    final l10n = context.l10n;
-    final sure = await showAppDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.customerContactErase),
-        content: Text(l10n.customerContactEraseAsk(contact.name)),
-        actions: [
-          TextButton(
-            key: const ValueKey('customer-contact-erase-keep'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('customer-contact-erase-confirm'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.customerContactErase),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !context.mounted) return;
+    final sure = await askCustomerContactErase(context, contact.name);
+    if (!sure || !context.mounted) return;
     final problem = await ref.read(customerContactCommandsProvider).erase(workspaceId, contact.id);
     if (context.mounted) _done(context, ref, problem);
   }

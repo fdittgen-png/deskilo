@@ -9,6 +9,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/text/collation.dart';
 import '../domain/customer_contact.dart';
 
 /// The contacts of the customers, in memory.
@@ -40,7 +41,7 @@ class InMemoryCustomerContacts implements CustomerContactRepository {
   static int _inUseFirst(CustomerContact a, CustomerContact b) {
     if (a.retired != b.retired) return a.retired ? 1 : -1;
     if (a.preferred != b.preferred) return a.preferred ? -1 : 1;
-    return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    return compareNames(a.name, b.name);
   }
 
   @override
@@ -49,15 +50,9 @@ class InMemoryCustomerContacts implements CustomerContactRepository {
     final at = draft.id == null ? -1 : all.indexWhere((c) => c.id == draft.id);
     if (draft.id != null && at < 0) throw _refused('contact_id');
     final held = at < 0 ? null : all[at];
-    if (held != null && draft.revision != null && draft.revision != held.revision) {
-      throw const PostgrestException(message: 'customer contact: stale', code: DkCode.dkq02);
-    }
+    _check(draft, held);
     final name = draft.name.trim();
     final email = draft.email.trim();
-    if (name.isEmpty || name.length > 120) throw _refused('name');
-    if (email.isNotEmpty && !_email.hasMatch(email)) throw _refused('email');
-    if (draft.function.trim().length > 60) throw _refused('function');
-    if (draft.preferred && (held?.retired ?? false)) throw _refused('preferred');
     final subject = held?.subjectId ?? draft.subjectId;
     if (draft.preferred) {
       for (final (i, c) in all.indexed) {
@@ -82,6 +77,20 @@ class InMemoryCustomerContacts implements CustomerContactRepository {
       all[at] = saved;
     }
     return saved;
+  }
+
+  /// Refuses [draft] as the server would: a stale revision of [held], a name, e-mail or function out of bounds, or a
+  /// retired contact made the preferred one.
+  void _check(CustomerContactDraft draft, CustomerContact? held) {
+    if (held != null && draft.revision != null && draft.revision != held.revision) {
+      throw const PostgrestException(message: 'customer contact: stale', code: DkCode.dkq02);
+    }
+    final name = draft.name.trim();
+    final email = draft.email.trim();
+    if (name.isEmpty || name.length > 120) throw _refused('name');
+    if (email.isNotEmpty && !_email.hasMatch(email)) throw _refused('email');
+    if (draft.function.trim().length > 60) throw _refused('function');
+    if (draft.preferred && (held?.retired ?? false)) throw _refused('preferred');
   }
 
   /// [c] with [preferred] and [retired] as given, at its next revision.
