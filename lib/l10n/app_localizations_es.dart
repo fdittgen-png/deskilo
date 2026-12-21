@@ -31702,6 +31702,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderFieldRequestedOn => 'Deseado para el';
 
   @override
+  String get orderFieldShipsOn => 'Envío el';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Del presupuesto $reference';
   }
@@ -31733,6 +31736,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'La factura difiere ahora de lo que el pedido fijó. Revísela de nuevo y confirme que la ha revisado.';
+
+  @override
+  String get orderLateLine =>
+      'Con retraso: quedan mercancías por entregar pasada su fecha';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Fijado por la fecha del pedido: bórrela para dar a cada línea la suya';
 
   @override
   String get orderNoCustomers =>
@@ -31831,6 +31842,33 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este cliente no tiene ningún pedido confirmado del que recoger mercancía.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: envío el';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Envío el (todo el pedido)';
+
+  @override
+  String get orderShipDaysNone => 'Aún no se ha prometido una fecha de envío';
+
+  @override
+  String get orderShipDaysSet => 'Fijar las fechas de envío';
+
+  @override
+  String get orderShipDaysTitle => 'Fechas de envío';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Envío el $date, después de la fecha deseada';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Envío el $date';
+  }
+
+  @override
   String get orderStale =>
       'Este borrador cambió desde que lo abrió. Ábralo de nuevo para ver el actual.';
 
@@ -31904,6 +31942,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Lo que pidieron sus clientes facturados, entre la oferta y la factura. Un pedido confirmado nunca cambia; una modificación es otra revisión. Un pedido no es una factura: no se debe nada hasta que lo facture.';
+
+  @override
+  String get ordersLate => 'Con retraso';
 
   @override
   String get ordersNew => 'Nuevo pedido';

@@ -60,7 +60,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
             'p_buyer_reference': input.buyerReference,
             'p_purchase_order': input.purchaseOrder,
             'p_notes': input.notes,
-            'p_lines': [for (final l in input.lines) l.toWire()],
+            'p_lines': [for (final l in input.lines) l.toDatedWire()],
           },
         ),
       ),

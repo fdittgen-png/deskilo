@@ -31771,6 +31771,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderFieldRequestedOn => 'Desiderato entro il';
 
   @override
+  String get orderFieldShipsOn => 'Spedizione il';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Dal preventivo $reference';
   }
@@ -31802,6 +31805,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'La fattura ora differisce da ciò che l\'ordine ha fissato. La controlli di nuovo e confermi di averla esaminata.';
+
+  @override
+  String get orderLateLine =>
+      'In ritardo: restano merci da consegnare oltre la loro data';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
   String get orderNoCustomers =>
@@ -31900,6 +31911,33 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo cliente non ha alcun ordine confermato da cui riprendere merce.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line: spedizione il';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Spedizione il (tutto l\'ordine)';
+
+  @override
+  String get orderShipDaysNone => 'Nessuna data di spedizione ancora promessa';
+
+  @override
+  String get orderShipDaysSet => 'Fissa le date di spedizione';
+
+  @override
+  String get orderShipDaysTitle => 'Date di spedizione';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Spedizione il $date, dopo la data richiesta';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Spedizione il $date';
+  }
+
+  @override
   String get orderStale =>
       'Questa bozza è cambiata da quando l\'ha aperta. La apra di nuovo per vedere quella attuale.';
 
@@ -31974,6 +32012,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Ciò che i Suoi clienti fatturati hanno ordinato, tra l\'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un\'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fattura.';
+
+  @override
+  String get ordersLate => 'In ritardo';
 
   @override
   String get ordersNew => 'Nuovo ordine';

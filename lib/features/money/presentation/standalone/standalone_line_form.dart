@@ -86,7 +86,8 @@ class StandaloneLineForm {
       quantityField = TextEditingController(text: from?.quantity),
       price = TextEditingController(text: from?.unitPrice),
       tags = TextEditingController(text: from?.pieceTags.join(', ')),
-      lineNo = TextEditingController(text: from?.lineNo);
+      lineNo = TextEditingController(text: from?.lineNo),
+      requestedOn = from?.requestedOn;
 
   /// The line this form was opened with: what it does not edit (the supply kind, the base quantity) is kept as it was.
   final StandaloneLine? _from;
@@ -157,6 +158,9 @@ class StandaloneLineForm {
   /// #4996 -- the line number of a quotation or an order line, as typed or given; empty on an invoice line.
   final TextEditingController lineNo;
 
+  /// The day a quotation's or an order's line is wanted by, as read or set; null: none of its own.
+  DateTime? requestedOn;
+
   /// Makes the line sell [item] (or nothing from the stock): its unit becomes the item's, and an empty description
   /// takes the item's name. The unit is first the item's code alone; its label and UN/ECE code are the workspace unit's, set once the
   /// units of the business are read (`startGoodsLine`), never a table of this file.
@@ -198,6 +202,7 @@ class StandaloneLineForm {
       unitPrice: decimalTextFromInput(price.text, locale: locale) ?? price.text.trim(),
       grossPrice: gross,
       vatRateId: () => rateId,
+      requestedOn: () => requestedOn,
     ).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
   }
 }

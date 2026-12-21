@@ -31858,6 +31858,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderFieldRequestedOn => 'Souhaitée pour le';
 
   @override
+  String get orderFieldShipsOn => 'Expédition le';
+
+  @override
   String orderFromQuote(String reference) {
     return 'Issue du devis $reference';
   }
@@ -31889,6 +31892,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderInvoiceNeedsReview =>
       'La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l\'avoir examinée.';
+
+  @override
+  String get orderLateLine =>
+      'En retard : des marchandises restent à livrer après leur date';
+
+  @override
+  String get orderLineDateSetByOrder =>
+      'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
   String get orderNoCustomers =>
@@ -31988,6 +31999,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce client n\'a aucune commande confirmée dont reprendre des marchandises.';
 
   @override
+  String orderShipDayLine(String line) {
+    return '$line : expédition le';
+  }
+
+  @override
+  String get orderShipDayWholeOrder => 'Expédition le (toute la commande)';
+
+  @override
+  String get orderShipDaysNone =>
+      'Aucune date d\'expédition promise pour l\'instant';
+
+  @override
+  String get orderShipDaysSet => 'Fixer les dates d\'expédition';
+
+  @override
+  String get orderShipDaysTitle => 'Dates d\'expédition';
+
+  @override
+  String orderShipsAfterWanted(String date) {
+    return 'Expédition le $date, après la date souhaitée';
+  }
+
+  @override
+  String orderShipsOn(String date) {
+    return 'Expédition le $date';
+  }
+
+  @override
   String get orderStale =>
       'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
 
@@ -32062,6 +32101,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ordersIntro =>
       'Ce que vos clients facturés ont commandé, entre l\'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n\'est pas une facture : rien n\'est dû avant que vous la facturiez.';
+
+  @override
+  String get ordersLate => 'En retard';
 
   @override
   String get ordersNew => 'Nouvelle commande';

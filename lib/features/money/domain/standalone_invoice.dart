@@ -29,6 +29,7 @@ class StandaloneLine {
     this.serviceId,
     this.variantId,
     this.lineNo,
+    this.requestedOn,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -68,12 +69,16 @@ class StandaloneLine {
   /// null on an invoice line and on a line not numbered yet (`line_numbering.dart`).
   final String? lineNo;
 
+  /// The day the customer wants this line by, on a quotation or an order line; null: none of its own. The server
+  /// replaces it by the document's own day when that is set.
+  final DateTime? requestedOn;
+
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
 
   /// The same line with only [description], [quantity], [unit] (code, label and UN/ECE code together), [unitPrice],
-  /// [grossPrice] or [vatRateId] changed: the base quantity it was read with, the supply kind and the goods it sells are
-  /// kept ([withGoods] changes those).
+  /// [grossPrice], [vatRateId] or the day it is wanted by ([requestedOn]) changed: the base quantity it was read with,
+  /// the supply kind and the goods it sells are kept ([withGoods] changes those).
   StandaloneLine copyWith({
     String? description,
     String? quantity,
@@ -81,6 +86,7 @@ class StandaloneLine {
     String? unitPrice,
     bool? grossPrice,
     String? Function()? vatRateId,
+    DateTime? Function()? requestedOn,
   }) => StandaloneLine(
     lineId: lineId,
     description: description ?? this.description,
@@ -98,6 +104,7 @@ class StandaloneLine {
     serviceId: serviceId,
     variantId: variantId,
     lineNo: lineNo,
+    requestedOn: requestedOn == null ? this.requestedOn : requestedOn(),
   );
 
   /// The same line selling [goods] (the item, or none, and the piece tags): the supply kind follows the item, and a line
@@ -119,6 +126,7 @@ class StandaloneLine {
     serviceId: goods.itemId == null ? serviceId : null,
     variantId: goods.itemId == null || goods.itemId != itemId ? null : variantId,
     lineNo: lineNo,
+    requestedOn: requestedOn,
   );
 
   /// #4544 -- the same line selling [variant] of its item (null: none).
@@ -139,6 +147,7 @@ class StandaloneLine {
     serviceId: serviceId,
     variantId: itemId == null ? null : variant,
     lineNo: lineNo,
+    requestedOn: requestedOn,
   );
 
   /// #4817 -- the quantity as a number (the canonical dot-decimal the line keeps); null while it is not one yet.
@@ -148,6 +157,8 @@ class StandaloneLine {
   /// is not one, or carries more decimals than [currency] allows (#4938: JPY none, BHD three).
   int? unitPriceMinorIn(String currency) => textToMinor(unitPrice, currency);
 
+  /// The line as a save sends it. The day it is wanted by is not in it: only a quotation's and an order's save send it
+  /// ([toDatedWire]), an invoice line has none.
   Map<String, Object?> toWire() => {
     if (lineId != null) 'line_id': lineId,
     'description': description,
@@ -163,6 +174,16 @@ class StandaloneLine {
     if (serviceId != null) 'service_id': serviceId,
     if (pieceTags.isNotEmpty) 'units': [for (final t in pieceTags) {'tag': t}],
     if (lineNo != null) 'line_no': lineNo,
+  };
+
+  /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
+  /// none, so a day cleared in the editor is cleared on the server too (a line that sends no key keeps its stored day).
+  Map<String, Object?> toDatedWire() => {
+    ...toWire(),
+    'requested_on': switch (requestedOn) {
+      final day? => isoDay(day),
+      null => null,
+    },
   };
 
   /// The same line picked from the catalogue service [id] (or from none): a service line supplies [supply], `property` or `general`.
@@ -183,6 +204,7 @@ class StandaloneLine {
     serviceId: isGoods ? null : id,
     variantId: variantId,
     lineNo: lineNo,
+    requestedOn: requestedOn,
   );
 
   /// #4996 -- the same line under the line number [number] (null: none).
@@ -203,6 +225,7 @@ class StandaloneLine {
     serviceId: serviceId,
     variantId: variantId,
     lineNo: number,
+    requestedOn: requestedOn,
   );
 
   StandaloneLine withLineId(String? id) => StandaloneLine(
@@ -222,6 +245,7 @@ class StandaloneLine {
     serviceId: serviceId,
     variantId: variantId,
     lineNo: lineNo,
+    requestedOn: requestedOn,
   );
 
   factory StandaloneLine.fromJson(JsonReader r) {
@@ -242,6 +266,10 @@ class StandaloneLine {
       variantId: r.stringOrNull('variant_id'),
       serviceId: r.stringOrNull('service_id'),
       lineNo: r.stringOrNull('line_no'),
+      requestedOn: switch (r.stringOrNull('requested_on')) {
+        final day? => DateTime.tryParse(day),
+        null => null,
+      },
       pieceTags: [
         for (final u in r.objects('units', (u) => u.stringOr('tag')))
           if (u.isNotEmpty) u,

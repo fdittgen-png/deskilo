@@ -33,6 +33,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
+import '../orders/order_dates_parts.dart';
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_one_time_customer.dart';
@@ -280,6 +281,15 @@ class _Content extends ConsumerWidget {
           mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
         ),
         if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
+        // the days the seller promised to ship, set without a revision while the order is not cancelled
+        if (order.status != OrderStatus.draft) ...[
+          const SizedBox(height: AppSpacing.md),
+          OrderShipDatesCard(
+            order: order,
+            workspaceId: workspaceId,
+            canSet: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+          ),
+        ],
         // #4623 SO4 -- the order's goods leave on deliveries of their own
         if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
           const SizedBox(height: AppSpacing.md),

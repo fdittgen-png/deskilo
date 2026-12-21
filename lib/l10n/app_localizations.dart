@@ -49496,6 +49496,12 @@ abstract class AppLocalizations {
   /// **'Wanted by'**
   String get orderFieldRequestedOn;
 
+  /// #5077 sales orders: the day the seller promised to ship, as a field label and a column of the orders list
+  ///
+  /// In en, this message translates to:
+  /// **'Ships on'**
+  String get orderFieldShipsOn;
+
   /// sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered
   ///
   /// In en, this message translates to:
@@ -49543,6 +49549,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.'**
   String get orderInvoiceNeedsReview;
+
+  /// #5077 sales orders: an order with goods left to deliver past their day (the ship day promised, else the day wanted)
+  ///
+  /// In en, this message translates to:
+  /// **'Late: goods are left to deliver past their day'**
+  String get orderLateLine;
+
+  /// #5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why
+  ///
+  /// In en, this message translates to:
+  /// **'Set by the order\'s day: clear that day to give each line its own'**
+  String get orderLineDateSetByOrder;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -49688,6 +49706,48 @@ abstract class AppLocalizations {
   /// **'This customer has no confirmed order to take goods back from.'**
   String get orderReturnsNone;
 
+  /// #5077 sales orders: the field of one line's ship day, named by the line's description
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: ships on'**
+  String orderShipDayLine(String line);
+
+  /// #5077 sales orders: the field of the ship day of the whole order; while it is set every line takes it
+  ///
+  /// In en, this message translates to:
+  /// **'Ships on (the whole order)'**
+  String get orderShipDayWholeOrder;
+
+  /// #5077 sales orders: no ship day was promised yet for the order or any of its lines
+  ///
+  /// In en, this message translates to:
+  /// **'No ship day promised yet'**
+  String get orderShipDaysNone;
+
+  /// #5077 sales orders: the button that opens the ship days, and the sheet's save button
+  ///
+  /// In en, this message translates to:
+  /// **'Set ship days'**
+  String get orderShipDaysSet;
+
+  /// #5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines
+  ///
+  /// In en, this message translates to:
+  /// **'Ship days'**
+  String get orderShipDaysTitle;
+
+  /// #5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)
+  ///
+  /// In en, this message translates to:
+  /// **'Ships on {date}, after the day wanted'**
+  String orderShipsAfterWanted(String date);
+
+  /// #5077 sales orders: the day the seller promised to ship an order or one of its lines
+  ///
+  /// In en, this message translates to:
+  /// **'Ships on {date}'**
+  String orderShipsOn(String date);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -49819,6 +49879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.'**
   String get ordersIntro;
+
+  /// #5077 sales orders: the filter chip of the orders list that keeps the late orders (goods left to deliver past their day)
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get ordersLate;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///

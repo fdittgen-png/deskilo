@@ -33,6 +33,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
+import '../orders/order_dates_parts.dart';
 import '../orders/order_header_fields.dart';
 import '../orders/order_one_time_customer.dart';
 import '../orders/order_text.dart';
@@ -77,6 +78,9 @@ class _OrderForm extends ChangeNotifier {
   /// The quote line each line came from, by the line's identity, as the server last answered; the server keeps them
   /// on every save, so the editor only shows them.
   Map<String, OrderLineOrigin> origins = const {};
+
+  /// The days of each line by its identity, as the server last answered: the editor shows the ship day beside the line.
+  Map<String, OrderLineDates> dates = const {};
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -100,6 +104,7 @@ class _OrderForm extends ChangeNotifier {
     version = draft.draftVersion;
     revision = draft.revision;
     origins = draft.lineOrigins;
+    dates = draft.lineDates;
     doc.replaceLines(draft.lines);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
@@ -113,6 +118,12 @@ class _OrderForm extends ChangeNotifier {
     final party = oneTime.on ? oneTime.check(context.l10n) : null;
     if (oneTime.on && party == null) return null;
     if (subject == null && party == null) return null;
+    // the order's day replaces its lines' days, as the server stores them: cleared later, the lines keep it
+    if (doc.endDate case final day?) {
+      for (final line in doc.lines) {
+        line.requestedOn = day;
+      }
+    }
     return OrderDraftInput(
       subjectId: subject,
       oneTimeParty: party,
@@ -185,6 +196,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
+        _form.dates = read?.draft?.lineDates ?? _form.dates;
         // a one-time customer is the order's from its first save: later saves name it
         _form.doc.subject ??= read?.subjectId;
         if (input.oneTimeParty != null) ref.invalidate(billingCustomersProvider(workspaceId));
@@ -390,6 +402,14 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           locked: _form.busy,
           onChanged: _form.changed,
           lineFacts: (line) => _lineFacts(l10n, line),
+          // the day each line is wanted by, locked while the order's own day is set
+          lineFields: (i, line) => OrderLineWantedField(
+            key: ValueKey('order-line-$i-wanted-by'),
+            line: line,
+            orderDay: doc.endDate,
+            locked: _form.busy,
+            onChanged: _form.changed,
+          ),
         ),
         // the fields of the header store, drawn from one list: a new header field is an entry there, not a layout
         OrderHeaderFields(
@@ -418,9 +438,13 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
   }
 
   /// What the editor knows of [line]: the quote line it came from, matched by the line's identity, so a line keeps
-  /// naming it however it is renumbered or moved.
-  List<LineFact> _lineFacts(AppLocalizations l10n, StandaloneLineForm line) => [
-    if (_form.origins[line.lineId] case final origin?)
-      orderLineOriginFact(l10n, origin, key: 'order-line-${_form.doc.lines.indexOf(line)}-from-quote'),
-  ];
+  /// naming it however it is renumbered or moved, and the day the seller promised to ship it (its day wanted is in
+  /// its field).
+  List<LineFact> _lineFacts(AppLocalizations l10n, StandaloneLineForm line) {
+    final key = 'order-line-${_form.doc.lines.indexOf(line)}';
+    return [
+      if (_form.origins[line.lineId] case final origin?) orderLineOriginFact(l10n, origin, key: '$key-from-quote'),
+      ...orderLineDateFacts(context, _form.dates[line.lineId], keyPrefix: key, wanted: false),
+    ];
+  }
 }
