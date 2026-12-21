@@ -40,6 +40,27 @@ enum ServiceDelivery {
       : values.firstWhere((d) => d != unknown && d.wire == wire, orElse: () => unknown);
 }
 
+/// How a person joins a class or a course of the service (`services.session_join`, 1256); null follows the business's
+/// `sessions.join_mode`.
+enum ServiceJoin {
+  /// A place is booked.
+  direct('direct'),
+
+  /// A request is sent, which the business accepts or declines.
+  request('request'),
+
+  /// A way a newer server names: shown as not known, never written.
+  unknown('');
+
+  const ServiceJoin(this.wire);
+  final String wire;
+
+  /// The way [wire] names; null when the service sets none.
+  static ServiceJoin? of(String? wire) => wire == null
+      ? null
+      : values.firstWhere((j) => j != unknown && j.wire == wire, orElse: () => unknown);
+}
+
 /// The session columns of a service.
 @immutable
 class ServiceSessionFacts {
@@ -51,6 +72,7 @@ class ServiceSessionFacts {
     this.delivery,
     this.ruleOverrides = const {},
     this.appointment = AppointmentTimes.business,
+    this.join,
   });
 
   static const none = ServiceSessionFacts();
@@ -69,6 +91,7 @@ class ServiceSessionFacts {
       level: r.stringOr('level'),
       roomKind: r.stringOr('room_kind'),
       delivery: ServiceDelivery.of(r.stringOrNull('delivery')),
+      join: ServiceJoin.of(r.stringOrNull('session_join')),
       appointment: AppointmentTimes(
         bufferBefore: r.intOrNull(AppointmentTimes.bufferBeforeColumn),
         bufferAfter: r.intOrNull(AppointmentTimes.bufferAfterColumn),
@@ -95,6 +118,12 @@ class ServiceSessionFacts {
 
   bool get offered => offeredAs != null;
 
+  /// How its classes or courses are joined; null follows the business. An appointment is always booked.
+  final ServiceJoin? join;
+
+  /// Whether a way to join applies: a class or a course (an appointment is a time picked, never requested).
+  bool get joinable => offeredAs == ServiceOffer.klass || offeredAs == ServiceOffer.course;
+
   /// #3637 -- an appointment's buffers and the step of its free times, where the service sets its own.
   final AppointmentTimes appointment;
 
@@ -118,6 +147,8 @@ class ServiceSessionFacts {
         // an appointment's own times; another way of offering keeps none, one this app does not know keeps its own
         if (offeredAs != ServiceOffer.unknown)
           ...(offeredAs == ServiceOffer.appointment ? appointment : AppointmentTimes.business).toRow(),
+        // a class's or a course's way to join; another way of offering keeps none, one this app does not know keeps its own
+        if (offeredAs != ServiceOffer.unknown && join != ServiceJoin.unknown) 'session_join': joinable ? join?.wire : null,
       };
 
   @override
@@ -129,11 +160,13 @@ class ServiceSessionFacts {
       other.roomKind == roomKind &&
       other.delivery == delivery &&
       other.appointment == appointment &&
+      other.join == join &&
       other.ruleOverrides.length == ruleOverrides.length &&
       ruleOverrides.entries.every((e) => other.ruleOverrides[e.key] == e.value);
 
   @override
-  int get hashCode => Object.hash(offeredAs, usualCapacity, level, roomKind, delivery, appointment, ruleOverrides.length);
+  int get hashCode =>
+      Object.hash(offeredAs, usualCapacity, level, roomKind, delivery, appointment, join, ruleOverrides.length);
 }
 
 /// #3637 -- the minutes an appointment of a service keeps free before and after it, and the step between two free times

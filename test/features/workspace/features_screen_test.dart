@@ -134,7 +134,8 @@ void main() {
     // #3637 — sessionAppointments: the appointments in a practitioner's free time are asked for.
     // #4182 — clientRecords: keeping client records is asked for.
     // oneTimeCustomers: an order for a customer met once is asked for.
-    expect(onCount, featureManifest.length - 106);
+    // sessionRequests: a class joined on request is asked for.
+    expect(onCount, featureManifest.length - 107);
   });
 
   testWidgets(

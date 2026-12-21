@@ -42,6 +42,19 @@ enum SessionBookingRefusal {
   notDelivered('not_delivered'),
   practitionerBusy('practitioner_busy'),
   noRoom('no_room'),
+  // a class joined on request (1256): booked directly while it takes requests, or a request sent to a class booked
+  // directly; requests closed (the detail names the hours); the person already has a place; a request already waiting;
+  // a message too long (the detail names the most); a decision on one's own request; a request already answered or
+  // withdrawn; an acceptance refused because the class is full
+  requestNeeded('request_needed'),
+  requestDirect('request_direct'),
+  requestsClosed('requests_closed'),
+  alreadyBooked('already_booked'),
+  requestWaiting('request_waiting'),
+  messageTooLong('message_too_long'),
+  ownRequest('own_request'),
+  requestDecided('request_decided'),
+  requestFull('request_full'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);

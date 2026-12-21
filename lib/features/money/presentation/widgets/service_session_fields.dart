@@ -28,6 +28,7 @@ class ServiceSessionDraft extends ChangeNotifier {
     : _held = held,
       _offer = held.offeredAs,
       _online = held.delivery == ServiceDelivery.online,
+      _join = held.join,
       capacity = TextEditingController(text: held.usualCapacity?.toString() ?? ''),
       level = TextEditingController(text: held.level),
       roomKind = TextEditingController(text: held.roomKind),
@@ -50,6 +51,14 @@ class ServiceSessionDraft extends ChangeNotifier {
   final TextEditingController deposit;
   ServiceOffer? _offer;
   bool _online;
+  ServiceJoin? _join;
+
+  /// How a class or a course of the service is joined; null follows the business.
+  ServiceJoin? get join => _join;
+  set join(ServiceJoin? value) {
+    _join = value;
+    notifyListeners();
+  }
 
   /// null: not a session.
   ServiceOffer? get offer => _offer;
@@ -77,6 +86,7 @@ class ServiceSessionDraft extends ChangeNotifier {
         ? ServiceDelivery.unknown
         : ServiceDelivery.onSite,
     ruleOverrides: _held.ruleOverrides,
+    join: _join,
     appointment: AppointmentTimes(
       bufferBefore: int.tryParse(bufferBefore.text.trim()),
       bufferAfter: int.tryParse(bufferAfter.text.trim()),
@@ -108,9 +118,13 @@ class ServiceSessionFields extends StatelessWidget {
     this.appointmentTimes = false,
     this.timesProblem = false,
     this.depositUnavailableIn,
+    this.joinModes = false,
   });
 
   final ServiceSessionDraft draft;
+
+  /// The classes on request are on: a class or a course sets how it is joined.
+  final bool joinModes;
   final bool capacityProblem;
 
   /// The way of offering the business kind proposes first (`kindFirstSessionOfferProvider`).
@@ -192,11 +206,46 @@ class ServiceSessionFields extends StatelessWidget {
                 value: draft.online,
                 onChanged: (v) => draft.online = v,
               ),
+              if (joinModes && (offer == ServiceOffer.klass || offer == ServiceOffer.course)) _JoinModeField(draft),
               if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem, depositUnavailableIn: depositUnavailableIn),
             ],
           ],
         );
       },
+    );
+  }
+}
+
+/// How a class or a course of the service is joined: as the business sets it, by booking a place, or on request. A way
+/// this app does not know is shown as such and kept.
+class _JoinModeField extends StatelessWidget {
+  const _JoinModeField(this.draft);
+
+  final ServiceSessionDraft draft;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final join = draft.join;
+    return Row(
+      children: [
+        Expanded(
+          child: DropdownButtonFormField<ServiceJoin?>(
+            key: const ValueKey('services-join-mode'),
+            initialValue: join,
+            decoration: InputDecoration(labelText: l10n.servicesJoinMode),
+            items: [
+              DropdownMenuItem(child: Text(l10n.servicesJoinModeBusiness)),
+              DropdownMenuItem(value: ServiceJoin.direct, child: Text(l10n.settingChoiceSessionsJoinModeDirect)),
+              DropdownMenuItem(value: ServiceJoin.request, child: Text(l10n.settingChoiceSessionsJoinModeRequest)),
+              if (join == ServiceJoin.unknown)
+                DropdownMenuItem(value: ServiceJoin.unknown, child: Text(l10n.servicesOfferedUnknown)),
+            ],
+            onChanged: join == ServiceJoin.unknown ? null : (j) => draft.join = j,
+          ),
+        ),
+        HelpDot(l10n.servicesJoinMode, anchor: HelpAnchor.serviceSession),
+      ],
     );
   }
 }
