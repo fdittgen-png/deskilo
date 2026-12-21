@@ -393,7 +393,7 @@ $o$,
   v_version := public.session_rule_version(p_workspace_id, v_s.service_id);
 $n$);
   if v_def is null then
-    raise exception '1256: session_book_core anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1257: session_book_core anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -410,7 +410,7 @@ $o$,
   elsif p_n.kind in ('session_booked', 'session_booked_late') then
 $n$);
   if v_def is null then
-    raise exception '1256: session_notice_drop_reason anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1257: session_notice_drop_reason anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -861,4 +861,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1256);
+select public.set_deskilo_schema_version(1257);

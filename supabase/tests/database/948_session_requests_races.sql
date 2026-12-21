@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Classes joined on request (1256), the orders that race: two acceptances for the last place (one books, the other is
+-- Classes joined on request (1257), the orders that race: two acceptances for the last place (one books, the other is
 -- refused, or waits where the business says so); an acceptance against a withdrawal (whichever comes first wins, the
 -- other is refused and changes nothing); the lapse at its exact time (a request lapses once, the job run twice decides
 -- it once, a decision after it is refused, a request one second short is left); a lapse after an acceptance changes

@@ -40,7 +40,7 @@ enum ServiceDelivery {
       : values.firstWhere((d) => d != unknown && d.wire == wire, orElse: () => unknown);
 }
 
-/// How a person joins a class or a course of the service (`services.session_join`, 1256); null follows the business's
+/// How a person joins a class or a course of the service (`services.session_join`, 1257); null follows the business's
 /// `sessions.join_mode`.
 enum ServiceJoin {
   /// A place is booked.

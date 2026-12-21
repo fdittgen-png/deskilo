@@ -42,7 +42,7 @@ enum SessionBookingRefusal {
   notDelivered('not_delivered'),
   practitionerBusy('practitioner_busy'),
   noRoom('no_room'),
-  // a class joined on request (1256): booked directly while it takes requests, or a request sent to a class booked
+  // a class joined on request (1257): booked directly while it takes requests, or a request sent to a class booked
   // directly; requests closed (the detail names the hours); the person already has a place; a request already waiting;
   // a message too long (the detail names the most); a decision on one's own request; a request already answered or
   // withdrawn; an acceptance refused because the class is full

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Classes joined on request (1256): a class whose service takes requests books nobody directly but whoever books for
+-- Classes joined on request (1257): a class whose service takes requests books nobody directly but whoever books for
 -- anyone; a person sends a request (with a short message, until the requests close), which holds no place; whoever
 -- books for anyone accepts it, booking the person with the class's rules judged again, or declines it with a reason;
 -- the practitioner decides only where the business lets them, and only for their own sessions; nobody decides their
