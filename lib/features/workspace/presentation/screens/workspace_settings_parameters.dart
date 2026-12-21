@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/country/country_catalog.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/workspace_locale_fields.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -14,6 +12,7 @@ import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
@@ -83,15 +82,13 @@ class WorkspaceParameterTiles {
   Widget _general(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'general', title: l10n.uxWorkspaceGeneral, icon: Icons.location_on_outlined, initiallyExpanded: true, children: [
                   _withDot(
-                    AppDropdownField<String>(
-                      key: const Key('workspaceSettingsCountry'),
+                    CountryField(
+                      controller: form.country,
+                      textKey: const Key('workspaceSettingsCountry'),
                       label: l10n.workspaceCountryLabel,
-                      value: form.countryCode,
-                      items: [
-                        for (final country in CountryCatalog.countries)
-                          (country.code, localizedCountryName(l10n, country.code)),
-                      ],
-                      onChanged: busy ? null : onCountryPicked,
+                      error: form.countryError,
+                      enabled: !busy,
+                      onPicked: onCountryPicked,
                     ),
                     helpTopic,
                     anchor: HelpAnchor.workspaceCountry,

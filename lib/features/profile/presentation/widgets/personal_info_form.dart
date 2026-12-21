@@ -15,6 +15,7 @@ import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/phone_field.dart';
@@ -80,7 +81,16 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   late final TextEditingController _email;
   late final TextEditingController _vat;
   late final TextEditingController _legal;
+  /// The country the address names, as last settled in the lookup; it
+  /// decides the region field and the postal preview.
   String? _country;
+
+  /// What the country lookup holds: the code of [_country], or what the
+  /// person is typing.
+  late final TextEditingController _countryText;
+
+  /// Why the country cannot be saved as the lookup holds it.
+  String? _countryError;
   // #3649 -- the region's code, and why it cannot be saved.
   late String _region;
   String? _regionError;
@@ -109,9 +119,8 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     final proposed = widget.workspaceCountry.toUpperCase();
     _country = i.countryCode.isNotEmpty
         ? i.countryCode
-        : (CountryCatalog.countries.any((c) => c.code == proposed)
-              ? proposed
-              : null);
+        : (CountryCatalog.isKnown(proposed) ? proposed : null);
+    _countryText = TextEditingController(text: _country ?? '');
     for (final c in _controllers) {
       c.addListener(_refreshPreview);
     }
@@ -138,12 +147,18 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       c.dispose();
     }
     _phoneCountry.dispose();
+    _countryText.dispose();
     super.dispose();
   }
 
   /// #3650 — an edited phone is saved only once it is a number of its
   /// country; one kept as it was saves as before.
   Future<void> _save() async {
+    final country = _countryProblem();
+    if (country != null) {
+      setState(() => _countryError = country);
+      return;
+    }
     if (_phone.text.trim() != widget.initial.phone.trim()) {
       final problem = phoneProblemText(context.l10n, phoneEntryOf(_phone, _phoneCountry));
       if (problem != null) {
@@ -157,6 +172,21 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       return;
     }
     await widget.onSave(_value);
+  }
+
+  /// Why the country cannot be saved as the lookup holds it: a text that
+  /// names no country an address may name. A country stored before and
+  /// absent from the list is saved unchanged; one typed and not yet settled
+  /// is settled here, so the region and the save see it.
+  String? _countryProblem() {
+    final typed = _countryText.text.trim();
+    if (typed == (_country ?? '')) return null;
+    if (typed == widget.initial.countryCode.trim() ||
+        isKnownOrEmptyCountry(typed, list: CountryList.postal)) {
+      _setCountry(typed.isEmpty ? null : typed);
+      return null;
+    }
+    return context.l10n.masterDataUnlisted;
   }
 
   /// #3649 -- the region is checked once the address is edited: an address
@@ -175,8 +205,10 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     return refusal == null ? null : regionRefusalText(context.l10n, refusal);
   }
 
-  /// A new country keeps the region only when it has one by that code.
+  /// A new country keeps the region only when it has one by that code; the
+  /// country's error, if any, goes with the old value.
   void _setCountry(String? country) {
+    _countryError = null;
     final names = postalLayoutOf(country ?? '').region?.names ?? const {};
     final keep = names.isEmpty || names.containsKey(_region);
     _setRegion(keep ? _region : '', country: country);
@@ -257,15 +289,16 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   List<Widget> _countryAndRegion(AppLocalizations l10n) => [
     Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: AppDropdownField<String>(
-        key: const ValueKey('personal-info-country'),
+      // A person lives anywhere: the address names any country of the
+      // postal list, not only one a business may be based in.
+      child: CountryField(
+        controller: _countryText,
+        textKey: const ValueKey('personal-info-country'),
         label: l10n.workspaceCountryLabel,
-        value: _country,
-        items: [
-          for (final code in CountryCatalog.addressCodes(stored: widget.initial.countryCode))
-            (code, localizedCountryName(l10n, code)),
-        ],
-        onChanged: widget.saving ? null : _setCountry,
+        list: CountryList.postal,
+        error: _countryError,
+        enabled: !widget.saving,
+        onPicked: _setCountry,
       ),
     ),
     AddressRegionField(

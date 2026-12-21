@@ -1,31 +1,56 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The creation wizard's country, by its localized name. #4746 -- apart from the onboarding screen's state.
+// The creation wizard's country: the country lookup over the countries a
+// business may be based in, apart from the onboarding screen's state.
 import 'package:flutter/material.dart';
 
 import '../../../../../core/country/country_catalog.dart';
-import '../../../../../core/i18n/country_names.dart';
 import '../../../../../core/l10n/context_l10n.dart';
-import '../../../../../core/ui/dropdown_field.dart';
+import '../../../../../core/ui/country_field.dart';
 
-class OnboardingCountryField extends StatelessWidget {
+/// The country of the business being created. The wizard keeps the chosen
+/// code; this field shows it in the country lookup and reports each country
+/// the person settles on through [onChanged].
+class OnboardingCountryField extends StatefulWidget {
   const OnboardingCountryField({super.key, required this.countryCode, required this.onChanged});
 
+  /// The code the wizard holds: a suggestion, or the person's last pick.
   final String countryCode;
+
+  /// Called with the code of each country the person settles on.
   final ValueChanged<String> onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AppDropdownField<String>(
-      key: const ValueKey('onboarding-workspace-country-label'),
-      label: l10n.workspaceCountryLabel,
-      // #5115 -- no suggestion, or one the catalogue does not list: none is chosen until the person picks one
-      value: CountryCatalog.isKnown(countryCode) ? countryCode.toUpperCase() : null,
-      items: [for (final country in CountryCatalog.countries) (country.code, localizedCountryName(l10n, country.code))],
-      onChanged: (code) {
-        if (code != null) onChanged(code);
-      },
-    );
+  State<OnboardingCountryField> createState() => _OnboardingCountryFieldState();
+}
+
+class _OnboardingCountryFieldState extends State<OnboardingCountryField> {
+  late final TextEditingController _country = TextEditingController(text: _shownCode(widget.countryCode));
+
+  /// The code the field starts from: none for a suggestion the catalogue does
+  /// not list, so nothing is chosen until the person picks a country.
+  static String _shownCode(String code) => CountryCatalog.isKnown(code) ? code.toUpperCase() : '';
+
+  /// Follows the wizard when it changes its code (the suggested settings were
+  /// taken), so the field never shows a country the wizard no longer holds.
+  @override
+  void didUpdateWidget(OnboardingCountryField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final code = _shownCode(widget.countryCode);
+    if (widget.countryCode != oldWidget.countryCode && _country.text != code) _country.text = code;
   }
+
+  @override
+  void dispose() {
+    _country.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CountryField(
+        controller: _country,
+        textKey: const ValueKey('onboarding-workspace-country-label'),
+        label: context.l10n.workspaceCountryLabel,
+        onPicked: widget.onChanged,
+      );
 }

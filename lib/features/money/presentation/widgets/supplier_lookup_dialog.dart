@@ -12,18 +12,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/country/country_catalog.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/text/collation.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../application/lookup_company.dart';
 import '../../domain/company_lookup.dart';
 import '../../domain/supplier_prefill.dart';
 import '../../providers/company_lookup_providers.dart';
@@ -135,18 +132,18 @@ class _Problem {
 class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
   late final FormControllers _fields = FormControllers({
     'identifier': widget.identifier,
+    'country': widget.countryCode.trim().toUpperCase(),
   });
-  String? _country;
   bool _busy = false;
   String? _identifierError;
   String? _countryError;
   _Problem? _problem;
 
-  @override
-  void initState() {
-    super.initState();
-    final code = widget.countryCode.trim().toUpperCase();
-    _country = code.isEmpty ? null : code;
+  /// The country the lookup holds, as a code; null while it is empty. A
+  /// country the registries do not cover is kept, and gets its answer.
+  String? get _country {
+    final code = _fields.text('country').toUpperCase();
+    return code.isEmpty ? null : code;
   }
 
   @override
@@ -181,21 +178,6 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
     }
   }
 
-  /// The countries offered: every one a provider answers for, plus the
-  /// ones the app bills in, so an unsupported choice is possible and gets
-  /// its honest answer.
-  List<String> _countries(AppLocalizations l10n, LookupCompany lookup) {
-    return <String>{
-      for (final p in lookup.providers) ...p.countries,
-      for (final c in CountryCatalog.countries) c.code,
-    }.toList()..sort(
-      (a, b) => compareNames(
-        localizedCountryName(l10n, a),
-        localizedCountryName(l10n, b),
-      ),
-    );
-  }
-
   SupplierLookupManual _manual() => SupplierLookupManual(
     countryCode: _country ?? '',
     identifier: _fields.text('identifier'),
@@ -207,6 +189,12 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
     final typed = _fields.text('identifier');
     if (typed.isEmpty) {
       _show(identifierError: l10n.supplierLookupIdentifierMissing);
+      return;
+    }
+    // A text that names no country cannot be asked about; the manual path
+    // still takes it to the form as it is.
+    if (!isKnownOrEmptyCountry(_country ?? '', list: CountryList.postal)) {
+      _show(countryError: l10n.masterDataUnlisted);
       return;
     }
     final reference = workspaceTaxReference(ref);
@@ -311,8 +299,6 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final lookup = ref.watch(lookupCompanyProvider);
-    final countries = _countries(l10n, lookup);
     final problem = _problem;
     return AlertDialog(
       title: Text(l10n.supplierLookupFind),
@@ -328,13 +314,19 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
               ),
             ),
             const FormGap(),
-            AppDropdownField<String>(
-              key: const ValueKey('supplier-lookup-country'),
-              value: countries.contains(_country) ? _country : null,
+            // A supplier is a party anywhere: every country an address may
+            // name is offered, so a country no registry covers can be picked
+            // and gets its honest answer.
+            CountryField(
+              controller: _fields['country'],
+              textKey: const ValueKey('supplier-lookup-country'),
               label: l10n.workspaceCountryLabel,
+              list: CountryList.postal,
               error: _countryError,
-              items: [for (final code in countries) (code, localizedCountryName(l10n, code))],
-              onChanged: _busy ? null : (v) => setState(() => _country = v),
+              enabled: !_busy,
+              onChanged: (_) {
+                if (_countryError != null) setState(() => _countryError = null);
+              },
             ),
             const FormGap(),
             AppTextField(

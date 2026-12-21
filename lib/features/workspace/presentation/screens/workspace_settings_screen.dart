@@ -348,13 +348,29 @@ class _WorkspaceSettingsScreenState
       code,
     );
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
+      _update(_form.showAcceptedCountry);
       return;
     }
     _update(() => _form.pickCountry(code));
   }
 
+  /// Whether the country lookup holds the accepted country, once a country
+  /// typed but not yet settled has been through [_confirmCountryPick]; a
+  /// text that names no country is refused in the field.
+  Future<bool> _countrySettled() async {
+    final pending = _form.unsettledCountry;
+    if (pending == null) return true;
+    if (pending.isEmpty) {
+      _update(() => _form.countryError = context.l10n.masterDataUnlisted);
+      return false;
+    }
+    await _confirmCountryPick(pending);
+    return mounted && _form.countryCode == pending;
+  }
+
   Future<void> _save(String workspaceId) async {
     if (!WorkspaceFormGroup.validate(_formKey.currentState)) return;
+    if (!await _countrySettled() || !mounted) return;
     final code = _form.countryCode;
     if (code == null) return;
     final l10n = context.l10n;
