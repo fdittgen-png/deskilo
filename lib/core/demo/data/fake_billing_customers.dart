@@ -4,6 +4,7 @@
 // organisations and the widget tests read this, with the server's own rules
 // (the revision check, the right, a customer only).
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/payment_method.dart';
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository {
   FakeBillingCustomerRepository({this.mayManage = _always});
@@ -109,6 +110,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       draft: _normalised(draft),
       capacity: capacity ?? current.capacity,
       archived: current.archived,
+      paymentMethod: current.paymentMethod,
     );
     rows[at] = saved;
     return saved;
@@ -136,6 +138,29 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       status: current.status,
       capacity: current.capacity,
       archived: archived,
+      paymentMethod: current.paymentMethod,
+    );
+  }
+
+  /// How a customer usually pays, set as the server sets it: the right first, then a customer of the business; the
+  /// revision of the identity does not move, since the method is no part of it.
+  @override
+  Future<void> setPaymentMethod(String workspaceId, String subjectId, PaymentMethod? method) async {
+    calls.add('setPaymentMethod');
+    _check();
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    final rows = of(workspaceId);
+    final at = rows.indexWhere((p) => p.subjectId == subjectId);
+    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final current = rows[at];
+    rows[at] = BillingParty(
+      subjectId: current.subjectId,
+      revision: current.revision,
+      draft: current.draft,
+      status: current.status,
+      capacity: current.capacity,
+      archived: current.archived,
+      paymentMethod: method,
     );
   }
 

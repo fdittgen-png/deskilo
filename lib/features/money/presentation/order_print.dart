@@ -22,6 +22,7 @@ import '../providers/billing_customer_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
 import 'orders/order_text.dart' show orderDocumentTitle;
+import 'payment_method_labels.dart';
 import 'quote_print.dart' show documentCustomerBlock;
 import 'quotes/quote_text.dart' show composerUnitQuantity;
 import 'report_actions.dart';
@@ -90,6 +91,14 @@ class OrderPrint {
         },
       ),
       for (final key in quotePaymentClauseKeys) key: mentions[key],
+      // how the order will be paid, said beside its terms
+      'payment_terms': orderTermsWithMethod(
+        mentions['payment_terms'] as String?,
+        switch (revision.header.paymentMethod) {
+          final method? => l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
+          null => null,
+        },
+      ),
     };
     final rendered = renderLetterDoc(
       context,

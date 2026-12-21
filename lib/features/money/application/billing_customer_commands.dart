@@ -9,6 +9,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/billing_customer.dart';
+import '../domain/payment_method.dart';
 
 /// What one open editor keeps across its saves: a request id per content it
 /// asked to create. The same content keeps its id, so a create sent again
@@ -92,6 +93,15 @@ class BillingCustomerCommands {
     );
     return saved.subjectId;
   });
+
+  /// Sets how [subjectId] usually pays to [method] (null: none): done, refused with its [BillingCustomerRefusal], or
+  /// not reached. Sent on its own after the customer's identity was saved, since the identity and the method are two
+  /// commands of the server.
+  Future<CommandOutcome<void>> setPaymentMethod(String workspaceId, String subjectId, PaymentMethod? method) =>
+      runCommand(
+        () => _repository.setPaymentMethod(workspaceId, subjectId, method),
+        what: 'billing customer payment method not saved',
+      );
 
   /// Checks [draft] first (nothing is sent for one that breaks a rule), then
   /// runs [send]: done with the customer's subject, refused with its

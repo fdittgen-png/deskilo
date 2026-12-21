@@ -247,6 +247,18 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.status.index,
           cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o)),
         ),
+        // whether the order's invoice was paid, read from the invoice; empty before there is one
+        RecordColumn(
+          id: 'payment',
+          label: l10n.orderPaymentColumn,
+          staysBeside: false,
+          flex: 3,
+          sortKey: (o) => o.payment.state.index,
+          cell: (context, o) => Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: orderPaymentChip(context, o) ?? const SizedBox.shrink(),
+          ),
+        ),
         RecordColumn(
           id: 'wanted-by',
           label: l10n.orderFieldRequestedOn,
@@ -275,7 +287,15 @@ class _OrdersTable extends StatelessWidget {
         return ListTile(
           key: ValueKey('order-row-${o.id}'),
           title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: wanted(o).isEmpty ? null : Text(l10n.orderWantedBy(wanted(o))),
+          subtitle: switch ((wanted(o), orderPaymentChip(context, o))) {
+            ('', null) => null,
+            (final day, final paid) => Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [if (day.isNotEmpty) Text(l10n.orderWantedBy(day)), ?paid],
+            ),
+          },
           trailing: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,

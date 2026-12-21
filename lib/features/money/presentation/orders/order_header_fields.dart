@@ -9,7 +9,9 @@
 // rules; the field offers what the server would accept and says nothing of
 // what a return may take back, which the server answers when the draft is saved.
 // The second is the order's currency: shown, not chosen, since an order is in
-// the business's currency and keeps the one it was confirmed in.
+// the business's currency and keeps the one it was confirmed in. The third is
+// how the order will be paid: a method of the app's list, or none; a new order
+// the issuer leaves it on takes the customer's usual method on the server.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,7 +20,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/payment_method.dart';
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../payment_method_labels.dart';
 import '../screens/money_view_data.dart';
 import 'order_text.dart';
 
@@ -43,7 +48,7 @@ abstract interface class _OrderHeaderField {
 
 /// The header fields the editor offers, in the order it draws them; a field is
 /// a class of this file implementing [_OrderHeaderField].
-const List<_OrderHeaderField> _fields = [_OrderTypeField(), _OrderCurrencyField()];
+const List<_OrderHeaderField> _fields = [_OrderTypeField(), _OrderCurrencyField(), _OrderPaymentMethodField()];
 
 /// The header store's fields of the draft being edited, one under the other.
 class OrderHeaderFields extends StatelessWidget {
@@ -170,6 +175,72 @@ class _OrderCurrencyField implements _OrderHeaderField {
         itemKey: (code) => ValueKey('order-currency-$code'),
         helper: context.l10n.orderCurrencyHelper,
         onChanged: null,
+      ),
+    );
+  }
+}
+
+/// How the order will be paid: a method of the app's list, or none. A draft
+/// may change it whenever it is edited; a confirmed revision keeps the one it
+/// was confirmed with.
+class _OrderPaymentMethodField implements _OrderHeaderField {
+  const _OrderPaymentMethodField();
+
+  @override
+  Widget build(
+    BuildContext context, {
+    required CustomerOrderHeader header,
+    required ValueChanged<CustomerOrderHeader> onChanged,
+    required bool locked,
+    required OrderHeaderScope scope,
+  }) =>
+      // recorder-key-exempt: hands the callback on; the picker inside carries its key
+      _OrderPaymentMethodInput(header: header, onChanged: onChanged, locked: locked, scope: scope);
+}
+
+/// The method picker. A new order whose method the issuer has not touched
+/// shows the customer's usual method, which the server gives it when the draft
+/// is first saved; choosing "None" there keeps it out.
+class _OrderPaymentMethodInput extends ConsumerWidget {
+  const _OrderPaymentMethodInput({
+    required this.header,
+    required this.onChanged,
+    required this.locked,
+    required this.scope,
+  });
+
+  final CustomerOrderHeader header;
+  final ValueChanged<CustomerOrderHeader> onChanged;
+  final bool locked;
+  final OrderHeaderScope scope;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    // only a new order takes the customer's method, and only while its first save names none
+    final fromCustomer = scope.orderId == null && !header.statesPaymentMethod;
+    final usual = fromCustomer
+        ? ref
+              .watch(billingCustomersProvider(scope.workspaceId))
+              .value
+              ?.where((c) => c.subjectId == scope.subjectId)
+              .firstOrNull // empty-ok: a customer not read yet has no usual method to show; the server still gives it
+              ?.paymentMethod
+        : null;
+    final shown = fromCustomer ? usual : header.paymentMethod;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: AppDropdownField<String>(
+        key: const ValueKey('order-payment-method'),
+        label: l10n.orderPaymentMethodField,
+        value: shown?.wireName ?? '',
+        items: [
+          ('', l10n.orderPaymentMethodNone),
+          for (final method in PaymentMethod.displayOrder) (method.wireName, paymentMethodLabel(l10n, method)),
+        ],
+        itemKey: (wire) => ValueKey('order-payment-method-${wire.isEmpty ? 'none' : wire}'),
+        helper: fromCustomer && usual != null ? l10n.orderPaymentMethodFromCustomer : null,
+        onChanged: locked ? null : (wire) => onChanged(header.withPaymentMethod(PaymentMethod.fromWire(wire))),
       ),
     );
   }

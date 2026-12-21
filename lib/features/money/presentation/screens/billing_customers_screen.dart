@@ -53,6 +53,8 @@ class _BillingCustomersScreenState
       workspaceId: workspaceId,
       existing: existing,
       canSetCapacity: canSetCapacity,
+      // how the customer usually pays: only an order reads it
+      canSetPaymentMethod: MoneyViewData.gates(ref).salesOrdersOn,
       // #4639 -- a record refused as changed or gone is read again
       onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
     );

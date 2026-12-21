@@ -6531,6 +6531,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.';
 
   @override
+  String get billingCustomerPaymentMethod => 'Metodo di pagamento abituale';
+
+  @override
+  String get billingCustomerPaymentMethodHelper =>
+      'Un nuovo ordine di questo cliente prende questo metodo.';
+
+  @override
+  String get billingCustomerPaymentMethodNotSaved =>
+      'Il cliente è salvato, ma non il suo metodo di pagamento abituale. Riprovate.';
+
+  @override
   String get billingCustomerPhone => 'Telefono';
 
   @override
@@ -31076,6 +31087,33 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String orderPageTitle(String number) {
     return 'Ordine $number';
+  }
+
+  @override
+  String get orderPaymentColumn => 'Pagamento';
+
+  @override
+  String get orderPaymentMethodFact =>
+      'il metodo di pagamento, che è uno dei metodi dell\'elenco';
+
+  @override
+  String get orderPaymentMethodField => 'Metodo di pagamento';
+
+  @override
+  String get orderPaymentMethodFromCustomer =>
+      'Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.';
+
+  @override
+  String orderPaymentMethodLine(String method) {
+    return 'Metodo di pagamento: $method';
+  }
+
+  @override
+  String get orderPaymentMethodNone => 'Nessuno';
+
+  @override
+  String orderPaymentUnpaid(String amount) {
+    return 'Non pagato · $amount da pagare';
   }
 
   @override

@@ -1,0 +1,258 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// How an order is paid, as the issuer meets it. A customer keeps a usual
+// method, chosen in the customer's editor while sales orders are on; a new
+// order shows it and takes it unless another is chosen. The order's page says
+// its method, and both the page and the list say whether the order's invoice
+// was paid, partly paid or not: read from the invoice, never stored on the
+// order, and nothing at all before the order is invoiced. The printed
+// confirmation says the method beside its payment terms.
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/order_report.dart';
+import 'package:deskilo/features/money/domain/payment_method.dart';
+import 'package:deskilo/features/money/presentation/orders/order_text.dart';
+import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+final _en = AppLocalizationsEn();
+
+const _mugs = StandaloneLine(
+  description: 'Mugs',
+  quantity: '2',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unEceCode: 'C62',
+  unitPrice: '10',
+);
+
+/// Atelier Lumi, who usually pays by bank transfer.
+const _lumi = BillingParty(
+  subjectId: 'c-1',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(company: 'Atelier Lumi', city: 'Pezenas', countryCode: 'FR'),
+  paymentMethod: PaymentMethod.bankTransfer,
+);
+
+/// Lets the futures and frames of one interaction finish: a few bounded pumps.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Opens [screen] with sales orders [on], over fakes holding Atelier Lumi and four of its orders: order-1 confirmed
+/// and not invoiced, order-2 invoiced with 10.00 of its 24.00 paid, order-3 invoiced and paid, and order-4 a draft
+/// saved naming no method, which took the customer's.
+Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _open(
+  WidgetTester tester,
+  Widget screen, {
+  bool on = true,
+}) async {
+  tester.view.physicalSize = const Size(900, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final orders = FakeCustomerOrderRepository(clock: () => DateTime(2026, 12, 20, 9));
+  final customers = FakeBillingCustomerRepository();
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => screen),
+      GoRoute(path: '/money/orders', builder: (_, _) => const Text('list-page')),
+      GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
+    ],
+  );
+  await pumpApp(
+    tester,
+    null,
+    router: router,
+    overrides: [
+      ...standardTestOverrides(),
+      customerOrderRepositoryProvider.overrideWithValue(orders),
+      billingCustomerRepositoryProvider.overrideWithValue(customers),
+      myPermissionsProvider.overrideWithValue(const {
+        WorkspacePermission.issueInvoices,
+        WorkspacePermission.viewFinances,
+        WorkspacePermission.manageBillingCustomers,
+      }),
+      enabledFeaturesSyncProvider.overrideWithValue({if (on) WorkspaceFeature.salesOrders}),
+    ],
+  );
+  await _settle(tester);
+  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+  final workspaceId = container.read(currentWorkspaceProvider).value!.id;
+  customers.seed(workspaceId, _lumi);
+  orders
+    ..usualMethodOf = ((ws, subject) => customers
+        .of(ws)
+        .where((c) => c.subjectId == subject)
+        .firstOrNull // empty-ok: a customer the fake does not hold has no usual method
+        ?.paymentMethod
+        ?.wireName)
+    ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 14))
+    ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 15))
+    ..seedInvoicedLast(workspaceId, 'INV-2026-0007', paidMinor: 1000)
+    ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 16))
+    ..seedInvoicedLast(workspaceId, 'INV-2026-0008', paidMinor: 2400);
+  await orders.saveDraft(workspaceId, input: const OrderDraftInput(subjectId: 'c-1', lines: [_mugs]));
+  container
+    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(billingCustomersProvider(workspaceId));
+  for (final id in ['order-1', 'order-2', 'order-3', 'order-4']) {
+    container.invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: id)));
+  }
+  await _settle(tester);
+  return (orders, customers, workspaceId);
+}
+
+/// The payment of an order as the server answers it.
+OrderPayment _payment(Map<String, Object?> json) => OrderPayment.fromJson(JsonReader.of(json));
+
+void main() {
+  test('the header reads and writes the method by its word; null writes none', () {
+    const header = CustomerOrderHeader({'payment_method': 'card'});
+    expect(header.paymentMethod, PaymentMethod.card);
+    expect(header.statesPaymentMethod, isTrue);
+    expect(header.withPaymentMethod(null).toWire(), containsPair('payment_method', null));
+    expect(header.withPaymentMethod(PaymentMethod.cash).paymentMethod, PaymentMethod.cash);
+    expect(const CustomerOrderHeader().statesPaymentMethod, isFalse);
+    expect(const CustomerOrderHeader({'payment_method': 'cheque'}).paymentMethod, isNull, reason: 'no word of ours');
+  });
+
+  test('the payment reads the four states; an unknown word reads as none', () {
+    expect(_payment({'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0}).state,
+        OrderPaymentState.none);
+    final partly = _payment({'state': 'partly', 'invoice_id': 'i-1', 'paid_minor': 1000, 'open_minor': 1400});
+    expect((partly.state, partly.invoiceId, partly.paidMinor, partly.openMinor),
+        (OrderPaymentState.partly, 'i-1', 1000, 1400));
+    expect(_payment({'state': 'unpaid'}).state, OrderPaymentState.unpaid);
+    expect(_payment({'state': 'paid'}).state, OrderPaymentState.paid);
+    expect(_payment({'state': 'settled'}).state, OrderPaymentState.none);
+    expect(OrderPayment.fromJson(null).state, OrderPaymentState.none, reason: 'an older server sends no payment');
+  });
+
+  test('a refusal of the method is worded', () {
+    expect(
+      orderRefusalText(_en, const OrderRefusal(OrderRefusalKind.incomplete, missing: ['payment_method'])),
+      _en.orderIncomplete(_en.orderPaymentMethodFact),
+    );
+  });
+
+  test('the print says the method after the payment terms, and either alone', () {
+    expect(orderTermsWithMethod('Payable within 30 days.', 'Payment method: Card'),
+        'Payable within 30 days. Payment method: Card');
+    expect(orderTermsWithMethod(null, 'Payment method: Card'), 'Payment method: Card');
+    expect(orderTermsWithMethod('Payable within 30 days.', null), 'Payable within 30 days.');
+    expect(orderTermsWithMethod(' ', ''), '');
+  });
+
+  testWidgets('the customer editor chooses the usual method while sales orders are on', (tester) async {
+    final (_, customers, workspaceId) = await _open(tester, const BillingCustomersScreen());
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
+    await _settle(tester);
+    final field = find.byKey(const ValueKey('billing-customer-payment-method'));
+    await tester.ensureVisible(field);
+    expect(find.descendant(of: field, matching: find.text(_en.paymentMethodBankTransfer)), findsOneWidget);
+    await tester.tap(field);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-payment-method-card')).last);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
+    await _settle(tester);
+    expect(customers.calls, contains('setPaymentMethod'));
+    expect(customers.of(workspaceId).single.paymentMethod, PaymentMethod.card);
+  });
+
+  testWidgets('with sales orders off the customer editor offers no method', (tester) async {
+    await _open(tester, const BillingCustomersScreen(), on: false);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('billing-customer-payment-method')), findsNothing);
+  });
+
+  testWidgets('a new order shows its customer\'s usual method; saved naming none, it takes it', (tester) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrderEditorScreen(orderId: newOrderId));
+    await tester.tap(find.byKey(const ValueKey('order-customer')));
+    await _settle(tester);
+    await tester.tap(find.text('Atelier Lumi').last);
+    await _settle(tester);
+    final field = find.byKey(const ValueKey('order-payment-method'));
+    await tester.ensureVisible(field);
+    expect(find.descendant(of: field, matching: find.text(_en.paymentMethodBankTransfer)), findsOneWidget);
+    expect(find.text(_en.orderPaymentMethodFromCustomer), findsOneWidget);
+    // order-4 was saved sending no method: it took the customer's
+    final order = await orders.orderById(workspaceId, 'order-4');
+    expect(order.revisions.last.header.paymentMethod, PaymentMethod.bankTransfer);
+  });
+
+  testWidgets('a method chosen, or none, wins over the customer\'s', (tester) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrderEditorScreen(orderId: newOrderId));
+    final cash = await orders.saveDraft(
+      workspaceId,
+      input: OrderDraftInput(
+        subjectId: 'c-1',
+        lines: const [_mugs],
+        header: const CustomerOrderHeader().withPaymentMethod(PaymentMethod.cash),
+      ),
+    );
+    final none = await orders.saveDraft(
+      workspaceId,
+      input: OrderDraftInput(
+        subjectId: 'c-1',
+        lines: const [_mugs],
+        header: const CustomerOrderHeader().withPaymentMethod(null),
+      ),
+    );
+    expect((await orders.orderById(workspaceId, cash.orderId)).revisions.last.header.paymentMethod, PaymentMethod.cash);
+    expect((await orders.orderById(workspaceId, none.orderId)).revisions.last.header.paymentMethod, isNull);
+  });
+
+  testWidgets('the order page says the state of its invoice\'s payment', (tester) async {
+    await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+    expect(find.byKey(const ValueKey('order-payment')), findsOneWidget);
+    expect(find.text(_en.invoicingStatusPartlyPaid('€14.00')), findsOneWidget);
+  });
+
+  testWidgets('the order page says its method; a draft has no payment yet', (tester) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrderScreen(orderId: 'order-4'));
+    expect(find.text(_en.orderPaymentMethodLine(_en.paymentMethodBankTransfer)), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-payment')), findsNothing);
+    expect((await orders.orderById(workspaceId, 'order-4')).payment.state, OrderPaymentState.none);
+  });
+
+  testWidgets('an order not invoiced shows no payment, as no method when it names none', (tester) async {
+    await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+    expect(find.byKey(const ValueKey('order-payment')), findsNothing, reason: 'never paid nor owing before an invoice');
+    expect(find.byKey(const ValueKey('order-payment-method')), findsNothing);
+  });
+
+  testWidgets('the list says the payment of each invoiced order and nothing for the others', (tester) async {
+    await _open(tester, const CustomerOrdersScreen());
+    expect(find.text(_en.invoicingStatusPartlyPaid('€14.00')), findsOneWidget);
+    expect(find.text(_en.invoicingStatusPaidUndated), findsOneWidget);
+    expect(find.textContaining(' open'), findsOneWidget, reason: 'orders 1 and 4 have no invoice: no payment to show');
+  });
+}

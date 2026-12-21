@@ -52,3 +52,9 @@ Map<String, Object?> orderReportData(
     for (final key in quotePaymentClauseKeys) key: '',
   };
 }
+
+/// The payment terms an order confirmation prints: the clause of its [terms], then the sentence [method] that says how
+/// the order will be paid, beside them in one paragraph; either may be empty. The method is no clause of the terms,
+/// so it is said after them and never changes their wording.
+String orderTermsWithMethod(String? terms, String? method) =>
+    [?terms?.trim(), ?method?.trim()].where((part) => part.isNotEmpty).join(' ');

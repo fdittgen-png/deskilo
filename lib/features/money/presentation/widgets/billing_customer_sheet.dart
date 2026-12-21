@@ -19,20 +19,30 @@ import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/payment_method.dart';
+import '../payment_method_labels.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
 /// null creates one. [canSetCapacity] shows the business/person choice, which
-/// needs the right to issue invoices. Returns true when something was saved.
+/// needs the right to issue invoices. [canSetPaymentMethod] shows how the
+/// customer usually pays, which only an order reads (sales orders on). Returns
+/// true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required String workspaceId,
   BillingParty? existing,
   required bool canSetCapacity,
+  bool canSetPaymentMethod = false,
   VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
-  final form = _BillingCustomerForm(existing, canSetCapacity: canSetCapacity, onStale: onStale);
+  final form = _BillingCustomerForm(
+    existing,
+    canSetCapacity: canSetCapacity,
+    canSetPaymentMethod: canSetPaymentMethod,
+    onStale: onStale,
+  );
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -56,11 +66,12 @@ Future<bool> showBillingCustomerSheet(
   );
 }
 
-/// The state of one open editor: its fields and the capacity being chosen.
+/// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity, this.onStale})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, required this.canSetPaymentMethod, this.onStale})
     : _subdivision = existing?.draft.subdivision ?? '',
       capacity = existing?.capacity,
+      paymentMethod = existing?.paymentMethod,
       fields = FormControllers({
         'courtesy': existing?.draft.courtesy ?? '',
         'firstName': existing?.draft.firstName ?? '',
@@ -83,6 +94,13 @@ class _BillingCustomerForm {
   String? _regionError;
   String? capacity;
   bool _capacityChanged = false;
+
+  /// Whether the editor offers how the customer usually pays.
+  final bool canSetPaymentMethod;
+
+  /// How the customer usually pays, as chosen; null: none.
+  PaymentMethod? paymentMethod;
+  bool _paymentMethodChanged = false;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => BillingPartyDraft(
@@ -133,6 +151,12 @@ class _BillingCustomerForm {
     )) {
       onStale?.call();
     }
+    // the usual method is its own command: sent once the identity is saved, for the customer it was saved as
+    if (outcome case CommandDone(value: final subjectId) when canSetPaymentMethod && _paymentMethodChanged) {
+      final method = await commands.setPaymentMethod(workspaceId, subjectId, paymentMethod);
+      if (method is! CommandDone) return l10n.billingCustomerPaymentMethodNotSaved;
+      _paymentMethodChanged = false;
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
@@ -156,6 +180,28 @@ class _BillingCustomerForm {
     const FormGap(),
     ..._contact(l10n),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
+    if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
+  ];
+
+  /// How the customer usually pays: a method of the app's list, or none. A new order of the customer takes it.
+  List<Widget> _paymentMethodChoice(BuildContext context, AppLocalizations l10n, VoidCallback refresh) => [
+    const FormGap(),
+    AppDropdownField<String>(
+      key: const ValueKey('billing-customer-payment-method'),
+      label: l10n.billingCustomerPaymentMethod,
+      value: paymentMethod?.wireName ?? '',
+      items: [
+        ('', l10n.orderPaymentMethodNone),
+        for (final method in PaymentMethod.displayOrder) (method.wireName, paymentMethodLabel(l10n, method)),
+      ],
+      itemKey: (wire) => ValueKey('billing-customer-payment-method-${wire.isEmpty ? 'none' : wire}'),
+      helper: l10n.billingCustomerPaymentMethodHelper,
+      onChanged: (chosen) {
+        paymentMethod = PaymentMethod.fromWire(chosen);
+        _paymentMethodChanged = true;
+        refresh();
+      },
+    ),
   ];
 
   List<Widget> _name(AppLocalizations l10n) => [
