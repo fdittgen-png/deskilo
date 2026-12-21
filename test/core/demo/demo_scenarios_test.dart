@@ -91,7 +91,6 @@ import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
