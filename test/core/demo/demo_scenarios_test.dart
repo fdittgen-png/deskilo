@@ -2156,6 +2156,37 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           after.current?.totals != null;
     },
   ),
+  // The owner sells to a customer met once: the order's first save makes the customer, marked one-time, which the
+  // customer list leaves out while the order names it; the same request sent again makes no second one; kept, the
+  // customer is listed.
+  WorkspaceFeature.oneTimeCustomers: _action(
+    _owner,
+    'Ada writes an order for a passing customer, Jeanne Martin, and then keeps her as a customer',
+    (w) async {
+      final customers = w.house(DemoSpaceKey.home).stores.billingCustomers;
+      final orders = demoCustomerOrders(w.f, DemoSpaceKey.home);
+      const input = OrderDraftInput(
+        subjectId: null,
+        lines: [],
+        oneTimeParty: BillingPartyDraft(firstName: 'Jeanne', lastName: 'Martin', city: 'Sète', countryCode: 'FR'),
+        requestId: 'scenario-one-time',
+      );
+      final first = await orders.saveDraft(demoFirstSpaceId, input: input);
+      final again = await orders.saveDraft(demoFirstSpaceId, input: input);
+      final order = await orders.orderById(demoFirstSpaceId, first.orderId);
+      final listed = await customers.fetch(demoFirstSpaceId);
+      final made = (await customers.fetch(demoFirstSpaceId, includeOneTime: true))
+          .where((c) => c.subjectId == order.subjectId)
+          .single;
+      await customers.keepOneTime(demoFirstSpaceId, made.subjectId);
+      final kept = await customers.fetch(demoFirstSpaceId);
+      return again.orderId == first.orderId &&
+          made.oneTime &&
+          made.draft.lastName == 'Martin' &&
+          listed.every((c) => c.subjectId != made.subjectId) &&
+          kept.any((c) => c.subjectId == made.subjectId && !c.oneTime);
+    },
+  ),
   // #4178 — the owner commits a service to a billing customer and starts it:
   // the engagement is ordered, then started, and nothing is invoiced by it.
   WorkspaceFeature.serviceFulfilment: _action(
