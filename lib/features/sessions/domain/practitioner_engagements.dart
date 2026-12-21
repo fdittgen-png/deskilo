@@ -60,6 +60,7 @@ class PractitionerEngagement {
     this.employed,
     this.supplierId,
     this.supplierName,
+    this.serviceIds = const {},
   });
 
   factory PractitionerEngagement.fromJson(Object? raw) {
@@ -75,6 +76,7 @@ class PractitionerEngagement {
       employed: employment?.isTrue('employed'),
       supplierId: r.stringOrNull('supplier_id'),
       supplierName: r.stringOrNull('supplier_name'),
+      serviceIds: {...r.strings('service_ids')},
     );
   }
 
@@ -93,6 +95,12 @@ class PractitionerEngagement {
   final bool? employed;
   final String? supplierId;
   final String? supplierName;
+
+  /// The services the person gives under this engagement; none named: every service they give.
+  final Set<String> serviceIds;
+
+  /// Whether a session of [serviceId] may be given under it.
+  bool covers(String serviceId) => serviceIds.isEmpty || serviceIds.contains(serviceId);
 
   /// Whether it runs on [day] (a date).
   bool runsOn(DateTime day) {
@@ -122,6 +130,7 @@ class EngagementDraft {
     this.validUntil,
     this.memberId,
     this.supplierId,
+    this.serviceIds = const {},
   });
 
   final EngagementKind kind;
@@ -130,12 +139,16 @@ class EngagementDraft {
   final String? memberId;
   final String? supplierId;
 
+  /// The services it covers, among those the practitioner gives; none chosen covers them all.
+  final Set<String> serviceIds;
+
   Map<String, Object?> toJson() => {
     'kind': kind.wire,
     'valid_from': isoDay(validFrom),
     if (validUntil != null) 'valid_until': isoDay(validUntil!),
     if (kind.namesMember) 'member_id': memberId,
     if (kind.namesSupplier) 'supplier_id': supplierId,
+    if (serviceIds.isNotEmpty) 'service_ids': [...serviceIds],
   };
 }
 

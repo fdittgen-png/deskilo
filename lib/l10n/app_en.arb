@@ -49839,9 +49839,17 @@
   "@refusalSessionEngagementDates": {
     "description": "#4352 practitioner engagements: the server refused an engagement that ends before it starts"
   },
+  "refusalSessionEngagementFrozen": "A completed session keeps the engagement it was given under",
+  "@refusalSessionEngagementFrozen": {
+    "description": "refusal: a completed session keeps its engagement"
+  },
   "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
   "@refusalSessionEngagementLink": {
     "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
+  },
+  "refusalSessionEngagementNotInForce": "This engagement has ended or is not this practitioner's",
+  "@refusalSessionEngagementNotInForce": {
+    "description": "refusal: a session given an engagement that has ended or is another practitioner's"
   },
   "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
   "@refusalSessionEngagementOverlap": {
@@ -54787,6 +54795,14 @@
   "@sessionEngagementAlsoSupplier": {
     "description": "#4352 practitioner engagements: the chip that opens the supplier a contractor is"
   },
+  "sessionEngagementChoice": "Given as",
+  "@sessionEngagementChoice": {
+    "description": "session engagements: the label of the engagement chosen for a session"
+  },
+  "sessionEngagementChosen": "Engagement saved",
+  "@sessionEngagementChosen": {
+    "description": "session engagements: the engagement chosen for a session was saved"
+  },
   "sessionEngagementEnd": "End",
   "@sessionEngagementEnd": {
     "description": "#4352 practitioner engagements: the button that ends an engagement today"
@@ -54860,6 +54876,14 @@
   "@sessionEngagementOverlap": {
     "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
   },
+  "sessionEngagementServices": "Services under this engagement",
+  "@sessionEngagementServices": {
+    "description": "practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one"
+  },
+  "sessionEngagementServicesHint": "None chosen: every service the practitioner gives.",
+  "@sessionEngagementServicesHint": {
+    "description": "practitioner engagements: an engagement that names no service covers them all"
+  },
   "sessionEngagementSince": "since {from}",
   "@sessionEngagementSince": {
     "description": "#4352 practitioner engagements: an engagement that goes on",
@@ -54868,6 +54892,35 @@
         "type": "String"
       }
     }
+  },
+  "sessionEngagementWaitingChoose": "Several engagements could be chosen",
+  "@sessionEngagementWaitingChoose": {
+    "description": "session engagements: a session several engagements could be given under"
+  },
+  "sessionEngagementWaitingEnded": "Its engagement ({kind}) has ended by then",
+  "@sessionEngagementWaitingEnded": {
+    "description": "session engagements: a session whose engagement has ended by its day; kind is the engagement word",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementWaitingHint": "A session is given under its practitioner's engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.",
+  "@sessionEngagementWaitingHint": {
+    "description": "session engagements: what the list of waiting sessions says"
+  },
+  "sessionEngagementWaitingNone": "No session waits for an engagement.",
+  "@sessionEngagementWaitingNone": {
+    "description": "session engagements: no session waits"
+  },
+  "sessionEngagementWaitingNoneCovers": "No engagement covers this service on that day: change the practitioner's engagements",
+  "@sessionEngagementWaitingNoneCovers": {
+    "description": "session engagements: a session no engagement covers"
+  },
+  "sessionEngagementWaitingTitle": "Sessions waiting for an engagement",
+  "@sessionEngagementWaitingTitle": {
+    "description": "session engagements: the heading of the sessions waiting for their engagement on the practitioners page"
   },
   "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
   "@sessionEngagementsHint": {

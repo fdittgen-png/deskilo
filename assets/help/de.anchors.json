@@ -234,6 +234,7 @@
   "user.sessions.practitioners": "Fachkräfte",
   "user.sessions.practitioners.hours": "Zeiten und Ausnahmen",
   "user.sessions.practitioners.engagements": "Tätigkeitsverhältnisse",
+  "user.sessions.practitioners.waiting": "Termine ohne Tätigkeitsverhältnis",
   "user.sessions.timetable": "Stundenplan",
   "user.sessions.products": "Karten und Mitgliedschaften",
   "user.sessions.booking": "Kurse",
