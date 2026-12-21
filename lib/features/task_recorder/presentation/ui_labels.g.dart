@@ -7180,6 +7180,7 @@ Map<String, _Getter> _part13() => {
   'allocationSitesHeading': (l) => l.allocationSitesHeading,
   'appointmentReassignNobody': (l) => l.appointmentReassignNobody,
   'assistantSetupPreviewRemoves': (l) => l.assistantSetupPreviewRemoves,
+  'attentionKindYours': (l) => l.attentionKindYours,
   'authEmailLabel': (l) => l.authEmailLabel,
   'authRateLimited': (l) => l.authRateLimited,
   'authResetCodeSent': (l) => l.authResetCodeSent,

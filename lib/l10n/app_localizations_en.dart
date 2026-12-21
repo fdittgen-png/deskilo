@@ -1872,6 +1872,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerMessageRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Accept or ignore $count message requests',
+      one: 'Accept or ignore 1 message request',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionAnswerRightsRequests(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1900,6 +1911,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Approve or reject $count stock counts',
       one: 'Approve or reject 1 stock count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionCheckLostBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Check $count bookings of yours still without an answer',
+      one: 'Check 1 booking of yours still without an answer',
     );
     return '$_temp0';
   }
@@ -2023,6 +2045,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attentionKindWork => 'Work that waits';
 
   @override
+  String get attentionKindYours => 'Yours';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2051,6 +2076,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Match $count invoices to their payments',
       one: 'Match 1 invoice to its payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionPayMyDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pay $count documents of yours',
+      one: 'Pay 1 document of yours',
     );
     return '$_temp0';
   }
@@ -2186,6 +2222,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionTakeOfferedPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Take $count class places offered to you before the offers end',
+      one: 'Take 1 class place offered to you before the offer ends',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionUnblock(int count, String feature) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2236,6 +2283,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'rightsRequests': 'The personal data requests could not be read',
       'linkRequests': 'The link requests could not be read',
       'assistantAccess': 'Your assistant access could not be read',
+      'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadYours(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'placeOffers': 'The class places offered to you could not be read',
+      'lostBookings': 'Your bookings without an answer could not be read',
+      'myDocuments': 'Your documents to pay could not be read',
+      'messageRequests': 'Your message requests could not be read',
       'other': 'A part of this list could not be read',
     });
     return '$_temp0';

@@ -1886,6 +1886,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerMessageRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aceptar o ignorar $count solicitudes de mensaje',
+      one: 'Aceptar o ignorar $count solicitud de mensaje',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionAnswerRightsRequests(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1914,6 +1925,17 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Aprobar o rechazar $count recuentos de existencias',
       one: 'Aprobar o rechazar $count recuento de existencias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionCheckLostBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comprobar $count de sus reservas sin respuesta',
+      one: 'Comprobar $count de sus reservas sin respuesta',
     );
     return '$_temp0';
   }
@@ -2038,6 +2060,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attentionKindWork => 'Trabajo que espera';
 
   @override
+  String get attentionKindYours => 'Para usted';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2066,6 +2091,17 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Conciliar $count facturas con sus pagos',
       one: 'Conciliar 1 factura con su pago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionPayMyDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pagar $count de sus documentos',
+      one: 'Pagar $count de sus documentos',
     );
     return '$_temp0';
   }
@@ -2201,6 +2237,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionTakeOfferedPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Tomar $count plazas de clase que se le ofrecen antes de que terminen las ofertas',
+      one:
+          'Tomar $count plaza de clase que se le ofrece antes de que termine la oferta',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionUnblock(int count, String feature) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2255,6 +2304,19 @@ class AppLocalizationsEs extends AppLocalizations {
           'No se pudieron leer las solicitudes sobre datos personales',
       'linkRequests': 'No se pudieron leer las solicitudes de vínculo',
       'assistantAccess': 'No se pudo leer su acceso a los asistentes',
+      'other': 'No se pudo leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadYours(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'placeOffers':
+          'No se pudieron leer las plazas de clase que se le ofrecen',
+      'lostBookings': 'No se pudieron leer sus reservas sin respuesta',
+      'myDocuments': 'No se pudieron leer sus documentos por pagar',
+      'messageRequests': 'No se pudieron leer sus solicitudes de mensaje',
       'other': 'No se pudo leer una parte de esta lista',
     });
     return '$_temp0';

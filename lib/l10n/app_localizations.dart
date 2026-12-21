@@ -3043,6 +3043,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Confirm or refuse 1 link another business asked for} other{Confirm or refuse {count} links other businesses asked for}}'**
   String attentionAnswerLinkRequests(int count);
 
+  /// What needs you: the line for first messages from people outside the person's reach, to accept or ignore
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Accept or ignore 1 message request} other{Accept or ignore {count} message requests}}'**
+  String attentionAnswerMessageRequests(int count);
+
   /// What needs you: the line for data-subject requests (access, erasure...) the business has to answer
   ///
   /// In en, this message translates to:
@@ -3060,6 +3066,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}'**
   String attentionApproveStockCounts(int count);
+
+  /// What needs you: the line for bookings this device sent whose answer it never read; the tap opens the booking hub, which asks the server
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Check 1 booking of yours still without an answer} other{Check {count} bookings of yours still without an answer}}'**
+  String attentionCheckLostBookings(int count);
 
   /// Column of what a pending decision is about and since when (#4795)
   ///
@@ -3163,6 +3175,12 @@ abstract class AppLocalizations {
   /// **'Work that waits'**
   String get attentionKindWork;
 
+  /// What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get attentionKindYours;
+
   /// What needs you: the line for cycle counts whose due day has come
   ///
   /// In en, this message translates to:
@@ -3180,6 +3198,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}'**
   String attentionMatchPayments(int count);
+
+  /// What needs you: the line for the person's own documents of this business still to pay
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pay 1 document of yours} other{Pay {count} documents of yours}}'**
+  String attentionPayMyDocuments(int count);
 
   /// What needs you: the line for refunds to pay out
   ///
@@ -3259,6 +3283,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 part could not be read, so something may be missing} other{{count} parts could not be read, so something may be missing}}'**
   String attentionSummaryUnread(int count);
 
+  /// What needs you: the line for class places this business offers the person from a waiting list, to take before each offer ends
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Take 1 class place offered to you before the offer ends} other{Take {count} class places offered to you before the offers end}}'**
+  String attentionTakeOfferedPlaces(int count);
+
   /// #2332: attentionUnblock
   ///
   /// In en, this message translates to:
@@ -3282,6 +3312,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadWork(String part);
+
+  /// What needs you: a row saying which part of the person's own work could not be read; a tap reads it again. {part} is the part's id, never printed.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, placeOffers{The class places offered to you could not be read} lostBookings{Your bookings without an answer could not be read} myDocuments{Your documents to pay could not be read} messageRequests{Your message requests could not be read} other{A part of this list could not be read}}'**
+  String attentionUnreadYours(String part);
 
   /// #2326: attentionWaitingSince
   ///
