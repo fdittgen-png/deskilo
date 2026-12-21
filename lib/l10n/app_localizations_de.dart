@@ -30999,6 +30999,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderConfirm => 'Auftrag bestätigen';
 
   @override
+  String get orderCurrencyFact =>
+      'die Währung, die die des Unternehmens ist und die bleibt, in der der Auftrag bestätigt wurde';
+
+  @override
+  String get orderCurrencyField => 'Währung';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Währung: $currency';
+  }
+
+  @override
   String get orderDocName => 'Kundenauftrag';
 
   @override

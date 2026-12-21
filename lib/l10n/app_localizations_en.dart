@@ -30693,6 +30693,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderConfirm => 'Confirm the order';
 
   @override
+  String get orderCurrencyFact =>
+      'the currency, which is the business\'s and stays the one the order was confirmed in';
+
+  @override
+  String get orderCurrencyField => 'Currency';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Every price of the order is in this currency. It is fixed once the order is confirmed.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Currency: $currency';
+  }
+
+  @override
   String get orderDocName => 'Sales order';
 
   @override

@@ -31049,6 +31049,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderConfirm => 'Confirmer la commande';
 
   @override
+  String get orderCurrencyFact =>
+      'la devise, qui est celle de l\'entreprise et reste celle dans laquelle la commande a été confirmée';
+
+  @override
+  String get orderCurrencyField => 'Devise';
+
+  @override
+  String get orderCurrencyHelper =>
+      'Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.';
+
+  @override
+  String orderCurrencyLine(String currency) {
+    return 'Devise : $currency';
+  }
+
+  @override
   String get orderDocName => 'Commande client';
 
   @override

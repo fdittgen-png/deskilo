@@ -39,7 +39,6 @@ const _mugs = StandaloneLine(
   unitLabel: 'pc',
   unEceCode: 'C62',
   unitPrice: '10',
-  supply: 'general',
 );
 
 const _lumi = BillingParty(
@@ -107,8 +106,8 @@ Future<void> _open(WidgetTester tester, Widget screen) async {
       subjectId: 'c-1',
       lines: const [_mugs],
       orderedOn: DateTime(2026, 12, 18),
-      currency: 'CHF',
-    );
+    )
+    ..seedCurrencyLast(workspaceId, 'CHF');
   container
     ..invalidate(customerOrdersProvider(workspaceId))
     ..invalidate(billingCustomersProvider(workspaceId))
