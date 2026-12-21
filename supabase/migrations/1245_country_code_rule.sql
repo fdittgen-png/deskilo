@@ -47,12 +47,14 @@ grant execute on function public.country_codes_ok(text[]) to authenticated;
 -- ── the two lists ──────────────────────────────────────────────────────────────────────────────────────────
 -- Whether the list [p_list] holds the country [p_code]: 'operating' where a business may be based, 'postal' what an
 -- address may name. The code is read as given: a door trims and upper-cases first, so a lower-case code is on no
--- list. Refuses (22023) a list that does not exist, so a misspelt list never answers "unknown" for every country.
+-- list. Refuses a list that does not exist (DKX08, reason list_unknown), so a misspelt list never answers "unknown"
+-- for every country.
 create or replace function public.country_known(p_code text, p_list text)
 returns boolean language plpgsql stable set search_path = public as $fn$
 begin
   if p_list is null or p_list not in ('operating', 'postal') then
-    raise exception 'unknown country list %', p_list using errcode = '22023';
+    perform public.refuse('DKX08', jsonb_build_object('field', 'list', 'reason', 'list_unknown'),
+      format('%s is not a country list', coalesce(p_list, 'null')));
   end if;
   -- the same rows the app's two lists are read from: no second country table
   return public.country_code_ok(p_code, false)

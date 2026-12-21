@@ -81,7 +81,7 @@ select is(public.country_known('AD', 'operating'), false, 'Andorra, only on the 
 select is(public.country_known('AD', 'postal'), true, 'and an address may name it');
 select is(public.country_known('ZZ', 'postal'), false, 'ZZ is on no list');
 select is(public.country_known('fr', 'postal'), false, 'a list holds codes, not their lower case: the commands upper-case first');
-select throws_ok($$select public.country_known('FR', 'nowhere')$$, '22023', null, 'a list that does not exist is refused');
+select throws_ok($$select public.country_known('FR', 'nowhere')$$, 'DKX08', null, 'a list that does not exist is refused');
 select is(
   (select array_agg(t.country order by t.country) from (select distinct country from public.tax_reference where domain = 'country') t
     where not public.country_known(t.country, 'postal')),
