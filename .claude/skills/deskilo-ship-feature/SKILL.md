@@ -1,18 +1,18 @@
 ---
 name: deskilo-ship-feature
-description: The DesKilo issue-to-merge ritual — claiming work beside other agents, one registry-touching branch at a time in its own worktree, the feature-flag checklist (enum, manifest, names, ARB fragments ×5, its setup step, process catalogue, server registry migration, featureAssessments), code rules, the local gates (dart analyze, lint tests, the shared suite lock, preflight --list), docs in the same PR, Refs vs Closes, and merging master once when it moves. Trigger at the start of any DesKilo issue (feature or fix), when adding a WorkspaceFeature, route, permission or validation domain, before any push, or when another agent's work overlaps yours.
+description: The DesKilo issue-to-merge ritual — claiming work beside other agents, one registry-touching branch at a time in its own worktree, the feature-flag checklist (enum, manifest, names, ARB fragments ×5, its setup step, process catalogue, server registry migration, featureAssessments), code rules, the local gates (dart analyze, lint tests, the shared suite lock, preflight --list), docs in the same item, Refs vs Closes, and the READY push to the merge queue. Trigger at the start of any DesKilo issue (feature or fix), when adding a WorkspaceFeature, route, permission or validation domain, before any push, or when another agent's work overlaps yours.
 ---
 # Ship a feature in DesKilo
 
 The rules are binding in `docs/AGENT_RULES.md`; this skill is the how.
-Migrations: `deskilo-supabase-migration`. After the push: `deskilo-ci-release`.
+Migrations: `deskilo-supabase-migration`.
 
 **Essentials**
 1. Issue first; claim it; one registry-touching branch at a time, in your own worktree.
 2. Every functionality behind a `WorkspaceFeature` — the §1 checklist in ONE commit.
-3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; every parameter has its point in the configurator in the same PR.
+3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; every parameter has its point in the configurator in the same item.
 4. Gates before push: `dart analyze --fatal-infos`, `flutter test test/lint` + the affected test folders (§3); the full suite runs in CI only.
-5. `Refs #N` unless the whole acceptance is met; no tool/AI mention anywhere; master moved → merge it ONCE (§5).
+5. `Refs #N` unless the whole acceptance is met; no tool/AI mention anywhere; READY = a refs/ready push the merge queue trains (§5).
 
 Lessons by topic, with their incidents: [reference.md](reference.md).
 
@@ -77,7 +77,7 @@ moves `process_overview_test`'s fixture; a default-ON child of a default-OFF
 parent breaks `template_contract_test` (reference.md "Flags").
 
 A new kind of master data (a list a picker reads, or a configured list of a
-business) gets its card on the Master data page in the same PR: a
+business) gets its card on the Master data page in the same item: a
 `MasterDataKind` in `lib/app/master_data/master_data_kinds.dart` and a line in
 `test/lint/master_data_registry_test.dart` (AGENT_RULES "Master data lives on
 the Master data page", #4485).
@@ -120,12 +120,12 @@ flutter test test/lint <your tests>   # affected suites only; full suite stays i
 ```
 Never run `tool/preflight.dart` in full on this machine: its build_runner step can hang.
 
-**Receipt** (one line in the PR's Tests section, not a committed file):
+**Receipt** (one line in the READY note, not a committed file):
 `candidate/tree | implicated generators + actual exits | analyze/lint/affected tests + exits | generated diff reviewed | NOT RUN/BLOCKED evidence + precise reason`.
 A source change after it invalidates its affected evidence. PASS, FAIL, NOT RUN and BLOCKED stay distinct.
 
 **The full suite runs in CI only** — never `flutter test` without a path before a
-push (the quality job runs it on every PR; local full suites on a shared machine
+push (the quality train runs it on every item; local full suites on a shared machine
 starve each other). Run the affected folders, never piped (a pipe masks the exit
 code), and read the verdict line:
 ```
@@ -133,24 +133,27 @@ flutter test test/lint test/features/<yours> > scratchpad/<pr>.log 2>&1; echo EX
 grep -q "All tests passed!" scratchpad/<pr>.log   # never count [E] lines
 ```
 Never `pkill -f flutter` / `flutter_tester` — it kills other agents' runs. A file
-that fails only under load: rerun it alone, and name the flake in the PR rather
+that fails only under load: rerun it alone, and name the flake in the READY note rather
 than skip the gate. Docs-only changes need only the lint/doc tests.
 
-## 4. Docs in the same PR
+## 4. Docs in the same item
 The functionality's guide section in all five languages, citing the issue number, +
 `dart run tool/build_help.dart` (how: `deskilo-documentation`). An ADR in `docs/decisions/NNNN-*.md` for a decision;
 `docs/AGENT_RULES.md` for a rule the next agent must obey. When you change a rule,
 grep the whole repo (skills, commands, workflow comments) for its old wording.
 
-## 5. PR → merge
-- Conventional title with `(#issue)`; body: What / Tests. `Refs #N` for a partial
-  PR, `Closes #N` only when the whole acceptance is met (AGENT_RULES "Ready, Done
+## 5. READY → merge
+- Conventional commit title with `(#issue)`. `Refs #N` for a partial
+  item, `Closes #N` only when the whole acceptance is met (AGENT_RULES "Ready, Done
   and closure"); a partial landing gets an issue comment — what landed, what
   remains, the files, the next step. `Closes #a and #b` closes only `#a`.
-- No tool or AI mention in commits, PR bodies, issues or code; no co-author trailer.
-- Push only on a green verdict (analyze clean AND "All tests passed!" for lint +
-  the affected folders), then `deskilo-ci-release`.
-- **Master moved under your PR: merge it in ONCE — never rebase, never chase.**
+- No tool or AI mention in commits, issues or code; no co-author trailer.
+- READY only on a green verdict (analyze clean AND "All tests passed!" for lint +
+  the affected folders): run the lint preview on the committed sha, then push
+  `refs/ready/<branch>` with the lint-preview run id in the READY note. The merge
+  queue trains it and autopilot batches it; there is no pull request, watcher or
+  auto-merge step. A migration item pushes `refs/mig/N` with it (`deskilo-supabase-migration` §1).
+- **int moved under your item: rebase onto the int tip once before the READY push.**
   Reconcile producer/consumer semantics before resolving conflicts. Regenerate
   affected outputs from the resolved source using their trusted generators;
   preserve unrelated staged/working edits. Hand-written conflicts require a
@@ -158,6 +161,6 @@ grep the whole repo (skills, commands, workflow comments) for its old wording.
   Never `for f in $files` in zsh: it passes all paths as one
   argument and conflict markers get committed. `git grep -l '^<<<<<<<'` before
   every push. If it conflicts again, stop and report.
-- **A stacked branch is rebuilt on master by `git rebase --onto origin/master <its true base> <branch>` or by merging, never by applying a diff taken against another head**: a diff against a head that predates a later commit of the base silently reverts that commit (#4385 reverted the 494 date fix). Before the PR, compare the tree of the rebuilt branch with what the squash of the original would give (`git diff <original head> <rebuilt head> --stat` shows only the base's own commits).
-- A branch whose PR was superseded is deleted, not merged (reference.md "Working beside other agents").
+- **A stacked branch is rebuilt on int by `git rebase --onto <int tip> <its true base> <branch>` or by merging, never by applying a diff taken against another head**: a diff against a head that predates a later commit of the base silently reverts that commit (#4385 reverted the 494 date fix). Before the READY push, compare the tree of the rebuilt branch with what the squash of the original would give (`git diff <original head> <rebuilt head> --stat` shows only the base's own commits).
+- A superseded branch is deleted, not merged (reference.md "Working beside other agents").
 - Record non-obvious lessons in the memory file or a skill's reference.md, not in the wiki.
