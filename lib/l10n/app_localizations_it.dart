@@ -10530,7 +10530,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get coverageOpAccountingExport => 'Esportazione contabile';
+
+  @override
+  String get coverageOpArchive => 'Archiviazione delle fatture';
+
+  @override
+  String get coverageOpBanking => 'Riconciliazione bancaria';
+
+  @override
   String get coverageOpCounterSale => 'Vendita in cassa';
+
+  @override
+  String get coverageOpDocumentFormat => 'Formato della fattura';
 
   @override
   String get coverageOpEinvoiceGeneration => 'File della fattura elettronica';
@@ -10542,6 +10554,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get coverageOpFiscalCounterSale =>
       'Vendita in cassa con registratore fiscale';
+
+  @override
+  String get coverageOpHolidays => 'Giorni festivi';
+
+  @override
+  String get coverageOpPayments => 'Mezzi di pagamento';
 
   @override
   String coverageQualified(String operation, String subject) {

@@ -79,6 +79,7 @@ Map<String, Object?> project(Map<String, Object?> manifest, Context ctx) {
           'date': e['date'],
           'outcome': e['outcome'],
         },
+        for (final k in countryScopeKeys) k: ?e[k],
       });
       if (_rank(standing) > _rank(best[scope]!)) best[scope] = standing;
     }
@@ -232,7 +233,11 @@ String renderPage(Map<String, Object?> projection) {
     }
     for (final e in (c['evidence'] as List).cast<Map<String, Object?>>()) {
       b.writeln('- `${e['scope']}` · **${e['standing']}** · ${_link(e['ref'] as String)}'
-          '${e['sha'] != null ? ' · sha `${e['sha']}` · ${e['date']} · ${e['outcome']}' : ''}');
+          '${e['sha'] != null ? ' · sha `${e['sha']}` · ${e['date']} · ${e['outcome']}' : ''}'
+          // A country-scoped record says which country and operation it
+          // proves, so a reader never takes it for the capability at large.
+          '${e['country'] != null ? ' · ${e['country']} `${e['operation']}` · '
+              '${e['environment']} ${e['release']} on ${e['channel']}' : ''}');
     }
   }
   return b.toString();

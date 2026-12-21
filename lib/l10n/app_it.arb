@@ -5553,9 +5553,25 @@
       }
     }
   },
+  "coverageOpAccountingExport": "Esportazione contabile",
+  "@coverageOpAccountingExport": {
+    "description": "The operation name in a country coverage notice: the export to the accountant"
+  },
+  "coverageOpArchive": "Archiviazione delle fatture",
+  "@coverageOpArchive": {
+    "description": "The operation name in a country coverage notice: keeping invoices for the legal period"
+  },
+  "coverageOpBanking": "Riconciliazione bancaria",
+  "@coverageOpBanking": {
+    "description": "The operation name in a country coverage notice: bank reconciliation"
+  },
   "coverageOpCounterSale": "Vendita in cassa",
   "@coverageOpCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till with no fiscal register"
+  },
+  "coverageOpDocumentFormat": "Formato della fattura",
+  "@coverageOpDocumentFormat": {
+    "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
   "coverageOpEinvoiceGeneration": "File della fattura elettronica",
   "@coverageOpEinvoiceGeneration": {
@@ -5568,6 +5584,14 @@
   "coverageOpFiscalCounterSale": "Vendita in cassa con registratore fiscale",
   "@coverageOpFiscalCounterSale": {
     "description": "#5305 the operation name in a country coverage notice: a sale at the till where a fiscal register is required"
+  },
+  "coverageOpHolidays": "Giorni festivi",
+  "@coverageOpHolidays": {
+    "description": "The operation name in a country coverage notice: importing the public holidays"
+  },
+  "coverageOpPayments": "Mezzi di pagamento",
+  "@coverageOpPayments": {
+    "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
   "coverageQualified": "{operation}: qualificato. Segue {subject} e la sua accettazione è registrata.",
   "@coverageQualified": {
