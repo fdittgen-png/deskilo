@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order shows the state of its payment (1247), read from the payments applied to its invoice, never from a flag of
+-- An order shows the state of its payment (1248), read from the payments applied to its invoice, never from a flag of
 -- its own: `none` while the order has no invoice, `unpaid` with what is open, `partly` with what was paid and what is
 -- open, `paid`; a payment undone takes the order back to the state before it. An issuer without the right to read the
 -- finances reads the same state, and only it: the state, the invoice, what was paid and what is open, as the invoice
