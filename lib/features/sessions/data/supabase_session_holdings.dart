@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3633 (studio S4, PR 4) -- what a person holds, read on the business's own client through the rows a person may read
-// of their own (1073, 1079): their entitlements with their freezes and counted uses, and their subscriptions with the
-// months billed. A read is retried on a dropped connection.
+// of their own (1073, 1079): their entitlements with their freezes and counted uses (each by its id, which the desk
+// gives back), and their subscriptions with the months billed. A read is retried on a dropped connection.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -30,7 +30,7 @@ class SupabaseSessionHoldings implements SessionHoldingsPort {
           .from('session_entitlements')
           .select(
             'id, product, sessions_left, valid_from, valid_until, state, '
-            'session_entitlement_freezes(from_date, to_date), session_entitlement_uses(period_date, state)',
+            'session_entitlement_freezes(from_date, to_date), session_entitlement_uses(id, period_date, state)',
           )
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
@@ -65,6 +65,13 @@ class SupabaseSessionHoldings implements SessionHoldingsPort {
                     when r.stringOr('state') == 'used')
                   _day(r.string('period_date')),
             ],
+            // the desk gives one of these back by its id: the latest first, the one a person asks about
+            uses: [
+              for (final u in (row['session_entitlement_uses'] as List?) ?? const [])
+                if (JsonReader.of(u, context: 'session_entitlement_uses') case final r
+                    when r.stringOr('state') == 'used')
+                  HeldUse(id: r.string('id'), day: _day(r.string('period_date'))),
+            ]..sort((a, b) => b.day.compareTo(a.day)),
           ),
       ],
       subscriptions: [

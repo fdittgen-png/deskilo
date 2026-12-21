@@ -23,6 +23,7 @@ import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/master_data_field.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/start_workspace.dart' show isKnownCurrency;
 import '../../domain/organisation.dart';
 import '../../providers/country_choice_notice.dart';
 import '../../providers/organisation_providers.dart';
@@ -62,6 +63,24 @@ String proposedHouseLanguage(String country) {
       : language,
 );
 
+/// What the house form refuses, by field: no name, or a text a lookup holds
+/// that names no country, currency or language, which is refused rather than
+/// sent. The house is made in [country], the one last picked; the sheet lets
+/// the lookups take what was typed before this runs.
+FieldErrors _houseFieldErrors(
+  AppLocalizations l10n,
+  FormControllers fields,
+  Country country,
+) => {
+  if (fields.text('name').isEmpty) 'name': l10n.organisationRefusedNoName,
+  if (fields.text('country') != country.code)
+    'country': l10n.masterDataUnlisted,
+  if (!isKnownCurrency(fields.text('currency')))
+    'currency': l10n.masterDataUnlisted,
+  if (!_houseLanguages.contains(fields.text('language')))
+    'language': l10n.masterDataUnlisted,
+};
+
 /// Opens the form for a house of [organisation]; the new house's id once it
 /// exists, null when the person leaves the form.
 abstract final class AddHouseForm {
@@ -94,14 +113,7 @@ abstract final class AddHouseForm {
         submitLabel: l10n.houseAddSubmit,
         submitKey: const ValueKey('house-add-submit'),
         onDispose: fields.dispose,
-        // The house is made in the country last picked; a text the field
-        // holds that names no country is refused rather than ignored.
-        validate: () => {
-          if (fields['name'].text.trim().isEmpty)
-            'name': l10n.organisationRefusedNoName,
-          if (fields.text('country') != country.code)
-            'country': l10n.masterDataUnlisted,
-        },
+        validate: () => _houseFieldErrors(l10n, fields, country),
         onSubmit: () async {
           final answer = await commands.createHouse((
             organisationId: organisation.id,

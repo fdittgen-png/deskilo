@@ -21,7 +21,9 @@ import '../features/workspace/domain/workspace_permission.dart';
 
 typedef _P = WorkspacePermission;
 
-/// Route pattern → the permissions of which holding ANY opens it.
+/// Route pattern → the permissions of which holding ANY opens it. Read in
+/// order, the first matching pattern deciding: a literal path stands before
+/// a `:param` sibling that would also match it.
 @visibleForTesting
 const Map<String, Set<WorkspacePermission>> routePermissions = {
   // The everyday features: held through a role like everything else.
@@ -159,12 +161,15 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/roles': {_P.manageRoles},
   '/settings/roles-of-this-space': {_P.manageRoles},
   '/members': {_P.manageMembers},
-  '/members/:id': {_P.manageMembers},
+  // The first pattern that matches decides, so a literal address comes before
+  // its `:id` sibling: listed after it, `/members/:id` would answer for the
+  // privacy page and ask for managing the members instead.
   '/members/plans': {_P.manageMembers},
   '/members/plans/:id': {_P.manageMembers},
   '/members/managed': {_P.manageMembers},
   '/members/privacy': {_P.managePrivacy, _P.viewPersonalData},
   '/members/privacy/:id': {_P.managePrivacy, _P.viewPersonalData},
+  '/members/:id': {_P.manageMembers},
   '/money/guest-passes': {_P.issueInvoices, _P.manageServices},
   '/validation': {_P.manageValidation},
   '/invoicing/wizard': {_P.issueInvoices},

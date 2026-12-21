@@ -7,6 +7,7 @@
 // a line whose age is not known prints no "waiting since".
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -63,6 +64,9 @@ List<Override> _business({
   myPermissionsProvider.overrideWithValue(held),
   workspaceMembersProvider.overrideWith((ref) async => asking),
   myPendingEventsProvider.overrideWith((ref) => decisions()),
+  // Whoever manages the members also answers the links other businesses
+  // ask for: none asked here, so only the parts under test speak.
+  askedBillingPartyLinksProvider.overrideWith((ref, id) async => const []),
   testReadyWorkspaceContext(),
 ];
 

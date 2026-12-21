@@ -708,6 +708,114 @@
   "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
   "appointmentPayDeposit": "Paga",
   "appointmentPractitioner": "Con chi",
+  "appointmentReassignAction": "Riassegna",
+  "@appointmentReassignAction": {
+    "description": "the desk's appointments: hand the appointment opened to another practitioner (button and form title)"
+  },
+  "appointmentReassignBusy": "{name} non è libero alle {time}",
+  "@appointmentReassignBusy": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignBusyNext": "{name} non è libero alle {time} — prossimo orario libero: {next}",
+  "@appointmentReassignBusyNext": {
+    "description": "the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignDone": "{service} è ora con {name}.",
+  "@appointmentReassignDone": {
+    "description": "the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignKeepRoom": "Mantieni {room}",
+  "@appointmentReassignKeepRoom": {
+    "description": "the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoom": "Nessuna sala è libera alle {time}",
+  "@appointmentReassignNoRoom": {
+    "description": "the desk's reassignment refused: no room is free at the appointment's time; time its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNoRoomOfKind": "Nessuna sala «{kind}» è libera alle {time}",
+  "@appointmentReassignNoRoomOfKind": {
+    "description": "the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNobody": "Nessun altro offre questo servizio.",
+  "@appointmentReassignNobody": {
+    "description": "the desk's appointments: nobody else gives the service of the appointment opened"
+  },
+  "appointmentReassignNotDelivered": "{name} non offre {service}",
+  "@appointmentReassignNotDelivered": {
+    "description": "the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignNote": "{service} del {day} alle {time} passa a un altro professionista, alla stessa ora. Il cliente mantiene la sua prenotazione.",
+  "@appointmentReassignNote": {
+    "description": "the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentReassignPractitionerMissing": "Scelga il professionista.",
+  "@appointmentReassignPractitionerMissing": {
+    "description": "the desk's reassignment form: no practitioner chosen yet"
+  },
   "appointmentService": "Cosa",
   "appointmentTime": "Orari liberi",
   "appointmentTitle": "Prenota un appuntamento",
@@ -801,9 +909,21 @@
   "@attentionAdmit": {
     "description": "#2326: attentionAdmit"
   },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confermare o rifiutare {count} collegamento chiesto da un'altra azienda} other{Confermare o rifiutare {count} collegamenti chiesti da altre aziende}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse"
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Rispondere a {count} richiesta sui dati personali} other{Rispondere a {count} richieste sui dati personali}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer"
+  },
   "attentionApprovePurchases": "{count, plural, one{Decidere su 1 documento d’acquisto} other{Decidere su {count} documenti d’acquisto}}",
   "@attentionApprovePurchases": {
     "description": "What needs you: the line for purchase documents waiting for my approval"
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Approvare o respingere {count} conteggio di magazzino} other{Approvare o respingere {count} conteggi di magazzino}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval"
   },
   "attentionColumnAbout": "Oggetto",
   "@attentionColumnAbout": {
@@ -838,6 +958,10 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionMakeStockCounts": "{count, plural, one{Fare {count} conteggio ciclico in scadenza} other{Fare {count} conteggi ciclici in scadenza}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come"
+  },
   "attentionMatchBankLines": "{count, plural, one{Abbinare 1 movimento bancario} other{Abbinare {count} movimenti bancari}}",
   "@attentionMatchBankLines": {
     "description": "What needs you: the line for bank statement movements still waiting for a person"
@@ -850,6 +974,10 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionReceiveTransfers": "{count, plural, one{Ricevere {count} trasferimento in arrivo} other{Ricevere {count} trasferimenti in arrivo}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive"
+  },
   "attentionReconnectAccounting": "{count, plural, one{Accedere di nuovo a 1 collegamento contabile} other{Accedere di nuovo a {count} collegamenti contabili}}",
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
@@ -857,6 +985,14 @@
   "attentionRejectedEInvoices": "{count, plural, one{Correggere 1 fattura elettronica respinta} other{Correggere {count} fatture elettroniche respinte}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
+  },
+  "attentionRenewAssistantAccess": "Il Suo accesso agli assistenti termina presto: lo richieda di nuovo",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionReorderStock": "{count, plural, one{Ordinare {count} articolo al punto di riordino} other{Ordinare {count} articoli al punto di riordino}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order"
   },
   "attentionReviewEInvoices": "{count, plural, one{Abbinare o respingere 1 fattura elettronica del fornitore} other{Abbinare o respingere {count} fatture elettroniche del fornitore}}",
   "@attentionReviewEInvoices": {
@@ -891,6 +1027,10 @@
   "attentionUnreadMoney": "{part, select, purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
+  },
+  "attentionUnreadWork": "{part, select, stockLow{Non è stato possibile leggere gli articoli da riordinare} stockCounts{Non è stato possibile leggere i conteggi da approvare} stockCountTasks{Non è stato possibile leggere i conteggi ciclici in scadenza} stockTransfers{Non è stato possibile leggere i trasferimenti in arrivo} rightsRequests{Non è stato possibile leggere le richieste sui dati personali} linkRequests{Non è stato possibile leggere le richieste di collegamento} assistantAccess{Non è stato possibile leggere il Suo accesso agli assistenti} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
   "attentionWaitingSince": "In attesa dal {date}",
   "@attentionWaitingSince": {
@@ -6796,6 +6936,11 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "deskCustomerBookingCancelled": "Annullata",
+  "deskCustomerBookingCancelledLate": "Annullata in ritardo",
+  "deskCustomerBookingUnnamed": "Sessione",
+  "deskCustomerBookingsNone": "Nessuna prenotazione di sessioni per ora.",
+  "deskCustomerTabHolds": "Cosa possiede",
   "deskCustomersChipHolding": "Possiede qualcosa",
   "deskCustomersColHolds": "Possiede",
   "deskCustomersColLate": "Cancellazioni tardive",
@@ -6816,6 +6961,28 @@
   "deskNavCollapse": "Restringi il menu",
   "deskNavExpand": "Allarga il menu",
   "deskSupplementLabel": "Prenotazioni di tavolo",
+  "deskTaskDatesMissing": "Indichi entrambe le date, la seconda non prima della prima.",
+  "deskTaskDatesPast": "Una sospensione inizia oggi o più tardi.",
+  "deskTaskFreeze": "Sospendere",
+  "deskTaskFrom": "Dal",
+  "deskTaskFrozen": "La tessera è sospesa; la sua scadenza è spostata dei giorni sospesi.",
+  "deskTaskGiveBack": "Restituire una sessione",
+  "deskTaskGiveBackNote": "La sessione viene ripristinata sulla tessera. Non viene rimborsato denaro: un rimborso si fa con una nota di credito sulla fattura.",
+  "deskTaskGrant": "Concedere gratuitamente",
+  "deskTaskGranted": "Tessera concessa a {name}.",
+  "deskTaskHeld": "Tessera",
+  "deskTaskProduct": "Prodotto",
+  "deskTaskProductMissing": "Scelga un prodotto.",
+  "deskTaskReason": "Motivo",
+  "deskTaskReasonMissing": "Indichi un motivo.",
+  "deskTaskReasonTooLong": "{max, plural, one{Il motivo può avere al massimo {max} carattere.} other{Il motivo può avere al massimo {max} caratteri.}}",
+  "deskTaskRestored": "Diritto ripristinato: la sessione è di nuovo sulla tessera. Non è stato rimborsato denaro.",
+  "deskTaskSell": "Vendere una tessera",
+  "deskTaskSellNote": "Viene emessa una fattura per il prodotto scelto. La tessera diventa attiva una volta pagata la fattura.",
+  "deskTaskSession": "Sessione da restituire",
+  "deskTaskSold": "Tessera venduta a {name}. La fattura è stata emessa.",
+  "deskTaskTo": "Al",
+  "deskTaskUseMissing": "Scelga la sessione da restituire.",
   "developerClear": "Svuota registro",
   "developerColumnArea": "Ambito",
   "developerColumnMessage": "Voce",
@@ -20811,10 +20978,22 @@
   "refusalSessionFreezeOverlap": "Queste date si sovrappongono a una sospensione dello stesso carnet.",
   "refusalSessionFreezePast": "Una sospensione inizia oggi o più tardi.",
   "refusalSessionFreezeRefused": "Questo carnet non può essere sospeso per queste date.",
+  "refusalSessionGiveBackDone": "Questa sessione è già stata restituita.",
+  "refusalSessionGiveBackRefused": "Non è stato possibile restituire la sessione.",
+  "refusalSessionGiveBackRevoked": "Questa tessera è stata revocata: non vi si può restituire alcuna sessione.",
+  "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
   "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti.",
   "refusalSessionMemberLink": "Un professionista si collega a un membro dalla scheda del membro.",
+  "refusalSessionNoRoom": "Nessuna sala è libera a quell’ora.",
+  "@refusalSessionNoRoom": {
+    "description": "a session refusal: no room of the kind needed is free at that time"
+  },
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionNotAnEmployee": "Questa persona non è dipendente di questa attività",
+  "refusalSessionNotDelivered": "Questo professionista non offre questo servizio.",
+  "@refusalSessionNotDelivered": {
+    "description": "a session refusal: the practitioner chosen does not give the service"
+  },
   "refusalSessionNoteNotAssigned": "Questa sessione è di un altro professionista.",
   "refusalSessionNothingToTake": "Niente di ciò che questa persona possiede paga questa sessione.",
   "refusalSessionOfferExpired": "Il posto tenuto per lei è passato alla persona successiva.",
@@ -20822,6 +21001,10 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Lei può prenotare solo i propri appuntamenti.",
+  "refusalSessionPractitionerBusy": "Questo professionista non è libero a quell’ora.",
+  "@refusalSessionPractitionerBusy": {
+    "description": "a session refusal: the practitioner chosen is not free at that time"
+  },
   "refusalSessionPractitionerService": "Questo professionista non offre questo servizio.",
   "refusalSessionPractitionerTaken": "Il professionista è già impegnato a quell'ora.",
   "refusalSessionPurchaseCooldown": "Ha liberato un posto tenuto poco fa. Attenda {minutes, plural, one{{minutes} minuto} other{{minutes} minuti}} prima di tenere di nuovo una lezione.",

@@ -4911,6 +4911,8 @@ Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eig
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
+- Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung.
+- Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
 ### Kunden
 

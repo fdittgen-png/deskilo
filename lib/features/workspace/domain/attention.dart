@@ -33,6 +33,12 @@ enum AttentionKind {
   /// change. Somebody is blocked on an answer.
   person,
 
+  /// **Work that waits.** Goods to reorder, a count to approve or to make,
+  /// a transfer to receive. Nobody is blocked on an answer yet, but the
+  /// stock drifts from the truth while it waits, so it comes before the
+  /// month that closes.
+  work,
+
   /// **A month that closes.** Members to invoice, once the month has
   /// ended. Costs nothing today and everything on the last day.
   month,
@@ -103,6 +109,27 @@ enum AttentionAction {
 
   /// Sign in again to the accounting connections that stopped delivering.
   reconnectAccounting,
+
+  /// Order the goods at or below their reorder point.
+  reorderStock,
+
+  /// Apply or reject the stock counts recorded and waiting for approval.
+  approveStockCounts,
+
+  /// Make the cycle counts that are due or overdue.
+  makeStockCounts,
+
+  /// Receive the transfers on their way.
+  receiveTransfers,
+
+  /// Answer the data-subject requests addressed to the business.
+  answerRightsRequests,
+
+  /// Confirm or refuse what other businesses asked to link.
+  answerLinkRequests,
+
+  /// Renew my assistant access before it ends.
+  renewAssistantAccess,
 
   /// A part of the list could not be read: the row names the part
   /// ([Attention.subject] is the source's id) and a tap reads it again. It

@@ -1454,6 +1454,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentPractitioner => 'With whom';
 
   @override
+  String get appointmentReassignAction => 'Reassign';
+
+  @override
+  String appointmentReassignBusy(String name, String time) {
+    return '$name is not free at $time';
+  }
+
+  @override
+  String appointmentReassignBusyNext(String name, String time, String next) {
+    return '$name is not free at $time — next free: $next';
+  }
+
+  @override
+  String appointmentReassignDone(String service, String name) {
+    return '$service is now with $name.';
+  }
+
+  @override
+  String appointmentReassignKeepRoom(String room) {
+    return 'Keep $room';
+  }
+
+  @override
+  String appointmentReassignNoRoom(String time) {
+    return 'No room is free at $time';
+  }
+
+  @override
+  String appointmentReassignNoRoomOfKind(String kind, String time) {
+    return 'No $kind room is free at $time';
+  }
+
+  @override
+  String get appointmentReassignNobody => 'Nobody else gives this service.';
+
+  @override
+  String appointmentReassignNotDelivered(String name, String service) {
+    return '$name does not give $service';
+  }
+
+  @override
+  String appointmentReassignNote(String service, String day, String time) {
+    return '$service on $day at $time goes to another practitioner, at the same time. The client keeps their booking.';
+  }
+
+  @override
+  String get appointmentReassignPractitionerMissing =>
+      'Choose the practitioner.';
+
+  @override
   String get appointmentService => 'What';
 
   @override
@@ -1811,12 +1861,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirm or refuse $count links other businesses asked for',
+      one: 'Confirm or refuse 1 link another business asked for',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Answer $count personal data requests',
+      one: 'Answer 1 personal data request',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Decide on $count purchase documents',
       one: 'Decide on 1 purchase document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approve or reject $count stock counts',
+      one: 'Approve or reject 1 stock count',
     );
     return '$_temp0';
   }
@@ -1900,6 +1983,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Make $count cycle counts that are due',
+      one: 'Make 1 cycle count that is due',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1933,6 +2027,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Receive $count transfers on their way',
+      one: 'Receive 1 transfer on its way',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1950,6 +2055,21 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Correct $count rejected e-invoices',
       one: 'Correct 1 rejected e-invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Your assistant access ends soon: ask for it again';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Order $count items at their reorder point',
+      one: 'Order 1 item at its reorder point',
     );
     return '$_temp0';
   }
@@ -2039,6 +2159,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'bankLines': 'The bank movements to match could not be read',
       'vatReturns': 'The VAT returns could not be read',
       'accountingConnections': 'The accounting connections could not be read',
+      'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'The goods to reorder could not be read',
+      'stockCounts': 'The stock counts to approve could not be read',
+      'stockCountTasks': 'The cycle counts due could not be read',
+      'stockTransfers': 'The transfers on their way could not be read',
+      'rightsRequests': 'The personal data requests could not be read',
+      'linkRequests': 'The link requests could not be read',
+      'assistantAccess': 'Your assistant access could not be read',
       'other': 'A part of this list could not be read',
     });
     return '$_temp0';
@@ -11894,6 +12029,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deploymentToProd => 'Deploy to PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Cancelled';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Cancelled late';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Session';
+
+  @override
+  String get deskCustomerBookingsNone => 'No session bookings yet.';
+
+  @override
+  String get deskCustomerTabHolds => 'What they hold';
+
+  @override
   String get deskCustomersChipHolding => 'Holding something';
 
   @override
@@ -11967,6 +12117,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Desk reservations';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Please give both dates, the last one not before the first.';
+
+  @override
+  String get deskTaskDatesPast => 'A freeze starts today or later.';
+
+  @override
+  String get deskTaskFreeze => 'Freeze';
+
+  @override
+  String get deskTaskFrom => 'From';
+
+  @override
+  String get deskTaskFrozen =>
+      'The pass is frozen; its end has moved by the frozen days.';
+
+  @override
+  String get deskTaskGiveBack => 'Give a session back';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.';
+
+  @override
+  String get deskTaskGrant => 'Grant for free';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Pass granted to $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Pass';
+
+  @override
+  String get deskTaskProduct => 'Product';
+
+  @override
+  String get deskTaskProductMissing => 'Please choose a product.';
+
+  @override
+  String get deskTaskReason => 'Reason';
+
+  @override
+  String get deskTaskReasonMissing => 'Please give a reason.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'The reason may have at most $max characters.',
+      one: 'The reason may have at most $max character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Entitlement restored: the session is back on the pass. No money was refunded.';
+
+  @override
+  String get deskTaskSell => 'Sell a pass';
+
+  @override
+  String get deskTaskSellNote =>
+      'An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.';
+
+  @override
+  String get deskTaskSession => 'Session to give back';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Pass sold to $name. The invoice has been issued.';
+  }
+
+  @override
+  String get deskTaskTo => 'Until';
+
+  @override
+  String get deskTaskUseMissing => 'Please choose the session to give back.';
 
   @override
   String get developerClear => 'Clear trace';
@@ -37525,6 +37758,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'This pass cannot be frozen for these dates.';
 
   @override
+  String get refusalSessionGiveBackDone =>
+      'This session has already been given back.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'The session could not be given back.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'This pass has been revoked: no session can be given back on it.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'This booking is still to come: please cancel it instead, which gives its session back.';
+
+  @override
   String get refusalSessionGuestPurchaseOff =>
       'This business sells its passes to its clients only.';
 
@@ -37533,12 +37782,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'A practitioner is linked to a member from the member\'s own record.';
 
   @override
+  String get refusalSessionNoRoom => 'No room is free at that time.';
+
+  @override
   String get refusalSessionNotARecurrence =>
       'This entry has no session on that day.';
 
   @override
   String get refusalSessionNotAnEmployee =>
       'This person is not an employee of this business';
+
+  @override
+  String get refusalSessionNotDelivered =>
+      'This practitioner does not give this service.';
 
   @override
   String get refusalSessionNoteNotAssigned =>
@@ -37555,6 +37811,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'You can book only your own appointments.';
+
+  @override
+  String get refusalSessionPractitionerBusy =>
+      'This practitioner is not free at that time.';
 
   @override
   String get refusalSessionPractitionerService =>

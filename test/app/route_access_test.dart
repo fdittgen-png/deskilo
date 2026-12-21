@@ -134,6 +134,38 @@ void main() {
     }
   });
 
+  test('no route is shadowed by an earlier pattern', () {
+    // The table is read in order and the first pattern that matches decides,
+    // so a parameter pattern listed before a literal sibling would answer for
+    // it (`/members/:id` taking `/members/privacy`). Each pattern is turned
+    // into an address, its parameters filled in, and no earlier pattern may
+    // match that address.
+    final patterns = routePermissions.keys.toList();
+    final shadowed = <String>[];
+    for (final (i, later) in patterns.indexed) {
+      final path = later.replaceAllMapped(RegExp(r':\w+'), (_) => 'x');
+      for (final earlier in patterns.take(i)) {
+        if (_patternMatches(earlier, path)) shadowed.add('$later under $earlier');
+      }
+    }
+    expect(shadowed, isEmpty);
+  });
+
+  group('the privacy page opens to the privacy rights, not the members right', () {
+    for (final path in const ['/members/privacy', '/members/privacy/x']) {
+      test('$path: managePrivacy alone opens it', () {
+        expect(mayOpen(path, {WorkspacePermission.managePrivacy}), isTrue);
+      });
+      test('$path: viewPersonalData alone opens it', () {
+        expect(mayOpen(path, {WorkspacePermission.viewPersonalData}), isTrue);
+      });
+      test('$path: neither right is refused, even with the members right', () {
+        expect(mayOpen(path, const {}), isFalse);
+        expect(mayOpen(path, {WorkspacePermission.manageMembers}), isFalse);
+      });
+    }
+  });
+
   group('route_access_declaration_test', () {
     test('no declaration: anyone passes', () {
       expect(const RouteAccess().redirectFor(_Person()), isNull);
@@ -204,4 +236,21 @@ void main() {
       );
     });
   });
+}
+
+/// Whether the route pattern [pattern] matches the address [path], segment by
+/// segment, a `:param` segment taking any non-empty one: how the access table
+/// reads a pattern.
+bool _patternMatches(String pattern, String path) {
+  final want = pattern.split('/');
+  final have = path.split('/');
+  if (want.length != have.length) return false;
+  for (var i = 0; i < want.length; i++) {
+    if (want[i].startsWith(':')) {
+      if (have[i].isEmpty) return false;
+    } else if (want[i] != have[i]) {
+      return false;
+    }
+  }
+  return true;
 }

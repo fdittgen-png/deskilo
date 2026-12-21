@@ -237,5 +237,72 @@
         "type": "int"
       }
     }
+  },
+  "attentionReorderStock": "{count, plural, one{Order 1 item at its reorder point} other{Order {count} items at their reorder point}}",
+  "@attentionReorderStock": {
+    "description": "What needs you: the line for goods at or below their reorder point, to order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionApproveStockCounts": "{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}",
+  "@attentionApproveStockCounts": {
+    "description": "What needs you: the line for stock counts recorded and waiting for approval",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionMakeStockCounts": "{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}",
+  "@attentionMakeStockCounts": {
+    "description": "What needs you: the line for cycle counts whose due day has come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionReceiveTransfers": "{count, plural, one{Receive 1 transfer on its way} other{Receive {count} transfers on their way}}",
+  "@attentionReceiveTransfers": {
+    "description": "What needs you: the line for stock transfers on their way, to receive",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionAnswerRightsRequests": "{count, plural, one{Answer 1 personal data request} other{Answer {count} personal data requests}}",
+  "@attentionAnswerRightsRequests": {
+    "description": "What needs you: the line for data-subject requests (access, erasure...) the business has to answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionAnswerLinkRequests": "{count, plural, one{Confirm or refuse 1 link another business asked for} other{Confirm or refuse {count} links other businesses asked for}}",
+  "@attentionAnswerLinkRequests": {
+    "description": "What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionRenewAssistantAccess": "Your assistant access ends soon: ask for it again",
+  "@attentionRenewAssistantAccess": {
+    "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionUnreadWork": "{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}",
+  "@attentionUnreadWork": {
+    "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
   }
 }

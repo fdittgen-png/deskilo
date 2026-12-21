@@ -6,10 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../application/appointment_reassign_commands.dart';
 import '../application/session_booking_commands.dart';
+import '../data/supabase_appointment_reassign.dart';
 import '../data/supabase_appointments.dart';
 import '../data/supabase_session_booking.dart';
 import '../data/supabase_session_clients.dart';
+import '../domain/appointment_reassign.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
@@ -32,6 +35,16 @@ final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
 /// #3637 -- where appointments are read and booked. The Demo overrides it.
 final appointmentPortProvider = Provider<AppointmentPort>(
   (ref) => SupabaseAppointments(ref.watch(selectedWorkspaceClientProvider), ref.watch(sessionBookingPortProvider)),
+);
+
+/// Where the desk's reassignment of an appointment is sent. The Demo overrides it.
+final appointmentReassignPortProvider = Provider<AppointmentReassignPort>(
+  (ref) => SupabaseAppointmentReassign(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// What sends the desk's reassignments, keeping each intent's request id until it is answered.
+final appointmentReassignCommandsProvider = Provider<AppointmentReassignCommands>(
+  (ref) => AppointmentReassignCommands(ref.watch(appointmentReassignPortProvider)),
 );
 
 /// #3637 -- the services of [workspaceId] booked as appointments, with the practitioners the picker names.

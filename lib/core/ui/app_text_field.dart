@@ -47,6 +47,7 @@ class AppTextField extends StatelessWidget {
     this.minLines,
     this.counter = true,
     this.validator,
+    this.onSaved,
     this.action,
     this.textAlign = TextAlign.start,
     this.dense = false,
@@ -96,6 +97,11 @@ class AppTextField extends StatelessWidget {
   /// #4795 -- the check of a field inside a `Form` whose screen validates the form as a whole; null for every other
   /// field (a form sheet checks through [fieldKey]).
   final FormFieldValidator<String>? validator;
+
+  /// Called when the enclosing `Form` is saved (a form sheet saves its form
+  /// before it checks it): where a field that holds more than its text, such
+  /// as the master-data lookup, takes what was typed.
+  final FormFieldSetter<String>? onSaved;
 
   /// #4795 -- a button at the end of the field (show the password, read the tag), before the [help] dot.
   final Widget? action;
@@ -156,7 +162,7 @@ class AppTextField extends StatelessWidget {
 
     final node = focusNode ?? (fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!));
     final check = validator;
-    if (check != null) {
+    if (check != null || onSaved != null) {
       return TextFormField(
         controller: controller,
         readOnly: readOnly,
@@ -178,6 +184,7 @@ class AppTextField extends StatelessWidget {
         minLines: obscureText ? null : minLines,
         maxLength: maxLength,
         validator: check,
+        onSaved: onSaved,
         onChanged: changed,
         onFieldSubmitted: onSubmitted,
         decoration: _decoration(shown),

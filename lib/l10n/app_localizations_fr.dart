@@ -1469,6 +1469,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentPractitioner => 'Avec qui';
 
   @override
+  String get appointmentReassignAction => 'Réattribuer';
+
+  @override
+  String appointmentReassignBusy(String name, String time) {
+    return '$name n’est pas libre à $time';
+  }
+
+  @override
+  String appointmentReassignBusyNext(String name, String time, String next) {
+    return '$name n’est pas libre à $time — prochain créneau libre : $next';
+  }
+
+  @override
+  String appointmentReassignDone(String service, String name) {
+    return '$service est maintenant avec $name.';
+  }
+
+  @override
+  String appointmentReassignKeepRoom(String room) {
+    return 'Garder $room';
+  }
+
+  @override
+  String appointmentReassignNoRoom(String time) {
+    return 'Aucune salle n’est libre à $time';
+  }
+
+  @override
+  String appointmentReassignNoRoomOfKind(String kind, String time) {
+    return 'Aucune salle « $kind » n’est libre à $time';
+  }
+
+  @override
+  String get appointmentReassignNobody =>
+      'Personne d’autre ne donne ce service.';
+
+  @override
+  String appointmentReassignNotDelivered(String name, String service) {
+    return '$name ne donne pas $service';
+  }
+
+  @override
+  String appointmentReassignNote(String service, String day, String time) {
+    return '$service du $day à $time passe à un autre praticien, à la même heure. Le client garde sa réservation.';
+  }
+
+  @override
+  String get appointmentReassignPractitionerMissing =>
+      'Choisissez le praticien.';
+
+  @override
   String get appointmentService => 'Quoi';
 
   @override
@@ -1833,12 +1884,47 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionAnswerLinkRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Confirmer ou refuser $count liaisons demandées par d’autres entreprises',
+      one:
+          'Confirmer ou refuser $count liaison demandée par une autre entreprise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAnswerRightsRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Répondre à $count demandes sur les données personnelles',
+      one: 'Répondre à $count demande sur les données personnelles',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionApprovePurchases(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Décider de $count documents d’achat',
       one: 'Décider de $count document d’achat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionApproveStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approuver ou rejeter $count inventaires',
+      one: 'Approuver ou rejeter $count inventaire',
     );
     return '$_temp0';
   }
@@ -1922,6 +2008,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionMakeStockCounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faire $count comptages tournants arrivés à échéance',
+      one: 'Faire $count comptage tournant arrivé à échéance',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionMatchBankLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1955,6 +2052,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionReceiveTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Réceptionner $count transferts en route',
+      one: 'Réceptionner $count transfert en route',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionReconnectAccounting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1972,6 +2080,21 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Corriger $count factures électroniques rejetées',
       one: 'Corriger $count facture électronique rejetée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionRenewAssistantAccess =>
+      'Votre accès aux assistants prend bientôt fin : demandez-le à nouveau';
+
+  @override
+  String attentionReorderStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Commander $count articles à leur seuil de réapprovisionnement',
+      one: 'Commander $count article à son seuil de réapprovisionnement',
     );
     return '$_temp0';
   }
@@ -2063,6 +2186,22 @@ class AppLocalizationsFr extends AppLocalizations {
           'Les mouvements bancaires à rapprocher n’ont pas pu être lus',
       'vatReturns': 'Les déclarations de TVA n’ont pas pu être lues',
       'accountingConnections': 'Les liaisons comptables n’ont pas pu être lues',
+      'other': 'Une partie de cette liste n’a pas pu être lue',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadWork(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'stockLow': 'Les articles à commander n’ont pas pu être lus',
+      'stockCounts': 'Les inventaires à approuver n’ont pas pu être lus',
+      'stockCountTasks': 'Les comptages tournants dus n’ont pas pu être lus',
+      'stockTransfers': 'Les transferts en route n’ont pas pu être lus',
+      'rightsRequests':
+          'Les demandes sur les données personnelles n’ont pas pu être lues',
+      'linkRequests': 'Les demandes de liaison n’ont pas pu être lues',
+      'assistantAccess': 'Votre accès aux assistants n’a pas pu être lu',
       'other': 'Une partie de cette liste n’a pas pu être lue',
     });
     return '$_temp0';
@@ -12021,6 +12160,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deploymentToProd => 'Déployer en PROD…';
 
   @override
+  String get deskCustomerBookingCancelled => 'Annulée';
+
+  @override
+  String get deskCustomerBookingCancelledLate => 'Annulée tardivement';
+
+  @override
+  String get deskCustomerBookingUnnamed => 'Séance';
+
+  @override
+  String get deskCustomerBookingsNone =>
+      'Aucune réservation de séance pour l\'instant.';
+
+  @override
+  String get deskCustomerTabHolds => 'Détient';
+
+  @override
   String get deskCustomersChipHolding => 'Détient quelque chose';
 
   @override
@@ -12094,6 +12249,90 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deskSupplementLabel => 'Réservations de table';
+
+  @override
+  String get deskTaskDatesMissing =>
+      'Veuillez indiquer les deux dates, la seconde au plus tôt le jour de la première.';
+
+  @override
+  String get deskTaskDatesPast =>
+      'Une suspension commence aujourd\'hui ou plus tard.';
+
+  @override
+  String get deskTaskFreeze => 'Suspendre';
+
+  @override
+  String get deskTaskFrom => 'Du';
+
+  @override
+  String get deskTaskFrozen =>
+      'La carte est suspendue ; sa fin est repoussée d\'autant de jours.';
+
+  @override
+  String get deskTaskGiveBack => 'Rendre une séance';
+
+  @override
+  String get deskTaskGiveBackNote =>
+      'La séance est rendue sur la carte. Aucun montant n\'est remboursé : un remboursement passe par un avoir sur la facture.';
+
+  @override
+  String get deskTaskGrant => 'Offrir';
+
+  @override
+  String deskTaskGranted(String name) {
+    return 'Carte offerte à $name.';
+  }
+
+  @override
+  String get deskTaskHeld => 'Carte';
+
+  @override
+  String get deskTaskProduct => 'Produit';
+
+  @override
+  String get deskTaskProductMissing => 'Veuillez choisir un produit.';
+
+  @override
+  String get deskTaskReason => 'Motif';
+
+  @override
+  String get deskTaskReasonMissing => 'Veuillez indiquer un motif.';
+
+  @override
+  String deskTaskReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Le motif comporte au plus $max caractères.',
+      one: 'Le motif comporte au plus $max caractère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deskTaskRestored =>
+      'Droit rétabli : la séance est de nouveau sur la carte. Aucun montant n\'a été remboursé.';
+
+  @override
+  String get deskTaskSell => 'Vendre une carte';
+
+  @override
+  String get deskTaskSellNote =>
+      'Une facture est émise pour le produit choisi. La carte devient active une fois la facture payée.';
+
+  @override
+  String get deskTaskSession => 'Séance à rendre';
+
+  @override
+  String deskTaskSold(String name) {
+    return 'Carte vendue à $name. La facture a été émise.';
+  }
+
+  @override
+  String get deskTaskTo => 'Au';
+
+  @override
+  String get deskTaskUseMissing => 'Veuillez choisir la séance à rendre.';
 
   @override
   String get developerClear => 'Vider le journal';
@@ -37956,6 +38195,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette carte ne peut pas être gelée pour ces dates.';
 
   @override
+  String get refusalSessionGiveBackDone => 'Cette séance a déjà été rendue.';
+
+  @override
+  String get refusalSessionGiveBackRefused =>
+      'La séance n\'a pas pu être rendue.';
+
+  @override
+  String get refusalSessionGiveBackRevoked =>
+      'Cette carte a été retirée : aucune séance ne peut y être rendue.';
+
+  @override
+  String get refusalSessionGiveBackUpcoming =>
+      'Cette réservation est à venir : veuillez plutôt l\'annuler, ce qui rend sa séance.';
+
+  @override
   String get refusalSessionGuestPurchaseOff =>
       'Cet établissement ne vend ses abonnements qu’à ses clients.';
 
@@ -37964,12 +38218,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un intervenant se lie à un membre depuis la fiche du membre.';
 
   @override
+  String get refusalSessionNoRoom => 'Aucune salle n’est libre à cette heure.';
+
+  @override
   String get refusalSessionNotARecurrence =>
       'Cette ligne n\'a pas de séance ce jour-là.';
 
   @override
   String get refusalSessionNotAnEmployee =>
       'Cette personne n’est pas salariée de cette entreprise';
+
+  @override
+  String get refusalSessionNotDelivered =>
+      'Ce praticien ne donne pas ce service.';
 
   @override
   String get refusalSessionNoteNotAssigned =>
@@ -37986,6 +38247,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'Vous ne pouvez réserver que vos propres rendez-vous.';
+
+  @override
+  String get refusalSessionPractitionerBusy =>
+      'Ce praticien n’est pas libre à cette heure.';
 
   @override
   String get refusalSessionPractitionerService =>

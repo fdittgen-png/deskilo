@@ -2431,6 +2431,72 @@ abstract class AppLocalizations {
   /// **'With whom'**
   String get appointmentPractitioner;
 
+  /// the desk's appointments: hand the appointment opened to another practitioner (button and form title)
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign'**
+  String get appointmentReassignAction;
+
+  /// the desk's reassignment refused: the practitioner chosen is not free at the appointment's time, and has no free time ahead; name the practitioner's name, time the appointment's start
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not free at {time}'**
+  String appointmentReassignBusy(String name, String time);
+
+  /// the desk's reassignment refused: the practitioner chosen is not free at the appointment's time; next is their next free time (an hour, or a day and an hour)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not free at {time} — next free: {next}'**
+  String appointmentReassignBusyNext(String name, String time, String next);
+
+  /// the desk's appointments: an appointment was reassigned; service is its service's name, name the practitioner's
+  ///
+  /// In en, this message translates to:
+  /// **'{service} is now with {name}.'**
+  String appointmentReassignDone(String service, String name);
+
+  /// the desk's reassignment form: the room choice that keeps the appointment's own room; room is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {room}'**
+  String appointmentReassignKeepRoom(String room);
+
+  /// the desk's reassignment refused: no room is free at the appointment's time; time its start
+  ///
+  /// In en, this message translates to:
+  /// **'No room is free at {time}'**
+  String appointmentReassignNoRoom(String time);
+
+  /// the desk's reassignment refused: no room of the kind the appointment needs is free at its time; kind is the room kind as the business named it (e.g. treatment), time its start
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} room is free at {time}'**
+  String appointmentReassignNoRoomOfKind(String kind, String time);
+
+  /// the desk's appointments: nobody else gives the service of the appointment opened
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else gives this service.'**
+  String get appointmentReassignNobody;
+
+  /// the desk's reassignment refused: the practitioner chosen does not give the service; name the practitioner's name, service the service's
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not give {service}'**
+  String appointmentReassignNotDelivered(String name, String service);
+
+  /// the desk's reassignment form: what it does; service is the service's name, day the appointment's day, time its start
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.'**
+  String appointmentReassignNote(String service, String day, String time);
+
+  /// the desk's reassignment form: no practitioner chosen yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the practitioner.'**
+  String get appointmentReassignPractitionerMissing;
+
   /// #3637 the service picked
   ///
   /// In en, this message translates to:
@@ -2971,11 +3037,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Admit 1 person asking to join} other{Admit {count} people asking to join}}'**
   String attentionAdmit(int count);
 
+  /// What needs you: the line for links other businesses asked of this one (a customer, a teacher or a supplier), to confirm or refuse
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm or refuse 1 link another business asked for} other{Confirm or refuse {count} links other businesses asked for}}'**
+  String attentionAnswerLinkRequests(int count);
+
+  /// What needs you: the line for data-subject requests (access, erasure...) the business has to answer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Answer 1 personal data request} other{Answer {count} personal data requests}}'**
+  String attentionAnswerRightsRequests(int count);
+
   /// What needs you: the line for purchase documents waiting for my approval
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Decide on 1 purchase document} other{Decide on {count} purchase documents}}'**
   String attentionApprovePurchases(int count);
+
+  /// What needs you: the line for stock counts recorded and waiting for approval
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}'**
+  String attentionApproveStockCounts(int count);
 
   /// Column of what a pending decision is about and since when (#4795)
   ///
@@ -3031,6 +3115,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}'**
   String attentionKeepOriginals(int count);
 
+  /// What needs you: the line for cycle counts whose due day has come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}'**
+  String attentionMakeStockCounts(int count);
+
   /// What needs you: the line for bank statement movements still waiting for a person
   ///
   /// In en, this message translates to:
@@ -3049,6 +3139,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Pay out 1 refund} other{Pay out {count} refunds}}'**
   String attentionPayOutRefunds(int count);
 
+  /// What needs you: the line for stock transfers on their way, to receive
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Receive 1 transfer on its way} other{Receive {count} transfers on their way}}'**
+  String attentionReceiveTransfers(int count);
+
   /// What needs you: the line for accounting connections that need signing in again
   ///
   /// In en, this message translates to:
@@ -3060,6 +3156,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}'**
   String attentionRejectedEInvoices(int count);
+
+  /// What needs you: the line saying my approved assistant access ends soon and should be asked for again
+  ///
+  /// In en, this message translates to:
+  /// **'Your assistant access ends soon: ask for it again'**
+  String get attentionRenewAssistantAccess;
+
+  /// What needs you: the line for goods at or below their reorder point, to order
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Order 1 item at its reorder point} other{Order {count} items at their reorder point}}'**
+  String attentionReorderStock(int count);
 
   /// What needs you: the line for supplier e-invoices received, to match or reject
   ///
@@ -3108,6 +3216,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
+
+  /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
+  String attentionUnreadWork(String part);
 
   /// #2326: attentionWaitingSince
   ///
@@ -18455,6 +18569,36 @@ abstract class AppLocalizations {
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
 
+  /// the customer's pane: a booking that was cancelled in time
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get deskCustomerBookingCancelled;
+
+  /// the customer's pane: a booking cancelled after the deadline
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get deskCustomerBookingCancelledLate;
+
+  /// the customer's pane: a booking whose service name could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get deskCustomerBookingUnnamed;
+
+  /// the customer's pane: the bookings tab when the customer has no session booking
+  ///
+  /// In en, this message translates to:
+  /// **'No session bookings yet.'**
+  String get deskCustomerBookingsNone;
+
+  /// the customer's pane: the tab of what the customer holds (passes, memberships)
+  ///
+  /// In en, this message translates to:
+  /// **'What they hold'**
+  String get deskCustomerTabHolds;
+
   /// the studio's customers table: the chip that keeps the customers holding a pass or a membership
   ///
   /// In en, this message translates to:
@@ -18574,6 +18718,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Desk reservations'**
   String get deskSupplementLabel;
+
+  /// the desk's task: a freeze without both dates, or ending before it starts
+  ///
+  /// In en, this message translates to:
+  /// **'Please give both dates, the last one not before the first.'**
+  String get deskTaskDatesMissing;
+
+  /// the desk's task: a freeze that starts before today
+  ///
+  /// In en, this message translates to:
+  /// **'A freeze starts today or later.'**
+  String get deskTaskDatesPast;
+
+  /// the desk's task: freeze a pass the customer holds for some dates
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get deskTaskFreeze;
+
+  /// the desk's task: the first day of a freeze
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get deskTaskFrom;
+
+  /// the desk's task: a pass was frozen
+  ///
+  /// In en, this message translates to:
+  /// **'The pass is frozen; its end has moved by the frozen days.'**
+  String get deskTaskFrozen;
+
+  /// the desk's task: give back a session a pass paid for
+  ///
+  /// In en, this message translates to:
+  /// **'Give a session back'**
+  String get deskTaskGiveBack;
+
+  /// the desk's task: what giving a session back does, and that no money moves
+  ///
+  /// In en, this message translates to:
+  /// **'The session is restored on the pass. No money is refunded: a refund is made by a credit note on the invoice.'**
+  String get deskTaskGiveBackNote;
+
+  /// the desk's task: grant a session pass to the customer for free
+  ///
+  /// In en, this message translates to:
+  /// **'Grant for free'**
+  String get deskTaskGrant;
+
+  /// the desk's task: a pass was granted to the customer named for free
+  ///
+  /// In en, this message translates to:
+  /// **'Pass granted to {name}.'**
+  String deskTaskGranted(String name);
+
+  /// the desk's task: the field choosing the pass to freeze
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get deskTaskHeld;
+
+  /// the desk's task: the field choosing the product sold or granted
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get deskTaskProduct;
+
+  /// the desk's task: no product chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a product.'**
+  String get deskTaskProductMissing;
+
+  /// the desk's task: why a pass is granted or a session given back
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get deskTaskReason;
+
+  /// the desk's task: no reason given
+  ///
+  /// In en, this message translates to:
+  /// **'Please give a reason.'**
+  String get deskTaskReasonMissing;
+
+  /// the desk's task: the reason is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The reason may have at most {max} character.} other{The reason may have at most {max} characters.}}'**
+  String deskTaskReasonTooLong(int max);
+
+  /// the desk's task: a session was given back; the entitlement is restored and no money moved
+  ///
+  /// In en, this message translates to:
+  /// **'Entitlement restored: the session is back on the pass. No money was refunded.'**
+  String get deskTaskRestored;
+
+  /// the desk's task: sell a session pass to the customer (menu entry, title and button)
+  ///
+  /// In en, this message translates to:
+  /// **'Sell a pass'**
+  String get deskTaskSell;
+
+  /// the desk's task: what selling a pass does
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.'**
+  String get deskTaskSellNote;
+
+  /// the desk's task: the field choosing the session to give back (the pass and the day)
+  ///
+  /// In en, this message translates to:
+  /// **'Session to give back'**
+  String get deskTaskSession;
+
+  /// the desk's task: a pass was sold to the customer named
+  ///
+  /// In en, this message translates to:
+  /// **'Pass sold to {name}. The invoice has been issued.'**
+  String deskTaskSold(String name);
+
+  /// the desk's task: the last day of a freeze
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get deskTaskTo;
+
+  /// the desk's task: no session chosen to give back
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the session to give back.'**
+  String get deskTaskUseMissing;
 
   /// App-bar action emptying the trace buffer and file
   ///
@@ -59219,6 +59495,30 @@ abstract class AppLocalizations {
   /// **'This pass cannot be frozen for these dates.'**
   String get refusalSessionFreezeRefused;
 
+  /// a give-back refused: the session was already given back
+  ///
+  /// In en, this message translates to:
+  /// **'This session has already been given back.'**
+  String get refusalSessionGiveBackDone;
+
+  /// a give-back refused for another reason
+  ///
+  /// In en, this message translates to:
+  /// **'The session could not be given back.'**
+  String get refusalSessionGiveBackRefused;
+
+  /// a give-back refused: the pass was revoked
+  ///
+  /// In en, this message translates to:
+  /// **'This pass has been revoked: no session can be given back on it.'**
+  String get refusalSessionGiveBackRevoked;
+
+  /// a give-back refused: the booking is still to come and is cancelled instead
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is still to come: please cancel it instead, which gives its session back.'**
+  String get refusalSessionGiveBackUpcoming;
+
   /// A purchase refused: the business does not sell passes to people who are not its clients.
   ///
   /// In en, this message translates to:
@@ -59231,6 +59531,12 @@ abstract class AppLocalizations {
   /// **'A practitioner is linked to a member from the member\'s own record.'**
   String get refusalSessionMemberLink;
 
+  /// a session refusal: no room of the kind needed is free at that time
+  ///
+  /// In en, this message translates to:
+  /// **'No room is free at that time.'**
+  String get refusalSessionNoRoom;
+
   /// #3631 a refusal of the timetable: refusalSessionNotARecurrence
   ///
   /// In en, this message translates to:
@@ -59242,6 +59548,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This person is not an employee of this business'**
   String get refusalSessionNotAnEmployee;
+
+  /// a session refusal: the practitioner chosen does not give the service
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not give this service.'**
+  String get refusalSessionNotDelivered;
 
   /// #5253 refusal DKO14 not_assigned: the note of a session the caller does not give, without the booking rights
   ///
@@ -59266,6 +59578,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// a session refusal: the practitioner chosen is not free at that time
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner is not free at that time.'**
+  String get refusalSessionPractitionerBusy;
 
   /// #3630 the refusal of the session model (1065): refusalSessionPractitionerService
   ///
