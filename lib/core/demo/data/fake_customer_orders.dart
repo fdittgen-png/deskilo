@@ -280,9 +280,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
-      ..lines = _withIds(input.lines);
-    // as the server: a line keeps the quote line it came from by its identity, a removed line takes its link with it
-    rev.origins = {for (final l in rev.lines) l.lineId!: ?rev.origins[l.lineId]};
+      ..lines = _withIds(input.lines)
+      // as the server: a line keeps the quote line it came from by its identity
+      ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
     if (input.header case final header?) {

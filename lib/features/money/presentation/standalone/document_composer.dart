@@ -282,12 +282,7 @@ class DocumentComposer extends ConsumerWidget {
         section(Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
         for (final (i, line) in draft.lines.indexed) ...[
-          // #4996 -- a quotation's or an order's line shows its number and moves up and down, its facts beside them
-          if (draft.numberStep != null)
-            LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged,
-                facts: lineFacts?.call(line) ?? const [])
-          else if (lineFacts?.call(line) case final facts? when facts.isNotEmpty)
-            LineFactsArea(key: ValueKey('$p-line-$i-facts'), facts: facts),
+          _lineHead(i, line),
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
@@ -323,6 +318,25 @@ class DocumentComposer extends ConsumerWidget {
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
       ],
     );
+  }
+
+  /// What stands above line [i]'s editor: its number, its move controls and its facts for a quotation or an order
+  /// (#4996), else its facts alone, else nothing.
+  Widget _lineHead(int i, StandaloneLineForm line) {
+    final p = words.keyPrefix;
+    final facts = lineFacts?.call(line) ?? const <LineFact>[];
+    if (draft.numberStep != null) {
+      return LineNumberBar(
+        key: ValueKey('$p-line-number-$i'),
+        keyPrefix: p,
+        draft: draft,
+        index: i,
+        enabled: !locked,
+        onChanged: onChanged,
+        facts: facts,
+      );
+    }
+    return LineFactsArea(key: ValueKey('$p-line-$i-facts'), facts: facts);
   }
 
   /// The document's two dates, side by side.
