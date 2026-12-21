@@ -30,6 +30,9 @@
 // them merge cleanly; two pull requests raising the SAME file still
 // collide, which is right — the combined count needs a new number.
 // The last test below holds the layout.
+//
+// Demo seed data has no line limit: owner, 20 Dec. A Demo file (a lib/ Dart
+// file under a demo/ folder or named demo_*.dart) is not measured.
 
 import 'dart:io';
 
