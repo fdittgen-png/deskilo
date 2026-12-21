@@ -82,13 +82,16 @@ class WorkspaceParameterTiles {
   Widget _general(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'general', title: l10n.uxWorkspaceGeneral, icon: Icons.location_on_outlined, initiallyExpanded: true, children: [
                   _withDot(
-                    CountryField(
-                      controller: form.country,
-                      textKey: const Key('workspaceSettingsCountry'),
-                      label: l10n.workspaceCountryLabel,
-                      error: form.countryError,
-                      enabled: !busy,
-                      onPicked: onCountryPicked,
+                    ValueListenableBuilder<String?>(
+                      valueListenable: form.countryError,
+                      builder: (context, error, _) => CountryField(
+                        controller: form.country,
+                        textKey: const Key('workspaceSettingsCountry'),
+                        label: l10n.workspaceCountryLabel,
+                        error: error,
+                        enabled: !busy,
+                        onPicked: onCountryPicked,
+                      ),
                     ),
                     helpTopic,
                     anchor: HelpAnchor.workspaceCountry,

@@ -97,8 +97,9 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
   /// the list does not offer it.
   late final String _storedCountry;
 
-  /// Why the country cannot be saved as the lookup holds it.
-  String? _countryError;
+  /// Why the country cannot be saved as the lookup holds it; a notifier,
+  /// so the field shows it without rebuilding the dialog.
+  final _countryError = ValueNotifier<String?>(null);
   bool _saving = false;
 
   @override
@@ -118,6 +119,7 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
     _controller.dispose();
     _vatId.dispose();
     _country.dispose();
+    _countryError.dispose();
     super.dispose();
   }
 
@@ -129,7 +131,7 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
     // A text that names no country is refused; the stored country is saved
     // as it was read, listed or not.
     if (country != _storedCountry && !isKnownOrEmptyCountry(country, list: CountryList.postal)) {
-      setState(() => _countryError = l10n.masterDataUnlisted);
+      _countryError.value = l10n.masterDataUnlisted;
       return;
     }
     setState(() => _saving = true);
@@ -178,15 +180,16 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
             // business.
             // An address names any country of the postal list; a stored
             // country the list does not offer is shown and saved unchanged.
-            CountryField(
-              controller: _country,
-              textKey: const ValueKey('address-country'),
-              label: l10n.workspaceCountryLabel,
-              list: CountryList.postal,
-              error: _countryError,
-              onChanged: (_) {
-                if (_countryError != null) setState(() => _countryError = null);
-              },
+            ValueListenableBuilder<String?>(
+              valueListenable: _countryError,
+              builder: (context, error, _) => CountryField(
+                controller: _country,
+                textKey: const ValueKey('address-country'),
+                label: l10n.workspaceCountryLabel,
+                list: CountryList.postal,
+                error: error,
+                onChanged: (_) => _countryError.value = null,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             AppTextField(

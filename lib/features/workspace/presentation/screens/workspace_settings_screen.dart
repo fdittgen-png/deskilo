@@ -348,7 +348,8 @@ class _WorkspaceSettingsScreenState
       code,
     );
     if (lost.isNotEmpty && !await confirmCountryChange(context, code, lost)) {
-      _update(_form.showAcceptedCountry);
+      // The lookup follows its controller: no rebuild of the screen needed.
+      _form.showAcceptedCountry();
       return;
     }
     _update(() => _form.pickCountry(code));
@@ -361,7 +362,7 @@ class _WorkspaceSettingsScreenState
     final pending = _form.unsettledCountry;
     if (pending == null) return true;
     if (pending.isEmpty) {
-      _update(() => _form.countryError = context.l10n.masterDataUnlisted);
+      _form.countryError.value = context.l10n.masterDataUnlisted;
       return false;
     }
     await _confirmCountryPick(pending);

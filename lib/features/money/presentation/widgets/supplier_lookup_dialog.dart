@@ -132,8 +132,12 @@ class _Problem {
 class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
   late final FormControllers _fields = FormControllers({
     'identifier': widget.identifier,
-    'country': widget.countryCode.trim().toUpperCase(),
   });
+
+  /// What the country lookup holds: a code, or a text that names none.
+  late final TextEditingController _countryText = TextEditingController(
+    text: widget.countryCode.trim().toUpperCase(),
+  );
   bool _busy = false;
   String? _identifierError;
   String? _countryError;
@@ -142,13 +146,14 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
   /// The country the lookup holds, as a code; null while it is empty. A
   /// country the registries do not cover is kept, and gets its answer.
   String? get _country {
-    final code = _fields.text('country').toUpperCase();
+    final code = _countryText.text.trim().toUpperCase();
     return code.isEmpty ? null : code;
   }
 
   @override
   void dispose() {
     _fields.dispose();
+    _countryText.dispose();
     super.dispose();
   }
 
@@ -318,7 +323,7 @@ class _SupplierLookupDialogState extends ConsumerState<_SupplierLookupDialog> {
             // name is offered, so a country no registry covers can be picked
             // and gets its honest answer.
             CountryField(
-              controller: _fields['country'],
+              controller: _countryText,
               textKey: const ValueKey('supplier-lookup-country'),
               label: l10n.workspaceCountryLabel,
               list: CountryList.postal,

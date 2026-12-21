@@ -89,8 +89,9 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   /// person is typing.
   late final TextEditingController _countryText;
 
-  /// Why the country cannot be saved as the lookup holds it.
-  String? _countryError;
+  /// Why the country cannot be saved as the lookup holds it; a notifier,
+  /// so the field shows it without rebuilding the form.
+  final _countryError = ValueNotifier<String?>(null);
   // #3649 -- the region's code, and why it cannot be saved.
   late String _region;
   String? _regionError;
@@ -148,6 +149,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     }
     _phoneCountry.dispose();
     _countryText.dispose();
+    _countryError.dispose();
     super.dispose();
   }
 
@@ -156,7 +158,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   Future<void> _save() async {
     final country = _countryProblem();
     if (country != null) {
-      setState(() => _countryError = country);
+      _countryError.value = country;
       return;
     }
     if (_phone.text.trim() != widget.initial.phone.trim()) {
@@ -208,7 +210,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   /// A new country keeps the region only when it has one by that code; the
   /// country's error, if any, goes with the old value.
   void _setCountry(String? country) {
-    _countryError = null;
+    _countryError.value = null;
     final names = postalLayoutOf(country ?? '').region?.names ?? const {};
     final keep = names.isEmpty || names.containsKey(_region);
     _setRegion(keep ? _region : '', country: country);
@@ -291,14 +293,17 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       // A person lives anywhere: the address names any country of the
       // postal list, not only one a business may be based in.
-      child: CountryField(
-        controller: _countryText,
-        textKey: const ValueKey('personal-info-country'),
-        label: l10n.workspaceCountryLabel,
-        list: CountryList.postal,
-        error: _countryError,
-        enabled: !widget.saving,
-        onPicked: _setCountry,
+      child: ValueListenableBuilder<String?>(
+        valueListenable: _countryError,
+        builder: (context, error, _) => CountryField(
+          controller: _countryText,
+          textKey: const ValueKey('personal-info-country'),
+          label: l10n.workspaceCountryLabel,
+          list: CountryList.postal,
+          error: error,
+          enabled: !widget.saving,
+          onPicked: _setCountry,
+        ),
       ),
     ),
     AddressRegionField(

@@ -99,7 +99,7 @@ abstract final class AddHouseForm {
         validate: () => {
           if (fields['name'].text.trim().isEmpty)
             'name': l10n.organisationRefusedNoName,
-          if (fields['country'].text.trim() != country.code)
+          if (fields.text('country') != country.code)
             'country': l10n.masterDataUnlisted,
         },
         onSubmit: () async {

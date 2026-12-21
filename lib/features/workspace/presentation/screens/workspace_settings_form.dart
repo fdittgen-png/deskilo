@@ -34,8 +34,8 @@ class WorkspaceSettingsForm {
   final country = TextEditingController();
 
   /// Why the country cannot be saved as the lookup holds it; null when it
-  /// can.
-  String? countryError;
+  /// can. A notifier, so the field shows it without rebuilding the screen.
+  final countryError = ValueNotifier<String?>(null);
   // #486 — the workspace's own language ('' = sender's app language)
   // and the per-language invitation drafts the chips page through.
   String defaultLocale = '';
@@ -67,7 +67,7 @@ class WorkspaceSettingsForm {
     _seeded = true;
     countryCode = workspace.countryCode;
     country.text = workspace.countryCode;
-    countryError = null;
+    countryError.value = null;
     currency.text = workspace.currencyCode;
     timezone.text = workspace.timezone;
     // #486 — one draft per language (invitationDraftsOf).
@@ -139,7 +139,7 @@ class WorkspaceSettingsForm {
   void pickCountry(String code) {
     countryCode = code;
     this.country.text = code;
-    countryError = null;
+    countryError.value = null;
     // #5115 -- only a listed country re-defaults them; nothing is read from another
     final country = CountryCatalog.lookup(code);
     if (country == null) return;
@@ -186,6 +186,7 @@ class WorkspaceSettingsForm {
 
   void dispose() {
     country.dispose();
+    countryError.dispose();
     currency.dispose();
     timezone.dispose();
     whatsappGroup.dispose();
