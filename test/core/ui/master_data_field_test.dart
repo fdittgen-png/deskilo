@@ -109,6 +109,61 @@ void main() {
     expect(find.byKey(const ValueKey('master-data-option-CHF')), findsOneWidget);
   });
 
+  group('a text typed and not yet left is taken when the form saves', () {
+    // The focus stays in the lookup throughout: on a phone, tapping Save
+    // does not move it, so the form's save or validation settles the text.
+    Future<(GlobalKey<FormState>, List<String>)> pumpInForm(WidgetTester tester) async {
+      final form = GlobalKey<FormState>();
+      final picked = <String>[];
+      await tester.pumpWidget(
+        _host(
+          Form(
+            key: form,
+            child: CountryField(
+              textKey: _key,
+              controller: TextEditingController(),
+              label: 'Country',
+              onPicked: picked.add,
+            ),
+          ),
+        ),
+      );
+      return (form, picked);
+    }
+
+    testWidgets('saving the form settles a typed code', (tester) async {
+      final (form, picked) = await pumpInForm(tester);
+      await tester.enterText(find.byKey(_key), 'fr');
+      await tester.pump();
+      expect(picked, isEmpty, reason: 'still typing, the field has the focus');
+      form.currentState!.save();
+      expect(picked, ['FR']);
+      form.currentState!.save();
+      expect(picked, ['FR'], reason: 'a settled code is not reported again');
+    });
+
+    testWidgets('validating the form settles a typed code and refuses '
+        'nothing itself', (tester) async {
+      final (form, picked) = await pumpInForm(tester);
+      await tester.enterText(find.byKey(_key), 'Switzerland');
+      await tester.pump();
+      expect(form.currentState!.validate(), isTrue);
+      expect(picked, ['CH']);
+    });
+
+    testWidgets('a partial text shows its error once the form checked it, '
+        'and nothing is reported', (tester) async {
+      final (form, picked) = await pumpInForm(tester);
+      await tester.enterText(find.byKey(_key), 'Swi');
+      await tester.pump();
+      expect(find.text('This is not a valid entry. Pick one from the list.'), findsNothing);
+      form.currentState!.save();
+      await tester.pump();
+      expect(picked, isEmpty);
+      expect(find.text('This is not a valid entry. Pick one from the list.'), findsOneWidget);
+    });
+  });
+
   testWidgets('no overflow at 320 px', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;

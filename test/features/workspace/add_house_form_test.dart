@@ -194,6 +194,58 @@ void main() {
     expect(requests, isEmpty);
   });
 
+  group('a lookup typed and not yet left is taken when the button is '
+      'pressed', () {
+    // The focus stays in the lookup typed last: on a phone, pressing the
+    // button does not move it.
+    const currency = ValueKey('house-add-currency');
+    const language = ValueKey('house-add-language');
+
+    Future<void> nameAndType(WidgetTester tester, Key lookup, String text) async {
+      await tester.enterText(find.byKey(const ValueKey('house-add-name')), 'Atelier Genève');
+      await tester.enterText(countryLookupText(lookup), text);
+      await tester.pump();
+    }
+
+    Future<void> submit(WidgetTester tester) async {
+      await tester.tap(find.byKey(const ValueKey('house-add-submit')), warnIfMissed: false);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a typed currency code is saved', (tester) async {
+      final (_, requests, _) = await _open(tester);
+      await nameAndType(tester, currency, 'chf');
+      await submit(tester);
+      expect(requests.single.currency, 'CHF');
+    });
+
+    testWidgets('a typed language code is saved', (tester) async {
+      final (_, requests, _) = await _open(tester);
+      await nameAndType(tester, language, 'it');
+      await submit(tester);
+      expect(requests.single.language, 'it');
+    });
+
+    testWidgets('a typed country is taken as a pick: the house is made in '
+        'it, with the currency it proposes', (tester) async {
+      final (_, requests, _) = await _open(tester);
+      await nameAndType(tester, const ValueKey('house-add-country'), 'ch');
+      await submit(tester);
+      expect(requests.single.country, 'CH');
+      expect(requests.single.currency, 'CHF');
+    });
+
+    testWidgets('a typed text that names no language is not sent, and the '
+        'lookup says why', (tester) async {
+      final (_, requests, _) = await _open(tester);
+      await nameAndType(tester, language, 'Ita');
+      expect(find.text(_en.masterDataUnknownCode), findsNothing, reason: 'still typing');
+      await submit(tester);
+      expect(requests, isEmpty);
+      expect(find.text(_en.masterDataUnknownCode), findsOneWidget);
+    });
+  });
+
   testWidgets('only the head\'s owner makes a house, and the refusal is said', (
     tester,
   ) async {
