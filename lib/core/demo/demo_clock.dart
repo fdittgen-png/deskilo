@@ -8,7 +8,9 @@
 // 22:00–03:00 and "now" at 19:00, after closing. Every seeded instant
 // that names an hour goes through [demoAt], and the demo's "now" is
 // 10:00 in Paris on the fixture day, whatever the device's zone.
-import 'package:timezone/data/latest.dart' as tzdata;
+// The whole database, links included: loading it replaces the process-wide one, and a smaller one
+// (latest.dart) would drop every link name, UTC among them, for every later reader of the app.
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../trace/trace_logger.dart';

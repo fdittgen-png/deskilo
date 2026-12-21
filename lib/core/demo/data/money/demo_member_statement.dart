@@ -13,7 +13,9 @@ import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+// The whole database, links included: loading it replaces the process-wide one, and a smaller one
+// (latest.dart) would drop every link name, UTC among them, for every later reader of the app.
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../credit_repository.dart';
