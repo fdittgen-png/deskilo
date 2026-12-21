@@ -162,7 +162,7 @@ revoke execute on function public.customer_order_header_defaults(uuid, uuid) fro
 -- and the version to edit next. Refused: an unknown customer (DKI01), an unknown order (DKQ01), another customer, no
 -- open draft (DKQ03), a stale draft (DKQ02), an invalid field or header key, a line naming a currency (DKQ06). Restated
 -- whole: a third patch of its body would be one too many to read.
--- restates 1240: 16 of 90 lines change
+-- restates 1240: 14 of 90 lines change
 create or replace function public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid,
   p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text,
   p_notes text, p_lines jsonb, p_header jsonb default null)
