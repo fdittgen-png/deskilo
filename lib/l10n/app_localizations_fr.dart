@@ -37452,6 +37452,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get refusalSessionClosedDay => 'L\'entreprise est fermée ce jour-là.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Une indemnité n\'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.';
+
+  @override
   String get refusalSessionConsent =>
       'Seul l\'intervenant peut accepter de figurer sur la page publique.';
 
@@ -41362,6 +41366,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Vous avez une place';
+
+  @override
+  String get sessionBusinessCancelAction =>
+      'Annuler au nom de l\'établissement';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'L\'établissement annule la réservation de $person. Une annulation par l\'établissement n\'est jamais tardive et ne coûte rien à la personne.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Indemnité (arrhes)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'Le versement est constitué d\'arrhes : l\'établissement qui annule en doit autant en plus. Prérempli avec $amount ; vous pouvez le réduire.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Au plus $amount, le montant des arrhes.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'Le versement de $amount est rendu en totalité par un avoir.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Un versement payé est rendu en totalité par un avoir.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'La réservation de $person est annulée.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'La réservation de $person est annulée et l\'indemnité est créditée.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Annuler la réservation';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Annuler cette réservation au nom de l\'établissement';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'Ce que rend cette annulation n\'a pas pu être lu. Veuillez réessayer.';
 
   @override
   String get sessionClientChange => 'Changer';

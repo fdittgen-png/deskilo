@@ -236,6 +236,21 @@ class InMemorySessionRoster implements SessionRosterPort {
     );
   }
 
+  /// The place of [bookingId] taken off its session, as a cancelled booking leaves the server's roster; false when no
+  /// session holds it (already cancelled, or unknown). The business's cancel sheet in memory calls it.
+  bool dropPlace(String bookingId) {
+    for (final s in _sessions.values) {
+      if (s.places.any((p) => p.bookingId == bookingId)) {
+        _sessions[s.sessionId] = s.withPlaces([
+          for (final p in s.places)
+            if (p.bookingId != bookingId) p,
+        ]);
+        return true;
+      }
+    }
+    return false;
+  }
+
   (SessionRoster, RosterPlace) _find(String bookingId) {
     for (final s in _sessions.values) {
       for (final p in s.places) {

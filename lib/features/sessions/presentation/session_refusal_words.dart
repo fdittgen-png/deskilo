@@ -95,6 +95,7 @@ String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? 
   SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
   SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
   SessionBookingRefusal.clientName => l10n.refusalSessionClientName,
+  SessionBookingRefusal.compensation => l10n.refusalSessionCompensation,
   // not bookable, and the purchase reasons answered above
   _ => l10n.refusalSessionBookingNotBookable,
 };

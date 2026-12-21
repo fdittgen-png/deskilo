@@ -132,7 +132,8 @@ select is((select format('%s %s %s %s', s.state, s.offered_price_minor, s.curren
           'held_for_payment 6000 EUR t', 'the session is held for 30 minutes at most, its price frozen');
 select is((select format('%s %s %s %s', i.total_cents, i.lines -> 0 ->> 'label', i.source, m.id = pg_temp.u(202))
              from public.invoices i join public.members m on m.id = i.member_id where i.id = (pg_temp.dep('09:00', 2)).invoice_id),
-          '1500 Acompte : Massage standalone t', 'a quarter of the price is invoiced to Bruno as one line, in French');
+          '1500 Arrhes : Massage standalone t',
+          'a quarter of the price is invoiced to Bruno as one line, in French, named as France names a deposit: arrhes');
 select is(pg_temp.times(3), '10:30,11:00,11:30,12:00', 'the held time is offered to nobody else');
 select is(pg_temp.f(pg_temp.run_as(2, pg_temp.book(101, 902, 301, '09:00', 202)), 'replayed'), 'true',
           'the same request answers once');

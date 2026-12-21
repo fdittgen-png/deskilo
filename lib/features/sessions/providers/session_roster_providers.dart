@@ -8,13 +8,17 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider, workspaceContextProvider;
+import '../application/business_cancel_commands.dart';
 import '../application/roster_outbox.dart';
 import '../application/session_roster_commands.dart';
+import '../data/in_memory_business_cancel.dart';
 import '../data/in_memory_session_roster.dart';
 import '../data/in_memory_session_substitute.dart';
 import '../data/prefs_roster_outbox_store.dart';
+import '../data/supabase_business_cancel.dart';
 import '../data/supabase_session_roster.dart';
 import '../data/supabase_session_substitute.dart';
+import '../domain/business_cancel.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_substitute.dart';
@@ -31,6 +35,27 @@ final sessionSubstitutePortProvider = Provider<SessionSubstitutePort>(
     _ => SupabaseSessionSubstitute(ref.watch(selectedWorkspaceClientProvider)),
   },
 );
+
+/// Where the business's cancel sheet reads its offer and cancels: the server, or in memory beside the Demo's rosters.
+/// Tests put a server of their own here.
+@visibleForTesting
+final businessCancelPortProvider = Provider<BusinessCancelPort>(
+  (ref) => switch (ref.watch(sessionRosterPortProvider)) {
+    final InMemorySessionRoster roster => InMemoryBusinessCancel(roster),
+    _ => SupabaseBusinessCancel(ref.watch(selectedWorkspaceClientProvider)),
+  },
+);
+
+/// The commands of the business's cancel sheet: one per port, so a lost answer is recovered with the same request id.
+final businessCancelCommandsProvider = Provider<BusinessCancelCommands>(
+  (ref) => BusinessCancelCommands(ref.watch(businessCancelPortProvider)),
+);
+
+/// What the business's cancel sheet offers for one booking, read when the sheet opens.
+final businessCancelOfferProvider = FutureProvider.autoDispose
+    .family<BusinessCancelOffer, ({String workspaceId, String bookingId})>(
+      (ref, key) => ref.watch(businessCancelPortProvider).offer(key.workspaceId, bookingId: key.bookingId),
+    );
 
 /// The commands of the roster pages: one per port, so a lost answer is recovered with the same request id.
 final sessionRosterCommandsProvider = Provider<SessionRosterCommands>(

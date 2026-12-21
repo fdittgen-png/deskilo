@@ -37346,6 +37346,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get refusalSessionClosedDay => 'L\'attività è chiusa quel giorno.';
 
   @override
+  String get refusalSessionCompensation =>
+      'Un indennizzo è concesso solo su una caparra pagata, al massimo il suo importo, da chi emette le fatture.';
+
+  @override
   String get refusalSessionConsent =>
       'Solo il professionista può acconsentire a comparire nella pagina pubblica.';
 
@@ -41246,6 +41250,57 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Ha un posto';
+
+  @override
+  String get sessionBusinessCancelAction => 'Annulla a nome dell\'attività';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'L\'attività annulla la prenotazione di $person. Un annullamento dell\'attività non è mai tardivo e non costa nulla alla persona.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Indennizzo (caparra)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'L\'acconto è una caparra: l\'attività che annulla ne deve altrettanto. Precompilato con $amount; può ridurlo.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'Al massimo $amount, l\'importo della caparra.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'L\'acconto di $amount viene restituito per intero con una nota di credito.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'Un acconto pagato viene restituito per intero con una nota di credito.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return 'La prenotazione di $person è annullata.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return 'La prenotazione di $person è annullata e l\'indennizzo accreditato.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Annulla la prenotazione';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Annulla questa prenotazione a nome dell\'attività';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'Non è stato possibile leggere cosa restituisce questo annullamento. Riprovi.';
 
   @override
   String get sessionClientChange => 'Cambia';

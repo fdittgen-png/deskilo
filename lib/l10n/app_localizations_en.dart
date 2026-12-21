@@ -37025,6 +37025,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalSessionClosedDay => 'The business is closed on that day.';
 
   @override
+  String get refusalSessionCompensation =>
+      'A compensation is given only on paid arrhes, at most their amount, by someone who issues invoices.';
+
+  @override
   String get refusalSessionConsent =>
       'Only the practitioner can agree to appear on the public page.';
 
@@ -40883,6 +40887,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'You have a place';
+
+  @override
+  String get sessionBusinessCancelAction => 'Cancel for the business';
+
+  @override
+  String sessionBusinessCancelBody(String person) {
+    return 'The business cancels $person\'s booking. A cancellation by the business is never late and costs the person nothing.';
+  }
+
+  @override
+  String get sessionBusinessCancelCompensation => 'Compensation (arrhes)';
+
+  @override
+  String sessionBusinessCancelCompensationHelp(String amount) {
+    return 'The deposit is arrhes: the business that cancels owes as much again. Prefilled with $amount; you may lower it.';
+  }
+
+  @override
+  String sessionBusinessCancelCompensationOver(String amount) {
+    return 'At most $amount, the amount of the arrhes.';
+  }
+
+  @override
+  String sessionBusinessCancelDepositReturned(String amount) {
+    return 'The deposit of $amount is returned in full by a credit note.';
+  }
+
+  @override
+  String get sessionBusinessCancelDepositReturnedAny =>
+      'A paid deposit is returned in full by a credit note.';
+
+  @override
+  String sessionBusinessCancelDone(String person) {
+    return '$person\'s booking is cancelled.';
+  }
+
+  @override
+  String sessionBusinessCancelDoneCompensated(String person) {
+    return '$person\'s booking is cancelled and the compensation is credited.';
+  }
+
+  @override
+  String get sessionBusinessCancelSubmit => 'Cancel the booking';
+
+  @override
+  String get sessionBusinessCancelTitle =>
+      'Cancel this booking for the business';
+
+  @override
+  String get sessionBusinessCancelUnreadable =>
+      'What this cancellation returns could not be read. Please try again.';
 
   @override
   String get sessionClientChange => 'Change';

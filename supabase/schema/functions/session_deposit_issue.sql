@@ -18,8 +18,9 @@ begin
   insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines)
   values (p_session.workspace_id, p_booking.member_id, v_today, v_today, jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
     'line_id', gen_random_uuid(),
-    'description', public.deposit_line_label(v_svc.name,
-                     (select nullif(w.default_locale, '') from public.workspaces w where w.id = p_session.workspace_id)),
+    'description', public.deposit_document_label(v_svc.name,
+                     (select nullif(w.default_locale, '') from public.workspaces w where w.id = p_session.workspace_id),
+                     public.deposit_is_arrhes(p_session.workspace_id)),
     'quantity', '1', 'unit_price', trim_scale(p_amount::numeric / power(10::numeric, v_digits))::text,
     'basis', 'gross', 'supply', 'general', 'base_quantity', '1',
     'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'H87'),

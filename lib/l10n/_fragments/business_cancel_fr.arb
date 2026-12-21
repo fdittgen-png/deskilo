@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "sessionBusinessCancelAction": "Annuler au nom de l'établissement",
+  "sessionBusinessCancelTitle": "Annuler cette réservation au nom de l'établissement",
+  "sessionBusinessCancelBody": "L'établissement annule la réservation de {person}. Une annulation par l'établissement n'est jamais tardive et ne coûte rien à la personne.",
+  "sessionBusinessCancelDepositReturned": "Le versement de {amount} est rendu en totalité par un avoir.",
+  "sessionBusinessCancelDepositReturnedAny": "Un versement payé est rendu en totalité par un avoir.",
+  "sessionBusinessCancelCompensation": "Indemnité (arrhes)",
+  "sessionBusinessCancelCompensationHelp": "Le versement est constitué d'arrhes : l'établissement qui annule en doit autant en plus. Prérempli avec {amount} ; vous pouvez le réduire.",
+  "sessionBusinessCancelCompensationOver": "Au plus {amount}, le montant des arrhes.",
+  "sessionBusinessCancelSubmit": "Annuler la réservation",
+  "sessionBusinessCancelDone": "La réservation de {person} est annulée.",
+  "sessionBusinessCancelDoneCompensated": "La réservation de {person} est annulée et l'indemnité est créditée.",
+  "sessionBusinessCancelUnreadable": "Ce que rend cette annulation n'a pas pu être lu. Veuillez réessayer.",
+  "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures."
+}

@@ -41,4 +41,17 @@ void main() {
     expect(set.keptDepositSuggestion('ES'), 'returned', reason: 'a row that says no suggests nothing');
     expect(set.keptDepositSuggestion('DE'), 'returned', reason: 'no row: returned');
   });
+
+  test('a deposit is arrhes only where the country says so', () {
+    Map<String, Object?> row(String country, {bool supported = true}) => {
+          'domain': 'issuing_gate', 'country': country, 'key': 'appointment_deposit_arrhes', 'valid_from': '1900-01-01',
+          'valid_to': null,
+          'value': {'supported': supported, 'requires_tax_number': false, 'national_channel_required': false},
+          'source': 'test', 'confirmed': true,
+        };
+    final set = TaxReferenceSet.parse([row('FR'), row('ES', supported: false)]);
+    expect(set.depositIsArrhes('fr'), isTrue);
+    expect(set.depositIsArrhes('GB'), isFalse, reason: 'no row: an ordinary deposit');
+    expect(set.depositIsArrhes('ES'), isFalse, reason: 'a row that says no');
+  });
 }
