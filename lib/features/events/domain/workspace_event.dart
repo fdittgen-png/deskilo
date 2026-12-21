@@ -181,6 +181,13 @@ enum EventType {
   /// read and decide it; the session keeps its practitioner until a planner changes it (1221).
   sessionSubstitute('session_substitute'),
 
+  /// What whoever teaches a session is told, in their own account only: somebody took a place after the cancellation
+  /// deadline, somebody cancelled their own place after it, or the session was called off because fewer people booked
+  /// than its smallest number (that one names no booking). The entry leads to the session's people. Nobody decides it.
+  sessionBookedLate('session_booked_late'),
+  sessionCancelledLate('session_cancelled_late'),
+  sessionBelowMinimum('session_below_minimum'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

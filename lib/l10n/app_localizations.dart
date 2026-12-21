@@ -23551,17 +23551,35 @@ abstract class AppLocalizations {
   /// **'{name} ×{quantity} — {amount}'**
   String eventServiceChargeTitle(String name, int quantity, String amount);
 
+  /// the account entry of whoever teaches: the session was called off at its check time, too few people booked
+  ///
+  /// In en, this message translates to:
+  /// **'Your session was called off: fewer people booked than its smallest number'**
+  String get eventSessionBelowMinimum;
+
   /// #3639 the account entry: a booking is confirmed (its time follows)
   ///
   /// In en, this message translates to:
   /// **'Your place in this session is booked'**
   String get eventSessionBooked;
 
+  /// the account entry of whoever teaches: a place taken after the cancellation deadline; it opens the session's people
+  ///
+  /// In en, this message translates to:
+  /// **'Someone booked a place in your session after its cancellation deadline: open its people'**
+  String get eventSessionBookedLate;
+
   /// #3639 the account entry: a session the person booked was called off
   ///
   /// In en, this message translates to:
   /// **'A session you booked was called off'**
   String get eventSessionCalledOff;
+
+  /// the account entry of whoever teaches: a person cancelled their place after the cancellation deadline; it opens the session's people
+  ///
+  /// In en, this message translates to:
+  /// **'Someone cancelled their place in your session after its cancellation deadline: open its people'**
+  String get eventSessionCancelledLate;
 
   /// #3635 events feed: who reported a late check-in to which class (the person it is for follows)
   ///
@@ -23875,17 +23893,35 @@ abstract class AppLocalizations {
   /// **'Service'**
   String get eventTypeServiceCharge;
 
+  /// the type of an account entry for whoever teaches: a session called off below its smallest number
+  ///
+  /// In en, this message translates to:
+  /// **'Too few booked'**
+  String get eventTypeSessionBelowMinimum;
+
   /// #3639 the type of an account entry
   ///
   /// In en, this message translates to:
   /// **'Session booked'**
   String get eventTypeSessionBooked;
 
+  /// the type of an account entry for whoever teaches: a place taken after the cancellation deadline
+  ///
+  /// In en, this message translates to:
+  /// **'Booked at short notice'**
+  String get eventTypeSessionBookedLate;
+
   /// #3639 the type of an account entry
   ///
   /// In en, this message translates to:
   /// **'Session called off'**
   String get eventTypeSessionCalledOff;
+
+  /// the type of an account entry for whoever teaches: a place cancelled after the cancellation deadline
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled at short notice'**
+  String get eventTypeSessionCancelledLate;
 
   /// #3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts
   ///
@@ -27874,7 +27910,7 @@ abstract class AppLocalizations {
   /// #3639 what the feature does
   ///
   /// In en, this message translates to:
-  /// **'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.'**
+  /// **'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.'**
   String get featureSessionNoticesDesc;
 
   /// #3639 the feature: what a person who booked a session is told
@@ -66057,11 +66093,29 @@ abstract class AppLocalizations {
   /// **'Written by {name}, {when}'**
   String sessionNoteWrittenBy(String name, String when);
 
+  /// a switch offered to whoever teaches: told of a session called off for too few people
+  ///
+  /// In en, this message translates to:
+  /// **'One of my sessions is called off for too few people'**
+  String get sessionNoticeBelowMinimum;
+
   /// #3639 a switch: told when a booking is confirmed
   ///
   /// In en, this message translates to:
   /// **'When a booking is confirmed'**
   String get sessionNoticeBooked;
+
+  /// a switch offered to whoever teaches: told of a place taken at short notice
+  ///
+  /// In en, this message translates to:
+  /// **'Someone books one of my sessions at short notice'**
+  String get sessionNoticeBookedLate;
+
+  /// a switch offered to whoever teaches: told of a place cancelled at short notice
+  ///
+  /// In en, this message translates to:
+  /// **'Someone cancels a place in one of my sessions at short notice'**
+  String get sessionNoticeCancelledLate;
 
   /// #3639 a switch: a reminder before a session starts
   ///

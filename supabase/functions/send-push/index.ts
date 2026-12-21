@@ -56,6 +56,10 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_called_off: "A session you booked was called off.",
     // #3636 -- a booked session moved with its people by the planner.
     session_moved: "A session you booked has moved.",
+    // What whoever teaches a session is told: never who, nor which session or when.
+    session_booked_late: "Someone booked one of your sessions at short notice.",
+    session_cancelled_late: "Someone cancelled a place in one of your sessions at short notice.",
+    session_below_minimum: "One of your sessions was called off: too few people booked.",
     update: "You have an update.",
   },
   fr: {
@@ -70,6 +74,9 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_place_offered: "Une place vous est réservée.",
     session_called_off: "Une séance que vous aviez réservée est annulée.",
     session_moved: "Une séance que vous aviez réservée a été déplacée.",
+    session_booked_late: "Quelqu'un a réservé une de vos séances au dernier moment.",
+    session_cancelled_late: "Quelqu'un a annulé sa place dans une de vos séances au dernier moment.",
+    session_below_minimum: "Une de vos séances est annulée : trop peu d'inscrits.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -84,6 +91,9 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_place_offered: "Ein Platz wird für Sie freigehalten.",
     session_called_off: "Eine gebuchte Einheit wurde abgesagt.",
     session_moved: "Eine gebuchte Einheit wurde verlegt.",
+    session_booked_late: "Jemand hat kurzfristig eine Ihrer Einheiten gebucht.",
+    session_cancelled_late: "Jemand hat kurzfristig einen Platz in einer Ihrer Einheiten storniert.",
+    session_below_minimum: "Eine Ihrer Einheiten wurde abgesagt: zu wenige Buchungen.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -98,6 +108,9 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_place_offered: "Le estamos guardando una plaza.",
     session_called_off: "Una sesión que reservó se ha cancelado.",
     session_moved: "Una sesión que reservó ha cambiado de hora o de lugar.",
+    session_booked_late: "Alguien ha reservado una de sus sesiones con poca antelación.",
+    session_cancelled_late: "Alguien ha cancelado su plaza en una de sus sesiones con poca antelación.",
+    session_below_minimum: "Una de sus sesiones se ha cancelado: hay muy pocas reservas.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -112,6 +125,9 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_place_offered: "Le teniamo un posto.",
     session_called_off: "Una sessione prenotata è stata annullata.",
     session_moved: "Una sessione prenotata è stata spostata.",
+    session_booked_late: "Qualcuno ha prenotato una delle sue sessioni all'ultimo momento.",
+    session_cancelled_late: "Qualcuno ha annullato il suo posto in una delle sue sessioni all'ultimo momento.",
+    session_below_minimum: "Una delle sue sessioni è stata annullata: troppo poche prenotazioni.",
     update: "Ha una novità.",
   },
 };
@@ -130,6 +146,9 @@ export const SESSION_KINDS = new Set([
   "session_place_offered",
   "session_called_off",
   "session_moved",
+  "session_booked_late",
+  "session_cancelled_late",
+  "session_below_minimum",
 ]);
 
 /** What a session delivery's push reached, as the database reconciles it:

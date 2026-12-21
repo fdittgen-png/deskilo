@@ -4,7 +4,9 @@
 // account, worded in every language (a called-off class says when what paid for it comes back), read by nobody else, and
 // leading to the session on Classes. From Classes the person chooses which optional notices they get: a switch saves at
 // once, a failed save says so and leaves the switch as the server has it, a failed read says so and is tried again. The
-// choice is offered only while the business sends session notices, and fits a phone.
+// choice is offered only while the business sends session notices, and fits a phone. Whoever teaches is told of a place
+// taken or cancelled at short notice and of a session called off for too few people: each an entry of its own that
+// opens the session's people, and three more switches offered only to them.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -45,6 +47,13 @@ const _kinds = [
   EventType.sessionReminder,
   EventType.sessionPlaceOffered,
   EventType.sessionCalledOff,
+];
+
+/// What whoever teaches a session is told.
+const _teacherKinds = [
+  EventType.sessionBookedLate,
+  EventType.sessionCancelledLate,
+  EventType.sessionBelowMinimum,
 ];
 
 /// A port whose first read or first write fails.
@@ -243,5 +252,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(_key('session-notice-session_reminder'), findsOneWidget);
+  });
+  test('the kinds about the sessions one teaches are read and marked as such', () {
+    final choices = sessionNoticeChoicesFromJson([
+      {'kind': 'session_booked', 'enabled': true},
+      {'kind': 'session_booked_late', 'enabled': true},
+      {'kind': 'session_cancelled_late', 'enabled': false},
+      {'kind': 'session_below_minimum', 'enabled': true},
+    ]);
+    expect(choices.map((c) => '${c.kind.name}:${c.enabled}:${c.kind.teaching}'), [
+      'booked:true:false',
+      'bookedLate:true:true',
+      'cancelledLate:false:true',
+      'belowMinimum:true:true',
+    ]);
+  });
+
+  for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
+    test('$language: what whoever teaches is told is an entry of its own, in words', () {
+      final l10n = lookupAppLocalizations(Locale(language));
+      final lines = {
+        for (final k in [..._kinds, ..._teacherKinds])
+          eventLine(l10n, _event(k, const {'session_id': 's-1'}), const {'m-1': 'Ada'}, const {},
+              MoneyFormat('EUR', locale: null)),
+      };
+      expect(lines, hasLength(_kinds.length + _teacherKinds.length));
+      expect(lines.any((l) => l.isEmpty || l.contains('Ada')), isFalse);
+      expect({for (final k in _teacherKinds) eventTypeLabel(l10n, k)}, hasLength(_teacherKinds.length));
+    });
+  }
+
+  test("what whoever teaches is told opens the session's people, and nobody else reads it", () {
+    for (final k in _teacherKinds) {
+      expect(eventDestination(_event(k, const {'session_id': 's 1'})), '/sessions/roster/s%201');
+      expect(eventTypeViewPermissions(k.dbName), isEmpty);
+    }
+    expect(eventDestination(_event(EventType.sessionBelowMinimum, const {})), isNull);
+  });
+
+  testWidgets('whoever teaches finds a switch for each thing told about their sessions', (tester) async {
+    final port = InMemorySessionNoticeChoices(teaches: true);
+    await _pump(tester, port: port);
+    await tester.tap(_key('session-notices-open'));
+    await tester.pumpAndSettle();
+    for (final raw in const ['session_booked_late', 'session_cancelled_late', 'session_below_minimum']) {
+      expect(_switchOn(tester, raw), isTrue, reason: raw);
+    }
+    await tester.tap(_key('session-notice-session_cancelled_late'));
+    await tester.pumpAndSettle();
+    expect(port.writes, [(SessionNoticeKind.cancelledLate, false)]);
+    expect(_switchOn(tester, 'session_cancelled_late'), isFalse);
+  });
+
+  testWidgets('someone who does not teach is not offered them', (tester) async {
+    await _pump(tester, port: InMemorySessionNoticeChoices());
+    await tester.tap(_key('session-notices-open'));
+    await tester.pumpAndSettle();
+    expect(_key('session-notice-session_reminder'), findsOneWidget);
+    expect(_key('session-notice-session_booked_late'), findsNothing);
   });
 }

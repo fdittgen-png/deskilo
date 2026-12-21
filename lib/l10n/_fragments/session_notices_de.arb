@@ -1,6 +1,6 @@
 {
   "featureSessionNoticesTitle": "Hinweise zu Einheiten",
-  "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.",
+  "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.",
   "settingLabelSessionsReminderLeadMinutes": "Kurse: wer gebucht hat, erinnern",
   "settingHintSessionsReminderLeadMinutes": "Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.",
   "eventTypeSessionBooked": "Einheit gebucht",

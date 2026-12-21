@@ -4812,6 +4812,7 @@ Quand le commerce envoie les avis de séance, vous êtes averti dans votre compt
 - Un rappel est vérifié à nouveau juste avant son envoi : un cours déplacé, annulé ou que vous avez annulé n’en envoie aucun, pas plus qu’un rappel désactivé après la réservation.
 - Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
 - Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
+- Si vous animez des cours, trois interrupteurs de plus apparaissent : quelqu’un réserve un de vos cours après sa limite d’annulation, quelqu’un annule sa place après elle, et un de vos cours annulé faute d’inscrits. Chaque entrée ouvre les participants du cours. Vous n’êtes pas averti de ce que vous avez fait vous-même, et quand un autre animateur reprend un cours, ses avis ne sont plus pour vous.
 
 ### Prendre rendez-vous
 

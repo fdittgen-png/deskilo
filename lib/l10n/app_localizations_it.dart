@@ -15342,12 +15342,24 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'La sua sessione è stata annullata: meno prenotazioni del suo numero minimo';
+
+  @override
   String get eventSessionBooked =>
       'Il suo posto in questa sessione è prenotato';
 
   @override
+  String get eventSessionBookedLate =>
+      'Qualcuno ha prenotato un posto nella sua sessione dopo il termine di annullamento: apra i partecipanti';
+
+  @override
   String get eventSessionCalledOff =>
       'Una sessione che ha prenotato è stata annullata';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Qualcuno ha annullato il suo posto nella sua sessione dopo il termine di annullamento: apra i partecipanti';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15540,10 +15552,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventTypeServiceCharge => 'Servizio';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Troppo poche prenotazioni';
+
+  @override
   String get eventTypeSessionBooked => 'Sessione prenotata';
 
   @override
+  String get eventTypeSessionBookedLate => 'Prenotazione all’ultimo momento';
+
+  @override
   String get eventTypeSessionCalledOff => 'Sessione annullata';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Annullamento all’ultimo momento';
 
   @override
   String get eventTypeSessionLateCheckIn => 'Check-in in ritardo a un corso';
@@ -17805,7 +17826,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria.';
+      'Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria. Chi tiene una sessione viene avvisato quando qualcuno prenota o annulla dopo il termine di annullamento, e quando viene annullata per poche prenotazioni.';
 
   @override
   String get featureSessionNoticesTitle => 'Avvisi di sessione';
@@ -42305,7 +42326,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'Una delle mie sessioni viene annullata per poche prenotazioni';
+
+  @override
   String get sessionNoticeBooked => 'Quando una prenotazione è confermata';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Qualcuno prenota una delle mie sessioni all’ultimo momento';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Qualcuno annulla un posto in una delle mie sessioni all’ultimo momento';
 
   @override
   String get sessionNoticeReminder =>

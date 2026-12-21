@@ -1,6 +1,6 @@
 {
   "featureSessionNoticesTitle": "Avisos de sesión",
-  "featureSessionNoticesDesc": "Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio.",
+  "featureSessionNoticesDesc": "Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio. Quien imparte una sesión recibe un aviso cuando alguien reserva o cancela después del plazo de cancelación, y cuando se cancela por falta de reservas.",
   "settingLabelSessionsReminderLeadMinutes": "Clases: recordar a quien reservó",
   "settingHintSessionsReminderLeadMinutes": "Cuántos minutos antes de una sesión se recuerda a quien la reservó, en su cuenta y por notificación. 0 no envía ningún recordatorio.",
   "eventTypeSessionBooked": "Sesión reservada",

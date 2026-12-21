@@ -4812,6 +4812,7 @@ When the business sends session notices, you are told in your account and by pus
 - A reminder is checked again just before it goes out: a class that moved, was called off or that you cancelled sends none, and neither does a reminder you turned off after booking.
 - The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
+- If you teach classes, three more switches appear: someone books one of your classes after its cancellation deadline, someone cancels their place after it, and a class of yours called off because too few people booked. Each entry opens the class's people. You are not told what you did yourself, and once another teacher takes a class, its notices are no longer yours.
 
 ### Book an appointment
 
