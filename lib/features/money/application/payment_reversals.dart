@@ -5,18 +5,28 @@
 // payments screen uses.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/payment_gateway_repository.dart';
 import '../domain/payment_intent.dart';
 import '../providers/money_providers.dart';
 
-/// The reversed payments of [workspaceId] nobody has looked at yet.
+/// The reversed payments of [workspaceId] nobody has looked at yet: the
+/// list the payments screen shows.
 Future<List<PaymentIntent>> reversalsAwaitingReview(
   WidgetRef ref,
   String workspaceId,
+) => reversalsAwaitingReviewIn(
+  ref.read(paymentGatewayRepositoryProvider),
+  workspaceId,
+);
+
+/// The reversed payments of [workspaceId] in [payments] nobody has looked at
+/// yet. One reading for the payments screen and for What needs you, so the
+/// line counts what the screen lists.
+Future<List<PaymentIntent>> reversalsAwaitingReviewIn(
+  PaymentGatewayRepository payments,
+  String workspaceId,
 ) async => [
-  for (final p
-      in await ref
-          .read(paymentGatewayRepositoryProvider)
-          .fetchPaymentIntents(workspaceId))
+  for (final p in await payments.fetchPaymentIntents(workspaceId))
     if (p.awaitsReview) p,
 ];
 

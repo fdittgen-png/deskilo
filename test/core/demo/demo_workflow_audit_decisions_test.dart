@@ -125,16 +125,18 @@ void main() {
     });
 
     test('#4840 -- accepting a join refreshes the members: the person is a member, '
-        'and "What needs you" no longer asks to admit them', () async {
+        'and "What needs you" no longer asks about them', () async {
       await enter('ws-1');
       container
         ..listen(workspaceMembersProvider, (_, _) {})
         ..listen(attentionProvider, (_, _) {}); // as the screen holds it
       final before = await container.read(workspaceMembersProvider.future);
       expect(before.singleWhere((m) => m.id == 'member-4').status, MemberStatus.pending);
-      final admit = (await container.read(attentionProvider.future))
-          .singleWhere((a) => a.action == AttentionAction.admit);
-      expect(admit.route, '/members/member-4', reason: 'one person waiting opens that person');
+      // The person asking is said once: as the join request's decision, which
+      // the count of people asking to join then leaves out.
+      final waiting = (await container.read(attentionProvider.future))
+          .where((a) => a.waits.containsKey('member:member-4'));
+      expect([for (final a in waiting) a.action], [AttentionAction.decide]);
 
       // What the feed's Accept runs (decideEvent): the decision, then the refresh.
       await container.read(eventRepositoryProvider).respond('demo-join-request', accept: true);
@@ -145,8 +147,11 @@ void main() {
       }
       final after = await container.read(workspaceMembersProvider.future);
       expect(after.singleWhere((m) => m.id == 'member-4').status, MemberStatus.active);
-      expect((await container.read(attentionProvider.future)).where((a) => a.action == AttentionAction.admit),
-          isEmpty);
+      expect(
+        (await container.read(attentionProvider.future))
+            .where((a) => a.action == AttentionAction.admit || a.waits.containsKey('member:member-4')),
+        isEmpty,
+      );
     });
 
     test('#4840 -- approving the membership decides the pending request, as '
