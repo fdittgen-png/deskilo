@@ -10027,6 +10027,8 @@
   "@featureNumberSequencesDesc": {
     "description": "#925 number sequences: featureNumberSequencesDesc"
   },
+  "featureOneTimeCustomersDesc": "Une commande pour une personne vue une seule fois : vous saisissez le nom et l'adresse du client sur la commande elle-même. La commande crée le client, qui est livré et facturé comme tout autre et reste hors de la liste des clients tant que vous ne le gardez pas.",
+  "featureOneTimeCustomersTitle": "Clients occasionnels",
   "featureOnlinePayments": "Paiements en ligne",
   "featureOnlinePaymentsDesc": "Permettre aux membres de payer leur facture en ligne (PayPal). Nécessite la configuration du prestataire de paiement sur le serveur.",
   "featureOptInAlsoOn": "{count, plural, =0{Activés aussi, car nécessaires ({count}) : {features}} one{Activé aussi, car nécessaire : {features}} other{Activés aussi, car nécessaires ({count}) : {features}}}",
@@ -17731,6 +17733,12 @@
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
+  "orderOneTimeCustomer": "Client occasionnel",
+  "orderOneTimeCustomerHelper": "Saisissez le client sur la commande. Il reste hors de la liste des clients tant que vous ne le gardez pas.",
+  "orderOneTimeFact": "le client occasionnel, qui a besoin d'un nom ou d'une société",
+  "orderOneTimeKeep": "Garder comme client",
+  "orderOneTimeKeepFailed": "Le client n'a pas pu être gardé. Réessayez.",
+  "orderOneTimeKept": "Le client figure maintenant dans la liste des clients.",
   "orderOrderedOnLine": "Commandée le {date}",
   "orderPageTitle": "Commande {number}",
   "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",

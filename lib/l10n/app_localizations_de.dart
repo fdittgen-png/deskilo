@@ -17477,6 +17477,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie jedes Journal seine Belege nummeriert — Präfix, Jahr oder Monat, Stellen, Neustart des Zählers — ein Bildschirm für alle Kreise. Die Nummern werden in der Datenbank vergeben, lückenlos, ob ein- oder ausgeschaltet; eingeschaltet ändert der Inhaber das Format für alles Kommende.';
 
   @override
+  String get featureOneTimeCustomersDesc =>
+      'Ein Auftrag für jemanden, den Sie nur einmal treffen: Sie geben Namen und Adresse des Kunden direkt im Auftrag ein. Der Auftrag legt den Kunden an, der wie jeder andere beliefert und abgerechnet wird und nicht in der Kundenliste erscheint, bis Sie ihn behalten.';
+
+  @override
+  String get featureOneTimeCustomersTitle => 'Einmalkunden';
+
+  @override
   String get featureOnlinePayments => 'Online-Zahlungen';
 
   @override
@@ -31736,6 +31743,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.';
+
+  @override
+  String get orderOneTimeCustomer => 'Einmalkunde';
+
+  @override
+  String get orderOneTimeCustomerHelper =>
+      'Geben Sie den Kunden im Auftrag ein. Er erscheint nicht in der Kundenliste, bis Sie ihn behalten.';
+
+  @override
+  String get orderOneTimeFact =>
+      'den Einmalkunden, der einen Namen oder eine Firma braucht';
+
+  @override
+  String get orderOneTimeKeep => 'Als Kunden behalten';
+
+  @override
+  String get orderOneTimeKeepFailed =>
+      'Der Kunde konnte nicht behalten werden. Versuchen Sie es erneut.';
+
+  @override
+  String get orderOneTimeKept => 'Der Kunde steht jetzt in der Kundenliste.';
 
   @override
   String orderOrderedOnLine(String date) {

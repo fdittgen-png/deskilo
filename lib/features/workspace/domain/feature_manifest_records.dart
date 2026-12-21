@@ -12,4 +12,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     defaultOn: false,
   ),
+  // An order for someone met once: the order makes its own customer, marked one-time, which no picker offers and the
+  // customer list leaves out until the seller keeps it. Under the sales orders, which make it. Asked for.
+  WorkspaceFeature.oneTimeCustomers: FeatureManifestEntry(
+    feature: WorkspaceFeature.oneTimeCustomers,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.salesOrders,
+    defaultOn: false,
+    since: 1253,
+  ),
 };

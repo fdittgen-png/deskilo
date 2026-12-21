@@ -17297,6 +17297,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'How each journal numbers its documents — prefix, year or month, digits, when the counter restarts — one screen for every series. Numbers are drawn in the database, gapless, whether this is on or off; on, the owner can change the format for what comes next.';
 
   @override
+  String get featureOneTimeCustomersDesc =>
+      'An order for someone met once: you enter the customer\'s name and address on the order itself. The order makes the customer, who is delivered and invoiced like any other and stays out of the customer list until you keep them.';
+
+  @override
+  String get featureOneTimeCustomersTitle => 'One-time customers';
+
+  @override
   String get featureOnlinePayments => 'Online payments';
 
   @override
@@ -31417,6 +31424,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderNotAllowedAction =>
       'You may not do this with orders in this business.';
+
+  @override
+  String get orderOneTimeCustomer => 'One-time customer';
+
+  @override
+  String get orderOneTimeCustomerHelper =>
+      'Enter the customer on the order. They stay out of the customer list until you keep them.';
+
+  @override
+  String get orderOneTimeFact =>
+      'the one-time customer, who needs a name or a company';
+
+  @override
+  String get orderOneTimeKeep => 'Keep as a customer';
+
+  @override
+  String get orderOneTimeKeepFailed =>
+      'The customer could not be kept. Try again.';
+
+  @override
+  String get orderOneTimeKept => 'The customer is now in the customer list.';
 
   @override
   String orderOrderedOnLine(String date) {

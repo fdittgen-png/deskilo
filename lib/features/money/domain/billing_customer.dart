@@ -75,6 +75,7 @@ class BillingParty {
     this.capacity,
     this.archived = false,
     this.paymentMethod,
+    this.oneTime = false,
   });
 
   /// The status of a subject that is billed and nothing else: no login, no
@@ -107,8 +108,13 @@ class BillingParty {
       ),
       archived: r.isTrue('archived'),
       paymentMethod: PaymentMethod.fromWire(r.stringOrNull('payment_method')),
+      oneTime: r.isTrue('one_time'),
     );
   }
+
+  /// A customer an order made for someone met once: no picker offers it and the customer list leaves it out until
+  /// the seller keeps it. False from a server before one-time customers.
+  final bool oneTime;
 
   /// How the customer usually pays; a new order of the customer takes it. Null: none is said (or a server before it).
   final PaymentMethod? paymentMethod;
@@ -222,7 +228,15 @@ class BillingDraftInvalid implements TypedRefusal {
 abstract class BillingCustomerRepository {
   /// The business's billing customers and the members that chose a billing
   /// identity; empty for a business that has none.
-  Future<List<BillingParty>> fetch(String workspaceId);
+  ///
+  /// The one-time customers (made by an order for someone met once) are left
+  /// out unless [includeOneTime] asks for them, for whoever names an order's
+  /// customer rather than offers one to choose.
+  Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false});
+
+  /// Makes the one-time customer [subjectId] a regular one: listed and
+  /// offered as any customer. Keeping a regular customer changes nothing.
+  Future<void> keepOneTime(String workspaceId, String subjectId);
 
   /// Creates a billing customer with no account; returns its subject id.
   /// [capacity] (`business` or `consumer`) needs the right to issue invoices.

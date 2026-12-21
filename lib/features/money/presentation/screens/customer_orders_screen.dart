@@ -99,7 +99,8 @@ class _Body extends ConsumerWidget {
     final orders = ref.watch(customerOrdersProvider(workspaceId));
     final type = ref.watch(orderListTypeProvider);
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
+      // an order may be of a customer met once, whom the customer list leaves out
+      ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

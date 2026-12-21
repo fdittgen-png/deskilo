@@ -53,6 +53,8 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.billingCustomers,
       // #4166, #4623 — the offers made to them before an invoice, and what they then order.
       WorkspaceFeature.customerQuotes, WorkspaceFeature.salesOrders,
+      // an order may name a customer met once, who stays out of the customer list
+      WorkspaceFeature.oneTimeCustomers,
       // #4178 — and the engagement a service becomes once it is ordered.
       WorkspaceFeature.serviceFulfilment,
       WorkspaceFeature.sessions,

@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "featureOneTimeCustomersTitle": "Einmalkunden",
+  "featureOneTimeCustomersDesc": "Ein Auftrag für jemanden, den Sie nur einmal treffen: Sie geben Namen und Adresse des Kunden direkt im Auftrag ein. Der Auftrag legt den Kunden an, der wie jeder andere beliefert und abgerechnet wird und nicht in der Kundenliste erscheint, bis Sie ihn behalten.",
+  "orderOneTimeCustomer": "Einmalkunde",
+  "orderOneTimeCustomerHelper": "Geben Sie den Kunden im Auftrag ein. Er erscheint nicht in der Kundenliste, bis Sie ihn behalten.",
+  "orderOneTimeKeep": "Als Kunden behalten",
+  "orderOneTimeKept": "Der Kunde steht jetzt in der Kundenliste.",
+  "orderOneTimeKeepFailed": "Der Kunde konnte nicht behalten werden. Versuchen Sie es erneut.",
+  "orderOneTimeFact": "den Einmalkunden, der einen Namen oder eine Firma braucht"
+}

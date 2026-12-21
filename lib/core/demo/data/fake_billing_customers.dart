@@ -5,7 +5,9 @@
 // (the revision check, the right, a customer only).
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 
-class FakeBillingCustomerRepository implements BillingCustomerRepository {
+import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+
+class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
   FakeBillingCustomerRepository({this.mayManage = _always});
 
   static bool _always() => true;
@@ -40,11 +42,79 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
   }
 
   @override
-  Future<List<BillingParty>> fetch(String workspaceId) async {
+  Future<List<BillingParty>> fetch(String workspaceId, {bool includeOneTime = false}) async {
     calls.add('fetch');
     _check();
-    return List.of(of(workspaceId));
+    // as the server: a customer met once is listed only when asked for
+    return [for (final p in of(workspaceId)) if (includeOneTime || !p.oneTime) p];
   }
+
+  /// Keeps a one-time customer as the server does: the right first, then a customer of the business; a regular one
+  /// answers the same.
+  @override
+  Future<void> keepOneTime(String workspaceId, String subjectId) async {
+    calls.add('keepOneTime');
+    _check();
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    final rows = of(workspaceId);
+    final at = _at(rows, subjectId, null, customerOnly: true);
+    rows[at] = _copy(rows[at], oneTime: false);
+  }
+
+  /// Makes the one-time customer of an order once per [requestId], as the order's save makes it on the server: a
+  /// request asked again answers the customer it made.
+  @override
+  Future<String> makeOneTime(String workspaceId, BillingPartyDraft draft, {required String requestId}) async {
+    final again = _requests.containsKey(requestId);
+    final id = await create(workspaceId, draft, requestId: requestId);
+    if (!again) {
+      final rows = of(workspaceId);
+      final at = _at(rows, id, null);
+      rows[at] = _copy(rows[at], oneTime: true);
+    }
+    return id;
+  }
+
+  /// Edits the party of the one-time customer [subjectId] in place, as a draft order's save does.
+  @override
+  Future<void> editOneTime(String workspaceId, String subjectId, BillingPartyDraft draft) async {
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    if (validateBillingParty(draft).containsKey('company')) _refuse(BillingCustomerRefusalKind.nameNeeded);
+    final rows = of(workspaceId);
+    final at = _at(rows, subjectId, null, customerOnly: true);
+    final current = rows[at];
+    rows[at] = BillingParty(
+      subjectId: current.subjectId,
+      revision: current.revision + 1,
+      draft: _normalised(draft),
+      status: current.status,
+      capacity: current.capacity,
+      archived: current.archived,
+      paymentMethod: current.paymentMethod,
+      oneTime: current.oneTime,
+    );
+  }
+
+  @override
+  bool isOneTime(String workspaceId, String subjectId) =>
+      of(workspaceId).any((p) => p.subjectId == subjectId && p.oneTime);
+
+  /// Removes the one-time customer [subjectId] whose draft order was discarded; a regular customer stays.
+  @override
+  void releaseOneTime(String workspaceId, String subjectId) =>
+      of(workspaceId).removeWhere((p) => p.subjectId == subjectId && p.oneTime);
+
+  /// [p] with its one-time mark set to [oneTime], everything else kept.
+  static BillingParty _copy(BillingParty p, {required bool oneTime}) => BillingParty(
+    subjectId: p.subjectId,
+    revision: p.revision,
+    draft: p.draft,
+    status: p.status,
+    capacity: p.capacity,
+    archived: p.archived,
+    paymentMethod: p.paymentMethod,
+    oneTime: oneTime,
+  );
 
   /// What each request made, by request id (1099): its content and its customer.
   final Map<String, ({String content, String id})> _requests = {};
@@ -110,6 +180,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       capacity: capacity ?? current.capacity,
       archived: current.archived,
       paymentMethod: current.paymentMethod,
+      oneTime: current.oneTime,
     );
     rows[at] = saved;
     return saved;
@@ -138,6 +209,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       capacity: current.capacity,
       archived: archived,
       paymentMethod: current.paymentMethod,
+      oneTime: current.oneTime,
     );
   }
 
@@ -159,6 +231,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       capacity: current.capacity,
       archived: current.archived,
       paymentMethod: method,
+      oneTime: current.oneTime,
     );
   }
 

@@ -34,8 +34,12 @@ insert into listed (sig, reason) values
    'the caller''s own financial subjects only: their member rows and the subjects of their live billing grants (my_finance_subjects)'),
   ('my_financial_activity_v2(text,timestamp with time zone,uuid)',
    'the caller''s own financial subjects only: their member rows and the subjects of their live billing grants (my_finance_subjects)'),
-  ('billing_customers_v1(uuid)',
-   'the business''s billing customers, read under manageBillingCustomers or a finance right (billing_customers_readable): a customer-only subject is its purpose'),
+  ('billing_customers_v1(uuid,boolean)',
+   'the business''s billing customers, read under manageBillingCustomers or a finance right (billing_customers_readable): a customer-only subject is its purpose; one-time customers only when asked'),
+  ('keep_one_time_customer_v1(uuid,uuid)',
+   'turns one customer of the business into a regular one, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
+  ('save_customer_order_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)',
+   'an order of the business under the right to issue (customer_order_actor): members are read to name the actor and the order''s customer, and to mark the one-time customer the draft made under manageBillingCustomers'),
   ('take_bank_line_payment_v1(uuid,uuid,uuid)',
    'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
   ('workspace_readiness(uuid)',
@@ -249,7 +253,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 74, 'the list holds 74 reasoned exceptions');
+select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
 
 select * from finish();
 rollback;
