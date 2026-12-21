@@ -6,7 +6,6 @@
 // code picked, and keeps a stored country whose filing is not installed as
 // stored until another one is picked.
 import 'package:deskilo/features/money/application/jurisdiction/installed_vat_filings.dart';
-import 'package:deskilo/features/money/data/in_memory_vat_filing_profile_repository.dart';
 import 'package:deskilo/features/money/presentation/screens/vat_filing_profiles_screen.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/features/money/providers/vat_filing_profile_providers.dart';
