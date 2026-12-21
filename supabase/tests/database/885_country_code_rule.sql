@@ -48,17 +48,17 @@ select is(
   null,
   'every named exception is a column that holds a country and keeps its own rule');
 select ok((select count(*) from country_columns where ruled) >= 10, 'the rule holds the columns it was written for');
--- the tables a person writes a country into: a value stored before the rule stays until it is corrected, and a new
--- write meets the rule
+-- the tables whose earlier rule let a value other than a code in: a value stored before the rule that no code stands
+-- for stays until it is corrected, and a new write meets the rule
 select is(
   (select array_agg(r.relname::text order by r.relname) from pg_constraint k
      join pg_class r on r.oid = k.conrelid
      join pg_namespace n on n.oid = r.relnamespace and n.nspname = 'public'
     where k.contype = 'c' and k.convalidated
-      and r.relname in ('workspaces', 'profiles', 'sites', 'suppliers', 'billing_parties')
+      and r.relname in ('sites', 'billing_parties')
       and position('country_code_ok(' in pg_get_constraintdef(k.oid)) > 0),
   null,
-  'the rule is added not valid where people wrote countries before it');
+  'the rule stays not valid where a value other than a code could be stored before it');
 
 -- ── CO-2, the shape ──
 select is(public.country_code_ok('FR', false), true, 'FR is a country code');

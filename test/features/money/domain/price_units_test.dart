@@ -6,7 +6,7 @@ import 'dart:io';
 
 import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 const _pgtap = 'supabase/tests/database/720_price_rule_lines.sql';

@@ -168,8 +168,8 @@ final SharedPreferencesStorePlatform _prefsAtStart = SharedPreferencesStorePlatf
 final bool _urlReflectsAtStart = GoRouter.optionURLReflectsImperativeAPIs;
 
 /// [file]'s tests, declared as alone: under the platform's own HTTP, and after it the process state a file may change
-/// (the view, the stored preferences, the workspace clock and hours) put back as a file starts with it, so the next
-/// file of the bundle starts as it would alone. What a file left changed is named as that file's.
+/// (the view, the stored preferences, the workspace clock and hours, the time-zone database) put back as a file starts
+/// with it, so the next file of the bundle starts as it would alone. What a file left changed is named as that file's.
 void _alone(String file, void Function() declare) {
   _prefsAtStart; // read before any file can install a mock
   _urlReflectsAtStart; // and before any file builds the app's router
@@ -177,6 +177,7 @@ void _alone(String file, void Function() declare) {
   tearDownAll(() => _putBack(file));
 }
 
+/// Puts back the process state [file] may have changed and prints, as [file]'s, what it found changed.
 void _putBack(String file) {
   final left = <String>[
     if (WorkspaceTime.installedName != null) 'the workspace time zone (${WorkspaceTime.installedName})',
@@ -184,6 +185,7 @@ void _putBack(String file) {
     if (!identical(SharedPreferencesStorePlatform.instance, _prefsAtStart)) 'the stored preferences',
     if (GoRouter.optionURLReflectsImperativeAPIs != _urlReflectsAtStart) 'the router option that shows a push in the location',
     if (BindingBase.debugBindingType() != null) ..._viewLeft(),
+    ..._timeZonesLeft(),
   ];
   GoRouter.optionURLReflectsImperativeAPIs = _urlReflectsAtStart;
   WorkspaceTime.reset();
@@ -194,6 +196,19 @@ void _putBack(String file) {
     // ignore: avoid_print -- the bundle names the file that leaves state behind; the next file starts clean anyway
     print('BUNDLE STATE: $file leaves ${left.join(', ')} changed: reset it in its tearDown');
   }
+}
+
+/// The process-wide time-zone database a file left smaller than the complete one, put back complete. The app loads
+/// the complete database, link names such as UTC included; a file that loads a smaller one, itself or through the code
+/// it calls, would leave every later file of the bundle without those names, which a file alone never meets. An empty
+/// database is left as it is: a file alone starts with it.
+List<String> _timeZonesLeft() {
+  final before = tz.timeZoneDatabase.locations.length;
+  if (before == 0) return const [];
+  // Reloading costs a few milliseconds; it is the one way to learn the complete count without a second database.
+  tzdata.initializeTimeZones();
+  final complete = tz.timeZoneDatabase.locations.length;
+  return [if (before != complete) 'the time-zone database ($before of $complete zones)'];
 }
 
 /// The test view's size and pixel ratio a file left set, put back.
@@ -233,6 +248,8 @@ String bundleSource(String bundlePath, List<String> files, {String? config}) {
     ..writeln(
       "import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';",
     )
+    ..writeln("import 'package:timezone/data/latest_all.dart' as tzdata;")
+    ..writeln("import 'package:timezone/timezone.dart' as tz;")
     ..writeln();
   if (config != null) b.writeln("import '$up$config' as config;");
   for (var i = 0; i < files.length; i++) {

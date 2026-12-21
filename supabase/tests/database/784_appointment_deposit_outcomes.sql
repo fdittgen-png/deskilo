@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #3637 (appointment deposit outcomes, 1196): what becomes of a paid deposit and of an appointment moved or cancelled.
--- Attended, the remainder (the frozen price less the deposit) is invoiced once, naming the deposit invoice, and the two
--- add up to the price. Moved while the free cancellation lasts, the deposit, paid or held, and the price follow the new
--- time and the old one is free again; too late, or another person's booking, is refused. Cancelled late before the
+-- Attended, the remainder (the frozen price less the deposit) is invoiced once, naming the deposit invoice by France's
+-- word for it (arrhes, 1245), and the two add up to the price. Moved while the free cancellation lasts, the deposit,
+-- paid or held, and the price follow the new time and the old one is free again; too late, or another person's booking,
+-- is refused. Cancelled late before the
 -- owner chose, the deposit is returned by a credit note; after the owner chose (a setting whose history names who chose
 -- and when) it is kept as invoiced, or credited with a cancellation indemnity outside the scope of VAT; a no-show is kept
 -- the same way; a cancellation in time is always returned; an unpaid deposit is released. A cancelled appointment frees
@@ -113,9 +114,9 @@ update public.session_bookings set state = 'attended', checked_in_at = now(), ch
 update public.sessions set state = 'completed' where id = (pg_temp.dep('09:00', 2)).session_id;
 select is((select format('%s %s %s', i.total_cents, i.lines -> 0 ->> 'label', (i.lines -> 0 ->> 'vat_percent')::numeric::int)
              from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).remainder_invoice_id),
-          format('4500 Solde : Massage (acompte facturé n° %s) 20',
+          format('4500 Solde : Massage (arrhes facturées n° %s) 20',
                  (select i.number from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).invoice_id)),
-          'attended, the frozen price less the deposit is invoiced, naming the deposit invoice, at the service''s rate');
+          'attended, the frozen price less the deposit is invoiced, naming the arrhes invoice as France does, at the service''s rate');
 select is((select format('%s %s', d.outcome, sum(i.total_cents)) from public.session_deposits d
              join public.invoices i on i.id in (d.invoice_id, d.remainder_invoice_id)
             where d.id = (pg_temp.dep('09:00', 2)).id group by d.outcome),

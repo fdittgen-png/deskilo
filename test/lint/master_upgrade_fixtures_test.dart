@@ -207,6 +207,10 @@ const Map<String, _Proof> _shapeChanges = {
   '1248_order_payment_method.sql': _NoOwnerRows(
     'a new column on the customers, empty; its one write is set_customer_payment_method_v1, a method the owner chooses',
   ),
+  // the sites' stored countries brought to the code they stand for
+  '1246_country_values.sql': _Fixture(
+    'supabase/tests/database/888_country_values.sql',
+  ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(
     '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',
   ),
