@@ -23581,6 +23581,24 @@ abstract class AppLocalizations {
   /// **'Someone cancelled their place in your session after its cancellation deadline: open its people'**
   String get eventSessionCancelledLate;
 
+  /// audit entry: who accepted a request to join which class
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} accepted a request to join {service}'**
+  String eventSessionJoinRequestAccepted(String actor, String service);
+
+  /// audit entry: who declined a request to join which class
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} declined a request to join {service}'**
+  String eventSessionJoinRequestDeclined(String actor, String service);
+
+  /// audit entry: a request to join a class lapsed unanswered
+  ///
+  /// In en, this message translates to:
+  /// **'A request to join {service} lapsed unanswered'**
+  String eventSessionJoinRequestLapsed(String service);
+
   /// #3635 events feed: who reported a late check-in to which class (the person it is for follows)
   ///
   /// In en, this message translates to:
@@ -23622,6 +23640,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A session you booked starts soon'**
   String get eventSessionReminder;
+
+  /// account entry: the request was accepted and the place booked
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was accepted: your place is booked'**
+  String get eventSessionRequestAccepted;
+
+  /// account entry: the request was accepted onto the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was accepted: you are on the waiting list'**
+  String get eventSessionRequestAcceptedWaiting;
+
+  /// account entry: the request was declined without a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was not accepted'**
+  String get eventSessionRequestDeclined;
+
+  /// account entry: the request was declined, with the reason given
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was not accepted: {reason}'**
+  String eventSessionRequestDeclinedReason(String reason);
 
   /// #5255 events feed: which practitioner asks for a substitute for which class
   ///
@@ -23935,6 +23977,12 @@ abstract class AppLocalizations {
   /// **'Cancelled at short notice'**
   String get eventTypeSessionCancelledLate;
 
+  /// the type of an account entry: the decision on a request to join a class
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join a class'**
+  String get eventTypeSessionJoinRequest;
+
   /// #3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts
   ///
   /// In en, this message translates to:
@@ -23964,6 +24012,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session reminder'**
   String get eventTypeSessionReminder;
+
+  /// the type of an account entry: a request to join a class was accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Request accepted'**
+  String get eventTypeSessionRequestAccepted;
+
+  /// the type of an account entry: a request to join a class was declined
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get eventTypeSessionRequestDeclined;
 
   /// #5255 validation domain: a practitioner asks for a substitute for a session of their own
   ///
@@ -27960,6 +28020,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session passes'**
   String get featureSessionPassesTitle;
+
+  /// description of the feature: classes and courses joined on request
+  ///
+  /// In en, this message translates to:
+  /// **'A class or a course one joins on request: the person sends a request with an optional message, and you accept or decline it. An accepted request books the place, with its rules and what pays for it checked again. A request holds no place while it waits. Off: every class is booked directly.'**
+  String get featureSessionRequestsDesc;
+
+  /// name of the feature: classes and courses joined on request
+  ///
+  /// In en, this message translates to:
+  /// **'Classes on request'**
+  String get featureSessionRequestsTitle;
 
   /// #3630 what the feature does, on the features screen.
   ///
@@ -59711,11 +59783,65 @@ abstract class AppLocalizations {
   /// **'This class is already held for you while its pass is paid. Resume that purchase.'**
   String get refusalSessionPurchasePending;
 
+  /// a request refused: the person already has a place
+  ///
+  /// In en, this message translates to:
+  /// **'This person already has a place in this class.'**
+  String get refusalSessionRequestBooked;
+
+  /// a decision or withdrawal refused: the request was already answered
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered or withdrawn.'**
+  String get refusalSessionRequestDecided;
+
+  /// a request refused: the class is booked directly
+  ///
+  /// In en, this message translates to:
+  /// **'This class is booked directly — book a place'**
+  String get refusalSessionRequestDirect;
+
+  /// an acceptance refused: the class is full
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full — your request was not accepted'**
+  String get refusalSessionRequestFull;
+
+  /// a request refused: the message is too long
+  ///
+  /// In en, this message translates to:
+  /// **'The message may hold at most {max} characters.'**
+  String refusalSessionRequestMessageLong(int max);
+
+  /// a booking refused: the class takes requests
+  ///
+  /// In en, this message translates to:
+  /// **'This class takes requests — send a request'**
+  String get refusalSessionRequestNeeded;
+
+  /// a decision refused: nobody decides their own request
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody decides their own request: another person of the team decides it.'**
+  String get refusalSessionRequestOwn;
+
   /// #3632 a session booking refused
   ///
   /// In en, this message translates to:
   /// **'This request was already sent for something else. Start again.'**
   String get refusalSessionRequestReused;
+
+  /// a request refused: one is already waiting
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is already waiting'**
+  String get refusalSessionRequestWaiting;
+
+  /// a request refused: requests close some hours before the start
+  ///
+  /// In en, this message translates to:
+  /// **'Requests close {hours} hours before the start'**
+  String refusalSessionRequestsClosed(int hours);
 
   /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then
   ///
@@ -65313,6 +65439,18 @@ abstract class AppLocalizations {
   /// **'Inactive'**
   String get servicesInactive;
 
+  /// label of the service field: how a class or course of the service is joined
+  ///
+  /// In en, this message translates to:
+  /// **'Way to join'**
+  String get servicesJoinMode;
+
+  /// choice of the service field: follow the business setting
+  ///
+  /// In en, this message translates to:
+  /// **'As the business sets it'**
+  String get servicesJoinModeBusiness;
+
   /// #3630 the service sheet's session field: servicesLevel
   ///
   /// In en, this message translates to:
@@ -67454,6 +67592,18 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// choice of sessions.join_mode: a place is booked
+  ///
+  /// In en, this message translates to:
+  /// **'Book a place'**
+  String get settingChoiceSessionsJoinModeDirect;
+
+  /// choice of sessions.join_mode: a request is sent and decided
+  ///
+  /// In en, this message translates to:
+  /// **'On request'**
+  String get settingChoiceSessionsJoinModeRequest;
+
   /// #3637 choice: credit note and indemnity
   ///
   /// In en, this message translates to:
@@ -67477,6 +67627,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Returned by a credit note'**
   String get settingChoiceSessionsKeptDepositTreatmentReturned;
+
+  /// choice of sessions.request_deciders: staff only
+  ///
+  /// In en, this message translates to:
+  /// **'Staff who book for anyone'**
+  String get settingChoiceSessionsRequestDecidersStaff;
+
+  /// choice of sessions.request_deciders: staff and the session practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Staff, and the practitioner for their own sessions'**
+  String get settingChoiceSessionsRequestDecidersStaffAndPractitioner;
+
+  /// choice of sessions.request_when_full: the acceptance is refused
+  ///
+  /// In en, this message translates to:
+  /// **'Refuse the acceptance'**
+  String get settingChoiceSessionsRequestWhenFullRefuse;
+
+  /// choice of sessions.request_when_full: the person goes on the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Put the person on the waiting list'**
+  String get settingChoiceSessionsRequestWhenFullWaiting;
 
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
@@ -68396,6 +68570,12 @@ abstract class AppLocalizations {
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
 
+  /// hint of the setting sessions.join_mode
+  ///
+  /// In en, this message translates to:
+  /// **'How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.'**
+  String get settingHintSessionsJoinMode;
+
   /// #3637 the setting's hint
   ///
   /// In en, this message translates to:
@@ -68449,6 +68629,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.'**
   String get settingHintSessionsReminderLeadMinutes;
+
+  /// hint of the setting sessions.request_close_hours
+  ///
+  /// In en, this message translates to:
+  /// **'How many hours before the start no request is sent any more; a request still waiting then lapses.'**
+  String get settingHintSessionsRequestCloseHours;
+
+  /// hint of the setting sessions.request_deciders
+  ///
+  /// In en, this message translates to:
+  /// **'Who accepts or declines a request: whoever books for anyone, and if you wish also the practitioner of the session, for their own sessions only. Nobody decides their own request.'**
+  String get settingHintSessionsRequestDeciders;
+
+  /// hint of the setting sessions.request_message_max
+  ///
+  /// In en, this message translates to:
+  /// **'How many characters the message sent with a request may hold. 0 sends no message.'**
+  String get settingHintSessionsRequestMessageMax;
+
+  /// hint of the setting sessions.request_when_full
+  ///
+  /// In en, this message translates to:
+  /// **'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.'**
+  String get settingHintSessionsRequestWhenFull;
 
   /// #3635 settings: hint of sessions.self_check_in_minutes
   ///
@@ -69416,6 +69620,12 @@ abstract class AppLocalizations {
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
 
+  /// label of the setting sessions.join_mode
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: way to join'**
+  String get settingLabelSessionsJoinMode;
+
   /// #3637 the setting: how a kept deposit is treated
   ///
   /// In en, this message translates to:
@@ -69469,6 +69679,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: remind a person who booked'**
   String get settingLabelSessionsReminderLeadMinutes;
+
+  /// label of the setting sessions.request_close_hours
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: requests close before the start'**
+  String get settingLabelSessionsRequestCloseHours;
+
+  /// label of the setting sessions.request_deciders
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: who decides a request'**
+  String get settingLabelSessionsRequestDeciders;
+
+  /// label of the setting sessions.request_message_max
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: length of a request’s message'**
+  String get settingLabelSessionsRequestMessageMax;
+
+  /// label of the setting sessions.request_when_full
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: accepting a request when full'**
+  String get settingLabelSessionsRequestWhenFull;
 
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///

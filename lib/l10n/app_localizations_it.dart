@@ -15362,6 +15362,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualcuno ha annullato il suo posto nella sua sessione dopo il termine di annullamento: apra i partecipanti';
 
   @override
+  String eventSessionJoinRequestAccepted(String actor, String service) {
+    return '$actor ha accettato una richiesta per $service';
+  }
+
+  @override
+  String eventSessionJoinRequestDeclined(String actor, String service) {
+    return '$actor ha rifiutato una richiesta per $service';
+  }
+
+  @override
+  String eventSessionJoinRequestLapsed(String service) {
+    return 'Una richiesta per $service è scaduta senza risposta';
+  }
+
+  @override
   String eventSessionLateCheckInLine(String actor, String service) {
     return '$actor segnala un check-in in ritardo a $service';
   }
@@ -15390,6 +15405,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get eventSessionReminder =>
       'Una sessione che ha prenotato inizia a breve';
+
+  @override
+  String get eventSessionRequestAccepted =>
+      'La sua richiesta è stata accettata: il suo posto è prenotato';
+
+  @override
+  String get eventSessionRequestAcceptedWaiting =>
+      'La sua richiesta è stata accettata: è in lista d’attesa';
+
+  @override
+  String get eventSessionRequestDeclined =>
+      'La sua richiesta non è stata accettata';
+
+  @override
+  String eventSessionRequestDeclinedReason(String reason) {
+    return 'La sua richiesta non è stata accettata: $reason';
+  }
 
   @override
   String eventSessionSubstituteLine(String actor, String service) {
@@ -15577,6 +15609,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventTypeSessionCancelledLate => 'Annullamento all’ultimo momento';
 
   @override
+  String get eventTypeSessionJoinRequest => 'Richiesta di partecipazione';
+
+  @override
   String get eventTypeSessionLateCheckIn => 'Check-in in ritardo a un corso';
 
   @override
@@ -15590,6 +15625,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionReminder => 'Promemoria di sessione';
+
+  @override
+  String get eventTypeSessionRequestAccepted => 'Richiesta accettata';
+
+  @override
+  String get eventTypeSessionRequestDeclined => 'Richiesta rifiutata';
 
   @override
   String get eventTypeSessionSubstitute => 'Sostituto per una sessione';
@@ -17857,6 +17898,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureSessionPassesTitle => 'Carnet di sessioni';
+
+  @override
+  String get featureSessionRequestsDesc =>
+      'Un corso o un percorso a cui si partecipa su richiesta: la persona invia una richiesta con un messaggio facoltativo e lei la accetta o la rifiuta. Una richiesta accettata prenota il posto, verificando di nuovo le sue regole e ciò che lo paga. Una richiesta in attesa non trattiene alcun posto. Disattivato: ogni corso si prenota direttamente.';
+
+  @override
+  String get featureSessionRequestsTitle => 'Corsi su richiesta';
 
   @override
   String get featureSessionsDesc =>
@@ -38235,8 +38283,45 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa lezione è già tenuta per Lei mentre si paga il suo abbonamento. Riprenda quell’acquisto.';
 
   @override
+  String get refusalSessionRequestBooked =>
+      'Questa persona ha già un posto in questo corso.';
+
+  @override
+  String get refusalSessionRequestDecided =>
+      'Questa richiesta ha già ricevuto risposta o è stata ritirata.';
+
+  @override
+  String get refusalSessionRequestDirect =>
+      'Questo corso si prenota direttamente — prenoti un posto';
+
+  @override
+  String get refusalSessionRequestFull =>
+      'Il corso è pieno — la sua richiesta non è stata accettata';
+
+  @override
+  String refusalSessionRequestMessageLong(int max) {
+    return 'Il messaggio può contenere al massimo $max caratteri.';
+  }
+
+  @override
+  String get refusalSessionRequestNeeded =>
+      'Questo corso accetta richieste — invii una richiesta';
+
+  @override
+  String get refusalSessionRequestOwn =>
+      'Nessuno decide la propria richiesta: la decide un’altra persona dello staff.';
+
+  @override
   String get refusalSessionRequestReused =>
       'Questa richiesta è già stata inviata per altro. Ricominci.';
+
+  @override
+  String get refusalSessionRequestWaiting => 'La sua richiesta è già in attesa';
+
+  @override
+  String refusalSessionRequestsClosed(int hours) {
+    return 'Le richieste si chiudono $hours ore prima dell’inizio';
+  }
 
   @override
   String get refusalSessionRoomPlaceBooked =>
@@ -41797,6 +41882,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get servicesInactive => 'Inattivo';
 
   @override
+  String get servicesJoinMode => 'Modo di partecipare';
+
+  @override
+  String get servicesJoinModeBusiness => 'Come lo fissa l’attività';
+
+  @override
   String get servicesLevel => 'Livello';
 
   @override
@@ -43309,6 +43400,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registratore fiscale obbligatorio';
 
   @override
+  String get settingChoiceSessionsJoinModeDirect => 'Prenotare un posto';
+
+  @override
+  String get settingChoiceSessionsJoinModeRequest => 'Su richiesta';
+
+  @override
   String get settingChoiceSessionsKeptDepositTreatmentIndemnity =>
       'Stornato con una nota di credito, con un indennizzo di cancellazione fuori campo IVA';
 
@@ -43323,6 +43420,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingChoiceSessionsKeptDepositTreatmentReturned =>
       'Restituito con una nota di credito';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaff =>
+      'Lo staff che prenota per tutti';
+
+  @override
+  String get settingChoiceSessionsRequestDecidersStaffAndPractitioner =>
+      'Lo staff, e il professionista per le proprie sessioni';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullRefuse =>
+      'Rifiutare l’accettazione';
+
+  @override
+  String get settingChoiceSessionsRequestWhenFullWaiting =>
+      'Mettere la persona in lista d’attesa';
 
   @override
   String get settingChoiceStockRepeatedScanAddOne => 'Aggiungere uno';
@@ -43921,6 +44034,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
 
   @override
+  String get settingHintSessionsJoinMode =>
+      'Come una persona partecipa a un corso o a un percorso il cui servizio non fissa un proprio modo: prenotando un posto oppure inviando una richiesta che lei accetta o rifiuta. Una sessione può fissare il proprio.';
+
+  @override
   String get settingHintSessionsKeptDepositTreatment =>
       'Come viene trattato un acconto pagato quando l’appuntamento è annullato dopo la cancellazione gratuita o la persona non si presenta: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Finché non sceglie, viene restituito. Confermi la scelta con il suo commercialista.';
 
@@ -43955,6 +44072,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.';
+
+  @override
+  String get settingHintSessionsRequestCloseHours =>
+      'Quante ore prima dell’inizio non si invia più alcuna richiesta; una richiesta ancora in attesa scade allora.';
+
+  @override
+  String get settingHintSessionsRequestDeciders =>
+      'Chi accetta o rifiuta una richiesta: chi prenota per chiunque e, se lo desidera, anche il professionista della sessione, solo per le proprie sessioni. Nessuno decide la propria richiesta.';
+
+  @override
+  String get settingHintSessionsRequestMessageMax =>
+      'Quanti caratteri può contenere il messaggio inviato con una richiesta. 0 non invia alcun messaggio.';
+
+  @override
+  String get settingHintSessionsRequestWhenFull =>
+      'Cosa fa accettare una richiesta quando il corso è pieno: l’accettazione viene rifiutata e la richiesta resta in attesa, oppure la persona va in lista d’attesa.';
 
   @override
   String get settingHintSessionsSelfCheckInMinutes =>
@@ -44574,6 +44707,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lezioni: attesa prima di tenere di nuovo una lezione';
 
   @override
+  String get settingLabelSessionsJoinMode => 'Corsi: modo di partecipare';
+
+  @override
   String get settingLabelSessionsKeptDepositTreatment =>
       'Appuntamenti: acconto trattenuto';
 
@@ -44608,6 +44744,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsReminderLeadMinutes =>
       'Corsi: ricordare a chi ha prenotato';
+
+  @override
+  String get settingLabelSessionsRequestCloseHours =>
+      'Corsi: chiusura delle richieste prima dell’inizio';
+
+  @override
+  String get settingLabelSessionsRequestDeciders =>
+      'Corsi: chi decide una richiesta';
+
+  @override
+  String get settingLabelSessionsRequestMessageMax =>
+      'Corsi: lunghezza del messaggio di una richiesta';
+
+  @override
+  String get settingLabelSessionsRequestWhenFull =>
+      'Corsi: accettare una richiesta quando è pieno';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

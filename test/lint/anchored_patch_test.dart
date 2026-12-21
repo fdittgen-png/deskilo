@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // 1256 restates session_notices_dispatch from its snapshot (pg_get_functiondef of the replayed schema), which carries
+  // every patch since 1167 (the practitioner's kinds of 1254, the pass ending of 1255); against it the change is the
+  // two decision kinds in the once-per-notice list and the decision (`request`) in the entry's payload.
+  'session_notices_dispatch@1256',
   // 1253 restates save_customer_order_draft_v1 (1248, patched by 1250) and billing_customers_v1 (1102, patched by 1248)
   // from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those
   // patches (the order's contact, the customer's usual method); against them the change is a new signature: the save

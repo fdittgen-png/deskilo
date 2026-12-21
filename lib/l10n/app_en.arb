@@ -20261,6 +20261,44 @@
   "@eventSessionCancelledLate": {
     "description": "the account entry of whoever teaches: a person cancelled their place after the cancellation deadline; it opens the session's people"
   },
+  "eventSessionJoinRequestAccepted": "{actor} accepted a request to join {service}",
+  "@eventSessionJoinRequestAccepted": {
+    "description": "audit entry: who accepted a request to join which class",
+    "placeholders": {
+      "actor": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "eventSessionJoinRequestDeclined": "{actor} declined a request to join {service}",
+  "@eventSessionJoinRequestDeclined": {
+    "description": "audit entry: who declined a request to join which class",
+    "placeholders": {
+      "actor": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
+  "eventSessionJoinRequestLapsed": "A request to join {service} lapsed unanswered",
+  "@eventSessionJoinRequestLapsed": {
+    "description": "audit entry: a request to join a class lapsed unanswered",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Advanced inversions"
+      }
+    }
+  },
   "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
   "@eventSessionLateCheckInLine": {
     "description": "#3635 events feed: who reported a late check-in to which class (the person it is for follows)",
@@ -20312,6 +20350,28 @@
   "eventSessionReminder": "A session you booked starts soon",
   "@eventSessionReminder": {
     "description": "#3639 the account entry: a reminder before the start"
+  },
+  "eventSessionRequestAccepted": "Your request was accepted: your place is booked",
+  "@eventSessionRequestAccepted": {
+    "description": "account entry: the request was accepted and the place booked"
+  },
+  "eventSessionRequestAcceptedWaiting": "Your request was accepted: you are on the waiting list",
+  "@eventSessionRequestAcceptedWaiting": {
+    "description": "account entry: the request was accepted onto the waiting list"
+  },
+  "eventSessionRequestDeclined": "Your request was not accepted",
+  "@eventSessionRequestDeclined": {
+    "description": "account entry: the request was declined without a reason"
+  },
+  "eventSessionRequestDeclinedReason": "Your request was not accepted: {reason}",
+  "@eventSessionRequestDeclinedReason": {
+    "description": "account entry: the request was declined, with the reason given",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "The class is for advanced students"
+      }
+    }
   },
   "eventSessionSubstituteLine": "{actor} asks for a substitute for {service}",
   "@eventSessionSubstituteLine": {
@@ -20570,6 +20630,10 @@
   "@eventTypeSessionCancelledLate": {
     "description": "the type of an account entry for whoever teaches: a place cancelled after the cancellation deadline"
   },
+  "eventTypeSessionJoinRequest": "Request to join a class",
+  "@eventTypeSessionJoinRequest": {
+    "description": "the type of an account entry: the decision on a request to join a class"
+  },
   "eventTypeSessionLateCheckIn": "Late check-in to a class",
   "@eventTypeSessionLateCheckIn": {
     "description": "#3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts"
@@ -20589,6 +20653,14 @@
   "eventTypeSessionReminder": "Session reminder",
   "@eventTypeSessionReminder": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionRequestAccepted": "Request accepted",
+  "@eventTypeSessionRequestAccepted": {
+    "description": "the type of an account entry: a request to join a class was accepted"
+  },
+  "eventTypeSessionRequestDeclined": "Request declined",
+  "@eventTypeSessionRequestDeclined": {
+    "description": "the type of an account entry: a request to join a class was declined"
   },
   "eventTypeSessionSubstitute": "Substitute for a session",
   "@eventTypeSessionSubstitute": {
@@ -23408,6 +23480,14 @@
   "featureSessionPassesTitle": "Session passes",
   "@featureSessionPassesTitle": {
     "description": "#3633 the feature: what pays for a studio's session"
+  },
+  "featureSessionRequestsDesc": "A class or a course one joins on request: the person sends a request with an optional message, and you accept or decline it. An accepted request books the place, with its rules and what pays for it checked again. A request holds no place while it waits. Off: every class is booked directly.",
+  "@featureSessionRequestsDesc": {
+    "description": "description of the feature: classes and courses joined on request"
+  },
+  "featureSessionRequestsTitle": "Classes on request",
+  "@featureSessionRequestsTitle": {
+    "description": "name of the feature: classes and courses joined on request"
   },
   "featureSessionsDesc": "A service is offered as a class, an appointment or a course, given by the business's practitioners in its rooms.",
   "@featureSessionsDesc": {
@@ -49865,9 +49945,57 @@
   "@refusalSessionPurchasePending": {
     "description": "A purchase refused: the person already holds this class unpaid."
   },
+  "refusalSessionRequestBooked": "This person already has a place in this class.",
+  "@refusalSessionRequestBooked": {
+    "description": "a request refused: the person already has a place"
+  },
+  "refusalSessionRequestDecided": "This request was already answered or withdrawn.",
+  "@refusalSessionRequestDecided": {
+    "description": "a decision or withdrawal refused: the request was already answered"
+  },
+  "refusalSessionRequestDirect": "This class is booked directly — book a place",
+  "@refusalSessionRequestDirect": {
+    "description": "a request refused: the class is booked directly"
+  },
+  "refusalSessionRequestFull": "The class is full — your request was not accepted",
+  "@refusalSessionRequestFull": {
+    "description": "an acceptance refused: the class is full"
+  },
+  "refusalSessionRequestMessageLong": "The message may hold at most {max} characters.",
+  "@refusalSessionRequestMessageLong": {
+    "description": "a request refused: the message is too long",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "280"
+      }
+    }
+  },
+  "refusalSessionRequestNeeded": "This class takes requests — send a request",
+  "@refusalSessionRequestNeeded": {
+    "description": "a booking refused: the class takes requests"
+  },
+  "refusalSessionRequestOwn": "Nobody decides their own request: another person of the team decides it.",
+  "@refusalSessionRequestOwn": {
+    "description": "a decision refused: nobody decides their own request"
+  },
   "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRequestWaiting": "Your request is already waiting",
+  "@refusalSessionRequestWaiting": {
+    "description": "a request refused: one is already waiting"
+  },
+  "refusalSessionRequestsClosed": "Requests close {hours} hours before the start",
+  "@refusalSessionRequestsClosed": {
+    "description": "a request refused: requests close some hours before the start",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "24"
+      }
+    }
   },
   "refusalSessionRoomPlaceBooked": "The room's place is booked at that time.",
   "@refusalSessionRoomPlaceBooked": {
@@ -54221,6 +54349,14 @@
   "@servicesInactive": {
     "description": "Trailing badge on deactivated services in the catalog list"
   },
+  "servicesJoinMode": "Way to join",
+  "@servicesJoinMode": {
+    "description": "label of the service field: how a class or course of the service is joined"
+  },
+  "servicesJoinModeBusiness": "As the business sets it",
+  "@servicesJoinModeBusiness": {
+    "description": "choice of the service field: follow the business setting"
+  },
   "servicesLevel": "Level",
   "@servicesLevel": {
     "description": "#3630 the service sheet's session field: servicesLevel"
@@ -56180,6 +56316,14 @@
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
   },
+  "settingChoiceSessionsJoinModeDirect": "Book a place",
+  "@settingChoiceSessionsJoinModeDirect": {
+    "description": "choice of sessions.join_mode: a place is booked"
+  },
+  "settingChoiceSessionsJoinModeRequest": "On request",
+  "@settingChoiceSessionsJoinModeRequest": {
+    "description": "choice of sessions.join_mode: a request is sent and decided"
+  },
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Credited, with a cancellation indemnity outside the scope of VAT",
   "@settingChoiceSessionsKeptDepositTreatmentIndemnity": {
     "description": "#3637 choice: credit note and indemnity"
@@ -56195,6 +56339,22 @@
   "settingChoiceSessionsKeptDepositTreatmentReturned": "Returned by a credit note",
   "@settingChoiceSessionsKeptDepositTreatmentReturned": {
     "description": "#3637 choice: returned"
+  },
+  "settingChoiceSessionsRequestDecidersStaff": "Staff who book for anyone",
+  "@settingChoiceSessionsRequestDecidersStaff": {
+    "description": "choice of sessions.request_deciders: staff only"
+  },
+  "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "Staff, and the practitioner for their own sessions",
+  "@settingChoiceSessionsRequestDecidersStaffAndPractitioner": {
+    "description": "choice of sessions.request_deciders: staff and the session practitioner"
+  },
+  "settingChoiceSessionsRequestWhenFullRefuse": "Refuse the acceptance",
+  "@settingChoiceSessionsRequestWhenFullRefuse": {
+    "description": "choice of sessions.request_when_full: the acceptance is refused"
+  },
+  "settingChoiceSessionsRequestWhenFullWaiting": "Put the person on the waiting list",
+  "@settingChoiceSessionsRequestWhenFullWaiting": {
+    "description": "choice of sessions.request_when_full: the person goes on the waiting list"
   },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
@@ -56834,6 +56994,10 @@
   "@settingHintSessionsClassReholdCooldownMinutes": {
     "description": "The hint of the wait before the same class is held again."
   },
+  "settingHintSessionsJoinMode": "How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.",
+  "@settingHintSessionsJoinMode": {
+    "description": "hint of the setting sessions.join_mode"
+  },
   "settingHintSessionsKeptDepositTreatment": "How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.",
   "@settingHintSessionsKeptDepositTreatment": {
     "description": "#3637 the setting's hint"
@@ -56869,6 +57033,22 @@
   "settingHintSessionsReminderLeadMinutes": "How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.",
   "@settingHintSessionsReminderLeadMinutes": {
     "description": "#3639 the setting's hint"
+  },
+  "settingHintSessionsRequestCloseHours": "How many hours before the start no request is sent any more; a request still waiting then lapses.",
+  "@settingHintSessionsRequestCloseHours": {
+    "description": "hint of the setting sessions.request_close_hours"
+  },
+  "settingHintSessionsRequestDeciders": "Who accepts or declines a request: whoever books for anyone, and if you wish also the practitioner of the session, for their own sessions only. Nobody decides their own request.",
+  "@settingHintSessionsRequestDeciders": {
+    "description": "hint of the setting sessions.request_deciders"
+  },
+  "settingHintSessionsRequestMessageMax": "How many characters the message sent with a request may hold. 0 sends no message.",
+  "@settingHintSessionsRequestMessageMax": {
+    "description": "hint of the setting sessions.request_message_max"
+  },
+  "settingHintSessionsRequestWhenFull": "What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.",
+  "@settingHintSessionsRequestWhenFull": {
+    "description": "hint of the setting sessions.request_when_full"
   },
   "settingHintSessionsSelfCheckInMinutes": "How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.",
   "@settingHintSessionsSelfCheckInMinutes": {
@@ -57519,6 +57699,10 @@
   "@settingLabelSessionsClassReholdCooldownMinutes": {
     "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
   },
+  "settingLabelSessionsJoinMode": "Classes: way to join",
+  "@settingLabelSessionsJoinMode": {
+    "description": "label of the setting sessions.join_mode"
+  },
   "settingLabelSessionsKeptDepositTreatment": "Appointments: a deposit kept",
   "@settingLabelSessionsKeptDepositTreatment": {
     "description": "#3637 the setting: how a kept deposit is treated"
@@ -57554,6 +57738,22 @@
   "settingLabelSessionsReminderLeadMinutes": "Classes: remind a person who booked",
   "@settingLabelSessionsReminderLeadMinutes": {
     "description": "#3639 the setting: how long before a session its reminder is sent"
+  },
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "@settingLabelSessionsRequestCloseHours": {
+    "description": "label of the setting sessions.request_close_hours"
+  },
+  "settingLabelSessionsRequestDeciders": "Classes: who decides a request",
+  "@settingLabelSessionsRequestDeciders": {
+    "description": "label of the setting sessions.request_deciders"
+  },
+  "settingLabelSessionsRequestMessageMax": "Classes: length of a request’s message",
+  "@settingLabelSessionsRequestMessageMax": {
+    "description": "label of the setting sessions.request_message_max"
+  },
+  "settingLabelSessionsRequestWhenFull": "Classes: accepting a request when full",
+  "@settingLabelSessionsRequestWhenFull": {
+    "description": "label of the setting sessions.request_when_full"
   },
   "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
   "@settingLabelSessionsSelfCheckInMinutes": {

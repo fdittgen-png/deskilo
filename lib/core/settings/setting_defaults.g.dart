@@ -270,6 +270,8 @@ abstract final class SettingDefaults {
   static const int sessionsClassMaxUnpaidPurchases = 1;
   /// `sessions.class_rehold_cooldown_minutes`
   static const int sessionsClassReholdCooldownMinutes = 15;
+  /// `sessions.join_mode`
+  static const String sessionsJoinMode = 'direct';
   /// `sessions.kept_deposit_treatment`
   static const String sessionsKeptDepositTreatment = '';
   /// `sessions.late_cancel_cost`
@@ -288,6 +290,14 @@ abstract final class SettingDefaults {
   static const int sessionsPassEndingLeadDays = 7;
   /// `sessions.reminder_lead_minutes`
   static const int sessionsReminderLeadMinutes = 1440;
+  /// `sessions.request_close_hours`
+  static const int sessionsRequestCloseHours = 24;
+  /// `sessions.request_deciders`
+  static const String sessionsRequestDeciders = 'staff';
+  /// `sessions.request_message_max`
+  static const int sessionsRequestMessageMax = 280;
+  /// `sessions.request_when_full`
+  static const String sessionsRequestWhenFull = 'refuse';
   /// `sessions.self_check_in_minutes`
   static const int sessionsSelfCheckInMinutes = 15;
   /// `sessions.waiting_list`
