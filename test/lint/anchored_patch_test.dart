@@ -29,11 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // 1257 restates create_order_from_quote_v1 (1122, patched by 1243 and 1248) from its snapshot (supabase/schema/
+  // 1256 restates create_order_from_quote_v1 (1122, patched by 1243 and 1248) from its snapshot (supabase/schema/
   // functions, pg_get_functiondef of the replayed schema), which carries both patches (the order's currency, the
   // customer's usual method); against it the change is the lines, each naming the quote line it came from (1 line).
   // pgTAP 850 and 851 run it; 721, 879 and 881 keep their answers.
-  'create_order_from_quote_v1@1257',
+  'create_order_from_quote_v1@1256',
   // 1253 restates save_customer_order_draft_v1 (1248, patched by 1250) and billing_customers_v1 (1102, patched by 1248)
   // from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry those
   // patches (the order's contact, the customer's usual method); against them the change is a new signature: the save
