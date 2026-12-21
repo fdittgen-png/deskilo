@@ -11,13 +11,15 @@ import 'setup_level.dart';
 import 'setup_process.dart';
 import 'workspace_feature.dart';
 
-/// One addition of a process.
+/// One addition of a process: what the setup assistant switches whole beside the levels, in the app and, through
+/// `setup_level_catalogue()`, on the server.
 class SetupAddition {
   const SetupAddition(
     this.id, {
     required this.process,
     required this.features,
     required this.needs,
+    this.orFeature,
   });
 
   /// Stable id (`door_tablet`, `payment_reminders`, ...); the same id a journey, a file and a template store.
@@ -29,6 +31,10 @@ class SetupAddition {
 
   /// The level of [process] it needs at least.
   final String needs;
+
+  /// A feature that stands in for [needs] while it is on after the change: the door tablet checks people in to places
+  /// or to sessions, so a business with sessions on is offered it without booking places. Null: [needs] alone decides.
+  final WorkspaceFeature? orFeature;
 }
 
 /// #3704 -- the catalogue version with additions. A source without one, or with 1, is read with the earlier meaning.
@@ -40,6 +46,7 @@ final List<SetupAddition> setupAdditions = [
     'door_tablet',
     process: SetupProcess.bookings,
     needs: 'simple',
+    orFeature: WorkspaceFeature.sessions,
     features: {
       WorkspaceFeature.kioskMode,
       WorkspaceFeature.kioskMemberPhotos,

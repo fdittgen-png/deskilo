@@ -2,10 +2,11 @@
 //
 // #3707 (C6 §1) -- the dependency grammar ADR 0054 allows, checked on the parsed schema, not on source text: a
 // feature has one optional parent (`requires`), a level needs levels of other processes all together (a list of
-// {process, level}), an addition needs one level of its own process. Anything else -- a second parent, an
-// alternative ("any of"), an operator the schema does not have, a target nobody declares, a cycle -- is refused with
-// the path of the declaration. A later operator arrives with its first real producer, its resolver and its fixtures
-// together (ADR 0054, "Supported dependency grammar").
+// {process, level}), an addition needs one level of its own process and may name one feature that stands in for that
+// level (`or_feature`, ADR 0054 §4: the door tablet's sessions). Anything else -- a second parent, an open alternative
+// ("any of"), an operator the schema does not have, a target nobody declares, a cycle -- is refused with the path of
+// the declaration. A later operator arrives with its first real producer, its resolver and its fixtures together
+// (ADR 0054, "Supported dependency grammar").
 import 'dart:convert';
 
 /// Where a refusal points the reader.
@@ -200,8 +201,22 @@ void _additions(
       'addition',
       'process',
       'needs',
+      'or_feature',
       'features',
     }, problems);
+    // the one bounded alternative (ADR 0054 §4): a single known feature standing in for the level, never a list
+    switch (addition['or_feature']) {
+      case null:
+        break;
+      case final String f:
+        if (!features.contains(f)) {
+          problems.add('$path.or_feature: unknown target "$f"');
+        }
+      default:
+        problems.add(
+          '$path.or_feature: one feature stands in for the level, no more ($grammarDecision)',
+        );
+    }
     switch (addition['needs']) {
       case final String level:
         if (!levels.containsKey('${addition['process']}.$level')) {

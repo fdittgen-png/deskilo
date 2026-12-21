@@ -62,6 +62,13 @@ from the owner is a choice like any other and outranks every recipe.
 - A second parent, a pairwise incompatibility or alternative prerequisites are added only by the first concrete producer
   that needs them, with its resolver and its lint fixture in the same change, after a named bounded decision. They are
   not implemented to satisfy this record.
+- **The stand-in feature of an addition** (the first alternative prerequisite, decided for the door tablet, #5331): an
+  addition may name one `or_feature`, a feature that stands in for the level it `needs` while it is on after the
+  change. Bounded: additions only (never a level or a feature), exactly one known feature (never a list, never a
+  level, never nested), and the level stays the addition's need when the feature is off. The door tablet names
+  `sessions`: the terminal checks people in to places or to sessions, so a studio without places is offered it. Its
+  resolvers are the app's planner (`setup_level_change.dart`) and `setup_levels_plan`, which read the same catalogue
+  entry; off wins when a level change switches the feature off, in both. The dependency lint accepts exactly this key.
 - The resolver guarantees deterministic propagation and explicit conflicts. It does not promise the smallest repair:
   choosing a best configuration can be hard even with pairwise exclusions alone.
 - This limits the **dependency schema** (the manifest, the `needs` of levels and additions, recipes). It does not limit
@@ -131,7 +138,8 @@ the proposal schema and its atomic apply (C5a, #3713; C5b, #3706); the dependenc
 - Each configurator leaf implements one part of this record and cites it; a leaf that needs a rule not written here
   adds it here first.
 - A terminal readiness may be satisfied by a registered place or session consumer (#3635). That does not make
-  appointments a higher cumulative level than classes, and it adds no "either of" solver to the dependency schema.
+  appointments a higher cumulative level than classes, and it adds no general "either of" solver to the dependency
+  schema: the door tablet's stand-in feature (§4) is the one bounded alternative.
   C6 validates only declarations that are implemented.
 - The replay, removal and legacy-preservation fixtures named in #3705 and #3713 belong to those code leaves, not to this
   record.
