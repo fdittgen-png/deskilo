@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The quote line an order line came from, as the server reads it (`line_origins` of each revision of
-// `customer_order_json`, migration 1257). The link is by the line's identity, never by its number: the order's lines
+// `customer_order_json`, migration 1256). The link is by the line's identity, never by its number: the order's lines
 // are renumbered and reordered freely and each still names its quote and the quote's own line number. The server
 // writes it when an order is made from a quote and keeps it on every save; nothing here decides or changes it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';

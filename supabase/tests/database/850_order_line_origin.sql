@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The quote line each order line came from (1257), as the real roles. An order made from an accepted quote shares its
+-- The quote line each order line came from (1256), as the real roles. An order made from an accepted quote shares its
 -- quote's line identities (shown first), and every line names its quote, the accepted revision and the quote line.
 -- The order's lines are renumbered and reordered freely: each keeps its origin, and the order's JSON still gives the
 -- quote's number and the quote's own line numbers. Two lines with one number are refused, as before. An order made
