@@ -2000,6 +2000,47 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get attentionKindConfiguration =>
+      'Configurazione che non fa ciò che dice';
+
+  @override
+  String attentionKindHeading(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$kind · $count',
+      one: '$kind · $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionKindInstance => 'L’installazione';
+
+  @override
+  String get attentionKindMoney => 'Denaro che esce';
+
+  @override
+  String get attentionKindMonth => 'Un mese che si chiude';
+
+  @override
+  String get attentionKindPerson => 'Una persona che aspetta';
+
+  @override
+  String attentionKindSpoken(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe',
+      one: '1 riga',
+    );
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String get attentionKindWork => 'Lavoro che aspetta';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2136,6 +2177,29 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Inviare $count solleciti a mano',
       one: 'Inviare 1 sollecito a mano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cose la aspettano',
+      one: '1 cosa la aspetta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummaryUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Non è stato possibile leggere $count parti: potrebbe mancare qualcosa',
+      one: 'Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa',
     );
     return '$_temp0';
   }
@@ -15374,6 +15438,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventSessionPaidBack => 'ciò che l’ha pagata le viene restituito';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Il suo $pass scade il $day: lo rinnovi nei suoi carnet e abbonamenti';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Il suo $pass scade a breve: lo rinnovi nei suoi carnet e abbonamenti';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo';
 
@@ -15571,6 +15645,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Sessione spostata';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Carnet in scadenza';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Posto dalla lista d’attesa';
@@ -32104,6 +32181,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewAllIndicators => 'Tutti gli indicatori';
 
   @override
+  String overviewAttentionAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tutto ($count)',
+      one: 'Tutto ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String overviewCopiedAsReport(String name) {
     return 'Salvato come report «$name».';
   }
@@ -42369,6 +42457,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualcuno annulla un posto in una delle mie sessioni all’ultimo momento';
 
   @override
+  String get sessionNoticePassEnding => 'Il mio carnet sta per scadere';
+
+  @override
   String get sessionNoticeReminder =>
       'Un promemoria prima che inizi la sessione';
 
@@ -43933,6 +44024,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per quanto un posto è tenuto per una persona in attesa che deve prima pagare.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'Quanti giorni prima della fine di un carnet, di una prova o di un abbonamento venduto per un periodo il titolare viene avvisato, nel suo account e con una notifica, a meno che non l\'abbia rinnovato. 0 non avvisa nessuno.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.';
 
@@ -44580,6 +44675,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Lezioni: un posto offerto è tenuto per';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Corsi: avvisare che un carnet sta per scadere';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>

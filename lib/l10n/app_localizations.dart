@@ -3115,6 +3115,54 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Keep the original of 1 invoice} other{Keep the originals of {count} invoices}}'**
   String attentionKeepOriginals(int count);
 
+  /// What needs you: the heading of the lines about setup that is not doing what it says
+  ///
+  /// In en, this message translates to:
+  /// **'Setup not doing what it says'**
+  String get attentionKindConfiguration;
+
+  /// What needs you: a kind's heading with its number of lines, shown on screen. {kind} is the kind's name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{kind} · {count}} other{{kind} · {count}}}'**
+  String attentionKindHeading(String kind, int count);
+
+  /// What needs you: the heading of the lines about the installation the business runs on
+  ///
+  /// In en, this message translates to:
+  /// **'The installation'**
+  String get attentionKindInstance;
+
+  /// What needs you: the heading of the lines about money that leaves (payments to confirm, reminders, refunds)
+  ///
+  /// In en, this message translates to:
+  /// **'Money that leaves'**
+  String get attentionKindMoney;
+
+  /// What needs you: the heading of the lines about a month that closes (members to invoice)
+  ///
+  /// In en, this message translates to:
+  /// **'A month that closes'**
+  String get attentionKindMonth;
+
+  /// What needs you: the heading of the lines about a person waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'A person waiting'**
+  String get attentionKindPerson;
+
+  /// What needs you: what a screen reader says for a kind's heading. {kind} is the kind's name
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, {count, plural, one{1 line} other{{count} lines}}'**
+  String attentionKindSpoken(String kind, int count);
+
+  /// What needs you: the heading of the lines about work that waits (goods to reorder, counts, transfers)
+  ///
+  /// In en, this message translates to:
+  /// **'Work that waits'**
+  String get attentionKindWork;
+
   /// What needs you: the line for cycle counts whose due day has come
   ///
   /// In en, this message translates to:
@@ -3198,6 +3246,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}'**
   String attentionShareReminders(int count);
+
+  /// What needs you: the line above the list, how many lines of work wait for the person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 thing waits for you} other{{count} things wait for you}}'**
+  String attentionSummary(int count);
+
+  /// What needs you: the line under the summary when some parts of the list could not be read, so the count may miss work
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 part could not be read, so something may be missing} other{{count} parts could not be read, so something may be missing}}'**
+  String attentionSummaryUnread(int count);
 
   /// #2332: attentionUnblock
   ///
@@ -23599,6 +23659,18 @@ abstract class AppLocalizations {
   /// **'what paid for it comes back to you'**
   String get eventSessionPaidBack;
 
+  /// the account entry of a person whose pass ends soon; it opens what they hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your {pass} ends on {day}: renew it in what you hold'**
+  String eventSessionPassEnding(String pass, String day);
+
+  /// the account entry of a person whose pass ends soon, when the entry names no last day
+  ///
+  /// In en, this message translates to:
+  /// **'Your {pass} ends soon: renew it in what you hold'**
+  String eventSessionPassEndingSoon(String pass);
+
   /// #3639 the account entry: a place from the waiting list, held until they book it
   ///
   /// In en, this message translates to:
@@ -23934,6 +24006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session moved'**
   String get eventTypeSessionMoved;
+
+  /// the type of an account entry: a pass, a trial or a membership the person holds ends soon
+  ///
+  /// In en, this message translates to:
+  /// **'Pass ends soon'**
+  String get eventTypeSessionPassEnding;
 
   /// #3639 the type of an account entry
   ///
@@ -50077,6 +50155,12 @@ abstract class AppLocalizations {
   /// **'All indicators'**
   String get overviewAllIndicators;
 
+  /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
+  String overviewAttentionAll(int count);
+
   /// #2583 C2 overview layout
   ///
   /// In en, this message translates to:
@@ -66165,6 +66249,12 @@ abstract class AppLocalizations {
   /// **'Someone cancels a place in one of my sessions at short notice'**
   String get sessionNoticeCancelledLate;
 
+  /// a switch: told when a pass, a trial or a membership one holds ends soon
+  ///
+  /// In en, this message translates to:
+  /// **'My pass ends soon'**
+  String get sessionNoticePassEnding;
+
   /// #3639 a switch: a reminder before a session starts
   ///
   /// In en, this message translates to:
@@ -68414,6 +68504,12 @@ abstract class AppLocalizations {
   /// **'How long a place offered to a waiting person who must pay first is held for them.'**
   String get settingHintSessionsOfferHoldMinutes;
 
+  /// hint of the setting sessions.pass_ending_lead_days
+  ///
+  /// In en, this message translates to:
+  /// **'How many days before a pass, a trial or a membership sold for a time ends its holder is told, in their account and by push, unless they renewed it. 0 tells nobody.'**
+  String get settingHintSessionsPassEndingLeadDays;
+
   /// #3639 the setting's hint
   ///
   /// In en, this message translates to:
@@ -69427,6 +69523,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: a place offered is held for'**
   String get settingLabelSessionsOfferHoldMinutes;
+
+  /// label of the setting sessions.pass_ending_lead_days
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: tell a holder their pass ends soon'**
+  String get settingLabelSessionsPassEndingLeadDays;
 
   /// #3639 the setting: how long before a session its reminder is sent
   ///

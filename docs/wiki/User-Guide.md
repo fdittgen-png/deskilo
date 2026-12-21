@@ -1318,14 +1318,16 @@ You want one place that answers: does anything need me today?
 
 **Steps**
 
-1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention).
-2. Read the lines in order: each one is a decision (for example a request to confirm or a person waiting to be admitted), the most costly delays first.
-3. Tap a line to deal with it.
+1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, and “All (n)” opens the whole list.
+2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes** and **Setup not doing what it says**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
+3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
 
-- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page.
-- Several identical decisions are shown as one line. When nothing is waiting, the screen says **Nothing needs you**.
+- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
+- One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
+- You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
+- When a part of the list could not be read, a line above the headings says so ("1 part could not be read, so something may be missing"); tap the line of that part to read it again. The rest of the list still shows.
 - It also lists configuration that is not done: "Set up: …" for each required area of the setup list that is not ready (only for someone who configures the space), and "… switched-on features wait for “…”" when a switched-off feature holds others back. A tap opens the screen where it is set up, or **Features**.
 
 **See also:** [Events & confirmations](#events--confirmations)
@@ -5062,6 +5064,7 @@ When the business sends session notices, you are told in your account and by pus
 - The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
 - If you teach classes, three more switches appear: someone books one of your classes after its cancellation deadline, someone cancels their place after it, and a class of yours called off because too few people booked. Each entry opens the class's people. You are not told what you did yourself, and once another teacher takes a class, its notices are no longer yours.
+- If the business sells passes, one more switch appears: **My pass ends soon**. A pass, a trial or a membership sold for a time is told once in your account and by push when its last day comes near, with its name and that day; the entry opens what you hold, where you renew it. Nothing is told if you renewed it, if it was extended or used up, or if a running subscription renews it. The business sets how many days ahead in its settings (Classes: tell a holder their pass ends soon); 0 tells nobody.
 
 <!-- anchor: user.sessions.appointments -->
 ### Book an appointment

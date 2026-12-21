@@ -958,6 +958,14 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionKindConfiguration": "Configurazione che non fa ciò che dice",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindInstance": "L’installazione",
+  "attentionKindMoney": "Denaro che esce",
+  "attentionKindMonth": "Un mese che si chiude",
+  "attentionKindPerson": "Una persona che aspetta",
+  "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
+  "attentionKindWork": "Lavoro che aspetta",
   "attentionMakeStockCounts": "{count, plural, one{Fare {count} conteggio ciclico in scadenza} other{Fare {count} conteggi ciclici in scadenza}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1011,6 +1019,8 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionSummary": "{count, plural, one{1 cosa la aspetta} other{{count} cose la aspettano}}",
+  "attentionSummaryUnread": "{count, plural, one{Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa} other{Non è stato possibile leggere {count} parti: potrebbe mancare qualcosa}}",
   "attentionUnblock": "{count, plural, one{1 funzione attivata attende «{feature}»} other{{count} funzioni attivate attendono «{feature}»}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -8918,6 +8928,8 @@
   "eventSessionLateCheckInLine": "{actor} segnala un check-in in ritardo a {service}",
   "eventSessionMoved": "Una sessione che ha prenotato è stata spostata: il suo posto resta suo",
   "eventSessionPaidBack": "ciò che l’ha pagata le viene restituito",
+  "eventSessionPassEnding": "Il suo {pass} scade il {day}: lo rinnovi nei suoi carnet e abbonamenti",
+  "eventSessionPassEndingSoon": "Il suo {pass} scade a breve: lo rinnovi nei suoi carnet e abbonamenti",
   "eventSessionPlaceOffered": "Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo",
   "eventSessionReminder": "Una sessione che ha prenotato inizia a breve",
   "eventSessionSubstituteLine": "{actor} chiede un sostituto per {service}",
@@ -9004,6 +9016,7 @@
   "eventTypeSessionCancelledLate": "Annullamento all’ultimo momento",
   "eventTypeSessionLateCheckIn": "Check-in in ritardo a un corso",
   "eventTypeSessionMoved": "Sessione spostata",
+  "eventTypeSessionPassEnding": "Carnet in scadenza",
   "eventTypeSessionPlaceOffered": "Posto dalla lista d’attesa",
   "eventTypeSessionReminder": "Promemoria di sessione",
   "eventTypeSessionSubstitute": "Sostituto per una sessione",
@@ -17846,6 +17859,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Tutti gli indicatori",
+  "overviewAttentionAll": "{count, plural, one{Tutto ({count})} other{Tutto ({count})}}",
   "overviewCopiedAsReport": "Salvato come report «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -24093,6 +24107,7 @@
   "sessionNoticeBooked": "Quando una prenotazione è confermata",
   "sessionNoticeBookedLate": "Qualcuno prenota una delle mie sessioni all’ultimo momento",
   "sessionNoticeCancelledLate": "Qualcuno annulla un posto in una delle mie sessioni all’ultimo momento",
+  "sessionNoticePassEnding": "Il mio carnet sta per scadere",
   "sessionNoticeReminder": "Un promemoria prima che inizi la sessione",
   "sessionNoticesIntro": "Nel suo account e con una notifica. Un posto tenuto per lei e una sessione annullata sono sempre comunicati.",
   "sessionNoticesSaveFailed": "Non è stato possibile salvare la sua scelta. Riprovi.",
@@ -24778,6 +24793,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsPassEndingLeadDays": "Quanti giorni prima della fine di un carnet, di una prova o di un abbonamento venduto per un periodo il titolare viene avvisato, nel suo account e con una notifica, a meno che non l'abbia rinnovato. 0 non avvisa nessuno.",
   "settingHintSessionsReminderLeadMinutes": "Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.",
   "settingHintSessionsSelfCheckInMinutes": "Quanti minuti prima di una sessione una persona può registrarsi dall'app. 0: registrano solo il personale e l'ingresso.",
   "settingHintSessionsWaitingList": "Un posto liberato va alla prima persona in attesa.",
@@ -25130,6 +25146,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsPassEndingLeadDays": "Corsi: avvisare che un carnet sta per scadere",
   "settingLabelSessionsReminderLeadMinutes": "Corsi: ricordare a chi ha prenotato",
   "settingLabelSessionsSelfCheckInMinutes": "Lezioni: registrazione autonoma (minuti prima)",
   "settingLabelSessionsWaitingList": "Lezioni: lista d'attesa per una lezione al completo",

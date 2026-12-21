@@ -179,6 +179,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.sessionBookedLate: _notice,
   EventType.sessionCancelledLate: _notice,
   EventType.sessionBelowMinimum: _notice,
+  EventType.sessionPassEnding: _notice,
   EventType.sessionLateCheckIn: _decision,
   EventType.sessionSubstitute: _decision,
   EventType.unknown: _Notice('a type this build does not know'),
@@ -240,7 +241,7 @@ void main() {
     // The month's invoices are the "Invoice n members" line; every other
     // entry is worded by its kind's name in the screen's own switch.
     final screen = File(
-      'lib/features/workspace/presentation/screens/attention_screen.dart',
+      'lib/features/workspace/presentation/widgets/attention_lines.dart',
     ).readAsStringSync();
     for (final kind in TodoKind.values) {
       if (kind == TodoKind.invoiceTheMonth) continue;

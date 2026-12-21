@@ -1,0 +1,13 @@
+{
+  "attentionSummary": "{count, plural, one{{count} chose vous attend} other{{count} choses vous attendent}}",
+  "attentionSummaryUnread": "{count, plural, one{{count} partie n’a pas pu être lue : il peut manquer quelque chose} other{{count} parties n’ont pas pu être lues : il peut manquer quelque chose}}",
+  "attentionKindMoney": "L’argent qui sort",
+  "attentionKindPerson": "Une personne qui attend",
+  "attentionKindWork": "Le travail qui attend",
+  "attentionKindMonth": "Un mois qui se clôt",
+  "attentionKindInstance": "L’installation",
+  "attentionKindConfiguration": "Une configuration qui ne fait pas ce qu’elle dit",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
+  "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}"
+}

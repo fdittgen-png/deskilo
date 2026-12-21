@@ -1,0 +1,8 @@
+{
+  "eventTypeSessionPassEnding": "Carnet in scadenza",
+  "eventSessionPassEnding": "Il suo {pass} scade il {day}: lo rinnovi nei suoi carnet e abbonamenti",
+  "eventSessionPassEndingSoon": "Il suo {pass} scade a breve: lo rinnovi nei suoi carnet e abbonamenti",
+  "sessionNoticePassEnding": "Il mio carnet sta per scadere",
+  "settingLabelSessionsPassEndingLeadDays": "Corsi: avvisare che un carnet sta per scadere",
+  "settingHintSessionsPassEndingLeadDays": "Quanti giorni prima della fine di un carnet, di una prova o di un abbonamento venduto per un periodo il titolare viene avvisato, nel suo account e con una notifica, a meno che non l'abbia rinnovato. 0 non avvisa nessuno."
+}

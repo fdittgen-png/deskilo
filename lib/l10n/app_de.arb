@@ -958,6 +958,14 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionKindConfiguration": "Einrichtung, die nicht tut, was sie sagt",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindInstance": "Die Installation",
+  "attentionKindMoney": "Geld, das abfließt",
+  "attentionKindMonth": "Ein Monat, der schließt",
+  "attentionKindPerson": "Eine Person wartet",
+  "attentionKindSpoken": "{kind}, {count, plural, one{1 Zeile} other{{count} Zeilen}}",
+  "attentionKindWork": "Arbeit, die wartet",
   "attentionMakeStockCounts": "{count, plural, one{{count} fällige Stichtagszählung durchführen} other{{count} fällige Stichtagszählungen durchführen}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1011,6 +1019,8 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionSummary": "{count, plural, one{1 Sache wartet auf Sie} other{{count} Sachen warten auf Sie}}",
+  "attentionSummaryUnread": "{count, plural, one{1 Teil konnte nicht gelesen werden, es kann also etwas fehlen} other{{count} Teile konnten nicht gelesen werden, es kann also etwas fehlen}}",
   "attentionUnblock": "{count, plural, one{1 eingeschaltete Funktion wartet auf „{feature}“} other{{count} eingeschaltete Funktionen warten auf „{feature}“}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -8918,6 +8928,8 @@
   "eventSessionLateCheckInLine": "{actor} meldet ein verspätetes Einchecken in {service}",
   "eventSessionMoved": "Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen",
   "eventSessionPaidBack": "was dafür bezahlt wurde, erhalten Sie zurück",
+  "eventSessionPassEnding": "Ihre {pass} läuft am {day} ab: verlängern Sie sie unter Ihren Karten und Mitgliedschaften",
+  "eventSessionPassEndingSoon": "Ihre {pass} läuft bald ab: verlängern Sie sie unter Ihren Karten und Mitgliedschaften",
   "eventSessionPlaceOffered": "Ein Platz von der Warteliste wird für Sie freigehalten: buchen Sie ihn, um ihn zu behalten",
   "eventSessionReminder": "Eine von Ihnen gebuchte Einheit beginnt bald",
   "eventSessionSubstituteLine": "{actor} fragt eine Vertretung für {service} an",
@@ -9004,6 +9016,7 @@
   "eventTypeSessionCancelledLate": "Kurzfristig storniert",
   "eventTypeSessionLateCheckIn": "Verspätetes Einchecken in einen Kurs",
   "eventTypeSessionMoved": "Einheit verlegt",
+  "eventTypeSessionPassEnding": "Karte läuft bald ab",
   "eventTypeSessionPlaceOffered": "Platz von der Warteliste",
   "eventTypeSessionReminder": "Erinnerung an eine Einheit",
   "eventTypeSessionSubstitute": "Vertretung für eine Einheit",
@@ -17846,6 +17859,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Alle Kennzahlen",
+  "overviewAttentionAll": "{count, plural, one{Alle ({count})} other{Alle ({count})}}",
   "overviewCopiedAsReport": "Als Bericht „{name}“ gespeichert.",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -24093,6 +24107,7 @@
   "sessionNoticeBooked": "Wenn eine Buchung bestätigt ist",
   "sessionNoticeBookedLate": "Jemand bucht kurzfristig eine meiner Einheiten",
   "sessionNoticeCancelledLate": "Jemand storniert kurzfristig einen Platz in einer meiner Einheiten",
+  "sessionNoticePassEnding": "Meine Karte läuft bald ab",
   "sessionNoticeReminder": "Eine Erinnerung vor Beginn der Einheit",
   "sessionNoticesIntro": "Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.",
   "sessionNoticesSaveFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
@@ -24778,6 +24793,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsPassEndingLeadDays": "Wie viele Tage vor dem Ende einer Karte, eines Probekurses oder einer befristet verkauften Mitgliedschaft die Person, der sie gehört, im Konto und per Push benachrichtigt wird, außer sie hat verlängert. 0 benachrichtigt niemanden.",
   "settingHintSessionsReminderLeadMinutes": "Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.",
   "settingHintSessionsSelfCheckInMinutes": "Wie viele Minuten vor einer Sitzung sich eine Person in der App selbst erfassen kann. 0: nur das Team und der Eingang erfassen.",
   "settingHintSessionsWaitingList": "Ein frei gewordener Platz geht an die erste wartende Person.",
@@ -25130,6 +25146,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsPassEndingLeadDays": "Kurse: auf das baldige Ende einer Karte hinweisen",
   "settingLabelSessionsReminderLeadMinutes": "Kurse: wer gebucht hat, erinnern",
   "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung (Minuten vorher)",
   "settingLabelSessionsWaitingList": "Kurse: ein voller Kurs führt eine Warteliste",

@@ -1264,14 +1264,16 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 **Passaggi**
 
-1. Apra [Cosa ti aspetta](app:/attention).
-2. Legga le righe in ordine: ognuna è una decisione (per esempio una richiesta da confermare o una persona in attesa di essere ammessa), con i ritardi più costosi per primi.
-3. Tocchi una riga per occuparsene.
+1. Apra [Cosa ti aspetta](app:/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe, e «Tutto (n)» apre l'elenco intero.
+2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude** e **Configurazione che non fa ciò che dice**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
+3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**
 
-- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale.
-- Più decisioni identiche vengono mostrate come una sola riga. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
+- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Tutto (n)».
+- Una riga rappresenta un tipo di lavoro: «Ammettere 2 persone che chiedono di entrare» è una riga per due persone, mentre ogni richiesta da confermare è una riga a sé. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
+- Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
+- Quando non è stato possibile leggere una parte dell'elenco, una riga sopra i titoli lo dice («Non è stato possibile leggere 1 parte: potrebbe mancare qualcosa»); tocchi la riga di quella parte per rileggerla. Il resto dell'elenco viene mostrato comunque.
 - Elenca anche la configurazione non completata: «Da configurare: …» per ogni area obbligatoria dell'elenco di configurazione che non è pronta (solo per chi configura lo spazio), e «… funzioni attivate attendono «…»» quando una funzione spenta ne trattiene altre. Un tocco apre la schermata in cui si configura, oppure **Funzionalità**.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events)
@@ -4815,6 +4817,7 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 - L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
 - Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
 - Se tiene dei corsi, compaiono altri tre interruttori: qualcuno prenota una delle sue lezioni dopo il termine di annullamento, qualcuno annulla il suo posto dopo di esso, e una sua lezione viene annullata per poche prenotazioni. Ogni voce apre i partecipanti della lezione. Non viene avvisato di ciò che ha fatto lei stesso, e quando un altro insegnante prende una lezione, i suoi avvisi non sono più per lei.
+- Se l'attività vende carnet, compare un altro interruttore: **Il mio carnet sta per scadere**. Un carnet, una prova o un abbonamento venduto per un periodo viene segnalato una volta nel suo account e con una notifica quando si avvicina l'ultimo giorno, con il suo nome e quel giorno; la voce apre i suoi carnet e abbonamenti, dove lo rinnova. Non viene segnalato nulla se lo ha rinnovato, se è stato prolungato o esaurito, o se un abbonamento in corso lo rinnova. L'attività stabilisce quanti giorni prima nelle sue impostazioni (Corsi: avvisare che un carnet sta per scadere); 0 non avvisa nessuno.
 
 ### Prenota un appuntamento
 

@@ -1264,14 +1264,16 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 
 **Pasos**
 
-1. Abra [Lo que te espera](app:/attention).
-2. Lea las líneas en orden: cada una es una decisión (por ejemplo una solicitud por confirmar o una persona que espera ser admitida), con los retrasos más costosos primero.
-3. Toque una línea para ocuparse de ella.
+1. Abra [Lo que te espera](app:/attention) desde el menú. En la vista general, **Pendiente** muestra las cinco primeras líneas, y «Todo (n)» abre la lista entera.
+2. Lea el resumen de arriba («3 cosas le esperan») y luego las líneas bajo sus títulos: **Dinero que sale**, **Una persona que espera**, **Trabajo que espera**, **Un mes que se cierra** y **Configuración que no hace lo que dice**. Cada título indica cuántas líneas tiene. Los retrasos más costosos van primero, y bajo un título va primero lo vencido o lo que lleva más tiempo esperando.
+3. Toque una línea para ocuparse de ella: abre la pantalla donde se hace el trabajo.
 
 **Conviene saber**
 
-- Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio.
-- Varias decisiones idénticas se muestran como una sola línea. Cuando no hay nada en espera, la pantalla dice **Nada le espera**.
+- Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio, y la vista general muestra sus primeras líneas sin «Todo (n)».
+- Una línea representa un tipo de trabajo: «Admitir a 2 personas que piden unirse» es una línea para dos personas, mientras que cada solicitud por confirmar es una línea aparte. Cuando no hay nada en espera, la pantalla dice **Nada le espera**.
+- Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
+- Cuando no se pudo leer una parte de la lista, una línea encima de los títulos lo dice («No se pudo leer 1 parte: puede faltar algo»); toque la línea de esa parte para leerla de nuevo. El resto de la lista se muestra igualmente.
 - También muestra la configuración pendiente: «Por configurar: …» por cada ámbito obligatorio de la lista de preparación que no está listo (solo para quien configura el espacio), y «… funciones activadas esperan «…»» cuando una función desactivada retiene otras. Un toque abre la pantalla donde se configura, o **Funciones**.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events)
@@ -4815,6 +4817,7 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
 - Si imparte clases, aparecen tres interruptores más: alguien reserva una de sus clases después del plazo de cancelación, alguien cancela su plaza después de él, y una de sus clases se cancela por falta de reservas. Cada entrada abre los participantes de la clase. No se le avisa de lo que hizo usted mismo, y cuando otro profesor asume una clase, sus avisos dejan de ser para usted.
+- Si el negocio vende bonos, aparece un interruptor más: **Mi bono caduca pronto**. Un bono, una prueba o un abono vendido por un tiempo se avisa una vez en su cuenta y por notificación cuando se acerca su último día, con su nombre y ese día; la entrada abre sus bonos y abonos, donde lo renueva. No se avisa nada si lo renovó, si se prolongó o se agotó, o si una suscripción en curso lo renueva. El negocio fija cuántos días antes en sus ajustes (Clases: avisar de que un bono caduca pronto); 0 no avisa a nadie.
 
 ### Reservar una cita
 

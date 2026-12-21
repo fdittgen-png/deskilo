@@ -958,6 +958,14 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionKindConfiguration": "Configuración que no hace lo que dice",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindInstance": "La instalación",
+  "attentionKindMoney": "Dinero que sale",
+  "attentionKindMonth": "Un mes que se cierra",
+  "attentionKindPerson": "Una persona que espera",
+  "attentionKindSpoken": "{kind}, {count, plural, one{1 línea} other{{count} líneas}}",
+  "attentionKindWork": "Trabajo que espera",
   "attentionMakeStockCounts": "{count, plural, one{Hacer {count} recuento cíclico pendiente} other{Hacer {count} recuentos cíclicos pendientes}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1011,6 +1019,8 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionSummary": "{count, plural, one{1 cosa le espera} other{{count} cosas le esperan}}",
+  "attentionSummaryUnread": "{count, plural, one{No se pudo leer 1 parte: puede faltar algo} other{No se pudieron leer {count} partes: puede faltar algo}}",
   "attentionUnblock": "{count, plural, one{1 función activada espera «{feature}»} other{{count} funciones activadas esperan «{feature}»}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -8918,6 +8928,8 @@
   "eventSessionLateCheckInLine": "{actor} comunica un registro tardío en {service}",
   "eventSessionMoved": "Una sesión que reservó ha cambiado: conserva su plaza",
   "eventSessionPaidBack": "lo que la pagó se le devuelve",
+  "eventSessionPassEnding": "Su {pass} caduca el {day}: renuévelo en sus bonos y abonos",
+  "eventSessionPassEndingSoon": "Su {pass} caduca pronto: renuévelo en sus bonos y abonos",
   "eventSessionPlaceOffered": "Le guardamos una plaza de la lista de espera: resérvela para conservarla",
   "eventSessionReminder": "Una sesión que reservó empieza pronto",
   "eventSessionSubstituteLine": "{actor} pide un sustituto para {service}",
@@ -9004,6 +9016,7 @@
   "eventTypeSessionCancelledLate": "Cancelación de última hora",
   "eventTypeSessionLateCheckIn": "Registro tardío en una clase",
   "eventTypeSessionMoved": "Sesión cambiada",
+  "eventTypeSessionPassEnding": "Bono a punto de caducar",
   "eventTypeSessionPlaceOffered": "Plaza desde la lista de espera",
   "eventTypeSessionReminder": "Recordatorio de sesión",
   "eventTypeSessionSubstitute": "Sustituto para una sesión",
@@ -17846,6 +17859,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Todos los indicadores",
+  "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
   "overviewCopiedAsReport": "Guardado como el informe «{name}».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",
@@ -24093,6 +24107,7 @@
   "sessionNoticeBooked": "Cuando se confirma una reserva",
   "sessionNoticeBookedLate": "Alguien reserva una de mis sesiones con poca antelación",
   "sessionNoticeCancelledLate": "Alguien cancela una plaza en una de mis sesiones con poca antelación",
+  "sessionNoticePassEnding": "Mi bono caduca pronto",
   "sessionNoticeReminder": "Un recordatorio antes de que empiece la sesión",
   "sessionNoticesIntro": "En su cuenta y por notificación. Una plaza guardada para usted y una sesión cancelada siempre se avisan.",
   "sessionNoticesSaveFailed": "No se pudo guardar su elección. Inténtelo de nuevo.",
@@ -24778,6 +24793,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsPassEndingLeadDays": "Cuántos días antes del fin de un bono, una prueba o un abono vendido por un tiempo se avisa a su titular, en su cuenta y por notificación, salvo que lo haya renovado. 0 no avisa a nadie.",
   "settingHintSessionsReminderLeadMinutes": "Cuántos minutos antes de una sesión se recuerda a quien la reservó, en su cuenta y por notificación. 0 no envía ningún recordatorio.",
   "settingHintSessionsSelfCheckInMinutes": "Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.",
   "settingHintSessionsWaitingList": "Una plaza liberada pasa a la primera persona en espera.",
@@ -25130,6 +25146,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsPassEndingLeadDays": "Clases: avisar de que un bono caduca pronto",
   "settingLabelSessionsReminderLeadMinutes": "Clases: recordar a quien reservó",
   "settingLabelSessionsSelfCheckInMinutes": "Clases: registro propio (minutos antes)",
   "settingLabelSessionsWaitingList": "Clases: lista de espera en una clase completa",

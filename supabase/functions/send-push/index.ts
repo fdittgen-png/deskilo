@@ -60,6 +60,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_booked_late: "Someone booked one of your sessions at short notice.",
     session_cancelled_late: "Someone cancelled a place in one of your sessions at short notice.",
     session_below_minimum: "One of your sessions was called off: too few people booked.",
+    // A pass the person holds ends soon: never which pass, nor when.
+    session_pass_ending: "Your pass ends soon.",
     update: "You have an update.",
   },
   fr: {
@@ -77,6 +79,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_booked_late: "Quelqu'un a réservé une de vos séances au dernier moment.",
     session_cancelled_late: "Quelqu'un a annulé sa place dans une de vos séances au dernier moment.",
     session_below_minimum: "Une de vos séances est annulée : trop peu d'inscrits.",
+    session_pass_ending: "Votre carte arrive bientôt à échéance.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -94,6 +97,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_booked_late: "Jemand hat kurzfristig eine Ihrer Einheiten gebucht.",
     session_cancelled_late: "Jemand hat kurzfristig einen Platz in einer Ihrer Einheiten storniert.",
     session_below_minimum: "Eine Ihrer Einheiten wurde abgesagt: zu wenige Buchungen.",
+    session_pass_ending: "Ihre Karte läuft bald ab.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -111,6 +115,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_booked_late: "Alguien ha reservado una de sus sesiones con poca antelación.",
     session_cancelled_late: "Alguien ha cancelado su plaza en una de sus sesiones con poca antelación.",
     session_below_minimum: "Una de sus sesiones se ha cancelado: hay muy pocas reservas.",
+    session_pass_ending: "Su bono caduca pronto.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -128,6 +133,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_booked_late: "Qualcuno ha prenotato una delle sue sessioni all'ultimo momento.",
     session_cancelled_late: "Qualcuno ha annullato il suo posto in una delle sue sessioni all'ultimo momento.",
     session_below_minimum: "Una delle sue sessioni è stata annullata: troppo poche prenotazioni.",
+    session_pass_ending: "Il suo carnet sta per scadere.",
     update: "Ha una novità.",
   },
 };
@@ -149,6 +155,7 @@ export const SESSION_KINDS = new Set([
   "session_booked_late",
   "session_cancelled_late",
   "session_below_minimum",
+  "session_pass_ending",
 ]);
 
 /** What a session delivery's push reached, as the database reconciles it:

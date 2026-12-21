@@ -2008,6 +2008,47 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get attentionKindConfiguration =>
+      'Une configuration qui ne fait pas ce qu’elle dit';
+
+  @override
+  String attentionKindHeading(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$kind · $count',
+      one: '$kind · $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionKindInstance => 'L’installation';
+
+  @override
+  String get attentionKindMoney => 'L’argent qui sort';
+
+  @override
+  String get attentionKindMonth => 'Un mois qui se clôt';
+
+  @override
+  String get attentionKindPerson => 'Une personne qui attend';
+
+  @override
+  String attentionKindSpoken(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '$count ligne',
+    );
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String get attentionKindWork => 'Le travail qui attend';
+
+  @override
   String attentionMakeStockCounts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2144,6 +2185,29 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Envoyer $count relances à la main',
       one: 'Envoyer $count relance à la main',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count choses vous attendent',
+      one: '$count chose vous attend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSummaryUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count parties n’ont pas pu être lues : il peut manquer quelque chose',
+      one: '$count partie n’a pas pu être lue : il peut manquer quelque chose',
     );
     return '$_temp0';
   }
@@ -15427,6 +15491,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventSessionPaidBack => 'ce qui l’a payée vous est rendu';
 
   @override
+  String eventSessionPassEnding(String pass, String day) {
+    return 'Votre $pass prend fin le $day : renouvelez-la dans vos cartes et abonnements';
+  }
+
+  @override
+  String eventSessionPassEndingSoon(String pass) {
+    return 'Votre $pass prend bientôt fin : renouvelez-la dans vos cartes et abonnements';
+  }
+
+  @override
   String get eventSessionPlaceOffered =>
       'Une place de la liste d’attente vous est gardée : réservez-la pour la garder';
 
@@ -15625,6 +15699,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionMoved => 'Séance déplacée';
+
+  @override
+  String get eventTypeSessionPassEnding => 'Carte bientôt échue';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place depuis la liste d’attente';
@@ -32191,6 +32268,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get overviewAllIndicators => 'Tous les indicateurs';
 
   @override
+  String overviewAttentionAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tout ($count)',
+      one: 'Tout ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String overviewCopiedAsReport(String name) {
     return 'Enregistré comme le rapport « $name ».';
   }
@@ -42485,6 +42573,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelqu’un annule sa place dans une de mes séances au dernier moment';
 
   @override
+  String get sessionNoticePassEnding => 'Ma carte arrive à échéance';
+
+  @override
   String get sessionNoticeReminder => 'Un rappel avant le début de la séance';
 
   @override
@@ -44055,6 +44146,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de temps une place proposée à une personne en attente qui doit d\'abord payer lui est réservée.';
 
   @override
+  String get settingHintSessionsPassEndingLeadDays =>
+      'Combien de jours avant la fin d’une carte, d’un essai ou d’un abonnement vendu pour une durée son titulaire est prévenu, dans son compte et par notification, sauf s’il l’a renouvelé. 0 ne prévient personne.';
+
+  @override
   String get settingHintSessionsReminderLeadMinutes =>
       'Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.';
 
@@ -44698,6 +44793,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Cours : une place proposée est réservée pendant';
+
+  @override
+  String get settingLabelSessionsPassEndingLeadDays =>
+      'Cours : prévenir qu’une carte arrive à échéance';
 
   @override
   String get settingLabelSessionsReminderLeadMinutes =>
