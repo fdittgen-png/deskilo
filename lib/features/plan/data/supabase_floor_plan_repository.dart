@@ -176,41 +176,47 @@ class SupabaseFloorPlanRepository
     // handles every read's error, so a second failure among reads already
     // in flight never surfaces as an unhandled async error.
     final rows = await Future.wait<List<Map<String, dynamic>>>([
-      _levelRows(
-        ServerTable.offices,
-        () => _client.from(ServerTable.offices).select(),
-        levelFilter: 'level_id',
-        levelId: levelId,
+      fetchAllPages(
+        table: ServerTable.offices,
+        build: () => _client
+            .from(ServerTable.offices)
+            .select()
+            .eq('level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
       ),
       // A desk carries no level: the inner embed of its room filters it by
       // the room's level on the server, instead of by room ids the client
       // would first have to read.
-      _levelRows(
-        ServerTable.desks,
-        () => _client
+      fetchAllPages(
+        table: ServerTable.desks,
+        build: () => _client
             .from(ServerTable.desks)
-            .select('*, ${ServerTable.offices}!inner(level_id)'),
-        levelFilter: '${ServerTable.offices}.level_id',
-        levelId: levelId,
-        embedded: ServerTable.offices,
-      ),
+            .select('*, ${ServerTable.offices}!inner(level_id)')
+            .eq('${ServerTable.offices}.level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ).then((rows) => _withoutEmbedded(rows, ServerTable.offices)),
       // A seat reaches its level through its desk and that desk's room.
-      _levelRows(
-        ServerTable.seats,
-        () => _client
+      fetchAllPages(
+        table: ServerTable.seats,
+        build: () => _client
             .from(ServerTable.seats)
             .select(
               '*, ${ServerTable.desks}!inner(${ServerTable.offices}!inner(level_id))',
-            ),
-        levelFilter: '${ServerTable.desks}.${ServerTable.offices}.level_id',
-        levelId: levelId,
-        embedded: ServerTable.desks,
-      ),
-      _levelRows(
-        ServerTable.planImages,
-        () => _client.from(ServerTable.planImages).select(),
-        levelFilter: 'level_id',
-        levelId: levelId,
+            )
+            .eq('${ServerTable.desks}.${ServerTable.offices}.level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ).then((rows) => _withoutEmbedded(rows, ServerTable.desks)),
+      fetchAllPages(
+        table: ServerTable.planImages,
+        build: () => _client
+            .from(ServerTable.planImages)
+            .select()
+            .eq('level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
       ),
     ]);
     return {
@@ -221,30 +227,15 @@ class SupabaseFloorPlanRepository
     };
   }
 
-  /// Every row of [table] on [levelId], read to the end whatever the
-  /// server's row cap and ordered by id so the pages never overlap.
-  ///
-  /// [select] starts the query, [levelFilter] is the column (or embedded
-  /// path) that equals the level. [embedded] names the joined resource that
-  /// only served the filter: it is removed from each row, so the cached
-  /// bundle holds the table's own columns exactly as a plain select does.
-  Future<List<Map<String, dynamic>>> _levelRows(
-    String table,
-    PostgrestFilterBuilder<PostgrestList> Function() select, {
-    required String levelFilter,
-    required String levelId,
-    String? embedded,
-  }) async {
-    final rows = await fetchAllPages(
-      table: table,
-      build: () =>
-          select().eq(levelFilter, levelId).order('id', ascending: true),
-      countFirstPage: true,
-    );
-    if (embedded != null) {
-      for (final row in rows) {
-        row.remove(embedded);
-      }
+  /// [rows] without the [embedded] resource that only served the level
+  /// filter, so the cached bundle holds the table's own columns exactly as a
+  /// plain select returns them.
+  List<Map<String, dynamic>> _withoutEmbedded(
+    List<Map<String, dynamic>> rows,
+    String embedded,
+  ) {
+    for (final row in rows) {
+      row.remove(embedded);
     }
     return rows;
   }
