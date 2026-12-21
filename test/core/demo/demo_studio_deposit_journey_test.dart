@@ -5,8 +5,9 @@
 // credited in full, the booking cancelled and the time offered again; a second unpaid deposit is refused at the
 // business's limit, naming it; moved while unpaid, the massage stays held until the same moment, its invoice unchanged,
 // and lapses from its new time (1196). Paid and attended, the remainder is invoiced naming the deposit invoice, the two
-// adding up to the price; paid and cancelled late, the deposit is kept as the Demo's business chose, and returned by a
-// credit note while nothing is chosen or when cancelled in time (1196, 1238).
+// adding up to the price; paid and cancelled late, the deposit is kept as the Demo's business chose (as invoiced, or
+// credited and replaced by a cancellation indemnity outside the scope of VAT), and returned by a credit note while
+// nothing is chosen or when cancelled in time (1196, 1238).
 import 'dart:convert' show jsonDecode;
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -15,6 +16,7 @@ import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -160,6 +162,49 @@ void main() {
     expect(creditsOf(held.deposit!.invoiceId), isEmpty, reason: 'the deposit stays invoiced, the business keeps it');
     expect(invoiceOf(held).totalCents, 1500);
     expect(day.map((t) => t.startsAt), contains(at(10)), reason: 'a cancelled appointment gives its time back');
+  });
+
+  test('cancelled late with the indemnity chosen, the deposit is credited and an indemnity outside VAT issued', () async {
+    money.vatRates = List.of(demoFrenchVatRates); // the French business's rates, the one outside the scope among them
+    appointments.deposits.outcomes.keptTreatment = (_) async => 'indemnity';
+    final held = await paidMassage();
+    final deposit = invoiceOf(held);
+    now = DateTime.utc(2026, 12, 16, 7);
+    await book.cancel('ws-1', requestId: 'r-late', bookingId: held.bookingId);
+    await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    final outcome = appointments.deposits.outcomes.outcomeOf(held.bookingId)!;
+    expect(outcome.treatment, 'indemnity');
+    expect(creditsOf(deposit.id).single.totalCents, -1500, reason: 'the deposit itself is credited in full');
+    expect(outcome.creditNoteId, creditsOf(deposit.id).single.id);
+    final indemnity = money.invoices.singleWhere((i) => i.id == outcome.indemnityInvoiceId);
+    // as the server issues it: the deposit's amount, one line at 0 % outside the scope (O) with its reason, for the
+    // deposit's person, a new invoice of the series rather than a credit note; the business has no language of its own
+    expect(indemnity.totalCents, 1500);
+    expect(indemnity.creditOfInvoiceId, isNull);
+    expect(indemnity.memberId, deposit.memberId);
+    expect(indemnity.number, isNot(deposit.number));
+    expect(indemnity.lines.single.label, 'Cancellation indemnity: Massage');
+    expect(indemnity.lines.single.vatPercent, 0);
+    expect(indemnity.lines.single.vatCategory, 'O');
+    final amounts = (indemnity.lines.single.commercial! as CommercialLineV1).amounts;
+    expect((amounts.netMinor, amounts.taxMinor, amounts.grossMinor), (1500, 0, 1500));
+    final total = indemnity.vatTotals.single;
+    expect((total.percent, total.category, total.netCents, total.vatCents), (0.0, 'O', 1500, 0));
+    expect(total.exemptionReason, 'Outside the scope of VAT');
+    expect(deposit.totalCents + creditsOf(deposit.id).single.totalCents + indemnity.totalCents, 1500,
+        reason: 'what the person pays is the deposit, as when it is kept as invoiced');
+    await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(money.invoices.where((i) => i.id != deposit.id && i.totalCents == 1500), hasLength(1), reason: 'said once');
+  });
+
+  test('with the indemnity chosen but no rate outside the scope of VAT, the deposit is kept as invoiced', () async {
+    appointments.deposits.outcomes.keptTreatment = (_) async => 'indemnity';
+    final held = await paidMassage();
+    now = DateTime.utc(2026, 12, 16, 7);
+    await book.cancel('ws-1', requestId: 'r-late', bookingId: held.bookingId);
+    await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(appointments.deposits.outcomes.outcomeOf(held.bookingId)!.treatment, 'kept_invoiced');
+    expect(creditsOf(held.deposit!.invoiceId), isEmpty);
   });
 
   test('cancelled late while no treatment is chosen, the deposit is returned by a credit note', () async {
