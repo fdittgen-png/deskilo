@@ -846,6 +846,7 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - Un recordatorio se comprueba de nuevo justo antes de enviarse: una clase movida, cancelada o que usted canceló no envía ninguno, ni tampoco un recordatorio desactivado después de reservar.
 - El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
+- Si imparte clases, aparecen tres interruptores más: alguien reserva una de sus clases después del plazo de cancelación, alguien cancela su plaza después de él, y una de sus clases se cancela por falta de reservas. Cada entrada abre los participantes de la clase. No se le avisa de lo que hizo usted mismo, y cuando otro profesor asume una clase, sus avisos dejan de ser para usted.
 
 <!-- anchor: user.sessions.appointments -->
 ### Reservar una cita

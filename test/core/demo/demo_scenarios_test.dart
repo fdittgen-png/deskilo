@@ -86,6 +86,7 @@ import 'package:deskilo/features/directory/domain/availability_answer.dart';
 import 'package:deskilo/features/directory/domain/availability_outcome.dart';
 import 'package:deskilo/features/directory/domain/offer_comparison.dart' show compareOffers;
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
@@ -1774,20 +1775,30 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     },
   ),
   // #3639 — session notices: Ada finds her bookings told in her account, each leading to its class, and turns her
-  // reminders off while she keeps being told a booking is confirmed.
+  // reminders off while she keeps being told a booking is confirmed; the teacher of Yoga flow is told of her late
+  // cancellation, which opens that class's people.
   WorkspaceFeature.sessionNotices: _action(
     _owner,
     'Ada reads in her account that her places in Yoga flow and in Pilates are booked, each entry naming the class and '
-        'its time; she turns her class reminders off and keeps being told when a booking is confirmed',
+        'its time; she turns her class reminders off and keeps being told when a booking is confirmed. Chiara, who '
+        'teaches Yoga flow, is told that a place in tomorrow\'s class was cancelled after its deadline, and may turn '
+        'that notice off',
     (w) async {
       final told = w.f.events.events
           .where((e) => e.workspaceId == demoFirstSpaceId && e.type == EventType.sessionBooked)
           .toList();
       final choices = InMemorySessionNoticeChoices();
       final after = await choices.choose(demoFirstSpaceId, SessionNoticeKind.reminder, enabled: false);
+      final late = w.f.events.events
+          .where((e) => e.workspaceId == demoFirstSpaceId && e.type == EventType.sessionCancelledLate)
+          .single;
+      final teacher = await InMemorySessionNoticeChoices(teaches: true).choices(demoFirstSpaceId);
       return told.length == 2 &&
           told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
-          after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false';
+          after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false' &&
+          late.subjectMemberId == 'member-3' &&
+          eventDestination(late) == '/sessions/roster/demo-session-yoga-1' &&
+          teacher.map((c) => c.kind).contains(SessionNoticeKind.cancelledLate);
     },
   ),
   // #3637 — appointments: Bruno books a massage in Léa's first free time of the next working day; Clara, asking for

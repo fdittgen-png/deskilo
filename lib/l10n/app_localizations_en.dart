@@ -15217,10 +15217,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'Your session was called off: fewer people booked than its smallest number';
+
+  @override
   String get eventSessionBooked => 'Your place in this session is booked';
 
   @override
+  String get eventSessionBookedLate =>
+      'Someone booked a place in your session after its cancellation deadline: open its people';
+
+  @override
   String get eventSessionCalledOff => 'A session you booked was called off';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Someone cancelled their place in your session after its cancellation deadline: open its people';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15404,10 +15416,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypeServiceCharge => 'Service';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Too few booked';
+
+  @override
   String get eventTypeSessionBooked => 'Session booked';
 
   @override
+  String get eventTypeSessionBookedLate => 'Booked at short notice';
+
+  @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Cancelled at short notice';
 
   @override
   String get eventTypeSessionLateCheckIn => 'Late check-in to a class';
@@ -17659,7 +17680,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.';
+      'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.';
 
   @override
   String get featureSessionNoticesTitle => 'Session notices';
@@ -41957,7 +41978,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'One of my sessions is called off for too few people';
+
+  @override
   String get sessionNoticeBooked => 'When a booking is confirmed';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Someone books one of my sessions at short notice';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Someone cancels a place in one of my sessions at short notice';
 
   @override
   String get sessionNoticeReminder => 'A reminder before the session starts';

@@ -20241,13 +20241,25 @@
       }
     }
   },
+  "eventSessionBelowMinimum": "Your session was called off: fewer people booked than its smallest number",
+  "@eventSessionBelowMinimum": {
+    "description": "the account entry of whoever teaches: the session was called off at its check time, too few people booked"
+  },
   "eventSessionBooked": "Your place in this session is booked",
   "@eventSessionBooked": {
     "description": "#3639 the account entry: a booking is confirmed (its time follows)"
   },
+  "eventSessionBookedLate": "Someone booked a place in your session after its cancellation deadline: open its people",
+  "@eventSessionBookedLate": {
+    "description": "the account entry of whoever teaches: a place taken after the cancellation deadline; it opens the session's people"
+  },
   "eventSessionCalledOff": "A session you booked was called off",
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
+  },
+  "eventSessionCancelledLate": "Someone cancelled their place in your session after its cancellation deadline: open its people",
+  "@eventSessionCancelledLate": {
+    "description": "the account entry of whoever teaches: a person cancelled their place after the cancellation deadline; it opens the session's people"
   },
   "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
   "@eventSessionLateCheckInLine": {
@@ -20514,13 +20526,25 @@
   "@eventTypeServiceCharge": {
     "description": "Event type label / filter chip for service charges"
   },
+  "eventTypeSessionBelowMinimum": "Too few booked",
+  "@eventTypeSessionBelowMinimum": {
+    "description": "the type of an account entry for whoever teaches: a session called off below its smallest number"
+  },
   "eventTypeSessionBooked": "Session booked",
   "@eventTypeSessionBooked": {
     "description": "#3639 the type of an account entry"
   },
+  "eventTypeSessionBookedLate": "Booked at short notice",
+  "@eventTypeSessionBookedLate": {
+    "description": "the type of an account entry for whoever teaches: a place taken after the cancellation deadline"
+  },
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionCancelledLate": "Cancelled at short notice",
+  "@eventTypeSessionCancelledLate": {
+    "description": "the type of an account entry for whoever teaches: a place cancelled after the cancellation deadline"
   },
   "eventTypeSessionLateCheckIn": "Late check-in to a class",
   "@eventTypeSessionLateCheckIn": {
@@ -23341,7 +23365,7 @@
   "@featureSessionAppointmentsTitle": {
     "description": "#3637 the feature: appointments in a practitioner's free time"
   },
-  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.",
+  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.",
   "@featureSessionNoticesDesc": {
     "description": "#3639 what the feature does"
   },
@@ -54918,9 +54942,21 @@
       }
     }
   },
+  "sessionNoticeBelowMinimum": "One of my sessions is called off for too few people",
+  "@sessionNoticeBelowMinimum": {
+    "description": "a switch offered to whoever teaches: told of a session called off for too few people"
+  },
   "sessionNoticeBooked": "When a booking is confirmed",
   "@sessionNoticeBooked": {
     "description": "#3639 a switch: told when a booking is confirmed"
+  },
+  "sessionNoticeBookedLate": "Someone books one of my sessions at short notice",
+  "@sessionNoticeBookedLate": {
+    "description": "a switch offered to whoever teaches: told of a place taken at short notice"
+  },
+  "sessionNoticeCancelledLate": "Someone cancels a place in one of my sessions at short notice",
+  "@sessionNoticeCancelledLate": {
+    "description": "a switch offered to whoever teaches: told of a place cancelled at short notice"
   },
   "sessionNoticeReminder": "A reminder before the session starts",
   "@sessionNoticeReminder": {

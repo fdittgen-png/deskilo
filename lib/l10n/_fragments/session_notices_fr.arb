@@ -1,6 +1,6 @@
 {
   "featureSessionNoticesTitle": "Avis de séance",
-  "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel.",
+  "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel. Qui anime une séance est averti quand quelqu’un réserve ou annule après sa limite d’annulation, et quand elle est annulée faute d’inscrits.",
   "settingLabelSessionsReminderLeadMinutes": "Cours : rappeler à qui a réservé",
   "settingHintSessionsReminderLeadMinutes": "Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.",
   "eventTypeSessionBooked": "Séance réservée",

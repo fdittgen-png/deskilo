@@ -15319,10 +15319,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'Su sesión se ha cancelado: hay menos reservas que su número mínimo';
+
+  @override
   String get eventSessionBooked => 'Su plaza en esta sesión está reservada';
 
   @override
+  String get eventSessionBookedLate =>
+      'Alguien ha reservado una plaza en su sesión después del plazo de cancelación: ver sus participantes';
+
+  @override
   String get eventSessionCalledOff => 'Una sesión que reservó se ha cancelado';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Alguien ha cancelado su plaza en su sesión después del plazo de cancelación: ver sus participantes';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15510,10 +15522,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventTypeServiceCharge => 'Servicio';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Muy pocas reservas';
+
+  @override
   String get eventTypeSessionBooked => 'Sesión reservada';
 
   @override
+  String get eventTypeSessionBookedLate => 'Reserva de última hora';
+
+  @override
   String get eventTypeSessionCalledOff => 'Sesión cancelada';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Cancelación de última hora';
 
   @override
   String get eventTypeSessionLateCheckIn => 'Registro tardío en una clase';
@@ -17785,7 +17806,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio.';
+      'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio. Quien imparte una sesión recibe un aviso cuando alguien reserva o cancela después del plazo de cancelación, y cuando se cancela por falta de reservas.';
 
   @override
   String get featureSessionNoticesTitle => 'Avisos de sesión';
@@ -42256,7 +42277,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'Una de mis sesiones se cancela por falta de reservas';
+
+  @override
   String get sessionNoticeBooked => 'Cuando se confirma una reserva';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Alguien reserva una de mis sesiones con poca antelación';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Alguien cancela una plaza en una de mis sesiones con poca antelación';
 
   @override
   String get sessionNoticeReminder =>

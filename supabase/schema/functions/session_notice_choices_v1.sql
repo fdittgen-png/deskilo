@@ -8,10 +8,15 @@ CREATE OR REPLACE FUNCTION public.session_notice_choices_v1(p_workspace_id uuid)
 AS $function$
 declare
   v_member uuid := public.session_notice_chooser(p_workspace_id);
+  v_teaches boolean := exists (select 1 from public.session_practitioners p
+                                where p.workspace_id = p_workspace_id and p.member_id = v_member and p.retired_at is null);
 begin
   return (select jsonb_agg(jsonb_build_object('kind', k.kind, 'enabled', coalesce(c.enabled, true)) order by k.ord)
-            from (values ('session_booked', 1), ('session_reminder', 2)) k(kind, ord)
+            from (values ('session_booked', 1, false), ('session_reminder', 2, false),
+                         ('session_booked_late', 3, true), ('session_cancelled_late', 4, true),
+                         ('session_below_minimum', 5, true)) k(kind, ord, teaching)
             left join public.session_notice_choices c
-              on c.workspace_id = p_workspace_id and c.member_id = v_member and c.kind = k.kind);
+              on c.workspace_id = p_workspace_id and c.member_id = v_member and c.kind = k.kind
+           where not k.teaching or v_teaches);
 end;
 $function$

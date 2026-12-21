@@ -15373,11 +15373,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBelowMinimum =>
+      'Ihre Einheit wurde abgesagt: weniger Buchungen als ihre Mindestzahl';
+
+  @override
   String get eventSessionBooked => 'Ihr Platz in dieser Einheit ist gebucht';
+
+  @override
+  String get eventSessionBookedLate =>
+      'Jemand hat nach der Stornofrist einen Platz in Ihrer Einheit gebucht: Teilnehmende öffnen';
 
   @override
   String get eventSessionCalledOff =>
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
+
+  @override
+  String get eventSessionCancelledLate =>
+      'Jemand hat nach der Stornofrist seinen Platz in Ihrer Einheit storniert: Teilnehmende öffnen';
 
   @override
   String eventSessionLateCheckInLine(String actor, String service) {
@@ -15570,10 +15582,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventTypeServiceCharge => 'Leistung';
 
   @override
+  String get eventTypeSessionBelowMinimum => 'Zu wenige Buchungen';
+
+  @override
   String get eventTypeSessionBooked => 'Einheit gebucht';
 
   @override
+  String get eventTypeSessionBookedLate => 'Kurzfristig gebucht';
+
+  @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionCancelledLate => 'Kurzfristig storniert';
 
   @override
   String get eventTypeSessionLateCheckIn =>
@@ -17841,7 +17862,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSessionNoticesDesc =>
-      'Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.';
+      'Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.';
 
   @override
   String get featureSessionNoticesTitle => 'Hinweise zu Einheiten';
@@ -42399,7 +42420,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionNoticeBelowMinimum =>
+      'Eine meiner Einheiten wird mangels Buchungen abgesagt';
+
+  @override
   String get sessionNoticeBooked => 'Wenn eine Buchung bestätigt ist';
+
+  @override
+  String get sessionNoticeBookedLate =>
+      'Jemand bucht kurzfristig eine meiner Einheiten';
+
+  @override
+  String get sessionNoticeCancelledLate =>
+      'Jemand storniert kurzfristig einen Platz in einer meiner Einheiten';
 
   @override
   String get sessionNoticeReminder => 'Eine Erinnerung vor Beginn der Einheit';

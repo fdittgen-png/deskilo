@@ -4814,6 +4814,7 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 - Eine Erinnerung wird kurz vor dem Versand erneut geprüft: Ein verschobener, abgesagter oder von Ihnen stornierter Kurs sendet keine, ebenso wenig eine nach der Buchung ausgeschaltete Erinnerung.
 - Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
 - Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
+- Wenn Sie Kurse leiten, erscheinen drei weitere Schalter: Jemand bucht einen Ihrer Kurse nach der Stornofrist, jemand storniert seinen Platz danach, und einer Ihrer Kurse wird mangels Buchungen abgesagt. Jeder Eintrag öffnet die Teilnehmenden des Kurses. Was Sie selbst getan haben, wird Ihnen nicht mitgeteilt, und übernimmt eine andere Lehrkraft einen Kurs, gehen dessen Mitteilungen nicht mehr an Sie.
 
 ### Termin buchen
 

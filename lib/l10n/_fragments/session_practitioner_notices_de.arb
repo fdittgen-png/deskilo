@@ -1,0 +1,11 @@
+{
+  "eventTypeSessionBookedLate": "Kurzfristig gebucht",
+  "eventTypeSessionCancelledLate": "Kurzfristig storniert",
+  "eventTypeSessionBelowMinimum": "Zu wenige Buchungen",
+  "eventSessionBookedLate": "Jemand hat nach der Stornofrist einen Platz in Ihrer Einheit gebucht: Teilnehmende öffnen",
+  "eventSessionCancelledLate": "Jemand hat nach der Stornofrist seinen Platz in Ihrer Einheit storniert: Teilnehmende öffnen",
+  "eventSessionBelowMinimum": "Ihre Einheit wurde abgesagt: weniger Buchungen als ihre Mindestzahl",
+  "sessionNoticeBookedLate": "Jemand bucht kurzfristig eine meiner Einheiten",
+  "sessionNoticeCancelledLate": "Jemand storniert kurzfristig einen Platz in einer meiner Einheiten",
+  "sessionNoticeBelowMinimum": "Eine meiner Einheiten wird mangels Buchungen abgesagt"
+}

@@ -20,6 +20,12 @@ begin
   end if;
   select * into v_s from public.sessions s where s.workspace_id = p_n.workspace_id and s.id = p_n.session_id;
   select * into v_b from public.session_bookings b where b.workspace_id = p_n.workspace_id and b.id = p_n.booking_id;
+  if p_n.kind in ('session_booked_late', 'session_cancelled_late', 'session_below_minimum')
+     and not exists (select 1 from public.session_practitioners p
+                      where p.workspace_id = p_n.workspace_id and p.id = v_s.practitioner_id
+                        and p.member_id = p_n.member_id and p.retired_at is null) then
+    return 'no_recipient';
+  end if;
   if p_n.kind = 'session_called_off' then
     if v_s.state <> 'cancelled' and v_b.state <> 'cancelled' then return 'superseded'; end if;
   elsif p_n.kind = 'session_moved' then
@@ -29,16 +35,22 @@ begin
     if v_s.starts_at <= now() then return 'lapsed'; end if;
   elsif p_n.kind = 'session_place_offered' then
     if v_b.state <> 'offered' or v_b.offered_until <= now() or v_s.state <> 'scheduled' then return 'superseded'; end if;
-  elsif p_n.kind = 'session_booked' then
+  elsif p_n.kind in ('session_booked', 'session_booked_late') then
     if v_b.state <> 'booked' or v_s.state <> 'scheduled' then return 'superseded'; end if;
     if v_s.starts_at <= now() then return 'lapsed'; end if;
+  elsif p_n.kind = 'session_cancelled_late' then
+    if v_s.state <> 'scheduled' then return 'superseded'; end if;
+    if v_s.starts_at <= now() then return 'lapsed'; end if;
+  elsif p_n.kind = 'session_below_minimum' then
+    if v_s.state <> 'cancelled' or v_s.state_reason is distinct from 'below_minimum' then return 'superseded'; end if;
   elsif p_n.kind = 'session_reminder' then
     if v_b.state <> 'booked' or v_s.state <> 'scheduled' or p_n.occasion <> public.session_reminder_occasion(v_s) then
       return 'superseded';
     end if;
     if v_s.starts_at <= now() then return 'lapsed'; end if;
   end if;
-  if p_n.kind in ('session_booked', 'session_reminder')
+  if p_n.kind in ('session_booked', 'session_reminder', 'session_booked_late', 'session_cancelled_late',
+                  'session_below_minimum')
      and exists (select 1 from public.session_notice_choices c
                   where c.workspace_id = p_n.workspace_id and c.member_id = p_n.member_id and c.kind = p_n.kind
                     and not c.enabled) then

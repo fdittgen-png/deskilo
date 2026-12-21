@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/navigation/routes.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/session_notice_from_json.dart';
 import '../domain/workspace_event.dart';
@@ -32,6 +33,10 @@ String? eventDestination(WorkspaceEvent event) =>
               EventType.sessionMoved,
           _) when noticeSessionIdOf(event) != null =>
         '/sessions/book?session=${Uri.encodeQueryComponent(noticeSessionIdOf(event)!)}',
+      // What whoever teaches is told opens the session's people, where the change is seen.
+      (EventType.sessionBookedLate || EventType.sessionCancelledLate || EventType.sessionBelowMinimum, _)
+          when noticeSessionIdOf(event) != null =>
+        Routes.sessionRosterOf(Uri.encodeComponent(noticeSessionIdOf(event)!)),
       _ => null,
     };
 
