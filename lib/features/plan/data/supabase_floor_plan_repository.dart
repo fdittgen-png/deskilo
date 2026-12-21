@@ -111,8 +111,9 @@ class SupabaseFloorPlanRepository
         .eq('id', seatRow['desk_id'] as String)
         .maybeSingle();
     if (deskRow == null) return null;
-    final officeContext =
-        await fetchOfficeContext(deskRow['office_id'] as String);
+    final officeContext = await fetchOfficeContext(
+      deskRow['office_id'] as String,
+    );
     if (officeContext == null) return null;
     return SeatContext(
       levelId: officeContext.levelId,
@@ -145,86 +146,97 @@ class SupabaseFloorPlanRepository
   }
 
   @override
-  Future<FloorPlan> fetchPlan(String levelId) =>
-      cachedFetch<FloorPlan>(
-        cache: _cache,
-        key: 'plan:$levelId',
-        ttl: _ttl,
-        mode: CacheReadMode.cacheFirst,
-        // The raw four-table bundle is what gets cached; parsing always
-        // runs with current code.
-        fetchRaw: () => _fetchPlanRows(levelId),
-        parse: (payload) => planFromRows(
-          levelId,
-          Map<String, dynamic>.from(payload as Map),
-        ),
-      );
+  Future<FloorPlan> fetchPlan(String levelId) => cachedFetch<FloorPlan>(
+    cache: _cache,
+    key: 'plan:$levelId',
+    ttl: _ttl,
+    mode: CacheReadMode.cacheFirst,
+    // The raw four-table bundle is what gets cached; parsing always
+    // runs with current code.
+    fetchRaw: () => _fetchPlanRows(levelId),
+    parse: (payload) =>
+        planFromRows(levelId, Map<String, dynamic>.from(payload as Map)),
+  );
 
   /// #2011 — a level's plan, complete: a row past the server's cap was a
   /// seat drawn as missing, or its booking as free capacity.
   ///
-  /// #4822 — the images do not depend on the rooms, so they are read
-  /// beside the room → desk → seat chain instead of after it: one round
-  /// trip fewer before the plan shows.
+  /// Reads the level's rooms, desks, seats and images, all four at the same
+  /// time, and returns them as the bundle [planFromRows] parses and the cache
+  /// keeps. Each table filters by the level itself, so no read waits for an
+  /// earlier one's answer: the plan is one round trip deep, not three. Each
+  /// read counts its first page, so a table that fits in one page is one
+  /// round trip, not a page and the empty page after it.
   ///
-  /// #5277 — each table read counts its first page, so a table that fits in
-  /// one page is one round trip, not a page and the empty page after it.
+  /// Refuses as a whole: if any of the four reads fails, the bundle fails
+  /// with that read's error and no partial plan is returned or cached.
   Future<Map<String, dynamic>> _fetchPlanRows(String levelId) async {
-    final imagesRead = fetchAllPages(
-      table: 'plan_images',
-      build: () => _client
-          .from(ServerTable.planImages)
-          .select()
-          .eq('level_id', levelId)
-          .order('id', ascending: true),
-      countFirstPage: true,
-    );
     // Future.wait, not a record's `.wait`: a failure keeps its own type,
-    // which the cache's read-failure classification depends on.
-    final rows = await Future.wait<Map<String, Object>>([
-      _fetchRoomRows(levelId),
-      imagesRead.then((images) => {'images': images}),
+    // which the cache's read-failure classification depends on. It also
+    // handles every read's error, so a second failure among reads already
+    // in flight never surfaces as an unhandled async error.
+    final rows = await Future.wait<List<Map<String, dynamic>>>([
+      fetchAllPages(
+        table: ServerTable.offices,
+        build: () => _client
+            .from(ServerTable.offices)
+            .select()
+            .eq('level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ),
+      // A desk carries no level: the inner embed of its room filters it by
+      // the room's level on the server, instead of by room ids the client
+      // would first have to read.
+      fetchAllPages(
+        table: ServerTable.desks,
+        build: () => _client
+            .from(ServerTable.desks)
+            .select('*, ${ServerTable.offices}!inner(level_id)')
+            .eq('${ServerTable.offices}.level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ).then((rows) => _withoutEmbedded(rows, ServerTable.offices)),
+      // A seat reaches its level through its desk and that desk's room.
+      fetchAllPages(
+        table: ServerTable.seats,
+        build: () => _client
+            .from(ServerTable.seats)
+            .select(
+              '*, ${ServerTable.desks}!inner(${ServerTable.offices}!inner(level_id))',
+            )
+            .eq('${ServerTable.desks}.${ServerTable.offices}.level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ).then((rows) => _withoutEmbedded(rows, ServerTable.desks)),
+      fetchAllPages(
+        table: ServerTable.planImages,
+        build: () => _client
+            .from(ServerTable.planImages)
+            .select()
+            .eq('level_id', levelId)
+            .order('id', ascending: true),
+        countFirstPage: true,
+      ),
     ]);
-    return {...rows[0], ...rows[1]};
+    return {
+      'offices': rows[0],
+      'desks': rows[1],
+      'seats': rows[2],
+      'images': rows[3],
+    };
   }
 
-  /// The rooms of [levelId], then their desks, then those desks' seats.
-  Future<Map<String, Object>> _fetchRoomRows(String levelId) async {
-    final officeRows = await fetchAllPages(
-      table: 'offices',
-      build: () => _client
-          .from(ServerTable.offices)
-          .select()
-          .eq('level_id', levelId)
-          .order('id', ascending: true),
-      countFirstPage: true,
-    );
-    final officeIds =
-        officeRows.map((row) => row['id'] as String).toList();
-
-    var deskRows = const <Map<String, dynamic>>[];
-    var seatRows = const <Map<String, dynamic>>[];
-    if (officeIds.isNotEmpty) {
-      deskRows = await fetchAllIn(
-        table: 'desks',
-        ids: officeIds,
-        build: (chunk) => _client.from(ServerTable.desks).select().inFilter('office_id', chunk).order('id', ascending: true),
-        countFirstPage: true,
-      );
-      final deskIds = deskRows.map((row) => row['id'] as String).toList();
-      if (deskIds.isNotEmpty) {
-        seatRows = await fetchAllIn(
-          table: 'seats',
-          ids: deskIds,
-          build: (chunk) => _client.from(ServerTable.seats).select().inFilter('desk_id', chunk).order('id', ascending: true),
-          countFirstPage: true,
-        );
-      }
+  /// [rows] without the [embedded] resource that only served the level
+  /// filter, so the cached bundle holds the table's own columns exactly as a
+  /// plain select returns them.
+  List<R> _withoutEmbedded<R extends Map<String, dynamic>>(
+    List<R> rows,
+    String embedded,
+  ) {
+    for (final row in rows) {
+      row.remove(embedded);
     }
-    return {
-      'offices': officeRows,
-      'desks': deskRows,
-      'seats': seatRows,
-    };
+    return rows;
   }
 }
