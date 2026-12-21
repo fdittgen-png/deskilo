@@ -88,7 +88,18 @@ class _AddressDialog extends ConsumerStatefulWidget {
 class _AddressDialogState extends ConsumerState<_AddressDialog> {
   late final TextEditingController _controller;
   late final TextEditingController _vatId;
-  String? _countryCode;
+
+  /// The country the address names, as a code; empty means "wherever the
+  /// workspace is".
+  late final TextEditingController _country;
+
+  /// The country read when the dialog opened, saved unchanged even when
+  /// the list does not offer it.
+  late final String _storedCountry;
+
+  /// Why the country cannot be saved as the lookup holds it; a notifier,
+  /// so the field shows it without rebuilding the dialog.
+  final _countryError = ValueNotifier<String?>(null);
   bool _saving = false;
 
   @override
@@ -99,14 +110,16 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
     _vatId = TextEditingController(text: profile?.vatId ?? '');
     // 0069 — the country an EN 16931 invoice must state about the
     // customer (BT-55); unset means "wherever the workspace is".
-    final stored = profile?.countryCode ?? '';
-    _countryCode = stored.isEmpty ? null : stored;
+    _storedCountry = profile?.countryCode ?? '';
+    _country = TextEditingController(text: _storedCountry);
   }
 
   @override
   void dispose() {
     _controller.dispose();
     _vatId.dispose();
+    _country.dispose();
+    _countryError.dispose();
     super.dispose();
   }
 
@@ -114,6 +127,13 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
     // #1514 — this form was prefilled from the recording seam.
     if (refusedWhileRecording(context, ref)) return;
     final l10n = context.l10n;
+    final country = _country.text.trim();
+    // A text that names no country is refused; the stored country is saved
+    // as it was read, listed or not.
+    if (country != _storedCountry && !isKnownOrEmptyCountry(country, list: CountryList.postal)) {
+      _countryError.value = l10n.masterDataUnlisted;
+      return;
+    }
     setState(() => _saving = true);
     if (!await runGuarded(
       context,
@@ -124,7 +144,7 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
         // One write: one invoice block (#1532, and its repository doc).
         await ref.read(myProfileEditsProvider).saveInvoiceIdentity(
               address: _controller.text,
-              countryCode: _countryCode ?? '',
+              countryCode: country,
               vatId: _vatId.text,
             );
       },
@@ -158,19 +178,19 @@ class _AddressDialogState extends ConsumerState<_AddressDialog> {
             // 0069 — what the e-invoice needs beyond the street: the
             // country, and the VAT id of a member who invoices as a
             // business.
-            AppDropdownField<String>(
-              key: const ValueKey('address-country'),
-              label: l10n.workspaceCountryLabel,
-              value: _countryCode,
-              items: [
-                // The stored country is offered even when the catalogue does
-                // not list it: the field shows it and saves it unchanged.
-                for (final code in CountryCatalog.addressCodes(
-                  stored: ref.read(myProfileProvider).value?.countryCode,
-                ))
-                  (code, localizedCountryName(l10n, code)),
-              ],
-              onChanged: (value) => setState(() => _countryCode = value),
+            const FormGap(),
+            // An address names any country of the postal list; a stored
+            // country the list does not offer is shown and saved unchanged.
+            ValueListenableBuilder<String?>(
+              valueListenable: _countryError,
+              builder: (context, error, _) => CountryField(
+                controller: _country,
+                textKey: const ValueKey('address-country'),
+                label: l10n.workspaceCountryLabel,
+                list: CountryList.postal,
+                error: error,
+                onChanged: (_) => _countryError.value = null,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             AppTextField(

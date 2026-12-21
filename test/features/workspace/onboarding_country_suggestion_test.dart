@@ -7,11 +7,11 @@
 // the person picks one.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/settings/region_defaults.dart';
-import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<void> _open(WidgetTester tester, {required String configured}) async {
@@ -45,8 +45,8 @@ void main() {
     expect(_suggestedEnabled(tester), isFalse, reason: 'the person picks the country first');
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    final country = find.byKey(const ValueKey('onboarding-workspace-country-label'));
-    expect(country, findsOneWidget);
-    expect(tester.widget<AppDropdownField<String>>(country).value, isNull);
+    const country = ValueKey('onboarding-workspace-country-label');
+    expect(find.byKey(country), findsOneWidget);
+    expect(countryLookupShown(tester, country), isEmpty);
   });
 }

@@ -28,6 +28,14 @@ class WorkspaceSettingsForm {
   // #1563 — null until the separate read lands: never send a fallback.
   NewMemberDefaults? newMemberDefaults;
   String? countryCode;
+
+  /// What the country lookup holds: the accepted [countryCode], or what the
+  /// owner is typing or has just picked and the screen has not yet accepted.
+  final country = TextEditingController();
+
+  /// Why the country cannot be saved as the lookup holds it; null when it
+  /// can. A notifier, so the field shows it without rebuilding the screen.
+  final countryError = ValueNotifier<String?>(null);
   // #486 — the workspace's own language ('' = sender's app language)
   // and the per-language invitation drafts the chips page through.
   String defaultLocale = '';
@@ -58,6 +66,8 @@ class WorkspaceSettingsForm {
     if (_seeded) return;
     _seeded = true;
     countryCode = workspace.countryCode;
+    country.text = workspace.countryCode;
+    countryError.value = null;
     currency.text = workspace.currencyCode;
     timezone.text = workspace.timezone;
     // #486 — one draft per language (invitationDraftsOf).
@@ -128,6 +138,8 @@ class WorkspaceSettingsForm {
   /// can still override the currency before saving.
   void pickCountry(String code) {
     countryCode = code;
+    this.country.text = code;
+    countryError.value = null;
     // #5115 -- only a listed country re-defaults them; nothing is read from another
     final country = CountryCatalog.lookup(code);
     if (country == null) return;
@@ -135,6 +147,21 @@ class WorkspaceSettingsForm {
     timezone.text = country.defaultTimezone;
     // #3852 — a paper the new country does not use follows it instead.
     if (!country.papers.contains(paper.value)) paper.value = null;
+  }
+
+  /// Shows the accepted country in the lookup again, after a declined pick.
+  void showAcceptedCountry() => country.text = countryCode ?? '';
+
+  /// What Save must settle before it sends: null when the lookup holds the
+  /// accepted country (a stored one the catalogue does not list included,
+  /// which saves unchanged); the code of a listed country the owner typed
+  /// but has not yet settled (Save pressed while the field has the focus),
+  /// which Save picks first; '' for a text that names no country, which is
+  /// refused.
+  String? get unsettledCountry {
+    final typed = country.text.trim();
+    if (typed == (countryCode ?? '')) return null;
+    return CountryCatalog.isKnown(typed) ? typed.toUpperCase() : '';
   }
 
   /// #1451 — the one save command, against the version the form was
@@ -158,6 +185,8 @@ class WorkspaceSettingsForm {
   }
 
   void dispose() {
+    country.dispose();
+    countryError.dispose();
     currency.dispose();
     timezone.dispose();
     whatsappGroup.dispose();
