@@ -171,6 +171,7 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_engagement_choice.dart' show SessionEngagementPort;
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
@@ -306,6 +307,8 @@ List<Override> standardTestOverrides({
   CustomerContactRepository? customerContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
+  // the sessions waiting for their engagement; none unless a test gives some
+  SessionEngagementPort? sessionEngagements,
   SessionTimetableRepository? sessionTimetable,
   // #3633 -- the passes and memberships; none unless a test gives some
   SessionProductRepository? sessionProducts,
@@ -456,6 +459,11 @@ List<Override> standardTestOverrides({
         InMemorySessionResources(:final engagements?) => engagements,
         _ => InMemoryPractitionerEngagements(),
       },
+    ),
+    // the sessions waiting for their engagement: none unless a test gives some, over the same engagements
+    sessionEngagementPortProvider.overrideWith(
+      (ref) => sessionEngagements ??
+          InMemorySessionEngagements(engagements: ref.watch(practitionerEngagementReaderProvider), now: DateTime.now),
     ),
     // #3631 -- the timetable, in memory: none until a test gives some.
     sessionTimetableRepositoryProvider.overrideWith(

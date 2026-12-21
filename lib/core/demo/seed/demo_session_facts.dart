@@ -44,6 +44,16 @@ const demoStudioEmilSupplier = Supplier(
   city: 'Hove',
 );
 
+/// The supplier Dalia's own coaching business is, whom her engagement as an independent contractor for the private
+/// lessons names: she is employed for the classes and contracted for the lessons.
+const demoStudioDaliaSupplier = Supplier(
+  id: 'demo-studio-supplier-dalia',
+  number: '2',
+  name: 'Dalia Okafor Coaching',
+  contact: 'Dalia Okafor',
+  city: 'Brighton',
+);
+
 /// #5348 -- the customer Studio Brighton's appointments are booked for: its regular, Ellie Hughes.
 const demoBrightonCustomerId = 'brighton-customer-hughes';
 

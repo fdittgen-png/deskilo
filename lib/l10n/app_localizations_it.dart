@@ -38330,8 +38330,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un rapporto termina dopo il suo inizio';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'Una sessione completata mantiene il rapporto in cui è stata tenuta';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un dipendente è collegato a un membro, un libero professionista o una persona messa a disposizione a un fornitore';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'Questo rapporto è terminato o non è di questo professionista';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -42394,6 +42402,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Anche fornitore';
 
   @override
+  String get sessionEngagementChoice => 'Tenuta come';
+
+  @override
+  String get sessionEngagementChosen => 'Rapporto salvato';
+
+  @override
   String get sessionEngagementEnd => 'Termina';
 
   @override
@@ -42446,9 +42460,40 @@ class AppLocalizationsIt extends AppLocalizations {
       'Si sovrappone a un altro rapporto dello stesso tipo';
 
   @override
+  String get sessionEngagementServices => 'Servizi di questo rapporto';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'Nessuno scelto: tutti i servizi che il professionista offre.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'dal $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose => 'Più rapporti vanno bene';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Il suo rapporto ($kind) sarà terminato per allora';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'Una sessione è tenuta nel rapporto del suo professionista in vigore quel giorno che copre il suo servizio. Ne scelga uno qui quando più d’uno va bene, o quando è terminato.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'Nessuna sessione attende un rapporto.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'Nessun rapporto copre questo servizio quel giorno: modifichi i rapporti del professionista';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sessioni in attesa di un rapporto';
 
   @override
   String get sessionEngagementsHint =>

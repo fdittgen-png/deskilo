@@ -66,17 +66,20 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
           supplierName: purchases && e.supplierId != null
               ? (suppliers?.call(workspaceId)[e.supplierId] ?? e.supplierName)
               : null,
+          serviceIds: e.serviceIds,
         ),
     ];
   }
 
   /// Applies [changes] to [practitionerId]'s engagements, as the practitioner's save does (1184): the ends first, then the
-  /// additions, each checked; nothing is kept when one is refused.
+  /// additions, each checked; nothing is kept when one is refused. An engagement added covers only services in [given],
+  /// the services the practitioner gives after the save (null: any).
   void apply(
     String workspaceId,
     String practitionerId,
-    EngagementChanges changes,
-  ) {
+    EngagementChanges changes, {
+    Set<String>? given,
+  }) {
     if (changes.isEmpty) return;
     final all = [...?_engagements[workspaceId]];
     for (final MapEntry(key: id, value: until) in changes.ended.entries) {
@@ -137,6 +140,9 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
           'This supplier belongs to another business',
         );
       }
+      if (given != null && !given.containsAll(d.serviceIds)) {
+        throw _refused('practitioner_service', 'the practitioner gives this service');
+      }
       all.add(
         PractitionerEngagement(
           id: '$workspaceId-engagement-${_next++}',
@@ -146,6 +152,7 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
           validUntil: d.validUntil,
           memberId: d.kind.namesMember ? d.memberId : null,
           supplierId: d.kind.namesSupplier ? d.supplierId : null,
+          serviceIds: d.serviceIds,
         ),
       );
     }
@@ -165,5 +172,6 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
     employed: e.employed,
     supplierId: e.supplierId,
     supplierName: e.supplierName,
+    serviceIds: e.serviceIds,
   );
 }
