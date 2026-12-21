@@ -224,7 +224,7 @@ $o$,
     -- each line keeps the quote line it came from, by its identity, whatever its number or place
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, v_rev.lines);
 $n$);
-  if v_def is null then raise exception '1256: save_customer_order_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1257: save_customer_order_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the order's JSON: each revision's line origins by identity, beside its line numbers
@@ -236,11 +236,11 @@ $o$,
         -- where each line came from: its quote and the quote's own line, whatever the order's number
         'line_origins', public.customer_order_line_origins(o, r.lines),
 $n$);
-  if v_def is null then raise exception '1256: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1257: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1256);
+select public.set_deskilo_schema_version(1257);
