@@ -111,10 +111,10 @@ values (pg_temp.u(102), 'Studio Nord', 'Studio Nord', jsonb_build_object('name',
 -- ── CT-2: the customer's own contacts, the preferred one first, none retired, none of another customer ──
 select is(pg_temp.names(current_setting('s.b')), 'contact:Bruno Morel',
   'a customer with a requested link is suggested its own contacts only');
-select like(pg_temp.names(current_setting('s.a')), 'contact:Yann Petit,contact:Zoe Martin%',
+select alike(pg_temp.names(current_setting('s.a')), 'contact:Yann Petit,contact:Zoe Martin%',
   'the preferred contact comes first, then the others by name');
-select unlike(pg_temp.names(current_setting('s.a')), '%Anne Leroy%', 'a retired contact is not suggested');
-select unlike(pg_temp.names(current_setting('s.a')), '%Bruno Morel%', 'nor a contact of another customer');
+select unalike(pg_temp.names(current_setting('s.a')), '%Anne Leroy%', 'a retired contact is not suggested');
+select unalike(pg_temp.names(current_setting('s.a')), '%Bruno Morel%', 'nor a contact of another customer');
 select is((pg_temp.suggest(1, current_setting('s.a'))::jsonb -> 0) - 'contact_id',
   jsonb_build_object('source', 'contact', 'name', 'Yann Petit', 'function', '', 'email', 'yann.petit@example.test',
                      'phone', '', 'preferred', true),

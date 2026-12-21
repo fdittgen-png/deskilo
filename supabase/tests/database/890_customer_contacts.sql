@@ -70,35 +70,35 @@ begin
 end $setup$;
 
 -- ── saving ──
-select set_config('c.1', pg_temp.save(1, pg_temp.u(101), 501, jsonb_build_object('subject_id', current_setting('cc.a'),
+select set_config('c.one', pg_temp.save(1, pg_temp.u(101), 501, jsonb_build_object('subject_id', current_setting('cc.a'),
   'name', ' Ines Garnier ', 'function', 'Buyer', 'email', 'ines@lumi.test', 'phone', '+33 4 67 00 00 01',
   'note', 'Mornings only', 'preferred', true))::jsonb ->> 'id', false);
-select isnt(current_setting('c.1'), null, 'a contact of a customer is saved');
+select isnt(current_setting('c.one'), null, 'a contact of a customer is saved');
 select is((select name || '|' || function || '|' || email || '|' || phone || '|' || note || '|' || preferred::text
-             || '|' || revision from public.customer_contacts where id = current_setting('c.1')::uuid),
+             || '|' || revision from public.customer_contacts where id = current_setting('c.one')::uuid),
   'Ines Garnier|Buyer|ines@lumi.test|+33 4 67 00 00 01|Mornings only|true|1',
   'with its name trimmed, its function, e-mail, phone, note, preferred and its first revision');
-select set_config('c.2', pg_temp.save(1, pg_temp.u(101), 502, jsonb_build_object('subject_id', current_setting('cc.a'),
+select set_config('c.two', pg_temp.save(1, pg_temp.u(101), 502, jsonb_build_object('subject_id', current_setting('cc.a'),
   'name', 'Paul Roux', 'email', 'paul@lumi.test'))::jsonb ->> 'id', false);
 select is((select count(*)::int from public.customer_contacts where member_id = current_setting('cc.a')::uuid), 2,
   'a second contact of the same customer');
 select is(pg_temp.save(1, pg_temp.u(101), 502, jsonb_build_object('subject_id', current_setting('cc.a'),
-  'name', 'Paul Roux', 'email', 'paul@lumi.test'))::jsonb ->> 'id', current_setting('c.2'),
+  'name', 'Paul Roux', 'email', 'paul@lumi.test'))::jsonb ->> 'id', current_setting('c.two'),
   'the same request sent again answers the contact it made');
 select is((select count(*)::int from public.customer_contacts where member_id = current_setting('cc.a')::uuid), 2,
   'and makes no second one');
-select is((pg_temp.list(1, current_setting('cc.a'))::jsonb -> 0 ->> 'id'), current_setting('c.1'),
+select is((pg_temp.list(1, current_setting('cc.a'))::jsonb -> 0 ->> 'id'), current_setting('c.one'),
   'the list names the preferred contact first');
 
 -- ── one preferred contact per customer; a change at the revision read ──
-select is(pg_temp.code(pg_temp.save(1, pg_temp.u(101), 503, jsonb_build_object('id', current_setting('c.2'),
+select is(pg_temp.code(pg_temp.save(1, pg_temp.u(101), 503, jsonb_build_object('id', current_setting('c.two'),
   'revision', 1, 'preferred', true))), 'ok', 'making the second contact preferred');
 select is((select string_agg(name, ',' order by name) from public.customer_contacts
             where member_id = current_setting('cc.a')::uuid and preferred), 'Paul Roux',
   'frees the first: a customer has one preferred contact');
-select is((select email || '|' || revision from public.customer_contacts where id = current_setting('c.2')::uuid),
+select is((select email || '|' || revision from public.customer_contacts where id = current_setting('c.two')::uuid),
   'paul@lumi.test|2', 'a field not sent keeps its value, and the revision moves');
-select is(pg_temp.code(pg_temp.save(1, pg_temp.u(101), 504, jsonb_build_object('id', current_setting('c.2'),
+select is(pg_temp.code(pg_temp.save(1, pg_temp.u(101), 504, jsonb_build_object('id', current_setting('c.two'),
   'revision', 1, 'name', 'Paul R.'))), 'DKQ02', 'a change at a revision no longer current is refused');
 
 -- ── what a contact holds ──
@@ -119,18 +119,18 @@ select is(pg_temp.refusal(pg_temp.save(1, pg_temp.u(101), 511, jsonb_build_objec
 
 -- ── retired: kept and listed, no longer preferred ──
 select is(pg_temp.run_as(1, format('select public.customer_contact_retire_v1(%L, %L, %L, true)::text',
-  pg_temp.u(101), pg_temp.u(512), current_setting('c.2')))::jsonb ->> 'retired', 'true', 'a contact is retired');
+  pg_temp.u(101), pg_temp.u(512), current_setting('c.two')))::jsonb ->> 'retired', 'true', 'a contact is retired');
 select is((select preferred::text || '|' || (retired_at is not null)::text from public.customer_contacts
-            where id = current_setting('c.2')::uuid), 'false|true', 'a retired contact is no longer the preferred one');
+            where id = current_setting('c.two')::uuid), 'false|true', 'a retired contact is no longer the preferred one');
 select is(jsonb_array_length(pg_temp.list(1, current_setting('cc.a'))::jsonb), 2,
   'the customer''s list still holds it, said retired');
-select is(pg_temp.refusal(pg_temp.save(1, pg_temp.u(101), 513, jsonb_build_object('id', current_setting('c.2'),
+select is(pg_temp.refusal(pg_temp.save(1, pg_temp.u(101), 513, jsonb_build_object('id', current_setting('c.two'),
   'preferred', true))), 'DKQ06 preferred', 'a retired contact is not made preferred');
 
 -- ── erased: the person's data is gone ──
 select is(pg_temp.run_as(1, format('select public.customer_contact_erase_v1(%L, %L, %L)::text',
-  pg_temp.u(101), pg_temp.u(514), current_setting('c.2')))::jsonb ->> 'erased', 'true', 'a contact is erased');
-select is((select count(*)::int from public.customer_contacts where id = current_setting('c.2')::uuid), 0,
+  pg_temp.u(101), pg_temp.u(514), current_setting('c.two')))::jsonb ->> 'erased', 'true', 'a contact is erased');
+select is((select count(*)::int from public.customer_contacts where id = current_setting('c.two')::uuid), 0,
   'its row is gone');
 
 -- ── who may ──
@@ -147,7 +147,7 @@ select is(pg_temp.run_as(1, 'select count(*)::text from public.customer_contacts
 -- ── another business reads and writes nothing ──
 select is(pg_temp.run_as(4, 'select count(*)::text from public.customer_contacts'), '0',
   'the owner of another business reads no contact of this one');
-select is(pg_temp.code(pg_temp.save(4, pg_temp.u(101), 518, jsonb_build_object('id', current_setting('c.1'),
+select is(pg_temp.code(pg_temp.save(4, pg_temp.u(101), 518, jsonb_build_object('id', current_setting('c.one'),
   'name', 'Taken'))) || '|' || pg_temp.code(pg_temp.run_as(4, format(
   $s$insert into public.customer_contacts (workspace_id, member_id, name) values (%L, %L, 'Planted') returning id::text$s$,
   pg_temp.u(101), current_setting('cc.a')))), 'DKN01|42501',

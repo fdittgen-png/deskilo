@@ -19,6 +19,8 @@ begin
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
   v_header := public.customer_order_header_clean(p_workspace_id, p_header);
+  -- the order's contact is one of its customer's, copied as it stands, or a person typed
+  v_header := public.customer_order_contact_set(p_workspace_id, p_subject, v_header);
   -- the order has one currency: a line naming its own is refused, even when it names the order's; the lines were
   -- cleaned above, so they are an array
   v_chk := array(select 'line_' || x.pos || '_currency' from jsonb_array_elements(p_lines) with ordinality x(e, pos)

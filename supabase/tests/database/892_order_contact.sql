@@ -75,7 +75,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 do $setup$
 begin
   perform set_config('oc.a', pg_temp.run_as(1, format(
-    $s$select public.billing_customer_create_v1(%L, '{"company": "Atelier Lumi", "street": "1 rue du Port", "postal_code": "34120", "city": "Pezenas", "country_code": "FR"}'::jsonb, 'business')::text$s$,
+    $s$select public.billing_customer_create_v1(%L, '{"company": "Atelier Lumi", "street": "1 rue du Port", "postal_code": "34120", "city": "Pezenas", "country_code": "FR", "vat_id": "FR12345678901"}'::jsonb, 'business')::text$s$,
     pg_temp.u(101))), false);
   perform set_config('oc.b', pg_temp.run_as(1, format(
     $s$select public.billing_customer_create_v1(%L, '{"company": "Maison Bleue", "street": "2 rue du Port", "postal_code": "34120", "city": "Pezenas", "country_code": "FR"}'::jsonb, 'business')::text$s$,

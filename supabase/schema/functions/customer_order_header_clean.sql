@@ -9,6 +9,7 @@ AS $function$
 declare
   v_key text;
   v_uuid constant text := '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$';
+  v_contact jsonb := p_header -> 'contact';
 begin
   if p_header is null or p_header = 'null'::jsonb then
     return '{}'::jsonb;
@@ -43,10 +44,28 @@ begin
           or not ((p_header ->> 'payment_method') = any (public.payment_method_ids()))) then
     raise exception 'an order is paid by a method of the list' using errcode = 'DKQ06', detail = 'payment_method';
   end if;
+  -- the contact: what the copy holds, each part of its shape and length, as a contact of the customer would hold it;
+  -- the e-mail in the address form the contacts take, so the copy can always be written to
+  if coalesce(v_contact, 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(v_contact) <> 'object'
+          or exists (select 1 from jsonb_object_keys(v_contact) k where k not in ('contact_id', 'name', 'email', 'phone'))
+          or coalesce(jsonb_typeof(v_contact -> 'name'), 'null') <> 'string'
+          or char_length(btrim(v_contact ->> 'name')) not between 1 and 120
+          or coalesce(jsonb_typeof(v_contact -> 'contact_id'), 'null') not in ('null', 'string')
+          or coalesce(v_contact ->> 'contact_id', '') !~ ('(' || v_uuid || ')|^$')
+          or coalesce(jsonb_typeof(v_contact -> 'email'), 'null') not in ('null', 'string')
+          or char_length(btrim(coalesce(v_contact ->> 'email', ''))) > 254
+          or (btrim(coalesce(v_contact ->> 'email', '')) <> ''
+              and btrim(v_contact ->> 'email') !~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$')
+          or coalesce(jsonb_typeof(v_contact -> 'phone'), 'null') not in ('null', 'string')
+          or char_length(btrim(coalesce(v_contact ->> 'phone', ''))) > 40) then
+    raise exception 'an order names its contact by a name, and may give an e-mail and a phone' using errcode = 'DKQ06',
+      detail = 'contact';
+  end if;
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
-                                                 - 'payment_method') loop
+                                                 - 'payment_method' - 'contact') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return p_header - 'order_type' - 'returns_order_id' - 'project_id';
