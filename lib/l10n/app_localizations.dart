@@ -48663,6 +48663,30 @@ abstract class AppLocalizations {
   /// **'Confirm the order'**
   String get orderConfirm;
 
+  /// what an order refused for its currency lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the currency, which is the business\'s and stays the one the order was confirmed in'**
+  String get orderCurrencyFact;
+
+  /// the label of the order editor's field that shows the currency every price of the order is in
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get orderCurrencyField;
+
+  /// under the order's currency field in the editor: what the currency means for the prices, and that it no longer changes after the first confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Every price of the order is in this currency. It is fixed once the order is confirmed.'**
+  String get orderCurrencyHelper;
+
+  /// on an order's page: the currency the order is in, by its three-letter code, such as Currency: EUR
+  ///
+  /// In en, this message translates to:
+  /// **'Currency: {currency}'**
+  String orderCurrencyLine(String currency);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:

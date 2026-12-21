@@ -1,0 +1,7 @@
+{
+  "@@locale": "it",
+  "orderCurrencyField": "Valuta",
+  "orderCurrencyHelper": "Tutti i prezzi dell'ordine sono in questa valuta. È fissata una volta confermato l'ordine.",
+  "orderCurrencyLine": "Valuta: {currency}",
+  "orderCurrencyFact": "la valuta, che è quella dell'azienda e resta quella in cui l'ordine è stato confermato"
+}

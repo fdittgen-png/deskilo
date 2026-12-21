@@ -79,7 +79,8 @@ class OrderPrint {
         format: quoteFormatsFor(
           language: locale.language,
           formatLocale: locale.formatLocale,
-          currency: revision.totals?.currency ?? letterhead.currency,
+          // the currency the revision is in, as the server states it: every amount prints in it
+          currency: revision.currency ?? letterhead.currency,
           unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
         ),
         issuedBy: letterhead.name,

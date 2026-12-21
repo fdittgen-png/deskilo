@@ -36,10 +36,11 @@ begin
   values (p_workspace_id, v_q.subject_member_id, v_q.id)
   returning * into v_o;
   insert into public.customer_order_revisions
-    (order_id, workspace_id, revision, ordered_on, buyer_reference, notes, lines, payment_term_profile_id)
+    (order_id, workspace_id, revision, ordered_on, buyer_reference, notes, lines, payment_term_profile_id, header)
   values (v_o.id, p_workspace_id, 1, public.workspace_today(p_workspace_id),
           coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes, v_rev.lines,
-          v_rev.payment_term_profile_id)
+          v_rev.payment_term_profile_id,
+          jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)))
   returning * into v_new;
   insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
   select p_workspace_id, 'order', d.prefix, d.date_part, d.reset

@@ -29,6 +29,13 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // 1243 restates confirm_customer_order_v1 (1115, patched by 1240 and 1242) and customer_order_json (1161,
+  // patched by 1240 and 1242) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed
+  // schema), which carry every one of those patches; against them the change is the order's currency: the confirmation
+  // refuses a revision the issuer would price in another currency and freezes the currency in the header (14 lines),
+  // the JSON says each revision's currency (1 line). pgTAP 878 and 879 run both; 872 to 877 keep their answers.
+  'confirm_customer_order_v1@1243',
+  'customer_order_json@1243',
   // 1235 restates invoice_lines_for(uuid, text) (0182, patched by 0403, 0467, 0688, 0738 and 0901) from its snapshot
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those patches;
   // against it the change is the tax point read on the workspace's day (workspace_vat_tax_point). pgTAP 869 reads its

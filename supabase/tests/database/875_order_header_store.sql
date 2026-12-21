@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The header store of an order revision (1240): one jsonb `header` the later header fields of an order are keys of.
 -- save_customer_order_draft_v1 takes it as p_header, cleaned by customer_order_header_clean -- only the keys it knows,
--- each validated; it knows none yet, so any key is refused (DKQ06 naming it), and a header that is no object too. A save
--- that sends no header keeps the one stored, so an app of the last release loses nothing a newer app wrote; a header
+-- each validated; any other key is refused (DKQ06 naming it), and a header that is no object too. Every save states the
+-- order's currency in it (1243). A save that sends no header keeps the one stored, so an app of the last release loses
+-- nothing a newer app wrote; a header
 -- sent is merged into the stored one. The confirmation freezes it whole (it is in the frozen content and its digest),
 -- the amendment copies it to the new draft, and the order's JSON returns it on every revision. A key no step wrote is
 -- written here straight into the row, to follow it through those steps. Rolled back.
@@ -82,7 +83,8 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select is(public.customer_order_header_clean(pg_temp.u(101), null), '{}'::jsonb, 'no header cleans to an empty one');
 select set_config('o.a', pg_temp.save(null, null, '{}')::jsonb ->> 'order_id', false);
-select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{}'::jsonb, 'a new order with an empty header stores it empty');
+select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"currency": "EUR"}'::jsonb,
+  'a new order with an empty header stores only the currency every save states');
 select is(pg_temp.save(current_setting('o.a')::uuid, 1, '{"colour": "red"}'), 'ERR DKQ06 header.colour',
   'a key the cleaner does not know is refused, named');
 select is(pg_temp.save(current_setting('o.a')::uuid, 1, '["colour"]'), 'ERR DKQ06 header',
@@ -92,19 +94,21 @@ select is(pg_temp.save(null, null, null)::jsonb ->> 'revision', '1', 'a new orde
 -- a key written straight into the draft, as a later step's cleaner would let through
 update public.customer_order_revisions set header = '{"later": "kept"}' where order_id = current_setting('o.a')::uuid;
 select is(pg_temp.save(current_setting('o.a')::uuid, 1, null)::jsonb ->> 'version', '2', 'a save without a header is accepted');
-select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"later": "kept"}'::jsonb, 'and keeps the header stored');
+select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"later": "kept", "currency": "EUR"}'::jsonb,
+  'and keeps the header stored, the currency stated again');
 select is(pg_temp.save(current_setting('o.a')::uuid, 2, '{}')::jsonb ->> 'version', '3', 'a save with an empty header is accepted');
-select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"later": "kept"}'::jsonb, 'and merges it: nothing stored is lost');
+select is(pg_temp.header(current_setting('o.a')::uuid, 1), '{"later": "kept", "currency": "EUR"}'::jsonb,
+  'and merges it: nothing stored is lost');
 
 select is(pg_temp.code(pg_temp.run_as(1, format('select public.confirm_customer_order_v1(%L, %L, 1, 3)::text', pg_temp.u(101), current_setting('o.a')))),
   'ok', 'fixture: the order is confirmed');
 select is((select (frozen -> 'header')::text || '|' || (content_digest = encode(sha256(convert_to(frozen::text, 'UTF8')), 'hex'))::text
              from public.customer_order_revisions where order_id = current_setting('o.a')::uuid and revision = 1),
-  '{"later": "kept"}|true', 'the confirmation freezes the header whole, inside the digest');
+  '{"later": "kept", "currency": "EUR"}|true', 'the confirmation freezes the header whole, inside the digest');
 select is(pg_temp.code(pg_temp.run_as(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.a')))),
   'ok', 'fixture: the order is amended');
 select is(pg_temp.run_as(1, format($s$select string_agg(r ->> 'header', '|' order by (r ->> 'revision')::int) from jsonb_array_elements(public.customer_order_v1(%L, %L) -> 'revisions') r$s$,
-  pg_temp.u(101), current_setting('o.a'))), '{"later": "kept"}|{"later": "kept"}',
+  pg_temp.u(101), current_setting('o.a'))), '{"later": "kept", "currency": "EUR"}|{"later": "kept", "currency": "EUR"}',
   'the amendment copies the header, and the order returns it on every revision');
 
 select * from finish();

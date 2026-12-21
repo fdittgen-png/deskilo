@@ -165,6 +165,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
   }
 
+  /// The last order of [workspaceId], seeded and then stated in [currency]: its revision is frozen again in it, as
+  /// the server freezes a revision in the currency its header states.
+  void seedCurrencyLast(String workspaceId, String currency) {
+    final rev = _of(workspaceId).last.revisions.last;
+    _freeze(rev..header = {...rev.header, 'currency': currency});
+  }
+
   /// The last order of [workspaceId], seeded and then cancelled with [reason].
   void seedCancelLast(String workspaceId, String reason) => _cancel(_of(workspaceId).last, reason);
 
@@ -174,7 +181,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void _freeze(DemoOrderRevision rev) {
     rev
       ..confirmed = true
-      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)]
+      ..frozen = [
+        for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: rev.currencyOr(currency)),
+      ]
       ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
@@ -212,7 +221,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           'buyer_reference': r.buyerReference,
           'notes': r.notes,
           'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toWire()],
-          'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': currency} : null,
+          'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': r.currencyOr(currency)} : null,
+          'currency': r.currencyOr(currency),
           'superseded': r.superseded,
           'payment_term_profile_id': r.termsProfileId,
           'header': r.header,

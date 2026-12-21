@@ -29,9 +29,16 @@ begin
      and (jsonb_typeof(p_header -> 'project_id') <> 'string' or (p_header ->> 'project_id') !~ v_uuid) then
     raise exception 'the project is named by its identity' using errcode = 'DKQ06', detail = 'project_id';
   end if;
+  -- the exact code of the reference: an amount is read with that currency's minor digits, so a code the reference does
+  -- not hold could not be read at all
+  if coalesce(p_header -> 'currency', 'null'::jsonb) <> 'null'::jsonb
+     and (jsonb_typeof(p_header -> 'currency') <> 'string'
+          or not exists (select 1 from public.currency_reference c where c.code = p_header ->> 'currency')) then
+    raise exception 'an order is in a currency of the reference' using errcode = 'DKQ06', detail = 'currency';
+  end if;
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
-  for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id') loop
+  for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return p_header - 'order_type' - 'returns_order_id' - 'project_id';

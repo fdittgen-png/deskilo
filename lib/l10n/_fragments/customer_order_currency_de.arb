@@ -1,0 +1,7 @@
+{
+  "@@locale": "de",
+  "orderCurrencyField": "Währung",
+  "orderCurrencyHelper": "Alle Preise des Auftrags sind in dieser Währung. Sie ist ab der Bestätigung des Auftrags festgelegt.",
+  "orderCurrencyLine": "Währung: {currency}",
+  "orderCurrencyFact": "die Währung, die die des Unternehmens ist und die bleibt, in der der Auftrag bestätigt wurde"
+}
