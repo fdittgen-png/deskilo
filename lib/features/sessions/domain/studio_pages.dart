@@ -14,3 +14,13 @@ bool studioPagesShown(
     features.contains(WorkspaceFeature.sessions) &&
     (permissions.contains(WorkspacePermission.viewRoster) ||
         permissions.contains(WorkspacePermission.manageServices));
+
+/// Whether a person with [permissions] is offered the studio's customers table: who books for any practitioner, or a
+/// practitioner who reads rosters, checks people in or books for their own clients. The server decides which customers
+/// and which figures each of them reads; this only decides whether the page is offered.
+bool mayReadDeskCustomers(Set<WorkspacePermission> permissions) =>
+    permissions.contains(WorkspacePermission.manageReservations) ||
+    permissions.contains(WorkspacePermission.manageServices) ||
+    permissions.contains(WorkspacePermission.viewRoster) ||
+    permissions.contains(WorkspacePermission.checkInSessions) ||
+    permissions.contains(WorkspacePermission.bookOwnAppointments);

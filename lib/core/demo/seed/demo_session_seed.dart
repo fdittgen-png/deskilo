@@ -12,6 +12,7 @@ import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
 import '../data/demo_money.dart';
+import '../data/demo_session_clients.dart' show demoDeskCustomers;
 import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
@@ -493,3 +494,7 @@ class DemoAppointments implements AppointmentPort {
 
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));
 }
+
+/// The desk's customers of the reference studio on the Demo's day [now], in the desk's scope (the Demo keeps the studio).
+DeskCustomersPort demoDeskCustomersPort(DateTime now) => InMemoryDeskCustomers(DeskCustomers(
+    scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, DeskCustomer.new, DeskHolding.new)));
