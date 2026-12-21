@@ -31113,7 +31113,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String orderPaymentUnpaid(String amount) {
-    return 'Non pagato · $amount da pagare';
+    return 'Non pagata · $amount da pagare';
   }
 
   @override

@@ -17416,7 +17416,7 @@
   "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
-  "orderPaymentUnpaid": "Non payée · {amount} dus",
+  "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderProjectLine": "Projet : {title}",
   "orderProjectNone": "Le carnet de projets ne contient encore aucun projet.",
   "orderReturnExceeds": "Un retour ne reprend que des lignes de la commande retournée, et pas plus que ce qui a été livré et pas encore retourné.",

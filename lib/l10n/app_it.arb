@@ -17416,7 +17416,7 @@
   "orderPaymentMethodFromCustomer": "Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.",
   "orderPaymentMethodLine": "Metodo di pagamento: {method}",
   "orderPaymentMethodNone": "Nessuno",
-  "orderPaymentUnpaid": "Non pagato · {amount} da pagare",
+  "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderReturnExceeds": "Un reso riprende solo righe dell'ordine reso, e non più di quanto consegnato e non ancora reso.",

@@ -5,7 +5,7 @@
   "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",
-  "orderPaymentUnpaid": "Non payée · {amount} dus",
+  "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderPaymentColumn": "Paiement",
   "billingCustomerPaymentMethod": "Moyen de paiement habituel",
   "billingCustomerPaymentMethodHelper": "Une nouvelle commande de ce client prend ce moyen.",

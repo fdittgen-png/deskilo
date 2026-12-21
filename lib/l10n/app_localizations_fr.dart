@@ -31202,7 +31202,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String orderPaymentUnpaid(String amount) {
-    return 'Non payée · $amount dus';
+    return 'Non payée · $amount restant';
   }
 
   @override

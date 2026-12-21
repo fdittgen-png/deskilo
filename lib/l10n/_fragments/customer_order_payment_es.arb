@@ -5,7 +5,7 @@
   "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
   "orderPaymentMethodLine": "Forma de pago: {method}",
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
-  "orderPaymentUnpaid": "Sin pagar · {amount} pendientes",
+  "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
   "orderPaymentColumn": "Pago",
   "billingCustomerPaymentMethod": "Forma de pago habitual",
   "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",

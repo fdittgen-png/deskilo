@@ -17,6 +17,8 @@
 | Header | The header fields of a revision that are keys of one object, not columns | `customer_order_revisions.header` |
 | Kind | What kind the order is: `sales`, `return`, `project` or `retail`, with the order a return order takes goods back from and the project a project order is for | `customer_orders.order_type`, `returns_order_id`, `project_id` |
 | Currency | The currency every price of a revision is in: the business's; fixed from the first confirmation on | the header key `currency` of `customer_order_revisions.header` |
+| Payment method | How the order will be paid: a method of the app's list, or none; the customer's usual one unless the order names another | the header key `payment_method`; the customer's in `members.default_payment_method` |
+| Payment | Whether the order's invoice is unpaid, partly paid or paid, and how much is paid and open; none before the order is invoiced | no row of its own: read from the invoice's matching by `customer_order_payment` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
 ## Relationships and cardinalities
@@ -77,6 +79,12 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | The frozen totals are in the order's currency: a revision the issuer would price in another one is not confirmed; the confirmed header states it | `confirm_customer_order_v1` (DKQ06 `currency`) |
 | A revision written before the currency was stated is never rewritten: it reads the currency its frozen totals name, else the business's | `customer_order_revision_currency`, read by `customer_order_json` |
 | The list adds up amounts of one currency only | the records table's totals per currency |
+| A payment method is one word of one list, the app's payment methods, for a customer, an order and a recorded payment alike | `payment_method_ids`, the check of `members.default_payment_method`, `customer_order_header_clean` (DKQ06 `payment_method`), `record_payment` (P0001), `record_standalone_payment_v1` (DKC17 `method_unknown`) |
+| A new order takes its customer's usual method unless its first save names one, or none (the key sent as null); an order made from a quote takes it too; a later save keeps, replaces or removes the order's own | `customer_order_header_defaults`, `save_customer_order_draft_v1`, `create_order_from_quote_v1` |
+| The method is frozen with the header at the confirmation and an amendment copies it; the customer's usual method changing later moves no order | `confirm_customer_order_v1`, `amend_customer_order_v1` |
+| The customer's usual method is set by whoever may manage billing customers, for a customer of the business, while sales orders are on | `set_customer_payment_method_v1` (DKN01, DKU02, DKU04, DKQ10, DKQ06) |
+| The order stores no payment and no "paid" flag: it reads the state of its invoice's payment, counting only confirmed matches; a reversed match is no payment; a remainder written off leaves nothing open | `customer_order_payment`, read by `customer_order_json` |
+| Nothing is carried to the invoice: the invoice draft and the invoice have no method, and the e-invoice states its own payment means | `prepare_order_invoice_v1`, the e-invoice writers |
 
 ## Processing
 
@@ -99,8 +107,16 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   delivered or invoiced.
 - `supabase/tests/database/878_order_currency.sql`: the currency stated, refused and fixed.
 - `supabase/tests/database/879_order_currency_readers.sql`: revisions written before, the list and the order of a quote.
+- `supabase/tests/database/880_payment_method_governed.sql`: the one list of methods, the customer's usual method and
+  who may set it, and the payments that keep to the list.
+- `supabase/tests/database/881_order_payment_method.sql`: the method a new order takes, names, keeps and freezes, and
+  that nothing is carried to the invoice.
+- `supabase/tests/database/882_order_payment_state.sql`: the payment read from the invoice through its states, a
+  reversal, and who may read it.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
 - `test/features/money/customer_order_currency_test.dart`: the currency read, shown on the list, the order and the
   editor, and the list's totals per currency.
+- `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new
+  order shows and takes, the payment on the order and the list, and the method in the print.

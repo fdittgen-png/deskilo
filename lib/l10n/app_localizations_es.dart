@@ -31052,7 +31052,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String orderPaymentUnpaid(String amount) {
-    return 'Sin pagar · $amount pendientes';
+    return 'Sin pagar · $amount pendiente';
   }
 
   @override
