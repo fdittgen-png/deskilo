@@ -308,6 +308,38 @@ List<Attention> rankAttention(Iterable<Attention> items) {
 
 int _unreadFirst(Attention a) => a.action == AttentionAction.retryRead ? 0 : 1;
 
+/// The lines of [lines] that are work: every line but a part that could not
+/// be read. Their number is the count the menu entry, the screen's summary
+/// and the Overview's "All (n)" carry, so the three always agree.
+List<Attention> workLinesOf(Iterable<Attention> lines) => [
+  for (final line in lines)
+    if (line.action != AttentionAction.retryRead) line,
+];
+
+/// The rows saying that a part of the list could not be read: they stand
+/// above every heading of the screen, since they belong to no kind of work.
+List<Attention> unreadPartsOf(Iterable<Attention> lines) => [
+  for (final line in lines)
+    if (line.action == AttentionAction.retryRead) line,
+];
+
+/// The work of ranked [lines] under its kinds, in the rank's order: each
+/// kind that has a line, with its lines in the order they came. The screen
+/// draws one heading per entry.
+List<(AttentionKind, List<Attention>)> attentionByKind(
+  Iterable<Attention> lines,
+) {
+  final byKind = <AttentionKind, List<Attention>>{};
+  for (final line in workLinesOf(lines)) {
+    (byKind[line.kind] ??= []).add(line);
+  }
+  // By the enum's order, which is the rank, whatever order the lines came in.
+  return [
+    for (final kind in AttentionKind.values)
+      if (byKind[kind] case final kindLines?) (kind, kindLines),
+  ];
+}
+
 /// Earlier first, and a known time before an unknown one; two unknown
 /// times are a tie.
 int _knownFirst(DateTime? a, DateTime? b) => switch ((a, b)) {

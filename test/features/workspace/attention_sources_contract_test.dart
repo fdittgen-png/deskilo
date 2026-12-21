@@ -50,7 +50,7 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
-import 'package:deskilo/features/workspace/presentation/screens/attention_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/providers/attention_sources.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';

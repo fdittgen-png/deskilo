@@ -15,6 +15,7 @@ import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_labels.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/presentation/screens/attention_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -258,30 +259,133 @@ void main() {
     expect(about.data, contains('24.50'));
   });
 
-  testWidgets('#4795 -- at the desk the decisions are a table in the ranked order', (
-    tester,
-  ) async {
+  testWidgets('at the desk the same headed lines, in the ranked order (the '
+      'route gives the page its reading measure)', (tester) async {
     await _pump(tester, [
       _item(AttentionKind.configuration),
       _item(AttentionKind.money),
-    ], size: const Size(1000, 1400));
+    ], size: const Size(1440, 1400));
 
-    expect(find.byType(ListTile), findsNothing);
     final first = tester.getTopLeft(find.byKey(AttentionScreen.rowKeyFor(0)));
     final second = tester.getTopLeft(find.byKey(AttentionScreen.rowKeyFor(1)));
     expect(
-      tester.widget<Text>(find.byKey(AttentionScreen.rowKeyFor(0))).data,
+      (tester.widget<ListTile>(
+        find.descendant(
+          of: find.byKey(AttentionScreen.rowKeyFor(0)),
+          matching: find.byType(ListTile),
+        ),
+      ).title! as Text).data,
       'Decide: Service',
     );
     expect(first.dy, lessThan(second.dy));
   });
 
-  testWidgets('a tap opens the screen where the decision is made', (
-    tester,
-  ) async {
+  testWidgets('a heading per kind with its count, in the rank, and a summary '
+      'above that counts the lines', (tester) async {
+    await _pump(tester, [
+      _item(AttentionKind.configuration),
+      _item(AttentionKind.money, days: 2),
+      _item(AttentionKind.money, days: 1),
+      _item(AttentionKind.work),
+      const Attention.unread('stockLow'),
+    ]);
+
+    expect(
+      tester.widget<Text>(find.byKey(AttentionSections.summaryKey)).data,
+      '4 things wait for you',
+      reason: 'the part not read is not a thing that waits',
+    );
+    expect(
+      find.text('1 part could not be read, so something may be missing'),
+      findsOneWidget,
+    );
+    String heading(AttentionKind kind) =>
+        tester.widget<Text>(find.byKey(AttentionSections.headingKeyFor(kind))).data!;
+    expect(heading(AttentionKind.money), 'Money that leaves · 2');
+    expect(heading(AttentionKind.work), 'Work that waits · 1');
+    expect(heading(AttentionKind.configuration),
+        'Setup not doing what it says · 1');
+    expect(find.byKey(AttentionSections.headingKeyFor(AttentionKind.person)),
+        findsNothing, reason: 'a kind with no line has no heading');
+    double top(AttentionKind kind) =>
+        tester.getTopLeft(find.byKey(AttentionSections.headingKeyFor(kind))).dy;
+    expect(top(AttentionKind.money), lessThan(top(AttentionKind.work)));
+    expect(top(AttentionKind.work), lessThan(top(AttentionKind.configuration)));
+    expect(
+      tester.getTopLeft(find.byKey(AttentionSections.summaryKey)).dy,
+      lessThan(top(AttentionKind.money)),
+    );
+    // Each line stands under its own kind's heading.
+    final money = tester.getTopLeft(find.byKey(AttentionScreen.rowKeyFor(1))).dy;
+    expect(money, greaterThan(top(AttentionKind.money)));
+    expect(money, lessThan(top(AttentionKind.work)));
+  });
+
+  testWidgets('a screen reader reads the kind, the sentence with its count, '
+      'and the age of a line, and a heading with its count', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, [
+      Attention(
+        kind: AttentionKind.person,
+        subject: 'members',
+        action: AttentionAction.admit,
+        waitingSince: _now,
+        count: 2,
+      ),
+    ]);
+    final row = tester.getSemantics(
+      find.descendant(
+        of: find.byKey(AttentionScreen.rowKeyFor(0)),
+        matching: find.byType(ListTile),
+      ),
+    );
+    final said = [row.label, ...row.getSemanticsData().label.split('\n')]
+        .join('\n');
+    expect(said, contains('A person waiting'));
+    expect(said, contains('Admit 2 people asking to join'));
+    expect(said, contains('Waiting since'));
+    expect(
+      find.bySemanticsLabel('A person waiting, 1 line'),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('a tap on every kind of line opens the screen where it is '
+      'done, and a part not read is read again in place', (tester) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // Every action a line can ask for, with the screen its tap opens.
+    const opens = {
+      AttentionAction.decide: '/events',
+      AttentionAction.admit: '/members',
+      AttentionAction.issue: '/invoicing/wizard',
+      AttentionAction.setUp: '/workspace-settings',
+      AttentionAction.setUpStep: '/setup',
+      AttentionAction.unblock: '/features',
+      AttentionAction.confirmLanguage: '/workspace-settings',
+      AttentionAction.reviewReversals: '/money/payments',
+      AttentionAction.invoicingTodo: '/invoices',
+      AttentionAction.approvePurchases: '/money/purchases/approvals',
+      AttentionAction.reviewSettlements: '/payment-config',
+      AttentionAction.reviewEInvoices: '/einvoice-config',
+      AttentionAction.matchBankLines: '/money/bank',
+      AttentionAction.fileVatReturns: '/vat-declarations',
+      AttentionAction.reconnectAccounting: '/money/accounting',
+      AttentionAction.reorderStock: '/stock/reorder',
+      AttentionAction.approveStockCounts: '/stock/counts',
+      AttentionAction.makeStockCounts: '/stock/cycle-counts',
+      AttentionAction.receiveTransfers: '/stock/transfers',
+      AttentionAction.answerRightsRequests: '/members/privacy',
+      AttentionAction.answerLinkRequests: '/settings/customer-links',
+      AttentionAction.renewAssistantAccess: '/assistants/connect',
+    };
+    expect(
+      {...opens.keys, AttentionAction.retryRead},
+      AttentionAction.values.toSet(),
+      reason: 'a new kind of line needs its row in this table',
+    );
     final opened = <String>[];
     final router = GoRouter(
       initialLocation: '/attention',
@@ -290,7 +394,7 @@ void main() {
           path: '/attention',
           builder: (context, state) => const AttentionScreen(),
         ),
-        for (final path in ['/events', '/members', '/invoicing/wizard'])
+        for (final path in opens.values.toSet())
           GoRoute(
             path: path,
             builder: (context, state) {
@@ -301,42 +405,58 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
+    var reads = 0;
+    Attention line(AttentionAction a) => Attention(
+          kind: AttentionKind.person,
+          subject: a == AttentionAction.unblock ? 'invoicing' : a.name,
+          action: a,
+          waitingSince: _now,
+        );
+    final lines = rankAttention([
+      for (final a in opens.keys) line(a),
+      const Attention.unread('stockLow'),
+    ]);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           ...standardTestOverrides(),
-          attentionProvider.overrideWith(
-            (ref) async => [
-              Attention(
-                kind: AttentionKind.person,
-                subject: 'members',
-                action: AttentionAction.admit,
-                waitingSince: _now,
-              ),
-            ],
-          ),
+          attentionProvider.overrideWith((ref) async {
+            reads++;
+            return lines;
+          }),
         ],
         child: MaterialApp.router(routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(ListTile));
-    await tester.pumpAndSettle();
-
-    expect(opened, ['/members']);
-    Attention line(AttentionAction a, {String? route}) => Attention(
-          kind: AttentionKind.person,
-          subject: '',
-          action: a,
-          waitingSince: _now,
-          route: route,
-        );
-    expect(attentionRoute(line(AttentionAction.decide)), '/events');
-    expect(attentionRoute(line(AttentionAction.issue)), '/invoicing/wizard');
-    expect(attentionRoute(line(AttentionAction.setUp, route: '/roles')),
-        '/roles',
-        reason: 'a setup step opens where the server says it is set up');
+    for (final (i, item) in lines.indexed) {
+      final row = find.byKey(AttentionScreen.rowKeyFor(i));
+      await tester.scrollUntilVisible(row, 200,
+          scrollable: find.byType(Scrollable).first);
+      opened.clear();
+      final readsBefore = reads;
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      if (item.action == AttentionAction.retryRead) {
+        expect(opened, isEmpty, reason: 'a part not read opens nothing');
+        expect(reads, readsBefore + 1, reason: 'it reads the list again');
+        continue;
+      }
+      expect(opened, [opens[item.action]], reason: item.action.name);
+      router.pop();
+      await tester.pumpAndSettle();
+    }
+    expect(
+      attentionRoute(const Attention(
+        kind: AttentionKind.configuration,
+        subject: 'member_permissions',
+        action: AttentionAction.setUp,
+        route: '/roles',
+      )),
+      '/roles',
+      reason: 'a setup step opens where the server says it is set up',
+    );
   });
 
   testWidgets('configuration lines name the step and the prerequisite',

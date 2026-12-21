@@ -393,6 +393,9 @@ abstract final class HelpAnchor {
   /// The accountant exports and what each format may claim.
   static const invoicingAccountingExport = 'user.invoicing.accounting-export';
   static const invoicingAccountingState = 'user.invoicing.accounting-state';
+  /// What needs you: the list of the work waiting for the person.
+  static const collaborateAttention = 'user.collaborate.attention';
+
   /// Every anchor the app points at — the lint's left-hand side. The list
   /// lives in help_anchor_index.dart (#3527), so this file holds the
   /// anchors and their meaning only.

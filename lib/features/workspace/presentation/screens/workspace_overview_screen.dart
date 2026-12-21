@@ -49,12 +49,12 @@ import '../../providers/bi_providers.dart';
 import '../../providers/overview_new_actions.dart';
 import '../../providers/overview_today_cards.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/attention_lines.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
 import '../widgets/overview_layout_editor.dart';
 import '../widgets/overview_new_menu.dart';
 import '../widgets/setup_resume_banner.dart';
-import 'attention_screen.dart';
 
 /// The groups of the key indicators, in their order.
 @visibleForTesting
@@ -160,7 +160,7 @@ class _WorkspaceOverviewScreenState
               heading(l10n.overviewNeedsAttention, 'overview-attention'),
               if (workspace != null && modules.any((m) => m.id == _pendingActions))
                 _SpacePending(workspaceId: workspace.id),
-              ..._attentionRows(attentionAsync),
+              ..._attentionRows(attentionAsync, opensAll: features.contains(WorkspaceFeature.decisionSurface)),
             ],
             figures: [
               if (modules.isNotEmpty) ...[
@@ -227,10 +227,10 @@ class _WorkspaceOverviewScreenState
     ];
   }
 
-  /// What needs the person: loading, the rows, "nothing" only for a read that
+  /// What needs the person: loading, the first rows and "All (n)" when [opensAll], "nothing" only for a read that
   /// really answered nothing, and a failure that says so (#3061) — a failed
   /// or refused read is never the same sentence as an empty inbox.
-  List<Widget> _attentionRows(AsyncValue<List<Attention>> async) {
+  List<Widget> _attentionRows(AsyncValue<List<Attention>> async, {required bool opensAll}) {
     final items = async.value;
     return [
       if (async.isLoading)
@@ -246,8 +246,7 @@ class _WorkspaceOverviewScreenState
           key: const ValueKey('overview-attention-empty'),
         )
       else if (items != null)
-        for (final (i, item) in items.indexed)
-          AttentionRow(key: ValueKey('overview-attention-$i'), item: item),
+        AttentionPreview(lines: items, opensAll: opensAll),
     ];
   }
 

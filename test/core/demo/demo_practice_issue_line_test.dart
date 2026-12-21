@@ -6,7 +6,7 @@
 // the owner does, and it opens invoicing, never the calendar. Every line the
 // list holds opens its own screen for the person who sees it.
 import 'package:deskilo/features/workspace/domain/attention.dart';
-import 'package:deskilo/features/workspace/presentation/screens/attention_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

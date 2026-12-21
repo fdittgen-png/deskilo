@@ -958,6 +958,14 @@
   "@attentionKeepOriginals": {
     "description": "What needs you: the line for invoices whose original waits to be kept"
   },
+  "attentionKindConfiguration": "Une configuration qui ne fait pas ce qu’elle dit",
+  "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
+  "attentionKindInstance": "L’installation",
+  "attentionKindMoney": "L’argent qui sort",
+  "attentionKindMonth": "Un mois qui se clôt",
+  "attentionKindPerson": "Une personne qui attend",
+  "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
+  "attentionKindWork": "Le travail qui attend",
   "attentionMakeStockCounts": "{count, plural, one{Faire {count} comptage tournant arrivé à échéance} other{Faire {count} comptages tournants arrivés à échéance}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come"
@@ -1011,6 +1019,8 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionSummary": "{count, plural, one{{count} chose vous attend} other{{count} choses vous attendent}}",
+  "attentionSummaryUnread": "{count, plural, one{{count} partie n’a pas pu être lue : il peut manquer quelque chose} other{{count} parties n’ont pas pu être lues : il peut manquer quelque chose}}",
   "attentionUnblock": "{count, plural, one{{count} fonctionnalité activée attend « {feature} »} other{{count} fonctionnalités activées attendent « {feature} »}}",
   "@attentionUnblock": {
     "description": "#2332: attentionUnblock"
@@ -17849,6 +17859,7 @@
     "description": "#2583 C2 overview layout"
   },
   "overviewAllIndicators": "Tous les indicateurs",
+  "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
   "overviewCopiedAsReport": "Enregistré comme le rapport « {name} ».",
   "@overviewCopiedAsReport": {
     "description": "#2583 C2 overview layout",

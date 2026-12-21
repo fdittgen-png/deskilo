@@ -13,6 +13,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.advancedDiagnostics,
   HelpAnchor.advancedAppAvailability,
   HelpAnchor.workspaceBusinessKind,
+  HelpAnchor.collaborateAttention,
   MoneyHelpAnchor.moneySales,
   MoneyHelpAnchor.moneyPurchases,
   MoneyHelpAnchor.moneyCash,

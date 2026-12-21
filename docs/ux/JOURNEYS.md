@@ -28,9 +28,25 @@ three taps with one long scroll.
 
 The decision budget measures the path **once you know where to look**.
 ADR 0023 (proposed) is the administrator's real cost: finding out that
-something needs deciding. When the decision surface exists, that budget
-is re-measured from launch *without* the bell's hint and ratcheted from
-there.
+something needs deciding.
+
+**What needs you** (`/attention`, `docs/ux/DECISION_SURFACE.md`) now
+answers that for every kind of work the inventory lists, not only the
+decisions on events: money that leaves, a person waiting, work that waits
+(stock), a month that closes, and setup that is not doing what it says,
+each behind its own feature and permission. Where the business switched
+the decision surface on, the finding is free of a visit:
+
+| where | what it shows | taps to the work |
+|---|---|---|
+| the menu entry **What needs you** | no count (see `docs/ux/DECISION_SURFACE.md`) | the entry, then the line (**2** at the desk, where the menu stays open) |
+| the Overview's **Needs attention** | the first five lines and **All (n)** | the line (**1**) from the Overview |
+| the page **What needs you** | a summary, then a heading per kind with its count and its lines | the line (**1**) |
+
+These paths are not budgets yet: `test/ux/tap_budget_test.dart` is
+unchanged by the surface, and a budget for *app open → the list of what
+needs me* is added there, with its row above, when it is measured from
+launch without the bell's hint.
 
 ## How to add a journey
 
