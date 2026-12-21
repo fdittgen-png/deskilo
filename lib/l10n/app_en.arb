@@ -2408,6 +2408,15 @@
       }
     }
   },
+  "attentionUnread": "{part, select, events{Your decisions could not be read} members{The people asking to join could not be read} invoicing{The month's invoicing could not be read} reversals{The reversed payments could not be read} features{The features held back could not be read} setup{The setup still to do could not be read} language{The document language could not be read} other{A part of this list could not be read}}",
+  "@attentionUnread": {
+    "description": "What needs you: a row saying which part of the list could not be read; a tap reads it again. {part} is the part's id, never printed.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "attentionWaitingSince": "Waiting since {date}",
   "@attentionWaitingSince": {
     "description": "#2326: attentionWaitingSince",

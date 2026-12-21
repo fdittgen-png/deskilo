@@ -114,7 +114,7 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
         // a request id that holds another create (1099)
         DkCode.dkg30 => BillingCustomerRefusalKind.other,
-        // a method off the list, or sales orders switched off, for a customer's usual method (1246)
+        // a method off the list, or sales orders switched off, for a customer's usual method (1247)
         DkCode.dkq06 || DkCode.dkq10 => BillingCustomerRefusalKind.other,
         _ => null,
       };

@@ -306,7 +306,7 @@ begin
     $n$    -- the payment of the order's invoice, read from it: none while there is no invoice
     'payment', public.customer_order_payment(o),
     'goods_to_deliver', o.order_type <> 'return'$n$);
-  if v_def is null then raise exception '1246: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: customer_order_json anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- an order made from a quote takes what its customer gives a new order, beside the business's currency
@@ -315,7 +315,7 @@ begin
     $o$          jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)))$o$,
     $n$          public.customer_order_header_defaults(p_workspace_id, v_q.subject_member_id)
             || jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id)))$n$);
-  if v_def is null then raise exception '1246: create_order_from_quote_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: create_order_from_quote_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- each customer of the list says its usual method
@@ -324,7 +324,7 @@ begin
     $o$'customer_only', m.status = 'customer',$o$,
     $n$'customer_only', m.status = 'customer',
                                            'payment_method', m.default_payment_method,$n$);
-  if v_def is null then raise exception '1246: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: billing_customers_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a member who returns keeps the usual method they paid by, as they keep their billing identity
@@ -332,7 +332,7 @@ begin
     pg_get_functiondef('public.house_member_return_columns()'::regprocedure),
     $o$"einvoice_endpoint_scheme", "billing_subdivision",$o$,
     $n$"einvoice_endpoint_scheme", "billing_subdivision", "default_payment_method",$n$);
-  if v_def is null then raise exception '1246: house_member_return_columns anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: house_member_return_columns anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a recorded payment's method is a word of the list, or none
@@ -345,7 +345,7 @@ $o$,
   -- said (an older app's). The length is checked first, as it always was; the list after a repeated request, which
   -- answers the declaration it made.
 $n$);
-  if v_def is null then raise exception '1246: record_payment comment anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: record_payment comment anchor is not found exactly once' using errcode = 'P0001'; end if;
   v_def := pg_temp.anchor_replace(v_def,
     $o$  -- #3556 — a claim is of one month: the payment's period is theirs.
 $o$,
@@ -354,7 +354,7 @@ $o$,
   end if;
   -- #3556 — a claim is of one month: the payment's period is theirs.
 $n$);
-  if v_def is null then raise exception '1246: record_payment list anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: record_payment list anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a declared payment of standalone invoices takes the same list
@@ -370,11 +370,11 @@ $o$,
   if v_paid_on > v_today then
     perform public.refuse('DKC17', jsonb_build_object('reason', 'paid_on_future'), 'payment date is in the future');
 $n$);
-  if v_def is null then raise exception '1246: record_standalone_payment_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1247: record_standalone_payment_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1246);
+select public.set_deskilo_schema_version(1247);

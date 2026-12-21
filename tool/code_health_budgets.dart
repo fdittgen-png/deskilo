@@ -15,7 +15,8 @@
 //
 // Categories and what they count:
 //   partOfFiles          one number: the `part of` files under lib/
-//   fileLength           lines of a file over 500; the budget is the length
+//   fileLength           lines of a file over 500 (Demo files skipped, see
+//                        [_isDemoFile]); the budget is the length
 //                        plus a 20-line headroom, never above the held one
 //   setState             `setState(` / `_update(` calls of a library over 5
 //   repositoryInWidgets  presentation libraries per feature that resolve a
@@ -202,7 +203,7 @@ class BudgetActuals {
 
   final int partOfFiles;
 
-  /// Every hand-written lib/ file with its line count.
+  /// Every hand-written lib/ file with its line count, Demo files left out.
   final Map<String, int> lines;
 
   /// Libraries with at least one call.
@@ -243,6 +244,13 @@ class BudgetActuals {
         _ => throw ArgumentError(category),
       };
 }
+
+/// Whether [path] is a Demo file: a Dart file under a `demo/` folder or named `demo_*.dart`.
+///
+/// The file-length budget skips these, because Demo seed data is a list of
+/// examples that grows with every feature it shows, not logic to split.
+bool _isDemoFile(String path) =>
+    path.split('/').contains('demo') || path.split('/').last.startsWith('demo_');
 
 /// Newline-byte line count, as `lineCountOf` in test/lint/lint_sources.dart.
 int _lineCount(File file) {
@@ -400,7 +408,7 @@ BudgetActuals measureBudgetActuals() {
   var partOfFiles = 0;
   for (final file in files) {
     final path = file.path.replaceAll(r'\', '/');
-    lines[path] = _lineCount(file);
+    if (!_isDemoFile(path)) lines[path] = _lineCount(file);
     final text = file.readAsStringSync();
     if (partOf.hasMatch(text)) partOfFiles++;
     final calls = setStateCallsOf(text);
@@ -414,7 +422,8 @@ BudgetActuals measureBudgetActuals() {
   // length ratchet reads the lib/ of every package too.
   for (final root in packageLibRoots()) {
     for (final file in layering.handWrittenDartFiles(root)) {
-      lines[file.path.replaceAll(r'\', '/')] = _lineCount(file);
+      final path = file.path.replaceAll(r'\', '/');
+      if (!_isDemoFile(path)) lines[path] = _lineCount(file);
     }
   }
   final generic = <String, int>{};
