@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An order for someone met once (1251). A draft saved with a party in place of a customer makes a billing customer
+-- An order for someone met once (1252). A draft saved with a party in place of a customer makes a billing customer
 -- marked one-time, named by the order; the same request asked again answers the same customer and the same order. A
 -- second order naming that customer is refused. Until the first confirmation a save of the draft edits the same party;
 -- from then on the order may no longer change it, and what the confirmation froze does not move when the customer is

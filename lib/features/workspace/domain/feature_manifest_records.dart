@@ -20,6 +20,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.salesOrders,
     defaultOn: false,
-    since: 1251,
+    since: 1252,
   ),
 };
