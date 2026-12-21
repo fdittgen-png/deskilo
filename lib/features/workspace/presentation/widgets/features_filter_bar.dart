@@ -72,15 +72,22 @@ class FeaturesFilterLine extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              FilterChip(
-                key: const ValueKey('features-filter-changed'),
-                label: Text(
-                  changedCount == 0
-                      ? changedLabel
-                      : '$changedLabel · $changedCount',
+              // Flexible, and the label cut short: at twice the text size on
+              // a phone the chip with its count is wider than what the search
+              // field leaves, and a Row would paint past the edge.
+              Flexible(
+                child: FilterChip(
+                  key: const ValueKey('features-filter-changed'),
+                  label: Text(
+                    changedCount == 0
+                        ? changedLabel
+                        : '$changedLabel · $changedCount',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  selected: changedOnly,
+                  onSelected: onChangedOnly,
                 ),
-                selected: changedOnly,
-                onSelected: onChangedOnly,
               ),
             ],
           ),
@@ -90,8 +97,12 @@ class FeaturesFilterLine extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: FeatureMaturityFilterButton(
-                  key: const ValueKey('features-filter-bar-feature-maturity-filter-button'),
-                  value: maturity, onChanged: onMaturity!),
+                key: const ValueKey(
+                  'features-filter-bar-feature-maturity-filter-button',
+                ),
+                value: maturity,
+                onChanged: onMaturity!,
+              ),
             ),
         ],
       ),
